@@ -1,0 +1,146 @@
+"""Local animation: transparent procedural demo and isolated, opt-in LTX I2V."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFilter
+
+LTX_ID = "Lightricks/LTX-Video-0.9.5"
+LTX_REVISION = "e58e28c39631af4d1468ee57a853764e11c1d37e"
+
+
+def procedural_animation(image: Path, output: Path, *, width: int, height: int,
+                         seconds: float, seed: int, ctx) -> dict:
+    """Animate actual independent cloud and light objects, without an AI claim."""
+    from studio.runtime import ffmpeg
+    output.parent.mkdir(parents=True, exist_ok=True)
+    cloud_path, light_path = output.parent / "cloud.png", output.parent / "light.png"
+    cloud = Image.new("RGBA", (max(60, width // 5), max(30, height // 8)))
+    draw = ImageDraw.Draw(cloud)
+    w, h = cloud.size
+    for x, y, r in ((.18, .65, .18), (.38, .4, .27), (.6, .53, .25), (.8, .67, .16)):
+        draw.ellipse((int((x-r)*w), int((y-r)*h), int((x+r)*w), int((y+r)*h)), fill=(230, 236, 246, 64))
+    cloud.filter(ImageFilter.GaussianBlur(max(1, h//15))).save(cloud_path)
+    light = Image.new("RGBA", (max(12, width//40), max(12, width//40)))
+    painter = ImageDraw.Draw(light)
+    s = light.width
+    painter.ellipse((2, 2, s-2, s-2), fill=(255, 218, 130, 150))
+    light.filter(ImageFilter.GaussianBlur(max(1, s//6))).save(light_path)
+    phase = seed % 11 / 11
+    period = f"2*PI*t/{seconds:.8f}"
+    graph = (
+        f"[0:v]scale={width}:{height}:flags=lanczos,setsar=1[bg];"
+        f"[bg][1:v]overlay=x='W*0.3+W*0.05*sin({period}+{phase})':y='H*0.16+H*0.015*cos({period})':shortest=1[c];"
+        f"[c][2:v]overlay=x='W*0.7+W*0.08*sin({period}+{phase})':y='H*0.56+H*0.08*cos({period}+{phase})':shortest=1,format=yuv420p[v]"
+    )
+    temporary = output.with_name(output.stem + ".partial.mp4")
+    command = [ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-filter_complex_threads", "1"]
+    for path in (image, cloud_path, light_path):
+        command.extend(["-loop", "1", "-framerate", "15", "-i", str(path)])
+    command.extend(["-filter_complex", graph, "-map", "[v]", "-an", "-t", str(seconds), "-r", "15",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-threads", "2", str(temporary)])
+    ctx.run(command, timeout=600)
+    ctx.check_cancel()
+    os.replace(temporary, output)
+    return {"provider": "local_procedural_demo", "model": "pillow-cloud-and-light-v1", "ai_generated": False,
+            "motion": "independently moving clouds and glowing objects", "native_width": width, "native_height": height}
+
+
+def local_status(python: str = "", model_dir: str = "") -> dict:
+    if not python or not model_dir:
+        return {"ready": False, "errors": ["Укажите отдельный Python LTX и каталог заранее загруженной модели."],
+                "model": LTX_ID, "revision": LTX_REVISION, "downloads_automatic": False}
+    executable = Path(python)
+    directory = Path(model_dir)
+    if not executable.is_file() or not directory.is_dir():
+        return {"ready": False, "errors": ["Не найден Python или каталог локальной модели."], "downloads_automatic": False}
+    try:
+        result = subprocess.run([str(executable), str(Path(__file__).resolve()), "--probe", str(directory)],
+                                capture_output=True, timeout=35, check=False,
+                                env=_offline_env(), creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        data = json.loads(result.stdout.decode("utf-8").strip().splitlines()[-1])
+        return data
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return {"ready": False, "errors": ["Не удалось проверить изолированную среду LTX (torch, diffusers, CUDA и веса)."], "downloads_automatic": False}
+
+
+def _offline_env():
+    values = {k: v for k, v in os.environ.items() if not any(part in k.upper() for part in ("KEY", "TOKEN", "SECRET", "PASSWORD"))}
+    values.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", DO_NOT_TRACK="1")
+    return values
+
+
+def generate_local_animation(image: Path, prompt: str, output: Path, *, python: str,
+                             model_dir: str, width: int, height: int, seconds: float,
+                             seed: int, ctx) -> dict:
+    from studio.runtime import atomic_json
+    status = local_status(python, model_dir)
+    if not status["ready"]:
+        raise RuntimeError("LTX: " + "; ".join(status["errors"]))
+    request = output.parent / "ltx-request.json"
+    atomic_json(request, {"image": str(image), "prompt": prompt, "output": str(output), "model_dir": model_dir,
+                          "width": width, "height": height, "seconds": seconds, "seed": seed})
+    ctx.run([python, str(Path(__file__).resolve()), "--generate", str(request)], timeout=3600)
+    return {"provider": "local_ltx", "model": LTX_ID, "revision": LTX_REVISION, "ai_generated": True}
+
+
+def _probe_worker(directory: Path) -> dict:
+    import torch
+    from diffusers import LTXImageToVideoPipeline  # noqa: F401
+    errors = []
+    gpu = None
+    if not torch.cuda.is_available():
+        errors.append("Нужна NVIDIA CUDA; CPU-only для этого LTX-адаптера не поддерживается.")
+    else:
+        props = torch.cuda.get_device_properties(0)
+        gpu = {"name": props.name, "vram_gb": round(props.total_memory / 1024**3, 2)}
+        if props.total_memory < 8 * 1024**3:
+            errors.append("Нужно не менее 8 ГБ видеопамяти; рекомендуется 12+ ГБ.")
+        if not torch.cuda.is_bf16_supported():
+            errors.append("GPU не поддерживает bfloat16.")
+    if not (directory / "model_index.json").is_file() or not any(directory.rglob("*.safetensors")):
+        errors.append("Нет готового Diffusers snapshot модели. Автоматическая загрузка отключена.")
+    return {"ready": not errors, "errors": errors, "gpu": gpu, "model": LTX_ID, "revision": LTX_REVISION,
+            "downloads_automatic": False, "disk_free_gb": round(shutil.disk_usage(directory).free / 1024**3, 1)}
+
+
+def _generate_worker(request):
+    import torch
+    from diffusers import LTXImageToVideoPipeline
+    from diffusers.utils import export_to_video
+    directory = Path(request["model_dir"])
+    status = _probe_worker(directory)
+    if not status["ready"]:
+        raise RuntimeError("; ".join(status["errors"]))
+    pipeline = LTXImageToVideoPipeline.from_pretrained(str(directory), torch_dtype=torch.bfloat16, local_files_only=True)
+    pipeline.enable_model_cpu_offload()
+    width, height = (int(request[k]) // 32 * 32 for k in ("width", "height"))
+    frames = ((int(request["seconds"] * 24) + 7) // 8) * 8 + 1
+    with Image.open(request["image"]) as image:
+        result = pipeline(image=image.convert("RGB"), prompt=request["prompt"], width=width, height=height,
+                          num_frames=frames, num_inference_steps=30, generator=torch.Generator("cpu").manual_seed(request["seed"])).frames[0]
+    output = Path(request["output"])
+    temporary = output.with_name(output.stem + ".partial.mp4")
+    export_to_video(result, str(temporary), fps=24)
+    os.replace(temporary, output)
+
+
+if __name__ == "__main__":
+    clean = _offline_env()
+    os.environ.clear()
+    os.environ.update(clean)
+    try:
+        if sys.argv[1] == "--probe":
+            print(json.dumps(_probe_worker(Path(sys.argv[2]))))
+        elif sys.argv[1] == "--generate":
+            _generate_worker(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
+        else:
+            raise ValueError("Unknown operation")
+    except Exception as exc:
+        print(json.dumps({"ready": False, "errors": [f"{type(exc).__name__}: {str(exc)[:300]}"]}))
+        sys.exit(1)

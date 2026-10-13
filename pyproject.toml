@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "felinema"
+version = "0.7.0"
+description = "Felinema desktop video studio: local editing, story production and channel workflows"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3",
+  "python-multipart>=0.0.20", "httpx[socks]>=0.28,<1", "requests>=2.32,<3",
+  "Pillow>=11,<13", "fonttools>=4.55", "numpy>=2,<3", "scipy>=1.15,<2",
+  "keyring>=25,<26", "platformdirs>=4,<5", "tzdata", "psutil>=6,<8",
+  "google-auth>=2,<3", "google-auth-oauthlib>=1,<2",
+  "google-api-python-client>=2,<3", "google-auth-httplib2>=0.2,<1",
+  "imageio-ffmpeg==0.6.0", "pywebview>=5,<7", "huggingface-hub>=0.34,<1",
+]
+
+[project.optional-dependencies]
+desktop = ["qtpy>=2,<3; sys_platform == 'linux'", "PySide6==6.8.3; sys_platform == 'linux'"]
+dev = ["pytest==8.4.2", "pytest-timeout>=2,<3", "pyinstaller>=6,<7", "playwright>=1.55,<2"]
+asr = ["faster-whisper>=1.1,<2"]
+vision = ["opencv-python-headless>=4.10,<5"]
+
+[project.scripts]
+felinema = "desktop.app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["studio*", "autotube*", "desktop*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: actual local media or service integration", "slow: larger media or system check"]

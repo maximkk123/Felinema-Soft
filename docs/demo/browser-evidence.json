@@ -1,0 +1,42 @@
+{
+  "story_job": "9fb63ea0a08e4862bab895f85fb448a0",
+  "autotube_job": "0815e0cd0a384090af4eff18abcc1d7f",
+  "story_output": {
+    "audio_codec": "aac",
+    "bytes": 1381087,
+    "color_primaries": null,
+    "color_space": null,
+    "color_transfer": null,
+    "duration": 9.208333,
+    "filename": "output.mp4",
+    "fps": "24/1",
+    "has_audio": true,
+    "height": 2160,
+    "sample_rate": 48000,
+    "type": "video",
+    "video_codec": "h264",
+    "width": 3840,
+    "url": "/api/jobs/9fb63ea0a08e4862bab895f85fb448a0/files/output.mp4"
+  },
+  "autotube_output": {
+    "audio_codec": "aac",
+    "bytes": 444195,
+    "color_primaries": null,
+    "color_space": null,
+    "color_transfer": null,
+    "duration": 9.208333,
+    "filename": "output.mp4",
+    "fps": "24/1",
+    "has_audio": true,
+    "height": 1280,
+    "sample_rate": 48000,
+    "type": "video",
+    "video_codec": "h264",
+    "width": 720,
+    "url": "/api/jobs/0815e0cd0a384090af4eff18abcc1d7f/files/output.mp4"
+  },
+  "browser_errors": [],
+  "paid_api_calls": 0,
+  "recording": "browser-demo-recording.mp4",
+  "recording_audio": false
+}

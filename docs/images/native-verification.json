@@ -1,0 +1,10 @@
+{
+  "title": "Felinema — Creative Studio",
+  "root": true,
+  "ui_loaded": true,
+  "session_removed": true,
+  "owned_processes_remaining": [],
+  "display": "Xvfb :99",
+  "python_tests": 150,
+  "test_result": "passed"
+}

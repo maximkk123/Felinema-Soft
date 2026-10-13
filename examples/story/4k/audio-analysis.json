@@ -1,0 +1,13 @@
+{
+  "voice": "espeak-ng ru",
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_width_bytes": 2,
+  "duration": 9.195416666666667,
+  "rms_dbfs": -20.898927315736763,
+  "peak_sample": 32327,
+  "has_nonzero_speech_samples": true,
+  "manually_listened": false,
+  "source_text_file": "script.json",
+  "mp4_sha256": "ebcb3ec44ebd033eb92be6a1bf506c958a9fc2d90812f78a383caa67d26f8fe3"
+}

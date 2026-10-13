@@ -1,0 +1,169 @@
+"""Cancellable subprocesses and progress shared by all production workflows."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import subprocess
+import tempfile
+import time
+from typing import Callable, Any
+
+from .paths import resource_root
+
+
+class Cancelled(RuntimeError):
+    pass
+
+
+def executable(name: str, variable: str) -> str:
+    configured = os.environ.get(variable)
+    if configured:
+        result = shutil.which(configured)
+        if not result:
+            raise RuntimeError(f"{variable}: исполняемый файл недоступен.")
+        return result
+    for folder in (resource_root() / "desktop/bin", resource_root() / "bin"):
+        candidate = folder / (name + (".exe" if os.name == "nt" else ""))
+        if candidate.is_file():
+            return str(candidate)
+    result = shutil.which(name)
+    if result:
+        return result
+    raise RuntimeError(f"Не найден {name}. Установите FFmpeg с ffprobe или полную сборку Felinema.")
+
+
+def ffmpeg() -> str:
+    return executable("ffmpeg", "FELINEMA_FFMPEG")
+
+
+def ffprobe() -> str:
+    return executable("ffprobe", "FELINEMA_FFPROBE")
+
+
+def atomic_json(path: Path, value: Any) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False) as out:
+            temporary = Path(out.name)
+            json.dump(value, out, ensure_ascii=False, indent=2, allow_nan=False)
+            out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary:
+            temporary.unlink(missing_ok=True)
+
+
+def redact(text: str) -> str:
+    text = re.sub(r"(?i)(bearer\s+)[^\s\"']+", r"\1[REDACTED]", text)
+    text = re.sub(r"(?i)((?:api[_-]?key|token|secret|authorization)\s*[=:]\s*)[^\s,;&]+", r"\1[REDACTED]", text)
+    for name in ("FAL_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "ELEVENLABS_API_KEY", "ANTHROPIC_API_KEY"):
+        value = os.environ.get(name)
+        if value and len(value) > 6:
+            text = text.replace(value, "[REDACTED]")
+    return text
+
+
+def stop_process(process: subprocess.Popen) -> None:
+    if process.poll() is not None:
+        return
+    try:
+        if os.name == "nt":
+            process.terminate()
+        else:
+            os.killpg(process.pid, signal.SIGTERM)
+        process.wait(timeout=3)
+    except (ProcessLookupError, subprocess.TimeoutExpired):
+        if process.poll() is None:
+            if os.name == "nt":
+                process.kill()
+            else:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            process.wait()
+
+
+class JobContext:
+    def __init__(self, data_dir: Path, job_id: str, asset_lookup: Callable,
+                 cancel_check: Callable[[], bool], progress_callback: Callable):
+        self.data_dir = Path(data_dir)
+        self.job_id = job_id
+        self._asset_lookup = asset_lookup
+        self._cancel_check = cancel_check
+        self._progress_callback = progress_callback
+        self._value = 0.0
+        self._stage = "prepare"
+        (self.data_dir / "cache").mkdir(parents=True, exist_ok=True)
+
+    def asset(self, ident: str) -> dict:
+        value = self._asset_lookup(ident)
+        if not value:
+            raise ValueError(f"Материал {ident} не найден в медиатеке.")
+        path = Path(value["path"])
+        if not path.is_file():
+            raise ValueError(f"Файл материала «{value.get('name', ident)}» недоступен.")
+        return value
+
+    def check_cancel(self) -> None:
+        if self._cancel_check():
+            raise Cancelled("Создание видео отменено. Сохранённые материалы доступны для продолжения.")
+
+    def progress(self, value: float, stage: str, message: str = "") -> None:
+        self.check_cancel()
+        self._value = max(0.0, min(1.0, float(value)))
+        self._stage = stage
+        self._progress_callback(self._value, stage, redact(message))
+
+    def log(self, stage: str, message: str) -> None:
+        self._progress_callback(self._value, stage, redact(message))
+
+    def run(self, command: list[str], *, timeout: float | None = None,
+            cwd: Path | None = None, capture_output: bool = True) -> subprocess.CompletedProcess:
+        self.check_cancel()
+        cmd = [str(arg) for arg in command]
+        started = time.monotonic()
+        is_encoder = Path(cmd[0]).name.lower().startswith("ffmpeg")
+        with tempfile.TemporaryDirectory(prefix="process-", dir=self.data_dir / "cache") as temp:
+            directory = Path(temp)
+            progress_path = directory / "ffmpeg-progress.txt"
+            if is_encoder and "-progress" not in cmd:
+                cmd = [cmd[0], "-progress", str(progress_path), "-nostats", *cmd[1:]]
+            with (directory / "stdout").open("w+b") as out, (directory / "stderr").open("w+b") as err:
+                process = subprocess.Popen(
+                    cmd, stdin=subprocess.DEVNULL, stdout=out, stderr=err, cwd=cwd,
+                    start_new_session=os.name != "nt",
+                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                )
+                last_progress = 0.0
+                try:
+                    while process.poll() is None:
+                        self.check_cancel()
+                        elapsed = time.monotonic() - started
+                        if timeout is not None and elapsed > timeout:
+                            raise TimeoutError(f"Процесс превысил заданное время ожидания ({timeout:g} сек.).")
+                        if is_encoder and elapsed - last_progress > 1.0 and progress_path.exists():
+                            pairs = dict(line.split("=", 1) for line in progress_path.read_text(errors="replace").splitlines()[-24:] if "=" in line)
+                            if pairs.get("out_time"):
+                                self.log(self._stage, f"FFmpeg · {pairs['out_time']} · кадр {pairs.get('frame', '?')} · {pairs.get('speed', '?')}")
+                            last_progress = elapsed
+                        time.sleep(0.1)
+                except BaseException:
+                    stop_process(process)
+                    raise
+                out.seek(0)
+                err.seek(0)
+                stdout = out.read() if capture_output else b""
+                stderr = err.read() if capture_output or process.returncode else b""
+                if process.returncode:
+                    detail = redact(stderr.decode("utf-8", errors="replace")[-8000:])
+                    raise RuntimeError(f"{Path(cmd[0]).name}: код {process.returncode}. {detail}")
+                return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)

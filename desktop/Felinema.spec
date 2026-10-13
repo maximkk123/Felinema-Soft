@@ -1,0 +1,49 @@
+# Build using python -m desktop.build; never cross-build a Windows executable.
+from pathlib import Path
+import importlib.util
+import os
+import sys
+from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules
+
+root = Path(SPECPATH).parent
+binaries = []
+datas = [(str(root / 'frontend' / 'dist'), 'frontend/dist'),
+         (str(root / 'assets'), 'assets'),
+         (str(root / 'desktop' / 'felinema.png'), 'desktop'),
+         (str(root / 'desktop' / 'felinema.ico'), 'desktop')]
+hiddenimports = ['studio.api', 'studio.worker', 'uvicorn.logging', 'uvicorn.loops.auto',
+                 'uvicorn.protocols.http.auto', 'uvicorn.protocols.websockets.auto',
+                 'uvicorn.lifespan.on', 'keyring.backends.Windows', 'keyring.backends.macOS',
+                 'keyring.backends.SecretService']
+hiddenimports += collect_submodules('studio') + collect_submodules('autotube')
+for package in ['webview', 'certifi', 'tzdata', 'googleapiclient']:
+    if importlib.util.find_spec(package):
+        data, binary, imports = collect_all(package)
+        datas += data
+        binaries += binary
+        hiddenimports += imports
+# Optional ASR is included only when explicitly installed for this build.
+for package in ['faster_whisper', 'ctranslate2', 'tokenizers', 'onnxruntime']:
+    if importlib.util.find_spec(package):
+        data, binary, imports = collect_all(package)
+        datas += data
+        binaries += binary
+        hiddenimports += imports
+ffmpeg_dir = Path(os.environ['FELINEMA_BUILD_FFMPEG'])
+for name in ['ffmpeg', 'ffprobe']:
+    binaries.append((str(ffmpeg_dir / (name + ('.exe' if sys.platform == 'win32' else ''))), 'desktop/bin'))
+for dll in ffmpeg_dir.glob('*.dll'):
+    binaries.append((str(dll), 'desktop/bin'))
+if sys.platform.startswith('linux'):
+    hiddenimports += ['webview.platforms.qt', 'PySide6.QtWebEngineCore', 'PySide6.QtWebEngineWidgets']
+else:
+    hiddenimports += ['webview.platforms.edgechromium'] if sys.platform == 'win32' else ['webview.platforms.cocoa']
+a = Analysis([str(root / 'desktop' / 'launcher.py')], pathex=[str(root)], binaries=binaries,
+             datas=datas, hiddenimports=hiddenimports,
+             excludes=['PyQt5', 'PyQt6', 'PySide2'], noarchive=False)
+pyz = PYZ(a.pure)
+exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name='Felinema', debug=False,
+          bootloader_ignore_signals=False, strip=False, upx=False, console=False,
+          icon=str(root / 'desktop' / 'felinema.ico'),
+          version=str(root / 'desktop' / 'version_info.txt') if sys.platform == 'win32' else None)
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name='Felinema')

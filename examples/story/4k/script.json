@@ -1,0 +1,38 @@
+{
+  "original_script": "Вечером кот Феликс вышел из уютного дома. Над морем тихо мерцал старый маяк. Феликс увидел огонёк и нашёл дорогу домой. У камина его уже ждали друзья.",
+  "narration_script": "Вечером кот Феликс вышел из уютного дома. Над морем тихо мерцал старый маяк. Феликс увидел огонёк и нашёл дорогу домой. У камина его уже ждали друзья.",
+  "adapted_from_user_script": false,
+  "input_mode": "script",
+  "scenes": [
+    {
+      "id": "scene-001",
+      "narration": "Вечером кот Феликс вышел из уютного дома.",
+      "heading": "Сцена 1",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Вечером кот Феликс вышел из уютного дома.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions."
+    },
+    {
+      "id": "scene-002",
+      "narration": "Над морем тихо мерцал старый маяк.",
+      "heading": "Сцена 2",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Над морем тихо мерцал старый маяк.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions."
+    },
+    {
+      "id": "scene-003",
+      "narration": "Феликс увидел огонёк и нашёл дорогу домой.",
+      "heading": "Сцена 3",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Феликс увидел огонёк и нашёл дорогу домой.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions."
+    },
+    {
+      "id": "scene-004",
+      "narration": "У камина его уже ждали друзья.",
+      "heading": "Сцена 4",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. У камина его уже ждали друзья.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions."
+    }
+  ],
+  "consistency_method": "shared_character_and_style_prompt",
+  "character_identity_guaranteed": false
+}

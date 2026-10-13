@@ -1,0 +1,267 @@
+"""Manual publishing for verified editor outputs. No paid generation by default.
+
+This intentionally uses an independent account/queue namespace from AutoTube.
+Google tokens live in the OS keyring. Explicit confirmation is required for each
+manual upload; an interrupted upload is never duplicated by clicking again.
+"""
+from __future__ import annotations
+from contextlib import contextmanager
+from datetime import datetime,timezone
+import json
+from pathlib import Path
+import sqlite3
+import threading
+import uuid
+from typing import Literal
+
+from fastapi import APIRouter,Body,HTTPException,Request
+from fastapi.responses import HTMLResponse
+from pydantic import BaseModel,ConfigDict,Field,field_validator
+
+from autotube.metadata import prepare_metadata,clean_tags,tag_cost
+from autotube.publisher import YouTubePublisher,SecureStore,PublicationBlocked,UploadUncertain
+from .paths import contained_file
+from .media import probe,verify_video
+from .runtime import atomic_json,redact
+
+
+def timestamp(): return datetime.now(timezone.utc).isoformat()
+
+
+class UploadRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',allow_inf_nan=False)
+    account_id:str=Field(min_length=1,max_length=100)
+    job_id:str=Field(min_length=1,max_length=100)
+    output_index:int=Field(default=0,ge=0,le=100)
+    title:str=Field(min_length=1,max_length=100)
+    description:str=Field(default='',max_length=5000)
+    tags:list[str]=Field(default_factory=list,max_length=20)
+    privacy:Literal['private','unlisted','public']='private'
+    made_for_kids:bool=Field(default=False,strict=True)
+    contains_synthetic_media:bool=Field(default=True,strict=True)
+    thumbnail_asset_id:str|None=None
+    confirm:bool=Field(default=False,strict=True)
+
+    @field_validator('description')
+    @classmethod
+    def byte_limit(cls,value):
+        if len(value.encode('utf-8'))>5000: raise ValueError('YouTube description exceeds 5000 UTF-8 bytes')
+        return value
+
+    @field_validator('tags')
+    @classmethod
+    def tags_limit(cls,value):
+        if tag_cost(value)>500: raise ValueError('YouTube tags exceed the 500-character accounting limit')
+        return clean_tags(value,20)
+
+
+class PublishingService:
+    def __init__(self,directory:Path,store,*,publisher=None):
+        self.directory=Path(directory); self.store=store
+        self.root=self.directory/'youtube'; self.root.mkdir(parents=True,exist_ok=True)
+        self.database=self.root/'accounts.sqlite3'
+        self.publisher=publisher or YouTubePublisher(secrets_store=SecureStore('felinema.youtube'))
+        self._lock=threading.RLock(); self._threads=[]
+        with self.db() as db:
+            db.executescript('''CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY,name TEXT NOT NULL,youtube_channel_id TEXT NOT NULL DEFAULT '',status TEXT NOT NULL,created TEXT NOT NULL,error TEXT);
+                CREATE TABLE IF NOT EXISTS uploads(id TEXT PRIMARY KEY,account_id TEXT NOT NULL,job_id TEXT NOT NULL,output_index INTEGER NOT NULL,status TEXT NOT NULL,video_id TEXT,error TEXT,request TEXT NOT NULL,created TEXT NOT NULL,updated TEXT NOT NULL,UNIQUE(account_id,job_id,output_index));''')
+            db.execute("UPDATE uploads SET status='unknown',error='The application stopped during upload. Check YouTube Studio before sending this output again.',updated=? WHERE status IN ('queued','running')",(timestamp(),))
+            db.execute("UPDATE accounts SET status='disconnected',error='OAuth connection was interrupted; connect again.' WHERE status='connecting'")
+
+    @contextmanager
+    def db(self):
+        db=sqlite3.connect(self.database,timeout=30); db.row_factory=sqlite3.Row; db.execute('PRAGMA journal_mode=WAL')
+        try: yield db; db.commit()
+        except Exception: db.rollback(); raise
+        finally: db.close()
+
+    def account(self,ident):
+        with self.db() as db: row=db.execute('SELECT * FROM accounts WHERE id=?',(ident,)).fetchone()
+        if not row: raise ValueError('YouTube account was not found')
+        return dict(row)
+
+    def accounts(self):
+        with self.db() as db: values=[dict(row) for row in db.execute('SELECT * FROM accounts ORDER BY created')]
+        return [dict(value,connected=value['status']=='connected' and self.publisher.connected(value['id'])) for value in values]
+
+    def connect(self,body:dict,callback_url:str):
+        ident=body.get('account_id') or uuid.uuid4().hex
+        if body.get('account_id'): self.account(ident)
+        with self.db() as db:
+            if not body.get('account_id') and db.execute('SELECT count(*) FROM accounts').fetchone()[0]>=10: raise ValueError('At most ten YouTube accounts can be connected')
+        client=body.get('client_json')
+        if isinstance(client,str): client=json.loads(client)
+        if not client:
+            from .providers import get_key
+            client_id=get_key('youtube_client_id'); secret=get_key('youtube_client_secret')
+            if not client_id or not secret: raise ValueError('Upload a Google Desktop OAuth client JSON or configure YouTube Client ID and Client Secret in Settings')
+            client={'installed':{'client_id':client_id,'client_secret':secret,'auth_uri':'https://accounts.google.com/o/oauth2/auth','token_uri':'https://oauth2.googleapis.com/token'}}
+        self.publisher.save_oauth_client(ident,client)
+        channel=body.get('youtube_channel_id','')
+        if channel:
+            from autotube.config import Channel
+            Channel(youtube_channel_id=channel)
+        result=self.publisher.begin_connect(ident,channel,callback_url,allow_any_channel=True)
+        with self.db() as db:
+            db.execute('INSERT INTO accounts VALUES(?,?,?,?,?,NULL) ON CONFLICT(id) DO UPDATE SET status=excluded.status,error=NULL',(ident,str(body.get('name') or 'YouTube')[:100],channel,'connecting',timestamp()))
+        return {'id':ident,'account_id':ident,'status':'pending',**result}
+
+    def callback(self,state,code):
+        pending=self.publisher.pending.get(state)
+        ident=pending.get('channel') if pending else None
+        try: result=self.publisher.finish_connect(state,code)
+        except (ValueError,RuntimeError) as exc:
+            if ident:
+                with self.db() as db: db.execute("UPDATE accounts SET status='failed',error=? WHERE id=?",(redact(str(exc)),ident))
+            raise
+        with self.db() as db: db.execute("UPDATE accounts SET status='connected',youtube_channel_id=?,error=NULL WHERE id=?",(result['youtube_channel_id'],result['channel_id']))
+        return self.account(result['channel_id'])
+
+    def disconnect(self,ident):
+        self.account(ident)
+        with self.db() as db:
+            if db.execute("SELECT 1 FROM uploads WHERE account_id=? AND status IN ('queued','running') LIMIT 1",(ident,)).fetchone(): raise ValueError('Wait for the active upload before disconnecting this account')
+        self.publisher.secrets.delete('token:'+ident); self.publisher.secrets.delete('client:'+ident)
+        with self.db() as db: db.execute('DELETE FROM accounts WHERE id=?',(ident,))
+        return {'ok':True,'google_access_revoked':False,'detail':'Local credentials removed. Revoke Google access separately in your Google account if required.'}
+
+    def output(self,job_id,index=0):
+        job=self.store.job(job_id)
+        if job['kind'] not in {'export','automatic','autocut'} or job['status'] not in {'completed','partial'}: raise ValueError('Only a verified completed export can be published; plans and previews cannot be uploaded')
+        result=job.get('result') or {}; outputs=result.get('outputs') or ([{'filename':result['output']}] if result.get('output') else [])
+        if not 0<=index<len(outputs): raise ValueError('Select an existing successful output from this job')
+        name=outputs[index].get('filename')
+        if not name or Path(name).suffix.lower()!='.mp4': raise ValueError('Selected output is not an MP4')
+        path=contained_file(self.directory/'jobs'/job_id,name)
+        if not (path.parent/'verification.json').is_file(): raise ValueError('The selected output has no technical verification report')
+        report=json.loads((path.parent/'verification.json').read_text(encoding='utf-8'))
+        if report.get('decode_ok') is False or report.get('decodable') is False: raise ValueError('The selected video failed technical verification')
+        return job,path
+
+    def metadata(self,job_id,index=0):
+        job,path=self.output(job_id,index); measured=probe(path)
+        timeline_path=path.parent/'timeline.json'; timeline=json.loads(timeline_path.read_text()) if timeline_path.exists() else {}
+        scenes=[]
+        for scene in timeline.get('scenes',timeline.get('spans',[])):
+            start=scene.get('render_start',scene.get('out_in',scene.get('start',0)))
+            end=scene.get('render_end',scene.get('out_out',scene.get('end',measured['duration'])))
+            text=scene.get('narration') or scene.get('text')
+            if not text:
+                text=' '.join(cue['text'] for cue in timeline.get('cues',[]) if cue.get('start',0)>=start and cue.get('end',0)<=end)
+            label=scene.get('heading') or text
+            if not label and scene.get('asset_id'):
+                try: label=self.store.asset(scene['asset_id'])['name']
+                except LookupError: label='Сцена'
+            scenes.append({'start':start,'end':end,'narration':text or '', 'heading':label or 'Сцена'})
+        config=job.get('config',{}); publishing=config.get('publishing',{})
+        metadata=prepare_metadata(scene_timings=scenes,duration=measured['duration'],kind='short' if measured['height']>measured['width'] and measured['duration']<=180 else 'long',title=publishing.get('title') or config.get('title') or config.get('name','Felinema'),description=publishing.get('description',''),tags=publishing.get('tags',[]),language=config.get('language','ru'))
+        metadata.update({'job_id':job_id,'output_index':index,'paid_api_calls':0,'method':'local measured timeline','duration':measured['duration']})
+        return metadata
+
+    def uploads(self):
+        with self.db() as db: rows=[dict(row) for row in db.execute('SELECT id,account_id,job_id,output_index,status,video_id,error,created,updated FROM uploads ORDER BY created DESC LIMIT 200')]
+        return rows
+
+    def upload_record(self,ident):
+        with self.db() as db: row=db.execute('SELECT * FROM uploads WHERE id=?',(ident,)).fetchone()
+        if not row: raise ValueError('Upload was not found')
+        value=dict(row); value.pop('request',None)
+        return value
+
+    def submit(self,request:UploadRequest,*,background=True):
+        if not request.confirm: raise ValueError('Confirm sending this video to the selected YouTube account')
+        account=self.account(request.account_id)
+        if account['status']!='connected' or not self.publisher.connected(account['id']): raise ValueError('Connect this YouTube account before sending a video')
+        job,path=self.output(request.job_id,request.output_index)
+        thumbnail=None
+        if request.thumbnail_asset_id:
+            asset=self.store.asset(request.thumbnail_asset_id)
+            if asset['metadata'].get('type')!='image' and asset['category']!='image': raise ValueError('The thumbnail must be an imported image asset')
+            thumbnail=str(asset['path'])
+        ident=uuid.uuid4().hex
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            existing=db.execute('SELECT * FROM uploads WHERE account_id=? AND job_id=? AND output_index=?',(request.account_id,request.job_id,request.output_index)).fetchone()
+            if existing:
+                if existing['status'] in {'unknown','upload_uncertain'}: raise ValueError('Check this upload in YouTube Studio; its unknown outcome cannot create a second video')
+                return {key:value for key,value in dict(existing).items() if key!='request'}
+            db.execute('INSERT INTO uploads VALUES(?,?,?,?,?,NULL,NULL,?,?,?)',(ident,request.account_id,request.job_id,request.output_index,'queued',request.model_dump_json(),timestamp(),timestamp()))
+        if background:
+            thread=threading.Thread(target=self._run,args=(ident,request,account,path,thumbnail),daemon=True,name='youtube-'+ident[:8]); self._threads.append(thread); thread.start()
+        else: self._run(ident,request,account,path,thumbnail)
+        return self.upload_record(ident)
+
+    def _update(self,ident,status,error=None,video_id=None):
+        with self.db() as db: db.execute('UPDATE uploads SET status=?,error=?,video_id=COALESCE(?,video_id),updated=? WHERE id=?',(status,redact(str(error))[:2000] if error else None,video_id,timestamp(),ident))
+
+    def _run(self,ident,request,account,path,thumbnail):
+        from autotube.publisher import API
+        with self._lock:
+            try:
+                self._update(ident,'running')
+                # Verify again immediately before the first byte may leave this machine.
+                measured=verify_video(path)
+                metadata={'title':request.title,'description':request.description,'tags':request.tags,'language':'ru'}
+                journal=self.root/'uploads'/ident/'upload_state.json'
+                result=self.publisher.upload(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video=path,metadata=metadata,journal=journal,publishing_enabled=request.confirm,made_for_kids=request.made_for_kids,contains_synthetic_media=request.contains_synthetic_media)
+                video_id=result['video_id']; self._update(ident,'uploaded_private',video_id=video_id)
+                if request.privacy!='private':
+                    token=self.publisher._token(account['id'],account['youtube_channel_id'])
+                    # The upload has a confirmed video_id: privacy failure never repeats MP4 upload.
+                    response=self.publisher.client.put(API+'/videos',params={'part':'status'},headers={'Authorization':'Bearer '+token},json={'id':video_id,'status':{'privacyStatus':request.privacy,'selfDeclaredMadeForKids':request.made_for_kids,'containsSyntheticMedia':request.contains_synthetic_media}})
+                    if response.status_code!=200:
+                        self._update(ident,'privacy_failed',f'Video uploaded privately; setting privacy failed (HTTP {response.status_code})',video_id); return
+                if thumbnail:
+                    result=self.publisher.upload_thumbnail(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video_id=video_id,thumbnail=Path(thumbnail),journal=journal,kind='short' if measured.get('height',0)>measured.get('width',0) and measured.get('duration',0)<=180 else 'long')
+                    if result.get('thumbnail_status')=='failed':
+                        self._update(ident,'thumbnail_failed','Video uploaded; thumbnail failed. The MP4 will not be uploaded again.',video_id); return
+                self._update(ident,'published' if request.privacy=='public' else 'uploaded_'+request.privacy,video_id=video_id)
+            except UploadUncertain as exc: self._update(ident,'upload_uncertain',str(exc))
+            except Exception as exc: self._update(ident,'failed',str(exc))
+
+
+def create_router(directory:Path,store):
+    router=APIRouter(tags=['Publishing'])
+    service=PublishingService(directory,store); router.service=service
+
+    def failure(exc,code=422): return HTTPException(code,redact(str(exc)))
+
+    @router.post('/api/publishing/generate')
+    def generate(body:dict=Body(...)):
+        try: return service.metadata(body['job_id'],int(body.get('output_index',0)))
+        except (KeyError,ValueError,LookupError,RuntimeError) as exc: raise failure(exc) from None
+
+    @router.get('/api/youtube/accounts')
+    def accounts(): return service.accounts()
+
+    @router.post('/api/youtube/connect')
+    def connect(request:Request,body:dict=Body(default={})):
+        try: return service.connect(body,str(request.base_url).rstrip('/')+'/api/youtube/oauth/callback')
+        except (KeyError,ValueError,LookupError,RuntimeError) as exc: raise failure(exc) from None
+
+    @router.get('/api/youtube/connect/{ident}')
+    def connect_status(ident:str):
+        try: return service.account(ident)
+        except ValueError as exc: raise failure(exc,404) from None
+
+    @router.get('/api/youtube/oauth/callback')
+    def callback(state:str='',code:str=''):
+        try:
+            service.callback(state,code)
+            return HTMLResponse('<!doctype html><meta charset="utf-8"><title>Felinema</title><h1>YouTube подключён</h1><p>Вернитесь в Felinema. Отправка видео требует отдельного подтверждения.</p>')
+        except (ValueError,RuntimeError) as exc: raise failure(exc) from None
+
+    @router.delete('/api/youtube/accounts/{ident}')
+    def disconnect(ident:str):
+        try: return service.disconnect(ident)
+        except (ValueError,RuntimeError) as exc: raise failure(exc) from None
+
+    @router.get('/api/youtube/uploads')
+    def uploads(): return service.uploads()
+
+    @router.post('/api/youtube/uploads')
+    def upload(body:UploadRequest):
+        try: return service.submit(body)
+        except (ValueError,LookupError,RuntimeError) as exc: raise failure(exc) from None
+
+    return router

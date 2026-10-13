@@ -1,0 +1,66 @@
+"""Explicit role dispatch. Disabled profiles inherit the shared configuration."""
+from __future__ import annotations
+import json
+import os
+from pathlib import Path
+from .config import ROLES, AutoTubeConfig, effective_llm_config
+
+SECRET_NAMES=('llm','tavily','elevenlabs','pexels','fal',*ROLES)
+
+
+def secret_present(name):
+    from studio.providers import get_key,PROVIDERS
+    provider='fal' if name=='fal' else 'autotube_'+name
+    if provider in PROVIDERS: return bool(get_key(provider))
+    return bool(os.environ.get(f'FELINEMA_AUTOTUBE_{name.upper()}_KEY') or _read_secret(name))
+
+
+def _read_secret(name):
+    from studio.providers import _secure_keyring
+    backend=_secure_keyring()
+    if not backend: return None
+    return backend.get_password('felinema/autotube_'+name,'key')
+
+
+def save_secrets(values):
+    from studio.providers import _secure_keyring,set_key,PROVIDERS
+    if set(values)-set(SECRET_NAMES): raise ValueError('Unknown AutoTube secret name')
+    backend=_secure_keyring()
+    for name,value in values.items():
+        if not isinstance(value,str) or len(value)>16384 or '\x00' in value: raise ValueError('Invalid secret')
+        if not value.strip(): continue
+        if not backend: raise ValueError('Secure OS keyring is unavailable. Use the named environment variables; secrets were not saved in files.')
+        provider='fal' if name=='fal' else 'autotube_'+name
+        if provider in PROVIDERS: set_key(provider,value)
+        else: backend.set_password('felinema/autotube_'+name,'key',value.strip())
+
+
+def role_reservation(config,role,data_dir):
+    effective=effective_llm_config(config,role)
+    amount=effective.reservation_usd_per_call
+    if effective.provider=='fal' and effective.model:
+        from studio.cloud import pricing_model,UnverifiedPricing
+        model=pricing_model(data_dir,effective.model)
+        if not model['pricing_verified']: raise UnverifiedPricing('Review the current tariff before a paid '+role+' role call')
+        amount=max(amount,float(model['price']['usd'])*1.15)
+    return amount
+
+
+class RoleRunner:
+    def __init__(self,data_dir:Path,config:AutoTubeConfig,job_id:str,*,budget_usd=None):
+        self.data_dir=Path(data_dir); self.config=config; self.job_id=job_id; self.budget_usd=budget_usd if budget_usd is not None else config.budget.monthly_limit_usd
+
+    def run(self,role:str,prompt:str):
+        if role in {'researcher','quality'} and not self.config.editorial_review.enabled:
+            raise ValueError('Editorial review is disabled; no research or quality call may be made')
+        effective=effective_llm_config(self.config,role)
+        if not effective.model: raise ValueError('Choose an exact model ID for '+role)
+        from studio.cloud import ProviderClient
+        client=ProviderClient(self.data_dir,self.job_id,self.budget_usd,approved=self.config.budget.paid_operations_approved,monthly_limit_usd=self.config.budget.monthly_limit_usd)
+        try:
+            if effective.provider=='fal':
+                text=client.generate_text(prompt,effective.model,stage='autotube_'+role,max_output_tokens=effective.max_output_tokens,json_mode=effective.json_mode)
+            else:
+                text=client.generate_compatible_text(prompt,effective.model,base_url=effective.base_url,api_key_env=effective.api_key_env,reservation_usd_per_call=effective.reservation_usd_per_call,stage='autotube_'+role,max_output_tokens=effective.max_output_tokens,timeout_seconds=effective.timeout_seconds,json_mode=effective.json_mode)
+            return json.loads(text) if effective.json_mode else text
+        finally: client.close()

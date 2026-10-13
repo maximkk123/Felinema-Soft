@@ -1,0 +1,70 @@
+{
+  "engine": "story-0.7.0-3",
+  "scenes": [
+    {
+      "scene_id": "scene-001",
+      "shot": 0,
+      "image_key": "7bb8ce2579fde5a3a99d4dd49f6dc27350945288cddea2a61ac570afbe91600a",
+      "motion_key": "b404b82c00861faab135bc7f611d633422bb98c2aabc769a7d8cdd30808ea516",
+      "seed": 42,
+      "actual_provider": {
+        "provider": "local_procedural_demo",
+        "model": "pillow-cloud-and-light-v1",
+        "ai_generated": false,
+        "motion": "independently moving clouds and glowing objects",
+        "native_width": 854,
+        "native_height": 480
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-002",
+      "shot": 0,
+      "image_key": "c3c4b0aae56d27b96e6aa7646c24a870aa8c1c60c6b9474b72354760dd7ae0d3",
+      "motion_key": "ed9a5b8eb516007d7e23013216150b44315827f76167bafcb332739a5aa47c5d",
+      "seed": 1042,
+      "actual_provider": {
+        "provider": "local_procedural_demo",
+        "model": "pillow-cloud-and-light-v1",
+        "ai_generated": false,
+        "motion": "independently moving clouds and glowing objects",
+        "native_width": 854,
+        "native_height": 480
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-003",
+      "shot": 0,
+      "image_key": "daae0dcf7abbcf52be88c8ca24286cf06d3bf3e014b80be0b06dd4a4c2f1dd26",
+      "motion_key": "d01f8d9d6bb9f927a323ecfdc4ac9048d2ed1b0ab4b5860e74efad5c77f62f05",
+      "seed": 2042,
+      "actual_provider": {
+        "provider": "local_procedural_demo",
+        "model": "pillow-cloud-and-light-v1",
+        "ai_generated": false,
+        "motion": "independently moving clouds and glowing objects",
+        "native_width": 854,
+        "native_height": 480
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-004",
+      "shot": 0,
+      "image_key": "cc0d3f62997653ab0d3603f9b458fa1038be4722dbd5b7e8b3d8a4dd454f8399",
+      "motion_key": "98b95b4276733a0048f63329e9c5d07e753c2ead546d586c27a46a3a7f53a397",
+      "seed": 3042,
+      "actual_provider": {
+        "provider": "local_procedural_demo",
+        "model": "pillow-cloud-and-light-v1",
+        "ai_generated": false,
+        "motion": "independently moving clouds and glowing objects",
+        "native_width": 854,
+        "native_height": 480
+      },
+      "cached": true
+    }
+  ],
+  "paid_calls": false
+}

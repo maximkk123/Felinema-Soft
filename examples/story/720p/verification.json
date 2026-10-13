@@ -1,0 +1,20 @@
+{
+  "type": "video",
+  "duration": 9.208333,
+  "width": 1280,
+  "height": 720,
+  "has_audio": true,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": "24/1",
+  "color_transfer": null,
+  "color_primaries": null,
+  "color_space": null,
+  "sample_rate": 48000,
+  "bytes": 464931,
+  "decoded": true,
+  "verified": true,
+  "caption_words_match": true,
+  "caption_timing": "measured_phrase_audio",
+  "windows_tested": false
+}

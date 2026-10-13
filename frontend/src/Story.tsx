@@ -1,0 +1,709 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Film,
+  Layers3,
+  Sparkles,
+  WandSparkles,
+} from "lucide-react";
+import { api, post, dimensions } from "./api";
+import type { Asset, Config, Job } from "./api";
+import { Empty } from "./StudioIdentity";
+import {
+  Field,
+  NumberField,
+  OutputSettings,
+  Section,
+  Select,
+  Toggle,
+} from "./StudioTools";
+import { VideoPreview } from "./VideoPreview";
+export interface StoryProps {
+  config: Config;
+  onChange: (patch: Config) => void;
+  onJob: (job: Job) => void;
+  onError: (message: string) => void;
+  job?: Job;
+  assets: Asset[];
+  nested?: boolean;
+}
+export function Story({
+  config: c,
+  onChange: change,
+  onJob,
+  onError,
+  job,
+  assets,
+  nested = false,
+}: StoryProps) {
+  const [catalog, setCatalog] = useState<Config[]>([]);
+  useEffect(() => {
+    let alive = true;
+    api<Config[]>("/provider-capabilities")
+      .then((value) => {
+        if (alive)
+          setCatalog(
+            value.filter(
+              (model) => model.role === "image" && !model.id.endsWith("/edit"),
+            ),
+          );
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const [estimate, setEstimate] = useState<Config | null>(null);
+  const [estimating, setEstimating] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [mobile, setMobile] = useState("script");
+  const revision = useRef(0);
+  useEffect(() => {
+    const token = ++revision.current;
+    setEstimate(null);
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      setEstimating(true);
+      api("/story/estimate", {
+        method: "POST",
+        body: JSON.stringify(c),
+        signal: controller.signal,
+      })
+        .then((value) => {
+          if (token === revision.current) setEstimate(value);
+        })
+        .catch((error) => {
+          if (error.name !== "AbortError" && token === revision.current)
+            setEstimate({ error: error.message });
+        })
+        .finally(() => {
+          if (token === revision.current) setEstimating(false);
+        });
+    }, 450);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [c]);
+  const run = async () => {
+    setBusy(true);
+    try {
+      const job = await post<Job>(
+        nested ? "/autotube/story/start" : "/story/run",
+        nested ? { config: c } : c,
+      );
+      onJob(job);
+    } catch (error) {
+      onError((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const demo = async () => {
+    setBusy(true);
+    try {
+      const value = await api("/story/demo");
+      change(value);
+    } catch (error) {
+      onError((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const words = (c.script_text || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const seconds = Math.round(words / 2.4);
+  const isDemo = c.animation_provider === "demo";
+  const isFree =
+    isDemo &&
+    c.image_provider !== "fal" &&
+    c.tts_provider === "local" &&
+    c.input_mode === "script" &&
+    !c.adapt_script;
+  const aspect = (
+    { landscape: "16:9", portrait: "9:16", square: "1:1" } as Record<
+      string,
+      string
+    >
+  )[c.orientation];
+  const [w, h] = dimensions(c.output_resolution, aspect);
+  return (
+    <div className={`story-workspace ${nested ? "nested" : ""}`}>
+      <div className="modebar">
+        <div>
+          <span className="eyebrow">
+            {nested ? "AUTOTUBE / ПРОИЗВОДСТВО" : "STORY / ИСТОРИИ"}
+          </span>
+          <h1>
+            Из слов — в целый мир<span className="title-dot">.</span>
+          </h1>
+        </div>
+        <span className={`badge ${isDemo ? "sage" : "coral"}`}>
+          {isFree ? "● Локальное демо · $0 API" : "● Генеративная история"}
+        </span>
+      </div>
+      <div className="compact-tabs">
+        <button
+          onClick={() => setMobile("script")}
+          aria-pressed={mobile === "script"}
+        >
+          Сценарий
+        </button>
+        <button
+          onClick={() => setMobile("monitor")}
+          aria-pressed={mobile === "monitor"}
+        >
+          Монитор
+        </button>
+        <button
+          onClick={() => setMobile("settings")}
+          aria-pressed={mobile === "settings"}
+        >
+          Параметры
+        </button>
+      </div>
+      <div className="story-grid" data-panel={mobile}>
+        <section className="panel story-script" aria-label="Сценарий Story">
+          <div className="panel-heading">
+            <div>
+              <span className="step">01</span>
+              <h2>Начните с истории</h2>
+            </div>
+            <Sparkles size={17} />
+          </div>
+          <div className="panel-scroll">
+            <div className="segmented">
+              <button
+                aria-pressed={c.input_mode === "script"}
+                onClick={() => change({ input_mode: "script" })}
+              >
+                Мой сценарий
+              </button>
+              <button
+                aria-pressed={c.input_mode === "idea"}
+                onClick={() => change({ input_mode: "idea" })}
+              >
+                По идее
+              </button>
+            </div>
+            {c.input_mode === "script" ? (
+              <Field
+                label="Исходный сценарий"
+                hint={`${words} слов · около ${seconds} сек. речи до измерения голоса`}
+              >
+                <textarea
+                  className="story-text"
+                  value={c.script_text || ""}
+                  placeholder="У каждой истории есть начало. Напишите своё…"
+                  onChange={(e) => change({ script_text: e.target.value })}
+                />
+              </Field>
+            ) : (
+              <Field label="Идея истории">
+                <textarea
+                  className="story-text"
+                  value={c.idea || ""}
+                  placeholder="Герои, место действия и то, что меняет их жизнь…"
+                  onChange={(e) => change({ idea: e.target.value })}
+                />
+              </Field>
+            )}
+            <Toggle
+              label="Подогнать текст под длительность"
+              value={c.adapt_script}
+              onChange={(v) => change({ adapt_script: v })}
+              hint="Исходный текст сохраняется. Для адаптации нужен настроенный генератор."
+            />
+            <div className="fields-row">
+              <NumberField
+                label="Целевая длительность, сек."
+                value={c.target_duration_seconds}
+                min={1}
+                max={14400}
+                onChange={(v) => change({ target_duration_seconds: v })}
+              />
+              <Select
+                label="Длительность"
+                value={c.duration_mode}
+                options={[
+                  ["natural", "По озвучке"],
+                  ["exact", "Точная"],
+                ]}
+                onChange={(v) => change({ duration_mode: v })}
+              />
+            </div>
+            <Field label="Визуальный стиль">
+              <textarea
+                rows={2}
+                value={c.visual_style || ""}
+                onChange={(e) => change({ visual_style: e.target.value })}
+                placeholder="Кинематографичная анимация, мягкий свет…"
+              />
+            </Field>
+            <Field label="Персонажи и постоянные детали">
+              <textarea
+                rows={3}
+                value={c.characters || ""}
+                onChange={(e) => change({ characters: e.target.value })}
+                placeholder="Внешность, одежда, характер. Эти детали получит каждая сцена."
+              />
+            </Field>
+            <button
+              className="button subtle full"
+              onClick={demo}
+              disabled={busy}
+            >
+              <WandSparkles size={15} />
+              Загрузить бесплатный пример
+            </button>
+            <p className="microcopy">
+              Пример заменяет текст и настройки этой вкладки. Процедурные
+              иллюстрации, движение объектов и локальный голос — без AI API.
+            </p>
+          </div>
+        </section>
+        <section className="panel story-monitor">
+          <div className="panel-heading">
+            <div>
+              <span className="step">02</span>
+              <h2>История в кадре</h2>
+            </div>
+            <span className="microcopy">{aspect}</span>
+          </div>
+          <div className="panel-scroll monitor-scroll">
+            <VideoPreview
+              src={job?.result?.output_url}
+              mediaId={job?.id}
+              label={
+                job?.result?.output_url
+                  ? `Готовый MP4 · ${job.result.outputs?.[0]?.width ?? "?"} × ${job.result.outputs?.[0]?.height ?? "?"}`
+                  : "Предпросмотр появится после создания"
+              }
+            />
+            <div className="story-metrics">
+              <div>
+                <Layers3 size={17} />
+                <strong>{c.generation_count}</strong>
+                <span>визуальных сцен</span>
+              </div>
+              <div>
+                <Film size={17} />
+                <strong>
+                  {c.animation_mode === "loop"
+                    ? `${Math.round(c.generation_count * c.clip_seconds)} с`
+                    : "По озвучке"}
+                </strong>
+                <span>
+                  {isDemo ? "процедурного движения" : "новой анимации"}
+                </span>
+              </div>
+            </div>
+            <div className="notice">
+              <strong>
+                {isDemo
+                  ? "Бесплатная проверка конвейера"
+                  : "Генерация и экспорт — разные настройки"}
+              </strong>
+              <p>
+                {isDemo
+                  ? "Демо проверяет сценарий, локальную озвучку, субтитры и настоящий MP4. Это процедурная анимация, а не AI-оживление персонажей."
+                  : `Анимация ${c.animation_resolution} → экспорт ${w} × ${h}. При увеличении размера используется локальное масштабирование.`}
+              </p>
+            </div>
+            {job && (
+              <div className="job-inline">
+                <span className="eyebrow">{job.stage || job.status}</span>
+                <progress max={1} value={job.progress || 0} />
+                <p>
+                  {job.error ||
+                    job.events?.at(-1)?.message ||
+                    "Задание сохранено в очереди"}
+                </p>
+              </div>
+            )}
+            {job?.result?.files && (
+              <div className="artifact-links">
+                {job.result.files
+                  .filter((name: string) =>
+                    /\.(mp4|srt|ass|json|jpg)$/.test(name),
+                  )
+                  .slice(0, 9)
+                  .map((name: string) => (
+                    <a
+                      key={name}
+                      href={`/api/jobs/${job.id}/files/${encodeURIComponent(name)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {name}
+                      <ArrowUpRight size={12} />
+                    </a>
+                  ))}
+              </div>
+            )}
+          </div>
+        </section>
+        <aside className="panel story-settings">
+          <div className="panel-heading">
+            <div>
+              <span className="step">03</span>
+              <h2>Режиссура и качество</h2>
+            </div>
+          </div>
+          <div className="panel-scroll">
+            <Section title="Финальный экспорт">
+              <OutputSettings config={c} change={change} story />
+            </Section>
+            <Section title="Сцены и анимация">
+              <Select
+                label="Способ анимации"
+                value={c.animation_provider}
+                options={[
+                  ["demo", "Локальное процедурное демо"],
+                  ["fal", "fal.ai · AI image-to-video"],
+                  ["local", "LTX-Video · NVIDIA"],
+                ]}
+                onChange={(v) =>
+                  change({
+                    animation_provider: v,
+                    ...(v === "demo"
+                      ? {
+                          image_provider: "demo",
+                          tts_provider: "local",
+                          voice: c.language,
+                          paid_generation_approved: false,
+                        }
+                      : {
+                          image_provider: "fal",
+                          tts_provider: "fal",
+                          voice:
+                            c.language === "ru" ? "Dmitry (ru)" : "Craig (en)",
+                          animation_resolution: "480p",
+                          animation_model:
+                            v === "fal"
+                              ? "fal-ai/longcat-video/distilled/image-to-video/480p"
+                              : "Lightricks/LTX-Video-0.9.5",
+                        }),
+                  })
+                }
+              />
+              <div className="fields-row">
+                <NumberField
+                  label="Количество сцен"
+                  min={1}
+                  max={200}
+                  value={c.generation_count}
+                  onChange={(v) => change({ generation_count: Math.round(v) })}
+                />
+                <NumberField
+                  label="Клип, секунд"
+                  min={3}
+                  max={10}
+                  step={0.5}
+                  value={c.clip_seconds}
+                  onChange={(v) => change({ clip_seconds: v })}
+                />
+              </div>
+              <Select
+                label="Покрытие озвучки"
+                value={c.animation_mode}
+                options={[
+                  ["loop", "Повторять короткий клип"],
+                  ["continuous", "Новая анимация целиком"],
+                ]}
+                onChange={(v) => change({ animation_mode: v })}
+              />
+              <Select
+                label="Нативная анимация"
+                value={c.animation_resolution}
+                options={
+                  c.animation_provider === "local"
+                    ? ["480p"]
+                    : c.animation_provider === "fal"
+                      ? ["480p", "720p"]
+                      : ["480p", "720p", "1080p"]
+                }
+                onChange={(v) =>
+                  change({
+                    animation_resolution: v,
+                    ...(c.animation_provider === "fal"
+                      ? {
+                          animation_model: `fal-ai/longcat-video/distilled/image-to-video/${v}`,
+                        }
+                      : {}),
+                  })
+                }
+              />
+              <p className="microcopy">
+                {c.animation_mode === "loop"
+                  ? `При ${c.target_duration_seconds} сек. в среднем ${(c.target_duration_seconds / Math.max(c.generation_count, 1)).toFixed(1)} сек. на сцену. Короткий клип повторяется.`
+                  : "Непрерывная генерация покрывает всю речь и увеличивает стоимость."}
+              </p>
+              {c.animation_provider === "local" && (
+                <>
+                  <Field label="Python локального LTX">
+                    <input
+                      value={c.local_python || ""}
+                      onChange={(e) => change({ local_python: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="Каталог модели LTX">
+                    <input
+                      value={c.local_model_dir || ""}
+                      onChange={(e) =>
+                        change({ local_model_dir: e.target.value })
+                      }
+                    />
+                  </Field>
+                  <p className="microcopy">
+                    Нужны установленные веса и совместимая NVIDIA. Проверка не
+                    скачивает модель.
+                  </p>
+                </>
+              )}
+            </Section>
+            <Section title="Исходные изображения" open={false}>
+              <Select
+                label="Источник изображений"
+                value={c.image_provider}
+                options={[
+                  ["demo", "Процедурные иллюстрации"],
+                  ["fal", "fal.ai"],
+                  ["assets", "Мои изображения"],
+                ]}
+                onChange={(v) => change({ image_provider: v })}
+              />
+              {c.image_provider === "fal" && (
+                <>
+                  <Select
+                    label="Модель изображения"
+                    value={c.image_model}
+                    options={
+                      catalog.length
+                        ? catalog.map((model) => [model.id, model.name])
+                        : [[c.image_model, c.image_model]]
+                    }
+                    onChange={(v) => change({ image_model: v })}
+                  />
+                  {catalog
+                    .filter((model) => model.id === c.image_model)
+                    .map((model) => (
+                      <p key={model.id} className="microcopy">
+                        {model.pricing_verified
+                          ? "Тариф проверен"
+                          : "Актуальный тариф не подтверждён"}{" "}
+                        · ${model.price?.usd} / {model.price?.unit}.{" "}
+                        <a href={model.source} target="_blank" rel="noreferrer">
+                          Документация ↗
+                        </a>
+                      </p>
+                    ))}
+                </>
+              )}
+              <Select
+                label="Размер изображения"
+                value={c.image_size_mode}
+                options={[
+                  ["auto", "Автоматически"],
+                  ["preset", "Настроенный размер"],
+                  ["custom", "Свой размер"],
+                ]}
+                onChange={(v) => change({ image_size_mode: v })}
+              />
+              {c.image_size_mode !== "auto" && (
+                <div className="fields-row">
+                  <NumberField
+                    label="Ширина"
+                    value={c.image_width}
+                    min={256}
+                    max={4096}
+                    step={2}
+                    onChange={(v) => change({ image_width: v })}
+                  />
+                  <NumberField
+                    label="Высота"
+                    value={c.image_height}
+                    min={256}
+                    max={4096}
+                    step={2}
+                    onChange={(v) => change({ image_height: v })}
+                  />
+                </div>
+              )}
+              {c.image_provider === "assets" &&
+                assets
+                  .filter(
+                    (a) =>
+                      a.category === "image" || a.metadata.type === "image",
+                  )
+                  .map((a) => (
+                    <Toggle
+                      key={a.id}
+                      label={a.name}
+                      value={(c.image_asset_ids || []).includes(a.id)}
+                      onChange={(v) =>
+                        change({
+                          image_asset_ids: v
+                            ? [...(c.image_asset_ids || []), a.id]
+                            : c.image_asset_ids.filter(
+                                (id: string) => id !== a.id,
+                              ),
+                        })
+                      }
+                    />
+                  ))}
+            </Section>
+            <Section title="Озвучка и субтитры" open={false}>
+              <Select
+                label="Язык"
+                value={c.language}
+                options={[
+                  ["ru", "Русский"],
+                  ["en", "English"],
+                ]}
+                onChange={(v) =>
+                  change({
+                    language: v,
+                    voice:
+                      c.tts_provider === "local"
+                        ? v
+                        : v === "ru"
+                          ? "Dmitry (ru)"
+                          : "Craig (en)",
+                  })
+                }
+              />
+              <Select
+                label="Озвучка"
+                value={c.tts_provider}
+                options={[
+                  ["local", "Локальный голос · бесплатно"],
+                  ["fal", "fal.ai · Inworld"],
+                ]}
+                onChange={(v) =>
+                  change({
+                    tts_provider: v,
+                    voice:
+                      v === "local"
+                        ? c.language
+                        : c.language === "ru"
+                          ? "Dmitry (ru)"
+                          : "Craig (en)",
+                  })
+                }
+              />
+              <Field label="Голос">
+                <input
+                  value={c.voice || ""}
+                  onChange={(e) => change({ voice: e.target.value })}
+                />
+              </Field>
+              <Toggle
+                label="Субтитры из озвученного сценария"
+                value={c.subtitles}
+                onChange={(v) => change({ subtitles: v })}
+              />
+              <NumberField
+                label="Размер субтитров при 1080p"
+                min={20}
+                max={100}
+                value={c.subtitle_font_size}
+                onChange={(v) => change({ subtitle_font_size: v })}
+              />
+              <Toggle
+                label="Создать обложку из сцены"
+                value={c.thumbnail}
+                onChange={(v) => change({ thumbnail: v })}
+              />
+            </Section>
+            <Section title="Бюджет выпуска">
+              <NumberField
+                label="Лимит API, USD"
+                value={c.max_video_budget_usd}
+                min={0}
+                max={1000}
+                step={0.1}
+                onChange={(v) => change({ max_video_budget_usd: v })}
+              />
+              {estimating ? (
+                <p className="microcopy">Пересчитываем смету…</p>
+              ) : estimate?.error ? (
+                <p className="notice error">{estimate.error}</p>
+              ) : (
+                estimate && (
+                  <div className="estimate">
+                    <div>
+                      <span>Оценка с резервом</span>
+                      <strong>
+                        {estimate.total == null
+                          ? "Не определена"
+                          : `$${Number(estimate.total).toFixed(3)}`}
+                      </strong>
+                    </div>
+                    <small>
+                      Лимит ${c.max_video_budget_usd} ·{" "}
+                      {estimate.within_budget
+                        ? "в пределах сметы"
+                        : "запуск ограничен"}
+                    </small>
+                    {(estimate.warnings || []).map(
+                      (warning: string, i: number) => (
+                        <p key={i} className="microcopy">
+                          {warning}
+                        </p>
+                      ),
+                    )}
+                  </div>
+                )
+              )}
+              {!isFree && (
+                <Toggle
+                  label="Разрешить платную генерацию"
+                  value={c.paid_generation_approved}
+                  onChange={(v) => change({ paid_generation_approved: v })}
+                  hint="Только в пределах выбранного лимита. Подключите ключ в настройках."
+                />
+              )}
+            </Section>
+          </div>
+        </aside>
+      </div>
+      <div className="actionbar">
+        <div>
+          <span className="status-light" />
+          <strong>
+            {isFree ? "Без ключей и подписки" : "Story · полный конвейер"}
+          </strong>
+          <small>
+            {w} × {h} · {c.fps} fps ·{" "}
+            {isDemo
+              ? "локальная озвучка"
+              : `анимация ${c.animation_resolution}`}
+          </small>
+        </div>
+        <button
+          className="button primary"
+          onClick={run}
+          disabled={busy || (!isFree && !c.paid_generation_approved)}
+        >
+          <Sparkles size={16} />
+          {busy
+            ? "Добавляем в очередь…"
+            : isFree
+              ? "Создать Story бесплатно"
+              : "Создать Story"}
+          <ArrowUpRight size={16} />
+        </button>
+      </div>
+    </div>
+  );
+}
+export function StoryLoading() {
+  return (
+    <Empty title="Открываем Story…" state="waiting">
+      Загружаем настройки локальной студии.
+    </Empty>
+  );
+}

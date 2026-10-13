@@ -1,0 +1,80 @@
+{
+  "mode": "story",
+  "original_script": "Вечером кот Феликс вышел из уютного дома. Над морем тихо мерцал старый маяк. Феликс увидел огонёк и нашёл дорогу домой. У камина его уже ждали друзья.",
+  "narration_script": "Вечером кот Феликс вышел из уютного дома. Над морем тихо мерцал старый маяк. Феликс увидел огонёк и нашёл дорогу домой. У камина его уже ждали друзья.",
+  "scenes": [
+    {
+      "id": "scene-001",
+      "narration": "Вечером кот Феликс вышел из уютного дома.",
+      "heading": "Сцена 1",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Вечером кот Феликс вышел из уютного дома.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "start": 0.0,
+      "end": 2.618916666666667,
+      "duration": 2.618916666666667,
+      "render_start": 0.0,
+      "render_end": 2.625,
+      "image_cache_key": "7bb8ce2579fde5a3a99d4dd49f6dc27350945288cddea2a61ac570afbe91600a"
+    },
+    {
+      "id": "scene-002",
+      "narration": "Над морем тихо мерцал старый маяк.",
+      "heading": "Сцена 2",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Над морем тихо мерцал старый маяк.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "start": 2.618916666666667,
+      "end": 4.865875,
+      "duration": 2.246958333333333,
+      "render_start": 2.625,
+      "render_end": 4.875,
+      "image_cache_key": "c3c4b0aae56d27b96e6aa7646c24a870aa8c1c60c6b9474b72354760dd7ae0d3"
+    },
+    {
+      "id": "scene-003",
+      "narration": "Феликс увидел огонёк и нашёл дорогу домой.",
+      "heading": "Сцена 3",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Феликс увидел огонёк и нашёл дорогу домой.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "start": 4.865875,
+      "end": 7.2460625,
+      "duration": 2.3801875,
+      "render_start": 4.875,
+      "render_end": 7.25,
+      "image_cache_key": "daae0dcf7abbcf52be88c8ca24286cf06d3bf3e014b80be0b06dd4a4c2f1dd26"
+    },
+    {
+      "id": "scene-004",
+      "narration": "У камина его уже ждали друзья.",
+      "heading": "Сцена 4",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. У камина его уже ждали друзья.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "start": 7.2460625,
+      "end": 9.195416666666667,
+      "duration": 1.9493541666666667,
+      "render_start": 7.25,
+      "render_end": 9.208333333333334,
+      "image_cache_key": "cc0d3f62997653ab0d3603f9b458fa1038be4722dbd5b7e8b3d8a4dd454f8399"
+    }
+  ],
+  "target_duration_seconds": 12.0,
+  "measured_narration_seconds": 9.195416666666667,
+  "duration": 9.208333333333334,
+  "output": {
+    "width": 3840,
+    "height": 2160,
+    "fps": 24,
+    "codec": "h264",
+    "fit": "pad"
+  },
+  "native_animation_resolution": "480p",
+  "animation_provider": "demo",
+  "unique_animation_seconds": 12.0,
+  "coverage_mode": "loop",
+  "caption_timing": "measured_phrase_audio",
+  "is_ai_i2v": false,
+  "cache_hits": {
+    "audio": 4,
+    "images": 4,
+    "motion": 4
+  }
+}

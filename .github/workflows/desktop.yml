@@ -1,0 +1,94 @@
+name: Desktop checks and Windows packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --extra desktop --extra dev --extra vision
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Download and verify FFmpeg and ffprobe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $asset = 'ffmpeg-master-latest-win64-gpl.zip'
+          $base = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest'
+          Invoke-WebRequest "$base/$asset" -OutFile "$env:RUNNER_TEMP/$asset"
+          Invoke-WebRequest "$base/checksums.sha256" -OutFile "$env:RUNNER_TEMP/checksums.sha256"
+          $line = Get-Content "$env:RUNNER_TEMP/checksums.sha256" | Where-Object { $_ -match ("\s\*?" + [regex]::Escape($asset) + '$') }
+          if (@($line).Count -ne 1) { throw 'Unique upstream SHA-256 not found' }
+          $expected = ($line -split '\s+')[0].ToLower()
+          $actual = (Get-FileHash "$env:RUNNER_TEMP/$asset" -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne $expected) { throw 'FFmpeg checksum mismatch' }
+          Expand-Archive "$env:RUNNER_TEMP/$asset" "$env:RUNNER_TEMP/ffmpeg"
+          $binary = Get-ChildItem "$env:RUNNER_TEMP/ffmpeg" -Filter ffmpeg.exe -Recurse | Select-Object -First 1
+          if (-not $binary) { throw 'FFmpeg executable missing' }
+          $folder = $binary.Directory.FullName
+          if (-not (Test-Path (Join-Path $folder 'ffprobe.exe'))) { throw 'ffprobe missing' }
+          "FELINEMA_BUILD_FFMPEG=$folder" >> $env:GITHUB_ENV
+          "FELINEMA_FFMPEG=$folder\ffmpeg.exe" >> $env:GITHUB_ENV
+          "FELINEMA_FFPROBE=$folder\ffprobe.exe" >> $env:GITHUB_ENV
+          $folder >> $env:GITHUB_PATH
+          @("Binary: $base/$asset", "SHA256: $expected", 'Build recipes: https://github.com/BtbN/FFmpeg-Builds', 'FFmpeg source: https://git.ffmpeg.org/ffmpeg.git') | Set-Content "$folder/NOTICE-source.txt"
+      - name: Install verified local Russian voice for real Story tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = "$env:RUNNER_TEMP/espeak-ng-1.52.0.msi"
+          Invoke-WebRequest 'https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi' -OutFile $installer
+          $expected = '7f673c709ea5dd579d3b5ebb98688cc575328a6ab7438d2bc405b88cedaeafb9'
+          if ((Get-FileHash $installer -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'eSpeak NG checksum mismatch' }
+          $process = Start-Process msiexec.exe -ArgumentList @('/i',"`"$installer`"",'/qn','/norestart') -Wait -PassThru
+          if ($process.ExitCode -notin @(0,3010)) { throw "eSpeak NG installation failed: $($process.ExitCode)" }
+          $candidates = @("$env:ProgramFiles/eSpeak NG", "${env:ProgramFiles(x86)}/eSpeak NG")
+          $voice = $candidates | Where-Object { Test-Path $_ } | ForEach-Object { Get-ChildItem $_ -Filter espeak-ng.exe -Recurse } | Select-Object -First 1
+          if (-not $voice) { throw 'eSpeak NG executable was not installed' }
+          "FELINEMA_ESPEAK=$($voice.FullName)" >> $env:GITHUB_ENV
+      - name: Python checks
+        run: uv run --no-sync pytest -q
+      - name: Package Windows executable and installer
+        run: uv run --no-sync python -m desktop.build --skip-frontend --ffmpeg-dir "$env:FELINEMA_BUILD_FFMPEG" --installer
+      - name: Verify packaged API and worker startup
+        shell: pwsh
+        run: |
+          $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--headless-check','--data-dir',"$env:RUNNER_TEMP/felinema-smoke") -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Native startup failed: $($process.ExitCode)" }
+      - name: Native Windows GUI smoke
+        shell: pwsh
+        run: |
+          $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--smoke-test','--smoke-seconds','3','--data-dir',"$env:RUNNER_TEMP/felinema-gui") -PassThru
+          if (-not $process.WaitForExit(90000)) { $process.Kill(); throw 'Native GUI smoke timeout' }
+          if ($process.ExitCode -ne 0) { throw "Native GUI smoke failed: $($process.ExitCode)" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Felinema-0.7.0-Windows-x64
+          path: |
+            dist/*.zip
+            dist/*.exe
+            dist/*.sha256
+            ${{ runner.temp }}/felinema-smoke/logs
+            ${{ runner.temp }}/felinema-gui/logs
+          if-no-files-found: warn
