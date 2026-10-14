@@ -1,6 +1,5 @@
 """Real media regressions for Windows speech paths and opening overlay layout."""
 from pathlib import Path
-import os
 import wave
 
 from PIL import Image, ImageChops
@@ -11,6 +10,7 @@ from autotube.story import _local_speech, _story_hook_style, _voice_executable
 from studio.branding import BrandingConfig, render_brand_overlay
 from studio.models import Cue, Subtitles
 from studio.runtime import JobContext, ffmpeg
+from studio.paths import resource_root
 from studio.subtitles import write_subtitles
 
 
@@ -22,9 +22,10 @@ def render_hook(path, size, style):
     write_subtitles([Cue(start=0, end=4, text='Кому адресовано неотправленное письмо?')], style, path, *size)
     ctx = context(path)
     output = path / 'hook.png'
+    fonts = str(resource_root() / 'assets' / 'fonts').replace('\\', '/').replace(':', '\\:').replace("'", "\\'")
     # libass is the final video renderer too. Inspect at full pop-animation size.
     ctx.run([ffmpeg(), '-v', 'error', '-y', '-filter_threads', '1', '-f', 'lavfi',
-             '-i', f'color=black:s={size[0]}x{size[1]}:d=2:r=1', '-vf', 'ass=captions.ass',
+             '-i', f'color=black:s={size[0]}x{size[1]}:d=2:r=1', '-vf', f"ass=captions.ass:fontsdir='{fonts}'",
              '-ss', '1', '-frames:v', '1', '-threads', '1', str(output)], cwd=path)
     return Image.open(output).convert('L').point(lambda v: 255 if v > 25 else 0)
 
@@ -64,7 +65,10 @@ def test_actual_espeak_uses_short_names_in_deep_cache_and_absolute_executable(tm
     if not executable:
         pytest.skip('Installed eSpeak required for actual Windows path regression')
     # A configured relative executable must still work after switching cwd.
-    monkeypatch.setenv('FELINEMA_ESPEAK', os.path.relpath(executable))
+    # Windows CI may keep the repository and eSpeak on different drives.
+    # Resolve a relative executable from its own directory instead of relpath(C:, D:).
+    monkeypatch.chdir(Path(executable).parent)
+    monkeypatch.setenv('FELINEMA_ESPEAK', './' + Path(executable).name)
     assert Path(_voice_executable()).is_absolute()
     directory = tmp_path
     while len(str(directory / 'phrase-000.txt')) < 220:
