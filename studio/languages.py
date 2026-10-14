@@ -70,11 +70,13 @@ def local_voices():
     if not executable:
         return []
     try:
-        result=subprocess.run([executable,'--voices'],capture_output=True,text=True,timeout=10,check=True)
+        # eSpeak's catalogue is UTF-8 even when Windows' preferred encoding is
+        # cp1252. Explicit decoding prevents a reader-thread failure/None stdout.
+        result=subprocess.run([executable,'--voices'],capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=10,check=True)
     except (OSError,subprocess.SubprocessError):
         return []
     voices=[]
-    for line in result.stdout.splitlines()[1:]:
+    for line in (result.stdout or '').splitlines()[1:]:
         parts=line.split()
         if len(parts)<4:
             continue

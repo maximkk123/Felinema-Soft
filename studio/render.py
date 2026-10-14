@@ -563,7 +563,7 @@ def _render(config,output_dir,ctx,kind,plan=None):
                 info=probe(cached)
                 if info.get('width')!=width or info.get('height')!=height: raise ValueError('Stale cache')
                 cache_hits+=1
-                ctx._face_tracks+=json.loads(marker.read_text()).get('face_tracks',[])
+                ctx._face_tracks+=json.loads(marker.read_text(encoding='utf-8')).get('face_tracks',[])
             except Exception: cached.unlink(missing_ok=True);marker.unlink(missing_ok=True)
         if not cached.is_file() or not marker.is_file():
             stage_start=time.monotonic();face_count=len(ctx._face_tracks);partial=cache_dir/(key+'.partial.mp4')

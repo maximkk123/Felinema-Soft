@@ -39,7 +39,7 @@ def test_local_short_draft_gets_bounded_meaningful_rewrite(tmp_path):
     assert len(client.prompts) == 2
     assert "Previous draft:" in client.prompts[1]
     assert "without changing its events" in client.prompts[1]
-    reports = [json.loads(p.read_text()) for p in sorted(tmp_path.glob("*.json"))]
+    reports = [json.loads(p.read_text(encoding='utf-8')) for p in sorted(tmp_path.glob("*.json"))]
     assert [r["accepted"] for r in reports] == [False, True]
 
 
@@ -63,7 +63,7 @@ def test_repeated_paragraph_cannot_fill_generated_duration(tmp_path):
     client = TextClient([text] * 3)
     with pytest.raises(ValueError, match="не написала достаточный"):
         generate(StoryConfig(input_mode="idea", text_provider="local_model"), client, tmp_path)
-    assert json.loads((tmp_path / "part-001-attempt-03.json").read_text())["repeated_paragraph"]
+    assert json.loads((tmp_path / "part-001-attempt-03.json").read_text(encoding='utf-8'))["repeated_paragraph"]
 
 
 @pytest.mark.parametrize("settings", [{"input_mode": "idea"}, {"adapt_script": True}])

@@ -31,10 +31,10 @@ def test_shared_style_library_custom_version_and_favorites(tmp_path):
 
 def test_karaoke_never_invents_word_alignment(tmp_path):
     write_subtitles([Cue(start=0,end=3,text='Три настоящих слова')],Subtitles(preset='karaoke'),tmp_path,720,1280)
-    data=json.loads((tmp_path/'captions.json').read_text())
+    data=json.loads((tmp_path/'captions.json').read_text(encoding='utf-8'))
     assert data['word_timing_source']=='unavailable_phrase_fallback'
     assert any('timestamps' in w for w in data['warnings'])
-    assert r'\kf' not in (tmp_path/'captions.ass').read_text()
+    assert r'\kf' not in (tmp_path/'captions.ass').read_text(encoding='utf-8')
     with pytest.raises(ValueError,match='timestamps'):
         write_subtitles([Cue(start=0,end=3,text='Три слова')],Subtitles(preset='karaoke',word_timing_fallback='error'),tmp_path,720,1280)
 
@@ -43,7 +43,7 @@ def test_karaoke_never_invents_word_alignment(tmp_path):
 def test_real_multilingual_style_preview_uses_same_ass(tmp_path,language):
     path=render_style_preview(StyleStore(tmp_path).apply('typewriter'),tmp_path/language,ctx(tmp_path),language=language,animated=False)
     assert path.is_file() and path.stat().st_size>2000
-    metadata=json.loads((path.parent/'captions.json').read_text())
+    metadata=json.loads((path.parent/'captions.json').read_text(encoding='utf-8'))
     assert metadata['renderer']=='libass'
     assert metadata['cues']
     if language=='ar': assert any('связного письма' in w for w in metadata['warnings'])
@@ -99,6 +99,6 @@ def test_real_hook_branding_and_caption_timeline(tmp_path,duration_mode):
     assert result['plan']['hook']['selected']['text']=='Кот у маяка'
     assert (tmp_path/'output'/'brand-overlay.png').is_file()
     if duration_mode=='extend':
-        captions=json.loads((tmp_path/'output'/'captions.json').read_text())
+        captions=json.loads((tmp_path/'output'/'captions.json').read_text(encoding='utf-8'))
         assert captions['cues'][0]['text']=='Кот у маяка'
         assert result['plan']['scenes'][0]['start']==1

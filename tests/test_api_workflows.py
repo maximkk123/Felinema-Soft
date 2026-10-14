@@ -112,7 +112,7 @@ def test_enqueue_delete_race_never_runs_trashed_project(tmp_path):
 def test_containment_worker_ownership_and_cancellation(tmp_path):
     data = Store(tmp_path).directory
     outside = tmp_path.parent / (tmp_path.name + '-secret')
-    outside.write_text('private')
+    outside.write_text('private', encoding='utf-8')
     (data / 'assets/link').symlink_to(outside)
     for name in ('../outside', 'link', 'C:\\file', '/absolute'):
         with pytest.raises((ValueError, FileNotFoundError)):

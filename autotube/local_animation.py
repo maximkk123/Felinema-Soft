@@ -124,7 +124,7 @@ def _probe_worker(directory: Path, device: str = "auto") -> dict:
         indexes=list(folder.glob("*.safetensors.index.json"))
         if indexes:
             for index in indexes:
-                required.extend(folder/name for name in set(json.loads(index.read_text())["weight_map"].values()))
+                required.extend(folder/name for name in set(json.loads(index.read_text(encoding='utf-8'))["weight_map"].values()))
         elif not any(folder.glob("*.safetensors")):
             errors.append("Нет весов компонента "+component)
     absent=[str(path.relative_to(directory)) for path in required if not path.is_file()]
@@ -132,7 +132,7 @@ def _probe_worker(directory: Path, device: str = "auto") -> dict:
     sources=[]
     manifest=directory/"conversion-manifest.json"
     if manifest.is_file():
-        try: sources=sorted({item["source_repo"] for item in json.loads(manifest.read_text()) if isinstance(item,dict) and item.get("source_repo")})
+        try: sources=sorted({item["source_repo"] for item in json.loads(manifest.read_text(encoding='utf-8')) if isinstance(item,dict) and item.get("source_repo")})
         except (ValueError,TypeError): warnings.append("Не удалось прочитать provenance локальных весов.")
     variant="community_fp8_T5_dequantized_to_bf16" if "comfyanonymous/flux_text_encoders" in sources else "local_snapshot"
     return {"ready":not errors,"errors":errors,"warnings":warnings,"weight_sources":sources,"text_encoder_variant":variant,"gpu":gpu,"device":selected,"torch":torch.__version__,"model":LTX_ID,"revision":LTX_REVISION,"downloads_automatic":False,"weight_size_gb":round(sum(p.stat().st_size for p in directory.rglob("*.safetensors"))/1024**3,2),"disk_free_gb":round(shutil.disk_usage(directory).free/1024**3,1)}

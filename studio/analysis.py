@@ -51,7 +51,7 @@ def transcribe_asset(config, ctx, asset_id):
     cache=cache_dir/(hashlib.sha256(json.dumps(ident,sort_keys=True).encode()).hexdigest()+'.json')
     if cache.is_file():
         try:
-            result=[Cue.model_validate(c) for c in json.loads(cache.read_text())]
+            result=[Cue.model_validate(c) for c in json.loads(cache.read_text(encoding='utf-8'))]
             ctx.log('asr','Повторно использована проверенная локальная расшифровка');return result
         except (ValueError,TypeError):pass
     ctx.progress(0,'asr','Распознавание речи локальной моделью')

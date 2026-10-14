@@ -24,6 +24,27 @@ export function HookControls({
     candidates: [],
     ...config.hook,
   };
+  const isStory = !!config.tts_provider;
+  const language =
+    config.language ||
+    (config.subtitles?.language !== "auto" && config.subtitles?.language) ||
+    "ru";
+  const apiText = ["api", "hybrid"].includes(h.executor);
+  const apiVoice = h.voice_provider === "api";
+  const defaultVoice = (provider: string) =>
+    provider === "fal"
+      ? String(language).startsWith("ru")
+        ? "Dmitry (ru)"
+        : "Craig (en)"
+      : provider === "openai"
+        ? "alloy"
+        : "";
+  const voiceModel = (provider: string) =>
+    provider === "fal"
+      ? "fal-ai/inworld-tts"
+      : provider === "openai"
+        ? "tts-1"
+        : "eleven_multilingual_v2";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -103,7 +124,23 @@ export function HookControls({
           ["api", "API"],
           ["hybrid", "Гибрид"],
         ]}
-        onChange={(v) => patch({ executor: v, approved: false })}
+        onChange={(v) =>
+          patch({
+            executor: v,
+            approved: false,
+            ...(["api", "hybrid"].includes(v) &&
+            apiVoice &&
+            !isStory &&
+            !["openai", "fal"].includes(h.provider)
+              ? {
+                  provider: "fal",
+                  voice_model: voiceModel("fal"),
+                  voice_id: defaultVoice("fal"),
+                  model: "",
+                }
+              : {}),
+          })
+        }
       />
       <Select
         label="Формат хука"
@@ -144,49 +181,172 @@ export function HookControls({
         value={h.allow_spoilers || false}
         onChange={(v) => patch({ allow_spoilers: v })}
       />
-      {h.executor !== "rules" && (
-        <>
-          <Field label="Модель хука">
+      <NumberField
+        label="Выразительность хука"
+        value={h.intensity ?? 1}
+        min={0}
+        max={2}
+        step={0.1}
+        onChange={(v) => patch({ intensity: v })}
+      />
+      <Section title="Голос и звук хука" open={false}>
+        <Select
+          label="Озвучка хука"
+          value={h.voice_provider || "none"}
+          options={[
+            ["none", "Без отдельного голоса"],
+            ["local", "Локальный голос"],
+            ["api", "API-голос"],
+          ]}
+          onChange={(v) => {
+            const provider = (apiText
+              ? ["openai", "fal"]
+              : ["openai", "fal", "elevenlabs"]
+            ).includes(h.provider)
+              ? h.provider
+              : "fal";
+            patch({
+              voice_provider: v,
+              voice_id:
+                v === "local"
+                  ? language
+                  : v === "api"
+                    ? defaultVoice(isStory ? config.tts_provider : provider)
+                    : "",
+              ...(v === "api" && !isStory
+                ? {
+                    provider,
+                    voice_model: voiceModel(provider),
+                    ...(provider !== h.provider && apiText
+                      ? { model: "" }
+                      : {}),
+                  }
+                : {}),
+              approved: false,
+            });
+          }}
+        />
+        {h.voice_provider !== "none" && (
+          <Field label="Голос хука · ID">
             <input
-              value={h.model || ""}
-              onChange={(e) => patch({ model: e.target.value })}
+              value={h.voice_id || ""}
+              onChange={(e) =>
+                patch({ voice_id: e.target.value, approved: false })
+              }
+              placeholder={
+                h.voice_provider === "local"
+                  ? language
+                  : "Совместимый ID голоса вашего провайдера"
+              }
             />
           </Field>
-          {h.executor === "local_model" ? (
-            <Field label="Адрес локальной модели">
-              <input
-                value={h.local_endpoint || "http://127.0.0.1:11434/v1"}
-                onChange={(e) => patch({ local_endpoint: e.target.value })}
-              />
-            </Field>
-          ) : (
-            <>
-              <Select
-                label="API хука"
-                value={h.provider || "openai"}
-                options={["openai", "openrouter", "deepseek", "fal"]}
-                onChange={(v) => patch({ provider: v, approved: false })}
-              />
-              <NumberField
-                label="Лимит хука, USD"
-                value={h.budget_usd ?? 2}
-                min={0}
-                step={0.1}
-                onChange={(v) => patch({ budget_usd: v })}
-              />
-              <NumberField
-                label="Оценка запроса, USD"
-                value={h.request_estimate ?? 0}
-                min={0}
-                step={0.01}
-                onChange={(v) => patch({ request_estimate: v })}
-              />
-              <Toggle
-                label="Разрешить платное предложение в этом лимите"
-                value={h.approved || false}
-                onChange={(v) => patch({ approved: v })}
-              />
-            </>
+        )}
+        {apiVoice && isStory && (
+          <p className="notice">
+            Story использует выбранную озвучку: {config.tts_provider} ·{" "}
+            {config.tts_model || "модель основного голоса"}. Для API-хука нужна
+            API-озвучка Story и разрешение в общем бюджете выпуска. Отдельный ID
+            выше меняет голос, но не провайдера.
+          </p>
+        )}
+        {apiVoice && !isStory && (
+          <Field label="Модель озвучки хука">
+            <input
+              value={h.voice_model || "fal-ai/inworld-tts"}
+              onChange={(e) =>
+                patch({ voice_model: e.target.value, approved: false })
+              }
+            />
+          </Field>
+        )}
+        <NumberField
+          label="Громкость исходного звука во время хука"
+          value={h.source_volume ?? 1}
+          min={0}
+          max={2}
+          step={0.05}
+          onChange={(v) => patch({ source_volume: v })}
+        />
+        {!isStory && (
+          <NumberField
+            label="Громкость музыки во время хука"
+            value={h.music_volume ?? 0.18}
+            min={0}
+            max={2}
+            step={0.05}
+            onChange={(v) => patch({ music_volume: v })}
+          />
+        )}
+        <p className="microcopy">
+          Голос создаётся при рендере выбранного варианта. Если речь длиннее
+          хука, движок попросит увеличить длительность; текст не обрезается
+          автоматически.
+        </p>
+      </Section>
+      {h.executor !== "rules" && (
+        <Field label="Модель хука">
+          <input
+            value={h.model || ""}
+            onChange={(e) => patch({ model: e.target.value, approved: false })}
+          />
+        </Field>
+      )}
+      {h.executor === "local_model" && (
+        <Field label="Адрес локальной модели">
+          <input
+            value={h.local_endpoint || "http://127.0.0.1:11434/v1"}
+            onChange={(e) => patch({ local_endpoint: e.target.value })}
+          />
+        </Field>
+      )}
+      {(apiText || (apiVoice && !isStory)) && (
+        <>
+          <Select
+            label="API хука"
+            value={h.provider || "openai"}
+            options={
+              apiVoice && !isStory
+                ? apiText
+                  ? ["openai", "fal"]
+                  : ["fal", "openai", "elevenlabs"]
+                : ["openai", "openrouter", "deepseek", "fal"]
+            }
+            onChange={(v) =>
+              patch({
+                provider: v,
+                approved: false,
+                ...(apiVoice && !isStory
+                  ? { voice_model: voiceModel(v), voice_id: defaultVoice(v) }
+                  : {}),
+              })
+            }
+          />
+          <NumberField
+            label="Лимит хука, USD"
+            value={h.budget_usd ?? 2}
+            min={0}
+            max={isStory ? 2 : undefined}
+            step={0.1}
+            onChange={(v) => patch({ budget_usd: v, approved: false })}
+          />
+          <NumberField
+            label="Оценка запроса, USD"
+            value={h.request_estimate ?? 0}
+            min={0}
+            step={0.01}
+            onChange={(v) => patch({ request_estimate: v, approved: false })}
+          />
+          <Toggle
+            label="Разрешить API хука в этом лимите"
+            value={h.approved || false}
+            onChange={(v) => patch({ approved: v })}
+          />
+          {!isStory && (
+            <p className="microcopy">
+              Провайдер общий для API-текста и API-голоса хука. Модели должны
+              поддерживать выбранные роли. Основной профиль исполнения также
+              должен разрешать API.
+            </p>
           )}
         </>
       )}
@@ -206,8 +366,8 @@ export function HookControls({
       </button>
       {h.executor === "rules" && (
         <p className="microcopy">
-          $0 внешних API. Использует ваш текст и доступный транскрипт, без
-          скрытого распознавания речи.
+          Предложения текста: $0 API. Использует ваш текст и доступный
+          транскрипт. Голос учитывается отдельно при рендере.
         </p>
       )}
       {error && (

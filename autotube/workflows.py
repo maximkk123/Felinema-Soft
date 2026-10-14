@@ -160,7 +160,7 @@ class Workflow:
                 asset=store.asset(ident)
                 digest=hashlib.sha256((asset['hash']+installed['id']+self.production.transcription.language).encode()).hexdigest()
                 cache=self.service.data_dir/'cache'/'transcripts'/(digest+'.json')
-                if cache.exists(): raw=json.loads(cache.read_text())
+                if cache.exists(): raw=json.loads(cache.read_text(encoding='utf-8'))
                 else:
                     raw=transcribe(Path(asset['path']),Path(installed['path']),language=self.production.transcription.language)
                     from studio.runtime import atomic_json
@@ -188,7 +188,7 @@ class Workflow:
         timeline=build_timeline(config,store.asset)
         if abs(timeline.final_duration-self.production.target_duration_seconds)>self.production.target_duration_seconds*.2: raise WorkflowError('Directed clips do not meet target after speed and transitions')
         old_plan=self.directory/'source_plan.json'
-        provenance=json.loads(old_plan.read_text()).get('provenance',[]) if old_plan.exists() else []
+        provenance=json.loads(old_plan.read_text(encoding='utf-8')).get('provenance',[]) if old_plan.exists() else []
         self._write('source_plan.json',{'clips':[clip.model_dump() for clip in clips],'provenance':provenance,'selection_reason':response.get('selection_reason'),'method':'cloud_semantic_from_imported_transcript','timeline':timeline.model_dump()})
         self.review('\n'.join(cue['text'] for entry in evidence for cue in entry['transcript']))
         return config.model_dump()
@@ -205,7 +205,7 @@ class Workflow:
         result['hashtags']=clean_tags(value.get('hashtags',[]),3)
         if self.config.editorial_review.enabled:
             report_path=self.directory/'quality_report.json'
-            result['editorial_review']=json.loads(report_path.read_text()) if report_path.exists() else {'enabled':True,'status':'not_reviewed'}
+            result['editorial_review']=json.loads(report_path.read_text(encoding='utf-8')) if report_path.exists() else {'enabled':True,'status':'not_reviewed'}
         return result
 
     def analyst(self,issues):
@@ -229,7 +229,7 @@ class Workflow:
         cache=directory/'analysis.json'
         with process_lock(directory/'analysis.lock') as acquired:
             if not acquired:raise WorkflowError('These references are already being analyzed; retry after the existing request finishes')
-            if cache.exists():return json.loads(cache.read_text())|{'cache_hit':True}
+            if cache.exists():return json.loads(cache.read_text(encoding='utf-8'))|{'cache_hit':True}
             frames=[];manifest=[];per_video=max(1,min(3,20//len(assets)))
             for asset in assets:
                 source=Path(asset['path'])

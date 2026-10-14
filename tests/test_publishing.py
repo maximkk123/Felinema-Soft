@@ -80,7 +80,7 @@ def test_manual_publish_real_transport_contract_no_duplicate(completed_job):
     second=service.submit(request,background=False)
     assert second['id']==first['id']
     assert len([r for r in calls if r.method=='POST'])==1
-    assert 'fake-token' not in (service.root/'uploads'/first['id']/'upload_state.json').read_text()
+    assert 'fake-token' not in (service.root/'uploads'/first['id']/'upload_state.json').read_text(encoding='utf-8')
 
 
 def test_manual_restart_preserves_unknown_and_blocks_duplicate(completed_job):

@@ -47,14 +47,14 @@ def test_bridge_copies_actual_verified_video_and_preserves_native(tmp_path):
     subprocess.run([ffmpeg(),'-y','-hide_banner','-loglevel','error','-f','lavfi','-i','color=c=red:s=160x90:r=24',
                     '-t','0.5','-c:v','libx264','-pix_fmt','yuv420p',str(native)],check=True,capture_output=True)
     original=native.read_bytes()
-    (job_root/'timeline.json').write_text('{"version":1,"spans":[]}')
+    (job_root/'timeline.json').write_text('{"version":1,"spans":[]}',encoding='utf-8')
     store.finish_job(job['id'],'completed',result={'output':'output.mp4'})
     result=export_bridge(tmp_path,store,job['id'])
     assert result['handoff']=='flattened_native_layer'
     assert result['sources_preserved'] and not result['ae_execution_verified']
     root=tmp_path/'after-effects'/job['id']
     assert (root/'native.mp4').read_bytes()==original==native.read_bytes()
-    assert 'Кот' not in (root/'Felinema-import.jsx').read_text() # safely escaped Unicode
+    assert 'Кот' not in (root/'Felinema-import.jsx').read_text(encoding='utf-8') # safely escaped Unicode
     assert result['media']['width']==160
 
 
@@ -71,7 +71,7 @@ def test_automatic_template_jsx_escaped_data_and_preserves_open_project(tmp_path
     assert 'app.project.numItems > 0 || app.project.file' in script
     assert 'app.project.close(' not in script
     if shutil.which('node'):
-        path=tmp_path/'bridge.js';path.write_text(script)
+        path=tmp_path/'bridge.js';path.write_text(script,encoding='utf-8')
         subprocess.run(['node','--check',str(path)],check=True,capture_output=True)
 
 

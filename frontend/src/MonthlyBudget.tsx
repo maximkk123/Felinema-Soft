@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Calculator, Download } from "lucide-react";
-import { post } from "./api";
+import { api, post } from "./api";
+import { AccountPlans } from "./AccountPlans";
 import type { Config } from "./api";
 import { Modal } from "./StudioIdentity";
 import { Field, NumberField, Select, Toggle, Section } from "./StudioTools";
@@ -12,10 +13,12 @@ const money = (value: unknown) =>
 export function MonthlyBudget({
   channel,
   workspaceLimit,
+  availableChannels = [],
   onApply,
 }: {
   channel: Config;
   workspaceLimit: number;
+  availableChannels?: Config[];
   onApply: (patch: Config) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -25,59 +28,123 @@ export function MonthlyBudget({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [selectedVariant, setSelectedVariant] = useState<Config | null>(null);
-  const forecast = scenario.channels?.[0];
+  const [savedScenarios, setSavedScenarios] = useState<Config[]>([]);
+  const [savedId, setSavedId] = useState("");
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    setResult(null);
+    setVariants([]);
+    setSelectedVariant(null);
+  }, [scenario]);
+  const forecast = scenario.channels?.find(
+    (c: Config) => c.channel_id === channel.id,
+  );
   const production = forecast?.formats?.[0];
   const config = production?.config || {};
   const schedule = production?.schedule || {};
-  const setup = () => {
-    const p = channel.production || {};
-    setScenario({
-      month: new Date().toISOString().slice(0, 7),
-      channels: [
+  const forecastFor = (c: Config): Config => {
+    const p = c.production || {};
+    return {
+      channel_id: c.id,
+      name: c.name,
+      timezone: c.timezone || "UTC",
+      monthly_budget_usd: c.budget?.monthly_limit_usd ?? 60,
+      budget_scope: "api",
+      billing_accounts: {},
+      formats: [
         {
-          channel_id: channel.id,
-          name: channel.name,
-          timezone: channel.timezone || "UTC",
-          monthly_budget_usd: channel.budget?.monthly_limit_usd ?? 60,
-          budget_scope: "api",
-          formats: [
-            {
-              id: "main",
-              format: p.format || "story",
-              config: structuredClone(
-                ["story", "faceless"].includes(p.format)
-                  ? p.story
-                  : p.project_config,
-              ),
-              schedule: {
-                videos_per_day: 1,
-                weekdays: [
-                  ...new Set(
-                    (channel.schedule || []).map((s: Config) => s.weekday),
-                  ),
-                ],
-                ready_stock: 0,
-                test_videos: 0,
-              },
-            },
-          ],
+          id: "main",
+          format: p.format || "story",
+          config: structuredClone(
+            ["story", "faceless"].includes(p.format || "story")
+              ? p.story || {}
+              : p.project_config || {},
+          ),
+          schedule: {
+            videos_per_day: 1,
+            weekdays: [
+              ...new Set((c.schedule || []).map((s: Config) => s.weekday)),
+            ],
+            ready_stock: 0,
+            test_videos: 0,
+          },
         },
       ],
+    };
+  };
+  const setup = async () => {
+    setScenario({
+      month: new Date().toISOString().slice(0, 7),
+      channels: [forecastFor(channel)],
       accounts: [],
       workspace_monthly_limit_usd: workspaceLimit,
     });
     setResult(null);
     setVariants([]);
+    setSelectedVariant(null);
     setError("");
+    setNotice("");
+    setSavedId("");
     setOpen(true);
+    try {
+      const saved = await api<Config[]>("/budget/scenarios");
+      setSavedScenarios(
+        saved.filter((s) =>
+          s.scenario.channels.some((c: Config) => c.channel_id === channel.id),
+        ),
+      );
+      const selected = saved.find(
+        (s) =>
+          s.id === channel.budget?.selected_scenario_id &&
+          s.scenario.channels.some((c: Config) => c.channel_id === channel.id),
+      );
+      if (selected) {
+        setScenario(structuredClone(selected.scenario));
+        setSavedId(selected.id);
+        setNotice(
+          "Загружен сохранённый сценарий канала. Пересчитайте для актуальных тарифов и расходов.",
+        );
+      }
+    } catch (e) {
+      setError((e as Error).message);
+    }
   };
   const patchChannel = (p: Config) =>
     setScenario((s: Config) => ({
       ...s,
-      channels: [{ ...s.channels[0], ...p }],
+      channels: s.channels.map((c: Config) =>
+        c.channel_id === channel.id ? { ...c, ...p } : c,
+      ),
     }));
   const patchProduction = (p: Config) =>
-    patchChannel({ formats: [{ ...production, ...p }] });
+    patchChannel({
+      formats: forecast.formats.map((f: Config) =>
+        f.id === production.id ? { ...f, ...p } : f,
+      ),
+    });
+  const saveScenario = async (s: Config) => {
+    const saved = await post<Config>("/budget/scenarios", {
+      name: `${channel.name} · ${s.month}`,
+      scenario: s,
+    });
+    setSavedScenarios((previous) => [saved, ...previous]);
+    setSavedId(saved.id);
+    return saved;
+  };
+  const saveDraft = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      await saveScenario(scenario);
+      setNotice(
+        "Сохранена версия сметы. Рабочие профили и расписание не изменены.",
+      );
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
   const patchSchedule = (p: Config) =>
     patchProduction({ schedule: { ...schedule, ...p } });
   const patchConfig = (p: Config) =>
@@ -111,31 +178,18 @@ export function MonthlyBudget({
   const apply = async (s: Config) => {
     setBusy(true);
     try {
-      const saved = await post<Config>("/budget/scenarios", {
-        name: `${channel.name} · ${s.month}`,
-        scenario: s,
-      });
-      const f = s.channels[0];
-      const p = f.formats[0];
+      const saved = await saveScenario(s);
+      const applied = await post<Config>(
+        `/autotube/channels/${channel.id}/budget/apply-scenario`,
+        { scenario_id: saved.id },
+      );
+      const updated = applied.channel;
       onApply({
-        production: {
-          ...channel.production,
-          ...(["story", "faceless"].includes(p.format)
-            ? { story: p.config }
-            : { project_config: p.config }),
-        },
-        budget: {
-          ...channel.budget,
-          monthly_limit_usd: f.monthly_budget_usd,
-          limit_scope: (
-            {
-              api: "api",
-              operational: "operating",
-              cash_payment: "payments",
-            } as Record<string, string>
-          )[f.budget_scope],
-          selected_scenario_id: saved.id,
-        },
+        production: updated.production,
+        budget: updated.budget,
+        schedule: updated.schedule,
+        schedule_execution: updated.schedule_execution,
+        timezone: updated.timezone,
       });
       setSelectedVariant(null);
       setOpen(false);
@@ -163,8 +217,93 @@ export function MonthlyBudget({
             Режим «Что если». Расчёт не запускает генерацию, покупку подписки
             или публикацию. Рабочие настройки изменятся только после применения.
           </p>
+          {notice && (
+            <p className="notice" role="status">
+              {notice}
+            </p>
+          )}
+          {savedScenarios.length > 0 && (
+            <div className="saved-budget-row">
+              <Select
+                label="Сохранённая смета"
+                value={savedId}
+                options={[
+                  ["", "Выберите сохранённую версию"],
+                  ...savedScenarios.map(
+                    (s) =>
+                      [
+                        s.id,
+                        `${s.name} · ${new Date(s.created).toLocaleString()}`,
+                      ] as [string, string],
+                  ),
+                ]}
+                onChange={setSavedId}
+              />
+              <button
+                className="button subtle"
+                disabled={!savedId}
+                onClick={() => {
+                  const saved = savedScenarios.find((s) => s.id === savedId);
+                  if (saved) {
+                    setScenario(structuredClone(saved.scenario));
+                    setResult(null);
+                    setVariants([]);
+                    setSelectedVariant(null);
+                    setNotice(
+                      "Загружены параметры сметы. Пересчитайте для актуальных тарифов и расходов.",
+                    );
+                  }
+                }}
+              >
+                Загрузить смету
+              </button>
+            </div>
+          )}
           <div className="channel-two-columns budget-calculation">
             <section>
+              {availableChannels.length > 1 && (
+                <Section title="Каналы общего расчёта" open={false}>
+                  <p className="microcopy">
+                    Параметры ниже относятся к каналу «{channel.name}». Другие
+                    отмеченные каналы включаются со своими настройками; общая
+                    подписка распределяется по их потреблению. Применение
+                    изменяет только текущий канал.
+                  </p>
+                  <div className="budget-channel-list">
+                    {availableChannels.map((c) =>
+                      c.id === channel.id ? (
+                        <p key={c.id}>✓ {c.name} · текущий канал</p>
+                      ) : (
+                        <Toggle
+                          key={c.id}
+                          label={`Включить в смету · ${c.name}`}
+                          value={scenario.channels.some(
+                            (f: Config) => f.channel_id === c.id,
+                          )}
+                          onChange={(v) =>
+                            setScenario({
+                              ...scenario,
+                              channels: v
+                                ? [
+                                    ...scenario.channels,
+                                    {
+                                      ...forecastFor(c),
+                                      billing_accounts: {
+                                        ...forecast.billing_accounts,
+                                      },
+                                    },
+                                  ]
+                                : scenario.channels.filter(
+                                    (f: Config) => f.channel_id !== c.id,
+                                  ),
+                            })
+                          }
+                        />
+                      ),
+                    )}
+                  </div>
+                </Section>
+              )}
               <div className="fields-row">
                 <Field label="Календарный месяц">
                   <input
@@ -307,6 +446,7 @@ export function MonthlyBudget({
                 ]}
                 onChange={(v) => patchChannel({ budget_scope: v })}
               />
+              <AccountPlans scenario={scenario} onChange={setScenario} />
               <Section
                 title="Локальные ресурсы и дополнительные расходы"
                 open={false}
@@ -384,6 +524,13 @@ export function MonthlyBudget({
                   onClick={() => calculate(true)}
                 >
                   Подобрать варианты
+                </button>
+                <button
+                  className="button subtle"
+                  disabled={busy}
+                  onClick={saveDraft}
+                >
+                  Сохранить смету без применения
                 </button>
               </div>
             </section>
@@ -467,13 +614,20 @@ export function MonthlyBudget({
                             </div>
                           </dl>
                           <p>
-                            {result.reconciliation
-                              .within_workspace_api_limit === true
-                              ? "Прогноз укладывается в общий лимит API."
+                            {typeof result.reconciliation
+                              .end_of_month_accounted_api_usd !== "number" ||
+                            !Number.isFinite(
+                              result.reconciliation
+                                .end_of_month_accounted_api_usd,
+                            )
+                              ? "Данных недостаточно для сравнения с общим лимитом API."
                               : result.reconciliation
-                                    .within_workspace_api_limit === false
-                                ? "Прогноз превышает общий лимит API."
-                                : "Данных недостаточно для сравнения с общим лимитом API."}
+                                    .within_workspace_api_limit === true
+                                ? "Прогноз укладывается в общий лимит API."
+                                : result.reconciliation
+                                      .within_workspace_api_limit === false
+                                  ? "Прогноз превышает общий лимит API."
+                                  : "Данных недостаточно для сравнения с общим лимитом API."}
                           </p>
                         </>
                       ) : (
@@ -492,10 +646,42 @@ export function MonthlyBudget({
                       {w}
                     </p>
                   ))}
+                  {(result.accounts || []).length > 0 && (
+                    <details open>
+                      <summary>Общие аккаунты · один платёж на группу</summary>
+                      {result.accounts.map((a: Config) => (
+                        <article className="account-summary" key={a.account_id}>
+                          <h4>{a.name || a.account_id}</h4>
+                          <dl>
+                            <div>
+                              <dt>Подписка в пересчёте на месяц</dt>
+                              <dd>
+                                {money(a.subscription_monthly_equivalent_usd)}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt>Использовано включённой квоты</dt>
+                              <dd>{money(a.included_used_usd)}</dd>
+                            </div>
+                            <div>
+                              <dt>Использовано оплаченного баланса</dt>
+                              <dd>{money(a.prepaid_used_usd)}</dd>
+                            </div>
+                            <div>
+                              <dt>Предстоящий платёж</dt>
+                              <dd>{money(a.cash_payment_usd)}</dd>
+                            </div>
+                          </dl>
+                        </article>
+                      ))}
+                    </details>
+                  )}
                   <details open>
-                    <summary>Статьи сметы</summary>
+                    <summary>Статьи сметы текущего канала</summary>
                     {(
-                      result.channels?.[0]?.formats?.[0]?.monthly_stages || []
+                      result.channels?.find(
+                        (c: Config) => c.channel_id === channel.id,
+                      )?.formats?.[0]?.monthly_stages || []
                     ).map((s: Config, i: number) => (
                       <div className="budget-stage" key={i}>
                         <span>
@@ -520,7 +706,7 @@ export function MonthlyBudget({
                       })
                     }
                   >
-                    Сохранить бюджетный сценарий
+                    Просмотреть применение сценария
                   </button>
                   <details>
                     <summary>Методика, счета и ресурсы</summary>
@@ -566,10 +752,11 @@ export function MonthlyBudget({
                 <div className="notice">
                   <h4>Применить «{selectedVariant.name}»</h4>
                   <p>
-                    Сохранит бюджетный сценарий, исполнителей и месячный лимит
-                    этого канала. Исходная смета рабочего расписания принимается
+                    Сохранит сценарий, исполнителей, лимит и даты расписания
+                    текущего канала. Общие аккаунты останутся в смете группы;
+                    другие профили не изменятся. Исходная смета принимается
                     отдельно после проверки. Расписание и публикация не
-                    включаются.
+                    запускаются.
                   </p>
                   <pre className="json-readout">
                     {JSON.stringify(selectedVariant.changes, null, 2)}

@@ -157,7 +157,7 @@ class JobContext:
                         if timeout is not None and elapsed > timeout:
                             raise TimeoutError(f"Процесс превысил заданное время ожидания ({timeout:g} сек.).")
                         if is_encoder and elapsed - last_progress > 1.0 and progress_path.exists():
-                            pairs = dict(line.split("=", 1) for line in progress_path.read_text(errors="replace").splitlines()[-24:] if "=" in line)
+                            pairs = dict(line.split("=", 1) for line in progress_path.read_text(encoding="utf-8", errors="replace").splitlines()[-24:] if "=" in line)
                             if pairs.get("out_time"):
                                 self.log(self._stage, f"FFmpeg · {pairs['out_time']} · кадр {pairs.get('frame', '?')} · {pairs.get('speed', '?')}")
                             last_progress = elapsed

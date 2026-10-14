@@ -63,7 +63,7 @@ class Worker:
         marker = self.directory / "desktop-shutdown.json"
         if marker.is_file():
             try:
-                value = json.loads(marker.read_text())
+                value = json.loads(marker.read_text(encoding="utf-8"))
                 if value.get("worker_pid") == os.getpid():
                     self.stopping.set()
             except (OSError, ValueError):

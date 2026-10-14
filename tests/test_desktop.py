@@ -50,7 +50,7 @@ def test_install_verifies_bytes_preserves_user_data_and_repairs(tmp_path):
     progress = InstallProgress(lambda *args: updates.append(args))
     release = install.install(source, target, progress, lambda *args: calls.append(args))
     assert (release / "Felinema.exe").read_bytes() == (source / "Felinema.exe").read_bytes()
-    assert (data / "project.json").read_text() == "preserve"
+    assert (data / "project.json").read_text(encoding="utf-8") == "preserve"
     assert updates[-1][0] == 100
     assert [item[0] for item in updates] == sorted(item[0] for item in updates)
     assert len([item for item in updates if item[1] == "copy"]) > 1
@@ -114,7 +114,7 @@ def test_copy_failure_removes_only_staging(tmp_path, monkeypatch):
     source = payload(tmp_path)
     target = tmp_path / "install"
     target.mkdir()
-    (target / "keep.txt").write_text("old installation")
+    (target / "keep.txt").write_text("old installation", encoding="utf-8")
     original_open = Path.open
     def fail_copy(path, mode="r", *args, **kwargs):
         if mode == "xb":
@@ -123,7 +123,7 @@ def test_copy_failure_removes_only_staging(tmp_path, monkeypatch):
     monkeypatch.setattr(Path, "open", fail_copy)
     with pytest.raises(OSError, match="disk full"):
         install.install(source, target)
-    assert (target / "keep.txt").read_text() == "old installation"
+    assert (target / "keep.txt").read_text(encoding="utf-8") == "old installation"
     assert not list((target / "releases").iterdir())
 
 
@@ -134,7 +134,7 @@ def test_source_archive_contains_project_and_omits_local_private_files(tmp_path,
     (root / "frontend" / "node_modules").mkdir(parents=True)
     (root / "studio" / "__pycache__").mkdir(parents=True)
     for relative in ("desktop/app.py", "frontend/package-lock.json", "pyproject.toml", "uv.lock", ".gitignore", ".gitattributes", "studio/.env", "frontend/node_modules/local.js", "studio/__pycache__/cache.pyc"):
-        (root / relative).write_text("fixture")
+        (root / relative).write_text("fixture", encoding="utf-8")
     monkeypatch.setattr(build, "ROOT", root)
     archive = build.source_archive(tmp_path / "source.zip")
     with zipfile.ZipFile(archive) as stream:
@@ -143,7 +143,7 @@ def test_source_archive_contains_project_and_omits_local_private_files(tmp_path,
     assert any(name.endswith("/frontend/package-lock.json") for name in names)
     assert any(name.endswith("/desktop/app.py") for name in names)
     assert not any("node_modules" in name or "__pycache__" in name or name.endswith(".env") for name in names)
-    assert archive.with_name(archive.name + '.sha256').read_text().split()[0] == hashlib.sha256(archive.read_bytes()).hexdigest()
+    assert archive.with_name(archive.name + '.sha256').read_text(encoding="utf-8").split()[0] == hashlib.sha256(archive.read_bytes()).hexdigest()
 
 
 def test_packaged_voice_requires_complete_data_and_license(tmp_path):
@@ -157,7 +157,7 @@ def test_packaged_voice_requires_complete_data_and_license(tmp_path):
     (data / 'phondata').write_bytes(b'voice data fixture')
     with pytest.raises(ValueError, match='COPYING'):
         espeak_payload(voice)
-    (tmp_path / 'COPYING-Felinema-eSpeak.txt').write_text('GPL fixture')
+    (tmp_path / 'COPYING-Felinema-eSpeak.txt').write_text('GPL fixture', encoding='utf-8')
     (tmp_path / 'libespeak-ng.dll').write_bytes(b'library fixture')
     binaries, datas = espeak_payload(voice)
     assert (str(voice), 'desktop/bin') in binaries

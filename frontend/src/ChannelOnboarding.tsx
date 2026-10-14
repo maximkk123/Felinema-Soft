@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, post, put } from "./api";
 import type { Config } from "./api";
+import { BrandingControls } from "./BrandingControls";
 import { Field, Select } from "./StudioTools";
 
 export function ChannelOnboarding({
@@ -106,7 +107,19 @@ export function ChannelOnboarding({
       <Select
         label="Палитра бренд-комплекта"
         value={palette}
-        onChange={setPalette}
+        onChange={(v) => {
+          setPalette(v);
+          onChange({
+            branding: {
+              ...channel.branding,
+              background_color: palettes[v][0],
+              accent_color: palettes[v][1],
+              text_color: ["storybook", "minimal"].includes(v)
+                ? "#182620"
+                : "#F2F4EE",
+            },
+          });
+        }}
         options={[
           ["sage", "Шалфей и коралл"],
           ["mystery", "Сумеречные истории"],
@@ -115,6 +128,11 @@ export function ChannelOnboarding({
           ["storybook", "Книжный"],
           ["minimal", "Светлый минимализм"],
         ]}
+      />
+      <BrandingControls
+        value={channel.branding || {}}
+        kit
+        onChange={(branding) => onChange({ branding })}
       />
       <div className="inline-actions">
         <button
@@ -133,11 +151,6 @@ export function ChannelOnboarding({
               const branding = {
                 ...channel.branding,
                 channel_name: draft.name,
-                background_color: palettes[palette][0],
-                accent_color: palettes[palette][1],
-                text_color: ["storybook", "minimal"].includes(palette)
-                  ? "#182620"
-                  : "#F2F4EE",
               };
               setKit(
                 await post("/thumbnail-templates/brand-kit", {

@@ -9,6 +9,9 @@ root = Path(SPECPATH).parent
 binaries = []
 datas = [(str(root / 'frontend' / 'dist'), 'frontend/dist'),
          (str(root / 'assets'), 'assets'),
+         # The isolated, user-configured LTX Python invokes this real script.
+         # A module stored only inside PYZ has no executable source file.
+         (str(root / 'autotube' / 'local_animation.py'), 'autotube'),
          (str(root / 'desktop' / 'felinema.png'), 'desktop'),
          (str(root / 'desktop' / 'felinema.ico'), 'desktop')]
 hiddenimports = ['studio.api', 'studio.worker', 'uvicorn.logging', 'uvicorn.loops.auto',

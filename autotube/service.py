@@ -663,7 +663,7 @@ class AutoTubeService:
                 provenance.append({'asset_id':asset['id'],'sha256':asset['hash'],'metadata':asset.get('metadata',{}),'start':start,'end':end})
         from studio.runtime import atomic_json
         plan_path=self.directory/'episodes'/episode['id']/'source_plan.json'
-        existing=json.loads(plan_path.read_text()) if plan_path.exists() else {'selection':'chronological unused source intervals; no claim of semantic AI selection'}
+        existing=json.loads(plan_path.read_text(encoding='utf-8')) if plan_path.exists() else {'selection':'chronological unused source intervals; no claim of semantic AI selection'}
         atomic_json(plan_path,existing|{'clips':clips,'provenance':provenance})
 
     def _dispatch(self,episode):
@@ -767,7 +767,7 @@ class AutoTubeService:
                     warnings.extend(channel.id+': '+value for value in flight['warnings'])
                     if estimate.get('requires_keys'):
                         checks.append({'name':channel.id+':paid_approval','ok':effective.budget.paid_operations_approved and story.paid_generation_approved,'detail':'Explicit project and workspace approval are required for selected paid stages'})
-                except Exception as exc: checks.append({'name':channel.id+':story','ok':False,'detail':str(exc)})
+                except Exception as exc: checks.append({'name':channel.id+':'+production.format,'ok':False,'detail':str(exc)})
             if effective.publishing.enabled:
                 try:connected=bool(channel.youtube_channel_id) and self.publisher_for(channel).connected(channel.id,channel.youtube_channel_id)
                 except (ValueError,RuntimeError) as exc:
@@ -886,7 +886,7 @@ class AutoTubeService:
         for episode in episodes[:config.scheduler.max_jobs_per_tick]:
             journal=self.directory/'episodes'/episode['id']/'upload_state.json'
             if not journal.exists(): continue
-            state=json.loads(journal.read_text())
+            state=json.loads(journal.read_text(encoding='utf-8'))
             if state.get('thumbnail_status')!='failed' or state.get('thumbnail_attempts',0)>=3: continue
             channel=next((c for c in config.channels if c.id==episode['channel']),None)
             if not channel or not self.channel_eligible(channel,config)['eligible'] or not (channel.publishing or config.publishing).enabled:continue
@@ -934,8 +934,8 @@ class AutoTubeService:
     def _verify_sources(self,episode):
         plan_path=self.directory/'episodes'/episode['id']/'source_plan.json'
         frozen_path=self.directory/'episodes'/episode['id']/'production.json'
-        provenance=json.loads(plan_path.read_text()).get('provenance',[]) if plan_path.exists() else []
-        if frozen_path.exists(): provenance+=json.loads(frozen_path.read_text()).get('assets',[])
+        provenance=json.loads(plan_path.read_text(encoding='utf-8')).get('provenance',[]) if plan_path.exists() else []
+        if frozen_path.exists(): provenance+=json.loads(frozen_path.read_text(encoding='utf-8')).get('assets',[])
         if not provenance: return
         from studio.store import Store
         from .publisher import file_hash
@@ -961,7 +961,7 @@ class AutoTubeService:
                 workflow=Workflow(self,episode,config,production)
                 self._ensure_thumbnail(episode)
                 path=self.data_dir/'jobs'/episode['job_id']/'timeline.json'
-                timeline=json.loads(path.read_text()) if path.exists() else {}
+                timeline=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
                 scenes=timeline.get('scenes',timeline.get('spans',[]))
                 scenes=[dict(scene,start=scene.get('render_start',scene.get('out_in',scene.get('start',0))),end=scene.get('render_end',scene.get('out_out',scene.get('end',0)))) for scene in scenes]
                 metadata=workflow.metadata(scenes,json.loads(episode['metadata']))

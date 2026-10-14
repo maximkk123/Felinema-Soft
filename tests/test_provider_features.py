@@ -317,3 +317,14 @@ def test_auto_workspace_context_can_only_tighten_provider_limit(tmp_path):
     client=ProviderClient(tmp_path,'job',2,monthly_limit_usd=.1,ctx=context)
     assert client.monthly_limit_usd==.1
     client.close()
+
+
+@pytest.mark.parametrize('stdout,expected',[(None,[]),('Pty Language Age/Gender VoiceName File Other Languages\n 5 zh M 中文 zlw/cmn\n',['中文'])])
+def test_voice_catalog_uses_utf8_on_windows_and_handles_missing_stdout(monkeypatch,stdout,expected):
+    from studio.languages import local_voices
+    monkeypatch.setattr('studio.languages.espeak_executable',lambda:'espeak-ng.exe')
+    def run(command,**options):
+        assert options['encoding']=='utf-8' and options['errors']=='replace'
+        return SimpleNamespace(stdout=stdout)
+    monkeypatch.setattr('studio.languages.subprocess.run',run)
+    assert [voice['name'] for voice in local_voices()]==expected

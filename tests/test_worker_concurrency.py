@@ -90,7 +90,7 @@ def test_job_preparation_failure_is_terminal_and_pool_continues(tmp_path, monkey
     good = store.enqueue({'mode': 'general', 'config': {}})
     worker = Worker(tmp_path)
     if failure == 'directory':
-        (tmp_path / 'jobs' / bad['id']).write_text('Conflicting file, not a directory.')
+        (tmp_path / 'jobs' / bad['id']).write_text('Conflicting file, not a directory.', encoding='utf-8')
     elif failure == 'config_write':
         original = worker_module.atomic_json
         def write(path, value):

@@ -698,3 +698,63 @@ fieldset.channel-section-body {
   color: #e9eedf;
   white-space: nowrap;
 }
+
+.account-plan {
+  padding: 16px;
+  margin: 14px 0;
+  border: 1px solid #3b4d45;
+  border-radius: 14px;
+  background: #192820;
+  min-width: 0;
+}
+.account-plan > .field,
+.account-plan > .toggle {
+  margin-bottom: 12px;
+}
+.account-bindings,
+.account-binding {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.account-models,
+.budget-channel-list {
+  max-height: 230px;
+  overflow: auto;
+  display: grid;
+  gap: 9px;
+}
+.quota-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #43533c;
+}
+.branding-colors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.saved-budget-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin: 12px 0;
+}
+.saved-budget-row > .field {
+  flex: 1;
+  min-width: 220px;
+}
+.account-summary {
+  padding: 10px 0;
+  border-bottom: 1px solid #43533c;
+}
+.account-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+}
+.account-summary dd {
+  margin: 0;
+  white-space: nowrap;
+}

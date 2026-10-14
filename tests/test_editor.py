@@ -53,7 +53,7 @@ def test_general_direct_export_does_not_mutate_cloud_profile(media):
     assert result['verification']['width']==640
     assert result['verification']['height']==360
     assert cfg.renderer.engine=='after_effects' and cfg.automation.approved
-    assert json.loads((root/'output/timeline.json').read_text())['config']['renderer']['engine']=='native'
+    assert json.loads((root/'output/timeline.json').read_text(encoding='utf-8'))['config']['renderer']['engine']=='native'
     again=execute(cfg,'export',root/'again',ctx)
     assert again['verification']['render_performance']['cache_hits']==1
 
@@ -66,7 +66,7 @@ def test_plan_is_not_video_and_edited_plan_is_used(media):
     result['plan']['clips'][0]['start']=.5;result['plan']['clips'][0]['end']=1
     output=execute(cfg,'export',root/'export',ctx,result['plan'])
     assert output['verification']['duration']==pytest.approx(.5,abs=.065)
-    timeline=json.loads((root/'export/timeline.json').read_text())
+    timeline=json.loads((root/'export/timeline.json').read_text(encoding='utf-8'))
     assert timeline['spans'][0]['src_in']==.5
 
 
@@ -75,7 +75,7 @@ def test_reaction_and_frozen_ad(media):
     cfg=ProjectConfig(clips=[{'asset_id':'video','end':1}],format='9:16',resolution=360,fps=24,banners={'template':'reaction','webcam_id':'video','gameplay_id':'video','ad':{'enabled':True,'asset_id':'ad','image_duration':.5,'at':.5}},subtitles={'enabled':True,'cues':[{'start':.2,'end':.8,'text':'Фраза до и после рекламы'}]})
     result=execute(cfg,'export',root/'reaction',ctx)
     assert result['verification']['duration']==pytest.approx(1.5,abs=.065)
-    timeline=json.loads((root/'reaction/timeline.json').read_text())
+    timeline=json.loads((root/'reaction/timeline.json').read_text(encoding='utf-8'))
     assert [(c['start'],c['end']) for c in timeline['cues']]==[(.2,.5),(1.,1.3)]
 
 
@@ -125,7 +125,7 @@ def test_transitions_and_music_pause(media):
     root,assets,ctx=media
     cfg=ProjectConfig(clips=[{'asset_id':'video','end':.8},{'asset_id':'video','start':1,'end':1.8}],format='16:9',resolution=360,fps=24,transition='fade',transition_duration=.2,music_id='video',source_volume=0,banners={'ad':{'enabled':True,'asset_id':'ad','image_duration':.5,'at':.5}})
     result=execute(cfg,'export',root/'music-ad',ctx)
-    timeline=json.loads((root/'music-ad/timeline.json').read_text())
+    timeline=json.loads((root/'music-ad/timeline.json').read_text(encoding='utf-8'))
     assert result['verification']['duration']==pytest.approx(timeline['final_duration'],abs=.065)
     audio=subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-i',str(root/'music-ad/output.mp4'),'-ss','0.65','-t','0.2','-vn','-f','f32le','-ac','1','-ar','8000','-'],capture_output=True,check=True).stdout
     import numpy as np
@@ -147,7 +147,7 @@ def test_autocut_separate_outputs_and_no_random_padding(media):
     intervals=[]
     for item in result['outputs']:
         path=root/'continuous'/item['filename'];assert path.is_file()
-        check=json.loads((path.parent/'verification.json').read_text())
+        check=json.loads((path.parent/'verification.json').read_text(encoding='utf-8'))
         interval=check['continuous_source_interval'];intervals.append((interval['start'],interval['end']))
     assert len(set(intervals))==len(intervals)
     cfg.autocut.selection='montage';cfg.autocut.max_duration=2.2;cfg.autocut.min_duration=1.8;cfg.autocut.count=2
@@ -155,7 +155,7 @@ def test_autocut_separate_outputs_and_no_random_padding(media):
     assert len(result['outputs'])==2
     all_spans=[]
     for item in result['outputs']:
-        path=root/'montage'/item['filename'];timeline=json.loads((path.parent/'timeline.json').read_text())
+        path=root/'montage'/item['filename'];timeline=json.loads((path.parent/'timeline.json').read_text(encoding='utf-8'))
         assert len(timeline['spans'])>=2
         all_spans.extend((s['src_in'],s['src_out']) for s in timeline['spans'])
     assert len(set(all_spans))==len(all_spans)
@@ -174,9 +174,9 @@ def test_drop_impact_and_kinetic_cyrillic(media):
     cfg=ProjectConfig(mode='edits',clips=[{'asset_id':'video','end':1}],resolution=360,format='16:9',fps=24,source_volume=0,edits={'drop':{'enabled':True,'beat_sync':'grid','bpm':120}},effects={'speed_ramp':'impact','dynamic_accents':True,'flash':True,'zoom':.1,'glow':.15},subtitles={'enabled':True,'animation':'letters','cues':[{'start':0,'end':.9,'text':'При́вет, кот!'}]})
     result=execute(cfg,'export',root/'drop',ctx)
     assert result['verification']['duration']==pytest.approx(1,abs=.065)
-    drop=json.loads((root/'drop/drop_plan.json').read_text())
+    drop=json.loads((root/'drop/drop_plan.json').read_text(encoding='utf-8'))
     assert drop['markers'] and all(m['kind']=='bpm_grid' for m in drop['markers'])
-    timeline=json.loads((root/'drop/timeline.json').read_text())
+    timeline=json.loads((root/'drop/timeline.json').read_text(encoding='utf-8'))
     assert len(timeline['spans'])>1
     assert all(a['out_out']==pytest.approx(b['out_in']) for a,b in zip(timeline['spans'],timeline['spans'][1:]))
 
@@ -190,7 +190,7 @@ def test_pause_removal_retains_words_and_remaps_captions(media):
     cfg=ProjectConfig(mode='edits',clips=[{'asset_id':'video','end':2}],resolution=360,format='16:9',fps=24,edits={'remove_pauses':True,'pause_threshold':.5,'pause_padding':.05},subtitles={'enabled':True,'cue_timing':'source','cue_asset_id':'video','cues':[{'start':.1,'end':1.9,'text':'Первая вторая','words':[{'start':.1,'end':.4,'text':'Первая'},{'start':1.6,'end':1.9,'text':'вторая'}]}]})
     result=execute(cfg,'export',root/'pauses',ctx)
     assert result['verification']['duration']==pytest.approx(.94,abs=.085)
-    timeline=json.loads((root/'pauses/timeline.json').read_text())
+    timeline=json.loads((root/'pauses/timeline.json').read_text(encoding='utf-8'))
     assert len(timeline['spans'])==2
     assert timeline['spans'][0]['src_out']>=.4
     assert timeline['spans'][1]['src_in']<=1.6
@@ -261,5 +261,5 @@ def test_faceless_free_flite_measures_voice_before_images(media):
     result=execute(cfg,'automatic',root/'flite',ctx)
     assert result['verification']['has_audio'] and result['verification']['duration']>1
     assert 'Flite' in result['warnings'][0]
-    timeline=json.loads((root/'flite/timeline.json').read_text())
+    timeline=json.loads((root/'flite/timeline.json').read_text(encoding='utf-8'))
     assert timeline['cues'][0]['text']=='A small cat finds a quiet home.'

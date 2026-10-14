@@ -230,7 +230,7 @@ def test_local_model_files_and_links(tmp_path):
     model=tmp_path/'model'
     model.mkdir()
     for name in ('config.json','tokenizer.json'):
-        (model/name).write_text('{}')
+        (model/name).write_text('{}',encoding='utf-8')
     (model/'model.bin').write_bytes(b'model')
     assert validate_model_path(model)==model
     (model/'bad').symlink_to(tmp_path)
@@ -241,7 +241,7 @@ def test_local_model_files_and_links(tmp_path):
 def test_interrupted_model_not_installed(tmp_path):
     root=tmp_path/'models'/'asr'
     root.mkdir(parents=True)
-    (root/'tiny.status.json').write_text('{"state":"downloading"}')
+    (root/'tiny.status.json').write_text('{"state":"downloading"}',encoding='utf-8')
     status=model_status(tmp_path,'tiny')
     assert status['state']=='interrupted' and not status['installed']
 
@@ -290,7 +290,7 @@ def test_local_asr_offline_runtime_uses_only_model_directory(tmp_path,monkeypatc
     import sys
     from studio.local_models import transcribe
     for name in ('config.json','tokenizer.json'):
-        (tmp_path/name).write_text('{}')
+        (tmp_path/name).write_text('{}',encoding='utf-8')
     (tmp_path/'model.bin').write_bytes(b'model')
     calls=[]
     class FakeWhisper:

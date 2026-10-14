@@ -69,7 +69,7 @@ def ensure_film_index(config,ctx,asset_id):
     index_id=_digest(signature);folder=index_path(ctx,index_id);folder.mkdir(parents=True,exist_ok=True);target=folder/'index.json'
     if target.exists():
         try:
-            value=json.loads(target.read_text());value['asset_id']=asset_id;value['cache_hit']=True
+            value=json.loads(target.read_text(encoding='utf-8'));value['asset_id']=asset_id;value['cache_hit']=True
             if value['version']==INDEX_VERSION:
                 ctx.log('film_index','Повторно использован индекс фильма: сцены, транскрипт и выборочные кадры');return value
         except (ValueError,KeyError):pass
@@ -111,20 +111,20 @@ def visual_annotations(index,config,ctx):
     from .cloud import semantic_json
     folder=index_path(ctx,index['id']);identity={'index':index['id'],'model':a.visual_model,'executor':a.visual_analyzer,'endpoint':a.visual_endpoint if a.visual_analyzer=='local_model' else a.visual_provider,'schema':2}
     target=folder/('vision-'+_digest(identity)+'.json')
-    cached=json.loads(target.read_text()) if target.exists() else None
+    cached=json.loads(target.read_text(encoding='utf-8')) if target.exists() else None
     if cached is None:
         # Scene-threshold changes do not invalidate observations of identical pixels.
         current_frames=[(f['at'],hashlib.sha256((folder/f['file']).read_bytes()).hexdigest()) for f in index['frames']]
         for previous_file in folder.parent.glob('*/index.json'):
             if previous_file.parent==folder:continue
             try:
-                previous=json.loads(previous_file.read_text())
+                previous=json.loads(previous_file.read_text(encoding='utf-8'))
                 if previous.get('source_hash')!=index.get('source_hash') or [f['at'] for f in previous.get('frames',[])]!=[f['at'] for f in index['frames']]:continue
                 prior_identity={**identity,'index':previous['id']};prior=previous_file.parent/('vision-'+_digest(prior_identity)+'.json')
                 if not prior.is_file():continue
                 prior_frames=[(f['at'],hashlib.sha256((previous_file.parent/f['file']).read_bytes()).hexdigest()) for f in previous['frames']]
                 if prior_frames!=current_frames:continue
-                cached=json.loads(prior.read_text());frame_ids={f['id'] for f in index['frames']}
+                cached=json.loads(prior.read_text(encoding='utf-8'));frame_ids={f['id'] for f in index['frames']}
                 if len(cached)!=len(index['frames']) or any(o['frame_id'] not in frame_ids for o in cached):cached=None;continue
                 for observation in cached:observation['scene_id']=next(scene['id'] for scene in index['scenes'] if scene['start']<=observation['time']<scene['end'])
                 atomic_json(target,cached);ctx.log('vision_index','Описания идентичных кадров повторно связаны с уточнёнными границами сцен');break
@@ -180,7 +180,7 @@ def semantic_annotations(index,config,ctx):
     identity={'index':index['id'],'planner':a.planner,'model':a.model,'endpoint':a.local_endpoint if executor=='local_model' else a.provider,'schema':7,'vision':index.get('visual_annotations')}
     folder=index_path(ctx,index['id']);target=folder/('semantic-'+_digest(identity)+'.json')
     if target.exists():
-        result=deepcopy(index);result['semantic_annotations']=json.loads(target.read_text());result['semantic_cache_hit']=True;return result
+        result=deepcopy(index);result['semantic_annotations']=json.loads(target.read_text(encoding='utf-8'));result['semantic_cache_hit']=True;return result
     groups=[];known={s['id']:s for s in index['scenes']}
     # Blank unobserved shots remain in the source index, but sending them to a
     # text model adds cost without evidence. Preserve timestamps and all IDs.
@@ -199,7 +199,7 @@ def semantic_annotations(index,config,ctx):
                 '"closure":"open|complete|unknown","closure_reason":"max15words","context_dependencies":[],"evidence_quotes":["one SHORT exact substring of transcript, or empty list"]}]}. '
                 'Maximum 3 arcs; prefer fewer correct arcs. Summaries in the language of the transcript. Scenes:'+json.dumps(public,ensure_ascii=False))
         chunk_path=folder/('semantic-chunk-'+_digest({'identity':identity,'start':batch_start,'prompt':prompt})+'.json')
-        if chunk_path.exists():response=json.loads(chunk_path.read_text())
+        if chunk_path.exists():response=json.loads(chunk_path.read_text(encoding='utf-8'))
         else:
             response=semantic_json(prompt,executor=executor,provider=a.provider,model=a.model,local_endpoint=a.local_endpoint,ctx=ctx,budget_usd=a.budget_usd,approved=a.approved,request_estimate=max(a.request_estimate,a.approved_estimate_usd),stage='film_index',timeout_seconds=300,max_output_tokens=2048)
         arcs=response.get('arcs')

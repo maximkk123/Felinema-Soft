@@ -26,7 +26,7 @@ await page.route("**/api/budget/calculate", async (route) => {
           remaining_productions: null,
           remaining_episode_commitments_usd: null,
           end_of_month_accounted_api_usd: null,
-          within_workspace_api_limit: null,
+          within_workspace_api_limit: false,
         };
   await route.fulfill({ response, json: result });
 });

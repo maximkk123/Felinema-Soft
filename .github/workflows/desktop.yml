@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'examples/**'
+      - 'README*.md'
   pull_request:
 permissions:
   contents: read

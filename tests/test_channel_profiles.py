@@ -412,7 +412,7 @@ def test_doctor_local_idea_uses_local_model_readiness_without_fal_or_paid(tmp_pa
     def unexpected_key(*args,**kwargs):raise AssertionError('A local Story must not require API keys')
     monkeypatch.setattr('studio.providers.get_key',unexpected_key)
     report=service.doctor();checks={item['name']:item for item in report['checks']}
-    assert checks['main:story']['ok'] and checks['main:story']['text_provider']=='local_model'
+    assert checks['main:story']['ok'] and checks['main:story']['text_provider']=='local_model', report
     assert checks['main:story']['requires_keys']==[] and 'main:paid_approval' not in checks
     monkeypatch.setattr('studio.cloud.local_llm_status',lambda *args:{'ready':False,'errors':['model unavailable']})
     failed={item['name']:item for item in service.doctor()['checks']}['main:story']
@@ -425,7 +425,7 @@ def test_doctor_faceless_channel_publishing_override_and_selected_paid_stages(tm
     seen=[]
     monkeypatch.setattr(service.publisher,'connected',lambda *args:seen.append(args) or True)
     checks={item['name']:item for item in service.doctor()['checks']}
-    assert checks['main:faceless']['ok'] and checks['main:youtube']['ok']
+    assert checks['main:faceless']['ok'] and checks['main:youtube']['ok'], checks
     assert seen==[('main','UC'+'x'*22)] and not service.config().publishing.enabled
     paid=demo_config().model_copy(update={'image_provider':'fal'})
     service.save_channel({'production':Production(format='faceless',story=paid.model_dump()).model_dump()},'main')
@@ -433,6 +433,25 @@ def test_doctor_faceless_channel_publishing_override_and_selected_paid_stages(tm
     checks={item['name']:item for item in service.doctor()['checks']}
     assert not checks['main:faceless']['ok'] and 'fal' in checks['main:faceless']['requires_keys']
     assert not checks['main:paid_approval']['ok']
+
+
+def test_russian_source_snapshots_are_utf8_under_windows_default_encoding(tmp_path,monkeypatch):
+    from studio.runtime import atomic_json
+    service,_=service_at(tmp_path);asset=add_reference(tmp_path,name='История.png')
+    config,_=service.channel_config('main')
+    episode=service._insert_episode('main','test:encoding','custom',config,config.production)
+    folder=service.directory/'episodes'/episode['id'];folder.mkdir(parents=True)
+    source={'asset_id':asset['id'],'sha256':asset['hash'],'title':'История у маяка'}
+    atomic_json(folder/'source_plan.json',{'provenance':[source]})
+    atomic_json(folder/'production.json',{'assets':[source]})
+    original_open=Path.open
+    def windows_open(self,mode='r',buffering=-1,encoding=None,errors=None,newline=None):
+        if 'b' not in mode and encoding in (None,'locale'):encoding='cp1252'
+        return original_open(self,mode,buffering,encoding,errors,newline)
+    monkeypatch.setattr(Path,'open',windows_open)
+    with pytest.raises(UnicodeDecodeError):
+        (folder/'production.json').read_text(encoding='cp1252')
+    service._verify_sources(episode)
 
 
 def test_manual_account_storage_supports_hundred_and_stops_101(tmp_path):

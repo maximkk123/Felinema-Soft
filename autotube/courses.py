@@ -210,7 +210,7 @@ def reserve_story_plot(data_dir,episode_id,channel_id,topic,script,*,ctx=None,co
     if ctx is not None and config is not None:
         from .originality import reserve_semantic_plot
         prior=Path(data_dir)/'autotube'/'episodes'/episode_id/'originality-semantic.json'
-        if prior.is_file():semantic=json.loads(prior.read_text())|{'method':'editor_semantic_review'}
+        if prior.is_file():semantic=json.loads(prior.read_text(encoding='utf-8'))|{'method':'editor_semantic_review'}
         else:semantic=reserve_semantic_plot(data_dir,episode_id,channel_id,topic,script,ctx=ctx,config=config)
     value=topic if isinstance(topic,dict) else {'topic_key':str(topic),'angle':''}
     result=repository.reserve_plot({'id':episode_id,'channel':channel_id},value,script,allow_same_episode_revision=True)

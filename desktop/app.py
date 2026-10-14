@@ -53,10 +53,9 @@ class SingleInstance:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.handle = self.path.open("a+b")
         self.handle.seek(0)
-        if not self.handle.read(1):
-            self.handle.write(b"0")
-            self.handle.flush()
-        self.handle.seek(0)
+        # Windows byte-range locks may extend beyond EOF. Do not read or write
+        # the first byte before acquiring it: an existing Windows owner denies
+        # that I/O before we can translate lock contention to AlreadyRunning.
         try:
             if os.name == "nt":
                 import msvcrt

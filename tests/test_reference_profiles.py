@@ -45,7 +45,7 @@ def test_real_image_measurements_cache_and_content_invalidation(tmp_path):
     cache = tmp_path / 'cache' / 'reference-analysis' / f"{changed['hash']}.json"
     cache.write_text('broken', encoding='utf-8')
     assert not analyze_reference(path, tmp_path)['cache_hit']
-    assert json.loads(cache.read_text())['hash'] == changed['hash']
+    assert json.loads(cache.read_text(encoding='utf-8'))['hash'] == changed['hash']
 
 
 def test_video_samples_beginning_and_ending_with_real_audio(tmp_path):

@@ -20,6 +20,7 @@ import {
 import { VideoPreview } from "./VideoPreview";
 import { SubtitleGallery } from "./SubtitleGallery";
 import { HookControls } from "./HookControls";
+import { BrandingControls } from "./BrandingControls";
 import { LanguageVoice } from "./LanguageVoice";
 import { ThumbnailGallery } from "./ThumbnailGallery";
 export interface StoryProps {
@@ -703,6 +704,10 @@ export function Story({
               config={c}
               mode="story"
               onChange={(v) => change({ hook: v })}
+            />
+            <BrandingControls
+              value={c.branding || {}}
+              onChange={(v) => change({ branding: v })}
             />
             <Section title="Бюджет выпуска">
               <NumberField

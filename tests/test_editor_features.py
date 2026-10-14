@@ -73,7 +73,7 @@ def test_real_extended_hook_keeps_speech_time_mapping(media):
     cfg=ProjectConfig(clips=[{'asset_id':'video','end':1}],resolution=360,format='16:9',fps=24,subtitles={'enabled':True,'cue_timing':'source','cue_asset_id':'video','cues':[{'start':.1,'end':.8,'text':'Исходная фраза.'}]},hook={'mode':'manual','text':'Начало','duration':.5,'duration_mode':'extend'})
     out=execute(cfg,'export',root/'hook',ctx)
     assert out['verification']['duration']==pytest.approx(1.5,abs=.065)
-    timeline=json.loads((root/'hook/timeline.json').read_text());manifest=json.loads((root/'hook/hook.json').read_text())
+    timeline=json.loads((root/'hook/timeline.json').read_text(encoding='utf-8'));manifest=json.loads((root/'hook/hook.json').read_text(encoding='utf-8'))
     assert timeline['cues'][0]['start']==pytest.approx(.6)
     assert manifest['time_map']['prefix_seconds']==.5
     assert manifest['source_frame']['asset_id']=='video'
@@ -84,7 +84,7 @@ def test_real_drop_with_fade_outside_drop_preserves_total_duration(media):
     root,_,ctx=media
     cfg=ProjectConfig(mode='edits',clips=[{'asset_id':'video','end':.8},{'asset_id':'video','start':1,'end':1.8}],resolution=360,format='16:9',fps=24,transition='fade',transition_duration=.2,edits={'drop':{'enabled':True,'placement':'manual','start':1,'beat_sync':'grid'}},effects={'dynamic_accents':True,'zoom':.03})
     out=execute(cfg,'export',root/'drop-fade',ctx)
-    timeline=json.loads((root/'drop-fade/timeline.json').read_text())
+    timeline=json.loads((root/'drop-fade/timeline.json').read_text(encoding='utf-8'))
     assert out['verification']['duration']==pytest.approx(timeline['final_duration'],abs=.065)
     assert timeline['drop_plan'] and timeline['drop_plan'][0]['time']>=1
 
@@ -134,10 +134,10 @@ def test_one_button_edits_distinct_outputs_and_twelve_stage_report(media):
     intervals=[]
     for output in out['outputs']:
         folder=(root/'batch'/output['filename']).parent
-        report=json.loads((folder/'pipeline-report.json').read_text())
+        report=json.loads((folder/'pipeline-report.json').read_text(encoding='utf-8'))
         assert len(report['stages'])==12 and report['technical_verification']['decoded']
         assert all('parameters' in stage and 'timing_scope' in stage for stage in report['stages'])
-        timeline=json.loads((folder/'timeline.json').read_text());intervals.extend((s['src_in'],s['src_out']) for s in timeline['spans'])
+        timeline=json.loads((folder/'timeline.json').read_text(encoding='utf-8'));intervals.extend((s['src_in'],s['src_out']) for s in timeline['spans'])
     assert max(intervals[0][0],intervals[1][0])>=min(intervals[0][1],intervals[1][1])
 
 
@@ -196,3 +196,17 @@ def test_source_caption_continues_across_shots_and_fades_but_replay_stays_distin
     cfg.clips=[Clip(asset_id='video',end=1),Clip(asset_id='video',end=1)]
     result=remap_cues([cue],build_timeline(cfg,ctx.asset),'source','video')
     assert len(result)==2
+
+
+def test_cyrillic_film_cache_survives_windows_cp1252_default(media,monkeypatch):
+    _,assets,ctx=media
+    assets['video']['name']='Индексация — русский фильм'
+    cfg=ProjectConfig(mode='edits',clips=[{'asset_id':'video'}],automation={'max_index_frames':0})
+    first=ensure_film_index(cfg,ctx,'video')
+    original=Path.read_text
+    def windows_read(path,*args,**kwargs):
+        if not args:kwargs.setdefault('encoding','cp1252')
+        return original(path,*args,**kwargs)
+    monkeypatch.setattr(Path,'read_text',windows_read)
+    cached=ensure_film_index(cfg,ctx,'video')
+    assert cached['cache_hit'] and cached['source_name']==first['source_name']=='Индексация — русский фильм'

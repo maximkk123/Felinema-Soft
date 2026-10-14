@@ -112,7 +112,7 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
             if not re.fullmatch(r'[a-f0-9]{64}',digest):raise ValueError('No accepted budget baseline')
             path=service.directory/'budget_baselines'/(digest+'.json')
             if not path.is_file():raise ValueError('Baseline evidence file is unavailable')
-            value=json.loads(path.read_text())
+            value=json.loads(path.read_text(encoding='utf-8'))
             if value.get('channel_id')!=channel_id:raise ValueError('Baseline belongs to another channel')
             return value
         except (ValueError,RuntimeError) as exc:raise error(exc) from None

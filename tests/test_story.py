@@ -182,10 +182,10 @@ def test_real_free_voice_render_caption_cache_and_export_change(tmp_path, monkey
     first = run_story(config, tmp_path/"first", context(tmp_path))
     assert first["paid_api_calls"] == 0
     assert first["cache_hits"] == {"audio":0,"images":0,"motion":0}
-    checked = json.loads((tmp_path/"first"/"verification.json").read_text())
+    checked = json.loads((tmp_path/"first"/"verification.json").read_text(encoding='utf-8'))
     assert checked["decoded"] and checked["has_audio"]
     assert (checked["width"],checked["height"]) == (854,480)
-    script = json.loads((tmp_path/"first"/"script.json").read_text())
+    script = json.loads((tmp_path/"first"/"script.json").read_text(encoding='utf-8'))
     assert script["original_script"] == config.script_text
     assert script["narration_script"] == config.script_text
     import array
@@ -235,7 +235,7 @@ def test_exact_narration_and_continuous_shots(tmp_path):
     config = StoryConfig(script_text="Кот Феликс любил смотреть на море. Каждое утро он встречал друзей около маяка.",
                          generation_count=1, clip_seconds=3, animation_mode="continuous", output_resolution="480p")
     natural = run_story(config, tmp_path/"natural", context(tmp_path))
-    provenance = json.loads((tmp_path/"natural"/"provenance.json").read_text())["scenes"]
+    provenance = json.loads((tmp_path/"natural"/"provenance.json").read_text(encoding='utf-8'))["scenes"]
     assert len(provenance) >= 2
     assert len({entry["motion_key"] for entry in provenance}) == len(provenance)
     assert len({entry["seed"] for entry in provenance}) == len(provenance)
@@ -244,7 +244,7 @@ def test_exact_narration_and_continuous_shots(tmp_path):
     result = run_story(exact, tmp_path/"exact", context(tmp_path))
     assert abs(result["duration"] - target) < 1/24
     assert abs(result["plan"]["scenes"][-1]["end"] - target) < 1/48000
-    captions = json.loads((tmp_path/"exact"/"subtitle_cues.json").read_text())["cues"]
+    captions = json.loads((tmp_path/"exact"/"subtitle_cues.json").read_text(encoding='utf-8'))["cues"]
     assert abs(captions[-1]["end"] - target) < 1/48000
     with wave.open(str(tmp_path/"exact"/"narration.wav"), "rb") as audio:
         assert abs(audio.getnframes()/audio.getframerate() - target) < 1/48000

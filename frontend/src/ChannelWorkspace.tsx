@@ -26,6 +26,7 @@ import { NetworkPanel } from "./NetworkPanel";
 import { VideoPreview } from "./VideoPreview";
 import { MonthlyBudget } from "./MonthlyBudget";
 import { ThumbnailGallery } from "./ThumbnailGallery";
+import { BrandingControls } from "./BrandingControls";
 import { ChannelOnboarding } from "./ChannelOnboarding";
 import { ProviderCatalog } from "./ProviderCatalog";
 
@@ -1090,45 +1091,20 @@ export function ChannelWorkspace({
                       : projectChange({ hook: v })
                   }
                 />
-                <Field label="Название / водяной знак">
-                  <input
-                    value={channel.branding?.channel_name || ""}
-                    onChange={(e) =>
+                {isStory && (
+                  <BrandingControls
+                    value={channel.branding || story.branding || {}}
+                    onChange={(branding) =>
                       patch({
-                        branding: {
-                          ...channel.branding,
-                          channel_name: e.target.value,
-                        },
+                        branding,
                         production: {
                           ...production,
-                          story: {
-                            ...story,
-                            branding: {
-                              ...story.branding,
-                              channel_name: e.target.value,
-                            },
-                          },
+                          story: { ...story, branding },
                         },
                       })
                     }
                   />
-                </Field>
-                <Toggle
-                  label="Оформление в кадре"
-                  value={channel.branding?.enabled || false}
-                  onChange={(v) =>
-                    patch({
-                      branding: { ...channel.branding, enabled: v },
-                      production: {
-                        ...production,
-                        story: {
-                          ...story,
-                          branding: { ...story.branding, enabled: v },
-                        },
-                      },
-                    })
-                  }
-                />
+                )}
                 <p className="microcopy">
                   Настройки этого канала независимы. Изменение оформления не
                   должно заново генерировать неизменные сцены или голос.
@@ -1244,7 +1220,19 @@ export function ChannelWorkspace({
                 <ChannelOnboarding
                   key={selectedId}
                   channel={channel}
-                  onChange={patch}
+                  onChange={(p) =>
+                    patch({
+                      ...p,
+                      ...(p.branding
+                        ? {
+                            production: {
+                              ...production,
+                              story: { ...story, branding: p.branding },
+                            },
+                          }
+                        : {}),
+                    })
+                  }
                 />
                 <NetworkPanel
                   key={selectedId}
@@ -1321,6 +1309,7 @@ export function ChannelWorkspace({
                 <h3>Смета профиля</h3>
                 <MonthlyBudget
                   channel={channel}
+                  availableChannels={channels}
                   workspaceLimit={c.budget?.monthly_limit_usd || 20}
                   onApply={patch}
                 />

@@ -179,7 +179,7 @@ class PublishingService:
 
     def metadata(self,job_id,index=0):
         job,path=self.output(job_id,index); measured=probe(path)
-        timeline_path=path.parent/'timeline.json'; timeline=json.loads(timeline_path.read_text()) if timeline_path.exists() else {}
+        timeline_path=path.parent/'timeline.json'; timeline=json.loads(timeline_path.read_text(encoding='utf-8')) if timeline_path.exists() else {}
         scenes=[]
         for scene in timeline.get('scenes',timeline.get('spans',[])):
             start=scene.get('render_start',scene.get('out_in',scene.get('start',0)))

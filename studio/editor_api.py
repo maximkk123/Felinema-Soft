@@ -79,7 +79,7 @@ def create_router(directory:Path,store,enqueue):
         values=[]
         for path in (directory/'cache'/'film-index').glob('*/index.json'):
             try:
-                item=json.loads(path.read_text())
+                item=json.loads(path.read_text(encoding='utf-8'))
                 values.append({k:item[k] for k in ('id','asset_id','source_hash','duration','version','warnings') if k in item}|{'scenes':len(item.get('scenes',[])),'cues':len(item.get('cues',[])),'frames':len(item.get('frames',[]))})
             except (OSError,ValueError):continue
         return values

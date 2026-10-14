@@ -157,8 +157,8 @@ def test_resumable_upload_and_no_duplicate_after_thumbnail_failure(tmp_path):
     assert result['video_id']=='youtube-video'
     publisher.upload(**arguments)
     assert len([r for r in requests if r.method=='POST' and r.url.path.endswith('/videos')])==1
-    assert 'test-token' not in journal.read_text()
-    assert 'session/123' not in journal.read_text()
+    assert 'test-token' not in journal.read_text(encoding='utf-8')
+    assert 'session/123' not in journal.read_text(encoding='utf-8')
     thumbnail=tmp_path/'thumb.jpg'; thumbnail.write_bytes(b'image')
     for _ in range(3): publisher.upload_thumbnail(channel='main',youtube_channel_id='UC'+'x'*22,video_id='youtube-video',thumbnail=thumbnail,journal=journal)
     with pytest.raises(PublicationBlocked): publisher.upload_thumbnail(channel='main',youtube_channel_id='UC'+'x'*22,video_id='youtube-video',thumbnail=thumbnail,journal=journal)
@@ -177,7 +177,7 @@ def test_final_chunk_lost_response_blocks_new_upload(tmp_path):
     with pytest.raises(UploadUncertain): publisher.upload(**args)
     with pytest.raises(UploadUncertain): publisher.upload(**args)
     assert len(sessions)==1
-    assert json.loads(args['journal'].read_text())['state']=='upload_uncertain'
+    assert json.loads(args['journal'].read_text(encoding='utf-8'))['state']=='upload_uncertain'
 
 
 def test_publication_requires_optin_before_any_http(tmp_path):
@@ -220,7 +220,7 @@ def test_workflow_roles_review_off_no_search(tmp_path,monkeypatch):
     script,text=workflow.generated_script()
     assert text=='The cat found a home.'
     assert roles==['editor','writer','director']
-    assert json.loads((workflow.directory/'quality_report.json').read_text())['status']=='disabled_by_user'
+    assert json.loads((workflow.directory/'quality_report.json').read_text(encoding='utf-8'))['status']=='disabled_by_user'
     workflow.generated_script()
     assert roles==['editor','writer','director']
 
@@ -295,7 +295,7 @@ def test_semantic_source_plan_uses_transcript_and_rejects_fabricated_interval(tm
     from autotube.workflows import Workflow,WorkflowError
     store=Store(tmp_path/'data')
     source=tmp_path/'video.mp4'; source.write_bytes(b'schema-only fixture')
-    transcript=tmp_path/'transcript.srt'; transcript.write_text('1\n00:00:00,000 --> 00:00:05,000\nFirst actual line.\n\n2\n00:00:05,000 --> 00:00:10,000\nSecond actual line.\n')
+    transcript=tmp_path/'transcript.srt'; transcript.write_text('1\n00:00:00,000 --> 00:00:05,000\nFirst actual line.\n\n2\n00:00:05,000 --> 00:00:10,000\nSecond actual line.\n',encoding='utf-8')
     store.add_asset({'id':'video','name':'video','path':str(source),'hash':'hash','category':'video','metadata':{'duration':10,'width':1920,'height':1080,'has_audio':True,'type':'video'}})
     store.add_asset({'id':'sub','name':'sub','path':str(transcript),'hash':'subhash','category':'subtitle','metadata':{'type':'subtitle'}})
     service=AutoTubeService(store.directory,store.enqueue,store.jobs,store.job,list_assets=store.assets)
@@ -311,7 +311,7 @@ def test_semantic_source_plan_uses_transcript_and_rejects_fabricated_interval(tm
     monkeypatch.setattr(workflow.roles,'run',director)
     plan=workflow.source_plan({'mode':'general','clips':[{'asset_id':'video','start':0,'end':10}]})
     assert plan['clips'][0]['end']==10
-    assert json.loads((workflow.directory/'quality_report.json').read_text())['status']=='disabled_by_user'
+    assert json.loads((workflow.directory/'quality_report.json').read_text(encoding='utf-8'))['status']=='disabled_by_user'
     (workflow.directory/'source_direction.json').unlink()
     monkeypatch.setattr(workflow.roles,'run',lambda role,prompt:{'clips':[{'asset_id':'unapproved-video','start':0,'end':10}],'style':{}})
     with pytest.raises(WorkflowError,match='outside'): workflow.source_plan({'mode':'general','clips':[{'asset_id':'video','start':0,'end':10}]})
