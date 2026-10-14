@@ -56,12 +56,14 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $installer = "$env:RUNNER_TEMP/espeak-ng-1.52.0.msi"
+          # Windows Installer parses forward slashes as options even when other
+          # PowerShell/file APIs accept mixed separators. Use native paths.
+          $installer = Join-Path $env:RUNNER_TEMP 'espeak-ng-1.52.0.msi'
           Invoke-WebRequest 'https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi' -OutFile $installer
           $expected = '7f673c709ea5dd579d3b5ebb98688cc575328a6ab7438d2bc405b88cedaeafb9'
           if ((Get-FileHash $installer -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'eSpeak NG checksum mismatch' }
-          $msiLog = "$env:RUNNER_TEMP/espeak-install.log"
-          $voiceRoot = "$env:RUNNER_TEMP/espeak-runtime"
+          $msiLog = Join-Path $env:RUNNER_TEMP 'espeak-install.log'
+          $voiceRoot = Join-Path $env:RUNNER_TEMP 'espeak-runtime'
           New-Item -ItemType Directory -Force -Path $voiceRoot | Out-Null
           $process = Start-Process msiexec.exe -ArgumentList @('/a',"`"$installer`"",'/qn','/norestart',"TARGETDIR=`"$voiceRoot`"",'/l*v',"`"$msiLog`"") -Wait -PassThru
           if ($process.ExitCode -notin @(0,3010)) {
