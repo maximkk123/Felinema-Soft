@@ -1,0 +1,61 @@
+{
+  "models": [
+    {
+      "name": "qwen2.5-7b-instruct",
+      "model": "qwen2.5-7b-instruct",
+      "modified_at": "",
+      "size": "",
+      "digest": "",
+      "type": "model",
+      "description": "",
+      "tags": [
+        ""
+      ],
+      "capabilities": [
+        "completion"
+      ],
+      "parameters": "",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "",
+        "families": [
+          ""
+        ],
+        "parameter_size": "",
+        "quantization_level": ""
+      }
+    }
+  ],
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen2.5-7b-instruct",
+      "aliases": [
+        "qwen2.5-7b-instruct"
+      ],
+      "tags": [],
+      "object": "model",
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "created": 1791946238,
+      "owned_by": "llamacpp",
+      "meta": {
+        "vocab_type": 2,
+        "n_vocab": 152064,
+        "n_ctx": 16384,
+        "n_ctx_train": 131072,
+        "n_embd": 3584,
+        "n_params": 7615616512,
+        "size": 4677120000,
+        "ftype": "Q4_K - Medium"
+      }
+    }
+  ]
+}

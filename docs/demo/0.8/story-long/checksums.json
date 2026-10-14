@@ -1,0 +1,28 @@
+{
+  "initial_autotube_job": {
+    "path": "/workspace/felinema-coherent-validation/jobs/faebc98fc852466eba86efbfd28eaa1e/output.mp4",
+    "sha256": "22478bfd7d6455b62e040672db2a1018e27dbd0f89244fd107a53da3876895e3",
+    "bytes": 85442597,
+    "included_in_git": false
+  },
+  "original": {
+    "path": "/workspace/story-long-layout-validation/video/output.mp4",
+    "sha256": "fe54755c92dc7544e3c9349d64195f0621dcdb81feaac7cb8b4df493f4e71c03",
+    "bytes": 85425728,
+    "included_in_git": false,
+    "width": 1280,
+    "height": 720
+  },
+  "distribution": {
+    "path": "../story-long.mp4",
+    "sha256": "22bb6cdb84081b9ca6781a87ab6cbb31eb20d828adf4cd11781e63e8477e2964",
+    "bytes": 25740285,
+    "width": 854,
+    "height": 480
+  },
+  "prepared_script": {
+    "path": "../../../../examples/story_features/lighthouse-long-script.txt",
+    "sha256": "b64ca6b4435861116d1db5b5ca5a4e5894c87fd4a3f7c071e2dbb081a7d53c38",
+    "body_words": 2096
+  }
+}

@@ -29,7 +29,10 @@
       "tests/test_editor.py::test_plan_is_not_video_and_edited_plan_is_used",
       "tests/test_api_workflows.py::test_actual_autotube_story_video_through_api"
     ],
-    "evidence": [],
+    "evidence": [
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
+    ],
     "limitations": [],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -46,7 +49,10 @@
       "tests/test_editor.py::test_plan_is_not_video_and_edited_plan_is_used",
       "tests/test_api_workflows.py::test_actual_autotube_story_video_through_api"
     ],
-    "evidence": [],
+    "evidence": [
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
+    ],
     "limitations": [],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -132,7 +138,10 @@
       "tests/test_editor.py::test_autocut_separate_outputs_and_no_random_padding",
       "tests/test_editor_features.py::test_strict_duration_rejects_truncated_quote_and_montage_is_honest"
     ],
-    "evidence": [],
+    "evidence": [
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
+    ],
     "limitations": [],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -151,10 +160,12 @@
     "evidence": [
       "examples/local_models/text-proof.json",
       "examples/local_models/vision-proof.json",
-      "examples/local_models/README.md"
+      "examples/local_models/README.md",
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
     ],
     "limitations": [
-      "Смысловая связность и различие концепций требуют реально работающей local/API LLM и просмотра итогов; тесты контрактов не доказывают художественное качество каждого фильма."
+      "Полный Sintel индексирован: 182 группы сцен, 24 настоящих VLM-кадра покрывают 21 группу; события между выборками неизвестны. Qwen2.5-3B отклонена за цитаты вне выбранных сцен. Дополнительная реальная Qwen2.5-7B после одного ограниченного повтора соблюла привязку цитат, но не подтвердила завершение сюжета: 0 допустимых montage-кандидатов, автоматический ролик не создан. Динамический демонстрационный эдит использует явно указанный ручной выбор; смысловое качество остаётся частично подтверждённым."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -209,10 +220,12 @@
     "evidence": [
       "examples/local_models/text-proof.json",
       "examples/local_models/vision-proof.json",
-      "examples/local_models/README.md"
+      "examples/local_models/README.md",
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
     ],
     "limitations": [
-      "Смысловая связность и различие концепций требуют реально работающей local/API LLM и просмотра итогов; тесты контрактов не доказывают художественное качество каждого фильма."
+      "Полный Sintel индексирован: 182 группы сцен, 24 настоящих VLM-кадра покрывают 21 группу; события между выборками неизвестны. Qwen2.5-3B отклонена за цитаты вне выбранных сцен. Дополнительная реальная Qwen2.5-7B после одного ограниченного повтора соблюла привязку цитат, но не подтвердила завершение сюжета: 0 допустимых montage-кандидатов, автоматический ролик не создан. Динамический демонстрационный эдит использует явно указанный ручной выбор; смысловое качество остаётся частично подтверждённым."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -242,7 +255,10 @@
       "tests/test_editor_features.py",
       "tests/test_editor.py::test_drop_impact_and_kinetic_cyrillic"
     ],
-    "evidence": [],
+    "evidence": [
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
+    ],
     "limitations": [
       "Базовый native export не требует Adobe/API; расширенная семантика и ASR требуют отдельно установленных локальных моделей."
     ],
@@ -359,10 +375,12 @@
     "evidence": [
       "docs/demo/0.8/ltx/three-seconds-verification.json",
       "docs/demo/0.8/ltx/README.md",
-      "examples/local_models/text-proof.json"
+      "examples/local_models/text-proof.json",
+      "docs/demo/0.8/story-ltx/README.md",
+      "docs/demo/0.8/story-ltx/verification.json"
     ],
     "limitations": [
-      "Бесплатный цикл с заранее заданным сценарием и процедурными иллюстрациями проверен. Настоящий LTX CPU отдельно создал 73 кадра 288×160 из готовой иллюстрации; это не проверка полностью нейросетевого производства любого сюжета. Живые платные генераторы не вызывались; GPU и Windows inference не проверены."
+      "Бесплатный цикл с заранее заданным сценарием и процедурными иллюстрациями проверен. Настоящая Story из трёх LTX-сцен экспортирована в 720p с голосом и ASS: 29,5 с, каждая сцена получена из готового рисунка на CPU в 288×160 и повторяется; это не полностью нейросетевой цикл LLM→text-to-image→video. Живые платные генераторы, GPU и Windows inference не проверены."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -385,10 +403,12 @@
     "evidence": [
       "docs/demo/0.8/ltx/three-seconds-verification.json",
       "docs/demo/0.8/ltx/README.md",
-      "examples/local_models/text-proof.json"
+      "examples/local_models/text-proof.json",
+      "docs/demo/0.8/story-ltx/README.md",
+      "docs/demo/0.8/story-ltx/verification.json"
     ],
     "limitations": [
-      "Бесплатный цикл с заранее заданным сценарием и процедурными иллюстрациями проверен. Настоящий LTX CPU отдельно создал 73 кадра 288×160 из готовой иллюстрации; это не проверка полностью нейросетевого производства любого сюжета. Живые платные генераторы не вызывались; GPU и Windows inference не проверены."
+      "Бесплатный цикл с заранее заданным сценарием и процедурными иллюстрациями проверен. Настоящая Story из трёх LTX-сцен экспортирована в 720p с голосом и ASS: 29,5 с, каждая сцена получена из готового рисунка на CPU в 288×160 и повторяется; это не полностью нейросетевой цикл LLM→text-to-image→video. Живые платные генераторы, GPU и Windows inference не проверены."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -449,7 +469,9 @@
     "evidence": [
       "examples/story_features/README.md",
       "docs/demo/0.8/browser-acceptance.json",
-      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+      "docs/demo/0.8/INTERFACE_TEST_RU.md",
+      "docs/demo/0.8/story-ltx/README.md",
+      "docs/demo/0.8/story-ltx/verification.json"
     ],
     "limitations": [],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
@@ -802,11 +824,13 @@
       "tests/test_editor_features.py::test_rules_hook_is_evidence_bound_and_cannot_fake_clips",
       "tests/test_editor_features.py::test_real_extended_hook_keeps_speech_time_mapping",
       "tests/test_editor_features.py::test_real_local_hook_voice_is_measured_and_mixed",
-      "frontend/tests/features.spec.ts"
+      "frontend/tests/features.spec.ts",
+      "frontend/tests/advanced-settings.spec.ts"
     ],
     "evidence": [
       "docs/demo/0.8/browser-acceptance.json",
-      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+      "docs/demo/0.8/INTERFACE_TEST_RU.md",
+      "frontend/README.md"
     ],
     "limitations": [],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
@@ -1103,10 +1127,12 @@
     "evidence": [
       "examples/local_models/text-proof.json",
       "examples/local_models/vision-proof.json",
-      "examples/local_models/README.md"
+      "examples/local_models/README.md",
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
     ],
     "limitations": [
-      "Все этапы имеют исполнители и переключатели; полноценный ASR/семантика требуют локальных моделей. Смысловые паузы и качество сопровождения сложной смены лиц требуют просмотра реального фильма."
+      "Настоящий 36,83-секундный Edits прошёл все 12 этапов с Whisper base, защитой пауз измеренной тишиной, Haar-трекингом и явным запасным crop; текст взят из официальных субтитров из-за пропусков ASR. Это не доказывает художественно правильное понимание всех пауз, лиц и сюжетов."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -1124,9 +1150,12 @@
       "tests/test_editor.py::test_face_tracking_no_face_stays_inside_manual_crop",
       "tests/test_editor_features.py"
     ],
-    "evidence": [],
+    "evidence": [
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
+    ],
     "limitations": [
-      "Все этапы имеют исполнители и переключатели; полноценный ASR/семантика требуют локальных моделей. Смысловые паузы и качество сопровождения сложной смены лиц требуют просмотра реального фильма."
+      "Настоящий 36,83-секундный Edits прошёл все 12 этапов с Whisper base, защитой пауз измеренной тишиной, Haar-трекингом и явным запасным crop; текст взят из официальных субтитров из-за пропусков ASR. Это не доказывает художественно правильное понимание всех пауз, лиц и сюжетов."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -1144,9 +1173,12 @@
       "tests/test_editor.py::test_face_tracking_no_face_stays_inside_manual_crop",
       "tests/test_editor_features.py"
     ],
-    "evidence": [],
+    "evidence": [
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
+    ],
     "limitations": [
-      "Все этапы имеют исполнители и переключатели; полноценный ASR/семантика требуют локальных моделей. Смысловые паузы и качество сопровождения сложной смены лиц требуют просмотра реального фильма."
+      "Настоящий 36,83-секундный Edits прошёл все 12 этапов с Whisper base, защитой пауз измеренной тишиной, Haar-трекингом и явным запасным crop; текст взят из официальных субтитров из-за пропусков ASR. Это не доказывает художественно правильное понимание всех пауз, лиц и сюжетов."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -1162,7 +1194,10 @@
       "tests/test_editor.py::test_transitions_and_music_pause",
       "tests/test_editor.py::test_drop_impact_and_kinetic_cyrillic"
     ],
-    "evidence": [],
+    "evidence": [
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
+    ],
     "limitations": [
       "Применены native эффекты/переходы; точное повторение сложного авторского AE оформления не заявляется."
     ],
@@ -1182,7 +1217,9 @@
       "tests/test_editor.py::test_drop_impact_and_kinetic_cyrillic"
     ],
     "evidence": [
-      "docs/REFERENCE_ANALYSIS_RU.md"
+      "docs/REFERENCE_ANALYSIS_RU.md",
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
     ],
     "limitations": [
       "Измеренные акценты и отдельные планы DROP реализованы; художественная синхронизация нового полного примера и музыкальное прослушивание отмечаются отдельно."
@@ -1203,7 +1240,9 @@
       "tests/test_editor.py::test_drop_impact_and_kinetic_cyrillic"
     ],
     "evidence": [
-      "docs/REFERENCE_ANALYSIS_RU.md"
+      "docs/REFERENCE_ANALYSIS_RU.md",
+      "docs/demo/0.8/editor/README_RU.md",
+      "docs/demo/0.8/editor/manifest.json"
     ],
     "limitations": [
       "Измеренные акценты и отдельные планы DROP реализованы; художественная синхронизация нового полного примера и музыкальное прослушивание отмечаются отдельно."
@@ -1431,12 +1470,14 @@
     "checks": [
       "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
       "tests/test_channel_profiles.py::test_branding_unconfirmed_readback_never_claims_success",
-      "frontend/tests/features.spec.ts"
+      "frontend/tests/features.spec.ts",
+      "frontend/tests/advanced-settings.spec.ts"
     ],
     "evidence": [
       "examples/story_features/README.md",
       "docs/demo/0.8/browser-acceptance.json",
-      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+      "docs/demo/0.8/INTERFACE_TEST_RU.md",
+      "frontend/README.md"
     ],
     "limitations": [
       "Локальный draft не создаёт YouTube аккаунт, публикация не включается автоматически.",
@@ -1633,12 +1674,14 @@
       "tests/test_channel_profiles.py::test_real_youtube_bindings_unique",
       "tests/test_autotube.py::test_oauth_pkce_and_channel_mismatch",
       "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
-      "frontend/tests/features.spec.ts"
+      "frontend/tests/features.spec.ts",
+      "frontend/tests/advanced-settings.spec.ts"
     ],
     "evidence": [
       "examples/story_features/README.md",
       "docs/demo/0.8/browser-acceptance.json",
-      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+      "docs/demo/0.8/INTERFACE_TEST_RU.md",
+      "frontend/README.md"
     ],
     "limitations": [
       "Официальные шаги/каналId/readback и идемпотентность реализованы и проверены mock transport; живой OAuth,100реальных привязок, изменение настоящего канала и платный brand API не запускались.",
@@ -2145,15 +2188,19 @@
     "status": "implemented",
     "implementation": [
       "studio/budget.py",
-      "frontend/src/MonthlyBudget.tsx"
+      "frontend/src/MonthlyBudget.tsx",
+      "frontend/src/AccountPlans.tsx"
     ],
     "checks": [
-      "tests/test_provider_features.py"
+      "tests/test_provider_features.py",
+      "frontend/tests/advanced-settings.spec.ts"
     ],
-    "evidence": [],
+    "evidence": [
+      "frontend/README.md"
+    ],
     "limitations": [
       "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается.",
-      "Редактор общих подписок/аккаунтных квот в текущем UI не открыт; расчёт и сохранение проверены через API/модели, а не пользовательский экран покупки."
+      "Пользователь вводит условия подписок и остатки вручную; реальная покупка, получение баланса и банковские списания не проверены. UI редактирует один производственный формат текущего канала; сохранённые другие форматы не удаляются."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },
@@ -2163,15 +2210,19 @@
     "status": "implemented",
     "implementation": [
       "studio/budget.py",
-      "frontend/src/MonthlyBudget.tsx"
+      "frontend/src/MonthlyBudget.tsx",
+      "frontend/src/AccountPlans.tsx"
     ],
     "checks": [
-      "tests/test_provider_features.py"
+      "tests/test_provider_features.py",
+      "frontend/tests/advanced-settings.spec.ts"
     ],
-    "evidence": [],
+    "evidence": [
+      "frontend/README.md"
+    ],
     "limitations": [
       "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается.",
-      "Редактор общих подписок/аккаунтных квот в текущем UI не открыт; расчёт и сохранение проверены через API/модели, а не пользовательский экран покупки."
+      "Пользователь вводит условия подписок и остатки вручную; реальная покупка, получение баланса и банковские списания не проверены. UI редактирует один производственный формат текущего канала; сохранённые другие форматы не удаляются."
     ],
     "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
   },

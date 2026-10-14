@@ -39,6 +39,9 @@ uv run --no-sync python -m desktop.app
 - [Матрица 138 критериев расширения 0.8](docs/REQUIREMENTS_AUDIT_RU.md)
 - [Разбор восьми доступных примеров эдитов](docs/REFERENCE_ANALYSIS_RU.md)
 - [Полный фильм Sintel: источник и лицензия теста](docs/SINTEL_TEST_SOURCE_RU.md)
+- [Эдиты и AutoCut из полного фильма: пять видео и отчёты](docs/demo/0.8/editor/README_RU.md)
+- [Story: все три сцены LTX, русский голос и субтитры](docs/demo/0.8/story-ltx.mp4)
+- [Длинный Story: 15 минут 22 секунды](docs/demo/0.8/story-long.mp4)
 - [Фактическая проверка версии 0.8](docs/VALIDATION_0.8_RU.md)
 - [Сметы Story на 10, 20 и 30 минут](docs/STORY_BUDGET_EXAMPLES_RU.md)
 

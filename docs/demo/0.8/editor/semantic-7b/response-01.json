@@ -1,0 +1,42 @@
+{
+  "arcs": [
+    {
+      "title": "Blade's Dark Past",
+      "summary": "Blade has a dark past, shedding innocent blood.",
+      "scene_ids": [
+        "s00030",
+        "s00031",
+        "s00032",
+        "s00033",
+        "s00034",
+        "s00035"
+      ],
+      "characters": [],
+      "theme": "Dark Blade",
+      "closure": "unknown",
+      "closure_reason": "Inferior context for closure",
+      "context_dependencies": [],
+      "evidence_quotes": [
+        "It has shed much innocent blood."
+      ]
+    },
+    {
+      "title": "Traveler's Warning",
+      "summary": "Traveler is warned about traveling alone in the land of gatekeepers.",
+      "scene_ids": [
+        "s00036",
+        "s00037",
+        "s00038",
+        "s00039"
+      ],
+      "characters": [],
+      "theme": "Travel Warning",
+      "closure": "unknown",
+      "closure_reason": "No clear resolution",
+      "context_dependencies": [],
+      "evidence_quotes": [
+        "You're a fool for traveling alone, so completely unprepared."
+      ]
+    }
+  ]
+}

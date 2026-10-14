@@ -1,0 +1,26 @@
+[
+  {
+    "timestamp_seconds": 1.5,
+    "file": "frames/frame-01.jpg"
+  },
+  {
+    "timestamp_seconds": 150,
+    "file": "frames/frame-02.jpg"
+  },
+  {
+    "timestamp_seconds": 330,
+    "file": "frames/frame-03.jpg"
+  },
+  {
+    "timestamp_seconds": 510,
+    "file": "frames/frame-04.jpg"
+  },
+  {
+    "timestamp_seconds": 690,
+    "file": "frames/frame-05.jpg"
+  },
+  {
+    "timestamp_seconds": 915,
+    "file": "frames/frame-06.jpg"
+  }
+]

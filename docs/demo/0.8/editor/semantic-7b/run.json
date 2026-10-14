@@ -1,0 +1,24 @@
+{
+  "status": "rejected_or_failed",
+  "seconds": 89.40639624299729,
+  "requests": 2,
+  "feedback_retries": 1,
+  "api_cost_usd": 0,
+  "model": "qwen2.5-7b-instruct",
+  "error": "Модель выдумала цитату, которой нет в транскрипте",
+  "events": [
+    {
+      "request": 1,
+      "validation_errors": [
+        "Arc 1: quoted text \"You're a fool for traveling alone, so completely unprepared.\" is not an exact substring of text in SELECTED scene IDs ['s00036', 's00037', 's00038', 's00039']. Context_before/context_after is not selected evidence. Choose the actual scene containing the quote or omit that quote."
+      ]
+    },
+    {
+      "request": 2,
+      "validation_errors": [
+        "Arc 0: quoted text \"You're a fool for traveling alone, so completely unprepared.\" is not an exact substring of text in SELECTED scene IDs ['s00031', 's00032', 's00033', 's00034', 's00035']. Context_before/context_after is not selected evidence. Choose the actual scene containing the quote or omit that quote."
+      ],
+      "is_single_global_retry": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+semantic_index 0.0 Локальная/выбранная модель связывает подтверждённые реплики со сценами
+Traceback (most recent call last):
+  File "<validation-scripts>/semantic_7b_bounded.py", line 55, in <module>
+    enriched=semantic_annotations(index,cfg,ctx);atomic_json(folder/'film-index.json',enriched)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository>/studio/film_index.py", line 215, in semantic_annotations
+    if any(not isinstance(q,str) or q not in evidence for q in quotes):raise ValueError('Модель выдумала цитату, которой нет в транскрипте')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Модель выдумала цитату, которой нет в транскрипте
+Traceback (most recent call last):
+  File "<validation-scripts>/semantic_7b_bounded.py", line 55, in <module>
+    enriched=semantic_annotations(index,cfg,ctx);atomic_json(folder/'film-index.json',enriched)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository>/studio/film_index.py", line 215, in semantic_annotations
+    if any(not isinstance(q,str) or q not in evidence for q in quotes):raise ValueError('Модель выдумала цитату, которой нет в транскрипте')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Модель выдумала цитату, которой нет в транскрипте

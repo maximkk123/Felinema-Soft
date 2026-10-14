@@ -1,0 +1,29 @@
+{
+  "job_id": "faebc98fc852466eba86efbfd28eaa1e",
+  "duration_seconds": 922.35,
+  "body_words": 2096,
+  "prepared_script_generated_by_application": false,
+  "scenes": 20,
+  "unique_image_hashes": 20,
+  "ltx_scenes": 1,
+  "camera_scenes": 19,
+  "ltx_clip_requested_seconds": 3,
+  "ltx_native_resolution": [
+    288,
+    160
+  ],
+  "ltx_cached": true,
+  "tts": "eSpeak NG / ru / speed150",
+  "api_calls": 0,
+  "api_cost_usd": 0,
+  "youtube_published": false,
+  "full_preview_decode": true,
+  "original_media_not_duplicated_in_git": true,
+  "opening_layout_fixed": true,
+  "rerender_api_calls": 0,
+  "rerender_cache_hits": {
+    "audio": 20,
+    "images": 20,
+    "motion": 20
+  }
+}

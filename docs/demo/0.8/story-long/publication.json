@@ -1,0 +1,16 @@
+{
+  "id": "159e4028f6be4bcd8d7a54d0e6b73bc4",
+  "channel": "main",
+  "kind": "custom",
+  "format": "story",
+  "state": "ready",
+  "job_id": "faebc98fc852466eba86efbfd28eaa1e",
+  "attempts": 1,
+  "video_id": null,
+  "error": null,
+  "created": "2026-10-14T02:26:08+00:00",
+  "updated": "2026-10-14T02:32:09+00:00",
+  "publish_policy": "never",
+  "youtube_published": false,
+  "verification_basis": "frozen job execution_context and persisted episode row"
+}

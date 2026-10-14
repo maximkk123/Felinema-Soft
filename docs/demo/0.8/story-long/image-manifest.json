@@ -1,0 +1,162 @@
+[
+  {
+    "scene_id": "scene-001",
+    "file": "images/scene-001.png",
+    "image_cache_key": "61dddd7f8d70a2262203d9b7e7b10a85839af41a077dc54734e9939941a7e636",
+    "sha256": "4461362eeb56f6dd6a656b5a09bd7ece4654f0e3dc2807b78704e0d7018a681b",
+    "bytes": 91728,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/61dddd7f8d70a2262203d9b7e7b10a85839af41a077dc54734e9939941a7e636/image.png"
+  },
+  {
+    "scene_id": "scene-002",
+    "file": "images/scene-002.png",
+    "image_cache_key": "b8b76e751bdb9e865738ace605d438fcfb8cfa4be17f28005e33df80117c2d3c",
+    "sha256": "13146e8fc8014f447c370b709c1d554c6b59ae7ad8ecc34ce217b51fb0d4dfbc",
+    "bytes": 91927,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/b8b76e751bdb9e865738ace605d438fcfb8cfa4be17f28005e33df80117c2d3c/image.png"
+  },
+  {
+    "scene_id": "scene-003",
+    "file": "images/scene-003.png",
+    "image_cache_key": "2f97c87a4f8479f1f26436d30b8af754de886c90f2dc03e3345fa8c0da9c77f1",
+    "sha256": "cd48b0de844c64e2329870d3a38992b68fe83879f707dc6a3c19d7ec3ef6cd84",
+    "bytes": 88266,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/2f97c87a4f8479f1f26436d30b8af754de886c90f2dc03e3345fa8c0da9c77f1/image.png"
+  },
+  {
+    "scene_id": "scene-004",
+    "file": "images/scene-004.png",
+    "image_cache_key": "e3322f458402275cac3383c5f5f8bdcd7b6b9f059f52c1081496f285d7277662",
+    "sha256": "f8aacd6ebb344f9c7ce110dc58dff98bdec251b325056d91c8e9de78adc04bd2",
+    "bytes": 67252,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/e3322f458402275cac3383c5f5f8bdcd7b6b9f059f52c1081496f285d7277662/image.png"
+  },
+  {
+    "scene_id": "scene-005",
+    "file": "images/scene-005.png",
+    "image_cache_key": "55c5bd082f5206cb7516bde0e457384d50a3f8197f81f67f59fa60fcfb6f24bb",
+    "sha256": "5d1c196d24753815201e7fef1ba843ac4fd0bbfd98edb825b526b855452645cb",
+    "bytes": 111810,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/55c5bd082f5206cb7516bde0e457384d50a3f8197f81f67f59fa60fcfb6f24bb/image.png"
+  },
+  {
+    "scene_id": "scene-006",
+    "file": "images/scene-006.png",
+    "image_cache_key": "6f343117c39f1b86ffc0eccfae6f0b97c1cd3fac898f0d57d7b1f1d710c28496",
+    "sha256": "158421a76be9c28f94ad4b72622613652e2ea0e6869e5487f575f419ef2e55eb",
+    "bytes": 111108,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/6f343117c39f1b86ffc0eccfae6f0b97c1cd3fac898f0d57d7b1f1d710c28496/image.png"
+  },
+  {
+    "scene_id": "scene-007",
+    "file": "images/scene-007.png",
+    "image_cache_key": "ac03abddee8a6c58a92fad104991b03870f81ec3e79461ac9a7ee1f87b64b877",
+    "sha256": "f9c1cfb15c251d245d60c4925dff1c4393b08cf8004d369dbdbca94ce8772780",
+    "bytes": 89208,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/ac03abddee8a6c58a92fad104991b03870f81ec3e79461ac9a7ee1f87b64b877/image.png"
+  },
+  {
+    "scene_id": "scene-008",
+    "file": "images/scene-008.png",
+    "image_cache_key": "6fed6a0fff5072bc0cf9626f76e2bb2ae9f1ac630ebd23d360a116850e371af5",
+    "sha256": "05b9ae1204da7c71e4ea86a681465e34b1abc3b944c779df9e88454f3a11a480",
+    "bytes": 92243,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/6fed6a0fff5072bc0cf9626f76e2bb2ae9f1ac630ebd23d360a116850e371af5/image.png"
+  },
+  {
+    "scene_id": "scene-009",
+    "file": "images/scene-009.png",
+    "image_cache_key": "564ac9e0bb1e1df586bbb276d07665e244f0c8492860b801ccf9017f02f5c4bd",
+    "sha256": "7321b287b2f145a8824cb987e60e0dd96600d33f54d050978f341818fdec6589",
+    "bytes": 74742,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/564ac9e0bb1e1df586bbb276d07665e244f0c8492860b801ccf9017f02f5c4bd/image.png"
+  },
+  {
+    "scene_id": "scene-010",
+    "file": "images/scene-010.png",
+    "image_cache_key": "a48a2caa4b7a637e1f2a51372942afc763bb7e0069d6a81519b764eeffc16606",
+    "sha256": "b325ec87f93d72b8f02c89caab087c7c0bd189c4030cd4b0db0db721e536daea",
+    "bytes": 70682,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/a48a2caa4b7a637e1f2a51372942afc763bb7e0069d6a81519b764eeffc16606/image.png"
+  },
+  {
+    "scene_id": "scene-011",
+    "file": "images/scene-011.png",
+    "image_cache_key": "e538990416269ea4e0a0a73c081ce751c364bcba4735c923a558eb5187ec1b0e",
+    "sha256": "5ec9d42bcd633735e1350c973327899413e66cfca307a1833f51b8a212aaf43f",
+    "bytes": 108120,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/e538990416269ea4e0a0a73c081ce751c364bcba4735c923a558eb5187ec1b0e/image.png"
+  },
+  {
+    "scene_id": "scene-012",
+    "file": "images/scene-012.png",
+    "image_cache_key": "c7b2ae7748697d937afc372b4b55c1abbec1fc221b47289d1cddd8579a71ad37",
+    "sha256": "aef97445d634f33a26b5cc5b8c16c10e173ec8b272a1f875def0fb08322c0a1d",
+    "bytes": 117252,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/c7b2ae7748697d937afc372b4b55c1abbec1fc221b47289d1cddd8579a71ad37/image.png"
+  },
+  {
+    "scene_id": "scene-013",
+    "file": "images/scene-013.png",
+    "image_cache_key": "41c0dc003a84e33c2960e2f60c584753045093f3f8d9e98acae2b345819e9e36",
+    "sha256": "8d9c11038e64f3ddda6475d3cfbb4843d1157c26b3602e99269df8b3f9af5a07",
+    "bytes": 88675,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/41c0dc003a84e33c2960e2f60c584753045093f3f8d9e98acae2b345819e9e36/image.png"
+  },
+  {
+    "scene_id": "scene-014",
+    "file": "images/scene-014.png",
+    "image_cache_key": "2fb0b5952195b8c59057e523aaed6cfaffdae409cc903e84eaf5c2bb0b4ba0f4",
+    "sha256": "147dfd7c4a6d4a4dc831499ba81e8c57039841aa9744840c3edc448ebf5c12a0",
+    "bytes": 89950,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/2fb0b5952195b8c59057e523aaed6cfaffdae409cc903e84eaf5c2bb0b4ba0f4/image.png"
+  },
+  {
+    "scene_id": "scene-015",
+    "file": "images/scene-015.png",
+    "image_cache_key": "d8435582cf6452e0690bcc5dbb1af92ba0d5bb2c76e24bbdb90cf9957fd468ab",
+    "sha256": "765309c2c1e86e9b39cb443a287491b97a1ed5a3f5c1e745124d4c1d36e8b06e",
+    "bytes": 86895,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/d8435582cf6452e0690bcc5dbb1af92ba0d5bb2c76e24bbdb90cf9957fd468ab/image.png"
+  },
+  {
+    "scene_id": "scene-016",
+    "file": "images/scene-016.png",
+    "image_cache_key": "e5281afb0e64eebbd49ae4ece31516c7bd3251df10054eaf7b35c6e2a011054b",
+    "sha256": "c3c6ecac3c2002f29cebcc14210f1647cdca43a382ffdabcb1c88caed1a10ba9",
+    "bytes": 70651,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/e5281afb0e64eebbd49ae4ece31516c7bd3251df10054eaf7b35c6e2a011054b/image.png"
+  },
+  {
+    "scene_id": "scene-017",
+    "file": "images/scene-017.png",
+    "image_cache_key": "6df93fd19595fa731b706c54989c678b62a30ed0cca3c2d890ba1d880030aba1",
+    "sha256": "03b6a7c4fa30bdbc7689b6837f4176bde5ab9457557f6adf80eeec6261dbd606",
+    "bytes": 113374,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/6df93fd19595fa731b706c54989c678b62a30ed0cca3c2d890ba1d880030aba1/image.png"
+  },
+  {
+    "scene_id": "scene-018",
+    "file": "images/scene-018.png",
+    "image_cache_key": "148af78d2eb421f1b42a5444389d035396365716e80872e9019fff597d01f603",
+    "sha256": "cbad2ffbeec8cc4c321be85785eb7f14ff165240e5fb6a173e4d07971021aac7",
+    "bytes": 115110,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/148af78d2eb421f1b42a5444389d035396365716e80872e9019fff597d01f603/image.png"
+  },
+  {
+    "scene_id": "scene-019",
+    "file": "images/scene-019.png",
+    "image_cache_key": "b22efe5d4e92dda6fbaba368dfd676fa91888fc9ae7a0ba511ee4738265d8e54",
+    "sha256": "11d640d517d36b729ed321e513a9243138f9b875eb27bd3da216240fae01f843",
+    "bytes": 87386,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/b22efe5d4e92dda6fbaba368dfd676fa91888fc9ae7a0ba511ee4738265d8e54/image.png"
+  },
+  {
+    "scene_id": "scene-020",
+    "file": "images/scene-020.png",
+    "image_cache_key": "61e9e0abb4bcdb4bc3141188f385028ee71911f7ee53d946e8e853a63dce0515",
+    "sha256": "d12e840c52fbd50870fb59206f8c6ab96840b1aaf9311c7fb83b6b736c2bf906",
+    "bytes": 90722,
+    "source_file": "/workspace/felinema-coherent-validation/cache/story/image/61e9e0abb4bcdb4bc3141188f385028ee71911f7ee53d946e8e853a63dce0515/image.png"
+  }
+]

@@ -1,0 +1,333 @@
+{
+  "engine": "story-0.8.0-1",
+  "scenes": [
+    {
+      "scene_id": "scene-001",
+      "shot": 0,
+      "image_key": "61dddd7f8d70a2262203d9b7e7b10a85839af41a077dc54734e9939941a7e636",
+      "motion_key": "f6739bf65fe410979cce97a4fd7dc3f8be95e788d8f4aec17437ce045cd650e2",
+      "seed": 42,
+      "actual_provider": {
+        "provider": "local_ltx",
+        "model": "Lightricks/LTX-Video-0.9.5",
+        "revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+        "ai_generated": true,
+        "device": "cpu",
+        "native_width": 288,
+        "native_height": 160,
+        "steps": 30,
+        "weight_sources": [
+          "Lightricks/LTX-Video-0.9.5",
+          "comfyanonymous/flux_text_encoders"
+        ],
+        "text_encoder_variant": "community_fp8_T5_dequantized_to_bf16"
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-002",
+      "shot": 0,
+      "image_key": "b8b76e751bdb9e865738ace605d438fcfb8cfa4be17f28005e33df80117c2d3c",
+      "motion_key": "4dacf93a18ff02a379b7d8701d3f18798619880d77070f35b3e123c4e1ca4a28",
+      "seed": 1042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-003",
+      "shot": 0,
+      "image_key": "2f97c87a4f8479f1f26436d30b8af754de886c90f2dc03e3345fa8c0da9c77f1",
+      "motion_key": "e9745fe2c94931dba3646131b7fd14e44af6eb4ca57262e780dc919420e664a1",
+      "seed": 2042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-004",
+      "shot": 0,
+      "image_key": "e3322f458402275cac3383c5f5f8bdcd7b6b9f059f52c1081496f285d7277662",
+      "motion_key": "f806b85d581cf2dd4ee5b7915f6edbdf76ff422cb892594f8b937bf8c1866330",
+      "seed": 3042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-005",
+      "shot": 0,
+      "image_key": "55c5bd082f5206cb7516bde0e457384d50a3f8197f81f67f59fa60fcfb6f24bb",
+      "motion_key": "02d1c4dbb343cd1847614d2bcf4ab48176d52b47b3f9e011e41e60fac66213ac",
+      "seed": 4042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-006",
+      "shot": 0,
+      "image_key": "6f343117c39f1b86ffc0eccfae6f0b97c1cd3fac898f0d57d7b1f1d710c28496",
+      "motion_key": "7419eff6a4cb75ad53418c3a2b6b0f04188127d871979a7684adecd6b8ad9eca",
+      "seed": 5042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-007",
+      "shot": 0,
+      "image_key": "ac03abddee8a6c58a92fad104991b03870f81ec3e79461ac9a7ee1f87b64b877",
+      "motion_key": "a64fe5bd485a7fdbea542a7595f5f1bc8ee532842fe805fc2958e8408ac2653e",
+      "seed": 6042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-008",
+      "shot": 0,
+      "image_key": "6fed6a0fff5072bc0cf9626f76e2bb2ae9f1ac630ebd23d360a116850e371af5",
+      "motion_key": "bd3a92f1bd67150ee6a88129322f23ac2675929fdfa5bb8a4af86ea53e9ccc23",
+      "seed": 7042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-009",
+      "shot": 0,
+      "image_key": "564ac9e0bb1e1df586bbb276d07665e244f0c8492860b801ccf9017f02f5c4bd",
+      "motion_key": "b8a5ada5d5afe9179b9fc39c4e7b5ccd8b4d0f16161a51c0b172ef5fa5e087df",
+      "seed": 8042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-010",
+      "shot": 0,
+      "image_key": "a48a2caa4b7a637e1f2a51372942afc763bb7e0069d6a81519b764eeffc16606",
+      "motion_key": "4ab7d195081b0141f603678ca65dd14fd868d2f4b70d13500009b3547fd48823",
+      "seed": 9042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-011",
+      "shot": 0,
+      "image_key": "e538990416269ea4e0a0a73c081ce751c364bcba4735c923a558eb5187ec1b0e",
+      "motion_key": "1769530d8485aa6756cd8a045e7749f72d4a9e160db55a8a88947de92ffb149d",
+      "seed": 10042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-012",
+      "shot": 0,
+      "image_key": "c7b2ae7748697d937afc372b4b55c1abbec1fc221b47289d1cddd8579a71ad37",
+      "motion_key": "18bdbb75c412fd2547dcad880641043ef083feee8ddc306691b2b3105ed312f1",
+      "seed": 11042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-013",
+      "shot": 0,
+      "image_key": "41c0dc003a84e33c2960e2f60c584753045093f3f8d9e98acae2b345819e9e36",
+      "motion_key": "298c31c88606eafd42c11b315b2cc03058a75a1ef247be784e386fd8292dbb7c",
+      "seed": 12042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-014",
+      "shot": 0,
+      "image_key": "2fb0b5952195b8c59057e523aaed6cfaffdae409cc903e84eaf5c2bb0b4ba0f4",
+      "motion_key": "cc4024f73e3e49f84e69e826f9a6362049ae634f185e0e3702e4e18836cc69c4",
+      "seed": 13042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-015",
+      "shot": 0,
+      "image_key": "d8435582cf6452e0690bcc5dbb1af92ba0d5bb2c76e24bbdb90cf9957fd468ab",
+      "motion_key": "2b820fb0111fa9a4e4138306b33eda5257a11d025aa6155bc7346c4dcc6612eb",
+      "seed": 14042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-016",
+      "shot": 0,
+      "image_key": "e5281afb0e64eebbd49ae4ece31516c7bd3251df10054eaf7b35c6e2a011054b",
+      "motion_key": "11dde08da04106d4c3ac6b77ab1aed4020db654a6f02d507e71d3f8fd54a9a65",
+      "seed": 15042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-017",
+      "shot": 0,
+      "image_key": "6df93fd19595fa731b706c54989c678b62a30ed0cca3c2d890ba1d880030aba1",
+      "motion_key": "2f56d7157d3c053391197efd42bc5fa32de9c4841fcc289f08bb01fee89e8572",
+      "seed": 16042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-018",
+      "shot": 0,
+      "image_key": "148af78d2eb421f1b42a5444389d035396365716e80872e9019fff597d01f603",
+      "motion_key": "2a0fe52a13a4d4472835680ceda034c484de0447fe7f6266073d72461845cd2b",
+      "seed": 17042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-019",
+      "shot": 0,
+      "image_key": "b22efe5d4e92dda6fbaba368dfd676fa91888fc9ae7a0ba511ee4738265d8e54",
+      "motion_key": "6ba34680c862ee65e4f26cfd1837dca76bd2c74ceeabeb41d8a61cd7a02f6921",
+      "seed": 18042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-020",
+      "shot": 0,
+      "image_key": "61e9e0abb4bcdb4bc3141188f385028ee71911f7ee53d946e8e853a63dce0515",
+      "motion_key": "0738c602b72ad99475c821467b2cb6c10e88dee69fbc112dadcb80d7e2cded38",
+      "seed": 19042,
+      "actual_provider": {
+        "provider": "local_camera",
+        "model": "periodic-camera-v1",
+        "ai_generated": false,
+        "motion": "explicit camera zoom",
+        "native_width": 1280,
+        "native_height": 720
+      },
+      "cached": true
+    }
+  ],
+  "paid_calls": false
+}

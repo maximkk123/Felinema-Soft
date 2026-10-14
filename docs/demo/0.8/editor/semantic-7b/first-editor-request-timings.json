@@ -1,0 +1,14 @@
+{
+  "source": "server.log",
+  "actual_inference": true,
+  "generation_triggered_by": "editor_engine",
+  "records": [
+    "1.31.966.568 I slot print_timing: id  0 | task 0 | prompt eval time =   33495.39 ms /  1464 tokens (   22.88 ms per token,    43.71 tokens per second)",
+    "1.31.966.578 I slot print_timing: id  0 | task 0 |        eval time =   28719.33 ms /   274 tokens (  105.20 ms per token,     9.51 tokens per second)",
+    "1.31.966.578 I slot print_timing: id  0 | task 0 |       total time =   62214.72 ms /  1738 tokens",
+    "1.59.117.227 I slot print_timing: id  0 | task 277 | prompt eval time =   10097.58 ms /   398 tokens (   25.37 ms per token,    39.42 tokens per second)",
+    "1.59.117.242 I slot print_timing: id  0 | task 277 |        eval time =   17037.96 ms /   150 tokens (  114.35 ms per token,     8.75 tokens per second)",
+    "1.59.117.243 I slot print_timing: id  0 | task 277 |       total time =   27135.54 ms /   548 tokens"
+  ],
+  "paid_api_calls": 0
+}

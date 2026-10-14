@@ -1,0 +1,35 @@
+{
+  "original_job_id": "faebc98fc852466eba86efbfd28eaa1e",
+  "operation": "render-only with opening hook below active brand label",
+  "original_job_modified": false,
+  "source_text_identical": true,
+  "duration_identical": true,
+  "image_keys_identical": true,
+  "cache_hits": {
+    "audio": 20,
+    "images": 20,
+    "motion": 20
+  },
+  "new_media_generation_calls": 0,
+  "new_paid_calls": 0,
+  "api_cost_usd": 0,
+  "ffmpeg_threads": 1,
+  "runtime_seconds": 355.0110002110014,
+  "channel_episode_ids_cleared_for_standalone_validation": true,
+  "hook_layout": {
+    "scene-001": {
+      "policy": "top_hook_below_active_brand_label",
+      "brand_label_box": [
+        954,
+        32,
+        1248,
+        74
+      ],
+      "margin": 129,
+      "gap_pixels": 12
+    }
+  },
+  "new_output": "/workspace/story-long-layout-validation/video/output.mp4",
+  "narration_wav_identical": true,
+  "narration_wav_sha256": "434b8236634dcf6165354b88fa029331338fa85f942c3410d5c3981cd016ccdc"
+}

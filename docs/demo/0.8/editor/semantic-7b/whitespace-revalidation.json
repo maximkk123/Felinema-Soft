@@ -1,0 +1,49 @@
+{
+  "method": "Offline revalidation of saved actual7B responses; no new inference",
+  "normalization": "Whitespace only; words, order, punctuation and selected scene IDs unchanged",
+  "events": [
+    {
+      "response": "response-01.json",
+      "evidence_binding_valid": false,
+      "error": "Модель выдумала цитату или взяла её не из выбранных сцен транскрипта"
+    },
+    {
+      "response": "response-02.json",
+      "evidence_binding_valid": true,
+      "closures": [
+        "unknown"
+      ],
+      "complete_arcs": 0
+    }
+  ],
+  "validated_arcs": [
+    {
+      "id": "arc-0-0",
+      "title": "Blade's Dark Past",
+      "summary": "Blade has a dark past, shedding innocent blood.",
+      "scene_ids": [
+        "s00031",
+        "s00032",
+        "s00033",
+        "s00034",
+        "s00035"
+      ],
+      "characters": [],
+      "theme": "Dark Blade",
+      "closure": "unknown",
+      "closure_reason": "Inferior context for closure",
+      "context_dependencies": [],
+      "evidence_quotes": [
+        "It has shed much innocent blood.",
+        "You're a fool for traveling alone, so completely unprepared.",
+        "You're lucky your blood's still flowing. Thank you."
+      ],
+      "annotation_method": "local_model/qwen2.5-7b-instruct",
+      "quote_comparison": "whitespace_normalized; words, order, punctuation and scene binding unchanged"
+    }
+  ],
+  "completed_montage_candidates": 0,
+  "automatic_completed_arc_proven": false,
+  "new_model_requests": 0,
+  "new_api_cost_usd": 0
+}

@@ -1,0 +1,54 @@
+{
+  "verified_metadata_at": "2026-10-14T02:37:15.563528+00:00",
+  "repository": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+  "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+  "license": "Apache-2.0",
+  "metadata_source": "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct-GGUF?blobs=true",
+  "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+  "files": [
+    {
+      "filename": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+      "size": 3993201344,
+      "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+    },
+    {
+      "filename": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+      "size": 689872288,
+      "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+    }
+  ],
+  "total_model_bytes": 4683073632,
+  "required_free_reserve_bytes": 1073741824,
+  "free_bytes_observed": 5458796544,
+  "status": "server_models_ready",
+  "expected_endpoint": "http://127.0.0.1:11436/v1",
+  "expected_model_alias": "qwen2.5-7b-instruct",
+  "inference_performed": false,
+  "paid_api_calls": 0,
+  "download_started": "2026-10-14T02:38:52.697448+00:00",
+  "verified_at": "2026-10-14T02:50:13.093072+00:00",
+  "free_bytes_after": 1268764672,
+  "model_directory": "/workspace/local-models/qwen2.5-7b",
+  "server_pid": 198480,
+  "server_command": [
+    "/workspace/llama.cpp/build/bin/llama-server",
+    "-m",
+    "/workspace/local-models/qwen2.5-7b/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "11436",
+    "-c",
+    "16384",
+    "-t",
+    "4",
+    "-tb",
+    "4",
+    "--parallel",
+    "1",
+    "--alias",
+    "qwen2.5-7b-instruct",
+    "--no-warmup"
+  ],
+  "models_response": "models-proof.json"
+}

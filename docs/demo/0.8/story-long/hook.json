@@ -1,0 +1,58 @@
+{
+  "candidates": [
+    {
+      "id": "manual-3d0025b9c7a1",
+      "text": "Кому адресовано неотправленное письмо?",
+      "evidence_ids": [],
+      "clips": [],
+      "reason": "Текст введён пользователем; содержание не переписывалось.",
+      "title": "Свой хук",
+      "verified_quote": false
+    }
+  ],
+  "selected": {
+    "id": "manual-3d0025b9c7a1",
+    "text": "Кому адресовано неотправленное письмо?",
+    "evidence_ids": [],
+    "clips": [],
+    "reason": "Текст введён пользователем; содержание не переписывалось.",
+    "title": "Свой хук",
+    "verified_quote": false
+  },
+  "events": [
+    {
+      "start": 0,
+      "end": 4.0,
+      "text": "Кому адресовано неотправленное письмо?",
+      "style": {
+        "animation": "pop",
+        "intensity": 1.0
+      }
+    }
+  ],
+  "duration_delta": 0,
+  "warnings": [
+    "Достаточных разных вариантов найдено 1 из 3; выдуманные реплики не добавлены.",
+    "Хук выбран локальными правилами по доступным фактам; нейросетевое понимание и рост удержания не заявляются."
+  ],
+  "provenance": {
+    "executor": "rules",
+    "model": null,
+    "api_calls": 0,
+    "evidence_ids": [],
+    "quote_verified": false
+  },
+  "layout": {
+    "scene-001": {
+      "policy": "top_hook_below_active_brand_label",
+      "brand_label_box": [
+        954,
+        32,
+        1248,
+        74
+      ],
+      "margin": 129,
+      "gap_pixels": 12
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "method": "local_text_shingle_overlap",
+  "fingerprint": "c5f68c6ed934008fa05c5d4ea79d95ad6b9da37eb08af4c837d77f754a085880",
+  "cached": false,
+  "limitation": "Local text similarity is a conservative heuristic, not a semantic originality guarantee.",
+  "semantic_review": {
+    "enabled": false,
+    "reason": "No semantic text model configured; local text comparison remains active."
+  }
+}
