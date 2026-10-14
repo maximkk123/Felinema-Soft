@@ -224,15 +224,17 @@ def create_router(directory:Path,store):
             raise ValueError('Введите текст образца на выбранном языке: 1..400 символов.')
         language=payload.get('language','ru');voice=payload.get('voice',language)
         compatibility=validate_voice('local','system',language,voice)
-        executable=espeak_executable()
+        executable=str(Path(espeak_executable()).resolve())
         engine=Path(executable).stat()
         digest=hashlib.sha256(json.dumps([text,language,compatibility['voice'],executable,engine.st_size,engine.st_mtime_ns],ensure_ascii=False).encode()).hexdigest()
         root=Path(directory)/'voice-previews';root.mkdir(parents=True,exist_ok=True)
         output=root/(digest+'.wav');cached=output.is_file() and not output.is_symlink()
         if not cached:
-            temporary=root/(digest+'.'+uuid.uuid4().hex+'.partial.wav')
+            temporary=root/('preview-'+uuid.uuid4().hex+'.wav')
             try:
-                subprocess.run([executable,'-v',compatibility['voice'],'-s','165','-w',str(temporary),'--stdin'],input=text.encode('utf-8'),capture_output=True,timeout=30,check=True)
+                # Windows eSpeak truncates its filename arguments at 199 chars.
+                # A short relative filename also works under long data roots.
+                subprocess.run([executable,'-v',compatibility['voice'],'-s','165','-w',temporary.name,'--stdin'],cwd=temporary.parent,input=text.encode('utf-8'),capture_output=True,timeout=30,check=True)
                 metadata=probe(temporary)
                 if not metadata.get('has_audio') or not float(metadata.get('duration') or 0)>0:raise ProviderError('Локальный движок не создал корректный аудиообразец.')
                 os.replace(temporary,output)

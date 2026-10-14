@@ -106,7 +106,7 @@ def _voice_executable():
     configured = os.environ.get("FELINEMA_ESPEAK")
     candidates = [configured, shutil.which("espeak-ng"), shutil.which("espeak"), "/workspace/.system/bin/espeak-ng",
                   str(Path(__file__).resolve().parents[1] / "desktop" / "bin" / "espeak-ng.exe")]
-    return next((str(p) for p in candidates if p and Path(p).is_file()), None)
+    return next((str(Path(p).resolve()) for p in candidates if p and Path(p).is_file()), None)
 
 
 def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
@@ -194,7 +194,10 @@ def _local_speech(text: str, output: Path, config: StoryConfig, ctx):
         from studio.languages import validate_voice
         os.environ.setdefault("FELINEMA_ESPEAK", executable)
         voice = validate_voice("local", "espeak-ng", config.language, config.voice)["voice"]
-        ctx.run([executable, "-v", voice, "-s", str(config.speech_speed), "-w", str(output), "-f", str(source)], timeout=90)
+        # Windows eSpeak 1.52 truncates -f arguments at 199 characters. Keep
+        # filenames short while retaining the caller's real cache directory.
+        ctx.run([executable, "-v", voice, "-s", str(config.speech_speed), "-w", output.name, "-f", source.name],
+                cwd=output.parent.resolve(), timeout=90)
     elif platform.system() == "Windows":
         powershell = shutil.which("powershell.exe")
         if not powershell:
@@ -437,6 +440,24 @@ def write_captions(cues: list[dict], directory: Path, config: StoryConfig, stem=
     if stem!="captions":
         for suffix in ("ass","srt"):
             shutil.copy2(folder/("captions."+suffix),directory/(stem+"."+suffix))
+
+
+def _story_hook_style(config: StoryConfig, size, *, start: float, end: float):
+    """Reserve the active top label's band without changing either visual style."""
+    from studio.models import Subtitles
+    from studio.branding import brand_label_layout
+    style=Subtitles(position="top",size=60,background=True,animation="pop",animation_intensity=config.hook.intensity)
+    layout={"policy":"top_hook_below_active_brand_label","brand_label_box":None,"margin":style.margin}
+    brand=config.branding
+    active=brand.start<end and (brand.end is None or brand.end>start)
+    if active and brand.position.startswith("top") and brand.template!="lower_third":
+        label=brand_label_layout(size,brand)
+        if label:
+            scale=min(size)/1080
+            gap=max(8,round(18*scale))
+            style.margin=max(style.margin,math.ceil((label['box'][3]+gap)/scale))
+            layout.update(brand_label_box=list(label['box']),margin=style.margin,gap_pixels=gap)
+    return style,layout
 
 
 
@@ -741,7 +762,10 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             from studio.models import Subtitles,Cue
             events=[Cue(start=max(0,e["start"]-segment_start),end=min(segment_end-segment_start,e["end"]-segment_start),text=e["text"]) for e in hook_manifest["events"] if e["end"]>segment_start and e["start"]<segment_end]
             hookfolder=output_dir/"hook-scenes"/scene_id
-            write_subtitles(events,Subtitles(position="top",size=60,background=True,animation="pop",animation_intensity=config.hook.intensity),hookfolder,width,height)
+            hook_style,hook_layout=_story_hook_style(config,(width,height),start=segment_start,end=min(segment_end,config.hook.duration))
+            write_subtitles(events,hook_style,hookfolder,width,height)
+            hook_manifest.setdefault("layout",{})[scene_id]=hook_layout
+            atomic_json(output_dir/"hook.json",hook_manifest)
             shutil.copy2(hookfolder/"captions.ass",output_dir/(scene_id+"-hook.ass"))
             filters+=f",ass={scene_id}-hook.ass:fontsdir='{fonts_dir}'"
         filter_args=["-vf",filters]

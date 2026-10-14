@@ -96,3 +96,32 @@ def test_budget_scenario_export_preserves_immutable_version(api):
     assert stored[0]['scenario']['month']=='2026-02'
     csv=api.get('/api/budget/scenarios/'+saved['id']+'/export?format=csv')
     assert csv.status_code==200 and csv.content.startswith(b'\xef\xbb\xbf')
+
+
+def test_voice_preview_long_root_passes_short_relative_output_and_renders(tmp_path,monkeypatch):
+    import subprocess
+    from studio.languages import espeak_executable
+    if not espeak_executable():pytest.skip('Local voice engine not installed in this test machine')
+    # Force the complete output path past eSpeak Windows' 199-character buffer;
+    # each individual directory name stays valid on Windows and Linux.
+    directory=tmp_path
+    while len(str(directory/'voice-previews'))<205:directory=directory/'nested-voice-preview-folder'
+    directory.mkdir(parents=True)
+    app=FastAPI();app.include_router(create_router(directory,Store(directory)))
+    original=subprocess.run;captured=[]
+    def run(command,**options):
+        if '-w' in command:
+            output=command[command.index('-w')+1]
+            assert Path(command[0]).is_absolute()
+            assert not Path(output).is_absolute() and len(output)<64
+            assert options['cwd']==directory/'voice-previews'
+            assert len(str(options['cwd']/output))>199
+            captured.append(output)
+        return original(command,**options)
+    monkeypatch.setattr(subprocess,'run',run)
+    with TestClient(app) as client:
+        response=client.post('/api/voices/preview',json={'provider':'local','language':'en-US','voice':'en-us','text':'An actual long path voice preview.'})
+        assert response.status_code==200
+        result=response.json();assert result['duration']>0 and result['api_cost_usd']==0
+        audio=client.get(result['audio_url']);assert audio.status_code==200 and audio.content[:4]==b'RIFF'
+    assert len(captured)==1

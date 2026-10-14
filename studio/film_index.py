@@ -169,6 +169,25 @@ def visual_annotations(index,config,ctx):
     return result
 
 
+def validate_semantic_arcs(arcs,group,*,batch_start=0,executor='local_model',model=''):
+    """Validate immutable scene binding; subtitle line wrapping is insignificant."""
+    if not isinstance(arcs,list) or len(arcs)>3:raise ValueError('Модель вернула некорректную карту сюжетных линий')
+    known={scene['id']:scene for scene in group};result=[]
+    normalize=lambda text:' '.join(text.split())
+    for number,arc in enumerate(arcs):
+        if not isinstance(arc,dict):raise ValueError('Некорректная сюжетная линия')
+        ids=arc.get('scene_ids',[])
+        if not isinstance(ids,list) or not ids or any(not isinstance(i,str) or i not in known for i in ids) or len(set(ids))!=len(ids):raise ValueError('Семантическая модель сослалась на неизвестную сцену')
+        ids=sorted(ids,key=lambda ident:known[ident]['start'])
+        evidence=normalize(' '.join(known[i]['text'] for i in ids))
+        quotes=arc.get('evidence_quotes',[])
+        if not isinstance(quotes,list) or any(not isinstance(q,str) or not normalize(q) or normalize(q) not in evidence for q in quotes):raise ValueError('Модель выдумала цитату или взяла её не из выбранных сцен транскрипта')
+        closure=arc.get('closure','unknown')
+        if closure not in ('open','complete','unknown'):raise ValueError('Неизвестный статус завершённости арки')
+        result.append({'id':f'arc-{batch_start}-{number}','title':str(arc.get('title',''))[:300],'summary':str(arc.get('summary',''))[:3000],'scene_ids':ids,'characters':[str(x)[:100] for x in arc.get('characters',[])[:20]],'theme':str(arc.get('theme',''))[:1000],'closure':closure,'closure_reason':str(arc.get('closure_reason',''))[:2000],'context_dependencies':[str(x)[:500] for x in arc.get('context_dependencies',[])[:20]],'evidence_quotes':quotes,'annotation_method':executor+'/'+model,'quote_comparison':'whitespace_normalized; words, order, punctuation and scene binding unchanged'})
+    return result
+
+
 def semantic_annotations(index,config,ctx):
     """Hierarchical, bounded model annotations with immutable source references."""
     from .cloud import semantic_json
@@ -177,11 +196,11 @@ def semantic_annotations(index,config,ctx):
     if a.planner=='local':return index
     if a.planner=='cloud' and a.execution_mode=='local':raise ValueError('Локальный профиль запрещает облачную семантическую индексацию')
     executor='local_model' if a.planner=='local_model' else 'api'
-    identity={'index':index['id'],'planner':a.planner,'model':a.model,'endpoint':a.local_endpoint if executor=='local_model' else a.provider,'schema':7,'vision':index.get('visual_annotations')}
+    identity={'index':index['id'],'planner':a.planner,'model':a.model,'endpoint':a.local_endpoint if executor=='local_model' else a.provider,'schema':8,'vision':index.get('visual_annotations')}
     folder=index_path(ctx,index['id']);target=folder/('semantic-'+_digest(identity)+'.json')
     if target.exists():
         result=deepcopy(index);result['semantic_annotations']=json.loads(target.read_text(encoding='utf-8'));result['semantic_cache_hit']=True;return result
-    groups=[];known={s['id']:s for s in index['scenes']}
+    groups=[]
     # Blank unobserved shots remain in the source index, but sending them to a
     # text model adds cost without evidence. Preserve timestamps and all IDs.
     scenes=[s for s in index['scenes'] if s['text'].strip() or s.get('event_summary')]
@@ -202,20 +221,7 @@ def semantic_annotations(index,config,ctx):
         if chunk_path.exists():response=json.loads(chunk_path.read_text(encoding='utf-8'))
         else:
             response=semantic_json(prompt,executor=executor,provider=a.provider,model=a.model,local_endpoint=a.local_endpoint,ctx=ctx,budget_usd=a.budget_usd,approved=a.approved,request_estimate=max(a.request_estimate,a.approved_estimate_usd),stage='film_index',timeout_seconds=300,max_output_tokens=2048)
-        arcs=response.get('arcs')
-        if not isinstance(arcs,list) or len(arcs)>3:raise ValueError('Модель вернула некорректную карту сюжетных линий')
-        allowed={s['id'] for s in group}
-        for number,arc in enumerate(arcs):
-            if not isinstance(arc,dict):raise ValueError('Некорректная сюжетная линия')
-            ids=arc.get('scene_ids',[])
-            if not ids or len(set(ids))!=len(ids) or any(i not in allowed for i in ids):raise ValueError('Семантическая модель сослалась на неизвестную сцену')
-            ids=sorted(ids,key=lambda ident:known[ident]['start'])
-            evidence=' '.join(known[i]['text'] for i in ids)
-            quotes=arc.get('evidence_quotes',[])
-            if any(not isinstance(q,str) or q not in evidence for q in quotes):raise ValueError('Модель выдумала цитату, которой нет в транскрипте')
-            closure=arc.get('closure','unknown')
-            if closure not in ('open','complete','unknown'):raise ValueError('Неизвестный статус завершённости арки')
-            groups.append({'id':f'arc-{batch_start}-{number}','title':str(arc.get('title',''))[:300],'summary':str(arc.get('summary',''))[:3000],'scene_ids':ids,'characters':[str(x)[:100] for x in arc.get('characters',[])[:20]],'theme':str(arc.get('theme',''))[:1000],'closure':closure,'closure_reason':str(arc.get('closure_reason',''))[:2000],'context_dependencies':[str(x)[:500] for x in arc.get('context_dependencies',[])[:20]],'evidence_quotes':quotes,'annotation_method':executor+'/'+a.model})
+        groups.extend(validate_semantic_arcs(response.get('arcs'),group,batch_start=batch_start,executor=executor,model=a.model))
         if not chunk_path.exists():atomic_json(chunk_path,response)
     annotations={'model':a.model,'executor':executor,'arcs':groups,'hierarchy':'bounded 12 evidence-bearing scene chunks, 3-scene overlap, at most3 compact arcs perchunk; unobserved actions remain unknown in full source index; exact scene IDs preserved','human_semantic_review':False}
     atomic_json(target,annotations);result=deepcopy(index);result['semantic_annotations']=annotations;result['semantic_cache_hit']=False;return result

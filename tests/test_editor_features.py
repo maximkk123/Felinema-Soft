@@ -210,3 +210,15 @@ def test_cyrillic_film_cache_survives_windows_cp1252_default(media,monkeypatch):
     monkeypatch.setattr(Path,'read_text',windows_read)
     cached=ensure_film_index(cfg,ctx,'video')
     assert cached['cache_hit'] and cached['source_name']==first['source_name']=='Индексация — русский фильм'
+
+
+def test_semantic_quote_whitespace_normalization_preserves_words_punctuation_and_scene_binding():
+    from studio.film_index import validate_semantic_arcs
+    group=[{'id':'a','start':0,'text':'I did\n  not take the money.'},{'id':'b','start':2,'text':'The door was locked.'}]
+    arc={'scene_ids':['a'],'closure':'unknown','evidence_quotes':['I  did not\t take the money.']}
+    result=validate_semantic_arcs([arc],group,model='saved-response')
+    assert result[0]['closure']=='unknown' and result[0]['scene_ids']==['a']
+    for quote in ['I did take the money.','I did not take the money!','not I did take the money.','The door was locked.']:
+        with pytest.raises(ValueError,match='цитату'):validate_semantic_arcs([{**arc,'evidence_quotes':[quote]}],group)
+    with pytest.raises(ValueError,match='неизвестную сцену'):validate_semantic_arcs([{**arc,'scene_ids':['invented']}],group)
+    with pytest.raises(ValueError,match='цитату'):validate_semantic_arcs([{**arc,'evidence_quotes':'I did not take the money.'}],group)

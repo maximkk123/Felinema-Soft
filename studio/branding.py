@@ -46,6 +46,21 @@ def gradient(size,first,second):
     return strip.resize((w,h))
 
 
+def brand_label_layout(size,config:BrandingConfig):
+    """The actual label box used by both painting and surrounding text layout."""
+    if not config.enabled or config.template=='none' or config.opacity<=0 or not config.channel_name.strip():
+        return None
+    w,h=size;unit=min(w,h);margin=round(unit*config.margin)
+    box_width=round(w*config.scale)
+    font=_font(config.channel_name.strip(),config.font,unit*.029,box_width*.82)
+    box_height=max(round(unit*.055),font.size*2)
+    x=margin if config.position.endswith('left') else w-margin-box_width
+    y=margin if config.position.startswith('top') else h-margin-box_height
+    if config.template=='lower_third':
+        box_width=min(w-2*margin,round(w*.6));x=margin;y=round(h*.69)
+    return {'box':(x,y,x+box_width,y+box_height),'font':font}
+
+
 def render_brand_overlay(size,config:BrandingConfig,output:Path):
     output.parent.mkdir(parents=True,exist_ok=True)
     w,h=size;unit=min(w,h);image=Image.new('RGBA',size)
@@ -56,15 +71,9 @@ def render_brand_overlay(size,config:BrandingConfig,output:Path):
     margin=round(unit*config.margin)
     if config.template=='frame':
         draw.rectangle((margin,margin,w-margin,h-margin),outline=accent,width=max(1,round(config.frame_width*unit/1080)))
-    label=config.channel_name.strip()
-    if label:
-        box_width=round(w*config.scale)
-        font=_font(label,config.font,unit*.029,box_width*.82)
-        box_height=max(round(unit*.055),font.size*2)
-        x=margin if config.position.endswith('left') else w-margin-box_width
-        y=margin if config.position.startswith('top') else h-margin-box_height
-        if config.template=='lower_third':
-            box_width=min(w-2*margin,round(w*.6));x=margin;y=round(h*.69)
+    label=config.channel_name.strip();layout=brand_label_layout(size,config)
+    if layout:
+        x,y,right,bottom=layout['box'];box_width=right-x;box_height=bottom-y;font=layout['font']
         draw.rounded_rectangle((x,y,x+box_width,y+box_height),radius=max(3,round(unit*.012)),fill=(*_rgb(config.background_color),alpha))
         start=x+box_width*.07
         if config.show_play_symbol:
