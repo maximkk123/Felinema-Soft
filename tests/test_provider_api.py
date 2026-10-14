@@ -67,3 +67,32 @@ def test_explicit_connection_check_reads_catalog_and_rejects_redirect(monkeypatc
     assert len(calls)==1 and calls[0].method=='GET'
     with pytest.raises(ProviderError,match='302'):
         check_connection('openai',remote=True,transport=httpx.MockTransport(lambda r:httpx.Response(302,headers={'Location':'https://other.test'})))
+
+
+def test_local_voice_preview_produces_real_cached_audio(api,monkeypatch):
+    from studio.languages import espeak_executable
+    if not espeak_executable():pytest.skip('Local voice engine not installed in this test machine')
+    payload={'provider':'local','language':'ru','voice':'ru','text':'Проверка бесплатного голоса.'}
+    first=api.post('/api/voices/preview',json=payload)
+    assert first.status_code==200
+    data=first.json()
+    assert data['duration']>0 and data['api_cost_usd']==0 and not data['cached']
+    audio=api.get(data['audio_url'])
+    assert audio.status_code==200 and audio.content[:4]==b'RIFF'
+    assert api.post('/api/voices/preview',json=payload).json()['cached']
+
+
+def test_budget_scenario_export_preserves_immutable_version(api):
+    from studio.budget import load_scenario
+    scenario={'month':'2026-02','channels':[{'channel_id':'a','formats':[{'format':'general'}]}]}
+    first=api.post('/api/budget/scenarios',json={'name':'February plan','scenario':scenario})
+    assert first.status_code==200
+    saved=first.json()
+    assert saved['calculation']['total']['new_productions']==28
+    scenario['month']='2026-03'
+    second=api.post('/api/budget/scenarios',json={'name':'March plan','scenario':scenario}).json()
+    assert saved['id']!=second['id']
+    stored=api.get('/api/budget/scenarios').json()
+    assert stored[0]['scenario']['month']=='2026-02'
+    csv=api.get('/api/budget/scenarios/'+saved['id']+'/export?format=csv')
+    assert csv.status_code==200 and csv.content.startswith(b'\xef\xbb\xbf')

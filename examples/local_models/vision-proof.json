@@ -1,0 +1,25 @@
+{
+  "actual_model_request": true,
+  "model": "qwen3-vl-2b-instruct",
+  "runtime_seconds": 12.507,
+  "api_cost_usd": 0,
+  "answer": {
+    "visible_objects": [
+      "woman with pink hair",
+      "white tank top",
+      "dark background",
+      "object in the upper right"
+    ],
+    "action": "woman is holding an object with her right hand",
+    "location": "a dimly lit indoor setting",
+    "uncertain": [
+      "the identity of the object in the upper right",
+      "the full context of the scene"
+    ]
+  },
+  "frame": "sintel-frame-012.jpg",
+  "frame_sha256": "437b03c2e1f9d4d15571d791e6660ad24d68576af8ddf55b2e2d9d56cb711594",
+  "evidence_kind": "actual_cpu_vision_inference_on_pixels",
+  "claim_scope": "Appearance and dim interior visually match the frame; the proposed holding action is uncertain from this single frame. This is not full-film understanding proof.",
+  "human_verified": false
+}

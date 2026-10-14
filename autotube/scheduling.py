@@ -19,6 +19,8 @@ def future_slots(channel: Channel, timezone_name: str, now: datetime, days: int 
     result=[]
     for offset in range(days+1):
         date=local_start+timedelta(days=offset)
+        execution=channel.schedule_execution
+        if execution and ((execution.start_date and date.isoformat()<execution.start_date) or (execution.stop_date and date.isoformat()>execution.stop_date)):continue
         for rule in channel.schedule:
             if date.weekday()!=rule.weekday: continue
             hour,minute=map(int,rule.time.split(':'))

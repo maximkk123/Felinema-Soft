@@ -51,7 +51,20 @@ def procedural_animation(image: Path, output: Path, *, width: int, height: int,
             "motion": "independently moving clouds and glowing objects", "native_width": width, "native_height": height}
 
 
-def local_status(python: str = "", model_dir: str = "") -> dict:
+def camera_animation(image: Path, output: Path, *, width: int, height: int, seconds: float, seed: int, ctx) -> dict:
+    """Explicit camera motion for Faceless/static scenes; never AI I2V."""
+    from studio.runtime import ffmpeg
+    output.parent.mkdir(parents=True,exist_ok=True)
+    frames=max(1,round(seconds*24))
+    zoom=f"1.04+0.025*sin(on/{frames}*2*PI)"
+    vf=f"scale={width*2}:{height*2}:force_original_aspect_ratio=increase,crop={width*2}:{height*2},zoompan=z='{zoom}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={frames}:s={width}x{height}:fps=24,format=yuv420p"
+    temporary=output.with_name(output.stem+'.partial.mp4')
+    ctx.run([ffmpeg(),'-nostdin','-v','error','-y','-i',str(image),'-vf',vf,'-frames:v',str(frames),'-an','-c:v','libx264','-preset','veryfast','-threads','2',str(temporary)],timeout=600)
+    ctx.check_cancel();os.replace(temporary,output)
+    return {'provider':'local_camera','model':'periodic-camera-v1','ai_generated':False,'motion':'explicit camera zoom','native_width':width,'native_height':height}
+
+
+def local_status(python: str = "", model_dir: str = "", *, device: str = "auto") -> dict:
     if not python or not model_dir:
         return {"ready": False, "errors": ["Укажите отдельный Python LTX и каталог заранее загруженной модели."],
                 "model": LTX_ID, "revision": LTX_REVISION, "downloads_automatic": False}
@@ -60,7 +73,7 @@ def local_status(python: str = "", model_dir: str = "") -> dict:
     if not executable.is_file() or not directory.is_dir():
         return {"ready": False, "errors": ["Не найден Python или каталог локальной модели."], "downloads_automatic": False}
     try:
-        result = subprocess.run([str(executable), str(Path(__file__).resolve()), "--probe", str(directory)],
+        result = subprocess.run([str(executable), str(Path(__file__).resolve()), "--probe", str(directory), device],
                                 capture_output=True, timeout=35, check=False,
                                 env=_offline_env(), creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         data = json.loads(result.stdout.decode("utf-8").strip().splitlines()[-1])
@@ -76,37 +89,53 @@ def _offline_env():
 
 
 def generate_local_animation(image: Path, prompt: str, output: Path, *, python: str,
-                             model_dir: str, width: int, height: int, seconds: float,
+                             model_dir: str, width: int, device: str = "auto", height: int, seconds: float,
                              seed: int, ctx) -> dict:
     from studio.runtime import atomic_json
-    status = local_status(python, model_dir)
+    status = local_status(python, model_dir, device=device)
     if not status["ready"]:
         raise RuntimeError("LTX: " + "; ".join(status["errors"]))
     request = output.parent / "ltx-request.json"
     atomic_json(request, {"image": str(image), "prompt": prompt, "output": str(output), "model_dir": model_dir,
-                          "width": width, "height": height, "seconds": seconds, "seed": seed})
+                          "width": width, "height": height, "seconds": seconds, "seed": seed, "device":device})
     ctx.run([python, str(Path(__file__).resolve()), "--generate", str(request)], timeout=3600)
-    return {"provider": "local_ltx", "model": LTX_ID, "revision": LTX_REVISION, "ai_generated": True}
+    return {"provider": "local_ltx", "model": LTX_ID, "revision": LTX_REVISION, "ai_generated": True, "device":status["device"], "native_width":width//32*32, "native_height":height//32*32, "steps":30, "weight_sources":status.get("weight_sources",[]), "text_encoder_variant":status.get("text_encoder_variant","local_snapshot")}
 
 
-def _probe_worker(directory: Path) -> dict:
+def _probe_worker(directory: Path, device: str = "auto") -> dict:
     import torch
-    from diffusers import LTXImageToVideoPipeline  # noqa: F401
-    errors = []
-    gpu = None
-    if not torch.cuda.is_available():
-        errors.append("Нужна NVIDIA CUDA; CPU-only для этого LTX-адаптера не поддерживается.")
+    from diffusers import LTXImageToVideoPipeline
+    errors=[];warnings=[];gpu=None
+    available=torch.cuda.is_available()
+    selected="cuda" if device=="auto" and available else "cpu" if device=="auto" else device
+    if selected=="cuda":
+        if not available: errors.append("CUDA не обнаружена. Для экспериментального медленного запуска выберите CPU.")
+        else:
+            props=torch.cuda.get_device_properties(0)
+            gpu={"name":props.name,"vram_gb":round(props.total_memory/1024**3,2)}
+            if props.total_memory<8*1024**3: errors.append("CUDA backend требует минимум 8 ГБ VRAM с offload.")
+            if not torch.cuda.is_bf16_supported(): errors.append("CUDA GPU не поддерживает bfloat16.")
     else:
-        props = torch.cuda.get_device_properties(0)
-        gpu = {"name": props.name, "vram_gb": round(props.total_memory / 1024**3, 2)}
-        if props.total_memory < 8 * 1024**3:
-            errors.append("Нужно не менее 8 ГБ видеопамяти; рекомендуется 12+ ГБ.")
-        if not torch.cuda.is_bf16_supported():
-            errors.append("GPU не поддерживает bfloat16.")
-    if not (directory / "model_index.json").is_file() or not any(directory.rglob("*.safetensors")):
-        errors.append("Нет готового Diffusers snapshot модели. Автоматическая загрузка отключена.")
-    return {"ready": not errors, "errors": errors, "gpu": gpu, "model": LTX_ID, "revision": LTX_REVISION,
-            "downloads_automatic": False, "disk_free_gb": round(shutil.disk_usage(directory).free / 1024**3, 1)}
+        warnings.append("CPU LTX — экспериментальный медленный режим: реальные веса и инференс, без облачной подмены; длительность зависит от RAM и процессора.")
+    required=[directory/"model_index.json", directory/"tokenizer"/"tokenizer_config.json", directory/"tokenizer"/"spiece.model", directory/"scheduler"/"scheduler_config.json"]
+    for component in ("text_encoder","transformer","vae"):
+        required.append(directory/component/"config.json")
+        folder=directory/component
+        indexes=list(folder.glob("*.safetensors.index.json"))
+        if indexes:
+            for index in indexes:
+                required.extend(folder/name for name in set(json.loads(index.read_text())["weight_map"].values()))
+        elif not any(folder.glob("*.safetensors")):
+            errors.append("Нет весов компонента "+component)
+    absent=[str(path.relative_to(directory)) for path in required if not path.is_file()]
+    if absent: errors.append("Неполный Diffusers snapshot: "+", ".join(absent))
+    sources=[]
+    manifest=directory/"conversion-manifest.json"
+    if manifest.is_file():
+        try: sources=sorted({item["source_repo"] for item in json.loads(manifest.read_text()) if isinstance(item,dict) and item.get("source_repo")})
+        except (ValueError,TypeError): warnings.append("Не удалось прочитать provenance локальных весов.")
+    variant="community_fp8_T5_dequantized_to_bf16" if "comfyanonymous/flux_text_encoders" in sources else "local_snapshot"
+    return {"ready":not errors,"errors":errors,"warnings":warnings,"weight_sources":sources,"text_encoder_variant":variant,"gpu":gpu,"device":selected,"torch":torch.__version__,"model":LTX_ID,"revision":LTX_REVISION,"downloads_automatic":False,"weight_size_gb":round(sum(p.stat().st_size for p in directory.rglob("*.safetensors"))/1024**3,2),"disk_free_gb":round(shutil.disk_usage(directory).free/1024**3,1)}
 
 
 def _generate_worker(request):
@@ -114,16 +143,20 @@ def _generate_worker(request):
     from diffusers import LTXImageToVideoPipeline
     from diffusers.utils import export_to_video
     directory = Path(request["model_dir"])
-    status = _probe_worker(directory)
+    status = _probe_worker(directory, request.get("device","auto"))
     if not status["ready"]:
         raise RuntimeError("; ".join(status["errors"]))
     pipeline = LTXImageToVideoPipeline.from_pretrained(str(directory), torch_dtype=torch.bfloat16, local_files_only=True)
-    pipeline.enable_model_cpu_offload()
+    if status["device"]=="cuda": pipeline.enable_model_cpu_offload()
+    else:
+        torch.set_num_threads(min(4,os.cpu_count() or 1))
+        pipeline.to("cpu")
+    pipeline.vae.enable_tiling()
     width, height = (int(request[k]) // 32 * 32 for k in ("width", "height"))
     frames = ((int(request["seconds"] * 24) + 7) // 8) * 8 + 1
     with Image.open(request["image"]) as image:
         result = pipeline(image=image.convert("RGB"), prompt=request["prompt"], width=width, height=height,
-                          num_frames=frames, num_inference_steps=30, generator=torch.Generator("cpu").manual_seed(request["seed"])).frames[0]
+                          num_frames=frames, frame_rate=24, num_inference_steps=request.get("steps",30), max_sequence_length=request.get("max_sequence_length",128), generator=torch.Generator("cpu").manual_seed(request["seed"])).frames[0]
     output = Path(request["output"])
     temporary = output.with_name(output.stem + ".partial.mp4")
     export_to_video(result, str(temporary), fps=24)
@@ -136,7 +169,7 @@ if __name__ == "__main__":
     os.environ.update(clean)
     try:
         if sys.argv[1] == "--probe":
-            print(json.dumps(_probe_worker(Path(sys.argv[2]))))
+            print(json.dumps(_probe_worker(Path(sys.argv[2]),sys.argv[3] if len(sys.argv)>3 else "auto")))
         elif sys.argv[1] == "--generate":
             _generate_worker(json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")))
         else:

@@ -1,0 +1,89 @@
+{
+  "mode": "story",
+  "original_script": "Вечером над морем опустился туман. На пустом берегу стоял старый маяк. Каждый день его смотритель проверял лампу и ждал возвращения маленьких рыбацких лодок. Вдруг далеко среди волн появился слабый огонёк. Одна лодка потеряла дорогу к гавани. Смотритель поднялся по лестнице и направил свет в сторону моря. Тёплый луч пробился сквозь туман. Рыбаки увидели знакомый берег и повернули домой. Когда лодка вошла в гавань, смотритель улыбнулся. Этой ночью свет маяка снова помог людям найти безопасный путь.",
+  "narration_script": "Вечером над морем опустился туман. На пустом берегу стоял старый маяк. Каждый день его смотритель проверял лампу и ждал возвращения маленьких рыбацких лодок. Вдруг далеко среди волн появился слабый огонёк. Одна лодка потеряла дорогу к гавани. Смотритель поднялся по лестнице и направил свет в сторону моря. Тёплый луч пробился сквозь туман. Рыбаки увидели знакомый берег и повернули домой. Когда лодка вошла в гавань, смотритель улыбнулся. Этой ночью свет маяка снова помог людям найти безопасный путь.",
+  "scenes": [
+    {
+      "id": "scene-001",
+      "narration": "Вечером над морем опустился туман. На пустом берегу стоял старый маяк. Каждый день его смотритель проверял лампу и ждал возвращения маленьких рыбацких лодок.",
+      "heading": "Сцена 1",
+      "visual_prompt": "cinematic animation. . Вечером над морем опустился туман. На пустом берегу стоял старый маяк. Каждый день его смотритель проверял лампу и ждал возвращения маленьких рыбацких лодок.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "start": 0.0,
+      "end": 9.3314375,
+      "duration": 9.3314375,
+      "render_start": 0.0,
+      "render_end": 9.333333333333334,
+      "image_cache_key": "842af2ff9109cad4ef6afa7d62acfecb3736e0cf47c674a40db08fd14ae2e9a8"
+    },
+    {
+      "id": "scene-002",
+      "narration": "Вдруг далеко среди волн появился слабый огонёк. Одна лодка потеряла дорогу к гавани. Смотритель поднялся по лестнице и направил свет в сторону моря. Тёплый луч пробился сквозь туман.",
+      "heading": "Сцена 2",
+      "visual_prompt": "cinematic animation. . Вдруг далеко среди волн появился слабый огонёк. Одна лодка потеряла дорогу к гавани. Смотритель поднялся по лестнице и направил свет в сторону моря. Тёплый луч пробился сквозь туман.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "start": 9.3314375,
+      "end": 20.114270833333332,
+      "duration": 10.782833333333333,
+      "render_start": 9.333333333333334,
+      "render_end": 20.125,
+      "image_cache_key": "ed4b858bb5ce29ac61e60804ccafdebc4dbf8bd920230e72dfb55ac2d421be05"
+    },
+    {
+      "id": "scene-003",
+      "narration": "Рыбаки увидели знакомый берег и повернули домой. Когда лодка вошла в гавань, смотритель улыбнулся. Этой ночью свет маяка снова помог людям найти безопасный путь.",
+      "heading": "Сцена 3",
+      "visual_prompt": "cinematic animation. . Рыбаки увидели знакомый берег и повернули домой. Когда лодка вошла в гавань, смотритель улыбнулся. Этой ночью свет маяка снова помог людям найти безопасный путь.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "start": 20.114270833333332,
+      "end": 29.484541666666665,
+      "duration": 9.370270833333333,
+      "render_start": 20.125,
+      "render_end": 29.5,
+      "image_cache_key": "ebd5dc148f59c5a4e70ff522c22afa698f9e9e9d522cc207fde0cf3b7d295dda"
+    }
+  ],
+  "target_duration_seconds": 30.0,
+  "measured_narration_seconds": 29.484541666666665,
+  "duration": 29.5,
+  "output": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "codec": "h264",
+    "fit": "pad"
+  },
+  "native_animation_resolution": "160p",
+  "animation_provider": "local",
+  "unique_ai_animation_seconds": 3.0,
+  "unique_animation_seconds": 9.0,
+  "coverage_mode": "loop",
+  "caption_timing": "measured_phrase_audio",
+  "is_ai_i2v": true,
+  "animated_scene_count": 1,
+  "originality": null,
+  "hook": null,
+  "branding": {
+    "enabled": false,
+    "channel_name": "",
+    "template": "watermark",
+    "background_color": "#14241F",
+    "accent_color": "#E9AE94",
+    "text_color": "#F2F4EE",
+    "font": "DejaVu Sans",
+    "opacity": 0.7,
+    "position": "top_right",
+    "scale": 0.23,
+    "margin": 0.045,
+    "frame_width": 4,
+    "start": 0,
+    "end": null,
+    "show_play_symbol": false,
+    "tagline": ""
+  },
+  "cache_hits": {
+    "audio": 0,
+    "images": 0,
+    "motion": 0
+  }
+}

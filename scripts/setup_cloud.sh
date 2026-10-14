@@ -30,7 +30,7 @@ exec /workspace/.system/root/usr/bin/espeak-ng "$@"
 EOF
   chmod +x /workspace/.system/bin/espeak-ng
 fi
-uv sync --frozen --extra desktop --extra dev --extra vision
+uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
 (
   cd frontend
   npm ci

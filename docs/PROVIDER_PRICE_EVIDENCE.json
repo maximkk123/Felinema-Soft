@@ -1,0 +1,53 @@
+{
+  "status": "official_public_price_quotes_not_account_invoices",
+  "quotes": [
+    {
+      "model": "fal-ai/flux/schnell",
+      "source": "https://fal.ai/models/fal-ai/flux/schnell",
+      "checked_at": "2026-10-14",
+      "http_status": 200,
+      "sha256": "bb93926cdb9b0fcaa823ea3c3ee3c37810402e010fa39ace3d0819333519dd93",
+      "quote": "Your request will cost $0.003 per megapixel."
+    },
+    {
+      "model": "fal-ai/nano-banana-pro/edit",
+      "source": "https://fal.ai/models/fal-ai/nano-banana-pro/edit",
+      "checked_at": "2026-10-14",
+      "http_status": 200,
+      "sha256": "13f3a53feae35357a2952d42dc9560fcc3c8d6e1e4b92a4ee83f36d314e83e62",
+      "quote": "Your request will cost $0.15 per image. For $1.00, you can run this model 7 times. 4K outputs will be charged at double the standard rate. If web search is used, an additional $0.015 will be charged. Note: Pricing may change in the future."
+    },
+    {
+      "model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+      "source": "https://fal.ai/models/fal-ai/longcat-video/distilled/image-to-video/480p",
+      "checked_at": "2026-10-14",
+      "http_status": 200,
+      "sha256": "1ce1dfe5114661b699adcfa129cc3e160a84c46c0ed19970ff5ef4a04a6df2bf",
+      "quote": "Your request will cost $0.005 per generated second of video. Generated seconds are calculated at 15 frames per second."
+    },
+    {
+      "model": "fal-ai/nano-banana-pro",
+      "source": "https://fal.ai/models/fal-ai/nano-banana-pro",
+      "checked_at": "2026-10-14",
+      "http_status": 200,
+      "sha256": "d748042d99c0968676b6dec47c190c22d5540bb931502d46d90bd3dbbe1f9e93",
+      "quote": "Your request will cost $0.15 per image. For $1.00, you can run this model 7 times. 4K outputs will be charged at double the standard rate. If web search is used, an additional $0.015 will be charged. Note: Pricing may change in the future."
+    },
+    {
+      "model": "fal-ai/inworld-tts",
+      "source": "https://fal.ai/models/fal-ai/inworld-tts",
+      "checked_at": "2026-10-14",
+      "http_status": 200,
+      "sha256": "15a1269babec05063517d13a4120217e66cbafe457432bb4e8d76d6ed6e42409",
+      "quote": "Your request will cost $0.01 per 1000 character."
+    },
+    {
+      "model": "fal-ai/longcat-video/distilled/image-to-video/720p",
+      "source": "https://fal.ai/models/fal-ai/longcat-video/distilled/image-to-video/720p",
+      "checked_at": "2026-10-14",
+      "http_status": 200,
+      "sha256": "592308da27ae971dff584b926a5259073a89d10fdce5ed5e6da3c674d93efa8e",
+      "quote": "Your request will cost $0.01 per generated second of video. Generated seconds are calculated at 30 frames per second."
+    }
+  ]
+}

@@ -1,0 +1,2739 @@
+[
+  {
+    "id": "T01",
+    "requirement": "Все прежние рабочие вкладки и функции сохранены.",
+    "status": "partial",
+    "implementation": [
+      "frontend/src/main.tsx",
+      "studio/api.py"
+    ],
+    "checks": [
+      "tests/test_api_workflows.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Проверяется текущая реконструкция по предоставленному ТЗ; исходный исполняемый проект 0.6.2 не был доступен для полного сравнения каждой функции."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T02",
+    "requirement": "Автоматическая кнопка создаёт проверенный MP4, а не только план.",
+    "status": "implemented",
+    "implementation": [
+      "studio/render.py",
+      "studio/worker.py",
+      "frontend/src/Editor.tsx"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_plan_is_not_video_and_edited_plan_is_used",
+      "tests/test_api_workflows.py::test_actual_autotube_story_video_through_api"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T03",
+    "requirement": "План можно исправить и экспортировать без потери ручных изменений.",
+    "status": "implemented",
+    "implementation": [
+      "studio/render.py",
+      "studio/worker.py",
+      "frontend/src/Editor.tsx"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_plan_is_not_video_and_edited_plan_is_used",
+      "tests/test_api_workflows.py::test_actual_autotube_story_video_through_api"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T04",
+    "requirement": "Галерея субтитров содержит реальные стили и рабочие preview.",
+    "status": "implemented",
+    "implementation": [
+      "studio/subtitle_styles.py",
+      "studio/subtitles.py",
+      "frontend/src/SubtitleGallery.tsx"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_shared_style_library_custom_version_and_favorites",
+      "tests/test_story_features.py::test_real_multilingual_style_preview_uses_same_ass",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "examples/story_features/README.md",
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [
+      "Preview и экспорт используют общий ASS/libass; произвольные сторонние шрифты проверяются отдельно."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T05",
+    "requirement": "Оформление subtitle preview соответствует финальному экспорту.",
+    "status": "implemented",
+    "implementation": [
+      "studio/subtitle_styles.py",
+      "studio/subtitles.py",
+      "frontend/src/SubtitleGallery.tsx"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_shared_style_library_custom_version_and_favorites",
+      "tests/test_story_features.py::test_real_multilingual_style_preview_uses_same_ass",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "examples/story_features/README.md",
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [
+      "Preview и экспорт используют общий ASS/libass; произвольные сторонние шрифты проверяются отдельно."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T06",
+    "requirement": "Текст Story captions совпадает с произнесённым сценарием.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/story.py",
+      "studio/subtitles.py"
+    ],
+    "checks": [
+      "tests/test_story.py::test_cues_must_preserve_words_and_cover_valid_time",
+      "tests/test_story.py::test_real_free_voice_render_caption_cache_and_export_change"
+    ],
+    "evidence": [
+      "examples/story_features/README.md"
+    ],
+    "limitations": [
+      "Word karaoke без настоящих word timestamps заменяется явно отмеченным phrase fallback или отклоняется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T07",
+    "requirement": "AutoCut continuous содержит один непрерывный исходный интервал.",
+    "status": "implemented",
+    "implementation": [
+      "studio/film_index.py",
+      "studio/render.py",
+      "studio/timeline.py"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_continuous_rejects_retiming",
+      "tests/test_editor.py::test_autocut_separate_outputs_and_no_random_padding",
+      "tests/test_editor_features.py::test_strict_duration_rejects_truncated_quote_and_montage_is_honest"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T08",
+    "requirement": "AutoCut montage сохраняет логику событий и завершённость эпизода.",
+    "status": "partial",
+    "implementation": [
+      "studio/film_index.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_semantic_model_must_reference_actual_scene_ids_and_quotes",
+      "tests/test_editor_features.py::test_model_montage_expands_full_phrases_and_preserves_real_gaps"
+    ],
+    "evidence": [
+      "examples/local_models/text-proof.json",
+      "examples/local_models/vision-proof.json",
+      "examples/local_models/README.md"
+    ],
+    "limitations": [
+      "Смысловая связность и различие концепций требуют реально работающей local/API LLM и просмотра итогов; тесты контрактов не доказывают художественное качество каждого фильма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T09",
+    "requirement": "Количество/длительность результатов реально влияют на партию.",
+    "status": "implemented",
+    "implementation": [
+      "studio/film_index.py",
+      "studio/render.py",
+      "studio/timeline.py"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_continuous_rejects_retiming",
+      "tests/test_editor.py::test_autocut_separate_outputs_and_no_random_padding",
+      "tests/test_editor_features.py::test_strict_duration_rejects_truncated_quote_and_montage_is_honest"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T10",
+    "requirement": "Недостаток подходящих моментов не компенсируется фиктивными дубликатами.",
+    "status": "implemented",
+    "implementation": [
+      "studio/film_index.py",
+      "studio/render.py",
+      "studio/timeline.py"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_continuous_rejects_retiming",
+      "tests/test_editor.py::test_autocut_separate_outputs_and_no_random_padding",
+      "tests/test_editor_features.py::test_strict_duration_rejects_truncated_quote_and_montage_is_honest"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T11",
+    "requirement": "Несколько Edits имеют разные концепции, а не разные имена одного видео.",
+    "status": "partial",
+    "implementation": [
+      "studio/film_index.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_semantic_model_must_reference_actual_scene_ids_and_quotes",
+      "tests/test_editor_features.py::test_model_montage_expands_full_phrases_and_preserves_real_gaps"
+    ],
+    "evidence": [
+      "examples/local_models/text-proof.json",
+      "examples/local_models/vision-proof.json",
+      "examples/local_models/README.md"
+    ],
+    "limitations": [
+      "Смысловая связность и различие концепций требуют реально работающей local/API LLM и просмотра итогов; тесты контрактов не доказывают художественное качество каждого фильма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T12",
+    "requirement": "Анализ длинного фильма кэшируется и используется повторно.",
+    "status": "implemented",
+    "implementation": [
+      "studio/film_index.py"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_index_is_whole_source_cached_and_style_independent"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T13",
+    "requirement": "Локальный Edits экспортируется без облачных AI-ключей и без Adobe.",
+    "status": "implemented",
+    "implementation": [
+      "studio/render.py",
+      "studio/edits_pipeline.py"
+    ],
+    "checks": [
+      "tests/test_editor_features.py",
+      "tests/test_editor.py::test_drop_impact_and_kinetic_cyrillic"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Базовый native export не требует Adobe/API; расширенная семантика и ASR требуют отдельно установленных локальных моделей."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T14",
+    "requirement": "AE integration проверяет реальные зависимости и выдаёт реальный output.",
+    "status": "partial",
+    "implementation": [
+      "studio/after_effects.py"
+    ],
+    "checks": [
+      "tests/test_provider_ae.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Автоматический JSX/template/AfterFX/aerender мост реализован; в Linux нет Adobe/Windows, реальный AE output и сторонние плагины не проверены."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T15",
+    "requirement": "Сохранённые cloud-настройки не делают обычный General платным.",
+    "status": "implemented",
+    "implementation": [
+      "studio/render.py",
+      "studio/models.py",
+      "frontend/src/Editor.tsx"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_general_direct_export_does_not_mutate_cloud_profile",
+      "tests/test_editor.py::test_reaction_and_frozen_ad",
+      "tests/test_editor.py::test_continuing_gameplay_ad_renders"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T16",
+    "requirement": "General one, ярусы, реклама и баннеры продолжают работать.",
+    "status": "implemented",
+    "implementation": [
+      "studio/render.py",
+      "studio/models.py",
+      "frontend/src/Editor.tsx"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_general_direct_export_does_not_mutate_cloud_profile",
+      "tests/test_editor.py::test_reaction_and_frozen_ad",
+      "tests/test_editor.py::test_continuing_gameplay_ad_renders"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T17",
+    "requirement": "Бесплатная demo не делает платных/внешних AI-запросов и не публикует.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/service.py",
+      "autotube/story.py"
+    ],
+    "checks": [
+      "tests/test_story.py::test_real_free_voice_render_caption_cache_and_export_change",
+      "tests/test_channel_profiles.py::test_real_profile_test_no_publication_survives_restart"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Бесплатные процедурные иллюстрации/анимация обозначены как demo, а не как нейросетевая генерация."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T18",
+    "requirement": "Тестовый выпуск по профилю изолирован от production-публикаций.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/service.py",
+      "autotube/story.py"
+    ],
+    "checks": [
+      "tests/test_story.py::test_real_free_voice_render_caption_cache_and_export_change",
+      "tests/test_channel_profiles.py::test_real_profile_test_no_publication_survives_restart",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [
+      "Бесплатные процедурные иллюстрации/анимация обозначены как demo, а не как нейросетевая генерация."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T19",
+    "requirement": "Story/Faceless проходят автоматический цикл без пользовательских исходников.",
+    "status": "partial",
+    "implementation": [
+      "autotube/workflows.py",
+      "autotube/story.py",
+      "autotube/service.py"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video",
+      "tests/test_autotube.py::test_real_source_episode_preview_endpoint",
+      "tests/test_story_generation.py",
+      "tests/test_channel_profiles.py::test_doctor_local_idea_uses_local_model_readiness_without_fal_or_paid",
+      "tests/test_channel_profiles.py::test_doctor_faceless_channel_publishing_override_and_selected_paid_stages"
+    ],
+    "evidence": [
+      "docs/demo/0.8/ltx/three-seconds-verification.json",
+      "docs/demo/0.8/ltx/README.md",
+      "examples/local_models/text-proof.json"
+    ],
+    "limitations": [
+      "Бесплатный цикл с заранее заданным сценарием и процедурными иллюстрациями проверен. Настоящий LTX CPU отдельно создал 73 кадра 288×160 из готовой иллюстрации; это не проверка полностью нейросетевого производства любого сюжета. Живые платные генераторы не вызывались; GPU и Windows inference не проверены."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T20",
+    "requirement": "Все пять форматов доступны в AutoTube и вызывают нужные движки.",
+    "status": "partial",
+    "implementation": [
+      "autotube/workflows.py",
+      "autotube/story.py",
+      "autotube/service.py"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video",
+      "tests/test_autotube.py::test_real_source_episode_preview_endpoint",
+      "tests/test_story_generation.py",
+      "tests/test_channel_profiles.py::test_doctor_local_idea_uses_local_model_readiness_without_fal_or_paid",
+      "tests/test_channel_profiles.py::test_doctor_faceless_channel_publishing_override_and_selected_paid_stages"
+    ],
+    "evidence": [
+      "docs/demo/0.8/ltx/three-seconds-verification.json",
+      "docs/demo/0.8/ltx/README.md",
+      "examples/local_models/text-proof.json"
+    ],
+    "limitations": [
+      "Бесплатный цикл с заранее заданным сценарием и процедурными иллюстрациями проверен. Настоящий LTX CPU отдельно создал 73 кадра 288×160 из готовой иллюстрации; это не проверка полностью нейросетевого производства любого сюжета. Живые платные генераторы не вызывались; GPU и Windows inference не проверены."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T21",
+    "requirement": "Выбранное число изображений соблюдено; цена новых изображений учтена.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/models.py",
+      "autotube/story.py",
+      "autotube/story_budget.py"
+    ],
+    "checks": [
+      "tests/test_story.py::test_requested_scene_count_is_preserved",
+      "tests/test_story.py::test_continuous_rounds_each_actual_scene_independently",
+      "tests/test_story.py::test_export_quality_does_not_change_source_image_or_bill",
+      "tests/test_editor.py::test_4k_actual_encoded_dimensions"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T22",
+    "requirement": "Loop и continuous правильно различаются в плане и смете.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/models.py",
+      "autotube/story.py",
+      "autotube/story_budget.py"
+    ],
+    "checks": [
+      "tests/test_story.py::test_requested_scene_count_is_preserved",
+      "tests/test_story.py::test_continuous_rounds_each_actual_scene_independently",
+      "tests/test_story.py::test_export_quality_does_not_change_source_image_or_bill",
+      "tests/test_editor.py::test_4k_actual_encoded_dimensions"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T23",
+    "requirement": "1080p/4K export отличается от нативного разрешения AI-анимации.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/models.py",
+      "autotube/story.py",
+      "autotube/story_budget.py"
+    ],
+    "checks": [
+      "tests/test_story.py::test_requested_scene_count_is_preserved",
+      "tests/test_story.py::test_continuous_rounds_each_actual_scene_independently",
+      "tests/test_story.py::test_export_quality_does_not_change_source_image_or_bill",
+      "tests/test_editor.py::test_4k_actual_encoded_dimensions",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "examples/story_features/README.md",
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T24",
+    "requirement": "Подключены бюджетные TTS-варианты; ElevenLabs сохранён.",
+    "status": "partial",
+    "implementation": [
+      "studio/providers.py",
+      "studio/languages.py",
+      "frontend/src/ProviderCatalog.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py::test_elevenlabs_timestamps_real_audio_decode_and_cache",
+      "tests/test_provider_features.py::test_provider_catalog_distinguishes_unknown_price_and_refresh_evidence"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Адаптеры и официальный каталог реализованы; платные ответы подменены в тестах, цены требуют действующего подтверждения, неизвестная цена не считается нулевой."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T25",
+    "requirement": "У каждого API есть назначение, реальная модель, тариф и официальные ссылки.",
+    "status": "partial",
+    "implementation": [
+      "studio/providers.py",
+      "studio/languages.py",
+      "frontend/src/ProviderCatalog.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py::test_elevenlabs_timestamps_real_audio_decode_and_cache",
+      "tests/test_provider_features.py::test_provider_catalog_distinguishes_unknown_price_and_refresh_evidence"
+    ],
+    "evidence": [
+      "docs/PROVIDER_PRICE_EVIDENCE.json",
+      "docs/STORY_BUDGET_EXAMPLES_RU.md"
+    ],
+    "limitations": [
+      "Адаптеры и официальный каталог реализованы; платные ответы подменены в тестах, цены требуют действующего подтверждения, неизвестная цена не считается нулевой."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T26",
+    "requirement": "Смета включает голос, hook, metadata, thumbnail и все платные операции.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/story_budget.py",
+      "studio/budget.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_providers.py::test_integer_money_and_concurrent_budget_reservations",
+      "tests/test_providers.py::test_unknown_submission_survives_restart_and_blocks_second_post",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save"
+    ],
+    "evidence": [
+      "docs/PROVIDER_PRICE_EVIDENCE.json",
+      "docs/STORY_BUDGET_EXAMPLES_RU.md"
+    ],
+    "limitations": [
+      "Проверены атомарные денежные резервы и контракты с mock HTTP; банковские списания не выполнялись."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T27",
+    "requirement": "Конкурентные задания не превышают общий бюджет из-за гонки резервов.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/story_budget.py",
+      "studio/budget.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_providers.py::test_integer_money_and_concurrent_budget_reservations",
+      "tests/test_providers.py::test_unknown_submission_survives_restart_and_blocks_second_post",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Проверены атомарные денежные резервы и контракты с mock HTTP; банковские списания не выполнялись."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T28",
+    "requirement": "Неопределённый исход submit не запускает повторную оплату вслепую.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/story_budget.py",
+      "studio/budget.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_providers.py::test_integer_money_and_concurrent_budget_reservations",
+      "tests/test_providers.py::test_unknown_submission_survives_restart_and_blocks_second_post",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Проверены атомарные денежные резервы и контракты с mock HTTP; банковские списания не выполнялись."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T29",
+    "requirement": "Сто профилей хранятся без скрытого старого ограничения 10.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/config.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_one_hundred_profiles_and_isolated_edits",
+      "tests/test_channel_profiles.py::test_active_group_limit_never_drops_random_channels",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T30",
+    "requirement": "Каждый канал имеет свою вкладку, профиль ниши (заданный/авто) и независимые настройки.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/config.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_one_hundred_profiles_and_isolated_edits",
+      "tests/test_channel_profiles.py::test_active_group_limit_never_drops_random_channels",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T31",
+    "requirement": "Число активных каналов и число параллельных задач настраиваются отдельно.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/config.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_one_hundred_profiles_and_isolated_edits",
+      "tests/test_channel_profiles.py::test_active_group_limit_never_drops_random_channels",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T32",
+    "requirement": "Ручной канал не допускается в автоматическое производство планировщика.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/config.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_one_hundred_profiles_and_isolated_edits",
+      "tests/test_channel_profiles.py::test_active_group_limit_never_drops_random_channels",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T33",
+    "requirement": "AutoTube-канал производит и публикует по настроенной политике без ручных этапов.",
+    "status": "partial",
+    "implementation": [
+      "autotube/service.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_autotube.py::test_calendar_no_duplicates_and_stop_is_not_cancel",
+      "tests/test_autotube.py::test_resumable_upload_and_no_duplicate_after_thumbnail_failure"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Расписание и transport контракт проверены локально; настоящий OAuth/upload и уже назначенные выпуски YouTube не проверялись без аккаунта."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T34",
+    "requirement": "Переключение режима сохраняет нишу, данные, оплаченные ассеты и историю.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/config.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_one_hundred_profiles_and_isolated_edits",
+      "tests/test_channel_profiles.py::test_active_group_limit_never_drops_random_channels",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T35",
+    "requirement": "Уже назначенный на YouTube выпуск виден независимо от локального режима.",
+    "status": "partial",
+    "implementation": [
+      "autotube/service.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_autotube.py::test_calendar_no_duplicates_and_stop_is_not_cancel",
+      "tests/test_autotube.py::test_resumable_upload_and_no_duplicate_after_thumbnail_failure"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Расписание и transport контракт проверены локально; настоящий OAuth/upload и уже назначенные выпуски YouTube не проверялись без аккаунта."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T36",
+    "requirement": "Токены, бюджеты и output разных каналов не смешиваются.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/service.py",
+      "autotube/publisher.py",
+      "studio/worker.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_per_channel_daily_reservations_atomic_and_not_reset",
+      "tests/test_autotube.py::test_source_intervals_remain_reserved_after_failure",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T37",
+    "requirement": "Исчерпание медиапула блокирует только нужный source-based job.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/service.py",
+      "autotube/publisher.py",
+      "studio/worker.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_per_channel_daily_reservations_atomic_and_not_reset",
+      "tests/test_autotube.py::test_source_intervals_remain_reserved_after_failure",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T38",
+    "requirement": "Каналы отличаются содержанием и оформлением, а не одной надписью.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "studio/branding.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Профили влияют на сценарий/стиль; художественная различимость сотни готовых каналов не проверена реальной сотней выпусков."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T39",
+    "requirement": "Обложки имеют разные рабочие шаблоны и читаемый русский текст.",
+    "status": "implemented",
+    "implementation": [
+      "studio/thumbnail.py",
+      "autotube/story.py",
+      "frontend/src/ThumbnailGallery.tsx"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_eight_thumbnail_families_are_distinct_and_brand_safe_area",
+      "tests/test_story.py::test_real_free_voice_render_caption_cache_and_export_change"
+    ],
+    "evidence": [
+      "examples/story_features/README.md"
+    ],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T40",
+    "requirement": "Смена оформления не запускает повторно неизменные AI-генерации.",
+    "status": "implemented",
+    "implementation": [
+      "studio/thumbnail.py",
+      "autotube/story.py",
+      "frontend/src/ThumbnailGallery.tsx"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_eight_thumbnail_families_are_distinct_and_brand_safe_area",
+      "tests/test_story.py::test_real_free_voice_render_caption_cache_and_export_change"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T41",
+    "requirement": "Хук можно создать отдельной кнопкой, изменить, применить и выключить.",
+    "status": "implemented",
+    "implementation": [
+      "studio/hooks.py",
+      "studio/render.py",
+      "autotube/config.py",
+      "frontend/src/HookControls.tsx"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_rules_hook_is_evidence_bound_and_cannot_fake_clips",
+      "tests/test_editor_features.py::test_real_extended_hook_keeps_speech_time_mapping",
+      "tests/test_editor_features.py::test_real_local_hook_voice_is_measured_and_mixed",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T42",
+    "requirement": "Бесплатный hook работает без обязательной облачной или локальной модели.",
+    "status": "implemented",
+    "implementation": [
+      "studio/hooks.py",
+      "studio/render.py",
+      "autotube/config.py",
+      "frontend/src/HookControls.tsx"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_rules_hook_is_evidence_bound_and_cannot_fake_clips",
+      "tests/test_editor_features.py::test_real_extended_hook_keeps_speech_time_mapping",
+      "tests/test_editor_features.py::test_real_local_hook_voice_is_measured_and_mixed"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T43",
+    "requirement": "Local/API/hybrid hook профили соответствуют реальным исполнителям.",
+    "status": "partial",
+    "implementation": [
+      "studio/hooks.py",
+      "studio/providers.py",
+      "studio/budget.py"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_rules_hook_is_evidence_bound_and_cannot_fake_clips",
+      "tests/test_provider_features.py::test_local_llm_json_is_real_http_contract_cached_and_never_external"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Rules/local/API разделены; платные hook провайдеры и их фактические списания не проверены живыми запросами."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T44",
+    "requirement": "Хук не нарушает continuous-инвариант AutoCut.",
+    "status": "implemented",
+    "implementation": [
+      "studio/hooks.py",
+      "studio/render.py",
+      "autotube/config.py",
+      "frontend/src/HookControls.tsx"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_rules_hook_is_evidence_bound_and_cannot_fake_clips",
+      "tests/test_editor_features.py::test_real_extended_hook_keeps_speech_time_mapping",
+      "tests/test_editor_features.py::test_real_local_hook_voice_is_measured_and_mixed"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T45",
+    "requirement": "Стоимость вариантов хука входит в лимит выпуска, просмотр не оплачивается.",
+    "status": "partial",
+    "implementation": [
+      "studio/hooks.py",
+      "studio/providers.py",
+      "studio/budget.py"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_rules_hook_is_evidence_bound_and_cannot_fake_clips",
+      "tests/test_provider_features.py::test_local_llm_json_is_real_http_contract_cached_and_never_external"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Rules/local/API разделены; платные hook провайдеры и их фактические списания не проверены живыми запросами."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T46",
+    "requirement": "Хук входит в заданную длительность по умолчанию; timestamps пересчитаны.",
+    "status": "implemented",
+    "implementation": [
+      "studio/hooks.py",
+      "studio/render.py",
+      "autotube/config.py",
+      "frontend/src/HookControls.tsx"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_rules_hook_is_evidence_bound_and_cannot_fake_clips",
+      "tests/test_editor_features.py::test_real_extended_hook_keeps_speech_time_mapping",
+      "tests/test_editor_features.py::test_real_local_hook_voice_is_measured_and_mixed"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T47",
+    "requirement": "Каждый канал сохраняет собственный hook profile.",
+    "status": "implemented",
+    "implementation": [
+      "studio/hooks.py",
+      "studio/render.py",
+      "autotube/config.py",
+      "frontend/src/HookControls.tsx"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_rules_hook_is_evidence_bound_and_cannot_fake_clips",
+      "tests/test_editor_features.py::test_real_extended_hook_keeps_speech_time_mapping",
+      "tests/test_editor_features.py::test_real_local_hook_voice_is_measured_and_mixed"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T48",
+    "requirement": "Техническая QA не отключается вместе с необязательной фактопроверкой.",
+    "status": "implemented",
+    "implementation": [
+      "studio/media.py",
+      "autotube/service.py"
+    ],
+    "checks": [
+      "tests/test_media_quality.py",
+      "tests/test_autotube.py::test_workflow_roles_review_off_no_search"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T49",
+    "requirement": "Нет чёрных кадров, потерянного аудио, A/V drift, обрезанного текста.",
+    "status": "partial",
+    "implementation": [
+      "studio/media.py",
+      "studio/subtitles.py"
+    ],
+    "checks": [
+      "tests/test_media_quality.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Проверяются decode, звук, интервалы чёрного, A/V drift и safe-area; предупреждения учитывают намеренные затемнения. Гарантия отсутствия дефектов на любом произвольном видео невозможна; примеры требуют просмотра."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T50",
+    "requirement": "Возобновление сохраняет сцены, голос, монтаж и известные provider requests.",
+    "status": "implemented",
+    "implementation": [
+      "studio/store.py",
+      "studio/worker.py",
+      "autotube/service.py",
+      "autotube/publisher.py"
+    ],
+    "checks": [
+      "tests/test_api_workflows.py::test_queue_snapshot_external_id_and_recovery",
+      "tests/test_story.py::test_retry_after_cancel_reuses_completed_voice",
+      "tests/test_channel_profiles.py::test_scheduler_round_robin_bound_and_restart_dedup",
+      "tests/test_channel_profiles.py::test_one_channel_failure_does_not_stop_other"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Потерянный ответ финального upload остаётся unknown и блокирует повторную загрузку; live YouTube не использован."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T51",
+    "requirement": "Перезапуск не дублирует задания расписания и загрузки YouTube.",
+    "status": "implemented",
+    "implementation": [
+      "studio/store.py",
+      "studio/worker.py",
+      "autotube/service.py",
+      "autotube/publisher.py"
+    ],
+    "checks": [
+      "tests/test_api_workflows.py::test_queue_snapshot_external_id_and_recovery",
+      "tests/test_story.py::test_retry_after_cancel_reuses_completed_voice",
+      "tests/test_channel_profiles.py::test_scheduler_round_robin_bound_and_restart_dedup",
+      "tests/test_channel_profiles.py::test_one_channel_failure_does_not_stop_other"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Потерянный ответ финального upload остаётся unknown и блокирует повторную загрузку; live YouTube не использован."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T52",
+    "requirement": "Ошибка одного канала не останавливает все остальные.",
+    "status": "implemented",
+    "implementation": [
+      "studio/store.py",
+      "studio/worker.py",
+      "autotube/service.py",
+      "autotube/publisher.py"
+    ],
+    "checks": [
+      "tests/test_api_workflows.py::test_queue_snapshot_external_id_and_recovery",
+      "tests/test_story.py::test_retry_after_cancel_reuses_completed_voice",
+      "tests/test_channel_profiles.py::test_scheduler_round_robin_bound_and_restart_dedup",
+      "tests/test_channel_profiles.py::test_one_channel_failure_does_not_stop_other",
+      "tests/test_worker_concurrency.py::test_job_preparation_failure_is_terminal_and_pool_continues"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Потерянный ответ финального upload остаётся unknown и блокирует повторную загрузку; live YouTube не использован."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T53",
+    "requirement": "UI остаётся отзывчивым при больших фильмах и длинной очереди.",
+    "status": "partial",
+    "implementation": [
+      "studio/worker.py",
+      "frontend/src/main.tsx",
+      "desktop/app.py"
+    ],
+    "checks": [
+      "tests/test_worker_concurrency.py"
+    ],
+    "evidence": [
+      "docs/images/0.8/native-verification.json"
+    ],
+    "limitations": [
+      "API/worker разделены, очередь имеет ограничение параллельности; полная UX-нагрузка сотней длинных одновременных фильмов не проверена."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T54",
+    "requirement": "Проекты, миграции, удаление и секреты защищены от смешения и потери.",
+    "status": "implemented",
+    "implementation": [
+      "studio/store.py",
+      "studio/paths.py",
+      "desktop/install.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_api_workflows.py::test_project_trash_blocks_late_save_and_active_job",
+      "tests/test_api_workflows.py::test_enqueue_delete_race_never_runs_trashed_project",
+      "tests/test_desktop.py::test_install_verifies_bytes_preserves_user_data_and_repairs",
+      "tests/test_providers.py::test_keys_prefer_environment_and_never_return_values",
+      "tests/test_schema_migration.py"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T55",
+    "requirement": "Все заявленные примеры имеют реальные доступные файлы и честный статус.",
+    "status": "partial",
+    "implementation": [
+      "docs/REFERENCE_ANALYSIS_RU.md",
+      "docs/SINTEL_TEST_SOURCE_RU.md",
+      "examples"
+    ],
+    "checks": [
+      "tests/test_reference_profiles.py"
+    ],
+    "evidence": [
+      "docs/REFERENCE_ANALYSIS_RU.md"
+    ],
+    "limitations": [
+      "Доступны восемь референсов edit2–9; TONYSADEDIT/editгонка не переданы из-за лимита32MiB. Демо/новые полные примеры перечисляются в VALIDATION с честным статусом."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T56",
+    "requirement": "Все 12 включённых этапов Edits из раздела 4.1 проходят одной кнопкой.",
+    "status": "partial",
+    "implementation": [
+      "studio/edits_pipeline.py",
+      "studio/film_index.py",
+      "studio/render.py"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_pause_removal_retains_words_and_remaps_captions",
+      "tests/test_editor.py::test_face_tracking_no_face_stays_inside_manual_crop",
+      "tests/test_editor_features.py"
+    ],
+    "evidence": [
+      "examples/local_models/text-proof.json",
+      "examples/local_models/vision-proof.json",
+      "examples/local_models/README.md"
+    ],
+    "limitations": [
+      "Все этапы имеют исполнители и переключатели; полноценный ASR/семантика требуют локальных моделей. Смысловые паузы и качество сопровождения сложной смены лиц требуют просмотра реального фильма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T57",
+    "requirement": "Удаление пауз не обрезает слова и не теряет важные смысловые остановки.",
+    "status": "partial",
+    "implementation": [
+      "studio/edits_pipeline.py",
+      "studio/film_index.py",
+      "studio/render.py"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_pause_removal_retains_words_and_remaps_captions",
+      "tests/test_editor.py::test_face_tracking_no_face_stays_inside_manual_crop",
+      "tests/test_editor_features.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Все этапы имеют исполнители и переключатели; полноценный ASR/семантика требуют локальных моделей. Смысловые паузы и качество сопровождения сложной смены лиц требуют просмотра реального фильма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T58",
+    "requirement": "Face Tracking работает на видео, корректно реагирует на смену/потерю лица.",
+    "status": "partial",
+    "implementation": [
+      "studio/edits_pipeline.py",
+      "studio/film_index.py",
+      "studio/render.py"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_pause_removal_retains_words_and_remaps_captions",
+      "tests/test_editor.py::test_face_tracking_no_face_stays_inside_manual_crop",
+      "tests/test_editor_features.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Все этапы имеют исполнители и переключатели; полноценный ASR/семантика требуют локальных моделей. Смысловые паузы и качество сопровождения сложной смены лиц требуют просмотра реального фильма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T59",
+    "requirement": "CC/LUT, эффекты и переходы реально применены в итоговом файле.",
+    "status": "implemented",
+    "implementation": [
+      "studio/render.py",
+      "studio/models.py"
+    ],
+    "checks": [
+      "tests/test_editor.py::test_transitions_and_music_pause",
+      "tests/test_editor.py::test_drop_impact_and_kinetic_cyrillic"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Применены native эффекты/переходы; точное повторение сложного авторского AE оформления не заявляется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T60",
+    "requirement": "Музыка подобрана, сведена с речью и влияет на реальные монтажные акценты.",
+    "status": "partial",
+    "implementation": [
+      "studio/edits_pipeline.py",
+      "studio/render.py",
+      "studio/reference_profiles.py"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_real_drop_with_fade_outside_drop_preserves_total_duration",
+      "tests/test_editor.py::test_drop_impact_and_kinetic_cyrillic"
+    ],
+    "evidence": [
+      "docs/REFERENCE_ANALYSIS_RU.md"
+    ],
+    "limitations": [
+      "Измеренные акценты и отдельные планы DROP реализованы; художественная синхронизация нового полного примера и музыкальное прослушивание отмечаются отдельно."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T61",
+    "requirement": "Финальный DROP — динамичная нарезка под бит, проверенная в готовом MP4.",
+    "status": "partial",
+    "implementation": [
+      "studio/edits_pipeline.py",
+      "studio/render.py",
+      "studio/reference_profiles.py"
+    ],
+    "checks": [
+      "tests/test_editor_features.py::test_real_drop_with_fade_outside_drop_preserves_total_duration",
+      "tests/test_editor.py::test_drop_impact_and_kinetic_cyrillic"
+    ],
+    "evidence": [
+      "docs/REFERENCE_ANALYSIS_RU.md"
+    ],
+    "limitations": [
+      "Измеренные акценты и отдельные планы DROP реализованы; художественная синхронизация нового полного примера и музыкальное прослушивание отмечаются отдельно."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T62",
+    "requirement": "Прокси назначается внутри вкладки канала и влияет на реальные запросы.",
+    "status": "implemented",
+    "implementation": [
+      "studio/network_profiles.py",
+      "autotube/publisher.py",
+      "studio/store.py"
+    ],
+    "checks": [
+      "tests/test_network_profiles.py",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse"
+    ],
+    "evidence": [],
+    "limitations": [
+      "100 запросов прошли через два настоящих локальных HTTP-прокси; scope профиля — publishing. Это не 100 внешних YouTube публикаций; внешние SOCKS/refresh/OAuth не проверялись живым аккаунтом."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T63",
+    "requirement": "Сто перемешанных jobs не смешивают сетевые клиенты, токены и маршруты.",
+    "status": "implemented",
+    "implementation": [
+      "studio/network_profiles.py",
+      "autotube/publisher.py",
+      "studio/store.py"
+    ],
+    "checks": [
+      "tests/test_network_profiles.py",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse"
+    ],
+    "evidence": [],
+    "limitations": [
+      "100 запросов прошли через два настоящих локальных HTTP-прокси; scope профиля — publishing. Это не 100 внешних YouTube публикаций; внешние SOCKS/refresh/OAuth не проверялись живым аккаунтом."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T64",
+    "requirement": "Строгий прокси при отказе не переключается на прямое соединение.",
+    "status": "implemented",
+    "implementation": [
+      "studio/network_profiles.py",
+      "autotube/publisher.py",
+      "studio/store.py"
+    ],
+    "checks": [
+      "tests/test_network_profiles.py",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse"
+    ],
+    "evidence": [],
+    "limitations": [
+      "100 запросов прошли через два настоящих локальных HTTP-прокси; scope профиля — publishing. Это не 100 внешних YouTube публикаций; внешние SOCKS/refresh/OAuth не проверялись живым аккаунтом."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T65",
+    "requirement": "OAuth браузера и API-транспорт показывают честную область маршрутизации.",
+    "status": "implemented",
+    "implementation": [
+      "studio/network_profiles.py",
+      "autotube/publisher.py",
+      "frontend/src/NetworkPanel.tsx"
+    ],
+    "checks": [
+      "tests/test_network_profiles.py::test_network_api_masks_and_exports_without_credentials"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Внешний браузер OAuth не обещает использовать прокси API. Его маршрут задаёт браузер/ОС."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T66",
+    "requirement": "Resume, refresh, redirects и retries соблюдают профиль нужного канала.",
+    "status": "implemented",
+    "implementation": [
+      "studio/network_profiles.py",
+      "autotube/publisher.py",
+      "studio/store.py"
+    ],
+    "checks": [
+      "tests/test_network_profiles.py",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse"
+    ],
+    "evidence": [],
+    "limitations": [
+      "100 запросов прошли через два настоящих локальных HTTP-прокси; scope профиля — publishing. Это не 100 внешних YouTube публикаций; внешние SOCKS/refresh/OAuth не проверялись живым аккаунтом."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T67",
+    "requirement": "Смена сетевого профиля не подменяет контекст уже начатого upload.",
+    "status": "implemented",
+    "implementation": [
+      "studio/network_profiles.py",
+      "autotube/publisher.py",
+      "studio/store.py"
+    ],
+    "checks": [
+      "tests/test_network_profiles.py",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse",
+      "tests/test_channel_profiles.py::test_explicit_direct_snapshot_is_not_replaced_when_channel_changes_network"
+    ],
+    "evidence": [],
+    "limitations": [
+      "100 запросов прошли через два настоящих локальных HTTP-прокси; scope профиля — publishing. Это не 100 внешних YouTube публикаций; внешние SOCKS/refresh/OAuth не проверялись живым аккаунтом."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T68",
+    "requirement": "Пароли прокси отсутствуют в логах, URL диагностики и экспортах профиля.",
+    "status": "implemented",
+    "implementation": [
+      "studio/network_profiles.py",
+      "autotube/publisher.py",
+      "studio/store.py"
+    ],
+    "checks": [
+      "tests/test_network_profiles.py",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse"
+    ],
+    "evidence": [],
+    "limitations": [
+      "100 запросов прошли через два настоящих локальных HTTP-прокси; scope профиля — publishing. Это не 100 внешних YouTube публикаций; внешние SOCKS/refresh/OAuth не проверялись живым аккаунтом."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T69",
+    "requirement": "Смена IP не обнуляет общую квоту, денежный резерв или стоимость запроса.",
+    "status": "implemented",
+    "implementation": [
+      "studio/network_profiles.py",
+      "autotube/publisher.py",
+      "studio/store.py"
+    ],
+    "checks": [
+      "tests/test_network_profiles.py",
+      "tests/test_worker_concurrency.py::test_context_persists_across_retry_and_rejects_identity_reuse"
+    ],
+    "evidence": [],
+    "limitations": [
+      "100 запросов прошли через два настоящих локальных HTTP-прокси; scope профиля — publishing. Это не 100 внешних YouTube публикаций; внешние SOCKS/refresh/OAuth не проверялись живым аккаунтом."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T70",
+    "requirement": "Смета различает AI API и общую стоимость с прокси/трафиком.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "studio/network_profiles.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Расходы прокси вводятся явно; реальные счета оператора/внешний трафик не загружаются автоматически."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T71",
+    "requirement": "Итоговый реестр покрывает все пожелания и содержит доказательства проверки.",
+    "status": "implemented",
+    "implementation": [
+      "docs/FEATURE_REQUIREMENTS.json",
+      "docs/REQUIREMENTS_AUDIT_RU.md"
+    ],
+    "checks": [
+      "docs/FEATURE_REQUIREMENTS.json"
+    ],
+    "evidence": [
+      "docs/REFERENCE_ANALYSIS_RU.md",
+      "README_DESKTOP.md"
+    ],
+    "limitations": [
+      "Статусы отражают конкретную область проверки, а не обещание100% художественного/внешнего результата."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T72",
+    "requirement": "Доступны оба пути: «Создать новый канал» и «Подключить существующий».",
+    "status": "implemented",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "frontend/src/ChannelOnboarding.tsx",
+      "studio/branding.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
+      "tests/test_channel_profiles.py::test_branding_unconfirmed_readback_never_claims_success"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальный draft не создаёт YouTube аккаунт, публикация не включается автоматически."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T73",
+    "requirement": "Мастер генерирует редактируемый бренд-комплект с названием, шапкой и аватаром.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "frontend/src/ChannelOnboarding.tsx",
+      "studio/branding.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
+      "tests/test_channel_profiles.py::test_branding_unconfirmed_readback_never_claims_success",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "examples/story_features/README.md",
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [
+      "Локальный draft не создаёт YouTube аккаунт, публикация не включается автоматически.",
+      "Локальный мастер предоставляет шесть палитр, а не шесть самостоятельных композиций; живой платный API-дизайн не проверен."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T74",
+    "requirement": "Локальный проект оформления не выдаётся за созданный YouTube-канал.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "frontend/src/ChannelOnboarding.tsx",
+      "studio/branding.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
+      "tests/test_channel_profiles.py::test_branding_unconfirmed_readback_never_claims_success"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальный draft не создаёт YouTube аккаунт, публикация не включается автоматически."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T75",
+    "requirement": "Официальный шаг создания и возврат в мастер работают; отмена сохраняет черновик.",
+    "status": "partial",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelOnboarding.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_real_youtube_bindings_unique",
+      "tests/test_autotube.py::test_oauth_pkce_and_channel_mismatch",
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Официальные шаги/каналId/readback и идемпотентность реализованы и проверены mock transport; живой OAuth,100реальных привязок, изменение настоящего канала и платный brand API не запускались."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T76",
+    "requirement": "OAuth проверяет фактический channelId; выбор чужого/старого канала обнаруживается.",
+    "status": "partial",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelOnboarding.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_real_youtube_bindings_unique",
+      "tests/test_autotube.py::test_oauth_pkce_and_channel_mismatch",
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Официальные шаги/каналId/readback и идемпотентность реализованы и проверены mock transport; живой OAuth,100реальных привязок, изменение настоящего канала и платный brand API не запускались."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T77",
+    "requirement": "Retry/restart не дублирует канал, бренд-генерацию, оплату или применение настроек.",
+    "status": "partial",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelOnboarding.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_real_youtube_bindings_unique",
+      "tests/test_autotube.py::test_oauth_pkce_and_channel_mismatch",
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Официальные шаги/каналId/readback и идемпотентность реализованы и проверены mock transport; живой OAuth,100реальных привязок, изменение настоящего канала и платный brand API не запускались."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T78",
+    "requirement": "API меняет только поддерживаемые поля; остальные имеют рабочий официальный шаг.",
+    "status": "partial",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelOnboarding.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_real_youtube_bindings_unique",
+      "tests/test_autotube.py::test_oauth_pkce_and_channel_mismatch",
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Официальные шаги/каналId/readback и идемпотентность реализованы и проверены mock transport; живой OAuth,100реальных привязок, изменение настоящего канала и платный brand API не запускались."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T79",
+    "requirement": "После оформления отчёт различает подтверждённые изменения и ожидаемые действия.",
+    "status": "partial",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelOnboarding.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_real_youtube_bindings_unique",
+      "tests/test_autotube.py::test_oauth_pkce_and_channel_mismatch",
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Официальные шаги/каналId/readback и идемпотентность реализованы и проверены mock transport; живой OAuth,100реальных привязок, изменение настоящего канала и платный brand API не запускались."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T80",
+    "requirement": "У нового канала свои ниша, режим, сеть, бюджет и стили; соседние не изменяются.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "frontend/src/ChannelOnboarding.tsx",
+      "studio/branding.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
+      "tests/test_channel_profiles.py::test_branding_unconfirmed_readback_never_claims_success"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальный draft не создаёт YouTube аккаунт, публикация не включается автоматически."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T81",
+    "requirement": "Мастер не включает публикации сам; после настройки AutoTube работает по расписанию.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "frontend/src/ChannelOnboarding.tsx",
+      "studio/branding.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
+      "tests/test_channel_profiles.py::test_branding_unconfirmed_readback_never_claims_success"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальный draft не создаёт YouTube аккаунт, публикация не включается автоматически."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T82",
+    "requirement": "Ручная привязка действующего канала сохраняет его прежнее оформление по умолчанию.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "frontend/src/ChannelOnboarding.tsx",
+      "studio/branding.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
+      "tests/test_channel_profiles.py::test_branding_unconfirmed_readback_never_claims_success"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальный draft не создаёт YouTube аккаунт, публикация не включается автоматически."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T83",
+    "requirement": "Проверены предпросмотр шапки, сохранение файлов и бесплатный/local/API пути бренда.",
+    "status": "partial",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelOnboarding.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_real_youtube_bindings_unique",
+      "tests/test_autotube.py::test_oauth_pkce_and_channel_mismatch",
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback",
+      "frontend/tests/features.spec.ts"
+    ],
+    "evidence": [
+      "examples/story_features/README.md",
+      "docs/demo/0.8/browser-acceptance.json",
+      "docs/demo/0.8/INTERFACE_TEST_RU.md"
+    ],
+    "limitations": [
+      "Официальные шаги/каналId/readback и идемпотентность реализованы и проверены mock transport; живой OAuth,100реальных привязок, изменение настоящего канала и платный brand API не запускались.",
+      "Локальный мастер предоставляет шесть палитр, а не шесть самостоятельных композиций; живой платный API-дизайн не проверен."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T84",
+    "requirement": "Лимит 100 реальных подключений соблюдается; черновики не считаются каналами YouTube.",
+    "status": "partial",
+    "implementation": [
+      "autotube/channel_setup.py",
+      "autotube/publisher.py",
+      "frontend/src/ChannelOnboarding.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_real_youtube_bindings_unique",
+      "tests/test_autotube.py::test_oauth_pkce_and_channel_mismatch",
+      "tests/test_channel_profiles.py::test_official_branding_banner_transport_and_readback"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Официальные шаги/каналId/readback и идемпотентность реализованы и проверены mock transport; живой OAuth,100реальных привязок, изменение настоящего канала и платный brand API не запускались."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T85",
+    "requirement": "В Story и Faceless есть поиск и выбор языка, включая региональные варианты.",
+    "status": "implemented",
+    "implementation": [
+      "studio/languages.py",
+      "autotube/models.py",
+      "frontend/src/LanguageVoice.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py::test_language_matrix_prevents_silent_cross_language",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [
+      "examples/story_features/README.md"
+    ],
+    "limitations": [
+      "Матрица поддержки относится к конкретному провайдеру/голосу; неизвестная комбинация блокируется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T86",
+    "requirement": "Язык по умолчанию канала и разовое переопределение выпуска сохраняются независимо.",
+    "status": "implemented",
+    "implementation": [
+      "studio/languages.py",
+      "autotube/models.py",
+      "frontend/src/LanguageVoice.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py::test_language_matrix_prevents_silent_cross_language",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Матрица поддержки относится к конкретному провайдеру/голосу; неизвестная комбинация блокируется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T87",
+    "requirement": "Сценарий, хук, речь, субтитры и метаданные соответствуют языковому профилю.",
+    "status": "partial",
+    "implementation": [
+      "studio/languages.py",
+      "studio/subtitles.py",
+      "autotube/story.py",
+      "assets/fonts"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_real_multilingual_style_preview_uses_same_ass",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [
+      "examples/story_features/README.md"
+    ],
+    "limitations": [
+      "Есть реальные локальные кириллица/латиница/CJK/RTL проверки; все70+языков, произношение, региональные голоса и долгие платные выпуски не проверены. RTL typewriter имеет явное ограничение связного письма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T88",
+    "requirement": "Неподдерживаемый язык/голос выявляется до оплаты; нет молчаливой смены языка.",
+    "status": "implemented",
+    "implementation": [
+      "studio/languages.py",
+      "autotube/models.py",
+      "frontend/src/LanguageVoice.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py::test_language_matrix_prevents_silent_cross_language",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Матрица поддержки относится к конкретному провайдеру/голосу; неизвестная комбинация блокируется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T89",
+    "requirement": "Проверены кириллица, латиница, CJK и RTL в субтитрах, превью и видеокадре.",
+    "status": "implemented",
+    "implementation": [
+      "studio/languages.py",
+      "studio/subtitles.py",
+      "autotube/story.py",
+      "assets/fonts"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_real_multilingual_style_preview_uses_same_ass",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [
+      "examples/story_features/README.md",
+      "examples/story_features/README.md"
+    ],
+    "limitations": [
+      "Проверены ru/en/es/zh/ar; качество произношения на слух и все доступные языки не заявляются."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T90",
+    "requirement": "Текст иной длины и темпа речи сохраняет выбранную длительность и синхронизацию.",
+    "status": "partial",
+    "implementation": [
+      "studio/languages.py",
+      "studio/subtitles.py",
+      "autotube/story.py",
+      "assets/fonts"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_real_multilingual_style_preview_uses_same_ass",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video",
+      "tests/test_story_generation.py"
+    ],
+    "evidence": [
+      "examples/story_features/README.md"
+    ],
+    "limitations": [
+      "Есть реальные локальные кириллица/латиница/CJK/RTL проверки; все70+языков, произношение, региональные голоса и долгие платные выпуски не проверены. RTL typewriter имеет явное ограничение связного письма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T91",
+    "requirement": "Локальные/API варианты показывают покрытие, цену и реальные ограничения языка.",
+    "status": "partial",
+    "implementation": [
+      "studio/languages.py",
+      "studio/subtitles.py",
+      "autotube/story.py",
+      "assets/fonts"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_real_multilingual_style_preview_uses_same_ass",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video",
+      "tests/test_channel_profiles.py::test_doctor_local_idea_uses_local_model_readiness_without_fal_or_paid",
+      "tests/test_channel_profiles.py::test_doctor_faceless_channel_publishing_override_and_selected_paid_stages"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Есть реальные локальные кириллица/латиница/CJK/RTL проверки; все70+языков, произношение, региональные голоса и долгие платные выпуски не проверены. RTL typewriter имеет явное ограничение связного письма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T92",
+    "requirement": "Параллельные каналы и перезапуск не смешивают языки, голоса и словари произношения.",
+    "status": "partial",
+    "implementation": [
+      "studio/languages.py",
+      "studio/subtitles.py",
+      "autotube/story.py",
+      "assets/fonts"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_real_multilingual_style_preview_uses_same_ass",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Есть реальные локальные кириллица/латиница/CJK/RTL проверки; все70+языков, произношение, региональные голоса и долгие платные выпуски не проверены. RTL typewriter имеет явное ограничение связного письма."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T93",
+    "requirement": "Реальные языковые примеры имеют MP4, субтитры, настройки и честный статус проверки.",
+    "status": "implemented",
+    "implementation": [
+      "studio/languages.py",
+      "studio/subtitles.py",
+      "autotube/story.py",
+      "assets/fonts"
+    ],
+    "checks": [
+      "tests/test_story_features.py::test_real_multilingual_style_preview_uses_same_ass",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [
+      "examples/story_features/README.md",
+      "examples/story_features/README.md"
+    ],
+    "limitations": [
+      "Проверены ru/en/es/zh/ar; качество произношения на слух и все доступные языки не заявляются."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T94",
+    "requirement": "Отдельная кнопка «Задать нишу» доступна для выбранного канала.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_empty_auto_niche_is_valid_and_later_is_not_approval",
+      "tests/test_reference_profiles.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальная автониша — редактируемое творческое предложение, не исследование рынка и не обещание прибыли."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T95",
+    "requirement": "Только текст, только изображение и только видео работают без обязательных дополнений.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_empty_auto_niche_is_valid_and_later_is_not_approval",
+      "tests/test_reference_profiles.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальная автониша — редактируемое творческое предложение, не исследование рынка и не обещание прибыли."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T96",
+    "requirement": "Комбинации референсов создают единый профиль с понятными приоритетами.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_empty_auto_niche_is_valid_and_later_is_not_approval",
+      "tests/test_reference_profiles.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальная автониша — редактируемое творческое предложение, не исследование рынка и не обещание прибыли."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T97",
+    "requirement": "Без ниши и любых референсов AutoTube выбирает тему и создаёт историю.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_empty_auto_niche_is_valid_and_later_is_not_approval",
+      "tests/test_reference_profiles.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Локальная автониша — редактируемое творческое предложение, не исследование рынка и не обещание прибыли."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T98",
+    "requirement": "Референсы реально анализируются; профиль влияет на сценарий, визуал и готовое видео.",
+    "status": "partial",
+    "implementation": [
+      "studio/reference_profiles.py",
+      "autotube/courses.py",
+      "autotube/workflows.py"
+    ],
+    "checks": [
+      "tests/test_reference_profiles.py",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless"
+    ],
+    "evidence": [
+      "examples/local_models/README.md"
+    ],
+    "limitations": [
+      "Палитра и стиль передаются в генерацию. Семантический адаптер канонизирует события и сравнивает до 40 прежних сюжетов; перевод и конкурентное обновление проверены контролируемым HTTP transport. Короткий настоящий CPU LLM/VLM inference подтверждён отдельно, но художественная вариативность серий и выявление любого близкого пересказа не гарантируются."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T99",
+    "requirement": "Следующие выпуски сохраняют направление и отличаются содержанием; повторов нет.",
+    "status": "partial",
+    "implementation": [
+      "studio/reference_profiles.py",
+      "autotube/courses.py",
+      "autotube/workflows.py"
+    ],
+    "checks": [
+      "tests/test_reference_profiles.py",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless"
+    ],
+    "evidence": [
+      "examples/local_models/README.md"
+    ],
+    "limitations": [
+      "Палитра и стиль передаются в генерацию. Семантический адаптер канонизирует события и сравнивает до 40 прежних сюжетов; перевод и конкурентное обновление проверены контролируемым HTTP transport. Короткий настоящий CPU LLM/VLM inference подтверждён отдельно, но художественная вариативность серий и выявление любого близкого пересказа не гарантируются."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T100",
+    "requirement": "Смена/сброс ниши сохраняет изоляцию каналов, версии jobs и готовые результаты.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "studio/reference_profiles.py"
+    ],
+    "checks": [
+      "tests/test_reference_profiles.py::test_real_image_measurements_cache_and_content_invalidation",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Ошибки анализа не превращаются в выдуманный сюжет; обновление ниши не включает публикации."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T101",
+    "requirement": "Повторный запуск использует кэш анализа и не оплачивает те же референсы заново.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "studio/reference_profiles.py"
+    ],
+    "checks": [
+      "tests/test_reference_profiles.py::test_real_image_measurements_cache_and_content_invalidation",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Ошибки анализа не превращаются в выдуманный сюжет; обновление ниши не включает публикации."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T102",
+    "requirement": "Режим ниши не меняет «Ручная работа / AutoTube» и сам не включает публикации.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "studio/reference_profiles.py"
+    ],
+    "checks": [
+      "tests/test_reference_profiles.py::test_real_image_measurements_cache_and_content_invalidation",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Ошибки анализа не превращаются в выдуманный сюжет; обновление ниши не включает публикации."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T103",
+    "requirement": "Тестовый выпуск доступен для каждого способа задания ниши, включая полностью авто.",
+    "status": "partial",
+    "implementation": [
+      "autotube/service.py",
+      "autotube/courses.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_real_profile_test_no_publication_survives_restart"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Изолированный тестовый путь существует; живой выпуск для каждой комбинации text/image/video/API и полностью автоматической ниши не проверен."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T104",
+    "requirement": "Ошибка анализа отличается от отсутствия ниши; не выдаётся выдуманное содержимое файла.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "studio/reference_profiles.py"
+    ],
+    "checks": [
+      "tests/test_reference_profiles.py::test_real_image_measurements_cache_and_content_invalidation",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Ошибки анализа не превращаются в выдуманный сюжет; обновление ниши не включает публикации."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T105",
+    "requirement": "Месячный расчёт использует выбранный месяц/расписание и заданное число выпусков.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [
+      "docs/PROVIDER_PRICE_EVIDENCE.json",
+      "docs/STORY_BUDGET_EXAMPLES_RU.md"
+    ],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T106",
+    "requirement": "Длительность, картинки, клипы, голос, язык и прочие настройки меняют реальные статьи сметы.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py",
+      "tests/test_story_generation.py"
+    ],
+    "evidence": [
+      "docs/PROVIDER_PRICE_EVIDENCE.json",
+      "docs/STORY_BUDGET_EXAMPLES_RU.md"
+    ],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T107",
+    "requirement": "API, подписки, локальный и гибридный варианты сравниваются при одинаковых требованиях.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [
+      "docs/PROVIDER_PRICE_EVIDENCE.json",
+      "docs/STORY_BUDGET_EXAMPLES_RU.md"
+    ],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T108",
+    "requirement": "Кредиты, включённые операции и превышения квот учитываются без двойной оплаты в расчёте.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T109",
+    "requirement": "Общие подписки/бесплатные квоты не размножаются на каждый из 100 каналов.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается.",
+      "Редактор общих подписок/аккаунтных квот в текущем UI не открыт; расчёт и сохранение проверены через API/модели, а не пользовательский экран покупки."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T110",
+    "requirement": "Потребление, распределённая себестоимость и необходимый денежный платёж различаются.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается.",
+      "Редактор общих подписок/аккаунтных квот в текущем UI не открыт; расчёт и сохранение проверены через API/модели, а не пользовательский экран покупки."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T111",
+    "requirement": "Локальный вариант показывает время, ресурсы и проверку выполнимости расписания.",
+    "status": "partial",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/local_animation.py"
+    ],
+    "checks": [
+      "tests/test_provider_features.py::test_100_channels_forecast_and_unknown_local_capacity"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Время/ресурсы зависят от заданной пропускной способности; GPU-нагрузка и все100каналов на реальном железе не измерены. Неизвестная мощность не выдаётся за выполнимое расписание."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T112",
+    "requirement": "Подбор под бюджет сохраняет длительность, количество изображений и выбранное качество.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [
+      "docs/PROVIDER_PRICE_EVIDENCE.json",
+      "docs/STORY_BUDGET_EXAMPLES_RU.md"
+    ],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T113",
+    "requirement": "Неизвестная цена/недоступный тариф не считается нулём; есть источник и дата проверки.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [
+      "docs/PROVIDER_PRICE_EVIDENCE.json",
+      "docs/STORY_BUDGET_EXAMPLES_RU.md"
+    ],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T114",
+    "requirement": "Изменение калькулятора не запускает генерацию, покупку подписки или публикацию.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T115",
+    "requirement": "Прогноз до конца месяца учитывает факт, обязательства и будущие задания без дублей.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/service.py",
+      "autotube/courses.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_channel_forecast_uses_real_calendar_and_approval_hash",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_provider_reconciliation.py"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Сверка учитывает локальный ledger: фактические завершённые операции, обязательства, начатые jobs, остаток расписания, даты канала и готовые выпуски без повторного использования. Неизвестные цены/непривязанный запас остаются неизвестными. Реальные счета провайдера, банковские списания и кассовая сверка подписок не подтверждены."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T116",
+    "requirement": "Сохранённый бюджетный пресет применяется к каналу и согласован с лимитами планировщика.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/service.py",
+      "autotube/courses.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_channel_forecast_uses_real_calendar_and_approval_hash",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_applied_scenario_dates_and_tests_are_persistent_and_never_publish",
+      "tests/test_channel_profiles.py::test_scenario_ready_stock_requires_real_matching_unpublished_video"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Автоматическое выполнение требует принятого course/budget snapshot; реальные внешние списания/новый календарный месяц в production не воспроизводились."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T117",
+    "requirement": "Предоставлены примеры для 1/2/3 видео в день, разных месяцев и общей группы каналов.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "frontend/src/MonthlyBudget.tsx"
+    ],
+    "checks": [
+      "tests/test_provider_features.py"
+    ],
+    "evidence": [
+      "docs/PROVIDER_PRICE_EVIDENCE.json",
+      "docs/STORY_BUDGET_EXAMPLES_RU.md"
+    ],
+    "limitations": [
+      "Расчёт использует введённые/подтверждённые тарифы; неизвестные цены остаются неизвестными, подписки не приобретаются, генерация не запускается."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T118",
+    "requirement": "Одна настройка курса и бюджета управляет последующими автоматическими выпусками.",
+    "status": "partial",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/service.py",
+      "autotube/courses.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_channel_forecast_uses_real_calendar_and_approval_hash",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_monthly_tariff_overrun_can_use_explicitly_approved_fallback"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Снимок курса/бюджета и контроль baseline/current variance используются планировщиком; реальная последовательная серия платных выпусков без ручных этапов и100готовыхканалов не проверены."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T119",
+    "requirement": "Новые сюжеты сохраняют курс канала; исходная смета остаётся базой сравнения.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_global_plot_reservation_detects_small_rewrites_and_concurrency",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless"
+    ],
+    "evidence": [
+      "examples/local_models/README.md"
+    ],
+    "limitations": [
+      "Палитра и стиль передаются в генерацию. Семантический адаптер канонизирует события и сравнивает до 40 прежних сюжетов; перевод и конкурентное обновление проверены контролируемым HTTP transport. Короткий настоящий CPU LLM/VLM inference подтверждён отдельно, но художественная вариативность серий и выявление любого близкого пересказа не гарантируются."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T120",
+    "requirement": "Рост прогноза виден; платные задания соблюдают выбранный допуск и жёсткий лимит.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/service.py",
+      "autotube/courses.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_channel_forecast_uses_real_calendar_and_approval_hash",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Автоматическое выполнение требует принятого course/budget snapshot; реальные внешние списания/новый календарный месяц в production не воспроизводились."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T121",
+    "requirement": "В рамках курса и бюджета не требуется повторное ручное одобрение каждого выпуска.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/service.py",
+      "autotube/courses.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_channel_forecast_uses_real_calendar_and_approval_hash",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Автоматическое выполнение требует принятого course/budget snapshot; реальные внешние списания/новый календарный месяц в production не воспроизводились."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T122",
+    "requirement": "Смена курса/профиля не обнуляет расход месяца и сохраняет снимки начатых jobs.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/service.py",
+      "autotube/courses.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_channel_forecast_uses_real_calendar_and_approval_hash",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_future_snapshot_refresh_does_not_change_started_episode"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Автоматическое выполнение требует принятого course/budget snapshot; реальные внешние списания/новый календарный месяц в production не воспроизводились."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T123",
+    "requirement": "Возобновление и новый месяц сохраняют стратегию без скрытой смены настроек.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/service.py",
+      "autotube/courses.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_channel_forecast_uses_real_calendar_and_approval_hash",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Автоматическое выполнение требует принятого course/budget snapshot; реальные внешние списания/новый календарный месяц в production не воспроизводились."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T124",
+    "requirement": "Принятый авто-профиль фиксирует стиль; следующие выпуски используют его версию.",
+    "status": "implemented",
+    "implementation": [
+      "studio/budget.py",
+      "autotube/service.py",
+      "autotube/courses.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_channel_forecast_uses_real_calendar_and_approval_hash",
+      "tests/test_provider_features.py::test_channel_budget_is_atomic_persistent_and_does_not_reset_on_save",
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_future_snapshot_refresh_does_not_change_started_episode"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Автоматическое выполнение требует принятого course/budget snapshot; реальные внешние списания/новый календарный месяц в production не воспроизводились."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T125",
+    "requirement": "Картинки разных сюжетов сохраняют стилизацию без повторения одних и тех же сцен.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_global_plot_reservation_detects_small_rewrites_and_concurrency",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless"
+    ],
+    "evidence": [
+      "examples/local_models/README.md"
+    ],
+    "limitations": [
+      "Палитра и стиль передаются в генерацию. Семантический адаптер канонизирует события и сравнивает до 40 прежних сюжетов; перевод и конкурентное обновление проверены контролируемым HTTP transport. Короткий настоящий CPU LLM/VLM inference подтверждён отдельно, но художественная вариативность серий и выявление любого близкого пересказа не гарантируются."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T126",
+    "requirement": "Сюжет каждого нового автоматического выпуска генерируется заново.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_global_plot_reservation_detects_small_rewrites_and_concurrency",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless"
+    ],
+    "evidence": [
+      "examples/local_models/README.md"
+    ],
+    "limitations": [
+      "Палитра и стиль передаются в генерацию. Семантический адаптер канонизирует события и сравнивает до 40 прежних сюжетов; перевод и конкурентное обновление проверены контролируемым HTTP transport. Короткий настоящий CPU LLM/VLM inference подтверждён отдельно, но художественная вариативность серий и выявление любого близкого пересказа не гарантируются."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T127",
+    "requirement": "Дубли/близкие пересказы выявляются внутри канала и между каналами workspace.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_global_plot_reservation_detects_small_rewrites_and_concurrency",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless",
+      "tests/test_channel_profiles.py::test_actual_semantic_adapter_blocks_translation_and_renamed_retelling",
+      "tests/test_channel_profiles.py::test_semantic_catalog_cas_rechecks_concurrent_new_plot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Семантический адаптер канонизирует причинные события на английском и сравнивает до 40 прежних сюжетов; перевод проверен через контролируемый HTTP transport, каталог защищён CAS с ограниченными повторами. Живой моделью эта проверка ещё не подтверждена; универсальная новизна всех переводов/пересказов не гарантируется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T128",
+    "requirement": "Перевод, смена имён или обложки не считаются новым самостоятельным сюжетом.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_global_plot_reservation_detects_small_rewrites_and_concurrency",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless",
+      "tests/test_channel_profiles.py::test_actual_semantic_adapter_blocks_translation_and_renamed_retelling",
+      "tests/test_channel_profiles.py::test_semantic_catalog_cas_rechecks_concurrent_new_plot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Семантический адаптер канонизирует причинные события на английском и сравнивает до 40 прежних сюжетов; перевод проверен через контролируемый HTTP transport, каталог защищён CAS с ограниченными повторами. Живой моделью эта проверка ещё не подтверждена; универсальная новизна всех переводов/пересказов не гарантируется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T129",
+    "requirement": "Параллельные jobs не публикуют один замысел в несколько каналов из-за гонки.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_global_plot_reservation_detects_small_rewrites_and_concurrency",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless",
+      "tests/test_channel_profiles.py::test_actual_semantic_adapter_blocks_translation_and_renamed_retelling",
+      "tests/test_channel_profiles.py::test_semantic_catalog_cas_rechecks_concurrent_new_plot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Семантический адаптер канонизирует причинные события на английском и сравнивает до 40 прежних сюжетов; перевод проверен через контролируемый HTTP transport, каталог защищён CAS с ограниченными повторами. Живой моделью эта проверка ещё не подтверждена; универсальная новизна всех переводов/пересказов не гарантируется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T130",
+    "requirement": "Перезапуск, новый месяц и fallback модели не сбрасывают стиль канала.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_candidate_approval_race_only_one_wins",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T131",
+    "requirement": "Проверки стиля и повторов входят в бюджет и не вызывают бесконечные перегенерации.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "studio/providers.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_global_plot_reservation_detects_small_rewrites_and_concurrency",
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless",
+      "tests/test_channel_profiles.py::test_actual_semantic_adapter_blocks_translation_and_renamed_retelling",
+      "tests/test_channel_profiles.py::test_semantic_catalog_cas_rechecks_concurrent_new_plot"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Семантический адаптер канонизирует причинные события на английском и сравнивает до 40 прежних сюжетов; перевод проверен через контролируемый HTTP transport, каталог защищён CAS с ограниченными повторами. Живой моделью эта проверка ещё не подтверждена; универсальная новизна всех переводов/пересказов не гарантируется."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T132",
+    "requirement": "В начале можно посмотреть автонишу/стиль, одобрить, отклонить или изменить предложение.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_candidate_approval_race_only_one_wins",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T133",
+    "requirement": "При ожидании начального одобрения не запускаются обычные выпуски и публикации.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_candidate_approval_race_only_one_wins",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T134",
+    "requirement": "После принятия ниши следующие выпуски не требуют повторного одобрения ниши.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_candidate_approval_race_only_one_wins",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T135",
+    "requirement": "Отклонение/смена кандидата не заменяет действующий одобренный профиль канала.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_candidate_approval_race_only_one_wins",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T136",
+    "requirement": "Поддержаны новые персонажи, постоянные персонажи и видео совсем без персонажей.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "autotube/story.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Политики auto/new/recurring/none сохранены; face detector не является обязательным QA. Художественная устойчивость постоянных персонажей у внешних генераторов не проверена."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T137",
+    "requirement": "История без лиц не проваливает QA и не получает навязанного главного героя.",
+    "status": "partial",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/workflows.py",
+      "autotube/story.py"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_approved_style_applies_to_source_free_faceless",
+      "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+    ],
+    "evidence": [],
+    "limitations": [
+      "Политики auto/new/recurring/none сохранены; face detector не является обязательным QA. Художественная устойчивость постоянных персонажей у внешних генераторов не проверена."
+    ],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  },
+  {
+    "id": "T138",
+    "requirement": "Одобрение привязано к конкретной версии; restart и параллельность сохраняют его статус.",
+    "status": "implemented",
+    "implementation": [
+      "autotube/courses.py",
+      "autotube/service.py",
+      "frontend/src/ChannelWorkspace.tsx"
+    ],
+    "checks": [
+      "tests/test_channel_profiles.py::test_course_candidate_cas_rejection_and_immutable_snapshot",
+      "tests/test_channel_profiles.py::test_candidate_approval_race_only_one_wins",
+      "tests/test_channel_profiles.py::test_new_manual_legacy_no_invented_approval"
+    ],
+    "evidence": [],
+    "limitations": [],
+    "validation_scope": "Локальные тесты и инспекция реализации; реальные внешние сервисы отмечены отдельно. Итоговый полный прогон указан в docs/VALIDATION_0.8_RU.md."
+  }
+]

@@ -18,7 +18,7 @@ import time
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 LOG = logging.getLogger("felinema.desktop")
 
 
@@ -89,6 +89,10 @@ def configure_environment(data: Path) -> None:
     os.environ["PYTHONUTF8"] = "1"
     os.environ["PYTHONIOENCODING"] = "utf-8"
     os.environ["PATH"] = os.pathsep.join([str(root / "desktop" / "bin"), str(root / "bin"), os.environ.get("PATH", "")])
+    packaged_voice = root / "desktop" / "bin" / "espeak-ng.exe"
+    if packaged_voice.is_file():
+        os.environ.setdefault("FELINEMA_ESPEAK", str(packaged_voice))
+        os.environ.setdefault("ESPEAK_DATA_PATH", str(packaged_voice.parent))
     if sys.platform.startswith("linux"):
         os.environ.setdefault("QT_API", "pyside6")
 
@@ -129,9 +133,10 @@ def prerequisites() -> None:
 
 
 class EngineSession:
-    def __init__(self, data: Path, port: int | None = None):
+    def __init__(self, data: Path, port: int | None = None, binary: Path | None = None):
         self.data = data
         self.port = port or free_port()
+        self.binary = Path(binary).resolve() if binary else None
         self.processes: list[subprocess.Popen] = []
         self.handles = []
         self.url = f"http://127.0.0.1:{self.port}"
@@ -143,8 +148,10 @@ class EngineSession:
             for engine, arguments in (("worker", []), ("api", ["--port", str(self.port)])):
                 log = (self.data / "logs" / f"{engine}.log").open("ab", buffering=0)
                 self.handles.append(log)
+                command = ([str(self.binary), "--engine", engine, "--data-dir", str(self.data), *arguments]
+                           if self.binary else engine_command(engine, "--data-dir", str(self.data), *arguments))
                 process = subprocess.Popen(
-                    engine_command(engine, "--data-dir", str(self.data), *arguments),
+                    command,
                     cwd=resource_root(), stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                     creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
                     start_new_session=os.name != "nt",

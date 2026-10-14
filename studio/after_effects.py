@@ -14,6 +14,7 @@ import shutil
 import threading
 import uuid
 from pathlib import Path
+from fractions import Fraction
 
 from fastapi import APIRouter,Body,HTTPException
 from fastapi.responses import FileResponse
@@ -80,11 +81,163 @@ def diagnose(settings:RendererSettings|dict|None=None):
         errors.append('After Effects не поддерживается на этой Linux-машине. JSX можно перенести на Windows/macOS с установленным Adobe.')
     return {'platform':platform.system(),'platform_supported':supported,'bridge_export_available':True,
             'render_available':supported and files['aerender']['exists'] and files['template']['exists'] and not errors,
+            'automatic_template_available':platform.system()=='Windows' and all(item['exists'] for item in files.values()) and bool(settings.template_comp and settings.placeholder_layer) and not errors,
             'files':files,'errors':errors,'plugins_checked':False,'version_checked':False,
             'required_effects':settings.required_effects,'minimum_ae_version':settings.minimum_ae_version,
             'windows_execution_verified':False,
             'limitations':['Экспорт JSX содержит готовый native-слой и исходный timeline JSON; FFmpeg-эффекты не превращаются в редактируемые Adobe-плагины.',
-                           'Проверка версий Adobe, сторонних plugins и автоматическая подстановка в произвольный шаблон не выполнены.']}
+                           'Автоматический мост требует Windows, точного имени композиции и AVLayer-placeholder; версия и matchName эффектов проверяются внутри Adobe перед подготовкой копии AEP.',
+                           'В этой среде Adobe не установлен; исполнение JSX и совместимость сторонних plugins требуют проверки на Windows.']}
+
+
+def _settings(renderer):
+    value=renderer.model_dump() if hasattr(renderer,'model_dump') else dict(renderer)
+    value.pop('engine',None)
+    return RendererSettings.model_validate(value)
+
+
+def preflight_configured(renderer):
+    settings=_settings(renderer)
+    report=diagnose(settings)
+    if not report['automatic_template_available']:
+        raise ValueError('Автоматический After Effects render требует Windows, установленных AfterFX/aerender, AEP-шаблона, имени композиции и placeholder-слоя. '+ ' '.join(report['errors']))
+    if settings.minimum_ae_version and not __import__('re').fullmatch(r'\d+(?:\.\d+){0,3}',settings.minimum_ae_version):
+        raise ValueError('Минимальная версия Adobe должна быть числовой, например 24.0.')
+    return report
+
+
+def build_template_jsx(spec:dict):
+    """Prepare only a copied project in a new, empty AfterFX instance.
+
+    Literal data is escaped with JSON rather than interpolated into statements.
+    This does not convert native effects into Adobe plugins or invent plugins.
+    """
+    literal=json.dumps(spec,ensure_ascii=True,allow_nan=False)
+    return '''// Felinema automatic prepared-template bridge, Windows separate instance.
+(function () {
+    var spec = '''+literal+r''';
+    var owned = false;
+    function quote(value) {
+        return '"' + String(value).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r/g, '\\r').replace(/\n/g, '\\n') + '"';
+    }
+    function status(ok, message) {
+        var f = new File(spec.status);
+        f.encoding = "UTF-8";
+        if (!f.open("w")) { throw new Error("Cannot write bridge status"); }
+        f.write('{"ok":' + (ok ? 'true' : 'false') + ',"message":' + quote(message) + ',"ae_version":' + quote(app.version) + '}');
+        f.close();
+    }
+    function versionAtLeast(current, required) {
+        var a = String(current).split('.'), b = String(required).split('.');
+        for (var i = 0; i < b.length; i++) {
+            var av = parseInt(a[i] || '0', 10), bv = parseInt(b[i], 10);
+            if (av > bv) { return true; }
+            if (av < bv) { return false; }
+        }
+        return true;
+    }
+    try {
+        // Never close or overwrite an existing user project, even if -m failed.
+        if (app.project && (app.project.numItems > 0 || app.project.file)) {
+            throw new Error("Separate empty AfterFX instance required; existing project preserved");
+        }
+        owned = true;
+        app.beginSuppressDialogs();
+        if (spec.minimum_version && !versionAtLeast(app.version, spec.minimum_version)) {
+            throw new Error("After Effects version below template requirement");
+        }
+        var installed = {};
+        for (var e = 0; e < app.effects.length; e++) { installed[app.effects[e].matchName] = true; }
+        for (var r = 0; r < spec.required_effects.length; r++) {
+            if (!installed[spec.required_effects[r]]) { throw new Error("Missing effect matchName: " + spec.required_effects[r]); }
+        }
+        var project = app.open(new File(spec.template));
+        if (!project) { throw new Error("Could not open template copy"); }
+        var comp = null, count = 0;
+        for (var i = 1; i <= project.numItems; i++) {
+            var item = project.item(i);
+            if (item instanceof CompItem && item.name === spec.comp) { comp = item; count++; }
+            if (item instanceof FootageItem && item.footageMissing) { throw new Error("Missing template footage: " + item.name); }
+        }
+        if (count !== 1) { throw new Error("Template composition must have exactly one matching name"); }
+        var layer = null; count = 0;
+        for (var l = 1; l <= comp.numLayers; l++) {
+            if (comp.layer(l).name === spec.placeholder) { layer = comp.layer(l); count++; }
+        }
+        if (count !== 1 || !(layer instanceof AVLayer) || !layer.source) {
+            throw new Error("Exactly one AVLayer placeholder with source is required");
+        }
+        if (!spec.allow_resize && (comp.width !== spec.width || comp.height !== spec.height || Math.abs(comp.frameRate - spec.fps) > 0.01)) {
+            throw new Error("Template resolution/FPS differs; explicit resize permission required");
+        }
+        if (spec.allow_resize) { comp.width = spec.width; comp.height = spec.height; comp.frameRate = spec.fps; }
+        comp.duration = spec.duration;
+        comp.workAreaStart = 0; comp.workAreaDuration = spec.duration;
+        var footage = project.importFile(new ImportOptions(new File(spec.media)));
+        layer.replaceSource(footage, false);
+        layer.startTime = 0; layer.inPoint = 0; layer.outPoint = spec.duration;
+        project.save(new File(spec.prepared));
+        status(true, "Prepared copied project; effects and minimum version checked in Adobe");
+    } catch (error) {
+        status(false, String(error));
+    } finally {
+        if (owned) { app.endSuppressDialogs(false); app.quit(); }
+    }
+})();
+'''
+
+
+def render_configured(renderer,native_video,timeline,output_dir,ctx):
+    """Replace a configured template layer, then actually invoke aerender.
+
+    Only artifacts under output_dir are written. Linux is rejected before any
+    subprocess. The source template/native film are copied and hash-verified.
+    """
+    settings=_settings(renderer);preflight_configured(settings)
+    native_video=Path(native_video);metadata=verify_video(native_video,ctx=ctx)
+    work=Path(output_dir)/'after-effects';work.mkdir(parents=True,exist_ok=True)
+    template=Path(settings.template);original_hash=_digest(template);native_hash=_digest(native_video)
+    copied=work/'template-copy.aep';media=work/'native.mp4'
+    shutil.copyfile(template,copied);shutil.copyfile(native_video,media)
+    if _digest(copied)!=original_hash or _digest(media)!=native_hash:raise ValueError('Копия Adobe/media не прошла SHA256.')
+    try:
+        fps=float(Fraction(str(metadata.get('fps') or (timeline.get('fps',24) if isinstance(timeline,dict) else 24))))
+    except (ValueError,ZeroDivisionError):
+        raise ValueError('FFprobe не вернул корректную частоту кадров для Adobe.') from None
+    spec={'template':str(copied.resolve()),'media':str(media.resolve()),'prepared':str((work/'prepared.aep').resolve()),
+          'status':str((work/'prepare-status.json').resolve()),'comp':settings.template_comp,'placeholder':settings.placeholder_layer,
+          'width':int(metadata['width']),'height':int(metadata['height']),'fps':float(fps),'duration':float(metadata['duration']),
+          'minimum_version':settings.minimum_ae_version,'required_effects':settings.required_effects,'allow_resize':settings.allow_template_resize}
+    script=work/'Felinema-prepare.jsx';script.write_text(build_template_jsx(spec),encoding='utf-8')
+    atomic_json(work/'template-spec.json',spec)
+    ctx.progress(0,'ae_prepare','Подготовка копии AEP в отдельном экземпляре After Effects')
+    result=ctx.run([settings.afterfx,'-m','-r',str(script.resolve())],timeout=settings.timeout or 900)
+    (work/'afterfx.log').write_bytes(result.stdout+result.stderr)
+    status=work/'prepare-status.json'
+    if not status.is_file():raise ValueError('AfterFX не записал результат подготовки; Adobe project не объявлен готовым.')
+    report=json.loads(status.read_text(encoding='utf-8-sig'))
+    if report.get('ok') is not True or not (work/'prepared.aep').is_file():
+        raise ValueError('Adobe отклонил шаблон: '+str(report.get('message','подготовленный AEP отсутствует'))[:1500])
+    ctx.progress(0,'ae_render','Рендер подготовленной композиции через aerender')
+    intermediate=work/'adobe.partial.mov'
+    command=[settings.aerender,'-project',str((work/'prepared.aep').resolve()),'-comp',settings.template_comp,'-output',str(intermediate.resolve())]
+    if settings.output_module:command+=['-OMtemplate',settings.output_module]
+    result=ctx.run(command,timeout=settings.timeout or 3600)
+    (work/'aerender.log').write_bytes(result.stdout+result.stderr)
+    verify_video(intermediate,ctx=ctx)
+    temporary=work/'output.partial.mp4';output=work/'output.mp4'
+    ctx.run([ffmpeg(),'-y','-hide_banner','-loglevel','error','-i',str(intermediate),'-c:v','libx264','-preset','veryfast','-crf','17',
+             '-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(temporary)])
+    verification=verify_video(temporary,ctx=ctx)
+    if int(verification['width'])!=int(metadata['width']) or int(verification['height'])!=int(metadata['height']) or abs(float(verification['duration'])-float(metadata['duration']))>max(.3,2/float(fps)):
+        raise ValueError('Финальный Adobe render изменил согласованные размеры или длительность.')
+    if metadata.get('has_audio') and not verification.get('has_audio'):raise ValueError('Adobe output module потерял аудиодорожку; выберите шаблон с Audio Output.')
+    if _digest(template)!=original_hash or _digest(native_video)!=native_hash:raise ValueError('Исходный шаблон/media изменился во время render; результат требует проверки.')
+    ctx.check_cancel();os.replace(temporary,output)
+    atomic_json(work/'verification.json',verification)
+    return {'output':str(output),'files':[str(file) for file in work.iterdir() if file.is_file()],
+            'verification':verification,'adobe_execution_verified':True,'effects_checked':settings.required_effects,
+            'source_template_preserved':True,'ae_version':report.get('ae_version')}
 
 
 def build_jsx(*,name:str,width:int,height:int,fps:float,duration:float):
@@ -176,13 +329,15 @@ def _state(directory,run_id):
     return state
 
 
-def start_render(directory:Path,store,job_id:str,settings:RendererSettings,*,approved=False,template_prepared=False):
-    if approved is not True or template_prepared is not True:
+def start_render(directory:Path,store,job_id:str,settings:RendererSettings,*,approved=False,template_prepared=False,automatic=False):
+    if approved is not True or (not automatic and template_prepared is not True):
         raise ValueError('Подтвердите запуск установленного Adobe и что AEP уже подготовлен с экспортированным native.mp4.')
     report=diagnose(settings)
     if not report['render_available']:
         raise ValueError(' '.join(report['errors']) or 'Укажите aerender и подготовленный AEP-шаблон.')
-    if settings.required_effects or settings.minimum_ae_version:
+    if automatic:
+        preflight_configured(settings)
+    elif settings.required_effects or settings.minimum_ae_version:
         raise ValueError('Автоматическая проверка требований к Adobe-плагинам/версии не реализована; выполните диагностику в Adobe перед рендером.')
     job=store.job(job_id)
     if job['status']!='completed':
@@ -204,6 +359,15 @@ def start_render(directory:Path,store,job_id:str,settings:RendererSettings,*,app
         try:
             state.update(status='running',stage='adobe_render')
             atomic_json(root/'status.json',state)
+            if automatic:
+                export_bridge(directory,store,job_id)
+                bridge=Path(directory)/'after-effects'/job_id
+                report=render_configured(settings,bridge/'native.mp4',json.loads((bridge/'timeline.json').read_text(encoding='utf-8')),root,ctx)
+                shutil.copyfile(report['output'],root/'output.mp4')
+                atomic_json(root/'verification.json',report['verification'])
+                state.update(status='completed',stage='completed',progress=1,output='output.mp4',adobe_execution_verified=True,
+                             output_url=f'/api/after-effects/automatic/{job_id}/{run_id}/output.mp4')
+                return
             intermediate=root/'adobe.partial.mov'
             command=[settings.aerender,'-project',settings.template,'-output',str(intermediate)]
             if settings.template_comp:
@@ -277,8 +441,8 @@ def create_router(directory:Path,store):
 
     @router.post('/automatic')
     def automatic(payload:dict=Body(...)):
-        # No fictional all-in-one workflow for uninspected Adobe templates.
-        raise HTTPException(501,'Автоматическая подготовка произвольного Adobe-шаблона не реализована. Экспортируйте JSX, подготовьте AEP и запустите /render с явным подтверждением.')
+        settings=RendererSettings.model_validate(payload.get('settings',{}))
+        return start_render(directory,store,payload.get('job_id',''),settings,approved=payload.get('approved') is True,automatic=True)
 
     @router.get('/automatic/{job_id}')
     def automatic_status(job_id:str):
@@ -291,7 +455,7 @@ def create_router(directory:Path,store):
                     value=_state(directory,item.name)
                     if value['job_id']==job_id:
                         runs.append(value)
-        return {'job_id':job_id,'runs':runs,'automatic_template_preparation':False}
+        return {'job_id':job_id,'runs':runs,'automatic_template_preparation':'configured_windows_template_only','adobe_runtime_verified':any(x.get('adobe_execution_verified') for x in runs)}
 
     @router.post('/automatic/{job_id}/cancel')
     def cancel(job_id:str):

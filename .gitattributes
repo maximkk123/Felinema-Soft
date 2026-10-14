@@ -8,3 +8,5 @@
 *.ico binary
 *.mp4 binary
 *.ttf binary
+*.ass whitespace=-blank-at-eol
+docs/FEATURES_100_CHANNELS_SPEC_RU.txt whitespace=-blank-at-eof

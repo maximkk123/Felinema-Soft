@@ -1,0 +1,13 @@
+{
+  "image": "/workspace/story-feature-validation/ltx/input.png",
+  "prompt": "A painted lighthouse on the coast at night. The warm lighthouse beam slowly moves across the sea, ocean waves gently shimmer, soft wind moves clouds. Static camera. Preserve the illustration composition.",
+  "output": "/workspace/story-feature-validation/ltx/ltx-three-seconds.mp4",
+  "model_dir": "/workspace/ltx-model-bf16",
+  "width": 288,
+  "height": 160,
+  "seconds": 3,
+  "seed": 42,
+  "device": "cpu",
+  "steps": 30,
+  "max_sequence_length": 128
+}

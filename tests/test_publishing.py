@@ -37,7 +37,7 @@ def publisher(handler):
 
 
 def add_account(service):
-    with service.db() as db: db.execute('INSERT INTO accounts VALUES(?,?,?,?,?,NULL)',('account','My channel','UC'+'x'*22,'connected','now'))
+    with service.db() as db: db.execute('INSERT INTO accounts(id,name,youtube_channel_id,status,created,error) VALUES(?,?,?,?,?,NULL)',('account','My channel','UC'+'x'*22,'connected','now'))
 
 
 def test_manual_metadata_comes_from_real_timeline(completed_job):

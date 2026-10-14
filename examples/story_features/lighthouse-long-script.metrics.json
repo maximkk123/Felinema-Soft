@@ -1,0 +1,62 @@
+{
+  "title": "Письмо к старому маяку",
+  "language": "ru",
+  "kind": "original_fiction",
+  "provenance": {
+    "prepared_in_advance": true,
+    "generated_by_application": false,
+    "authoring_method": "Written separately by the coding assistant as an original test fixture.",
+    "historical_claim": false,
+    "statement_ru": "Авторская художественная история, заранее подготовленная отдельно от приложения для бесплатного теста Story. Не является документальной историей или результатом генерации внутри Felinema."
+  },
+  "file": "lighthouse-long-script.txt",
+  "sha256": "b64ca6b4435861116d1db5b5ca5a4e5894c87fd4a3f7c071e2dbb081a7d53c38",
+  "words": 2100,
+  "body_words": 2096,
+  "chars": 14171,
+  "body_chars": 14146,
+  "paragraphs": 22,
+  "counting_method": "Unicode letter/number words; internal apostrophes and hyphens retained; punctuation-only tokens excluded. chars includes whitespace, title and final newline; paragraphs excludes title.",
+  "paragraph_word_counts": [
+    93,
+    96,
+    94,
+    96,
+    95,
+    91,
+    97,
+    93,
+    96,
+    93,
+    95,
+    95,
+    93,
+    95,
+    95,
+    100,
+    95,
+    97,
+    96,
+    96,
+    95,
+    100
+  ],
+  "spoken_duration": {
+    "verified": false,
+    "reference_words_per_minute": 177,
+    "estimated_body_seconds": 710.51,
+    "note_ru": "Оценка по ранее измеренной скорости eSpeak. Фактическую длительность требуется проверить после озвучки; это не доказательство готового видео."
+  },
+  "narrative": {
+    "protagonist": "Реставратор Марта",
+    "route": [
+      "приморский городок",
+      "лес",
+      "перевал",
+      "старый маяк"
+    ],
+    "family_secret": "Дед Павел скрыл приглашение дочери Анны в консерваторию и подделал её отказ, чтобы она осталась ухаживать за больной матерью.",
+    "resolution": "Павел признаёт конкретный поступок, передаёт документы; Анна устанавливает границы и возобновляет общение по собственному решению.",
+    "repeated_paragraphs": false
+  }
+}

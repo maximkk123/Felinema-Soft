@@ -76,7 +76,7 @@ def build_timeline(config, asset_lookup, clips=None, reasons=None) -> TimelineSp
             raise ValueError(f"Clip {asset['name']} interval exceeds source duration {source_duration:.3f}s")
         duration=elapsed(clip,end-clip.start,end-clip.start)
         if duration<1/config.fps: raise ValueError('Clip must last at least one output frame')
-        if spans and config.transition!='cut':
+        if spans and config.transition!='cut' and clip.transition_before!='cut':
             overlap=min(config.transition_duration,(spans[-1].out_out-spans[-1].out_in)/3,duration/3)
             cursor-=Fraction(math.floor(overlap*config.fps),config.fps)
         start=round(cursor*config.fps)/config.fps; cursor+=Fraction(str(duration))
@@ -98,15 +98,34 @@ def remap_cues(cues: list[Cue], timeline: TimelineSpec, timing='timeline', asset
     for cue in cues:
         segments=[]
         if timing=='source':
+            continuations=[]
             for span in timeline.spans:
                 if asset_id and span.asset_id!=asset_id: continue
                 lo,hi=max(cue.start,span.src_in),min(cue.end,span.src_out)
-                if hi>lo:
-                    words=[]
-                    for word in cue.words:
-                        a,b=max(word.start,lo),min(word.end,hi)
-                        if b>a: words.append(dict(text=word.text,start=source_to_output(span,a),end=source_to_output(span,b)))
-                    segments.append(Cue(**{**cue.model_dump(),'start':source_to_output(span,lo),'end':source_to_output(span,hi),'words':words,'text':' '.join(w['text'] for w in words) if words and (lo>cue.start or hi<cue.end) else cue.text}))
+                if hi<=lo:continue
+                words={}
+                for number,word in enumerate(cue.words):
+                    a,b=max(word.start,lo),min(word.end,hi)
+                    if b>a:words[number]=dict(text=word.text,start=source_to_output(span,a),end=source_to_output(span,b))
+                item={'asset_id':span.asset_id,'source_start':lo,'source_end':hi,'start':source_to_output(span,lo),'end':source_to_output(span,hi),'words':words}
+                previous=continuations[-1] if continuations else None
+                if (previous and previous['asset_id']==item['asset_id'] and
+                    item['source_start']>=previous['source_end']-.001 and
+                    item['start']<=previous['end']+1.01/timeline.fps):
+                    # Scene cuts and removed silence must not restart the same
+                    # phrase, especially during a visual crossfade. A replay
+                    # starts earlier in source time and remains a separate cue.
+                    previous['end']=max(previous['end'],item['end']);previous['source_end']=item['source_end']
+                    for number,word in words.items():
+                        if number in previous['words']:
+                            previous['words'][number]['start']=min(previous['words'][number]['start'],word['start'])
+                            previous['words'][number]['end']=max(previous['words'][number]['end'],word['end'])
+                        else:previous['words'][number]=word
+                else:continuations.append(item)
+            for item in continuations:
+                words=[word for number,word in sorted(item['words'].items())]
+                partial=item['source_start']>cue.start or item['source_end']<cue.end
+                segments.append(Cue(**{**cue.model_dump(),'start':item['start'],'end':item['end'],'words':words,'text':' '.join(w['text'] for w in words) if words and partial else cue.text}))
         else: segments=[cue]
         for segment in segments:
             raw=segment.model_dump(); at=timeline.ad_start
@@ -153,7 +172,8 @@ def apply_drop(timeline, config, ctx):
     if drop.beat_sync=='onsets':
         if not config.music_id: raise ValueError('Для DROP по атакам выберите музыкальную дорожку либо режим BPM-сетки')
         onsets=analyse_asset(ctx.asset(config.music_id),ctx,end=duration)['onsets']
-    t=drop.start+drop.phase;last_flash=-2
+    start=drop.start if drop.placement=='manual' else max(0,duration-(drop.duration or duration*.3))
+    t=start+drop.phase;last_flash=-2
     while t<duration:
         nearest=min(onsets,key=lambda x:abs(x-t)) if onsets else None
         measured=nearest is not None and abs(nearest-t)<=min(.12,step/3)
@@ -168,6 +188,8 @@ def apply_drop(timeline, config, ctx):
             if flash:last_flash=position
             marks.append({'time':position,'kind':'measured_onset' if measured else 'bpm_grid','grid_time':t,'error_seconds':position-t,'flash_allowed':flash})
         t+=step
+    protected=[(b.out_in,a.out_out) for a,b in zip(timeline.spans,timeline.spans[1:]) if a.out_out>b.out_in]
+    marks=[m for m in marks if not any(m['time']<end and m['time']+config.effects.accent_duration>start for start,end in protected)]
     new=[]
     for span in timeline.spans:
         bounds={span.out_in,span.out_out}

@@ -13,6 +13,25 @@ from .models import Clip, Cue, Word
 from .runtime import ffmpeg, atomic_json
 
 
+def _asr_input_audio(config,ctx,asset):
+    """Explicit center-channel extraction; ordinary stereo is never guessed as FC."""
+    if getattr(config,'audio_channel','mix')=='mix':return Path(asset['path'])
+    from .runtime import ffprobe
+    raw=ctx.run([ffprobe(),'-v','error','-select_streams','a:0','-show_entries','stream=channels,channel_layout','-of','json',str(asset['path'])])
+    streams=json.loads(raw.stdout).get('streams',[]);layout=streams[0].get('channel_layout','') if streams else ''
+    if not layout or not any(x in layout for x in ('5.1','7.1','3.0','3.1','4.0','5.0','6.1','6.0')):raise ValueError('В исходнике не подтверждён центральный канал FC; выберите обычное смешивание каналов')
+    folder=Path(ctx.data_dir)/'cache'/'asr-audio';folder.mkdir(parents=True,exist_ok=True)
+    key=hashlib.sha256(json.dumps({'hash':asset.get('hash'),'path':str(asset['path']),'channel':'FC','rate':16000},sort_keys=True).encode()).hexdigest();output=folder/(key+'.wav')
+    if not output.is_file():
+        partial=folder/(key+'.partial.wav')
+        ctx.run([ffmpeg(),'-hide_banner','-loglevel','error','-nostdin','-y','-i',str(asset['path']),'-vn','-sn','-af','pan=mono|c0=FC','-ar','16000','-c:a','pcm_s16le',str(partial)])
+        from .media import probe
+        info=probe(partial)
+        if not info.get('has_audio') or abs(info['duration']-asset['metadata']['duration'])>.3:raise ValueError('Извлечённый канал речи изменил длительность исходника')
+        partial.replace(output)
+    return output
+
+
 def transcribe_asset(config, ctx, asset_id):
     if config.provider!='local':
         from .cloud import transcribe_cloud
@@ -28,7 +47,7 @@ def transcribe_asset(config, ctx, asset_id):
     asset=ctx.asset(asset_id)
     if not asset['metadata'].get('has_audio'): raise ValueError('Selected speech source has no audio track')
     cache_dir=Path(ctx.data_dir)/'cache'/'asr';cache_dir.mkdir(parents=True,exist_ok=True)
-    ident={'asset':asset.get('hash',str(asset['path'])),'model':str(model_path.resolve()),'mtime':(model_path/'model.bin').stat().st_mtime_ns,'language':config.language,'version':1}
+    ident={'asset':asset.get('hash',str(asset['path'])),'model':str(model_path.resolve()),'mtime':(model_path/'model.bin').stat().st_mtime_ns,'language':config.language,'audio_channel':config.audio_channel,'condition_on_previous_text':False,'version':2}
     cache=cache_dir/(hashlib.sha256(json.dumps(ident,sort_keys=True).encode()).hexdigest()+'.json')
     if cache.is_file():
         try:
@@ -37,7 +56,8 @@ def transcribe_asset(config, ctx, asset_id):
         except (ValueError,TypeError):pass
     ctx.progress(0,'asr','Распознавание речи локальной моделью')
     model=WhisperModel(str(model_path),device='cpu',compute_type='int8',local_files_only=True,cpu_threads=2,num_workers=1)
-    segments,_=model.transcribe(str(asset['path']),language=None if config.language=='auto' else config.language,word_timestamps=True,vad_filter=True)
+    source=_asr_input_audio(config,ctx,asset)
+    segments,_=model.transcribe(str(source),language=None if config.language=='auto' else config.language,word_timestamps=True,vad_filter=True,condition_on_previous_text=False)
     result=[]
     for segment in segments:
         ctx.check_cancel()
@@ -48,17 +68,20 @@ def transcribe_asset(config, ctx, asset_id):
     return result
 
 
-def analyse_asset(asset: dict, ctx, start=0., end=None):
+def analyse_asset(asset: dict, ctx, start=0., end=None,scene_threshold=.30,minimum_scene_seconds=.1):
     duration=float(asset['metadata'].get('duration') or 0)
     end=min(duration,end or duration)
     if end<=start: return {'shots':[],'onsets':[],'method':'local-scene-energy-v1'}
     log=''
     if asset['metadata'].get('width'):
-        command=[ffmpeg(),'-hide_banner','-nostdin','-ss',str(start),'-i',str(asset['path']),'-t',str(end-start),'-vf',"scale=160:-2,select='gt(scene,0.30)',showinfo",'-an','-f','null','-']
+        command=[ffmpeg(),'-hide_banner','-nostdin','-ss',str(start),'-i',str(asset['path']),'-t',str(end-start),'-vf',f"scale=160:-2,select='gt(scene,{scene_threshold})',showinfo",'-an','-f','null','-']
         result=ctx.run(command);log=result.stderr.decode('utf-8','replace')
     boundaries=[start]+[start+float(x) for x in re.findall(r'pts_time:([\d.]+)',log) if 0<float(x)<end-start]+[end]
-    boundaries=sorted(set(boundaries))
-    shots=[{'start':a,'end':b,'reason':'measured scene boundary'} for a,b in zip(boundaries,boundaries[1:]) if b-a>.1]
+    ordered=sorted(set(boundaries));boundaries=[ordered[0]]
+    for value in ordered[1:-1]:
+        if value-boundaries[-1]>=minimum_scene_seconds and end-value>=minimum_scene_seconds:boundaries.append(value)
+    boundaries.append(end)
+    shots=[{'start':a,'end':b,'reason':'measured scene boundary'} for a,b in zip(boundaries,boundaries[1:]) if b>a]
     onsets=[]
     if asset['metadata'].get('has_audio'):
         # Stream bounded, small audio blocks to a local file; avoid loading long films into RAM.
@@ -255,20 +278,50 @@ def speech_cues(config,ctx,asset_id):
 
 
 def remove_word_pauses(config,ctx):
+    """Remove only gaps confirmed BOTH by word timings and measured quiet audio.
+
+    An ASR omission never establishes silence. Leading/trailing source context
+    and sentence-ending pauses remain intact by default.
+    """
     from .timeline import slice_clip
-    result=[]
+    result=[];observations=[]
     for clip in config.clips:
-        end=clip.end or ctx.asset(clip.asset_id)['metadata']['duration']
+        asset=ctx.asset(clip.asset_id);end=clip.end or asset['metadata']['duration']
+        if not asset['metadata'].get('has_audio'):
+            result.append(clip);observations.append({'asset_id':clip.asset_id,'status':'no_audio_kept'});continue
         cues=speech_cues(config,ctx,clip.asset_id)
         words=sorted((w for c in cues for w in c.words if w.end>clip.start and w.start<end),key=lambda w:w.start)
-        if not words: raise ValueError('Удаление пауз требует настоящих временных меток слов; импортируйте их или установите ASR-модель')
-        groups=[];a=max(clip.start,words[0].start-config.edits.pause_padding);b=min(end,words[0].end+config.edits.pause_padding)
+        if not words and (config.subtitles.model_path or config.subtitles.provider!='local'):
+            recognized=transcribe_asset(config.subtitles,ctx,clip.asset_id);ctx._pause_asr_used=True
+            words=sorted((w for c in recognized for w in c.words if w.end>clip.start and w.start<end),key=lambda w:w.start)
+        if not words and getattr(ctx,'_pause_asr_used',False):
+            result.append(clip);observations.append({'asset_id':clip.asset_id,'status':'no_confident_asr_words_source_retained','removed_intervals':[]});continue
+        if not words:raise ValueError('Удаление пауз требует настоящих временных меток слов; импортируйте их или установите ASR-модель')
+        measured=ctx.run([ffmpeg(),'-hide_banner','-nostdin','-ss',str(clip.start),'-i',str(asset['path']),'-t',str(end-clip.start),'-vn','-sn','-af',f'silencedetect=noise={config.edits.pause_silence_db}dB:d={config.edits.pause_threshold}','-f','null','-'])
+        diagnostic=measured.stderr.decode('utf-8','replace');quiet=[];pending=None
+        for match in re.finditer(r'silence_(start|end):\s*([0-9.eE+-]+)',diagnostic):
+            kind,at=match.group(1),clip.start+float(match.group(2))
+            if kind=='start':pending=at
+            elif pending is not None:quiet.append((pending,min(end,at)));pending=None
+        if pending is not None:quiet.append((pending,end))
+        cuts=[];padding=config.edits.pause_padding
         for previous,word in zip(words,words[1:]):
-            if word.start-previous.end>config.edits.pause_threshold:
-                groups.append((a,b));a=max(clip.start,word.start-config.edits.pause_padding)
-            b=min(end,word.end+config.edits.pause_padding)
-        groups.append((a,b))
-        result.extend(slice_clip(clip,a,b,end) for a,b in groups if b>a)
+            if word.start-previous.end<=config.edits.pause_threshold:continue
+            if config.edits.preserve_sentence_pauses and re.search(r'[.!?…]["»”]*$',previous.text.strip()):continue
+            for qa,qb in quiet:
+                lo=max(clip.start,previous.end+padding,qa+padding);hi=min(end,word.start-padding,qb-padding)
+                if hi-lo>=1/config.fps:cuts.append((lo,hi))
+        merged=[]
+        for lo,hi in sorted(cuts):
+            if merged and lo<=merged[-1][1]:merged[-1]=(merged[-1][0],max(hi,merged[-1][1]))
+            else:merged.append((lo,hi))
+        cursor=clip.start
+        for lo,hi in merged:
+            if lo-cursor>=1/config.fps:result.append(slice_clip(clip,cursor,lo,end))
+            cursor=hi
+        if end-cursor>=1/config.fps:result.append(slice_clip(clip,cursor,end,end))
+        observations.append({'asset_id':clip.asset_id,'source_interval':[clip.start,end],'measured_quiet_intervals':quiet,'removed_intervals':merged,'silence_threshold_db':config.edits.pause_silence_db,'sentence_endings_preserved':config.edits.preserve_sentence_pauses,'unknown_asr_gaps_retained':True})
+    ctx._pause_observations=observations
     return result
 
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Download, ShieldCheck } from "lucide-react";
 import { api, post } from "./api";
+import { ProviderCatalog } from "./ProviderCatalog";
 import type { Config } from "./api";
 import { Field, NumberField, Select, Toggle } from "./StudioTools";
 export function ProcessingSettings({
@@ -60,6 +61,7 @@ export function ProcessingSettings({
   };
   return (
     <div className="processing-settings">
+      <ProviderCatalog />
       <div className="settings-grid">
         <section>
           <h3>Локальное распознавание речи</h3>

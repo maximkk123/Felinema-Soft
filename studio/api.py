@@ -46,10 +46,11 @@ class JobPayload(BaseModel):
     model_config = ConfigDict(extra="forbid")
     mode: Mode = "general"
     config: dict
-    kind: Literal["automatic", "preview", "export", "plan", "autocut", "transcribe"] = "automatic"
+    kind: Literal["automatic", "preview", "export", "plan", "autocut", "transcribe", "film_index"] = "automatic"
     project_id: str | None = None
     plan: dict | None = None
     external_id: str | None = Field(default=None, max_length=200)
+    execution_context: dict = Field(default_factory=dict)
 
 
 def validate_config(mode: str, config: dict) -> dict:
@@ -64,6 +65,7 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     directory = data_root(data_dir)
     store = Store(directory)
     auto_router = None
+    manual_router = None
 
     @asynccontextmanager
     async def lifespan(app):
@@ -74,6 +76,8 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
         finally:
             if auto_router is not None:
                 auto_router.service.close()
+            if manual_router is not None:
+                manual_router.service.close()
 
     app = FastAPI(title="Felinema Desktop", version=__version__, lifespan=lifespan)
     app.state.store = store
@@ -501,11 +505,18 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     from .provider_api import create_router as provider_router
     app.include_router(provider_router(directory, store))
     from .publishing_api import create_router as publishing_router
-    app.include_router(publishing_router(directory, store))
+    manual_router = publishing_router(directory, store)
+    app.include_router(manual_router)
     from .editor_api import create_router as editor_router
     app.include_router(editor_router(directory, store, enqueue))
     from .after_effects import create_router as after_effects_router
     app.include_router(after_effects_router(directory, store))
+    from .network_profiles import create_router as network_router
+    app.include_router(network_router(directory))
+    from .subtitle_styles import create_router as subtitle_style_router
+    app.include_router(subtitle_style_router(directory))
+    from .thumbnail import create_router as thumbnail_router
+    app.include_router(thumbnail_router(directory, store.asset))
 
     @app.get("/{relative:path}")
     def frontend(relative: str):

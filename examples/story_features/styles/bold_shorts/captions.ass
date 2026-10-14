@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 640
+PlayResY: 360
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,21.333333333333332,&H00ffffff,&H006DE6FF,&H00161715,&H66161715,-1,0,0,0,100,100,0.0,0,1,1.0,0.3333333333333333,2,22,22,18,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.70,Default,,0,0,0,,{\fscx82\fscy82\t(0,130,\fscx100\fscy100)}{\1c&H006DE6FF}КАЖДАЯ ИСТОРИЯ НАЧИНАЕТСЯ С ПЕРВОГО ШАГА.

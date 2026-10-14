@@ -94,6 +94,13 @@ def probe(path: Path) -> dict:
                 "color_primaries": (video or {}).get("color_primaries"),
                 "color_space": (video or {}).get("color_space"),
                 "sample_rate": int((audio or {}).get("sample_rate", 0)), "bytes": path.stat().st_size}
+    for label, stream in (("video", video), ("audio", audio)):
+        for field in ("start_time", "duration"):
+            raw = (stream or {}).get(field)
+            try:
+                metadata[f"{label}_{field}"] = float(raw) if raw not in {None, "N/A"} else None
+            except (ValueError, TypeError):
+                metadata[f"{label}_{field}"] = None
     return metadata
 
 
@@ -101,11 +108,39 @@ def verify_video(path: Path, ctx=None) -> dict:
     info = probe(path)
     if info["type"] != "video" or not info["width"] or not info["height"]:
         raise ValueError("Результат не содержит видеопоток.")
-    command = [ffmpeg(), "-nostdin", "-v", "error", "-xerror", "-i", str(path), "-map", "0:v:0", "-map", "0:a?", "-f", "null", "-"]
+    # Analyze the same decode pass. Long black stretches/silence are reported,
+    # not silently treated as proof of a broken story (fades can be intentional).
+    command = [ffmpeg(), "-nostdin", "-hide_banner", "-nostats", "-v", "info", "-xerror", "-i", str(path), "-map", "0:v:0", "-map", "0:a?",
+               "-vf", "scale=160:-2,blackdetect=d=0.5:pix_th=0.02", "-threads", "2"]
+    if info["has_audio"]:
+        command += ["-af", "astats=metadata=0:reset=0"]
+    command += ["-f", "null", "-"]
     if ctx:
-        ctx.run(command)
+        check = ctx.run(command)
     else:
         check = subprocess.run(command, capture_output=True, timeout=max(60, info["duration"] * 4))
         if check.returncode:
             raise ValueError("Не удалось декодировать готовое видео: " + check.stderr.decode(errors="replace")[-500:])
-    return {**info, "decoded": True, "verified": True}
+    diagnostic = check.stderr.decode("utf-8", "replace") if isinstance(check.stderr, bytes) else check.stderr or ""
+    blacks = [{"start": float(a), "end": float(b), "duration": float(c)} for a, b, c in re.findall(r"black_start:([\d.]+) black_end:([\d.]+) black_duration:([\d.]+)", diagnostic)]
+    levels = re.findall(r"RMS level dB:\s*(-?inf|[-\d.]+)", diagnostic)
+    level = levels[-1] if levels else None
+    warnings = []
+    if blacks:
+        warnings.append("Обнаружены тёмные интервалы; проверьте, что это намеренные сцены или переходы.")
+    if info["has_audio"] and level is not None and (level == "-inf" or float(level) < -65):
+        warnings.append("Аудиодорожка отсутствует по уровню сигнала или почти неслышна.")
+    start_delta = end_delta = None
+    if info["has_audio"]:
+        vs, au = info.get("video_start_time"), info.get("audio_start_time")
+        vd, ad = info.get("video_duration"), info.get("audio_duration")
+        if all(x is not None for x in (vs, au, vd, ad)):
+            start_delta = round(au - vs, 6)
+            end_delta = round(au + ad - vs - vd, 6)
+            if abs(start_delta) > .25 or abs(end_delta) > .25:
+                raise ValueError(f"A/V timing: звуковой и видеопоток расходятся более чем на 0,25 с (начало {start_delta:+.3f}, конец {end_delta:+.3f}).")
+    return {**info, "decoded": True, "verified": True,
+            "signal_checks": {"black_intervals": blacks, "audio_rms_db": None if level in {None, "-inf", "inf"} else float(level),
+                              "audio_silent": level == "-inf", "av_start_delta_seconds": start_delta,
+                              "av_end_delta_seconds": end_delta, "warnings": warnings,
+                              "semantic_lip_sync_verified": False}}

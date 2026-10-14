@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "checked_at": "2026-10-14",
+  "paid_api_requests": 0,
+  "weights_included": false,
+  "adapters": "studio.cloud.semantic_json / local_llm_status",
+  "runtime": {
+    "implementation": "llama.cpp",
+    "git_commit": "fcac19079f3f2985fe74ed845f0880e7e9a8030a",
+    "tested_platform": "Linux x86_64 CPU",
+    "windows_execution_verified": false
+  },
+  "models": [
+    {
+      "id": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+      "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+      "alias": "qwen2.5-3b-instruct",
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "license": "Qwen RESEARCH LICENSE",
+      "use_scope": "Non-commercial research/evaluation. Commercial use requires separate permission.",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF",
+      "files": [
+        {
+          "name": "qwen2.5-3b-instruct-q4_k_m.gguf",
+          "bytes": 2104932768,
+          "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+        }
+      ],
+      "context": 16384,
+      "threads": 3,
+      "parallel": 1,
+      "proof": "text-proof.json"
+    },
+    {
+      "id": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+      "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
+      "alias": "qwen3-vl-2b-instruct",
+      "endpoint": "http://127.0.0.1:11435/v1",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF",
+      "files": [
+        {
+          "name": "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+          "bytes": 1107409952,
+          "sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"
+        },
+        {
+          "name": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+          "bytes": 445053216,
+          "sha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
+        }
+      ],
+      "context": 16384,
+      "threads": 2,
+      "parallel": 1,
+      "image_max_tokens": 512,
+      "proof": "vision-proof.json"
+    }
+  ],
+  "media_attribution": {
+    "file": "sintel-frame-012.jpg",
+    "title": "Sintel (2010)",
+    "creator": "Blender Foundation / Durian Open Movie Project",
+    "license": "CC BY 3.0",
+    "source": "https://durian.blender.org/",
+    "changes": "One resized frame sampled from the official film; used for actual local visual inference."
+  },
+  "artifacts": [
+    {
+      "file": "README.md",
+      "sha256": "eb6f39451559421a9531358eaef3c02589d75b059c03fd1c44fd33b02ccd5bda",
+      "bytes": 5556
+    },
+    {
+      "file": "sintel-frame-012.jpg",
+      "sha256": "437b03c2e1f9d4d15571d791e6660ad24d68576af8ddf55b2e2d9d56cb711594",
+      "bytes": 5432
+    },
+    {
+      "file": "text-proof.json",
+      "sha256": "d448b9964b642144feec6bc3b6178f8bec775cbe53b14526de310de5b95fce1c",
+      "bytes": 623
+    },
+    {
+      "file": "vision-proof.json",
+      "sha256": "f922ae8b2ccba94d057cbb24848fadc854bf9f993353aacd919032936d21a7c5",
+      "bytes": 902
+    }
+  ]
+}

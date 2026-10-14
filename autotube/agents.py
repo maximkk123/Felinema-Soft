@@ -47,7 +47,8 @@ def role_reservation(config,role,data_dir):
 
 
 class RoleRunner:
-    def __init__(self,data_dir:Path,config:AutoTubeConfig,job_id:str,*,budget_usd=None):
+    def __init__(self,data_dir:Path,config:AutoTubeConfig,job_id:str,*,budget_usd=None,channel_id=None):
+        self.channel=next((c for c in config.channels if c.id==channel_id),None)
         self.data_dir=Path(data_dir); self.config=config; self.job_id=job_id; self.budget_usd=budget_usd if budget_usd is not None else config.budget.monthly_limit_usd
 
     def run(self,role:str,prompt:str):
@@ -56,7 +57,8 @@ class RoleRunner:
         effective=effective_llm_config(self.config,role)
         if not effective.model: raise ValueError('Choose an exact model ID for '+role)
         from studio.cloud import ProviderClient
-        client=ProviderClient(self.data_dir,self.job_id,self.budget_usd,approved=self.config.budget.paid_operations_approved,monthly_limit_usd=self.config.budget.monthly_limit_usd)
+        limits={} if not self.channel else {'channel_id':self.channel.id,'channel_daily_limit_usd':self.channel.budget.daily_limit_usd,'channel_monthly_limit_usd':self.channel.budget.monthly_limit_usd,'channel_timezone':self.channel.timezone}
+        client=ProviderClient(self.data_dir,self.job_id,self.budget_usd,approved=self.config.budget.paid_operations_approved,monthly_limit_usd=self.config.budget.monthly_limit_usd,**limits)
         try:
             if effective.provider=='fal':
                 text=client.generate_text(prompt,effective.model,stage='autotube_'+role,max_output_tokens=effective.max_output_tokens,json_mode=effective.json_mode)

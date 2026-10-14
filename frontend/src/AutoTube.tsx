@@ -1,15 +1,11 @@
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
-  CalendarDays,
   Check,
-  CircleHelp,
   Play,
-  Plus,
   Save,
   ShieldCheck,
   Square,
-  Trash2,
   WandSparkles,
 } from "lucide-react";
 import { api, post, put, statuses } from "./api";
@@ -17,6 +13,7 @@ import type { Asset, Config, Job } from "./api";
 import { StudioCat } from "./StudioIdentity";
 import { Field, NumberField, Select, Toggle } from "./StudioTools";
 import { Story } from "./Story";
+import { ChannelWorkspace } from "./ChannelWorkspace";
 import { VideoPreview } from "./VideoPreview";
 const tabs = [
   ["overview", "Обзор"],
@@ -84,12 +81,6 @@ export function AutoTube({
       setBusy(false);
     }
   };
-  const updateChannel = (index: number, values: Config) =>
-    change({
-      channels: c.channels.map((ch: Config, i: number) =>
-        i === index ? { ...ch, ...values } : ch,
-      ),
-    });
   const episodes: Config[] = status.jobs || [];
   return (
     <div className="autotube-workspace">
@@ -134,7 +125,7 @@ export function AutoTube({
         ))}
       </div>
       <div
-        className={`autotube-content ${tab === "production" && c.production?.format === "story" ? "has-story" : ""}`}
+        className={`autotube-content ${tab === "production" && c.production?.format === "story" ? "has-story" : tab === "channels" ? "has-channels" : ""}`}
       >
         {tab === "overview" && (
           <div className="overview-grid">
@@ -159,7 +150,7 @@ export function AutoTube({
                     {status.running ? <Square size={16} /> : <Play size={16} />}{" "}
                     {status.running
                       ? "Остановить расписание"
-                      : "Запустить производство"}
+                      : "Запустить планировщик"}
                   </button>
                   <button
                     className="button subtle"
@@ -201,7 +192,7 @@ export function AutoTube({
                 <span>КАНАЛЫ</span>
                 <strong>
                   {c.channels?.length || 0}
-                  <small> / 10</small>
+                  <small> / 100</small>
                 </strong>
               </div>
               <div>
@@ -215,6 +206,36 @@ export function AutoTube({
                 </strong>
               </div>
             </div>
+            <section className="panel form-card">
+              <h3>Общий бюджет и рабочий режим</h3>
+              <Select
+                label="Режим всего AutoTube"
+                value={c.mode || "demo"}
+                options={[
+                  ["demo", "Демо · без внешних генераций"],
+                  ["live", "Рабочие профили каналов"],
+                ]}
+                onChange={(v) => change({ mode: v })}
+              />
+              <NumberField
+                label="Общий месячный лимит API, USD"
+                value={c.budget?.monthly_limit_usd || 20}
+                min={0.01}
+                step={1}
+                onChange={(v) => patch("budget", { monthly_limit_usd: v })}
+              />
+              <Toggle
+                label="Разрешить регулярные платные операции в рамках принятых смет"
+                value={c.budget?.paid_operations_approved || false}
+                onChange={(v) =>
+                  patch("budget", { paid_operations_approved: v })
+                }
+              />
+              <p className="microcopy">
+                До платного расписания канал должен иметь принятые курс и
+                исходную смету. Публикация включается отдельно в профиле канала.
+              </p>
+            </section>
             {doctor && (
               <div className="panel diagnostic-card">
                 <h3>
@@ -244,6 +265,7 @@ export function AutoTube({
                   ["edits", "Edits"],
                   ["story", "Story"],
                   ["faceless", "Faceless"],
+                  ["autocut", "AutoCut"],
                   ["general", "General"],
                 ]}
                 onChange={(v) => patch("production", { format: v })}
@@ -487,188 +509,15 @@ export function AutoTube({
           </div>
         )}
         {tab === "channels" && (
-          <div className="channels-layout">
-            <div className="panel form-card">
-              <h3>Локальное расписание</h3>
-              <Field label="Часовой пояс IANA">
-                <input
-                  value={c.timezone}
-                  onChange={(e) => change({ timezone: e.target.value })}
-                />
-              </Field>
-              <Toggle
-                label="Запускать AutoTube с приложением"
-                value={c.scheduler.auto_start}
-                onChange={(v) => patch("scheduler", { auto_start: v })}
-              />
-              <NumberField
-                label="Планировать на дней вперёд"
-                value={c.scheduler.lookahead_days}
-                min={1}
-                max={35}
-                onChange={(v) => patch("scheduler", { lookahead_days: v })}
-              />
-              <Toggle
-                label="Публиковать готовые выпуски на YouTube"
-                value={c.publishing.enabled}
-                onChange={(v) => patch("publishing", { enabled: v })}
-              />
-              <Toggle
-                label="Контент для детей"
-                value={c.publishing.made_for_kids}
-                onChange={(v) => patch("publishing", { made_for_kids: v })}
-              />
-              <p className="notice">
-                <CircleHelp size={15} />
-                Для производства компьютер должен быть включён. Публикация
-                требует отдельного OAuth выбранного канала.
-              </p>
-              <button
-                className="button subtle full"
-                disabled={c.channels.length >= 10}
-                onClick={() =>
-                  change({
-                    channels: [
-                      ...c.channels,
-                      {
-                        id: `channel-${Date.now()}`,
-                        name: `Канал ${c.channels.length + 1}`,
-                        enabled: true,
-                        youtube_channel_id: "",
-                        schedule: [{ weekday: 0, time: "12:00", kind: "long" }],
-                      },
-                    ],
-                  })
-                }
-              >
-                <Plus size={16} />
-                Добавить канал
-              </button>
-            </div>
-            <div className="channel-list">
-              {c.channels.map((channel: Config, i: number) => (
-                <div className="panel form-card" key={channel.id}>
-                  <div className="inline-actions">
-                    <CalendarDays size={19} />
-                    <h3>{channel.name}</h3>
-                    <button
-                      className="icon-button danger push-right"
-                      aria-label={`Удалить канал ${channel.name}`}
-                      onClick={() =>
-                        change({
-                          channels: c.channels.filter(
-                            (_: unknown, j: number) => i !== j,
-                          ),
-                        })
-                      }
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                  <Field label="Название канала">
-                    <input
-                      value={channel.name}
-                      onChange={(e) =>
-                        updateChannel(i, { name: e.target.value })
-                      }
-                    />
-                  </Field>
-                  <Field label="YouTube Channel ID">
-                    <input
-                      value={channel.youtube_channel_id || ""}
-                      placeholder="UC… · необязательно для локальных выпусков"
-                      onChange={(e) =>
-                        updateChannel(i, { youtube_channel_id: e.target.value })
-                      }
-                    />
-                  </Field>
-                  <Toggle
-                    label="Канал активен"
-                    value={channel.enabled}
-                    onChange={(v) => updateChannel(i, { enabled: v })}
-                  />
-                  {channel.schedule.map((slot: Config, j: number) => (
-                    <div className="fields-row" key={j}>
-                      <Select
-                        label="День недели"
-                        value={slot.weekday}
-                        options={[
-                          "Понедельник",
-                          "Вторник",
-                          "Среда",
-                          "Четверг",
-                          "Пятница",
-                          "Суббота",
-                          "Воскресенье",
-                        ].map((day, k) => [k, day])}
-                        onChange={(v) =>
-                          updateChannel(i, {
-                            schedule: channel.schedule.map(
-                              (s: Config, k: number) =>
-                                j === k ? { ...s, weekday: Number(v) } : s,
-                            ),
-                          })
-                        }
-                      />
-                      <Field label="Время">
-                        <input
-                          type="time"
-                          value={slot.time}
-                          onChange={(e) =>
-                            updateChannel(i, {
-                              schedule: channel.schedule.map(
-                                (s: Config, k: number) =>
-                                  j === k ? { ...s, time: e.target.value } : s,
-                              ),
-                            })
-                          }
-                        />
-                      </Field>
-                      <Select
-                        label="Тип"
-                        value={slot.kind}
-                        options={["short", "long", "custom"]}
-                        onChange={(v) =>
-                          updateChannel(i, {
-                            schedule: channel.schedule.map(
-                              (s: Config, k: number) =>
-                                j === k ? { ...s, kind: v } : s,
-                            ),
-                          })
-                        }
-                      />
-                      <button
-                        className="icon-button"
-                        aria-label="Удалить время публикации"
-                        onClick={() =>
-                          updateChannel(i, {
-                            schedule: channel.schedule.filter(
-                              (_: unknown, k: number) => k !== j,
-                            ),
-                          })
-                        }
-                      >
-                        <Trash2 size={15} />
-                      </button>
-                    </div>
-                  ))}
-                  <button
-                    className="text-button"
-                    onClick={() =>
-                      updateChannel(i, {
-                        schedule: [
-                          ...channel.schedule,
-                          { weekday: 1, time: "12:00", kind: "long" },
-                        ],
-                      })
-                    }
-                  >
-                    + Добавить время
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ChannelWorkspace
+            config={c}
+            onChange={change}
+            assets={assets}
+            episodes={episodes}
+            onJob={onJob}
+            onError={onError}
+            openSettings={openSettings}
+          />
         )}
         {tab === "episodes" && (
           <div className="episodes-layout">

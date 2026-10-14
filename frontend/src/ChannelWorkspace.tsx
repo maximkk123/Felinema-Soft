@@ -1,0 +1,1769 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  Check,
+  Heart,
+  Plus,
+  Search,
+  Save,
+  Play,
+  ArrowUpRight,
+} from "lucide-react";
+import { api, post, put, statuses } from "./api";
+import type { Asset, Config, Job } from "./api";
+import { Empty } from "./StudioIdentity";
+import {
+  Field,
+  NumberField,
+  OutputSettings,
+  Select,
+  Toggle,
+} from "./StudioTools";
+import { LanguageVoice } from "./LanguageVoice";
+import { SubtitleGallery } from "./SubtitleGallery";
+import { HookControls } from "./HookControls";
+import { FilmControls } from "./FilmControls";
+import { NetworkPanel } from "./NetworkPanel";
+import { VideoPreview } from "./VideoPreview";
+import { MonthlyBudget } from "./MonthlyBudget";
+import { ThumbnailGallery } from "./ThumbnailGallery";
+import { ChannelOnboarding } from "./ChannelOnboarding";
+import { ProviderCatalog } from "./ProviderCatalog";
+
+const sections = [
+  ["overview", "Обзор"],
+  ["niche", "Ниша и контент"],
+  ["format", "Формат и исходники"],
+  ["style", "Стиль"],
+  ["publishing", "Обложки и публикация"],
+  ["budget", "API и бюджет"],
+  ["schedule", "Планировщик"],
+  ["history", "Тест и история"],
+];
+const formats: [string, string][] = [
+  ["story", "Story"],
+  ["faceless", "Faceless"],
+  ["edits", "Edits"],
+  ["autocut", "AutoCut"],
+  ["general", "General"],
+];
+const characters: [string, string][] = [
+  ["auto", "Автоматически по сюжету"],
+  ["new_per_story", "Новые персонажи"],
+  ["recurring", "Повторяющиеся персонажи / серия"],
+  ["none", "Без персонажей"],
+];
+
+export function ChannelWorkspace({
+  config: c,
+  onChange: change,
+  assets,
+  episodes,
+  onJob,
+  onError,
+  openSettings,
+}: {
+  config: Config;
+  onChange: (patch: Config) => void;
+  assets: Asset[];
+  episodes: Config[];
+  onJob: (job: Job) => void;
+  onError: (message: string) => void;
+  openSettings: () => void;
+}) {
+  const [selected, setSelected] = useState(c.channels?.[0]?.id || "");
+  const [section, setSection] = useState("overview");
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    setSaved(false);
+  }, [c]);
+  const [course, setCourse] = useState<Config>({});
+  const [courseDraft, setCourseDraft] = useState<Config>({});
+  const [editingCourse, setEditingCourse] = useState(false);
+  const [testPreview, setTestPreview] = useState(true);
+  const [testApproved, setTestApproved] = useState(false);
+  const [estimate, setEstimate] = useState<Config | null>(null);
+  const [workingForecast, setWorkingForecast] = useState<Config | null>(null);
+  const [testEstimate, setTestEstimate] = useState<Config | null>(null);
+  const [accounts, setAccounts] = useState<Config[]>([]);
+  const [oauth, setOauth] = useState<Config | null>(null);
+  const channels: Config[] = c.channels || [];
+  const channel = channels.find((ch) => ch.id === selected) || channels[0];
+  const production: Config = channel?.production || c.production || {};
+  const story: Config = production.story || {};
+  const project: Config = production.project_config || {};
+  const isStory = ["story", "faceless"].includes(production.format);
+  const activeIds: string[] = c.scheduler?.active_channel_ids || [];
+  const selectedId = channel?.id;
+  const bodyRef = useRef<HTMLFieldSetElement>(null);
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0 });
+  }, [section, selectedId]);
+  const patch = (p: Config) => {
+    change({
+      channels: channels.map((ch) =>
+        ch.id === selectedId ? { ...ch, ...p } : ch,
+      ),
+    });
+    setSaved(false);
+    setTestEstimate(null);
+    setWorkingForecast(null);
+  };
+  const prod = (p: Config) => patch({ production: { ...production, ...p } });
+  const storyChange = (p: Config) => prod({ story: { ...story, ...p } });
+  const budgetChange = (p: Config) =>
+    patch({ budget: { ...channel.budget, ...p } });
+  const nicheChange = (p: Config) =>
+    patch({ niche: { ...channel.niche, ...p } });
+  const projectChange = (p: Config) =>
+    prod({ project_config: { ...project, ...p } });
+  const refreshCourse = async () => {
+    if (!selectedId) return;
+    setCourse(await api(`/autotube/channels/${selectedId}/course`));
+  };
+  useEffect(() => {
+    let alive = true;
+    setCourse({});
+    setEditingCourse(false);
+    setEstimate(null);
+    setTestEstimate(null);
+    setTestApproved(false);
+    if (selectedId)
+      api(`/autotube/channels/${selectedId}/course`)
+        .then((r) => {
+          if (alive) setCourse(r);
+        })
+        .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [selectedId]);
+  useEffect(() => {
+    api<Config[]>("/youtube/accounts")
+      .then(setAccounts)
+      .catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (!oauth?.id || !["pending", "connecting"].includes(oauth.status)) return;
+    const timer = setInterval(
+      () =>
+        api<Config>(`/youtube/connect/${oauth.id}`)
+          .then(async (r) => {
+            setOauth(r);
+            if (r.status === "connected")
+              setAccounts(await api("/youtube/accounts"));
+          })
+          .catch((e) => onError(e.message)),
+      1500,
+    );
+    return () => clearInterval(timer);
+  }, [oauth?.id, oauth?.status]);
+  const save = async () => {
+    await put("/autotube/config", { config: c });
+    setSaved(true);
+  };
+  const action = async (fn: () => Promise<void>, persist = true) => {
+    setBusy(true);
+    try {
+      if (persist) await save();
+      await fn();
+    } catch (e) {
+      onError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const propose = () =>
+    action(async () => {
+      await post(`/autotube/channels/${selectedId}/niche/propose`, {
+        mode: channel.niche?.mode || "auto",
+        text: channel.niche?.text || "",
+        reference_asset_ids: channel.niche?.reference_asset_ids || [],
+        method: "local",
+      });
+      await refreshCourse();
+      setSection("niche");
+    });
+  const decide = (decision: string) =>
+    action(async () => {
+      await post(`/autotube/channels/${selectedId}/course/${decision}`, {
+        candidate_id: course.candidate?.id || course.candidate?.candidate_id,
+        version: course.candidate?.version,
+      });
+      await refreshCourse();
+      const fresh = await api<Config>("/autotube/config");
+      change({ channels: fresh.channels });
+    });
+  const add = async () => {
+    if (channels.length >= 100) return;
+    await action(async () => {
+      const defaults = await api("/story/defaults");
+      const id = `channel-${Date.now()}`;
+      const added = {
+        id,
+        name: `Канал ${channels.length + 1}`,
+        enabled: true,
+        operating_mode: "manual",
+        scheduler_enabled: false,
+        timezone: c.timezone || "Europe/Minsk",
+        language: "ru",
+        favorite: false,
+        niche: {
+          mode: "auto",
+          text: "",
+          reference_asset_ids: [],
+          require_initial_approval: true,
+          trust_auto_selection: false,
+        },
+        active_course_id: null,
+        network_profile_id: null,
+        budget: {
+          target_per_video_usd: 1.5,
+          hard_per_video_usd: 2,
+          daily_limit_usd: 20,
+          monthly_limit_usd: 60,
+          allowed_variance_pct: 15,
+          economy_policy: "pause",
+        },
+        publishing: { ...c.publishing, enabled: false },
+        production: {
+          ...structuredClone(c.production),
+          format: "story",
+          story: defaults,
+          source_asset_ids: [],
+        },
+        youtube_channel_id: "",
+        schedule: [{ weekday: 0, time: "12:00", kind: "long" }],
+      };
+      change({ channels: [...channels, added] });
+      setSelected(id);
+      setSection("niche");
+    }, false);
+  };
+  const duplicate = () => {
+    if (!channel || channels.length >= 100) return;
+    const id = `channel-${Date.now()}`;
+    const copy = {
+      ...structuredClone(channel),
+      id,
+      name: `${channel.name} · копия`,
+      youtube_channel_id: "",
+      operating_mode: "manual",
+      scheduler_enabled: false,
+      active_course_id: null,
+      network_profile_id: null,
+      network_profile_version: null,
+      profile_version: 1,
+      publishing: { ...channel.publishing, enabled: false },
+    };
+    change({ channels: [...channels, copy] });
+    setSelected(id);
+  };
+  const visible = channels.filter(
+    (ch) =>
+      `${ch.name} ${ch.id}`.toLowerCase().includes(query.toLowerCase()) &&
+      (filter === "all" ||
+        (filter === "favorites" && ch.favorite) ||
+        (filter === "active" && activeIds.includes(ch.id)) ||
+        (filter === "manual" && ch.operating_mode === "manual")),
+  );
+  const currentEpisodes = episodes.filter(
+    (e) => (e.channel_id || e.channel) === selectedId,
+  );
+  const candidate: Config | undefined = course.candidate;
+  const activeCourse = course.active;
+  const cp = candidate?.profile || candidate?.course || candidate || {};
+  if (!channel)
+    return (
+      <Empty title="Начните с проекта канала">
+        <button className="button primary" onClick={add}>
+          Создать проект канала
+        </button>
+      </Empty>
+    );
+  return (
+    <div className="channel-workspace">
+      <aside className="channel-sidebar" aria-label="Список каналов">
+        <div className="channel-count">
+          <strong>
+            {channels.length}
+            <small> / 100 профилей</small>
+          </strong>
+          <span>{activeIds.length} в активной группе</span>
+        </div>
+        <div className="search-field">
+          <Search size={15} />
+          <input
+            aria-label="Поиск каналов"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Найти канал"
+          />
+        </div>
+        <Select
+          label="Фильтр каналов"
+          value={filter}
+          options={[
+            ["all", "Все каналы"],
+            ["favorites", "Избранные"],
+            ["active", "Активная группа"],
+            ["manual", "Ручная работа"],
+          ]}
+          onChange={setFilter}
+        />
+        <div className="channel-nav-list">
+          {visible.map((ch) => (
+            <button
+              className={`channel-nav-item ${ch.id === selectedId ? "selected" : ""}`}
+              key={ch.id}
+              onClick={() => setSelected(ch.id)}
+              aria-pressed={ch.id === selectedId}
+            >
+              <span className="channel-avatar">{ch.name.slice(0, 1)}</span>
+              <span>
+                <strong>{ch.name}</strong>
+                <small>
+                  {ch.youtube_channel_id
+                    ? "YouTube подключён"
+                    : "Локальный профиль"}{" "}
+                  · {ch.operating_mode === "autotube" ? "AutoTube" : "Вручную"}
+                </small>
+              </span>
+              {ch.favorite && <Heart size={12} fill="currentColor" />}
+            </button>
+          ))}
+        </div>
+        <button
+          className="button subtle full"
+          disabled={channels.length >= 100 || busy}
+          onClick={add}
+        >
+          <Plus size={15} />
+          Создать проект канала
+        </button>
+      </aside>
+      <div className="channel-page">
+        <header className="channel-page-header">
+          <div className="channel-title">
+            <span className="channel-avatar large">
+              {channel.name.slice(0, 1)}
+            </span>
+            <div>
+              <span className="eyebrow">ВАШЕ ПРОСТРАНСТВО КАНАЛА</span>
+              <h2>{channel.name}</h2>
+              <small>
+                {channel.youtube_channel_id ||
+                  "Проект канала · YouTube ещё не подключён"}
+              </small>
+            </div>
+          </div>
+          <div className="inline-actions">
+            <button
+              className="icon-button"
+              aria-label="Закрепить канал"
+              aria-pressed={!!channel.favorite}
+              onClick={() => patch({ favorite: !channel.favorite })}
+            >
+              <Heart
+                size={17}
+                fill={channel.favorite ? "currentColor" : "none"}
+              />
+            </button>
+            <button
+              className="button subtle"
+              aria-label="Сохранить канал"
+              disabled={busy}
+              onClick={() => action(async () => {})}
+            >
+              {saved ? <Check size={15} /> : <Save size={15} />}
+              {saved ? "Сохранено" : "Сохранить канал"}
+            </button>
+          </div>
+        </header>
+        <div className="channel-mode-row">
+          <div className="segmented" aria-label="Режим выбранного канала">
+            <button
+              aria-pressed={channel.operating_mode !== "autotube"}
+              onClick={() => patch({ operating_mode: "manual" })}
+            >
+              Ручная работа
+            </button>
+            <button
+              aria-pressed={channel.operating_mode === "autotube"}
+              onClick={() => patch({ operating_mode: "autotube" })}
+            >
+              AutoTube
+            </button>
+          </div>
+          <span className="microcopy">
+            {channel.operating_mode === "autotube"
+              ? "Новые выпуски по сохранённому курсу и расписанию"
+              : "Каждое новое производство запускаете вы"}
+          </span>
+        </div>
+        <nav className="channel-section-tabs" aria-label="Разделы канала">
+          {sections.map(([id, title]) => (
+            <button
+              key={id}
+              aria-current={section === id ? "page" : undefined}
+              onClick={() => setSection(id)}
+            >
+              {title}
+            </button>
+          ))}
+        </nav>
+        <fieldset
+          ref={bodyRef}
+          className="channel-section-body"
+          disabled={busy}
+        >
+          {section === "overview" && (
+            <div className="channel-two-columns">
+              <section className="channel-card">
+                <span className="eyebrow">ОДИН КУРС · НОВЫЕ ИСТОРИИ</span>
+                <h3>
+                  {activeCourse
+                    ? "Курс принят"
+                    : candidate
+                      ? "Ожидает первого решения"
+                      : "Выберите направление"}
+                </h3>
+                <p>
+                  {activeCourse?.profile?.niche ||
+                    activeCourse?.profile?.topic ||
+                    "AutoTube предложит нишу и стиль. После принятия они сохраняются, а сюжеты каждого выпуска будут новыми."}
+                </p>
+                <button
+                  className="button primary"
+                  onClick={() => setSection("niche")}
+                >
+                  Задать нишу
+                </button>
+                <button
+                  className="text-button"
+                  onClick={duplicate}
+                  disabled={channels.length >= 100}
+                >
+                  Скопировать профиль без OAuth
+                </button>
+                <Field label="Название канала">
+                  <input
+                    value={channel.name}
+                    onChange={(e) => patch({ name: e.target.value })}
+                  />
+                </Field>
+              </section>
+              <section className="channel-card">
+                <h3>Готовность канала</h3>
+                <dl className="facts">
+                  <dt>Формат</dt>
+                  <dd>{production.format?.toUpperCase()}</dd>
+                  <dt>Язык</dt>
+                  <dd>{channel.language}</dd>
+                  <dt>Курс</dt>
+                  <dd>
+                    {activeCourse
+                      ? `Версия ${activeCourse.version}`
+                      : "Начальное одобрение"}
+                  </dd>
+                  <dt>Активная группа</dt>
+                  <dd>
+                    {activeIds.includes(selectedId) ? "Выбран" : "Не выбран"}
+                  </dd>
+                  <dt>API на выпуск</dt>
+                  <dd>
+                    Цель ${channel.budget?.target_per_video_usd ?? 1.5} · предел
+                    ${channel.budget?.hard_per_video_usd ?? 2}
+                  </dd>
+                  <dt>Последний выпуск</dt>
+                  <dd>{currentEpisodes[0]?.topic || "Пока нет"}</dd>
+                </dl>
+                {channel.pause_reason && (
+                  <p className="notice error">{channel.pause_reason}</p>
+                )}
+                <button
+                  className="button subtle"
+                  onClick={() => setSection("history")}
+                >
+                  Проверить контент
+                </button>
+              </section>
+            </div>
+          )}
+          {section === "niche" && (
+            <div className="channel-two-columns">
+              <section className="channel-card">
+                <h3>Задать нишу</h3>
+                <Select
+                  label="Источник направления"
+                  value={channel.niche?.mode || "auto"}
+                  options={[
+                    ["auto", "Пусть AutoTube выберет сам"],
+                    ["references", "По моим материалам"],
+                  ]}
+                  onChange={(v) => nicheChange({ mode: v })}
+                />
+                {channel.niche?.mode === "references" && (
+                  <>
+                    <Field label="Текст ниши">
+                      <textarea
+                        rows={5}
+                        value={channel.niche?.text || ""}
+                        onChange={(e) => nicheChange({ text: e.target.value })}
+                        placeholder="Достаточно текста, картинки или видео — можно что-то одно"
+                      />
+                    </Field>
+                    <div className="asset-choice-list">
+                      {assets
+                        .filter((a) => ["image", "video"].includes(a.category))
+                        .map((a) => (
+                          <Toggle
+                            key={a.id}
+                            label={a.name}
+                            value={(
+                              channel.niche?.reference_asset_ids || []
+                            ).includes(a.id)}
+                            onChange={(v) =>
+                              nicheChange({
+                                reference_asset_ids: v
+                                  ? [
+                                      ...(channel.niche?.reference_asset_ids ||
+                                        []),
+                                      a.id,
+                                    ]
+                                  : channel.niche.reference_asset_ids.filter(
+                                      (id: string) => id !== a.id,
+                                    ),
+                              })
+                            }
+                          />
+                        ))}
+                    </div>
+                    <Field label="Что взять из референсов">
+                      <input
+                        value={channel.niche?.reference_preferences || ""}
+                        onChange={(e) =>
+                          nicheChange({ reference_preferences: e.target.value })
+                        }
+                        placeholder="Необязательно: стиль, атмосфера, структура"
+                      />
+                    </Field>
+                  </>
+                )}
+                <Toggle
+                  label="Сначала одобрить нишу"
+                  value={channel.niche?.require_initial_approval ?? true}
+                  onChange={(v) => nicheChange({ require_initial_approval: v })}
+                />
+                <Toggle
+                  label="Доверить первоначальный выбор софту"
+                  value={channel.niche?.trust_auto_selection || false}
+                  onChange={(v) => nicheChange({ trust_auto_selection: v })}
+                />
+                <button
+                  className="button primary"
+                  disabled={busy}
+                  onClick={propose}
+                >
+                  Предложить нишу и стиль
+                </button>
+                <p className="microcopy">
+                  Локальное предложение не запускает производство и публикацию.
+                  Для анализа референсов необходим подходящий установленный
+                  исполнитель; ошибка анализа будет показана отдельно.
+                </p>
+              </section>
+              <section className="channel-card">
+                <h3>
+                  {candidate
+                    ? "Предложенный курс"
+                    : "Здесь появится предложение"}
+                </h3>
+                {candidate ? (
+                  <>
+                    <span className="badge">
+                      {candidate.state} · версия {candidate.version}
+                    </span>
+                    {editingCourse ? (
+                      <>
+                        {[
+                          ["niche", "Ниша курса"],
+                          ["brief", "Направление и подача"],
+                          ["audience", "Аудитория курса"],
+                          ["genre", "Жанр курса"],
+                        ].map(([key, label]) => (
+                          <Field key={key} label={label}>
+                            <textarea
+                              rows={2}
+                              value={courseDraft[key] || ""}
+                              onChange={(e) =>
+                                setCourseDraft({
+                                  ...courseDraft,
+                                  [key]: e.target.value,
+                                })
+                              }
+                            />
+                          </Field>
+                        ))}
+                        <Field label="Название визуального стиля">
+                          <input
+                            value={courseDraft.visual_style?.name || ""}
+                            onChange={(e) =>
+                              setCourseDraft({
+                                ...courseDraft,
+                                visual_style: {
+                                  ...courseDraft.visual_style,
+                                  name: e.target.value,
+                                },
+                              })
+                            }
+                          />
+                        </Field>
+                        <Field label="Описание визуального стиля">
+                          <textarea
+                            rows={3}
+                            value={courseDraft.visual_style?.description || ""}
+                            onChange={(e) =>
+                              setCourseDraft({
+                                ...courseDraft,
+                                visual_style: {
+                                  ...courseDraft.visual_style,
+                                  description: e.target.value,
+                                },
+                              })
+                            }
+                          />
+                        </Field>
+                        <Select
+                          label="Персонажи курса"
+                          value={courseDraft.character_policy || "auto"}
+                          options={characters}
+                          onChange={(v) =>
+                            setCourseDraft({
+                              ...courseDraft,
+                              character_policy: v,
+                            })
+                          }
+                        />
+                        <button
+                          className="button primary"
+                          onClick={() =>
+                            action(async () => {
+                              await post(
+                                `/autotube/channels/${selectedId}/course/edit`,
+                                {
+                                  candidate_id:
+                                    candidate.id || candidate.candidate_id,
+                                  version: candidate.version,
+                                  profile: courseDraft,
+                                },
+                              );
+                              await refreshCourse();
+                              setEditingCourse(false);
+                            })
+                          }
+                        >
+                          Сохранить новую версию
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <CourseSummary profile={cp} />
+                        <div className="inline-actions">
+                          <button
+                            className="button primary"
+                            disabled={busy || candidate.state === "rejected"}
+                            onClick={() => decide("approve")}
+                          >
+                            Одобрить нишу и стиль
+                          </button>
+                          <button
+                            className="button subtle"
+                            disabled={busy}
+                            onClick={() => {
+                              setCourseDraft(structuredClone(cp));
+                              setEditingCourse(true);
+                            }}
+                          >
+                            Изменить
+                          </button>
+                          <button
+                            className="text-button"
+                            disabled={busy}
+                            onClick={() =>
+                              action(async () => {
+                                await post(
+                                  `/autotube/channels/${selectedId}/course/reject`,
+                                  {
+                                    candidate_id:
+                                      candidate.id || candidate.candidate_id,
+                                    version: candidate.version,
+                                  },
+                                );
+                                await post(
+                                  `/autotube/channels/${selectedId}/niche/propose`,
+                                  {
+                                    mode: channel.niche?.mode || "auto",
+                                    text: channel.niche?.text || "",
+                                    reference_asset_ids:
+                                      channel.niche?.reference_asset_ids || [],
+                                    method: "local",
+                                  },
+                                );
+                                await refreshCourse();
+                              })
+                            }
+                          >
+                            Не подходит — предложить другую
+                          </button>
+                          <button
+                            className="text-button"
+                            onClick={() => setSection("overview")}
+                          >
+                            Решить позже
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </>
+                ) : (
+                  <p>
+                    Можно оставить тему пустой. Принятый стиль закрепится за
+                    этим каналом, а постоянные персонажи останутся опцией.
+                  </p>
+                )}
+                {activeCourse && (
+                  <details>
+                    <summary>
+                      Действующий курс · версия {activeCourse.version}
+                    </summary>
+                    <CourseSummary
+                      profile={activeCourse.profile || activeCourse}
+                    />
+                  </details>
+                )}
+              </section>
+            </div>
+          )}
+          {section === "format" && (
+            <div className="channel-two-columns">
+              <section className="channel-card">
+                <h3>Формат и исходники</h3>
+                <Select
+                  label="Формат канала"
+                  value={production.format}
+                  options={formats}
+                  onChange={async (v) => {
+                    try {
+                      const defaults = ["story", "faceless"].includes(v)
+                        ? await api("/story/defaults")
+                        : await api(`/defaults/${v}`);
+                      prod({
+                        format: v,
+                        ...(["story", "faceless"].includes(v)
+                          ? { story: { ...defaults, ...story } }
+                          : {
+                              project_config: {
+                                ...defaults,
+                                ...project,
+                                mode: v,
+                              },
+                            }),
+                      });
+                    } catch (e) {
+                      onError((e as Error).message);
+                    }
+                  }}
+                />
+                <NumberField
+                  label="Длительность выпуска, с"
+                  value={
+                    isStory
+                      ? story.target_duration_seconds || 720
+                      : production.target_duration_seconds || 60
+                  }
+                  min={1}
+                  max={7200}
+                  onChange={(v) =>
+                    prod({
+                      target_duration_seconds: v,
+                      ...(isStory
+                        ? { story: { ...story, target_duration_seconds: v } }
+                        : {}),
+                    })
+                  }
+                />
+                {isStory && (
+                  <>
+                    <NumberField
+                      label="Количество сцен / изображений"
+                      value={story.generation_count || 20}
+                      min={1}
+                      max={200}
+                      onChange={(v) => storyChange({ generation_count: v })}
+                    />
+                    <Select
+                      label="Персонажи"
+                      value={story.character_mode || "auto"}
+                      options={characters}
+                      onChange={(v) => storyChange({ character_mode: v })}
+                    />
+                    <Field label="Необязательные правила персонажей">
+                      <textarea
+                        rows={3}
+                        value={story.characters || ""}
+                        onChange={(e) =>
+                          storyChange({ characters: e.target.value })
+                        }
+                      />
+                    </Field>
+                    <p className="notice">
+                      Story и Faceless создают новые сцены из курса канала.
+                      Исходники для каждого выпуска не обязательны.
+                    </p>
+                  </>
+                )}
+                <Field label="Мастер-промпт канала">
+                  <textarea
+                    rows={5}
+                    value={production.master_prompt || ""}
+                    onChange={(e) => prod({ master_prompt: e.target.value })}
+                  />
+                </Field>
+              </section>
+              <section className="channel-card">
+                <h3>Качество и медиапул</h3>
+                {isStory ? (
+                  <OutputSettings config={story} change={storyChange} story />
+                ) : (
+                  <>
+                    <Select
+                      label="Разрешение канала"
+                      value={production.resolution || "1080p"}
+                      options={["480p", "720p", "1080p", "1440p", "2160p"]}
+                      onChange={(v) =>
+                        prod({
+                          resolution: v,
+                          project_config: {
+                            ...project,
+                            resolution: parseInt(v),
+                          },
+                        })
+                      }
+                    />
+                    <Select
+                      label="Кадр канала"
+                      value={production.aspect_ratio || "horizontal"}
+                      options={[
+                        ["horizontal", "16:9"],
+                        ["vertical", "9:16"],
+                        ["square", "1:1"],
+                      ]}
+                      onChange={(v) => prod({ aspect_ratio: v })}
+                    />
+                    <div className="asset-choice-list">
+                      {assets
+                        .filter((a) => ["video", "image"].includes(a.category))
+                        .map((a) => (
+                          <Toggle
+                            key={a.id}
+                            label={a.name}
+                            value={(production.source_asset_ids || []).includes(
+                              a.id,
+                            )}
+                            onChange={(v) =>
+                              prod({
+                                source_asset_ids: v
+                                  ? [
+                                      ...(production.source_asset_ids || []),
+                                      a.id,
+                                    ]
+                                  : production.source_asset_ids.filter(
+                                      (id: string) => id !== a.id,
+                                    ),
+                              })
+                            }
+                          />
+                        ))}
+                    </div>
+                    <Toggle
+                      label="Права на материалы подтверждены"
+                      value={production.rights_confirmed || false}
+                      onChange={(v) => prod({ rights_confirmed: v })}
+                    />
+                    <Select
+                      label="Повторное использование медиапула"
+                      value={channel.media_reuse_policy || "unused_intervals"}
+                      options={[
+                        [
+                          "unused_intervals",
+                          "Только неиспользованные интервалы",
+                        ],
+                        [
+                          "allow_reviewed_reuse",
+                          "Разрешённое повторное использование",
+                        ],
+                      ]}
+                      onChange={(v) => patch({ media_reuse_policy: v })}
+                    />
+                    <p className="microcopy">
+                      При исчерпании медиапула канал ожидает материалы. Другие
+                      каналы продолжают работу.
+                    </p>
+                  </>
+                )}
+                {["edits", "autocut"].includes(production.format) &&
+                  project.mode && (
+                    <FilmControls
+                      mode={production.format}
+                      config={project}
+                      onChange={projectChange}
+                    />
+                  )}
+              </section>
+            </div>
+          )}
+          {section === "style" && (
+            <div className="channel-two-columns">
+              <section className="channel-card">
+                <h3>Язык, голос и визуальный стиль</h3>
+                <LanguageVoice
+                  config={{ ...story, language: channel.language }}
+                  onChange={(p) =>
+                    patch({
+                      ...(p.language ? { language: p.language } : {}),
+                      production: { ...production, story: { ...story, ...p } },
+                    })
+                  }
+                />
+                <Field label="Фиксированный визуальный стиль">
+                  <textarea
+                    rows={5}
+                    value={story.visual_style || ""}
+                    onChange={(e) =>
+                      storyChange({ visual_style: e.target.value })
+                    }
+                  />
+                </Field>
+                <Select
+                  label="Изображения канала"
+                  value={story.image_provider || "demo"}
+                  options={[
+                    ["demo", "Процедурный образец"],
+                    ["fal", "fal.ai · изображения"],
+                    ["assets", "Собственные изображения"],
+                  ]}
+                  onChange={(v) =>
+                    storyChange({
+                      image_provider: v,
+                      paid_generation_approved: false,
+                    })
+                  }
+                />
+                <Field label="Модель изображений">
+                  <input
+                    value={story.image_model || ""}
+                    onChange={(e) =>
+                      storyChange({ image_model: e.target.value })
+                    }
+                  />
+                </Field>
+                <Select
+                  label="Исполнитель анимации"
+                  value={story.animation_provider || "demo"}
+                  options={[
+                    ["demo", "Процедурное демо"],
+                    ["local", "Локальная LTX · CUDA / CPU"],
+                    ["camera", "Движение камеры · без I2V"],
+                    ["fal", "fal.ai · I2V"],
+                  ]}
+                  onChange={(v) =>
+                    storyChange({
+                      animation_provider: v,
+                      animation_resolution: "480p",
+                      paid_generation_approved: false,
+                    })
+                  }
+                />
+                <Select
+                  label="Нативная анимация"
+                  value={story.animation_resolution || "480p"}
+                  options={
+                    story.animation_provider === "local"
+                      ? [
+                          ["160p", "160p · CPU-проба"],
+                          ["480p", "480p · нативно"],
+                        ]
+                      : ["480p", "720p"]
+                  }
+                  onChange={(v) =>
+                    storyChange({
+                      animation_resolution: v,
+                      ...(story.animation_provider === "fal"
+                        ? {
+                            animation_model: `fal-ai/longcat-video/distilled/image-to-video/${v}`,
+                          }
+                        : {}),
+                    })
+                  }
+                />
+                {story.animation_provider === "local" && (
+                  <>
+                    <Select
+                      label="Устройство LTX"
+                      value={story.local_device || "auto"}
+                      options={[
+                        ["auto", "Автовыбор"],
+                        ["cuda", "NVIDIA CUDA"],
+                        ["cpu", "CPU · экспериментально"],
+                      ]}
+                      onChange={(v) => storyChange({ local_device: v })}
+                    />
+                    <Field label="Python среды LTX">
+                      <input
+                        value={story.local_python || ""}
+                        onChange={(e) =>
+                          storyChange({ local_python: e.target.value })
+                        }
+                      />
+                    </Field>
+                    <Field label="Каталог весов LTX">
+                      <input
+                        value={story.local_model_dir || ""}
+                        onChange={(e) =>
+                          storyChange({ local_model_dir: e.target.value })
+                        }
+                      />
+                    </Field>
+                    <p className="microcopy">
+                      CPU работает значительно медленнее. 160p — низкое
+                      разрешение пробы; экспорт 1080p / 4K масштабирует готовые
+                      кадры.
+                    </p>
+                  </>
+                )}
+                <Select
+                  label="Режим анимации"
+                  value={story.animation_mode || "loop"}
+                  options={[
+                    ["loop", "Экономные петли"],
+                    ["continuous", "Новые клипы на всю длительность"],
+                  ]}
+                  onChange={(v) => storyChange({ animation_mode: v })}
+                />
+                <p className="microcopy">
+                  Нативное разрешение генерации и выбранный финальный экспорт до
+                  4K — отдельные параметры.
+                </p>
+              </section>
+              <section className="channel-card">
+                <h3>Хук и субтитры канала</h3>
+                <SubtitleGallery
+                  value={
+                    isStory
+                      ? story.subtitle_style || {}
+                      : project.subtitles || {}
+                  }
+                  onChange={(v) =>
+                    isStory
+                      ? storyChange({ subtitle_style: v })
+                      : projectChange({ subtitles: v })
+                  }
+                  format={
+                    isStory
+                      ? story.orientation === "portrait"
+                        ? "9:16"
+                        : story.orientation === "square"
+                          ? "1:1"
+                          : "16:9"
+                      : project.format
+                  }
+                />
+                <HookControls
+                  config={isStory ? story : project}
+                  mode={isStory ? "story" : production.format}
+                  onChange={(v) =>
+                    isStory
+                      ? storyChange({ hook: v })
+                      : projectChange({ hook: v })
+                  }
+                />
+                <Field label="Название / водяной знак">
+                  <input
+                    value={channel.branding?.channel_name || ""}
+                    onChange={(e) =>
+                      patch({
+                        branding: {
+                          ...channel.branding,
+                          channel_name: e.target.value,
+                        },
+                        production: {
+                          ...production,
+                          story: {
+                            ...story,
+                            branding: {
+                              ...story.branding,
+                              channel_name: e.target.value,
+                            },
+                          },
+                        },
+                      })
+                    }
+                  />
+                </Field>
+                <Toggle
+                  label="Оформление в кадре"
+                  value={channel.branding?.enabled || false}
+                  onChange={(v) =>
+                    patch({
+                      branding: { ...channel.branding, enabled: v },
+                      production: {
+                        ...production,
+                        story: {
+                          ...story,
+                          branding: { ...story.branding, enabled: v },
+                        },
+                      },
+                    })
+                  }
+                />
+                <p className="microcopy">
+                  Настройки этого канала независимы. Изменение оформления не
+                  должно заново генерировать неизменные сцены или голос.
+                </p>
+              </section>
+            </div>
+          )}
+          {section === "publishing" && (
+            <div className="channel-two-columns">
+              <section className="channel-card">
+                <h3>Подключить существующий канал</h3>
+                <Select
+                  label="Подключённый YouTube-канал"
+                  value={channel.youtube_channel_id || ""}
+                  options={[
+                    ["", "Ещё не подключён"],
+                    ...accounts.map(
+                      (a) =>
+                        [
+                          a.youtube_channel_id,
+                          `${a.name} · ${a.youtube_channel_id}`,
+                        ] as [string, string],
+                    ),
+                  ]}
+                  onChange={(v) => patch({ youtube_channel_id: v })}
+                />
+                <button
+                  className="button subtle"
+                  disabled={busy}
+                  onClick={() =>
+                    action(async () => {
+                      setOauth(
+                        await post("/youtube/connect", {
+                          name: channel.name,
+                          youtube_channel_id:
+                            channel.youtube_channel_id || undefined,
+                        }),
+                      );
+                    })
+                  }
+                >
+                  Подключить через Google OAuth
+                </button>
+                {oauth?.authorize_url && (
+                  <a
+                    className="button primary"
+                    href={oauth.authorize_url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Открыть официальный вход
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
+                {oauth && (
+                  <p>
+                    {oauth.status === "connected"
+                      ? "Доступ подтверждён. Выберите точный channelId выше."
+                      : oauth.status}
+                  </p>
+                )}
+                <p className="microcopy">
+                  Google-аккаунт и YouTube-канал — разные сущности. Действующее
+                  оформление сохраняется при подключении.
+                </p>
+                <Toggle
+                  label="Автоматическая публикация этого канала"
+                  value={channel.publishing?.enabled || false}
+                  onChange={(v) =>
+                    patch({
+                      publishing: {
+                        ...c.publishing,
+                        ...channel.publishing,
+                        enabled: v,
+                      },
+                    })
+                  }
+                />
+                <Toggle
+                  label="Контент для детей"
+                  value={channel.publishing?.made_for_kids || false}
+                  onChange={(v) =>
+                    patch({
+                      publishing: {
+                        ...c.publishing,
+                        ...channel.publishing,
+                        made_for_kids: v,
+                      },
+                    })
+                  }
+                />
+                <Toggle
+                  label="Синтетический контент"
+                  value={channel.publishing?.contains_synthetic_media ?? true}
+                  onChange={(v) =>
+                    patch({
+                      publishing: {
+                        ...c.publishing,
+                        ...channel.publishing,
+                        contains_synthetic_media: v,
+                      },
+                    })
+                  }
+                />
+              </section>
+              <div>
+                <ThumbnailGallery
+                  value={story.thumbnail_style || {}}
+                  onChange={(v) => storyChange({ thumbnail_style: v })}
+                  script={story.script_text || ""}
+                  assets={assets}
+                />
+                <ChannelOnboarding
+                  key={selectedId}
+                  channel={channel}
+                  onChange={patch}
+                />
+                <NetworkPanel
+                  key={selectedId}
+                  channel={channel}
+                  onChange={patch}
+                />
+              </div>
+            </div>
+          )}
+          {section === "budget" && (
+            <div className="channel-two-columns">
+              <section className="channel-card">
+                <h3>API и пределы расходов</h3>
+                <button className="button subtle" onClick={openSettings}>
+                  Подключения и ключи
+                </button>
+                <NumberField
+                  label="Цель на выпуск, USD"
+                  value={channel.budget?.target_per_video_usd ?? 1.5}
+                  min={0}
+                  step={0.1}
+                  onChange={(v) => budgetChange({ target_per_video_usd: v })}
+                />
+                <NumberField
+                  label="Жёсткий лимит на выпуск, USD"
+                  value={channel.budget?.hard_per_video_usd ?? 2}
+                  min={0}
+                  step={0.1}
+                  onChange={(v) => budgetChange({ hard_per_video_usd: v })}
+                />
+                <NumberField
+                  label="Мой бюджет на канал в месяц, USD"
+                  value={channel.budget?.monthly_limit_usd ?? 60}
+                  min={0}
+                  step={1}
+                  onChange={(v) => budgetChange({ monthly_limit_usd: v })}
+                />
+                <NumberField
+                  label="Лимит канала в сутки, USD"
+                  value={channel.budget?.daily_limit_usd ?? 20}
+                  min={0}
+                  step={1}
+                  onChange={(v) => budgetChange({ daily_limit_usd: v })}
+                />
+                <NumberField
+                  label="Допустимое отклонение, %"
+                  value={channel.budget?.allowed_variance_pct ?? 15}
+                  min={0}
+                  max={100}
+                  onChange={(v) => budgetChange({ allowed_variance_pct: v })}
+                />
+                <Select
+                  label="Если смета выросла"
+                  value={channel.budget?.economy_policy || "pause"}
+                  options={[
+                    ["pause", "Приостановить платные операции"],
+                    [
+                      "approved_fallbacks",
+                      "Только заранее разрешённые альтернативы",
+                    ],
+                  ]}
+                  onChange={(v) => budgetChange({ economy_policy: v })}
+                />
+                <details>
+                  <summary>Каталог сервисов и тарифы</summary>
+                  <ProviderCatalog />
+                </details>
+                <p className="microcopy">
+                  Ключ даёт доступ к сервису. Оплачиваются реальные операции;
+                  локальное время и электричество учитываются отдельно.
+                </p>
+              </section>
+              <section className="channel-card">
+                <h3>Смета профиля</h3>
+                <MonthlyBudget
+                  channel={channel}
+                  workspaceLimit={c.budget?.monthly_limit_usd || 20}
+                  onApply={patch}
+                />
+                <button
+                  className="button subtle"
+                  disabled={busy}
+                  onClick={() =>
+                    action(async () =>
+                      setWorkingForecast(
+                        await api(`/autotube/channels/${selectedId}/budget`),
+                      ),
+                    )
+                  }
+                >
+                  Проверить смету рабочего расписания
+                </button>
+                {workingForecast && (
+                  <div className="notice">
+                    <h4>Текущий прогноз по расписанию</h4>
+                    <p>
+                      {workingForecast.baseline?.monthly_usd == null
+                        ? "Тарифы неизвестны"
+                        : `$${Number(workingForecast.baseline.monthly_usd).toFixed(2)} API / месяц`}{" "}
+                      · {workingForecast.forecast?.total?.new_productions} новых
+                      выпусков
+                    </p>
+                    <button
+                      className="button primary"
+                      disabled={busy || !workingForecast.baseline?.prices_known}
+                      onClick={() =>
+                        action(async () => {
+                          const baseline = await post(
+                            `/autotube/channels/${selectedId}/budget/accept`,
+                            {
+                              forecast_hash: workingForecast.forecast_hash,
+                              month: workingForecast.baseline.month,
+                            },
+                          );
+                          budgetChange({ baseline });
+                        }, false)
+                      }
+                    >
+                      Принять исходную смету курса
+                    </button>
+                  </div>
+                )}
+                <button
+                  className="button primary"
+                  disabled={busy || !isStory}
+                  onClick={() =>
+                    action(
+                      async () =>
+                        setEstimate(await post("/story/estimate", story)),
+                      false,
+                    )
+                  }
+                >
+                  Рассчитать выпуск
+                </button>
+                {estimate && (
+                  <>
+                    <strong className="cost-number">
+                      {estimate.total == null
+                        ? "Цена неизвестна"
+                        : `$${Number(estimate.total).toFixed(3)}`}
+                    </strong>
+                    <p>
+                      {estimate.within_budget
+                        ? "В пределах выбранного лимита"
+                        : "Лимит или подтверждение тарифов требует проверки"}
+                    </p>
+                    {(estimate.warnings || []).map((w: string, i: number) => (
+                      <p className="microcopy" key={i}>
+                        {w}
+                      </p>
+                    ))}
+                    <details>
+                      <summary>Статьи и допущения</summary>
+                      <pre className="json-readout">
+                        {JSON.stringify(estimate, null, 2)}
+                      </pre>
+                    </details>
+                  </>
+                )}
+                {channel.budget?.baseline && (
+                  <details>
+                    <summary>Принятая исходная смета</summary>
+                    <pre className="json-readout">
+                      {JSON.stringify(channel.budget.baseline, null, 2)}
+                    </pre>
+                  </details>
+                )}
+              </section>
+            </div>
+          )}
+          {section === "schedule" && (
+            <div className="channel-two-columns">
+              <section className="channel-card">
+                <h3>Планировщик этого канала</h3>
+                {channel.schedule_execution && (
+                  <p className="notice">
+                    Применён расчёт{" "}
+                    {channel.schedule_execution.scenario_month || ""}: с{" "}
+                    {channel.schedule_execution.start_date || "начала месяца"}{" "}
+                    по {channel.schedule_execution.stop_date || "конец месяца"}.
+                    Готовых выпусков:{" "}
+                    {channel.schedule_execution.ready_episode_ids?.length || 0}.
+                    Тестов без публикации:{" "}
+                    {channel.schedule_execution.test_videos || 0}.
+                  </p>
+                )}
+
+                <Toggle
+                  label="Планировать новые выпуски канала"
+                  value={channel.scheduler_enabled || false}
+                  onChange={(v) => patch({ scheduler_enabled: v })}
+                />
+                <Toggle
+                  label="Включить в активную группу"
+                  value={activeIds.includes(selectedId)}
+                  onChange={(v) =>
+                    change({
+                      scheduler: {
+                        ...c.scheduler,
+                        active_channel_ids: v
+                          ? [...activeIds, selectedId]
+                          : activeIds.filter((id) => id !== selectedId),
+                      },
+                    })
+                  }
+                />
+                <p className="microcopy">
+                  Производство начнётся только для режима AutoTube, включённого
+                  расписания, активной группы и принятого курса.
+                </p>
+                <Field label="Часовой пояс канала">
+                  <input
+                    value={channel.timezone || c.timezone}
+                    onChange={(e) => patch({ timezone: e.target.value })}
+                  />
+                </Field>
+                {(channel.schedule || []).map((slot: Config, i: number) => (
+                  <div className="fields-row" key={i}>
+                    <Select
+                      label={`День выпуска ${i + 1}`}
+                      value={slot.weekday}
+                      options={["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map(
+                        (d, j) => [j, d],
+                      )}
+                      onChange={(v) =>
+                        patch({
+                          schedule: channel.schedule.map(
+                            (s: Config, j: number) =>
+                              i === j ? { ...s, weekday: +v } : s,
+                          ),
+                        })
+                      }
+                    />
+                    <Field label={`Время выпуска ${i + 1}`}>
+                      <input
+                        type="time"
+                        value={slot.time}
+                        onChange={(e) =>
+                          patch({
+                            schedule: channel.schedule.map(
+                              (s: Config, j: number) =>
+                                i === j ? { ...s, time: e.target.value } : s,
+                            ),
+                          })
+                        }
+                      />
+                    </Field>
+                    <button
+                      className="text-button"
+                      disabled={channel.schedule.length <= 1}
+                      onClick={() =>
+                        patch({
+                          schedule: channel.schedule.filter(
+                            (_: unknown, j: number) => j !== i,
+                          ),
+                        })
+                      }
+                    >
+                      Удалить
+                    </button>
+                  </div>
+                ))}
+                <button
+                  className="text-button"
+                  disabled={channel.schedule?.length >= 28}
+                  onClick={() =>
+                    patch({
+                      schedule: [
+                        ...channel.schedule,
+                        {
+                          weekday: (channel.schedule.at(-1)?.weekday + 1) % 7,
+                          time: "12:00",
+                          kind: "long",
+                        },
+                      ],
+                    })
+                  }
+                >
+                  + Время публикации
+                </button>
+                <button
+                  className="button primary"
+                  disabled={busy || channel.operating_mode !== "autotube"}
+                  onClick={() =>
+                    action(async () => {
+                      const r = await post<Config>(
+                        `/autotube/channels/${selectedId}/activate`,
+                      );
+                      if (r.config) change(r.config);
+                    })
+                  }
+                >
+                  Сохранить курс и включить AutoTube
+                </button>
+              </section>
+              <section className="channel-card">
+                <h3>Общая активная группа и ресурсы</h3>
+                <strong>
+                  {activeIds.length} из {channels.length} профилей выбрано
+                </strong>
+                <NumberField
+                  label="Лимит активной группы"
+                  value={c.scheduler.active_group_limit || 100}
+                  min={Math.max(1, activeIds.length)}
+                  max={100}
+                  onChange={(v) =>
+                    change({
+                      scheduler: { ...c.scheduler, active_group_limit: v },
+                    })
+                  }
+                />
+                {[
+                  ["max_concurrent_renders", "Рендеров одновременно", 16],
+                  ["max_local_model_jobs", "Локальных моделей одновременно", 8],
+                  ["max_provider_requests", "Запросов провайдерам", 32],
+                  ["max_uploads", "Загрузок YouTube", 10],
+                ].map(([key, title, max]) => (
+                  <NumberField
+                    key={String(key)}
+                    label={String(title)}
+                    value={c.scheduler[String(key)] || 1}
+                    min={1}
+                    max={Number(max)}
+                    onChange={(v) =>
+                      change({ scheduler: { ...c.scheduler, [key]: v } })
+                    }
+                  />
+                ))}
+                <div className="active-channel-selection">
+                  {channels.map((ch) => (
+                    <Toggle
+                      key={ch.id}
+                      label={ch.name}
+                      value={activeIds.includes(ch.id)}
+                      onChange={(v) =>
+                        change({
+                          scheduler: {
+                            ...c.scheduler,
+                            active_channel_ids: v
+                              ? [...activeIds, ch.id]
+                              : activeIds.filter((id) => id !== ch.id),
+                          },
+                        })
+                      }
+                    />
+                  ))}
+                </div>
+                <p className="microcopy">
+                  100 выбранных каналов не означают 100 одновременных рендеров.
+                  Число обработчиков, API-квоты и общий бюджет ограничиваются
+                  отдельно.
+                </p>
+              </section>
+            </div>
+          )}
+          {section === "history" && (
+            <div className="channel-two-columns">
+              <section className="channel-card">
+                <span className="badge sage">
+                  $0 API · НЕТ ВНЕШНИХ AI-ЗАПРОСОВ
+                </span>
+                <h3>Бесплатная демонстрация</h3>
+                <p>
+                  Короткий процедурный Story с локальным голосом. Проверяет
+                  сборку MP4; отличается от производства по вашему профилю.
+                </p>
+                <button
+                  className="button subtle"
+                  disabled={busy}
+                  onClick={() =>
+                    action(
+                      async () => onJob(await post<Job>("/autotube/demo")),
+                      false,
+                    )
+                  }
+                >
+                  Создать бесплатную демонстрацию
+                </button>
+                <hr />
+                <h3>Тестовый выпуск этого канала — без публикации</h3>
+                <Toggle
+                  label="Короткий предварительный образец"
+                  value={testPreview}
+                  onChange={setTestPreview}
+                />
+                <p className="microcopy">
+                  {testPreview
+                    ? "Проверка на сокращённой длительности. Выбранный рабочий профиль канала сохранится."
+                    : "Полная выбранная длительность и параметры канала."}{" "}
+                  Выбранные API могут быть платными. Тест имеет отдельную
+                  запрещающую публикацию политику.
+                </p>
+                <button
+                  className="button subtle"
+                  disabled={busy}
+                  onClick={() =>
+                    action(async () =>
+                      setTestEstimate(
+                        await api(
+                          `/autotube/channels/${selectedId}/test-estimate`,
+                        ),
+                      ),
+                    )
+                  }
+                >
+                  Рассчитать тест
+                </button>
+                {testEstimate && (
+                  <p className="notice">
+                    Смета теста: $
+                    {Number(testEstimate.estimated_usd).toFixed(3)} API ·{" "}
+                    {testEstimate.within_budget
+                      ? "в лимите"
+                      : "лимит не проходит"}
+                    . Публикация запрещена.
+                  </p>
+                )}
+                {testEstimate?.requires_paid_approval && (
+                  <Toggle
+                    label={`Разрешаю тест по профилю в пределах $${channel.budget?.hard_per_video_usd ?? 2}`}
+                    value={testApproved}
+                    onChange={setTestApproved}
+                  />
+                )}
+                <button
+                  className="button primary"
+                  disabled={
+                    busy ||
+                    !testEstimate ||
+                    !testEstimate.within_budget ||
+                    (testEstimate.requires_paid_approval && !testApproved)
+                  }
+                  onClick={() =>
+                    action(async () =>
+                      onJob(
+                        await post<Job>(
+                          `/autotube/channels/${selectedId}/test`,
+                          {
+                            preview: testPreview,
+                            approved_cost_usd: testApproved
+                              ? (channel.budget?.hard_per_video_usd ?? 2)
+                              : 0,
+                          },
+                        ),
+                      ),
+                    )
+                  }
+                >
+                  <Play size={15} />
+                  Создать тестовый выпуск
+                </button>
+              </section>
+              <section className="channel-card">
+                <h3>История именно этого канала</h3>
+                {!currentEpisodes.length && <p>Выпусков пока нет.</p>}
+                {currentEpisodes.map((e) => (
+                  <article className="episode" key={e.id}>
+                    <span className="badge">
+                      {statuses[e.state] || e.state}
+                    </span>
+                    <h4>{e.topic}</h4>
+                    {e.error && <p className="error-text">{e.error}</p>}
+                    {e.video_url && (
+                      <VideoPreview
+                        src={e.video_url}
+                        label={e.topic || "Выпуск канала"}
+                      />
+                    )}
+                    {e.video_url && (
+                      <a className="text-button" href={e.video_url} download>
+                        Скачать MP4
+                      </a>
+                    )}
+                    <small>
+                      {e.publish_policy === "never"
+                        ? "Тест · публикация запрещена"
+                        : e.publish_policy}
+                    </small>
+                  </article>
+                ))}
+              </section>
+            </div>
+          )}
+        </fieldset>
+      </div>
+    </div>
+  );
+}
+
+function CourseSummary({ profile }: { profile: Config }) {
+  const summary = Object.entries(profile).filter(
+    ([, value]) => typeof value === "string" || typeof value === "number",
+  );
+  return (
+    <div className="course-summary">
+      {summary.map(([key, value]) => (
+        <div key={key}>
+          <span>
+            {(
+              {
+                niche: "Ниша",
+                topic: "Тематика",
+                audience: "Аудитория",
+                genre: "Жанр",
+                tone: "Подача",
+                visual_style: "Визуальный стиль",
+                language: "Язык",
+                character_policy: "Персонажи",
+              } as Record<string, string>
+            )[key] || key}
+          </span>
+          <p>{String(value)}</p>
+        </div>
+      ))}
+      <details>
+        <summary>Полный профиль и происхождение</summary>
+        <pre className="json-readout">{JSON.stringify(profile, null, 2)}</pre>
+      </details>
+    </div>
+  );
+}

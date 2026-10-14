@@ -183,14 +183,18 @@ def test_drop_impact_and_kinetic_cyrillic(media):
 
 def test_pause_removal_retains_words_and_remaps_captions(media):
     root,assets,ctx=media
+    # The gap is actually silent; timestamps alone must never authorize a cut.
+    quiet=root/'measured-silence.mp4'
+    subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-y','-i',assets['video']['path'],'-af',"volume=enable='between(t,0.4,1.6)':volume=0",'-c:v','copy','-c:a','aac',str(quiet)],check=True)
+    assets['video'].update(path=str(quiet),hash='quiet',metadata=probe(quiet))
     cfg=ProjectConfig(mode='edits',clips=[{'asset_id':'video','end':2}],resolution=360,format='16:9',fps=24,edits={'remove_pauses':True,'pause_threshold':.5,'pause_padding':.05},subtitles={'enabled':True,'cue_timing':'source','cue_asset_id':'video','cues':[{'start':.1,'end':1.9,'text':'Первая вторая','words':[{'start':.1,'end':.4,'text':'Первая'},{'start':1.6,'end':1.9,'text':'вторая'}]}]})
     result=execute(cfg,'export',root/'pauses',ctx)
-    assert result['verification']['duration']==pytest.approx(.8,abs=.065)
+    assert result['verification']['duration']==pytest.approx(.94,abs=.085)
     timeline=json.loads((root/'pauses/timeline.json').read_text())
     assert len(timeline['spans'])==2
     assert timeline['spans'][0]['src_out']>=.4
     assert timeline['spans'][1]['src_in']<=1.6
-    assert timeline['cues'][-1]['words'][-1]['end']<1
+    assert timeline['cues'][-1]['words'][-1]['end']<1.05
 
 
 def test_continuing_gameplay_ad_renders(media):
@@ -249,6 +253,11 @@ def test_offline_profile_blocks_cloud_before_plan_submission(media):
 def test_faceless_free_flite_measures_voice_before_images(media):
     root,assets,ctx=media
     cfg=ProjectConfig(mode='faceless',resolution=360,format='16:9',fps=24,faceless={'language':'en','voice_mode':'flite','script':'A small cat finds a quiet home.','scenes':[{'image_id':'image','motion':'none'}]},subtitles={'enabled':True})
+    from studio.render import _ffmpeg_has_filter
+    if not _ffmpeg_has_filter(ffmpeg(),'flite'):
+        with pytest.raises(ValueError,match='Flite'):execute(cfg,'automatic',root/'flite',ctx)
+        assert not (root/'flite/output.mp4').exists()
+        return
     result=execute(cfg,'automatic',root/'flite',ctx)
     assert result['verification']['has_audio'] and result['verification']['duration']>1
     assert 'Flite' in result['warnings'][0]

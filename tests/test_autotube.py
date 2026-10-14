@@ -93,6 +93,8 @@ def test_budget_caps_and_idempotent_reservation(tmp_path):
 def test_calendar_no_duplicates_and_stop_is_not_cancel(tmp_path,monkeypatch):
     service,jobs=fake_service(tmp_path)
     monkeypatch.setattr(service,'_payload',lambda episode:{'mode':'story','kind':'automatic','config':{}})
+    config=service.config();config.channels[0].operating_mode='autotube';config.channels[0].scheduler_enabled=True;config.scheduler.active_channel_ids=['main'];service.save_config(config.model_dump())
+    candidate=service.courses.propose('main')['candidate'];service.courses.approve('main',candidate['id'],candidate['version'])
     service.set_setting('running',True)
     when=datetime(2026,10,12,7,tzinfo=timezone.utc)
     service.tick(when); service.tick(when)
@@ -103,7 +105,10 @@ def test_calendar_no_duplicates_and_stop_is_not_cancel(tmp_path,monkeypatch):
     assert jobs['1']['status']=='queued'
     assert service.status()['state']=='stopping'
     assert not service.status()['running']
-    with pytest.raises(ValueError): service.save_config(service.config().model_dump())
+    before=service.episode(jobs['1']['episode_id']) if jobs['1'].get('episode_id') else None
+    # Changes affect future episodes; the active render is already snapshotted.
+    service.save_channel({'name':'Renamed while rendering'},'main')
+    assert jobs['1']['status']=='queued'
 
 
 def test_source_intervals_remain_reserved_after_failure(tmp_path):

@@ -56,3 +56,29 @@ def test_bridge_copies_actual_verified_video_and_preserves_native(tmp_path):
     assert (root/'native.mp4').read_bytes()==original==native.read_bytes()
     assert 'Кот' not in (root/'Felinema-import.jsx').read_text() # safely escaped Unicode
     assert result['media']['width']==160
+
+
+def test_automatic_template_jsx_escaped_data_and_preserves_open_project(tmp_path):
+    from studio.after_effects import build_template_jsx
+    import shutil
+    spec={'template':'C:\\Projects\\template-copy.aep','comp':'unsafe "; app.quit(); //\n\u2028','placeholder':'FELINEMA_EDIT',
+          'required_effects':['ADBE Gaussian Blur 2'],'minimum_version':'24.0'}
+    script=build_template_jsx(spec)
+    literal=script.split('var spec = ',1)[1].split(';\n',1)[0]
+    assert json.loads(literal)==spec
+    assert 'project.save(new File(spec.prepared))' in script
+    assert 'layer.replaceSource(footage, false)' in script
+    assert 'app.project.numItems > 0 || app.project.file' in script
+    assert 'app.project.close(' not in script
+    if shutil.which('node'):
+        path=tmp_path/'bridge.js';path.write_text(script)
+        subprocess.run(['node','--check',str(path)],check=True,capture_output=True)
+
+
+def test_automatic_preflight_rejects_linux_before_subprocess(tmp_path,monkeypatch):
+    from studio.after_effects import preflight_configured,render_configured
+    monkeypatch.setattr('studio.after_effects.platform.system',lambda:'Linux')
+    with pytest.raises(ValueError,match='Windows'):
+        preflight_configured({'engine':'after_effects'})
+    with pytest.raises(ValueError,match='Windows'):
+        render_configured({'engine':'after_effects'},tmp_path/'missing.mp4',{},tmp_path,None)

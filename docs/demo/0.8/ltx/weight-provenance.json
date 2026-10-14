@@ -1,0 +1,92 @@
+[
+  {
+    "file": "tokenizer/added_tokens.json",
+    "target": "tokenizer/added_tokens.json",
+    "source_repo": "Lightricks/LTX-Video-0.9.5",
+    "source_revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "source_bytes": 2593,
+    "source_sha256": "ea5a91a3234f66ea642c8e672d67f0f493759a9bee6910ae304ea9b9492118b5",
+    "converted_bytes": 2593,
+    "conversion": "floating tensors to bfloat16"
+  },
+  {
+    "file": "tokenizer/special_tokens_map.json",
+    "target": "tokenizer/special_tokens_map.json",
+    "source_repo": "Lightricks/LTX-Video-0.9.5",
+    "source_revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "source_bytes": 2543,
+    "source_sha256": "7a1985a994c41886db38c719d2a3d2f40606663cc19d7c5d6a85d349320e06d2",
+    "converted_bytes": 2543,
+    "conversion": "floating tensors to bfloat16"
+  },
+  {
+    "file": "tokenizer/spiece.model",
+    "target": "tokenizer/spiece.model",
+    "source_repo": "Lightricks/LTX-Video-0.9.5",
+    "source_revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "source_bytes": 791656,
+    "source_sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "converted_bytes": 791656,
+    "conversion": "floating tensors to bfloat16"
+  },
+  {
+    "file": "tokenizer/tokenizer_config.json",
+    "target": "tokenizer/tokenizer_config.json",
+    "source_repo": "Lightricks/LTX-Video-0.9.5",
+    "source_revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "source_bytes": 20648,
+    "source_sha256": "1b34a8ab54163b0702e2de51171caaf55c20d30168fb960c791175f397c2dd43",
+    "converted_bytes": 20648,
+    "conversion": "floating tensors to bfloat16"
+  },
+  {
+    "file": "transformer/config.json",
+    "target": "transformer/config.json",
+    "source_repo": "Lightricks/LTX-Video-0.9.5",
+    "source_revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "source_bytes": 500,
+    "source_sha256": "ce265f6df6494b12121082ce148b2c580f8840921614768fdc1fc921a29685a2",
+    "converted_bytes": 500,
+    "conversion": "floating tensors to bfloat16"
+  },
+  {
+    "file": "transformer/diffusion_pytorch_model.safetensors",
+    "target": "transformer/diffusion_pytorch_model.safetensors",
+    "source_repo": "Lightricks/LTX-Video-0.9.5",
+    "source_revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "source_bytes": 3846852608,
+    "source_sha256": "b4ccc1b4c4e85ba6881072ed3f26c8d94fe046fe99b2df7c462ce421abfe331f",
+    "converted_bytes": 3846852608,
+    "conversion": "floating tensors to bfloat16"
+  },
+  {
+    "file": "vae/config.json",
+    "target": "vae/config.json",
+    "source_repo": "Lightricks/LTX-Video-0.9.5",
+    "source_revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "source_bytes": 1251,
+    "source_sha256": "fdf9d40b5a5d0ca3b1379a6d3f1753fb8627dee4927bb98e5ebadd14e4a3e4cb",
+    "converted_bytes": 1251,
+    "conversion": "floating tensors to bfloat16"
+  },
+  {
+    "file": "vae/diffusion_pytorch_model.safetensors",
+    "target": "vae/diffusion_pytorch_model.safetensors",
+    "source_repo": "Lightricks/LTX-Video-0.9.5",
+    "source_revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "source_bytes": 2493855612,
+    "source_sha256": "7eb65b16cf8ddfd70ccb1c541384ae49ffd6639d754c6b713a11cb72d097233f",
+    "converted_bytes": 2493855612,
+    "conversion": "floating tensors to bfloat16"
+  },
+  {
+    "file": "t5xxl_fp8_e4m3fn.safetensors",
+    "target": "text_encoder/model.safetensors",
+    "source_repo": "comfyanonymous/flux_text_encoders",
+    "source_revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+    "source_bytes": 4893934904,
+    "source_sha256": "7d330da4816157540d6bb7838bf63a0f02f573fc48ca4d8de34bb0cbfd514f09",
+    "converted_bytes": 9787841272,
+    "conversion": "floating tensors to bfloat16; community T5 weights originally float8"
+  }
+]

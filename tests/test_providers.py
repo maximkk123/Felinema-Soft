@@ -253,7 +253,7 @@ def test_reviewed_tariff_unlocks_only_exact_model_and_changes_reserve(tmp_path,c
     result=set_model_tariff(tmp_path,'openai/gpt-4.1-mini',usd=.10,unit='reserved_call',
                            source='https://fal.ai/models/openrouter/router',checked_at=today,reviewed=True)
     assert result['pricing_verified'] and result['verification_basis']=='user_reviewed_official_source'
-    assert not pricing_model(tmp_path,'fal-ai/flux/schnell')['pricing_verified']
+    assert not pricing_model(tmp_path,'elevenlabs/eleven_multilingual_v2')['pricing_verified']
     calls=[]
     c=ProviderClient(tmp_path,'job',2,approved=True,transport=httpx.MockTransport(queue_handler({'output':'ok'},calls)),poll_interval=0)
     assert c.generate_text('reviewed')=='ok'

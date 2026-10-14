@@ -1,0 +1,43 @@
+{
+  "files": [
+    "avatar.png",
+    "banner.png",
+    "banner-safe-area.png"
+  ],
+  "avatar": {
+    "width": 800,
+    "height": 800
+  },
+  "banner": {
+    "width": 2560,
+    "height": 1440,
+    "safe_area": [
+      507,
+      509,
+      2053,
+      931
+    ]
+  },
+  "provider": "local_pillow",
+  "api_cost_usd": 0,
+  "youtube_changes_applied": false,
+  "platform_logo_used": false,
+  "config": {
+    "enabled": true,
+    "channel_name": "Истории у моря",
+    "template": "watermark",
+    "background_color": "#14241F",
+    "accent_color": "#E9AE94",
+    "text_color": "#F2F4EE",
+    "font": "DejaVu Sans",
+    "opacity": 0.7,
+    "position": "top_right",
+    "scale": 0.23,
+    "margin": 0.045,
+    "frame_width": 4,
+    "start": 0,
+    "end": null,
+    "show_play_symbol": true,
+    "tagline": ""
+  }
+}

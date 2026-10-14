@@ -143,6 +143,41 @@ def test_source_archive_contains_project_and_omits_local_private_files(tmp_path,
     assert any(name.endswith("/frontend/package-lock.json") for name in names)
     assert any(name.endswith("/desktop/app.py") for name in names)
     assert not any("node_modules" in name or "__pycache__" in name or name.endswith(".env") for name in names)
+    assert archive.with_name(archive.name + '.sha256').read_text().split()[0] == hashlib.sha256(archive.read_bytes()).hexdigest()
+
+
+def test_packaged_voice_requires_complete_data_and_license(tmp_path):
+    from desktop.runtime_payloads import espeak_payload
+    voice = tmp_path / 'espeak-ng.exe'
+    voice.write_bytes(b'executable fixture')
+    with pytest.raises(ValueError, match='phondata'):
+        espeak_payload(voice)
+    data = tmp_path / 'espeak-ng-data'
+    data.mkdir()
+    (data / 'phondata').write_bytes(b'voice data fixture')
+    with pytest.raises(ValueError, match='COPYING'):
+        espeak_payload(voice)
+    (tmp_path / 'COPYING-Felinema-eSpeak.txt').write_text('GPL fixture')
+    (tmp_path / 'libespeak-ng.dll').write_bytes(b'library fixture')
+    binaries, datas = espeak_payload(voice)
+    assert (str(voice), 'desktop/bin') in binaries
+    assert (str(tmp_path / 'libespeak-ng.dll'), 'desktop/bin') in binaries
+    assert (str(data), 'desktop/bin/espeak-ng-data') in datas
+
+
+def test_packaged_voice_environment_uses_bundled_data(monkeypatch, tmp_path):
+    voice = tmp_path / 'desktop/bin/espeak-ng.exe'
+    voice.parent.mkdir(parents=True)
+    voice.write_bytes(b'fixture')
+    monkeypatch.setattr(app, 'resource_root', lambda: tmp_path)
+    monkeypatch.delenv('FELINEMA_ESPEAK', raising=False)
+    monkeypatch.delenv('ESPEAK_DATA_PATH', raising=False)
+    # Restore all environment mutations through pytest's monkeypatch.
+    for name in ('FELINEMA_DATA', 'PYTHONUTF8', 'PYTHONIOENCODING', 'PATH', 'QT_API'):
+        monkeypatch.setenv(name, app.os.environ.get(name, ''))
+    app.configure_environment(tmp_path / 'data')
+    assert app.os.environ['FELINEMA_ESPEAK'] == str(voice)
+    assert app.os.environ['ESPEAK_DATA_PATH'] == str(voice.parent)
 
 
 def test_windowed_engine_initializes_streams_before_uvicorn(tmp_path, monkeypatch):

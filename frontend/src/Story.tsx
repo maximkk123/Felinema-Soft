@@ -18,6 +18,10 @@ import {
   Toggle,
 } from "./StudioTools";
 import { VideoPreview } from "./VideoPreview";
+import { SubtitleGallery } from "./SubtitleGallery";
+import { HookControls } from "./HookControls";
+import { LanguageVoice } from "./LanguageVoice";
+import { ThumbnailGallery } from "./ThumbnailGallery";
 export interface StoryProps {
   config: Config;
   onChange: (patch: Config) => void;
@@ -26,6 +30,7 @@ export interface StoryProps {
   job?: Job;
   assets: Asset[];
   nested?: boolean;
+  onRun?: () => void;
 }
 export function Story({
   config: c,
@@ -35,6 +40,7 @@ export function Story({
   job,
   assets,
   nested = false,
+  onRun,
 }: StoryProps) {
   const [catalog, setCatalog] = useState<Config[]>([]);
   useEffect(() => {
@@ -86,6 +92,10 @@ export function Story({
     };
   }, [c]);
   const run = async () => {
+    if (onRun) {
+      onRun();
+      return;
+    }
     setBusy(true);
     try {
       const job = await post<Job>(
@@ -117,11 +127,14 @@ export function Story({
   const seconds = Math.round(words / 2.4);
   const isDemo = c.animation_provider === "demo";
   const isFree =
-    isDemo &&
+    c.animation_provider !== "fal" &&
     c.image_provider !== "fal" &&
     c.tts_provider === "local" &&
-    c.input_mode === "script" &&
-    !c.adapt_script;
+    ((c.input_mode === "script" && !c.adapt_script) ||
+      ["local_rules", "local_model"].includes(c.text_provider)) &&
+    !(c.hook?.mode !== "off" && ["api", "hybrid"].includes(c.hook?.executor)) &&
+    c.hook?.voice_provider !== "api" &&
+    c.thumbnail_style?.source !== "generate";
   const aspect = (
     { landscape: "16:9", portrait: "9:16", square: "1:1" } as Record<
       string,
@@ -210,6 +223,48 @@ export function Story({
                 />
               </Field>
             )}
+            {(c.input_mode === "idea" || c.adapt_script) && (
+              <>
+                <Select
+                  label="Исполнитель сценария"
+                  value={c.text_provider || "auto"}
+                  options={[
+                    ["auto", "Автовыбор исполнителя"],
+                    ["local_rules", "Готовый сценарий · без генерации идей"],
+                    ["local_model", "Установленная локальная модель"],
+                    ["fal", "fal.ai · LLM API"],
+                  ]}
+                  onChange={(v) =>
+                    change({
+                      text_provider: v,
+                      paid_generation_approved: false,
+                    })
+                  }
+                />
+                {c.text_provider === "local_model" && (
+                  <>
+                    <Field label="Адрес локальной LLM">
+                      <input
+                        value={
+                          c.local_text_endpoint || "http://127.0.0.1:11434/v1"
+                        }
+                        onChange={(e) =>
+                          change({ local_text_endpoint: e.target.value })
+                        }
+                      />
+                    </Field>
+                    <Field label="Модель сценария">
+                      <input
+                        value={c.local_text_model || ""}
+                        onChange={(e) =>
+                          change({ local_text_model: e.target.value })
+                        }
+                      />
+                    </Field>
+                  </>
+                )}
+              </>
+            )}
             <Toggle
               label="Подогнать текст под длительность"
               value={c.adapt_script}
@@ -221,7 +276,7 @@ export function Story({
                 label="Целевая длительность, сек."
                 value={c.target_duration_seconds}
                 min={1}
-                max={14400}
+                max={7200}
                 onChange={(v) => change({ target_duration_seconds: v })}
               />
               <Select
@@ -242,6 +297,17 @@ export function Story({
                 placeholder="Кинематографичная анимация, мягкий свет…"
               />
             </Field>
+            <Select
+              label="Персонажи"
+              value={c.character_mode || "auto"}
+              options={[
+                ["auto", "Автоматически по сюжету"],
+                ["new_per_story", "Новые персонажи"],
+                ["recurring", "Повторяющиеся персонажи / серия"],
+                ["none", "Без персонажей"],
+              ]}
+              onChange={(v) => change({ character_mode: v })}
+            />
             <Field label="Персонажи и постоянные детали">
               <textarea
                 rows={3}
@@ -292,7 +358,7 @@ export function Story({
                 <Film size={17} />
                 <strong>
                   {c.animation_mode === "loop"
-                    ? `${Math.round(c.generation_count * c.clip_seconds)} с`
+                    ? `${Math.round((c.animation_provider === "camera" ? 0 : (c.animated_scene_count ?? c.generation_count)) * c.clip_seconds)} с`
                     : "По озвучке"}
                 </strong>
                 <span>
@@ -364,28 +430,39 @@ export function Story({
                   ["demo", "Локальное процедурное демо"],
                   ["fal", "fal.ai · AI image-to-video"],
                   ["local", "LTX-Video · NVIDIA"],
+                  ["camera", "Локальное движение камеры · без I2V"],
                 ]}
                 onChange={(v) =>
                   change({
                     animation_provider: v,
-                    ...(v === "demo"
-                      ? {
-                          image_provider: "demo",
-                          tts_provider: "local",
-                          voice: c.language,
-                          paid_generation_approved: false,
-                        }
-                      : {
-                          image_provider: "fal",
-                          tts_provider: "fal",
-                          voice:
-                            c.language === "ru" ? "Dmitry (ru)" : "Craig (en)",
-                          animation_resolution: "480p",
-                          animation_model:
-                            v === "fal"
-                              ? "fal-ai/longcat-video/distilled/image-to-video/480p"
-                              : "Lightricks/LTX-Video-0.9.5",
-                        }),
+                    ...(v === "camera"
+                      ? { paid_generation_approved: false }
+                      : v === "local"
+                        ? {
+                            animation_model: "Lightricks/LTX-Video-0.9.5",
+                            animation_resolution: "480p",
+                            paid_generation_approved: false,
+                          }
+                        : v === "demo"
+                          ? {
+                              image_provider: "demo",
+                              tts_provider: "local",
+                              voice: c.language,
+                              paid_generation_approved: false,
+                            }
+                          : {
+                              image_provider: "fal",
+                              tts_provider: "fal",
+                              voice:
+                                c.language === "ru"
+                                  ? "Dmitry (ru)"
+                                  : "Craig (en)",
+                              animation_resolution: "480p",
+                              animation_model:
+                                v === "fal"
+                                  ? "fal-ai/longcat-video/distilled/image-to-video/480p"
+                                  : "Lightricks/LTX-Video-0.9.5",
+                            }),
                   })
                 }
               />
@@ -406,6 +483,18 @@ export function Story({
                   onChange={(v) => change({ clip_seconds: v })}
                 />
               </div>
+              <NumberField
+                label="Сцен с новым I2V-клипом"
+                value={
+                  c.animation_provider === "camera"
+                    ? 0
+                    : (c.animated_scene_count ?? c.generation_count)
+                }
+                min={0}
+                max={c.generation_count}
+                onChange={(v) => change({ animated_scene_count: v })}
+                hint="Остальные сцены используют локальное движение. Число изображений сохраняется."
+              />
               <Select
                 label="Покрытие озвучки"
                 value={c.animation_mode}
@@ -420,7 +509,10 @@ export function Story({
                 value={c.animation_resolution}
                 options={
                   c.animation_provider === "local"
-                    ? ["480p"]
+                    ? [
+                        ["160p", "160p · CPU-проба"],
+                        ["480p", "480p · нативно"],
+                      ]
                     : c.animation_provider === "fal"
                       ? ["480p", "720p"]
                       : ["480p", "720p", "1080p"]
@@ -443,6 +535,16 @@ export function Story({
               </p>
               {c.animation_provider === "local" && (
                 <>
+                  <Select
+                    label="Устройство локального LTX"
+                    value={c.local_device || "auto"}
+                    options={[
+                      ["auto", "Автоматически"],
+                      ["cuda", "NVIDIA CUDA"],
+                      ["cpu", "CPU · экспериментально, медленно"],
+                    ]}
+                    onChange={(v) => change({ local_device: v })}
+                  />
                   <Field label="Python локального LTX">
                     <input
                       value={c.local_python || ""}
@@ -458,8 +560,9 @@ export function Story({
                     />
                   </Field>
                   <p className="microcopy">
-                    Нужны установленные веса и совместимая NVIDIA. Проверка не
-                    скачивает модель.
+                    Нужны установленные совместимые веса. NVIDIA
+                    предпочтительна; CPU — экспериментальный медленный путь.
+                    Проверка не скачивает модель.
                   </p>
                 </>
               )}
@@ -556,50 +659,7 @@ export function Story({
                   ))}
             </Section>
             <Section title="Озвучка и субтитры" open={false}>
-              <Select
-                label="Язык"
-                value={c.language}
-                options={[
-                  ["ru", "Русский"],
-                  ["en", "English"],
-                ]}
-                onChange={(v) =>
-                  change({
-                    language: v,
-                    voice:
-                      c.tts_provider === "local"
-                        ? v
-                        : v === "ru"
-                          ? "Dmitry (ru)"
-                          : "Craig (en)",
-                  })
-                }
-              />
-              <Select
-                label="Озвучка"
-                value={c.tts_provider}
-                options={[
-                  ["local", "Локальный голос · бесплатно"],
-                  ["fal", "fal.ai · Inworld"],
-                ]}
-                onChange={(v) =>
-                  change({
-                    tts_provider: v,
-                    voice:
-                      v === "local"
-                        ? c.language
-                        : c.language === "ru"
-                          ? "Dmitry (ru)"
-                          : "Craig (en)",
-                  })
-                }
-              />
-              <Field label="Голос">
-                <input
-                  value={c.voice || ""}
-                  onChange={(e) => change({ voice: e.target.value })}
-                />
-              </Field>
+              <LanguageVoice config={c} onChange={change} />
               <Toggle
                 label="Субтитры из озвученного сценария"
                 value={c.subtitles}
@@ -612,18 +672,44 @@ export function Story({
                 value={c.subtitle_font_size}
                 onChange={(v) => change({ subtitle_font_size: v })}
               />
+              <SubtitleGallery
+                assets={assets}
+                value={
+                  c.subtitle_style || {
+                    size: c.subtitle_font_size,
+                    color: c.subtitle_color,
+                    position: c.subtitle_position,
+                  }
+                }
+                onChange={(v) => change({ subtitle_style: v })}
+                videoUrl={job?.result?.output_url}
+                format={aspect}
+              />
               <Toggle
                 label="Создать обложку из сцены"
                 value={c.thumbnail}
                 onChange={(v) => change({ thumbnail: v })}
               />
             </Section>
+            <Section title="Обложка" open={false}>
+              <ThumbnailGallery
+                value={c.thumbnail_style || {}}
+                onChange={(v) => change({ thumbnail_style: v })}
+                script={c.script_text || ""}
+                assets={assets}
+              />
+            </Section>
+            <HookControls
+              config={c}
+              mode="story"
+              onChange={(v) => change({ hook: v })}
+            />
             <Section title="Бюджет выпуска">
               <NumberField
                 label="Лимит API, USD"
                 value={c.max_video_budget_usd}
                 min={0}
-                max={1000}
+                max={2}
                 step={0.1}
                 onChange={(v) => change({ max_video_budget_usd: v })}
               />

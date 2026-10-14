@@ -1,0 +1,30 @@
+{
+  "type": "video",
+  "duration": 0.375,
+  "width": 256,
+  "height": 160,
+  "has_audio": false,
+  "video_codec": "h264",
+  "audio_codec": null,
+  "fps": "24/1",
+  "color_transfer": null,
+  "color_primaries": null,
+  "color_space": null,
+  "sample_rate": 0,
+  "bytes": 3862,
+  "video_start_time": 0.0,
+  "video_duration": 0.375,
+  "audio_start_time": null,
+  "audio_duration": null,
+  "decoded": true,
+  "verified": true,
+  "signal_checks": {
+    "black_intervals": [],
+    "audio_rms_db": null,
+    "audio_silent": false,
+    "av_start_delta_seconds": null,
+    "av_end_delta_seconds": null,
+    "warnings": [],
+    "semantic_lip_sync_verified": false
+  }
+}

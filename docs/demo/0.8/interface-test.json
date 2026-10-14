@@ -1,0 +1,68 @@
+{
+  "version": "0.8.0",
+  "recording": "interface-test.mp4",
+  "recording_audio": false,
+  "contexts_reset_between_tests": true,
+  "bytes": 2567916,
+  "tests": [
+    {
+      "name": "six workspaces retain edits, 4K settings, bounded viewport and keyboard dialogs",
+      "status": "passed"
+    },
+    {
+      "name": "project save, reopen and reversible trash preserve source-independent settings",
+      "status": "passed"
+    },
+    {
+      "name": "Unicode media import keeps valid file beside corrupt one; actual export and player seek work",
+      "status": "passed"
+    },
+    {
+      "name": "Story free demo produces real narrated MP4 and keeps output quality independent",
+      "status": "passed"
+    },
+    {
+      "name": "AutoTube free demo creates a real episode with working video endpoint",
+      "status": "passed"
+    },
+    {
+      "name": "cloud selectors serialize matching models without paid calls; local publishing metadata and model diagnostics work",
+      "status": "passed"
+    },
+    {
+      "name": "Edits and AutoCut retain batch, semantic, hook and renderer settings independently",
+      "status": "passed"
+    },
+    {
+      "name": "subtitle gallery renders real previews, persists favorites and custom styles; free hooks enter actual Story export",
+      "status": "passed"
+    },
+    {
+      "name": "100 channel profiles stay isolated, course approval is versioned, calendar budget and profile test work without publication",
+      "status": "passed"
+    },
+    {
+      "name": "local voice sample and customized thumbnail are real assets",
+      "status": "passed"
+    }
+  ],
+  "paid_requests": 0,
+  "video_verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1366,
+        "height": 768,
+        "pix_fmt": "yuv420p",
+        "color_range": "tv"
+      }
+    ],
+    "format": {
+      "duration": "134.640000",
+      "size": "2567916"
+    }
+  },
+  "faststart": true
+}

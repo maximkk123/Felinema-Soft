@@ -63,9 +63,9 @@ def file_hash(path: Path) -> str:
 
 
 class YouTubePublisher:
-    def __init__(self, *, secrets_store=None, transport=None):
+    def __init__(self, *, secrets_store=None, transport=None, client=None):
         self.secrets=secrets_store or SecureStore()
-        self.client=httpx.Client(transport=transport,timeout=60,follow_redirects=False)
+        self.client=client or httpx.Client(transport=transport,timeout=60,follow_redirects=False,trust_env=False)
         self.pending: dict[str,dict]={}
 
     def save_oauth_client(self,channel:str,client_json:dict):
@@ -79,7 +79,7 @@ class YouTubePublisher:
         self.secrets.set('client:'+channel, {key:installed[key] for key in ('client_id','client_secret','auth_uri','token_uri')})
         if old and old.get('client_id')!=installed['client_id']: self.secrets.delete('token:'+channel)
 
-    def begin_connect(self,channel:str,youtube_channel_id:str,redirect_uri:str,*,allow_any_channel=False)->dict:
+    def begin_connect(self,channel:str,youtube_channel_id:str,redirect_uri:str,*,allow_any_channel=False,manage_channel=False)->dict:
         client=self.secrets.get('client:'+channel)
         if not client: raise PublicationBlocked('Upload Google Desktop OAuth JSON first')
         if not youtube_channel_id and not allow_any_channel: raise PublicationBlocked('Set the UC channel ID before connecting')
@@ -88,9 +88,10 @@ class YouTubePublisher:
             raise PublicationBlocked('OAuth callback must be a loopback URL')
         state=secrets.token_urlsafe(32); verifier=secrets.token_urlsafe(64)
         challenge=base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip('=')
-        self.pending[state]={'channel':channel,'youtube_channel_id':youtube_channel_id,'redirect_uri':redirect_uri,'verifier':verifier,'created':time.monotonic(),'allow_any_channel':allow_any_channel}
+        self.pending[state]={'channel':channel,'youtube_channel_id':youtube_channel_id,'redirect_uri':redirect_uri,'verifier':verifier,'created':time.monotonic(),'allow_any_channel':allow_any_channel,'previous_token':self.secrets.get('token:'+channel)}
         query={'client_id':client['client_id'],'redirect_uri':redirect_uri,'response_type':'code','scope':'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly','access_type':'offline','prompt':'consent','state':state,'code_challenge':challenge,'code_challenge_method':'S256'}
-        return {'authorize_url':AUTH_URL+'?'+urlencode(query),'expires_in':600}
+        if manage_channel:query['scope']+=' https://www.googleapis.com/auth/youtube'
+        return {'authorize_url':AUTH_URL+'?'+urlencode(query),'expires_in':600,'browser_network':'External browser uses its own network configuration; configure it separately if a publishing proxy is required.'}
 
     def finish_connect(self,state:str,code:str)->dict:
         pending=self.pending.pop(state,None)
@@ -111,8 +112,10 @@ class YouTubePublisher:
         self.secrets.set('token:'+pending['channel'],token)
         return {'connected':True,'channel_id':pending['channel'],'youtube_channel_id':pending['youtube_channel_id']}
 
-    def connected(self,channel:str)->bool:
-        try: return bool(self.secrets.get('token:'+channel))
+    def connected(self,channel:str,youtube_channel_id:str|None=None)->bool:
+        try:
+            token=self.secrets.get('token:'+channel)
+            return bool(token) and (not youtube_channel_id or token.get('youtube_channel_id')==youtube_channel_id)
         except PublicationBlocked: return False
 
     def _token(self,channel:str,youtube_channel_id:str)->str:
@@ -125,6 +128,48 @@ class YouTubePublisher:
             if response.status_code!=200: raise PublicationBlocked('YouTube authorization refresh failed; reconnect the channel')
             token.update(response.json()); token['expires_at']=time.time()+int(token.get('expires_in',3600)); self.secrets.set('token:'+channel,token)
         return token['access_token']
+
+    def apply_channel_branding(self,channel,youtube_channel_id,*,description,keywords,language,banner=None,confirmed=False):
+        if confirmed is not True:raise PublicationBlocked('Explicit confirmation is required for channel branding changes')
+        if len(description)>1000 or len(' '.join(keywords))>500:raise PublicationBlocked('Channel description or keywords exceed YouTube limits')
+        token=self._token(channel,youtube_channel_id);headers={'Authorization':'Bearer '+token}
+        before=self.client.get(API+'/channels',params={'part':'brandingSettings','id':youtube_channel_id},headers=headers)
+        if before.status_code!=200:raise PublicationBlocked('Cannot read existing channel branding (HTTP '+str(before.status_code)+')')
+        items=before.json().get('items',[])
+        if len(items)!=1 or items[0].get('id')!=youtube_channel_id:raise PublicationBlocked('YouTube branding read-back belongs to a different channel')
+        # Preserve unrelated writable settings. Display title, handle and avatar are
+        # deliberately delegated to the official Studio UI.
+        existing=items[0].get('brandingSettings',{})
+        writable={'description','keywords','defaultLanguage','country','moderateComments','showRelatedChannels','showBrowseView','trackingAnalyticsAccountId','unsubscribedTrailer'}
+        channel_settings={key:value for key,value in existing.get('channel',{}).items() if key in writable}
+        branding={'channel':channel_settings}
+        if existing.get('watch'):branding['watch']=existing['watch']
+        banner_url=None
+        if banner is not None:
+            banner=Path(banner)
+            from PIL import Image
+            if not banner.is_file() or banner.stat().st_size>6*1024*1024:raise PublicationBlocked('Channel banner must be an image no larger than 6 MiB')
+            with Image.open(banner) as picture:
+                width,height=picture.size;format=picture.format
+            if width<2048 or height<1152 or abs(width/height-16/9)>.02 or format not in {'PNG','JPEG'}:raise PublicationBlocked('Use a PNG/JPEG banner at least 2048×1152 with 16:9 proportions; 2560×1440 is recommended')
+            upload=self.client.post(UPLOAD+'/channelBanners/insert',params={'uploadType':'media','channelId':youtube_channel_id},headers={**headers,'Content-Type':'image/png' if format=='PNG' else 'image/jpeg'},content=banner.read_bytes())
+            if upload.status_code not in {200,201}:raise PublicationBlocked('Channel banner upload failed (HTTP '+str(upload.status_code)+'). No channel branding was marked applied.')
+            banner_url=upload.json().get('url','');parsed=urlsplit(banner_url)
+            if parsed.scheme!='https' or not parsed.hostname or not any(parsed.hostname==host or parsed.hostname.endswith('.'+host) for host in ('googleusercontent.com','ggpht.com','youtube.com')):raise PublicationBlocked('YouTube returned an unexpected channel banner URL')
+            branding['image']={'bannerExternalUrl':banner_url}
+        channel_settings.update(description=description,keywords=' '.join('"'+str(k).replace('"','')+'"' for k in keywords),defaultLanguage=language)
+        branding['channel']=channel_settings
+        response=self.client.put(API+'/channels',params={'part':'brandingSettings'},headers=headers,json={'id':youtube_channel_id,'brandingSettings':branding})
+        if response.status_code!=200:raise PublicationBlocked('YouTube branding update failed (HTTP '+str(response.status_code)+'). Reconnect with channel-management permission or use YouTube Studio.')
+        after=self.client.get(API+'/channels',params={'part':'brandingSettings','id':youtube_channel_id},headers=headers)
+        if after.status_code!=200:raise PublicationBlocked('Branding was submitted but read-back failed; inspect YouTube Studio before retrying')
+        items=after.json().get('items',[])
+        returned=next((item.get('brandingSettings',{}) for item in items if item.get('id')==youtube_channel_id),{})
+        actual=returned.get('channel',{})
+        expected={key:channel_settings[key] for key in ('description','keywords','defaultLanguage')}
+        if any(actual.get(key)!=value for key,value in expected.items()):raise PublicationBlocked('YouTube did not confirm all requested branding fields; inspect YouTube Studio')
+        if banner_url and returned.get('image',{}).get('bannerExternalUrl')!=banner_url:raise PublicationBlocked('Banner submitted, but YouTube read-back did not confirm its URL. Inspect the channel; no applied status was recorded.')
+        return {'verified':True,'youtube_channel_id':youtube_channel_id,'fields':expected,'verified_at':datetime.now(timezone.utc).isoformat(),'avatar':'manual_in_youtube_studio','handle':'manual_in_youtube_studio','name':'manual_in_youtube_studio','banner':'verified_by_readback' if banner_url else 'not_changed'}
 
     @staticmethod
     def _check_session_url(url:str):

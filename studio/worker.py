@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import logging
 import os
@@ -54,6 +55,9 @@ class Worker:
         self.directory = self.store.directory
         self.stopping = threading.Event()
         self.active_job = None
+        self.active_jobs: set[str] = set()
+        self.active_lock = threading.Lock()
+        self.gpu_slot = threading.Semaphore(1)
 
     def _shutdown_requested(self) -> bool:
         marker = self.directory / "desktop-shutdown.json"
@@ -68,19 +72,38 @@ class Worker:
 
     def _heartbeat(self):
         while not self.stopping.wait(1):
-            self.store.set_setting("worker", {"pid": os.getpid(), "at": time.time(), "active_job": self.active_job, "alive": True})
+            with self.active_lock:
+                active = sorted(self.active_jobs)
+            self.store.set_setting("worker", {"pid": os.getpid(), "at": time.time(), "active_job": active[0] if active else None, "active_jobs": active, "concurrency": self.concurrency(), "alive": True})
             self._shutdown_requested()
+
+    def concurrency(self):
+        return max(1, min(4, int(self.store.setting("render_concurrency", 1))))
 
     def execute_job(self, job: dict):
         ident = job["id"]
-        self.active_job = ident
-        directory = self.directory / "jobs" / ident
-        directory.mkdir(parents=True, exist_ok=True)
-        atomic_json(directory / "config.json", {"mode": job["mode"], "kind": job["kind"], "config": job["config"]})
-        context = JobContext(self.directory, ident, self.store.asset,
-                             lambda: self._shutdown_requested() or self.store.is_cancelled(ident),
-                             lambda value, stage, message: self.store.update_progress(ident, value, stage, message))
+        with self.active_lock:
+            self.active_jobs.add(ident)
+            self.active_job = ident
+        acquired_gpu = False
         try:
+            # Preparation can fail too (permissions, a conflicting file, full
+            # disk). Keep it inside the job boundary so one broken directory
+            # cannot escape its future and terminate the shared worker pool.
+            directory = self.directory / "jobs" / ident
+            directory.mkdir(parents=True, exist_ok=True)
+            atomic_json(directory / "config.json", {"mode": job["mode"], "kind": job["kind"], "config": job["config"], "execution_context": job.get("execution_context", {})})
+            context = JobContext(self.directory, ident, self.store.asset,
+                                 lambda: self._shutdown_requested() or self.store.is_cancelled(ident),
+                                 lambda value, stage, message: self.store.update_progress(ident, value, stage, message),
+                                 execution_context=job.get("execution_context"))
+            uses_gpu = job["config"].get("animation_provider") == "local"
+            if uses_gpu:
+                context.log("resource_wait", "Ожидание свободного слота локальной нейросети")
+                while not self.gpu_slot.acquire(timeout=0.2):
+                    context.check_cancel()
+                acquired_gpu = True
+            context.check_cancel()
             if job["mode"] == "story":
                 from autotube.models import StoryConfig
                 from autotube.story import run_story
@@ -101,7 +124,11 @@ class Worker:
             logging.error("Job %s failed: %s", ident, message)
             self.store.finish_job(ident, "failed", error=message)
         finally:
-            self.active_job = None
+            if acquired_gpu:
+                self.gpu_slot.release()
+            with self.active_lock:
+                self.active_jobs.discard(ident)
+                self.active_job = next(iter(self.active_jobs), None)
 
     def run(self, *, once: bool = False):
         with WorkerLock(self.directory / "worker.lock"):
@@ -110,16 +137,25 @@ class Worker:
             heartbeat = threading.Thread(target=self._heartbeat, daemon=True)
             heartbeat.start()
             try:
-                while not self._shutdown_requested():
+                if once:
                     job = self.store.claim_job()
                     if job:
                         self.execute_job(job)
-                    elif once:
-                        break
-                    else:
-                        self.stopping.wait(0.2)
-                    if once:
-                        break
+                else:
+                    with ThreadPoolExecutor(max_workers=4, thread_name_prefix="felinema-render") as pool:
+                        pending = {}
+                        while not self._shutdown_requested():
+                            # Reading results surfaces unexpected worker failures.
+                            for future in list(pending):
+                                if future.done():
+                                    future.result()
+                                    del pending[future]
+                            while len(pending) < self.concurrency() and not self._shutdown_requested():
+                                job = self.store.claim_job(allow_local_animation=not any(pending.values()))
+                                if job is None:
+                                    break
+                                pending[pool.submit(self.execute_job, job)] = job["config"].get("animation_provider") == "local"
+                            self.stopping.wait(0.2)
             finally:
                 self.stopping.set()
                 heartbeat.join(timeout=2)

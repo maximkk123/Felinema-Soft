@@ -29,6 +29,7 @@ class Clip(StrictModel):
     end: float | None = Field(None, gt=0)
     speed: float = Field(1, ge=.25, le=4)
     crop: Crop = Field(default_factory=Crop)
+    transition_before: Literal['inherit','cut'] = 'inherit'
     speed_curve: list[SpeedPoint] = Field(default_factory=list, max_length=16)
     @model_validator(mode='after')
     def interval(self):
@@ -73,14 +74,17 @@ class Subtitles(StrictModel):
     cue_asset_id: str | None = None
     asset_id: str | None = None
     cues: list[Cue] = Field(default_factory=list, max_length=100000)
-    language: Literal['auto','ru','en'] = 'auto'
+    language: str = Field('auto',pattern=r'^(auto|[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*)$')
     provider: Literal['local','openai','deepgram','assemblyai','elevenlabs'] = 'local'
     model_path: str | None = None
     cloud_model: str | None = None
+    audio_channel: Literal['mix','center'] = 'mix'
     approved: bool = False
     budget_usd: float = Field(0, ge=0)
     estimate_usd: float = Field(0, ge=0)
-    preset: Literal['clean','yellow','word','karaoke','kinetic','box'] = 'clean'
+    template_id: str = Field('clean',max_length=100)
+    template_version: int = Field(1,ge=1)
+    preset: Literal['clean','bold_shorts','karaoke','word_pop','phrase_pop','cinematic','documentary','storybook','neon','box','typewriter','minimal_lower_third','yellow','word','kinetic'] = 'clean'
     font: str = Field('DejaVu Sans', max_length=100)
     font_asset: str | None = None
     size: int = Field(42, ge=8, le=200)
@@ -94,11 +98,20 @@ class Subtitles(StrictModel):
     outline: float = Field(2, ge=0, le=10)
     shadow: float = Field(1, ge=0, le=10)
     background: bool = False
+    background_color: str = '#151716'
+    background_opacity: float = Field(.6,ge=0,le=1)
+    max_lines: int = Field(2,ge=1,le=4)
+    margin_horizontal: int = Field(55,ge=0,le=500)
+    animation_speed: float = Field(1,ge=.25,le=4)
+    animation_intensity: float = Field(1,ge=0,le=2)
+    glow: float = Field(0,ge=0,le=10)
+    word_timing_fallback: Literal['phrase','error'] = 'phrase'
+    font_weight: int = Field(700,ge=100,le=900)
     animation: Literal['none','fade','pop','letters','burst'] = 'none'
     position: Literal['bottom','center','top'] = 'bottom'
     max_words: int = Field(10, ge=1, le=50)
     margin: int = Field(55, ge=0, le=500)
-    @field_validator('color','accent_color','outline_color')
+    @field_validator('color','accent_color','outline_color','background_color')
     @classmethod
     def color_valid(cls,v):
         import re
@@ -132,15 +145,38 @@ class Drop(StrictModel):
     allow_repeats: bool = False
     beat_sync: Literal['onsets','grid'] = 'onsets'
     preserve_speech: bool = True
+    placement: Literal['end','manual'] = 'end'
+    duration: float | None = Field(None,gt=0,le=3600)
+    require_distinct_shots: bool = True
+    minimum_shot_duration: float = Field(.16,ge=.08,le=5)
 
 class Edits(StrictModel):
+    count: int = Field(1,ge=1,le=20)
+    target_duration: float | None = Field(None,gt=0,le=14400)
+    min_duration: float | None = Field(None,gt=0,le=14400)
+    max_duration: float | None = Field(None,gt=0,le=14400)
+    duration_priority: Literal['strict','completion'] = 'completion'
+    topic: str = Field('',max_length=1000)
+    character: str = Field('',max_length=500)
+    storyline: str = Field('',max_length=1000)
+    concepts: list[str] = Field(default_factory=list,max_length=20)
+    allow_reuse: bool = False
+    max_overlap: float = Field(.15,ge=0,le=1)
+    effect_intensity: float = Field(1,ge=0,le=2)
     selection: Literal['all','speech'] = 'all'
     remove_pauses: bool = False
     pause_padding: float = Field(.12, ge=0, le=2)
     pause_threshold: float = Field(.6, ge=.1, le=10)
+    pause_silence_db: float = Field(-42,ge=-80,le=-15)
+    preserve_sentence_pauses: bool = True
     face_tracking: bool = False
     face_target_x: float = Field(.5, ge=0, le=1)
     drop: Drop = Field(default_factory=Drop)
+
+    @model_validator(mode='after')
+    def duration_range(self):
+        if self.min_duration is not None and self.max_duration is not None and self.min_duration>self.max_duration:raise ValueError('Максимальная длительность Edits должна быть не меньше минимальной')
+        return self
 
 class Ad(StrictModel):
     enabled: bool = False
@@ -183,6 +219,8 @@ class Overlay(StrictModel):
     width: float = Field(.3, gt=0, le=1)
     opacity: float = Field(1, ge=0, le=1)
     font_size: int = Field(40, ge=8, le=200)
+    animation: Literal['none','fade','pop'] = 'none'
+    animation_intensity: float = Field(1,ge=0,le=2)
     color: str = '#ffffff'
     background: bool = True
     background_color: str = '#151716'
@@ -203,6 +241,8 @@ class FacelessScene(StrictModel):
     motion: Literal['none','zoom_in','zoom_out','pan'] = 'zoom_in'
 
 class Faceless(StrictModel):
+    source_mode: Literal['own','generated'] = 'own'
+    story_config: dict = Field(default_factory=dict)
     target_duration: float = Field(60, gt=0, le=14400)
     strict: bool = True
     tolerance: float = Field(.5, ge=0, le=60)
@@ -230,7 +270,19 @@ class Faceless(StrictModel):
 
 class Automation(StrictModel):
     execution_mode: Literal['local','hybrid','cloud'] = 'local'
-    planner: Literal['local','cloud'] = 'local'
+    planner: Literal['local','local_model','cloud'] = 'local'
+    local_endpoint: str = 'http://127.0.0.1:11434/v1'
+    index_enabled: bool = True
+    index_sample_interval: float = Field(30,ge=1,le=600)
+    scene_threshold: float = Field(.12,ge=.02,le=.8)
+    minimum_scene_seconds: float = Field(.2,ge=.04,le=5)
+    visual_analyzer: Literal['none','local_model','api'] = 'none'
+    visual_model: str = ''
+    visual_endpoint: str = 'http://127.0.0.1:11435/v1'
+    visual_provider: str = 'openai'
+    max_index_frames: int = Field(24,ge=0,le=120)
+    context_seconds: float = Field(3,ge=0,le=30)
+    transcript_required: bool = False
     style_id: str = ''
     style_applied_id: str = ''
     reuse_analysis: bool = True
@@ -250,6 +302,13 @@ class Automation(StrictModel):
     request_estimate: float = Field(0, ge=0)
 
 class AutoCut(StrictModel):
+    target_duration: float | None = Field(None,gt=0,le=14400)
+    duration_priority: Literal['strict','completion'] = 'completion'
+    topic: str = Field('',max_length=1000)
+    character: str = Field('',max_length=500)
+    storyline: str = Field('',max_length=1000)
+    allow_reuse: bool = False
+    max_overlap: float = Field(.15,ge=0,le=1)
     kind: Literal['short','long'] = 'short'
     selection: Literal['continuous','montage'] = 'continuous'
     count: int = Field(3, ge=1, le=20)
@@ -285,6 +344,41 @@ class Renderer(StrictModel):
     timeout: float | None = Field(None, gt=0)
     output_module: str = ''
 
+class HookCandidate(StrictModel):
+    id: str = Field(min_length=1,max_length=100)
+    text: str = Field('',max_length=2000)
+    evidence_ids: list[str] = Field(default_factory=list,max_length=100)
+    clips: list[Clip] = Field(default_factory=list,max_length=20)
+    reason: str = Field('',max_length=4000)
+    title: str = Field('',max_length=300)
+    verified_quote: bool = False
+
+class HookConfig(StrictModel):
+    mode: Literal['off','auto','manual'] = 'off'
+    type: Literal['intrigue','question','conflict','quote','teaser','promise','visual','text'] = 'quote'
+    duration: float = Field(3,ge=.5,le=30)
+    variants: int = Field(3,ge=1,le=10)
+    executor: Literal['rules','local_model','api','hybrid'] = 'rules'
+    format: Literal['text_overlay','scene_text','voice_scene','montage'] = 'text_overlay'
+    duration_mode: Literal['within','extend'] = 'within'
+    text: str = Field('',max_length=2000)
+    selected_id: str | None = None
+    candidates: list[HookCandidate] = Field(default_factory=list,max_length=10)
+    allow_spoilers: bool = False
+    intensity: float = Field(1,ge=0,le=2)
+    voice_provider: Literal['none','local','api'] = 'none'
+    voice_model: str = 'fal-ai/inworld-tts'
+    voice_id: str = ''
+    source_volume: float = Field(1,ge=0,le=2)
+    music_volume: float = Field(.18,ge=0,le=2)
+    provider: str = 'openai'
+    model: str = ''
+    local_endpoint: str = 'http://127.0.0.1:11434/v1'
+    approved: bool = False
+    budget_usd: float = Field(2,ge=0)
+    request_estimate: float = Field(0,ge=0)
+    generation: int = Field(0,ge=0)
+
 class ProjectConfig(StrictModel):
     version: Literal[2] = 2
     name: str = Field('Новый проект', min_length=1, max_length=200)
@@ -312,6 +406,7 @@ class ProjectConfig(StrictModel):
     overlays: list[Overlay] = Field(default_factory=list, max_length=100)
     publishing: Publishing = Field(default_factory=Publishing)
     renderer: Renderer = Field(default_factory=Renderer)
+    hook: HookConfig = Field(default_factory=HookConfig)
     @model_validator(mode='before')
     @classmethod
     def migrate(cls,data):

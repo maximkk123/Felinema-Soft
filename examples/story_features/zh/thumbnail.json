@@ -1,0 +1,33 @@
+{
+  "path": "/workspace/story-feature-validation/samples/zh/thumbnail.jpg",
+  "width": 1280,
+  "height": 720,
+  "format": "JPEG",
+  "bytes": 53857,
+  "template": {
+    "template_id": "storybook",
+    "template_version": 1,
+    "title": "",
+    "subtitle": "",
+    "channel_name": "",
+    "font": "DejaVu Sans",
+    "title_size": 72,
+    "text_color": "#FFFFFF",
+    "accent_color": "#EAB092",
+    "background_color": "#14241F",
+    "text_position": "auto",
+    "image_focus": 0.5,
+    "source": "scene",
+    "source_asset_id": null,
+    "generation_prompt": "",
+    "opacity": 0.85
+  },
+  "title": "小猫回家",
+  "text_lines": [
+    "小猫回家"
+  ],
+  "font": "Noto Sans CJK SC",
+  "provider": "local_pillow",
+  "api_cost_usd": 0,
+  "youtube_upload_verified": false
+}

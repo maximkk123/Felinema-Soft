@@ -1,0 +1,81 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.4905833333333334,
+      "text": "小猫走进森林。它看见",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 3.4905833333333334,
+      "end": 6.513229166666667,
+      "text": "灯光，然后回到家中。",
+      "words": [],
+      "accent": false
+    }
+  ],
+  "style": {
+    "enabled": false,
+    "export": false,
+    "source": "manual",
+    "cue_timing": "timeline",
+    "cue_asset_id": null,
+    "asset_id": null,
+    "cues": [],
+    "language": "auto",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "approved": false,
+    "budget_usd": 0.0,
+    "estimate_usd": 0.0,
+    "template_id": "storybook",
+    "template_version": 1,
+    "preset": "storybook",
+    "font": "DejaVu Serif",
+    "font_asset": null,
+    "size": 48,
+    "bold": false,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 0.0,
+    "color": "#FFF0D7",
+    "accent_color": "#E8AC91",
+    "outline_color": "#493930",
+    "outline": 2.0,
+    "shadow": 2.0,
+    "background": false,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1.0,
+    "animation_intensity": 1.0,
+    "glow": 0.0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "fade",
+    "position": "bottom",
+    "max_words": 10,
+    "margin": 55
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.0,
+      "end": 3.4905833333333334,
+      "text": "小猫走进森林。它看见",
+      "font": "Noto Sans CJK SC"
+    },
+    {
+      "start": 3.4905833333333334,
+      "end": 6.513229166666667,
+      "text": "灯光，然后回到家中。",
+      "font": "Noto Sans CJK SC"
+    }
+  ],
+  "warnings": [],
+  "word_timing_source": "unavailable_phrase_fallback"
+}

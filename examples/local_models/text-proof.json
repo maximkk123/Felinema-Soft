@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5-3b-instruct",
+  "endpoint": "http://127.0.0.1:11434/v1",
+  "runtime_seconds": 4.931,
+  "api_cost_usd": 0,
+  "actual_model_request": true,
+  "result": {
+    "selected_scene_ids": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The girl feeds an injured dragon, the dragon recovers and leaves, and the girl follows the dragon's tracks, indicating a bond or relationship between the girl and the dragon."
+  },
+  "evidence_kind": "actual_cpu_inference_on_supplied_text",
+  "claim_scope": "The response used only the three supplied IDs; this is not a whole-film semantic quality benchmark."
+}

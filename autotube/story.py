@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from .models import StoryConfig
 from .story_budget import estimate_story
 
-ENGINE_VERSION = "story-0.7.0-3"
+ENGINE_VERSION = "story-0.8.0-1"
 
 
 def demo_config() -> StoryConfig:
@@ -55,6 +55,11 @@ def _read_json(path: Path):
 def split_script(text: str, count: int) -> list[str]:
     """Prefer sentence boundaries while preserving the exact word sequence."""
     words = text.split()
+    if len(words) < count and re.search(r'[\u3400-\u9fff\u3040-\u30ff]', text):
+        # Script systems without whitespace retain their exact characters.
+        units = list(text.strip())
+        if len(units) < count: raise ValueError("Число сцен превышает число символов сценария.")
+        return [''.join(units[round(i*len(units)/count):round((i+1)*len(units)/count)]) for i in range(count)]
     if not words:
         raise ValueError("Введите непустой сценарий.")
     if count > len(words):
@@ -81,6 +86,8 @@ def split_script(text: str, count: int) -> list[str]:
 
 def _phrases(text: str, limit: int = 86) -> list[str]:
     words = text.split()
+    if len(words) == 1 and len(text) > limit:
+        return [text[i:i+limit] for i in range(0,len(text),limit)]
     phrases, current = [], []
     for word in words:
         if current and len(" ".join(current + [word])) > limit:
@@ -108,36 +115,58 @@ def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
     warnings.extend(estimate["warnings"])
     if config.input_mode == "script" and not config.script_text.strip():
         errors.append("Введите сценарий или загрузите бесплатный демо-сценарий.")
-    if config.input_mode == "script" and not config.adapt_script and config.generation_count > len(config.script_text.split()):
+    if config.input_mode == "script" and not config.adapt_script and config.generation_count > (len(config.script_text) if re.search(r"[\u3400-\u9fff]",config.script_text) else len(config.script_text.split())):
         errors.append("Число сцен превышает число слов сценария.")
     if config.input_mode == "idea" and not config.idea.strip():
         errors.append("Введите идею истории.")
-    if config.animation_provider == "demo" and (config.input_mode == "idea" or config.adapt_script):
-        errors.append("Процедурное демо озвучивает готовый сценарий. Для генерации или адаптации текста выберите AI-провайдер.")
+    if config.resolved_text_provider() == "local_rules" and (config.input_mode == "idea" or config.adapt_script):
+        errors.append("Локальные правила сохраняют готовый сценарий. Для генерации или адаптации текста выберите установленную локальную LLM либо разрешённый AI API.")
     if config.image_provider == "assets" and len(config.image_asset_ids) != config.generation_count:
         errors.append("Для каждой сцены выберите отдельное изображение из медиатеки.")
     if config.tts_provider == "local" and not _voice_executable() and platform.system() not in {"Windows", "Darwin"}:
         errors.append("Не найден eSpeak NG для бесплатной озвучки. Установите системный пакет espeak-ng.")
-    if config.animation_provider == "local":
+    if config.animation_provider == "local" and config.animation_indices():
         from .local_animation import local_status
-        status = local_status(config.local_python, config.local_model_dir)
+        status = local_status(config.local_python, config.local_model_dir, device=config.local_device)
         errors.extend(status.get("errors", []))
     if estimate["requires_keys"]:
         from studio.providers import get_key
-        if not get_key("fal"):
-            errors.append("Подключите fal.ai в разделе API и подключения.")
+        for provider in estimate["requires_keys"]:
+            if not get_key(provider):
+                errors.append("Подключите " + provider + " в разделе API и подключения.")
         if not config.paid_generation_approved:
             errors.append("Платная генерация не разрешена в настройках этого проекта.")
         if not estimate["prices_verified"]:
             errors.append("Текущие тарифы AI не подтверждены: платный запуск в строгом бюджете заблокирован.")
-    if estimate["total"] > config.max_video_budget_usd:
-        errors.append(f"Оценка ${estimate['total']:.4f} превышает лимит ${config.max_video_budget_usd:.2f}.")
+    if estimate["total"] > min(2,config.max_video_budget_usd):
+        errors.append(f"Оценка ${estimate['total']:.4f} превышает лимит ${min(2,config.max_video_budget_usd):.2f}.")
+    if config.animation_resolution=="160p":
+        warnings.append("160p — низкое нативное разрешение для CPU-проверки LTX. Экспорт 1080p/4K увеличивает размер, но не восстанавливает исходную детализацию.")
     if config.animation_provider == "fal" and config.animation_resolution not in {"480p", "720p"}:
         errors.append("Настроенный LongCat-адаптер поддерживает нативную анимацию 480p или 720p. Экспорт 4K доступен отдельно.")
     if config.animation_provider == "fal" and config.image_provider != "fal":
         errors.append("Облачная анимация требует изображения fal с подтверждённым CDN-адресом; загрузка локальной картинки не настроена.")
     if config.image_provider == "fal" and config.image_model == "fal-ai/flux/schnell" and math.prod(config.image_size()) > 2097152:
         errors.append("FLUX Schnell ограничен 2 мегапикселями исходного изображения; экспорт 4K выбирается отдельно.")
+    if config.tts_provider == "local" and _voice_executable():
+        from studio.languages import validate_voice
+        try:
+            # Discovery uses the same executable as synthesis.
+            os.environ.setdefault("FELINEMA_ESPEAK", _voice_executable())
+            validate_voice("local", "espeak-ng", config.language, config.voice)
+        except ValueError as exc: errors.append(str(exc))
+    if config.resolved_text_provider() == "local_model":
+        from studio.cloud import local_llm_status
+        status = local_llm_status(config.local_text_endpoint, config.local_text_model)
+        if not status.get("ready"): errors.append("Локальная языковая модель не готова: " + str(status.get("errors") or status.get("error") or status))
+    if config.hook.mode != "off" and config.hook.format=="montage":
+        errors.append("Story montage-хук требует временных видеоисточников: выберите текстовый/голосовой хук или используйте редактор.")
+    if config.hook.mode != "off" and config.hook.format=="voice_scene" and config.hook.voice_provider=="none":
+        errors.append("Для голосового хука выберите локальный голос или разрешённый API.")
+    if config.hook.mode != "off" and config.hook.voice_provider=="api" and config.tts_provider=="local":
+        errors.append("Для API-голоса хука выберите платный TTS-провайдер Story; его цена включается в общий лимит.")
+    if config.thumbnail and config.thumbnail_style.source == "generate" and config.image_provider != "fal":
+        errors.append("Генерация отдельной обложки требует выбранного image API; выберите готовую сцену для бесплатной обложки.")
     return {"ok": not errors, "errors": errors, "warnings": warnings, "estimate": estimate}
 
 
@@ -162,7 +191,10 @@ def _local_speech(text: str, output: Path, config: StoryConfig, ctx):
     source.write_text(text, encoding="utf-8")
     executable = _voice_executable()
     if executable:
-        ctx.run([executable, "-v", config.language, "-s", str(config.speech_speed), "-w", str(output), "-f", str(source)], timeout=90)
+        from studio.languages import validate_voice
+        os.environ.setdefault("FELINEMA_ESPEAK", executable)
+        voice = validate_voice("local", "espeak-ng", config.language, config.voice)["voice"]
+        ctx.run([executable, "-v", voice, "-s", str(config.speech_speed), "-w", str(output), "-f", str(source)], timeout=90)
     elif platform.system() == "Windows":
         powershell = shutil.which("powershell.exe")
         if not powershell:
@@ -204,14 +236,21 @@ def _voice(text: str, config: StoryConfig, directory: Path, ctx, client=None) ->
         if config.tts_provider == "local":
             _local_speech(phrase, raw, config, ctx)
         else:
-            client.synthesize(phrase, config.voice, raw, scene_id=directory.name)
+            synthesis = client.synthesize_voice(phrase, config.voice, raw, provider=config.tts_provider, model=config.tts_model, language=config.language, scene_id=directory.name)
         ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-i", str(raw), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(converted)], timeout=120)
         with wave.open(str(converted), "rb") as wav:
             frames = wav.getnframes()
             if frames <= 0:
                 raise RuntimeError("Голос создал пустой фрагмент.")
             pcm_parts.append(wav.readframes(frames))
-        cues.append({"start": offset / 48000, "end": (offset + frames) / 48000, "text": phrase})
+        cue = {"start": offset / 48000, "end": (offset + frames) / 48000, "text": phrase}
+        if config.tts_provider != "local" and synthesis.get("character_alignment"):
+            # Only provider-measured character spans produce word timing.
+            alignment=synthesis["character_alignment"]
+            aligned_text="".join(item["character"] for item in alignment)
+            if aligned_text == phrase:
+                cue["words"]=[{"text":m.group(),"start":offset/48000+alignment[m.start()]["start"],"end":min((offset+frames)/48000,offset/48000+alignment[m.end()-1]["end"])} for m in re.finditer(r"\S+",phrase)]
+        cues.append(cue)
         offset += frames
     temporary = directory / "voice.partial.wav"
     with wave.open(str(temporary), "wb") as wav:
@@ -224,7 +263,7 @@ def _voice(text: str, config: StoryConfig, directory: Path, ctx, client=None) ->
     os.replace(temporary, directory / "voice.wav")
     atomic_json(directory / "cues.json", cues)
     metadata = {"duration": offset / 48000, "timing_source": "measured_phrase_audio", "text": text,
-                "provider": "system_voice" if config.tts_provider == "local" else "fal", "voice": config.voice}
+                "provider": "system_voice" if config.tts_provider == "local" else config.tts_provider, "voice": config.voice}
     _cache_manifest(directory, ["voice.wav", "cues.json"], metadata)
     return {**metadata, "cached": False, "path": directory / "voice.wav", "cues": cues}
 
@@ -237,13 +276,87 @@ def _llm_json(text: str) -> dict:
     return parsed
 
 
+class _LocalTextClient:
+    def __init__(self, config, ctx): self.config,self.ctx=config,ctx
+    def generate_text(self,prompt,model,*,stage="script",scene_id=None,json_mode=True):
+        from studio.cloud import semantic_json
+        from studio.runtime import atomic_json
+        key=_hash({"prompt":prompt,"model":self.config.local_text_model,"endpoint":self.config.local_text_endpoint,"stage":stage,"json_mode":json_mode})
+        cached=Path(self.ctx.data_dir)/"cache"/"story"/"local-text"/(key+".json")
+        if cached.is_file(): return _read_json(cached)["text"]
+        request=prompt if json_mode else prompt+' Return JSON {"text": "complete requested narration"}.'
+        result=semantic_json(request,executor="local_model",model=self.config.local_text_model,local_endpoint=self.config.local_text_endpoint,ctx=self.ctx,stage=stage,timeout_seconds=900)
+        text=json.dumps(result,ensure_ascii=False) if json_mode else result.get("text","")
+        if not isinstance(text,str) or not text.strip(): raise ValueError("Локальная модель вернула пустой текст.")
+        cached.parent.mkdir(parents=True,exist_ok=True);atomic_json(cached,{"text":text,"stage":stage,"model":self.config.local_text_model,"api_cost_usd":0})
+        return text
+
+
+def _generate_narration(config, client, prompt, *, target_seconds, stage, scene_id, output_dir, ctx):
+    """Bound local rewrites; never spend an unestimated paid rewrite request."""
+    from studio.runtime import atomic_json
+    target_characters = round(target_seconds * config.speech_chars_per_second)
+    # WPM is useful for space-separated languages, not Chinese/Thai segmentation.
+    alphabetic = config.language.split("-")[0] not in {"zh", "ja", "ko", "th", "lo", "km", "my"}
+    target_words = round(target_seconds * config.speech_speed / 60 * 1.1) if alphabetic else None
+    paragraphs = max(1, math.ceil((target_words or target_characters / 6) / 65))
+    instructions = (f"Write the complete spoken scene, not a synopsis. Aim for {target_characters} characters"
+                    + (f" and at least {target_words} words" if target_words else "")
+                    + f", in approximately {paragraphs} developed paragraphs with 3-5 natural sentences each. "
+                    "Show concrete actions, sensory details, decisions and relevant dialogue that advance the current plot. "
+                    "Do not repeat sentences, pad with filler, summarize later parts or resolve the whole story early. "
+                    "Keep names, event order and continuity. Return only the narration, without headings or notes.")
+    local = config.resolved_text_provider() == "local_model"
+    attempts = 3 if local else 1
+    previous = ""
+    for attempt in range(attempts):
+        ctx.check_cancel()
+        rewrite = (f"\nThe previous draft was too short or repeated a paragraph. Rewrite this SAME part in full, "
+                   f"expanding meaningful action/dialogue without changing its events or adding later events. "
+                   f"Previous draft:\n{previous}" if attempt else "")
+        text = client.generate_text(prompt + "\n" + instructions + rewrite, config.text_model,
+                                    stage=stage, scene_id=scene_id, json_mode=False).strip()
+        words = len(text.split())
+        blocks = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n", text) if len(p.strip()) >= 60]
+        repeated = len(blocks) != len(set(blocks))
+        length_ok = len(text) >= max(1, math.floor(target_characters * .9))
+        words_ok = target_words is None or words >= max(1, math.floor(target_words * .9))
+        accepted = bool(text) and len(text) <= 60000 and length_ok and words_ok and not repeated
+        atomic_json(output_dir / f"{scene_id}-attempt-{attempt+1:02d}.json", {
+            "text": text, "characters": len(text), "words": words, "target_characters": target_characters,
+            "target_words": target_words, "accepted": accepted, "repeated_paragraph": repeated,
+            "source": config.resolved_text_provider(), "local_rewrite": attempt > 0,
+        })
+        if accepted:
+            return text
+        if len(text) > 60000:
+            raise ValueError("Сгенерированный текст превышает 60000 символов; уменьшите длительность.")
+        previous = text
+        if attempt + 1 < attempts:
+            ctx.progress(.025, "script", f"Часть {scene_id}: модель написала {words} слов; бесплатная доработка {attempt+1}/2")
+    paid_note = " Дополнительный платный запрос не отправлен: он не входил в смету." if not local else " Выполнены две бесплатные доработки."
+    raise ValueError(f"Модель не написала достаточный сценарий для части {scene_id}: {len(previous)} символов"
+                     + (f", {len(previous.split())} слов при цели {target_words}" if target_words else f" при цели {target_characters}")
+                     + ". Черновики сохранены; выберите более сильную модель, уменьшите длительность или предоставьте готовый текст."
+                     + paid_note)
+
+
+def _validate_generated_duration(config, actual_seconds):
+    if (config.input_mode == "idea" or config.adapt_script) and not .9 <= actual_seconds / config.target_duration_seconds <= 1.2:
+        raise ValueError(f"Сгенерированная озвучка длится {actual_seconds:.1f} с при цели {config.target_duration_seconds:.1f} с "
+                         "(допуск 90–120%). Сценарий и голос сохранены. Изображения ещё не создавались; "
+                         "измените текст, модель или целевую длительность. Повторы и тишина для заполнения не добавлены.")
+
+
 def _prepare_script(config: StoryConfig, output_dir: Path, ctx, client) -> tuple[str, list[dict]]:
     from studio.runtime import atomic_json
     original = config.script_text
+    style = config.visual_style + (". Style profile: " + json.dumps(config.style_profile,ensure_ascii=False) if config.style_profile else "")
+    characters = "" if config.character_mode == "none" else config.characters + (" Recurring character bible: " + json.dumps(config.recurring_characters,ensure_ascii=False) if config.character_mode == "recurring" else "")
     narration = " ".join(original.split())
     if config.input_mode == "idea":
-        count = min(config.generation_count, max(math.ceil(config.target_duration_seconds/300), math.ceil(config.generation_count/12)))
-        outline = _llm_json(client.generate_text(f"Return JSON {{title:string,parts:[{{heading:string,plot:string}}]}} with exactly {count} parts. Complete story with ending. Language={config.language}. Idea={config.idea}. Characters={config.characters}. No factual research. Loop visuals require repeatable environments.", config.text_model, stage="outline"))
+        count = config.narration_part_count()
+        outline = _llm_json(client.generate_text(f"Return JSON {{title:string,parts:[{{heading:string,plot:string}}]}} with exactly {count} parts. Complete story with ending. Language={config.language}. Idea={config.idea}. Characters={characters}. Character policy={config.character_mode}. Episode identity={config.episode_id or config.seed}. For auto/new_per_story create a fresh coherent cast for this standalone plot; for recurring preserve the supplied character bible. No factual research. Loop visuals require repeatable environments.", config.text_model, stage="outline"))
         if not isinstance(outline.get("parts"), list) or len(outline["parts"]) != count:
             raise ValueError("Модель вернула неполный план истории.")
         atomic_json(output_dir / "outline.json", outline)
@@ -252,26 +365,26 @@ def _prepare_script(config: StoryConfig, output_dir: Path, ctx, client) -> tuple
             ctx.check_cancel()
             if not isinstance(part, dict) or not str(part.get("plot", "")).strip():
                 raise ValueError("В плане истории отсутствует текст части.")
-            prompt = f"Write only narration for part {index+1}/{count}. Language {config.language}. Target {round(config.target_duration_seconds*config.speech_chars_per_second/count)} characters. Complete outline={json.dumps(outline, ensure_ascii=False)}. Current part={part}. Previous ending={''.join(texts)[-1200:]}. Characters={config.characters}. Keep timeline and character continuity. No headings or notes."
-            text = client.generate_text(prompt, config.text_model, stage="script", scene_id=f"part-{index}", json_mode=False).strip()
-            if not text or len(text) > 60000:
-                raise ValueError("Получен пустой или слишком длинный сценарий.")
+            prompt = f"Write only narration for part {index+1}/{count}. Use fluent natural {config.language}. Complete outline (context only)={json.dumps(outline, ensure_ascii=False)}. Cover ONLY this current part={part}. Previous ending={''.join(texts)[-1200:]}. Characters={characters}. Character policy={config.character_mode}. " + ("This is the last part: complete the ending." if index+1 == count else "This is NOT the last part: leave later events for their own parts.")
+            text = _generate_narration(config, client, prompt, target_seconds=config.target_duration_seconds/count,
+                                       stage="script", scene_id=f"part-{index+1:03d}", output_dir=output_dir, ctx=ctx)
             texts.append(text)
             atomic_json(output_dir / f"narration-{index+1:03d}.json", {"text": text, "source": "generated"})
         narration = " ".join(" ".join(texts).split())
     elif config.adapt_script:
-        narration = client.generate_text(f"Adapt the provided story to around {round(config.target_duration_seconds*config.speech_chars_per_second)} characters in {config.language}. Preserve named characters, relationships, event order, meaning and ending. Return narration only. Original:\n{original}", config.text_model, stage="adaptation", json_mode=False).strip()
+        narration = _generate_narration(config, client, f"Adapt the provided story in {config.language}. Preserve named characters, relationships, event order, meaning and ending. Original:\n{original}",
+                                        target_seconds=config.target_duration_seconds, stage="adaptation", scene_id="adaptation", output_dir=output_dir, ctx=ctx)
     if not narration or len(narration) > 60000:
         raise ValueError("Сценарий должен содержать от 1 до 60000 символов.")
     chunks = split_script(narration, config.generation_count)
     scenes = [{"id": f"scene-{index+1:03d}", "narration": text, "heading": f"Сцена {index+1}",
-               "visual_prompt": f"{config.visual_style}. {config.characters}. {text}",
+               "visual_prompt": f"{style}. {characters}. {text}",
                "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions."}
               for index, text in enumerate(chunks)]
-    if config.animation_provider != "demo":
+    if config.resolved_text_provider() != "local_rules":
         for start in range(0, len(scenes), 12):
             batch = scenes[start:start+12]
-            prompt = "Return JSON {scenes:[{id,heading,visual_prompt,motion_prompt}]}. Keep EXACT ids and order. Headings in " + config.language + "; visual and motion prompts in English. One static composition per scene; character and environment movement, repeatable action, no written text in images. Style=" + config.visual_style + ". Characters=" + config.characters + ". Narration=" + json.dumps(batch, ensure_ascii=False)
+            prompt = "Return JSON {scenes:[{id,heading,visual_prompt,motion_prompt}]}. Keep EXACT ids and order. Headings in " + config.language + "; visual and motion prompts in English. One static composition per scene; character and environment movement, repeatable action, no written text in images. Style=" + style + ". Characters=" + characters + ". Narration=" + json.dumps(batch, ensure_ascii=False)
             storyboard = _llm_json(client.generate_text(prompt, config.text_model, stage="storyboard", scene_id=f"batch-{start}")).get("scenes")
             if not isinstance(storyboard, list) or [v.get("id") for v in storyboard if isinstance(v, dict)] != [v["id"] for v in batch]:
                 raise ValueError("Раскадровка изменила идентификаторы или количество сцен.")
@@ -279,13 +392,13 @@ def _prepare_script(config: StoryConfig, output_dir: Path, ctx, client) -> tuple
                 if any(not isinstance(directed.get(k), str) or not directed[k].strip() for k in ("heading", "visual_prompt", "motion_prompt")):
                     raise ValueError("Раскадровка содержит пустые поля.")
                 scene.update({k: directed[k] for k in ("heading", "visual_prompt", "motion_prompt")})
-                scene["visual_prompt"] = f"Style: {config.visual_style}. Character bible: {config.characters}. " + scene["visual_prompt"]
-                scene["motion_prompt"] = f"Style: {config.visual_style}. Character bible: {config.characters}. " + scene["motion_prompt"]
+                scene["visual_prompt"] = f"Style: {style}. Character bible: {characters}. " + scene["visual_prompt"]
+                scene["motion_prompt"] = f"Style: {style}. Character bible: {characters}. " + scene["motion_prompt"]
             atomic_json(output_dir / f"storyboard-{start//12+1:03d}.json", {"scenes": batch})
     atomic_json(output_dir / "script.json", {"original_script": original, "narration_script": narration,
                 "adapted_from_user_script": config.input_mode == "script" and config.adapt_script and narration != " ".join(original.split()),
                 "input_mode": config.input_mode, "scenes": scenes, "consistency_method": "shared_character_and_style_prompt",
-                "character_identity_guaranteed": False})
+                "character_identity_guaranteed": False, "character_mode":config.character_mode, "style_profile":config.style_profile, "channel_id":config.channel_id, "episode_id":config.episode_id})
     if config.adapt_script:
         (output_dir / "script-changes.diff").write_text("\n".join(difflib.unified_diff(original.splitlines(), narration.splitlines(), fromfile="original", tofile="narration")), encoding="utf-8")
     return narration, scenes
@@ -316,22 +429,15 @@ def _ass_text(text: str, width: int = 43):
 
 
 def write_captions(cues: list[dict], directory: Path, config: StoryConfig, stem="captions"):
-    width, height = config.output_size()
-    color = config.subtitle_color.lstrip("#")
-    bgr = color[4:6] + color[2:4] + color[0:2]
-    fontsize = max(18, round(config.subtitle_font_size * min(width, height) / 1080))
-    alignment = {"bottom": 2, "center": 5, "top": 8}[config.subtitle_position]
-    margin_v = round(height * (.12 if config.orientation == "portrait" else .075))
-    header = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {width}\nPlayResY: {height}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\n"
-              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-              f"Style: Default,DejaVu Sans,{fontsize},&H00{bgr},&H00FFFFFF,&H0010161D,&H80000000,0,0,0,0,100,100,0,0,1,{max(1,fontsize//16)},1,{alignment},{round(width*.06)},{round(width*.06)},{margin_v},1\n\n[Events]\n"
-              "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
-    ass, srt = [], []
-    for index, cue in enumerate(cues):
-        ass.append(f"Dialogue: 0,{_time(cue['start'], True)},{_time(cue['end'], True)},Default,,0,0,0,,{_ass_text(cue['text'], 29 if config.orientation=='portrait' else 43)}")
-        srt.append(f"{index+1}\n{_time(cue['start'])} --> {_time(cue['end'])}\n{cue['text']}\n")
-    (directory / f"{stem}.ass").write_text(header + "\n".join(ass) + "\n", encoding="utf-8")
-    (directory / f"{stem}.srt").write_text("\n".join(srt), encoding="utf-8")
+    from studio.models import Subtitles, Cue
+    from studio.subtitles import write_subtitles
+    style=config.subtitle_style or Subtitles(enabled=config.subtitles,size=config.subtitle_font_size,color=config.subtitle_color,position=config.subtitle_position)
+    folder=directory if stem=="captions" else directory/"subtitle-scenes"/stem
+    write_subtitles([Cue.model_validate(cue) for cue in cues],style,folder,*config.output_size())
+    if stem!="captions":
+        for suffix in ("ass","srt"):
+            shutil.copy2(folder/("captions."+suffix),directory/(stem+"."+suffix))
+
 
 
 def validate_cues(cues: list[dict], text: str, duration: float):
@@ -345,7 +451,9 @@ def validate_cues(cues: list[dict], text: str, duration: float):
         if start < previous - .001 or end <= start or end > duration + .04:
             raise ValueError("Некорректные, пересекающиеся или выходящие за видео таймкоды субтитров.")
         previous = end
-    if " ".join(cue["text"] for cue in cues).split() != text.split():
+    actual_text=" ".join(cue["text"] for cue in cues)
+    equivalent = re.sub(r"\s+","",actual_text)==re.sub(r"\s+","",text) if re.search(r"[\u3400-\u9fff\u3040-\u30ff]",text) else actual_text.split()==text.split()
+    if not equivalent:
         raise ValueError("Текст субтитров должен полностью совпадать с озвученным сценарием.")
 
 
@@ -401,6 +509,18 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     ctx.check_cancel()
+    custom_font_dir=None
+    if config.subtitle_style and config.subtitle_style.font_asset:
+        from studio.paths import resource_root
+        fontasset=ctx.asset(config.subtitle_style.font_asset)
+        if fontasset.get("metadata",{}).get("type")!="font": raise ValueError("Материал шрифта не является проверенным TTF/OTF.")
+        sourcefont=Path(fontasset["path"])
+        custom_font_dir=Path(ctx.data_dir)/"cache"/"story-fonts"/_file_hash(sourcefont)
+        if not custom_font_dir.is_dir():
+            shutil.copytree(resource_root()/"assets"/"fonts",custom_font_dir,dirs_exist_ok=True)
+            shutil.copy2(sourcefont,custom_font_dir/("user-font"+sourcefont.suffix))
+        config=config.model_copy(deep=True)
+        config.subtitle_style.font=fontasset["metadata"].get("family",config.subtitle_style.font)
     preflight = preflight_story(config, data_dir=ctx.data_dir)
     atomic_json(output_dir / "estimate.json", preflight["estimate"])
     if not preflight["ok"]:
@@ -411,20 +531,27 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     client = None
     if preflight["estimate"]["requires_keys"]:
         from studio.providers import ProviderClient
-        client = ProviderClient(Path(ctx.data_dir), ctx.job_id, config.max_video_budget_usd, approved=config.paid_generation_approved, ctx=ctx)
+        client = ProviderClient(Path(ctx.data_dir), ctx.job_id, min(2,config.max_video_budget_usd), approved=config.paid_generation_approved, ctx=ctx)
         ctx._story_provider_client = client
     ctx.progress(.02, "script", "Подготовка сценария без изменения исходных слов")
-    narration, scenes = _prepare_script(config, output_dir, ctx, client)
+    text_client = _LocalTextClient(config,ctx) if config.resolved_text_provider()=="local_model" else client
+    narration, scenes = _prepare_script(config, output_dir, ctx, text_client)
+    originality=None
+    if config.channel_id and config.episode_id:
+        from .courses import reserve_story_plot
+        originality=reserve_story_plot(ctx.data_dir,config.episode_id,config.channel_id,config.title,narration,ctx=ctx,config=config)
+        atomic_json(output_dir/"originality.json",originality)
     voices, audio_hits, image_hits, motion_hits = [], 0, 0, 0
     for index, scene in enumerate(scenes):
         ctx.check_cancel()
         key = _hash({"v": ENGINE_VERSION, "text": scene["narration"], "voice": config.voice,
-                     "tts": config.tts_provider, "speed": config.speech_speed, "language": config.language})
+                     "tts": config.tts_provider, "tts_model":config.tts_model, "speed": config.speech_speed, "language": config.language})
         audio = _voice(scene["narration"], config, cache / "voice" / key, ctx, client)
         audio_hits += int(audio["cached"])
         voices.append(audio)
         ctx.progress(.04 + .20 * (index+1) / len(scenes), "voice", f"Озвучено сцен: {index+1}/{len(scenes)}")
     raw_duration = sum(audio["duration"] for audio in voices)
+    _validate_generated_duration(config, raw_duration)
     speed_ratio = raw_duration / config.target_duration_seconds if config.duration_mode == "exact" else 1
     if not .8 <= speed_ratio <= 1.2:
         raise ValueError(f"Голос длится {raw_duration:.1f} с, цель {config.target_duration_seconds:.1f} с. Допустимая коррекция темпа 0.8–1.2; измените текст, длительность или включите адаптацию. Голос сохранён в кэше.")
@@ -459,7 +586,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
                      "-af", f"apad,atrim=end_sample={desired_samples}", "-c:a", "pcm_s16le", str(final_audio)], timeout=600)
             os.replace(final_audio, adjusted)
             timing_scale = desired_seconds / audio["duration"]
-            audio["cues"] = [{**cue, "start": cue["start"]*timing_scale, "end": cue["end"]*timing_scale} for cue in audio["cues"]]
+            audio["cues"] = [{**cue, "start": cue["start"]*timing_scale, "end": cue["end"]*timing_scale, "words":[{**w,"start":w["start"]*timing_scale,"end":w["end"]*timing_scale} for w in cue.get("words",[])]} for cue in audio["cues"]]
             audio.update(path=adjusted, duration=desired_seconds)
     _concat_wav([audio["path"] for audio in voices], output_dir / "narration.wav")
     total_duration = sum(audio["duration"] for audio in voices)
@@ -467,11 +594,11 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
                                      actual_scene_durations=[audio["duration"] for audio in voices])
     atomic_json(output_dir / "story_budget.json", {**actual_estimate, "reserved_usd": 0 if not client else None,
                 "confirmed_spent_usd": 0 if not client else None, "note": "API cost zero for procedural demo. Historical estimates are not a reconciled bill."})
-    if actual_estimate["total"] > config.max_video_budget_usd:
+    if actual_estimate["total"] > min(2,config.max_video_budget_usd):
         raise ValueError("После измерения голоса оценка превышает бюджет. Озвучка сохранена.")
     cues, offset, plan_scenes = [], 0.0, []
     for scene, audio in zip(scenes, voices):
-        cues.extend([{**cue, "start": cue["start"]+offset, "end": cue["end"]+offset} for cue in audio["cues"]])
+        cues.extend([{**cue, "start": cue["start"]+offset, "end": cue["end"]+offset, "words":[{**w,"start":w["start"]+offset,"end":w["end"]+offset} for w in cue.get("words",[])]} for cue in audio["cues"]])
         plan_scenes.append({**scene, "start": offset, "end": offset+audio["duration"], "duration": audio["duration"]})
         offset += audio["duration"]
     if config.subtitle_cues is not None:
@@ -479,11 +606,36 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     validate_cues(cues, narration, total_duration)
     write_captions(cues, output_dir, config)
     atomic_json(output_dir / "subtitle_cues.json", {"text_source": "narration_script", "timing_source": "manual" if config.subtitle_cues is not None else "measured_phrase_audio",
-                "word_alignment": False, "cues": cues})
+                "word_alignment": all(bool(cue.get("words")) for cue in cues), "cues": cues})
+    hook_manifest=None;hook_voice=None
+    if config.hook.mode!="off":
+        from studio.hooks import generate_hook_events
+        evidence=[{"id":scene["id"],"text":scene["narration"],"start":scene["start"],"end":scene["end"],"scene_id":scene["id"],"source":"script","is_spoiler":i==len(plan_scenes)-1} for i,scene in enumerate(plan_scenes)]
+        hook_manifest=generate_hook_events(config.hook,evidence,ctx)
+        if config.hook.voice_provider!="none" and hook_manifest["selected"]["text"]:
+            voice_config=config.model_copy(deep=True)
+            if config.hook.voice_provider=="local": voice_config.tts_provider="local";voice_config.voice=config.hook.voice_id or config.language
+            elif config.hook.voice_id: voice_config.voice=config.hook.voice_id
+            hook_key=_hash({"hook_text":hook_manifest["selected"]["text"],"provider":voice_config.tts_provider,"voice":voice_config.voice,"model":voice_config.tts_model,"speed":voice_config.speech_speed})
+            hook_voice=_voice(hook_manifest["selected"]["text"],voice_config,cache/"hook-voice"/hook_key,ctx,client)
+            if hook_voice["duration"]>config.hook.duration+.05:
+                raise ValueError(f"Голос хука длится {hook_voice['duration']:.1f} с, больше выбранных {config.hook.duration:g} с. Увеличьте длительность хука; текст не обрезается.")
+        atomic_json(output_dir/"hook.json",hook_manifest)
     width, height = config.output_size()
+    from studio.paths import resource_root
+    fonts_dir=str(custom_font_dir or resource_root()/"assets"/"fonts").replace("\\","/").replace(":","\\:").replace("'","\\'")
+    brand_path=None
+    if config.branding.enabled:
+        from studio.branding import render_brand_overlay
+        brand_path=output_dir/"brand-overlay.png"
+        render_brand_overlay((width,height),config.branding,brand_path)
     native_width, native_height = config.native_size()
     target_frames = round((config.target_duration_seconds if config.duration_mode == "exact" else total_duration) * config.fps)
     rendered, image_paths, provenance = [], [], []
+    local_identity=None
+    if config.animation_provider=="local":
+        directory=Path(config.local_model_dir)
+        local_identity=_hash([(str(path.relative_to(directory)),path.stat().st_size,path.stat().st_mtime_ns) for path in sorted(directory.rglob("*.safetensors"))])
     previous_frame = 0
     for index, (scene, audio, timed) in enumerate(zip(scenes, voices, plan_scenes)):
         ctx.check_cancel()
@@ -516,13 +668,15 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             _cache_manifest(image_dir, ["image.png"], image_params)
         image_paths.append(image_path)
         ctx.progress(.25 + .50 * index/len(scenes), "images", f"Сцена {index+1}/{len(scenes)}: изображение готово")
+        scene_provider = config.animation_provider if index in config.animation_indices() else "camera"
+        shot_width,shot_height = config.image_size() if scene_provider=="camera" else (native_width,native_height)
         shot_count = 1 if config.animation_mode == "loop" else math.ceil(audio["duration"] / config.clip_seconds)
         clips = []
         for shot in range(shot_count):
             ctx.check_cancel()
             motion_params = {"v": ENGINE_VERSION, "image": _file_hash(image_path), "prompt": scene["motion_prompt"],
-                             "provider": config.animation_provider, "model": config.animation_model,
-                             "resolution": config.animation_resolution, "size": (native_width,native_height),
+                             "provider": scene_provider, "model": config.animation_model, "device":config.local_device, "local_model_identity":local_identity,
+                             "resolution": f"{shot_width}x{shot_height}" if scene_provider=="camera" else config.animation_resolution, "size": (shot_width,shot_height),
                              "seconds": config.clip_seconds, "seed": config.seed+index*1000+shot}
             motion_dir = cache / "motion" / _hash(motion_params)
             motion_dir.mkdir(parents=True, exist_ok=True)
@@ -530,12 +684,15 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             motion_cached = _cached(motion_dir, ["motion.mp4"])
             motion_hits += int(bool(motion_cached))
             if not motion_cached:
-                if config.animation_provider == "demo":
+                if scene_provider == "camera":
+                    from .local_animation import camera_animation
+                    actual_provider = camera_animation(image_path,motion_path,width=shot_width,height=shot_height,seconds=config.clip_seconds,seed=motion_params["seed"],ctx=ctx)
+                elif scene_provider == "demo":
                     actual_provider = procedural_animation(image_path, motion_path, width=native_width, height=native_height,
                                             seconds=config.clip_seconds, seed=motion_params["seed"], ctx=ctx)
-                elif config.animation_provider == "local":
+                elif scene_provider == "local":
                     actual_provider = generate_local_animation(image_path, scene["motion_prompt"], motion_path, python=config.local_python,
-                        model_dir=config.local_model_dir, width=native_width, height=native_height,
+                        model_dir=config.local_model_dir, device=config.local_device, width=native_width, height=native_height,
                         seconds=config.clip_seconds, seed=motion_params["seed"], ctx=ctx)
                 else:
                     actual_provider = client.generate_animation(image_path, scene["motion_prompt"], config.animation_model,
@@ -549,7 +706,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             if config.animation_mode == "loop":
                 # The procedural trajectories are already periodic. AI clips get
                 # an explicit short end-to-start crossfade, always forward.
-                if config.animation_provider != "demo":
+                if scene_provider in {"local", "fal"}:
                     cycle_path = motion_dir / "motion_cycle.mp4"
                     if not cycle_path.is_file():
                         _cycle(motion_path, cycle_path, ctx)
@@ -565,7 +722,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         segment_start = previous_frame / config.fps
         segment_end = (previous_frame + frames) / config.fps
         previous_frame += frames
-        scene_cues = [{**cue, "start": max(0, cue["start"]-segment_start), "end": min(segment_end-segment_start, cue["end"]-segment_start)}
+        scene_cues = [{**cue, "start": max(0, cue["start"]-segment_start), "end": min(segment_end-segment_start, cue["end"]-segment_start), "words":[{**w,"start":max(0,w["start"]-segment_start),"end":min(segment_end-segment_start,w["end"]-segment_start)} for w in cue.get("words",[]) if w["end"]>segment_start and w["start"]<segment_end]}
                       for cue in cues if cue["end"] > segment_start and cue["start"] < segment_end]
         write_captions(scene_cues, output_dir, config, stem=scene_id)
         source_args = ["-stream_loop", "-1", "-i", str(clips[0])]
@@ -578,10 +735,24 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         filters = _fit_filter(width, height, config.fit) + f",fps={config.fps}"
         if config.subtitles:
             # cwd keeps paths fixed ASCII; user text is only ever in a data file.
-            filters += f",ass={scene_id}.ass"
+            filters += f",ass={scene_id}.ass:fontsdir='{fonts_dir}'"
+        if hook_manifest and config.hook.duration_mode=="within" and segment_start<config.hook.duration:
+            from studio.subtitles import write_subtitles
+            from studio.models import Subtitles,Cue
+            events=[Cue(start=max(0,e["start"]-segment_start),end=min(segment_end-segment_start,e["end"]-segment_start),text=e["text"]) for e in hook_manifest["events"] if e["end"]>segment_start and e["start"]<segment_end]
+            hookfolder=output_dir/"hook-scenes"/scene_id
+            write_subtitles(events,Subtitles(position="top",size=60,background=True,animation="pop",animation_intensity=config.hook.intensity),hookfolder,width,height)
+            shutil.copy2(hookfolder/"captions.ass",output_dir/(scene_id+"-hook.ass"))
+            filters+=f",ass={scene_id}-hook.ass:fontsdir='{fonts_dir}'"
+        filter_args=["-vf",filters]
+        if brand_path:
+            source_args += ["-loop","1","-i",str(brand_path)]
+            start=max(0,config.branding.start-segment_start);end=(config.branding.end or total_duration)-segment_start
+            graph=f"[0:v]{filters}[base];[base][1:v]overlay=0:0:enable='between(t,{start},{end})'[v]"
+            filter_args=["-filter_complex_threads","1","-filter_complex",graph,"-map","[v]"]
         ctx.progress(.28 + .50 * index/len(scenes), "render", f"Монтаж сцены {index+1}/{len(scenes)} — {width}×{height}")
         ctx.run([ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-filter_threads", "1", *source_args,
-                 "-vf", filters, "-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "veryfast",
+                 *filter_args, "-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "veryfast",
                  "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "2", str(temporary)], cwd=output_dir, timeout=7200)
         ctx.check_cancel()
         os.replace(temporary, segment)
@@ -596,6 +767,35 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
              "-i", str(output_dir / "narration.wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
              "-b:a", "192k", "-ar", "48000", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,apad", "-t", str(final_duration),
              "-movflags", "+faststart", str(temporary)], timeout=7200)
+    if hook_manifest:
+        # The narration remains complete. Extend adds an explicit prefix and
+        # shifts all exported caption/chapter timestamps by the same duration.
+        selected_text=hook_manifest["selected"]["text"]
+        if config.hook.duration_mode=="extend":
+            from studio.subtitles import write_subtitles
+            from studio.models import Cue,Subtitles
+            prefix_frames=round(config.hook.duration*config.fps);shift=prefix_frames/config.fps
+            folder=output_dir/"hook-prefix";folder.mkdir(exist_ok=True)
+            write_subtitles([Cue(start=0,end=shift,text=selected_text)] if selected_text else [],Subtitles(position="center",size=70,background=True,animation="pop"),folder,width,height)
+            audioargs=["-i",str(hook_voice["path"])] if hook_voice else ["-f","lavfi","-i","anullsrc=r=48000:cl=mono"]
+            prefix=folder/"prefix.mp4"
+            ctx.run([ffmpeg(),"-nostdin","-v","error","-y","-loop","1","-framerate",str(config.fps),"-i",str(image_paths[0]),*audioargs,"-vf",_fit_filter(width,height,config.fit)+f",ass=captions.ass:fontsdir='{fonts_dir}'","-frames:v",str(prefix_frames),"-af","apad","-t",str(shift),"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-threads","2","-c:a","aac","-ar","48000","-ac","1",str(prefix)],cwd=folder,timeout=7200)
+            concat=folder/"extend.ffconcat";_write_concat(concat,[prefix,temporary]);extended=output_dir/"hook-extended.mp4"
+            ctx.run([ffmpeg(),"-nostdin","-v","error","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(extended)],timeout=7200)
+            os.replace(extended,temporary);final_duration+=shift
+            for scene in plan_scenes:
+                for k in ("start","end","render_start","render_end"): scene[k]+=shift
+            cues=[{**cue,"start":cue["start"]+shift,"end":cue["end"]+shift,"words":[{**word,"start":word["start"]+shift,"end":word["end"]+shift} for word in cue.get("words",[])]} for cue in cues]
+            if selected_text: cues.insert(0,{"start":0,"end":shift,"text":selected_text})
+            write_captions(cues,output_dir,config)
+            atomic_json(output_dir/"subtitle_cues.json",{"text_source":"narration_script_plus_explicit_hook","timing_source":"measured_phrase_audio","cues":cues})
+            hook_manifest["time_map"]={"prefix_seconds":shift,"content_to_final":"t + prefix_seconds","reversible":True}
+        elif hook_voice:
+            mixed=output_dir/"hook-voice-mixed.mp4"
+            graph=f"[0:a]volume='{config.hook.source_volume}':enable='between(t,0,{config.hook.duration})'[base];[base][1:a]amix=inputs=2:duration=first:normalize=0[a]"
+            ctx.run([ffmpeg(),"-nostdin","-v","error","-y","-i",str(temporary),"-i",str(hook_voice["path"]),"-filter_complex",graph,"-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-movflags","+faststart",str(mixed)],timeout=7200)
+            os.replace(mixed,temporary)
+        atomic_json(output_dir/"hook.json",hook_manifest)
     ctx.progress(.92, "verify", "Проверка потоков, размера кадра, звука и декодирования")
     verification = verify_video(temporary, ctx=ctx)
     actual = probe(temporary)
@@ -606,13 +806,23 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     ctx.check_cancel()
     os.replace(temporary, output_dir / "output.mp4")
     if config.thumbnail:
-        _thumbnail(image_paths[0], output_dir / "thumbnail.jpg", config)
+        from studio.thumbnail import render_thumbnail
+        source=image_paths[0]
+        if config.thumbnail_style.source=="asset":
+            if not config.thumbnail_style.source_asset_id: raise ValueError("Выберите изображение обложки.")
+            source=Path(ctx.asset(config.thumbnail_style.source_asset_id)["path"])
+        elif config.thumbnail_style.source=="generate":
+            source=output_dir/"thumbnail-source.png"
+            client.generate_image(config.thumbnail_style.generation_prompt or config.visual_style+". "+config.title,config.image_model,*config.image_size(),source,seed=config.seed,scene_id="thumbnail")
+        thumbmeta=render_thumbnail(source,output_dir/"thumbnail.jpg",config.thumbnail_style,title=config.title,orientation=config.orientation)
+        thumbmeta.update(source=config.thumbnail_style.source, image_generation_paid=config.thumbnail_style.source=="generate", api_cost_usd=None if config.thumbnail_style.source=="generate" else 0, composition_api_cost_usd=0)
+        atomic_json(output_dir/"thumbnail.json",thumbmeta)
     metadata = {"title": config.title, "description": narration[:4500], "tags": ["история", "Felinema"],
                 "chapters": [{"start": round(s["render_start"], 3), "title": s["heading"]} for s in plan_scenes],
                 "contains_synthetic_media": True, "format": "short" if config.orientation != "landscape" and final_duration <=180 else "long",
                 "published": False}
-    if client and config.animation_provider != "demo":
-        written = _llm_json(client.generate_text(
+    if text_client and config.resolved_text_provider() != "local_rules":
+        written = _llm_json(text_client.generate_text(
             "Return JSON {title:string,description:string,tags:[string]} grounded ONLY in the provided narrated story. "
             "Do not add facts or events. Do not call it verified news. Language=" + config.language + ". Story=" + narration,
             config.text_model, stage="metadata"))
@@ -622,13 +832,13 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             raise ValueError("Модель вернула некорректные теги.")
         metadata.update(title=written["title"][:100], description=written["description"][:4500], tags=written["tags"][:20])
     atomic_json(output_dir / "metadata.json", metadata)
-    plan = {"mode": "story", "original_script": config.script_text, "narration_script": narration, "scenes": plan_scenes,
+    plan = {"mode": config.mode, "original_script": config.script_text, "narration_script": narration, "scenes": plan_scenes,
             "target_duration_seconds": config.target_duration_seconds, "measured_narration_seconds": raw_duration,
             "duration": final_duration, "output": {"width": width, "height": height, "fps": config.fps, "codec": "h264", "fit": config.fit},
             "native_animation_resolution": config.animation_resolution, "animation_provider": config.animation_provider,
-            "unique_animation_seconds": len(provenance)*config.clip_seconds, "coverage_mode": config.animation_mode,
-            "caption_timing": "manual" if config.subtitle_cues else "measured_phrase_audio", "is_ai_i2v": config.animation_provider != "demo",
-            "cache_hits": {"audio": audio_hits, "images": image_hits, "motion": motion_hits}}
+            "unique_ai_animation_seconds": sum(config.clip_seconds for p in provenance if p["actual_provider"].get("ai_generated") or p["actual_provider"].get("provider")=="fal"), "unique_animation_seconds":len(provenance)*config.clip_seconds, "coverage_mode": config.animation_mode,
+            "caption_timing": "manual" if config.subtitle_cues else "provider_word_alignment" if all(bool(cue.get("words")) for cue in cues) else "measured_phrase_audio", "is_ai_i2v": config.animation_provider in {"fal","local"} and bool(config.animation_indices()), "animated_scene_count":len(config.animation_indices()),
+            "originality":originality, "hook":hook_manifest, "branding":config.branding.model_dump(), "cache_hits": {"audio": audio_hits, "images": image_hits, "motion": motion_hits}}
     atomic_json(output_dir / "plan.json", plan)
     atomic_json(output_dir / "timeline.json", plan)
     atomic_json(output_dir / "provenance.json", {"engine": ENGINE_VERSION, "scenes": provenance, "paid_calls": False if not client else "see durable provider journal"})

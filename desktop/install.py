@@ -17,7 +17,7 @@ from typing import Callable
 
 from desktop.installer_progress import InstallProgress, ProgressWindow
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 MANIFEST = "INSTALL_MANIFEST.json"
 ALLOWED_DIRS = {"_internal", "desktop", "frontend", "assets", "bin", "runtime", "docs", "prerequisites", "third-party-licenses"}
 ALLOWED_FILES = {"Felinema.exe", "Felinema", "Felinema.vbs", "Install-Felinema.vbs", "README_DESKTOP.md", "README.md", "README_RU.md", "START-HERE-RU.txt", "THIRD_PARTY_NOTICES.md", "LICENSE"}

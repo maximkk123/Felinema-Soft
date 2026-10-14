@@ -32,6 +32,7 @@ import { Publishing } from "./Publishing";
 import { ProcessingSettings } from "./ProcessingSettings";
 import { Field, Select } from "./StudioTools";
 import "./style.css";
+import "./features.css";
 
 type Workspace = {
   config: Config;
@@ -681,7 +682,7 @@ function App() {
               ? `В работе: ${activeJobs.length}`
               : "Ваши материалы остаются на компьютере"}
           </span>
-          <span>FELINEMA 0.7.0</span>
+          <span>FELINEMA 0.8.0</span>
         </footer>
       </div>
       {dialog === "publishing" && (
@@ -1183,7 +1184,7 @@ function App() {
                     : "нет актуального сигнала"}
                 </p>
                 <p>FFmpeg: {health?.ffmpeg ? "доступен" : "не найден"}</p>
-                <p>Версия: {health?.version || "0.7.0"}</p>
+                <p>Версия: {health?.version || "0.8.0"}</p>
               </div>
               <details>
                 <summary>Возможности этой установки</summary>

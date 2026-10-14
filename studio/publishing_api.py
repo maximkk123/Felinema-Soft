@@ -61,10 +61,12 @@ class PublishingService:
         self.root=self.directory/'youtube'; self.root.mkdir(parents=True,exist_ok=True)
         self.database=self.root/'accounts.sqlite3'
         self.publisher=publisher or YouTubePublisher(secrets_store=SecureStore('felinema.youtube'))
-        self._lock=threading.RLock(); self._threads=[]
+        self._lock=threading.RLock(); self._threads=[]; self._publishers={}
         with self.db() as db:
             db.executescript('''CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY,name TEXT NOT NULL,youtube_channel_id TEXT NOT NULL DEFAULT '',status TEXT NOT NULL,created TEXT NOT NULL,error TEXT);
                 CREATE TABLE IF NOT EXISTS uploads(id TEXT PRIMARY KEY,account_id TEXT NOT NULL,job_id TEXT NOT NULL,output_index INTEGER NOT NULL,status TEXT NOT NULL,video_id TEXT,error TEXT,request TEXT NOT NULL,created TEXT NOT NULL,updated TEXT NOT NULL,UNIQUE(account_id,job_id,output_index));''')
+            columns={row['name'] for row in db.execute('PRAGMA table_info(accounts)')}
+            if 'network_snapshot' not in columns:db.execute('ALTER TABLE accounts ADD COLUMN network_snapshot TEXT')
             db.execute("UPDATE uploads SET status='unknown',error='The application stopped during upload. Check YouTube Studio before sending this output again.',updated=? WHERE status IN ('queued','running')",(timestamp(),))
             db.execute("UPDATE accounts SET status='disconnected',error='OAuth connection was interrupted; connect again.' WHERE status='connecting'")
 
@@ -75,20 +77,41 @@ class PublishingService:
         except Exception: db.rollback(); raise
         finally: db.close()
 
+    def close(self):
+        for thread in self._threads:thread.join(timeout=2)
+        if any(thread.is_alive() for thread in self._threads):return
+        for publisher in self._publishers.values():publisher.client.close()
+        self.publisher.client.close()
+
     def account(self,ident):
         with self.db() as db: row=db.execute('SELECT * FROM accounts WHERE id=?',(ident,)).fetchone()
         if not row: raise ValueError('YouTube account was not found')
         return dict(row)
 
+    def publisher_for(self,account):
+        snapshot=account.get('network_snapshot')
+        if not snapshot:return self.publisher
+        snapshot=json.loads(snapshot) if isinstance(snapshot,str) else snapshot
+        key=(account['id'],snapshot['id'],snapshot['version'])
+        with self._lock:
+            if key not in self._publishers:
+                from studio.network_profiles import NetworkProfileService
+                client=NetworkProfileService(self.directory).client_for(snapshot,channel_id=account['id'],oauth_binding=account['youtube_channel_id'])
+                self._publishers[key]=YouTubePublisher(secrets_store=self.publisher.secrets,client=client)
+            return self._publishers[key]
+
     def accounts(self):
         with self.db() as db: values=[dict(row) for row in db.execute('SELECT * FROM accounts ORDER BY created')]
-        return [dict(value,connected=value['status']=='connected' and self.publisher.connected(value['id'])) for value in values]
+        return [dict(value,connected=value['status']=='connected' and self.publisher_for(value).connected(value['id'],value['youtube_channel_id'])) for value in values]
 
     def connect(self,body:dict,callback_url:str):
+        with self._lock:return self._connect(body,callback_url)
+
+    def _connect(self,body:dict,callback_url:str):
         ident=body.get('account_id') or uuid.uuid4().hex
         if body.get('account_id'): self.account(ident)
         with self.db() as db:
-            if not body.get('account_id') and db.execute('SELECT count(*) FROM accounts').fetchone()[0]>=10: raise ValueError('At most ten YouTube accounts can be connected')
+            if not body.get('account_id') and db.execute('SELECT count(*) FROM accounts').fetchone()[0]>=100: raise ValueError('At most 100 YouTube accounts can be connected')
         client=body.get('client_json')
         if isinstance(client,str): client=json.loads(client)
         if not client:
@@ -96,25 +119,41 @@ class PublishingService:
             client_id=get_key('youtube_client_id'); secret=get_key('youtube_client_secret')
             if not client_id or not secret: raise ValueError('Upload a Google Desktop OAuth client JSON or configure YouTube Client ID and Client Secret in Settings')
             client={'installed':{'client_id':client_id,'client_secret':secret,'auth_uri':'https://accounts.google.com/o/oauth2/auth','token_uri':'https://oauth2.googleapis.com/token'}}
-        self.publisher.save_oauth_client(ident,client)
+        snapshot=None
+        if body.get('network_profile_id'):
+            from studio.network_profiles import NetworkProfileService
+            snapshot=NetworkProfileService(self.directory).snapshot(body['network_profile_id'],body.get('network_profile_version'))
+        elif body.get('account_id'):
+            previous=self.account(ident);snapshot=json.loads(previous['network_snapshot']) if previous.get('network_snapshot') else None
+        publisher=self.publisher_for({'id':ident,'youtube_channel_id':body.get('youtube_channel_id',''),'network_snapshot':snapshot})
+        publisher.save_oauth_client(ident,client)
         channel=body.get('youtube_channel_id','')
         if channel:
             from autotube.config import Channel
             Channel(youtube_channel_id=channel)
-        result=self.publisher.begin_connect(ident,channel,callback_url,allow_any_channel=True)
+        result=publisher.begin_connect(ident,channel,callback_url,allow_any_channel=True)
         with self.db() as db:
-            db.execute('INSERT INTO accounts VALUES(?,?,?,?,?,NULL) ON CONFLICT(id) DO UPDATE SET status=excluded.status,error=NULL',(ident,str(body.get('name') or 'YouTube')[:100],channel,'connecting',timestamp()))
+            db.execute('INSERT INTO accounts(id,name,youtube_channel_id,status,created,error,network_snapshot) VALUES(?,?,?,?,?,NULL,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,error=NULL,network_snapshot=excluded.network_snapshot',(ident,str(body.get('name') or 'YouTube')[:100],channel,'connecting',timestamp(),json.dumps(snapshot) if snapshot else None))
         return {'id':ident,'account_id':ident,'status':'pending',**result}
 
     def callback(self,state,code):
-        pending=self.publisher.pending.get(state)
+        publisher=next((p for p in [self.publisher,*self._publishers.values()] if state in p.pending),None)
+        if not publisher:raise ValueError('OAuth state is invalid or expired')
+        pending=publisher.pending.get(state)
         ident=pending.get('channel') if pending else None
-        try: result=self.publisher.finish_connect(state,code)
+        previous=pending.get('previous_token') if pending else None
+        try: result=publisher.finish_connect(state,code)
         except (ValueError,RuntimeError) as exc:
             if ident:
                 with self.db() as db: db.execute("UPDATE accounts SET status='failed',error=? WHERE id=?",(redact(str(exc)),ident))
             raise
-        with self.db() as db: db.execute("UPDATE accounts SET status='connected',youtube_channel_id=?,error=NULL WHERE id=?",(result['youtube_channel_id'],result['channel_id']))
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            if db.execute('SELECT 1 FROM accounts WHERE youtube_channel_id=? AND id<>?',(result['youtube_channel_id'],result['channel_id'])).fetchone():
+                if previous:publisher.secrets.set('token:'+result['channel_id'],previous)
+                else:publisher.secrets.delete('token:'+result['channel_id'])
+                raise ValueError('This real YouTube channel is already connected')
+            db.execute("UPDATE accounts SET status='connected',youtube_channel_id=?,error=NULL WHERE id=?",(result['youtube_channel_id'],result['channel_id']))
         return self.account(result['channel_id'])
 
     def disconnect(self,ident):
@@ -171,7 +210,7 @@ class PublishingService:
     def submit(self,request:UploadRequest,*,background=True):
         if not request.confirm: raise ValueError('Confirm sending this video to the selected YouTube account')
         account=self.account(request.account_id)
-        if account['status']!='connected' or not self.publisher.connected(account['id']): raise ValueError('Connect this YouTube account before sending a video')
+        if account['status']!='connected' or not self.publisher_for(account).connected(account['id'],account['youtube_channel_id']): raise ValueError('Connect this YouTube account before sending a video')
         job,path=self.output(request.job_id,request.output_index)
         thumbnail=None
         if request.thumbnail_asset_id:
@@ -198,21 +237,22 @@ class PublishingService:
         from autotube.publisher import API
         with self._lock:
             try:
+                publisher=self.publisher_for(account)
                 self._update(ident,'running')
                 # Verify again immediately before the first byte may leave this machine.
                 measured=verify_video(path)
                 metadata={'title':request.title,'description':request.description,'tags':request.tags,'language':'ru'}
                 journal=self.root/'uploads'/ident/'upload_state.json'
-                result=self.publisher.upload(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video=path,metadata=metadata,journal=journal,publishing_enabled=request.confirm,made_for_kids=request.made_for_kids,contains_synthetic_media=request.contains_synthetic_media)
+                result=publisher.upload(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video=path,metadata=metadata,journal=journal,publishing_enabled=request.confirm,made_for_kids=request.made_for_kids,contains_synthetic_media=request.contains_synthetic_media)
                 video_id=result['video_id']; self._update(ident,'uploaded_private',video_id=video_id)
                 if request.privacy!='private':
-                    token=self.publisher._token(account['id'],account['youtube_channel_id'])
+                    token=publisher._token(account['id'],account['youtube_channel_id'])
                     # The upload has a confirmed video_id: privacy failure never repeats MP4 upload.
-                    response=self.publisher.client.put(API+'/videos',params={'part':'status'},headers={'Authorization':'Bearer '+token},json={'id':video_id,'status':{'privacyStatus':request.privacy,'selfDeclaredMadeForKids':request.made_for_kids,'containsSyntheticMedia':request.contains_synthetic_media}})
+                    response=publisher.client.put(API+'/videos',params={'part':'status'},headers={'Authorization':'Bearer '+token},json={'id':video_id,'status':{'privacyStatus':request.privacy,'selfDeclaredMadeForKids':request.made_for_kids,'containsSyntheticMedia':request.contains_synthetic_media}})
                     if response.status_code!=200:
                         self._update(ident,'privacy_failed',f'Video uploaded privately; setting privacy failed (HTTP {response.status_code})',video_id); return
                 if thumbnail:
-                    result=self.publisher.upload_thumbnail(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video_id=video_id,thumbnail=Path(thumbnail),journal=journal,kind='short' if measured.get('height',0)>measured.get('width',0) and measured.get('duration',0)<=180 else 'long')
+                    result=publisher.upload_thumbnail(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video_id=video_id,thumbnail=Path(thumbnail),journal=journal,kind='short' if measured.get('height',0)>measured.get('width',0) and measured.get('duration',0)<=180 else 'long')
                     if result.get('thumbnail_status')=='failed':
                         self._update(ident,'thumbnail_failed','Video uploaded; thumbnail failed. The MP4 will not be uploaded again.',video_id); return
                 self._update(ident,'published' if request.privacy=='public' else 'uploaded_'+request.privacy,video_id=video_id)

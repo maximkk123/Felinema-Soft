@@ -22,9 +22,10 @@ class Strict(BaseModel):
 
 class AutomationProfile(Strict):
     execution_mode:Literal['local','hybrid','cloud']='local'
-    planner:Literal['local','cloud']='local'
+    planner:Literal['local','cloud','api','local_model']='local'
     provider:str=Field(default='openai',max_length=100)
     model:str=Field(default='',max_length=200)
+    local_endpoint:str=Field(default='http://127.0.0.1:11434/v1',max_length=500)
 
 
 class SubtitleProfile(Strict):
@@ -187,5 +188,119 @@ def create_router(directory:Path,store):
         if set(payload)-{'remote'} or ('remote' in payload and not isinstance(payload['remote'],bool)):
             raise ValueError('Параметры проверки: remote=true/false.')
         return test_connection(provider,remote=payload.get('remote',False))
+
+
+    @router.get('/provider-services')
+    def services():
+        from .providers import service_catalog
+        return service_catalog(directory)
+
+    @router.post('/provider-prices/refresh')
+    def refresh_prices(payload:dict=Body(default={})):
+        from .providers import refresh_price_sources
+        if set(payload)-{'provider'}:raise ValueError('Неизвестный параметр обновления цен.')
+        return refresh_price_sources(directory,provider=payload.get('provider'))
+
+    @router.get('/languages')
+    def languages(q:str=''):
+        from .languages import language_catalog
+        return language_catalog(q)
+
+    @router.get('/voices')
+    def voices(provider:str='local',language:str|None=None):
+        from .languages import voice_catalog
+        return voice_catalog(provider,language)
+
+    @router.post('/voices/preview')
+    def preview_voice(payload:dict=Body(...)):
+        import hashlib,subprocess,os
+        from .languages import validate_voice,espeak_executable
+        from .media import probe
+        if set(payload)-{'provider','language','voice','text'}:raise ValueError('Неизвестный параметр образца голоса.')
+        if payload.get('provider','local')!='local':
+            raise ProviderError('Этот образец использует только локальный голос. Платная проверка требует отдельного бюджета и явного разрешения.')
+        text=payload.get('text','')
+        if not isinstance(text,str) or not text.strip() or len(text)>400:
+            raise ValueError('Введите текст образца на выбранном языке: 1..400 символов.')
+        language=payload.get('language','ru');voice=payload.get('voice',language)
+        compatibility=validate_voice('local','system',language,voice)
+        executable=espeak_executable()
+        engine=Path(executable).stat()
+        digest=hashlib.sha256(json.dumps([text,language,compatibility['voice'],executable,engine.st_size,engine.st_mtime_ns],ensure_ascii=False).encode()).hexdigest()
+        root=Path(directory)/'voice-previews';root.mkdir(parents=True,exist_ok=True)
+        output=root/(digest+'.wav');cached=output.is_file() and not output.is_symlink()
+        if not cached:
+            temporary=root/(digest+'.'+uuid.uuid4().hex+'.partial.wav')
+            try:
+                subprocess.run([executable,'-v',compatibility['voice'],'-s','165','-w',str(temporary),'--stdin'],input=text.encode('utf-8'),capture_output=True,timeout=30,check=True)
+                metadata=probe(temporary)
+                if not metadata.get('has_audio') or not float(metadata.get('duration') or 0)>0:raise ProviderError('Локальный движок не создал корректный аудиообразец.')
+                os.replace(temporary,output)
+            except (OSError,subprocess.SubprocessError):
+                raise ProviderError('Не удалось создать локальный образец. Проверьте установленный eSpeak NG и выбранный голос.') from None
+            finally:temporary.unlink(missing_ok=True)
+        metadata=probe(output)
+        return {'audio_url':'/api/voices/preview/'+digest+'.wav','duration':float(metadata['duration']),'api_cost_usd':0,
+                'provider':'local','voice':compatibility['voice'],'language':language,'cached':cached,'text':text,'quality_verified':False}
+
+    @router.get('/voices/preview/{filename}')
+    def preview_audio(filename:str):
+        import re
+        from fastapi.responses import FileResponse
+        from .paths import contained_file
+        if not re.fullmatch(r'[a-f0-9]{64}\.wav',filename):raise HTTPException(404,'Образец не найден.')
+        return FileResponse(contained_file(Path(directory)/'voice-previews',filename),media_type='audio/wav',filename=filename)
+
+    @router.post('/local-llm/test')
+    def local_model(payload:dict=Body(...)):
+        from .cloud import local_llm_status
+        if set(payload)-{'endpoint','model'}:raise ValueError('Неизвестный параметр локальной модели.')
+        return local_llm_status(payload.get('endpoint','http://127.0.0.1:11434/v1'),payload.get('model'))
+
+    @router.post('/budget/calculate')
+    def budget_calculate(payload:dict=Body(...)):
+        from .budget import calculate_budget
+        return calculate_budget(payload,data_dir=directory)
+
+    @router.post('/budget/alternatives')
+    def budget_options(payload:dict=Body(...)):
+        from .budget import economical_alternatives
+        return economical_alternatives(payload,data_dir=directory)
+
+    @router.get('/budget/scenarios')
+    def scenarios():
+        return store.setting('budget_scenarios',[])
+
+    @router.post('/budget/scenarios')
+    def save_scenario(payload:dict=Body(...)):
+        from .budget import BudgetScenario,calculate_budget
+        scenario=BudgetScenario.model_validate(payload.get('scenario'))
+        name=payload.get('name','Бюджетный сценарий')
+        if not isinstance(name,str) or not name.strip() or len(name)>200:raise ValueError('Некорректное имя сценария.')
+        calculation=calculate_budget(scenario,data_dir=directory)
+        value={'id':uuid.uuid4().hex,'name':name.strip(),'created':datetime.now(timezone.utc).isoformat(),'scenario':scenario.model_dump(mode='json'),'calculation':calculation}
+        # Settings use a transaction; immutable versions never replace a course baseline.
+        with store.connection(write=True) as db:
+            row=db.execute('SELECT value FROM settings WHERE name=?',('budget_scenarios',)).fetchone()
+            existing=json.loads(row['value']) if row else []
+            existing.append(value)
+            if len(existing)>500:raise ValueError('Сохранено 500 сценариев; удалите ненужные версии перед добавлением.')
+            db.execute('INSERT INTO settings(name,value) VALUES(?,?) ON CONFLICT(name) DO UPDATE SET value=excluded.value',('budget_scenarios',json.dumps(existing,ensure_ascii=False,allow_nan=False)))
+        return value
+
+    @router.get('/budget/scenarios/{ident}/export')
+    def export_scenario(ident:str,format:str='json'):
+        from fastapi.responses import Response
+        import csv,io
+        value=next((item for item in scenarios() if item['id']==ident),None)
+        if value is None:raise HTTPException(404,'Бюджетный сценарий не найден.')
+        if format=='json':return Response(json.dumps(value,ensure_ascii=False,indent=2),media_type='application/json',headers={'Content-Disposition':'attachment; filename=budget-'+ident+'.json'})
+        if format!='csv':raise ValueError('Формат экспорта: json/csv.')
+        output=io.StringIO();writer=csv.writer(output);writer.writerow(['channel','format','stage','model','monthly_units','expected_usd','price_status'])
+        for channel in value['calculation']['channels']:
+            for plan in channel['formats']:
+                for stage in plan['monthly_stages']:
+                    writer.writerow([channel['channel_id'],plan['id'],stage['stage'],stage.get('model'),stage.get('monthly_units'),stage.get('monthly_expected_usd'),stage.get('price_status')])
+        return Response('\ufeff'+output.getvalue(),media_type='text/csv',headers={'Content-Disposition':'attachment; filename=budget-'+ident+'.csv'})
 
     return router

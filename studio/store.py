@@ -10,6 +10,8 @@ import time
 import uuid
 from typing import Any
 
+from filelock import FileLock
+
 from .paths import data_root
 from .runtime import redact
 
@@ -68,13 +70,19 @@ class Store:
             db.close()
 
     def _initialize(self):
+        # The API and worker start independently. SQLite's individual DDL locks
+        # do not protect the read-schema/ALTER sequence or the backup decision.
+        with FileLock(str(self.directory / "schema.lock"), timeout=60):
+            self._initialize_unlocked()
+
+    def _initialize_unlocked(self):
         db = sqlite3.connect(self.path, timeout=30)
         try:
             version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version > 2:
+            if version > 3:
                 raise RuntimeError("База создана новой версией Felinema. Понижение версии недопустимо.")
             tables = db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
-            if tables and version < 2:
+            if tables and version < 3:
                 backup = self.directory / "backups" / f"studio-v{version}-{time.time_ns()}.sqlite3"
                 with sqlite3.connect(backup) as target:
                     db.backup(target)
@@ -114,8 +122,10 @@ class Store:
                     db.execute("ALTER TABLE jobs ADD COLUMN plan TEXT")
                 if table == "jobs" and "external_id" not in columns:
                     db.execute("ALTER TABLE jobs ADD COLUMN external_id TEXT")
+                if table == "jobs" and "execution_context" not in columns:
+                    db.execute("ALTER TABLE jobs ADD COLUMN execution_context TEXT NOT NULL DEFAULT '{}'")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS jobs_external_id ON jobs(external_id) WHERE external_id IS NOT NULL")
-            db.execute("PRAGMA user_version=2")
+            db.execute("PRAGMA user_version=3")
             db.commit()
         finally:
             db.close()
@@ -125,7 +135,7 @@ class Store:
         if row is None:
             return None
         value = dict(row)
-        for field in ("config", "metadata", "result", "plan"):
+        for field in ("config", "metadata", "result", "plan", "execution_context"):
             if field in value and value[field] is not None:
                 value[field] = json.loads(value[field])
         return value
@@ -244,6 +254,8 @@ class Store:
                 if existing:
                     if existing["config"] != encoded(payload["config"]) or existing["mode"] != payload["mode"] or existing["kind"] != payload.get("kind", "automatic"):
                         raise Conflict("Идентификатор задания уже связан с другими параметрами.")
+                    if existing["execution_context"] != encoded(payload.get("execution_context") or {}):
+                        raise Conflict("Идентификатор задания уже связан с другим каналом или сетевым профилем.")
                     return self._row(existing)
             if project_id:
                 project = db.execute("SELECT id FROM projects WHERE id=?", (project_id,)).fetchone()
@@ -255,8 +267,8 @@ class Store:
                 trashed = db.execute("SELECT p.id FROM projects p JOIN project_trash t ON t.project_id=p.id WHERE p.config=?", (encoded(payload["config"]),)).fetchone()
                 if trashed:
                     raise Conflict("Проект с этими настройками находится в корзине.")
-            db.execute("INSERT INTO jobs(id,project_id,mode,config,kind,plan,status,stage,created,updated,external_id) VALUES(?,?,?,?,?,?,'queued','queued',?,?,?)",
-                       (ident, project_id, payload["mode"], encoded(payload["config"]), payload.get("kind", "automatic"), encoded(payload["plan"]) if payload.get("plan") is not None else None, created, created, external_id))
+            db.execute("INSERT INTO jobs(id,project_id,mode,config,kind,plan,status,stage,created,updated,external_id,execution_context) VALUES(?,?,?,?,?,?,'queued','queued',?,?,?,?)",
+                       (ident, project_id, payload["mode"], encoded(payload["config"]), payload.get("kind", "automatic"), encoded(payload["plan"]) if payload.get("plan") is not None else None, created, created, external_id, encoded(payload.get("execution_context") or {})))
             db.execute("INSERT INTO events(job_id,at,stage,message) VALUES(?,?,'queued','Задание добавлено в очередь')", (ident, created))
         return self.job(ident)
 
@@ -273,9 +285,11 @@ class Store:
             value["events"] = [dict(event) for event in db.execute("SELECT at,stage,message FROM (SELECT id,at,stage,message FROM events WHERE job_id=? ORDER BY id DESC LIMIT 500) ORDER BY id", (ident,))]
         return value
 
-    def claim_job(self) -> dict | None:
+    def claim_job(self, *, allow_local_animation: bool = True) -> dict | None:
         with self.connection(write=True) as db:
-            row = db.execute("SELECT * FROM jobs WHERE status='queued' AND cancel=0 ORDER BY created LIMIT 1").fetchone()
+            # A waiting GPU/model job must not consume every CPU render slot.
+            resource_filter = "" if allow_local_animation else " AND COALESCE(json_extract(config,'$.animation_provider'),'') != 'local'"
+            row = db.execute("SELECT * FROM jobs WHERE status='queued' AND cancel=0" + resource_filter + " ORDER BY created LIMIT 1").fetchone()
             if row is None:
                 return None
             db.execute("UPDATE jobs SET status='running',stage='prepare',updated=? WHERE id=?", (timestamp(), row["id"]))
@@ -327,7 +341,8 @@ class Store:
 
     def recover_interrupted(self):
         with self.connection(write=True) as db:
-            db.execute("UPDATE jobs SET status='interrupted',stage='interrupted',error='Предыдущий worker завершился. Доступно продолжение с сохранёнными материалами.',updated=? WHERE status='running'", (timestamp(),))
+            db.execute("UPDATE jobs SET status='cancelled',stage='cancelled',error='Отмена сохранена до завершения предыдущего worker.',updated=? WHERE status='running' AND cancel=1", (timestamp(),))
+            db.execute("UPDATE jobs SET status='interrupted',stage='interrupted',error='Предыдущий worker завершился. Доступно продолжение с сохранёнными материалами.',updated=? WHERE status='running' AND cancel=0", (timestamp(),))
 
     def setting(self, name: str, default=None):
         with self.connection() as db:

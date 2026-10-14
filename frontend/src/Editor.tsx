@@ -24,6 +24,11 @@ import {
   Toggle,
 } from "./StudioTools";
 import { VideoPreview } from "./VideoPreview";
+import { SubtitleGallery } from "./SubtitleGallery";
+import { HookControls } from "./HookControls";
+import { FilmControls } from "./FilmControls";
+import { Story } from "./Story";
+import { api } from "./api";
 const titles: Record<string, string> = {
   edits: "Из материала — в момент",
   general: "Один кадр. Несколько взглядов",
@@ -66,6 +71,7 @@ export function Editor({
   const [selectedClip, setSelectedClip] = useState(0);
   const [monitor, setMonitor] = useState<"source" | "result">("source");
   const [mobile, setMobile] = useState("monitor");
+  const [generatedError, setGeneratedError] = useState("");
   const patch = (key: string, value: Config) =>
     change({ [key]: { ...c[key], ...value } });
   const clips: Config[] = c.clips || [];
@@ -117,6 +123,34 @@ export function Editor({
   };
   const image =
     source?.category === "image" || source?.metadata.type === "image";
+  if (mode === "faceless" && c.faceless?.source_mode === "generated")
+    return (
+      <div className="generated-faceless">
+        <div className="generated-toolbar">
+          <span className="badge sage">FACELESS · БЕЗ ИСХОДНИКОВ</span>
+          <button
+            className="button subtle"
+            onClick={() => patch("faceless", { source_mode: "own" })}
+          >
+            Перейти к своим материалам
+          </button>
+        </div>
+        {generatedError && <p className="notice error">{generatedError}</p>}
+        <Story
+          config={c.faceless.story_config}
+          onChange={(v) =>
+            patch("faceless", {
+              story_config: { ...c.faceless.story_config, ...v },
+            })
+          }
+          assets={assets}
+          job={job}
+          onJob={() => {}}
+          onError={setGeneratedError}
+          onRun={() => run("automatic")}
+        />
+      </div>
+    );
   return (
     <div className="editor-workspace">
       <div className="modebar">
@@ -126,6 +160,24 @@ export function Editor({
             {titles[mode]}
             <span className="title-dot">.</span>
           </h1>
+          {mode === "faceless" && (
+            <button
+              className="text-button"
+              onClick={async () => {
+                try {
+                  const defaults = await api("/story/defaults");
+                  patch("faceless", {
+                    source_mode: "generated",
+                    story_config: { ...defaults, ...c.faceless.story_config },
+                  });
+                } catch (e) {
+                  setGeneratedError((e as Error).message);
+                }
+              }}
+            >
+              Создавать из темы · без исходников
+            </button>
+          )}
         </div>
         <span className="badge sage">
           ●{" "}
@@ -559,8 +611,8 @@ export function Editor({
                   label="Тип отбора"
                   value={c.autocut.selection}
                   options={[
-                    ["continuous", "Цельный фрагмент"],
-                    ["montage", "Монтаж нескольких фрагментов"],
+                    ["continuous", "Цельный момент"],
+                    ["montage", "Сюжетная сборка"],
                   ]}
                   onChange={(v) => patch("autocut", { selection: v })}
                 />
@@ -589,17 +641,29 @@ export function Editor({
             )}
             {mode === "edits" && (
               <Section title="Ритм и отбор">
-                <NumberField
-                  label="Длительность, с"
-                  value={c.automation.target_duration}
-                  min={1}
-                  onChange={(v) => patch("automation", { target_duration: v })}
-                />
                 <Toggle
                   label="Удалять паузы"
                   value={c.edits.remove_pauses}
                   onChange={(v) => patch("edits", { remove_pauses: v })}
                 />
+                {c.edits.remove_pauses && (
+                  <>
+                    <NumberField
+                      label="Порог тишины, dB"
+                      value={c.edits.pause_silence_db ?? -42}
+                      min={-80}
+                      max={-15}
+                      onChange={(v) => patch("edits", { pause_silence_db: v })}
+                    />
+                    <Toggle
+                      label="Сохранять паузы между предложениями"
+                      value={c.edits.preserve_sentence_pauses ?? true}
+                      onChange={(v) =>
+                        patch("edits", { preserve_sentence_pauses: v })
+                      }
+                    />
+                  </>
+                )}
                 <Toggle
                   label="Музыкальный DROP"
                   value={c.edits.drop.enabled}
@@ -635,6 +699,14 @@ export function Editor({
                 )}
               </Section>
             )}
+            {["edits", "autocut"].includes(mode) && (
+              <FilmControls config={c} mode={mode} onChange={change} />
+            )}
+            <HookControls
+              config={c}
+              mode={mode}
+              onChange={(v) => patch("hook", v)}
+            />
             <Section title="Переходы и цвет" open={false}>
               <Select
                 label="Переход"
@@ -757,6 +829,14 @@ export function Editor({
               )}
             </Section>
             <Section title="Субтитры" open={false}>
+              <SubtitleGallery
+                assets={assets}
+                value={c.subtitles}
+                onChange={(v) => patch("subtitles", v)}
+                videoUrl={source?.url}
+                assetId={source?.id}
+                format={c.format}
+              />
               <Toggle
                 label="Показывать субтитры"
                 value={c.subtitles.enabled}

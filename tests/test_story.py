@@ -86,7 +86,9 @@ def test_historical_paid_price_is_not_claimed_verified():
     assert not value["prices_verified"]
     assert not value["within_budget"]
     assert value["historical_within_budget"]
-    assert {"images", "animation", "tts", "script", "storyboard", "metadata"} <= set(value["unknown_components"])
+    assert {"script", "storyboard", "metadata"} <= set(value["unknown_components"])
+    # Public media rates may be freshly verified; text-router billing is still
+    # unknown, so the complete production remains blocked in a strict budget.
 
 
 def test_explicit_tariff_review_updates_estimate_without_network(tmp_path):

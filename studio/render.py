@@ -14,7 +14,7 @@ from .analysis import make_plan, autocut_plans, transcribe_asset, remove_word_pa
 from .runtime import Cancelled, atomic_json, ffmpeg
 from .media import probe, verify_video
 
-VERSION='native-editor-0.7.0-v7'
+VERSION='native-editor-0.8.0-v2'
 
 
 def _image(asset):
@@ -50,32 +50,57 @@ def prepared_config(config,kind):
     return result
 
 
+from functools import lru_cache
+
+@lru_cache(maxsize=4)
+def _ffmpeg_has_filter(executable,name):
+    import subprocess,re
+    result=subprocess.run([executable,'-hide_banner','-filters'],capture_output=True,text=True,timeout=20)
+    return result.returncode==0 and bool(re.search(r'\b'+re.escape(name)+r'\s',result.stdout))
+
+
 def preflight(config: ProjectConfig,kind,ctx):
     continuous_changes=config.mode=='autocut' and config.autocut.selection=='continuous' and (config.transition!='cut' or config.edits.drop.enabled or config.edits.remove_pauses)
     config=prepared_config(config,kind);errors=[];warnings=[]
+    if config.mode=='faceless' and config.faceless.source_mode=='generated':
+        from autotube.models import StoryConfig
+        from autotube.story import preflight_story as story_preflight
+        generated=StoryConfig.model_validate({**config.faceless.story_config,'mode':'faceless'})
+        return story_preflight(generated,data_dir=ctx.data_dir)
     if continuous_changes:warnings.append('Непрерывный AutoCut отключает переходы, DROP и удаление пауз в копии задания, сохраняя один исходный интервал.')
     try: ffmpeg()
     except Exception as exc: errors.append(str(exc))
-    if kind not in ('plan','export','preview','automatic','autocut','transcribe'): errors.append('Неизвестное действие задания')
-    if kind in ('automatic','plan','autocut') and config.automation.planner=='cloud':
+    if kind not in ('plan','export','preview','automatic','autocut','transcribe','film_index'): errors.append('Неизвестное действие задания')
+    if kind in ('automatic','plan','autocut','film_index') and config.automation.planner=='local_model' and not config.automation.model:errors.append('Выберите ID установленной локальной модели для смыслового планирования')
+    if kind in ('automatic','plan','autocut','film_index') and config.automation.visual_analyzer!='none':
+        if not config.automation.visual_model:errors.append('Выберите модель визуального анализа кадров')
+        if config.automation.visual_analyzer=='api' and config.automation.execution_mode=='local':errors.append('Локальный профиль запрещает платный визуальный анализ')
+    if kind in ('automatic','plan','autocut','film_index') and config.automation.planner=='cloud':
         if config.automation.execution_mode=='local':errors.append('Локальный профиль запрещает облачное планирование')
         if not config.automation.approved:errors.append('Подтвердите отправку данных и бюджет облачного плана')
         if not config.automation.model:errors.append('Выберите точный ID модели облачного плана')
         if config.automation.budget_usd<=0:errors.append('Укажите положительный бюджет облачного плана')
-    if config.renderer.engine!='native': errors.append('After Effects требует внешнюю установку Adobe в Windows; выберите native FFmpeg')
+    if config.hook.mode!='off' and config.automation.execution_mode=='local' and (config.hook.executor in ('api','hybrid') or config.hook.voice_provider=='api'):errors.append('Локальный профиль запрещает API для хука; выберите локальные правила/модель/голос либо hybrid/cloud.')
+    if config.hook.mode!='off' and config.hook.format=='montage' and config.hook.duration_mode!='extend':errors.append('Монтажный тизер добавляется перед историей: выберите добавочную длительность, чтобы не вырезать исходное начало.')
+    if config.hook.mode!='off' and config.hook.format=='voice_scene' and config.hook.voice_provider=='none':errors.append('Для голосового хука выберите локальный или API-голос')
+    if config.renderer.engine!='native' and kind not in ('plan','film_index','transcribe'):
+        try:
+            from .after_effects import preflight_configured
+            preflight_configured(config.renderer)
+        except ValueError as exc:errors.append(str(exc))
     if config.mode!='faceless' and not config.clips and not (kind=='plan' and config.automation.storyboard): errors.append('Добавьте хотя бы один исходный клип')
     if config.edits.face_tracking:
         try: import cv2
         except ImportError: errors.append('Для слежения за лицом установите дополнительный пакет Felinema [vision] либо используйте ручной crop')
     if config.effects.speed_ramp=='impact' and (config.source_volume>0 or config.mode=='faceless'): errors.append('Impact speed ramp требует source_volume=0 и недоступен для Faceless')
-    if config.edits.drop.enabled and config.transition!='cut': errors.append('DROP требует переходы cut: перекрытия нарушают карту акцентов')
     if (config.effects.dynamic_accents or config.effects.flash) and not config.edits.drop.enabled: errors.append('Для динамических акцентов и вспышки включите DROP с явными маркерами')
-    if config.edits.drop.enabled and config.edits.drop.beat_sync=='onsets' and not config.music_id: errors.append('Для измеренных атак DROP выберите музыку либо BPM-сетку')
+    if config.edits.drop.enabled and config.edits.drop.beat_sync=='onsets' and not config.music_id and not(config.automation.auto_music and config.automation.music_asset_ids): errors.append('Для измеренных атак DROP выберите музыку либо BPM-сетку')
     if config.banners.ad.enabled and not config.banners.ad.asset_id: errors.append('Выберите рекламный материал')
     if config.banners.audio_source=='webcam' and not config.banners.webcam_id: errors.append('Выберите источник речи веб-камеры')
     if config.banners.template!='one' and not config.banners.gameplay_id: errors.append('Для этого шаблона выберите gameplay-видео')
     if config.banners.template=='reaction' and not config.banners.webcam_id: errors.append('Для трёх ярусов выберите видео веб-камеры')
     if config.mode=='autocut' and config.autocut.selection=='continuous':
+        if config.hook.mode!='off' and (config.hook.duration_mode=='extend' or config.hook.format=='montage'):errors.append('Цельный AutoCut допускает только хук поверх начала; добавочный тизер требует монтажный режим')
         if config.banners.ad.enabled or config.effects.speed_ramp!='none' or any(c.speed!=1 or c.speed_curve for c in config.clips): errors.append('Непрерывный AutoCut требует обычную скорость и отсутствие рекламных вставок')
         if config.transition!='cut': warnings.append('Непрерывный AutoCut использует один исходный интервал; переходы не применяются')
     for clip in config.clips:
@@ -106,6 +131,7 @@ def preflight(config: ProjectConfig,kind,ctx):
     if config.mode=='faceless':
         f=config.faceless
         if f.script_mode!='manual' or f.image_mode!='own' or f.voice_mode not in ('own','none','flite'): errors.append('Faceless рендерит собственные сцены и озвучку офлайн. Генеративные истории доступны в Story')
+        if f.voice_mode=='flite' and not _ffmpeg_has_filter(ffmpeg(),'flite'):errors.append('В этой сборке FFmpeg нет фильтра Flite. Для бесплатного системного голоса используйте Story/генеративный Faceless с eSpeak NG либо собственную озвучку.')
         if f.voice_mode=='flite' and f.language!='en': errors.append('Flite — демонстрационный английский голос; для русской речи используйте собственную озвучку или бесплатный Story с eSpeak NG')
         if f.voice_mode=='flite' and f.voice_id not in ('','slt','kal','awb','rms'):errors.append('Для Flite выберите голос slt, kal, awb или rms')
         if not f.scenes: errors.append('Добавьте сцены Faceless с изображением и длительностью')
@@ -182,6 +208,7 @@ def _render_span(config,span,output,ctx,width,height,preview=False,motion='none'
     if config.edits.face_tracking and not _image(asset) and config.fit=='fill':
         from .analysis import face_track
         track=face_track(asset,Clip(asset_id=span.asset_id,start=span.src_in,end=span.src_out,crop=span.crop),width/main_height,config.edits.face_target_x,ctx)
+        ctx._face_tracks.append({'asset_id':span.asset_id,'source_start':span.src_in,'source_end':span.src_out,**track})
         points=track['points'];expression=str(points[0][1])
         for (ta,xa),(tb,xb) in zip(points,points[1:]): expression+=f'+({xb-xa})*clip((t-{ta})/{tb-ta},0,1)'
         roi=span.crop
@@ -245,8 +272,13 @@ def _concat(paths,spans,config,output,ctx,preview=False):
         v='v0';a='a0'
         for i in range(1,len(paths)):
             overlap=spans[i-1].out_out-spans[i].out_in
-            filters.append(f'[{v}][v{i}]xfade=transition={config.transition}:duration={overlap}:offset={spans[i].out_in}[x{i}]')
-            filters.append(f'[{a}][a{i}]acrossfade=d={overlap}[s{i}]');v=f'x{i}';a=f's{i}'
+            if overlap>.5/config.fps:
+                filters.append(f'[{v}][v{i}]xfade=transition={config.transition}:duration={overlap}:offset={spans[i].out_in}[x{i}]')
+                filters.append(f'[{a}][a{i}]acrossfade=d={overlap}[s{i}]')
+            else:
+                filters.append(f'[{v}][v{i}]concat=n=2:v=1:a=0[x{i}]')
+                filters.append(f'[{a}][a{i}]concat=n=2:v=0:a=1[s{i}]')
+            v=f'x{i}';a=f's{i}'
         _run(ctx,cmd+['-filter_complex',';'.join(filters),'-map',f'[{v}]','-map',f'[{a}]',*_codec(config,preview),str(output)],config)
 
 
@@ -263,7 +295,12 @@ def _restore_drop_audio(config,base,original_timeline,output,ctx):
             filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,{_atempo(span.speed)},volume={config.source_volume},aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration={duration}[sa{i}]');index+=1
         else:filters.append(f'anullsrc=r=48000:cl=stereo,atrim=duration={duration}[sa{i}]')
         labels.append(f'[sa{i}]')
-    filters.append(''.join(labels)+f'concat=n={len(labels)}:v=0:a=1[speech]');audio='speech'
+    audio='sa0'
+    for i in range(1,len(labels)):
+        overlap=original_timeline.spans[i-1].out_out-original_timeline.spans[i].out_in
+        if overlap>.5/config.fps:filters.append(f'[{audio}][sa{i}]acrossfade=d={overlap}[speech{i}]')
+        else:filters.append(f'[{audio}][sa{i}]concat=n=2:v=0:a=1[speech{i}]')
+        audio=f'speech{i}'
     if b.template!='one' and b.gameplay_volume>0 and not(b.ad.enabled and b.ad.gameplay=='continue'):
         game=ctx.asset(b.gameplay_id)
         if game['metadata'].get('has_audio'):
@@ -296,7 +333,7 @@ def _ad_insert(config,base,timeline,output,ctx,preview,width,height):
     _run(ctx,cmd+['-filter_complex',';'.join(graph),'-map','[v]','-map','[a]','-t',str(timeline.final_duration),*_codec(config,preview),str(output)],config)
 
 
-def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None):
+def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None,hook_voice=None,hook_parameters=None):
     cmd=_base()+['-i',str(base)]; filters=[];v='0:v';a='0:a';index=1
     has_visual=False
     b=config.banners
@@ -326,8 +363,14 @@ def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None):
             filters.append(f'[{index}:v]setpts=PTS-STARTPTS+{overlay.start}/TB,scale={max(2,round(width*overlay.width/2)*2)}:-2,format=rgba,colorchannelmixer=aa={overlay.opacity}[layer{i}]')
             filters.append(f'[{v}][layer{i}]overlay=x={round(width*overlay.x)}:y={round(height*overlay.y)}:enable=\'between(t,{overlay.start},{overlay.end})\':eof_action=pass[{label}]');index+=1
         elif overlay.text:
-            textfile=output.parent/f'overlay-{i}.txt';textfile.write_text(overlay.text,encoding='utf-8')
-            filters.append(f"[{v}]drawtext=textfile='{_quote_filter(textfile)}':expansion=none:fontsize={max(8,round(overlay.font_size*min(width,height)/1080))}:fontcolor={overlay.color}@{overlay.opacity}:x={round(width*overlay.x)}:y={round(height*overlay.y)}:box={int(overlay.background)}:boxcolor={overlay.background_color}@{overlay.opacity}:boxborderw=8:enable='between(t,{overlay.start},{overlay.end})'[{label}]")
+            from .subtitles import measure_font,_wrap,fallback_font
+            font_size=max(8,round(overlay.font_size*min(width,height)/1080));font=measure_font(fallback_font(overlay.text),font_size)
+            wrapped='\n'.join(line for paragraph in overlay.text.splitlines() for line in _wrap(paragraph,font,max(20,width*overlay.width-16)))
+            textfile=output.parent/f'overlay-{i}.txt';textfile.write_text(wrapped,encoding='utf-8')
+            alpha='1';pos_y=str(round(height*overlay.y))
+            if overlay.animation!='none':alpha=f'min(1,max(0,(t-{overlay.start})/.15))*min(1,max(0,({overlay.end}-t)/.15))'
+            if overlay.animation=='pop':pos_y+=f'+{round(12*overlay.animation_intensity*height/1080)}*exp(-10*(t-{overlay.start}))'
+            filters.append(f"[{v}]drawtext=textfile='{_quote_filter(textfile)}':fontfile='{_quote_filter(font.path)}':expansion=none:fontsize={font_size}:fontcolor={overlay.color}@{overlay.opacity}:alpha='{alpha}':x={round(width*overlay.x)}:y='{pos_y}':box={int(overlay.background)}:boxcolor={overlay.background_color}@{overlay.opacity}:boxborderw=8:enable='between(t,{overlay.start},{overlay.end})'[{label}]")
         else: continue
         v=label;has_visual=True
     if config.subtitles.enabled and timeline.cues:
@@ -338,11 +381,20 @@ def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None):
         filters.append(f"[{v}]ass=filename='{_quote_filter(output.parent/'captions.ass')}':fontsdir='{_quote_filter(fonts_dir)}'[captions]");v='captions';has_visual=True
     if voice:
         cmd+=['-i',str(voice['path'])];filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={config.source_volume}[voice]');a='voice';index+=1
+    if hook_parameters:
+        factor=hook_parameters['source_volume']/config.source_volume if config.source_volume else 0
+        if hook_voice:factor*=.15
+        filters.append(f"[{a}]volume='if(lt(t,{hook_parameters['duration']}),{factor},1)':eval=frame[hookduck]");a='hookduck'
+    if hook_voice:
+        cmd+=['-i',str(hook_voice['path'])]
+        filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[hookvoice]')
+        filters.append(f'[{a}][hookvoice]amix=inputs=2:normalize=0:duration=first[hookmixed]');a='hookmixed';index+=1
     if config.music_id:
         music=ctx.asset(config.music_id)
         if not music['metadata'].get('has_audio'): raise ValueError('В музыкальном файле отсутствует аудиодорожка')
         cmd+=['-stream_loop','-1','-i',str(music['path'])]
-        filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,volume={config.music_volume},aresample=48000,aformat=channel_layouts=stereo,atrim=duration={timeline.content_duration},afade=t=in:d=0.08,afade=t=out:st={max(0,timeline.content_duration-.15)}:d=0.15[musicsource]')
+        music_volume=str(config.music_volume) if not hook_parameters else f"'if(lt(t,{hook_parameters['duration']}),{hook_parameters['music_volume']},{config.music_volume})':eval=frame"
+        filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,volume={music_volume},aresample=48000,aformat=channel_layouts=stereo,atrim=duration={timeline.content_duration},afade=t=in:d=0.08,afade=t=out:st={max(0,timeline.content_duration-.15)}:d=0.15[musicsource]')
         if timeline.ad_start is not None:
             at=timeline.ad_start;dur=timeline.ad_duration
             filters.append('[musicsource]asplit=2[mb][me]')
@@ -423,14 +475,27 @@ def _faceless(config,ctx):
 
 
 def _render(config,output_dir,ctx,kind,plan=None):
-    started=time.monotonic();preview=kind=='preview';warnings=[];motions={};scene_audio={};voice=None
+    started=time.monotonic();preview=kind=='preview';warnings=[];motions={};scene_audio={};voice=None;hook_manifest=None;hook_voice=None;stage_times={}
+    ctx._face_tracks=[];ctx._pause_asr_used=False;ctx._pause_observations=[]
     config=prepared_config(config,kind)
     if config.mode=='faceless': motions,scene_audio,voice,warnings=_faceless(config,ctx)
     if plan is not None:
         if not isinstance(plan,dict) or plan.get('version')!=1 or not plan.get('clips'): raise ValueError('Требуется непустой монтажный план версии 1')
         config.clips=[Clip.model_validate(c) for c in plan['clips']];warnings+=plan.get('warnings',[])
+    execution=getattr(ctx,'execution_context',{})
+    if config.mode in ('edits','autocut') and execution.get('autotube_episode_id') and execution.get('channel_id'):
+        from autotube.source_pool import reserve_channel_source_clips
+        reserve_channel_source_clips(ctx.data_dir,execution['autotube_episode_id'],execution['channel_id'],[c.model_dump() for c in config.clips],allow_reuse=execution.get('media_reuse_policy')=='allow_reviewed_reuse')
+    if config.hook.mode!='off':
+        from .hooks import apply_editor_hook
+        config,plan,hook_manifest=apply_editor_hook(config,plan,ctx,output_dir)
+        warnings+=hook_manifest['warnings']
+        from .hooks import synthesize_hook_voice
+        from .models import HookConfig
+        output_dir.mkdir(parents=True,exist_ok=True)
+        hook_voice=synthesize_hook_voice(HookConfig.model_validate(hook_manifest['render_parameters']),hook_manifest['selected'],output_dir,ctx,config.subtitles.language)
     if config.edits.remove_pauses and not (config.mode=='autocut' and config.autocut.selection=='continuous'):
-        config.clips=remove_word_pauses(config,ctx)
+        pause_started=time.monotonic();config.clips=remove_word_pauses(config,ctx);stage_times['pause_removal']=time.monotonic()-pause_started
     if config.effects.speed_ramp=='impact':
         from .models import SpeedPoint
         for clip in config.clips:
@@ -443,19 +508,25 @@ def _render(config,output_dir,ctx,kind,plan=None):
     if config.subtitles.font_asset:
         config.subtitles.font=ctx.asset(config.subtitles.font_asset)['metadata'].get('family',config.subtitles.font)
     timeline=build_timeline(config,ctx.asset)
+    if kind=='automatic' and plan and plan.get('candidate'):
+        from .film_index import _settings
+        _,target,minimum,maximum,_=_settings(config)
+        content_seconds=timeline.content_duration-(hook_manifest.get('duration_delta',0) if hook_manifest else 0)
+        if not minimum-.1<=content_seconds<=maximum+.1:raise ValueError(f'После удаления пауз/монтажа длительность {content_seconds:.2f} с вышла за выбранный диапазон {minimum:.2f}–{maximum:.2f} с. Готовые другие фрагменты сохранены.')
     width,height=dimensions(360 if preview else config.resolution,config.format)
     if config.subtitles.enabled or config.subtitles.export or (config.edits.drop.enabled and config.edits.drop.preserve_speech and (config.subtitles.cues or config.subtitles.source in ('asr','file'))):
         s=config.subtitles
         if s.source=='file': cues=parse_subtitles(Path(ctx.asset(s.asset_id)['path']))
         elif s.source=='asr':
             cues=[]
-            for span in timeline.spans:
-                speech_asset=config.banners.webcam_id if config.banners.audio_source=='webcam' else span.asset_id
+            for selected_asset in dict.fromkeys(span.asset_id for span in timeline.spans):
+                speech_asset=config.banners.webcam_id if config.banners.audio_source=='webcam' else selected_asset
+                if not ctx.asset(speech_asset)['metadata'].get('has_audio'):continue
                 found=transcribe_asset(s,ctx,speech_asset)
-                if speech_asset!=span.asset_id:
+                if speech_asset!=selected_asset:
                     offset=config.banners.webcam_offset
                     found=[c.model_copy(update={'start':c.start-offset,'end':c.end-offset,'words':[w.model_copy(update={'start':w.start-offset,'end':w.end-offset}) for w in c.words]}) for c in found if c.start>=offset]
-                cues+=remap_cues(found,timeline.model_copy(update={'spans':[span]}),'source',span.asset_id)
+                cues+=remap_cues(found,timeline,'source',selected_asset)
             s.cue_timing='final'
         else: cues=s.cues
         timeline.cues=remap_cues(cues,timeline,s.cue_timing,s.cue_asset_id)
@@ -466,11 +537,14 @@ def _render(config,output_dir,ctx,kind,plan=None):
     if config.edits.drop.enabled: timeline=apply_drop(timeline,config,ctx)
     output_dir.mkdir(parents=True,exist_ok=True);atomic_json(output_dir/'timeline.json',timeline.model_dump())
     files=['timeline.json'];captions=[]
+    if hook_manifest:
+        atomic_json(output_dir/'hook.json',hook_manifest);files+=['hook.json']+hook_manifest.get('files',[])
+        if hook_voice:files.append('hook-voice.wav')
     if timeline.drop_plan:
         atomic_json(output_dir/'drop_plan.json',{'bpm':config.edits.drop.bpm,'phase':config.edits.drop.phase,'markers':timeline.drop_plan,'note':'Source order and total duration preserved; accents do not invent new scenes'})
         files.append('drop_plan.json')
     if config.subtitles.enabled or config.subtitles.export:
-        captions=write_subtitles(timeline.cues,config.subtitles,output_dir,width,height);files+=captions
+        caption_started=time.monotonic();captions=write_subtitles(timeline.cues,config.subtitles,output_dir,width,height);files+=captions;stage_times['subtitles']=time.monotonic()-caption_started
     cache_dir=Path(ctx.data_dir)/'cache'/'editor';cache_dir.mkdir(parents=True,exist_ok=True)
     paths=[];cache_hits=0;stages=[]
     for i,span in enumerate(timeline.spans):
@@ -489,22 +563,24 @@ def _render(config,output_dir,ctx,kind,plan=None):
                 info=probe(cached)
                 if info.get('width')!=width or info.get('height')!=height: raise ValueError('Stale cache')
                 cache_hits+=1
+                ctx._face_tracks+=json.loads(marker.read_text()).get('face_tracks',[])
             except Exception: cached.unlink(missing_ok=True);marker.unlink(missing_ok=True)
         if not cached.is_file() or not marker.is_file():
-            stage_start=time.monotonic();partial=cache_dir/(key+'.partial.mp4')
+            stage_start=time.monotonic();face_count=len(ctx._face_tracks);partial=cache_dir/(key+'.partial.mp4')
             _render_span(config,span,partial,ctx,width,height,preview,motions.get(i,'none'),scene_audio.get(i))
-            verify_video(partial,ctx=ctx);os.replace(partial,cached);atomic_json(marker,{'version':VERSION,'duration':span.out_out-span.out_in})
+            verify_video(partial,ctx=ctx);os.replace(partial,cached);atomic_json(marker,{'version':VERSION,'duration':span.out_out-span.out_in,'face_tracks':ctx._face_tracks[face_count:]})
             stages.append({'stage':f'segment-{i+1}','seconds':time.monotonic()-stage_start,'video_reencoded':True})
         paths.append(cached)
     if not paths: raise ValueError('Монтажный таймлайн пуст')
     ctx.progress(0,'compose','Сборка таймлайна')
-    base=output_dir/'timeline-base.mp4';_concat(paths,timeline.spans,config,base,ctx,preview)
+    compose_started=time.monotonic();base=output_dir/'timeline-base.mp4';_concat(paths,timeline.spans,config,base,ctx,preview);stage_times['transitions']=time.monotonic()-compose_started
     if config.edits.drop.enabled:
         restored=output_dir/'timeline-drop-audio.mp4';_restore_drop_audio(config,base,original_timeline,restored,ctx);base=restored
     if config.banners.ad.enabled:
         ad_base=output_dir/'timeline-ad.mp4';_ad_insert(config,base,timeline,ad_base,ctx,preview,width,height);base=ad_base
     ctx.progress(0,'finish','Оформление, субтитры и звук')
-    partial=output_dir/'output.partial.mp4';visual_pass=_finish(config,base,partial,ctx,timeline,width,height,preview,voice)
+    finish_started=time.monotonic();partial=output_dir/'output.partial.mp4';visual_pass=_finish(config,base,partial,ctx,timeline,width,height,preview,voice,hook_voice,hook_manifest.get('render_parameters') if hook_manifest else None)
+    stage_times['finish']=time.monotonic()-finish_started
     ctx.progress(0,'verify','Полное декодирование результата')
     verification=verify_video(partial,ctx=ctx)
     actual=probe(partial);duration=float(actual['duration'])
@@ -520,7 +596,32 @@ def _render(config,output_dir,ctx,kind,plan=None):
     atomic_json(output_dir/'execution.json',{'engine':VERSION,'cloud_requests':'see provider ledger' if config.automation.planner=='cloud' or config.subtitles.provider!='local' else 0,'planner':plan.get('method') if plan else None,'asr':('local faster-whisper' if config.subtitles.provider=='local' else config.subtitles.provider+'/'+str(config.subtitles.cloud_model or 'whisper-1')) if config.subtitles.source=='asr' and (config.subtitles.enabled or config.subtitles.export) else None,'elapsed_seconds':time.monotonic()-started,'warnings':warnings})
     ctx.progress(1,'complete','Видео проверено: ffprobe и полное декодирование')
     files+=['output.mp4','verification.json','execution.json']
-    return {'files':files,'output':'output.mp4','outputs':[{'filename':'output.mp4','duration':duration,'width':width,'height':height}],'warnings':warnings,'verification':verification}
+    if plan and plan.get('pipeline_report'):
+        report=plan['pipeline_report'];report['render_seconds']=time.monotonic()-started;report['technical_verification']=verification
+        report['output_intervals']=[s.model_dump() for s in original_timeline.spans]
+        report['face_tracking_observations']=ctx._face_tracks
+        report['pause_removal_observations']=getattr(ctx,'_pause_observations',[])
+        shared_seconds=sum(s['seconds'] for s in stages)
+        for row in report['stages']:
+            stage=row['stage'];row['output_duration']=timeline.final_duration
+            row['processing_seconds']=stage_times.get(stage,stage_times.get('finish',0) if stage in ('music','text_layout') else shared_seconds if stage in ('effects','face_tracking','color','beat_sync','final_drop') else None)
+            row['timing_scope']='shared native segment pass' if stage in ('effects','face_tracking','color','beat_sync','final_drop') else 'shared finishing pass' if stage in ('music','text_layout') else 'independent measured stage' if stage in stage_times else 'index/preparation cache; see preparation_seconds'
+            if row['state']=='enabled':row['state']='complete'
+            if stage=='speech_recognition' and ctx._pause_asr_used:row['state']='complete_asr_for_pause_guard';row['performer']='ASR words intersected with measured quiet audio; imported caption text retained';row['processing_seconds']=stage_times.get('pause_removal');row['timing_scope']='shared pause analysis/ASR stage'
+            if stage=='face_tracking' and config.edits.face_tracking and not any(x['detected'] for x in ctx._face_tracks):row['state']='not_applicable_no_detected_face';row['performer']='No detected face; crop fallback kept. No identity claim.'
+        report['frame_validation']='full_decode, chosen dimensions/fps/duration; semantic quality remains reviewable'
+        from .cloud import budget_summary
+        report['job_budget']=budget_summary(ctx.data_dir,ctx.job_id)
+        atomic_json(output_dir/'pipeline-report.json',report);files.append('pipeline-report.json')
+    result={'files':files,'output':'output.mp4','outputs':[{'filename':'output.mp4','duration':duration,'width':width,'height':height}],'warnings':warnings,'verification':verification}
+    if config.renderer.engine=='after_effects':
+        from .after_effects import render_configured
+        adobe=render_configured(config.renderer,final,timeline.model_dump(),output_dir,ctx)
+        relative=str(Path(adobe['output']).resolve().relative_to(output_dir.resolve())).replace('\\','/')
+        result['native_output']='output.mp4';result['output']=relative;result['outputs'][0]['filename']=relative
+        result['files']+= [str(Path(p).resolve().relative_to(output_dir.resolve())).replace('\\','/') for p in adobe['files']]
+        result['adobe']=adobe;result['verification']=adobe['verification']
+    return result
 
 
 def execute(config:ProjectConfig,kind:str,output_dir:Path,ctx,plan:dict|None=None)->dict:
@@ -537,28 +638,55 @@ def execute(config:ProjectConfig,kind:str,output_dir:Path,ctx,plan:dict|None=Non
         atomic_json(output_dir/'transcript.json',transcript)
         atomic_json(output_dir/'captions.json',transcript)
         return {'files':files+['transcript.json'],'transcript':{'cue_timing':'source','cue_asset_id':asset_id,'cues':[c.model_dump() for c in cues]},'warnings':[]}
+    if config.mode=='faceless' and config.faceless.source_mode=='generated':
+        from autotube.models import StoryConfig
+        from autotube.story import run_story
+        generated=StoryConfig.model_validate({**config.faceless.story_config,'mode':'faceless'})
+        return run_story(generated,output_dir,ctx)
+    if kind=='film_index':
+        from .film_index import ensure_film_index,semantic_annotations
+        indexes=[semantic_annotations(ensure_film_index(config,ctx,ident),config,ctx) for ident in dict.fromkeys(c.asset_id for c in config.clips)]
+        atomic_json(output_dir/'film-index.json',{'indexes':indexes})
+        return {'files':['film-index.json'],'indexes':indexes,'warnings':[w for i in indexes for w in i['warnings']]}
     if kind=='plan':
         if config.mode=='faceless':
             work=config.model_copy(deep=True);_faceless(work,ctx);plan={'version':1,'method':'own-faceless-scenes','clips':[c.model_dump() for c in work.clips],'warnings':[]}
-        else: plan=make_plan(config,ctx)
+        elif config.mode in ('edits','autocut') and config.automation.index_enabled and config.automation.mode!='storyboard':
+            from .film_index import plans as film_plans
+            planned,selection=film_plans(config,ctx);plan=planned[0]
+            atomic_json(output_dir/'plans.json',{'plans':planned,'candidates':selection['candidates']})
+        else:plan=make_plan(config,ctx)
         build_timeline(config,ctx.asset,[Clip.model_validate(c) for c in plan['clips']])
         atomic_json(output_dir/'plan.json',plan);ctx.progress(1,'plan','План готов. Рендер ещё не выполнен.')
-        return {'files':['plan.json'],'plan':plan,'warnings':plan.get('warnings',[])}
-    if kind=='autocut' or (config.mode=='autocut' and kind=='automatic'):
-        plans=autocut_plans(config,ctx);outputs=[];failures=[];files=[];warnings=[]
-        for i,p in enumerate(plans):
+        result={'files':['plan.json'],'plan':plan,'warnings':plan.get('warnings',[])}
+        if (output_dir/'plans.json').exists():result.update(files=['plan.json','plans.json'],plans=planned,candidates=selection['candidates'])
+        return result
+    batching=kind=='autocut' or (kind=='automatic' and config.mode in ('edits','autocut') and config.automation.mode!='storyboard')
+    if batching:
+        selection={'indexes':[]}
+        if config.automation.index_enabled:
+            from .film_index import plans as film_plans
+            planned,selection=film_plans(config,ctx)
+        else:planned=autocut_plans(config,ctx) if config.mode=='autocut' else [make_plan(config,ctx)]
+        outputs=[];failures=[];files=[];warnings=[]
+        atomic_json(output_dir/'plans.json',{'plans':planned,'index_ids':[i['id'] for i in selection['indexes']]})
+        for i,p in enumerate(planned):
             ctx.check_cancel();folder=output_dir/f'clip-{i+1:02}'
             try:
+                work=config
+                if config.mode=='edits':
+                    from .edits_pipeline import prepare_edit
+                    work,p=prepare_edit(config,p,selection['indexes'],ctx)
                 folder.mkdir(parents=True,exist_ok=True);atomic_json(folder/'plan.json',p)
-                result=_render(config,folder,ctx,'export',p);result['files'].append('plan.json')
-                outputs += [{**item,'filename':f'clip-{i+1:02}/'+item['filename']} for item in result['outputs']]
+                result=_render(work,folder,ctx,'automatic',p);result['files'].append('plan.json')
+                outputs += [{**item,'filename':f'clip-{i+1:02}/'+item['filename'],'title':p.get('title',f'Результат {i+1}'),'summary':p.get('summary',''),'storyline':p.get('storyline',''),'completion':p.get('completion'),'selection_used':p.get('candidate',{}).get('selection_used')} for item in result['outputs']]
                 files += [f'clip-{i+1:02}/'+f for f in result['files']];warnings+=result['warnings']
             except Cancelled:
                 atomic_json(output_dir/'outputs.json',{'outputs':outputs,'failures':failures,'cancelled':True});raise
-            except Exception as exc: failures.append({'index':i,'error':str(exc)})
+            except Exception as exc:failures.append({'index':i,'error':str(exc)})
             atomic_json(output_dir/'outputs.json',{'outputs':outputs,'failures':failures})
-        if not outputs: raise ValueError('All AutoCut renders failed: '+str(failures))
-        return {'files':files+['outputs.json'],'output':outputs[0]['filename'],'outputs':outputs,'failures':failures,'partial':bool(failures),'warnings':list(dict.fromkeys(warnings))}
+        if not outputs:raise ValueError('Экспорт всех выбранных фрагментов завершился ошибкой: '+str(failures))
+        return {'files':files+['outputs.json','plans.json'],'output':outputs[0]['filename'],'outputs':outputs,'plans':planned,'failures':failures,'partial':bool(failures),'warnings':list(dict.fromkeys(warnings))}
     if kind=='automatic' and plan is None and config.mode!='faceless': plan=make_plan(config,ctx)
     if plan is not None: atomic_json(output_dir/'plan.json',plan)
     result=_render(config,output_dir,ctx,kind,plan)

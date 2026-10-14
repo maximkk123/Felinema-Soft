@@ -1,4 +1,4 @@
-# Felinema 0.7.0 — настольное приложение
+# Felinema 0.8.0 — настольное приложение
 
 Приложение открывается в собственном окне pywebview. React-интерфейс загружается из локальной поставки; отдельные API и worker слушают только локальный компьютер. Вручную открывать браузер и адрес localhost не нужно.
 
@@ -8,18 +8,20 @@
 
 В этой Linux-среде Windows EXE не собирался и на Windows не проверялся. Workflow **Desktop checks and Windows packages** собирает настоящий Windows x64 пакет, проверяет его API/worker и пытается открыть нативное окно. Его успешный результат и артефакты нужно проверять в GitHub Actions; наличие workflow не означает успешного прохождения Windows QA.
 
-После успешной сборки скачайте `Felinema-0.7.0-win32-AMD64.zip`, распакуйте **весь** архив и запустите `Felinema.exe`. Python, Node.js и архив исходников для готового пакета не нужны. Microsoft Edge WebView2 Runtime должен быть установлен в Windows; официальный установщик доступен на https://developer.microsoft.com/microsoft-edge/webview2/ .
+После успешной сборки скачайте `Felinema-0.8.0-win32-AMD64.zip`, распакуйте **весь** архив и запустите `Felinema.exe`. Python, Node.js и архив исходников для готового пакета не нужны. Microsoft Edge WebView2 Runtime должен быть установлен в Windows; официальный установщик доступен на https://developer.microsoft.com/microsoft-edge/webview2/ .
 
 `Install-Felinema.vbs` проверяет SHA-256 и размер каждого файла, копирует в отдельный каталог версии в `%LOCALAPPDATA%\Programs\Felinema\releases`, снова проверяет копию и создаёт ярлыки. Прогресс относится к реально проверенным и скопированным байтам. Повторная установка того же содержимого ремонтирует ярлыки. Ошибка оставляет старую версию и пользовательские данные. Файлы с нарушенной контрольной суммой, символические ссылки и небезопасные пути не устанавливаются.
 
-Дополнительно CI собирает установщик Inno Setup. Сборки не имеют коммерческой цифровой подписи. FFmpeg и ffprobe включены с лицензиями и сведениями о сборке; optional ASR и веса моделей по умолчанию не входят в пакет. Для бесплатной локальной демонстрации на Windows нужен русский системный голос; на Linux — espeak-ng.
+Дополнительно CI собирает установщик Inno Setup. Сборки не имеют коммерческой цифровой подписи. Рецепт Windows включает FFmpeg/ffprobe, eSpeak NG 1.52.0 с файлами голосов, Noto/DejaVu и соответствующие лицензии. Отдельный CI-тест запускает именно упакованные API/worker, создаёт бесплатный Story и проверяет настоящий H.264/AAC MP4. Успех этого теста на Windows пока не подтверждён.
+
+Последний доступный запуск [38482503372](https://github.com/maximkk123/Felinema-Soft/actions/runs/38482503372) остановился на установке eSpeak: frontend и загрузка FFmpeg прошли, Python/EXE/GUI проверки не запускались. Подробный журнал недоступен без авторизации. SHA-256 MSI повторно проверен и соответствует закреплённому значению; новый рецепт извлекает runtime из MSI в временный каталог через штатный `msiexec /a`, проверяет запуск и сохраняет MSI-журнал. Наличие обновлённого workflow не доказывает устранение ошибки на Windows.
 
 ## Запуск из исходников
 
 Требуется Python 3.11–3.13, Node.js 22 и [uv](https://docs.astral.sh/uv/). Установите FFmpeg/ffprobe, затем в корне:
 
 ```bash
-uv sync --frozen --extra desktop --extra dev --extra vision
+uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
 cd frontend
 npm ci
 npm run build
@@ -52,8 +54,10 @@ uv run --no-sync python -m desktop.app --headless-check
 uv run --no-sync python -m desktop.app --smoke-test
 ```
 
-`--installer` доступен только в Windows с Inno Setup 6. PyInstaller собирает исполняемый файл для текущей ОС. Полный исходный архив — `dist/Felinema-0.7.0-source.zip`: backend, frontend, desktop, ресурсы, тесты, документация, скрипты и lockfiles; виртуальное окружение, node_modules, локальные данные и секреты исключены. Нативный архив содержит готовый frontend/dist и библиотеки, source.zip ему не нужен.
+`--installer` доступен только в Windows с Inno Setup 6. PyInstaller собирает исполняемый файл для текущей ОС. Полный исходный архив — `dist/Felinema-0.8.0-source.zip`: backend, frontend, desktop, ресурсы, тесты, документация, скрипты и lockfiles; виртуальное окружение, node_modules, локальные данные и секреты исключены. Нативный архив содержит готовый frontend/dist и библиотеки, source.zip ему не нужен.
 
-Для optional ASR установите соответствующую extra-зависимость, указанную в `pyproject.toml`, **до сборки**. Сборщик добавляет faster-whisper/ctranslate2/onnxruntime/tokenizers только при наличии. Веса моделей устанавливаются отдельно явным действием; hidden download при экспорте не предусмотрен.
+Windows CI и облачная подготовка включают extra `asr`; для минимальной самостоятельной сборки её можно не устанавливать. Сборщик добавляет faster-whisper/ctranslate2/onnxruntime/tokenizers только при наличии. Для совместимости faster-whisper закреплён `av>=11,<17`: PyAV19 удалил используемый аргумент `metadata_errors`. Веса моделей устанавливаются отдельно явным действием; автоматического скачивания во время экспорта нет. Локальная LLM также требует установленного сервера и весов.
+
+Самостоятельная сборка Windows требует `FELINEMA_ESPEAK`, указывающий на проверенный `espeak-ng.exe`, соседние DLL и каталог `espeak-ng-data`, а также `COPYING-Felinema-eSpeak.txt` и сведения об исходниках. Команды получения с проверкой SHA-256 записаны в `.github/workflows/desktop.yml`. После сборки: `uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir /path/to/isolated-smoke-data`.
 
 В облачной задаче используйте существующий checkout — дополнительный Git worktree не нужен. `scripts/setup_cloud.sh` устанавливает закреплённые зависимости и собирает UI; `scripts/start_cloud.sh` открывает окно в облачном виртуальном дисплее. Эти команды не могут открыть приложение на физическом компьютере пользователя.

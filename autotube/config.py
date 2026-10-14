@@ -76,13 +76,13 @@ class Transcription(ConfigModel):
 
 
 class Production(ConfigModel):
-    format: Literal['edits','story','faceless','general'] = 'story'
+    format: Literal['edits','story','faceless','general','autocut'] = 'story'
     mode: Literal['niche','prompt','sources'] = 'prompt'
     master_prompt: str = Field(default='', max_length=20000)
     kind: Literal['clips','edit','reaction','custom'] = 'clips'
     source_asset_ids: list[str] = Field(default_factory=list, max_length=100)
     reaction_asset_id: str | None = None
-    target_duration_seconds: float = Field(default=60, ge=1, le=1800)
+    target_duration_seconds: float = Field(default=60, ge=1, le=7200)
     aspect_ratio: Literal['vertical','horizontal','square'] = 'horizontal'
     subtitles: bool = True
     rights_confirmed: bool = False
@@ -118,14 +118,113 @@ class ScheduleRule(ConfigModel):
         return value
 
 
+
+
+class SchedulerConfig(ConfigModel):
+    auto_start: bool = False
+    lookahead_days: int = Field(default=7, ge=1, le=35)
+    poll_seconds: int = Field(default=60, ge=10, le=3600)
+    max_jobs_per_tick: int = Field(default=1, ge=1, le=10)
+    min_lead_minutes: int = Field(default=60, ge=10, le=10080)
+    max_job_attempts: int = Field(default=2, ge=1, le=5)
+    active_channel_ids: list[str] = Field(default_factory=list,max_length=100)
+    active_group_limit: int = Field(default=100,ge=1,le=100)
+    max_concurrent_renders: int = Field(default=1,ge=1,le=16)
+    max_local_model_jobs: int = Field(default=1,ge=1,le=8)
+    max_provider_requests: int = Field(default=2,ge=1,le=32)
+    max_uploads: int = Field(default=1,ge=1,le=10)
+    retry_backoff_seconds: int = Field(default=60,ge=1,le=86400)
+
+
+class PublishingConfig(ConfigModel):
+    enabled: bool = False
+    made_for_kids: bool = False
+    contains_synthetic_media: bool = True
+    category_id: str = '22'
+    default_language: str = Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
+
+
+class NicheSettings(ConfigModel):
+    mode: Literal['auto','references'] = 'auto'
+    text: str = Field(default='',max_length=20000)
+    reference_asset_ids: list[str] = Field(default_factory=list,max_length=20)
+    reference_preferences: str = Field(default='',max_length=3000)
+    primary_asset_id: str | None = None
+    require_initial_approval: bool = True
+    trust_auto_selection: bool = False
+    free_topic_selection: bool = False
+
+
+class ChannelBudget(ConfigModel):
+    target_per_video_usd: float = Field(default=1.5,ge=0,le=10000)
+    hard_per_video_usd: float = Field(default=2,ge=0,le=10000)
+    daily_limit_usd: float = Field(default=20,ge=0,le=100000)
+    monthly_limit_usd: float = Field(default=60,ge=0,le=1000000)
+    baseline: dict | None = None
+    allowed_variance_pct: float = Field(default=15,ge=0,le=100)
+    economy_policy: Literal['pause','approved_fallbacks'] = 'pause'
+    approved_fallbacks: list[dict] = Field(default_factory=list,max_length=20)
+    limit_scope: Literal['api','operating','payments'] = 'api'
+    selected_scenario_id: str | None = None
+
+    @model_validator(mode='after')
+    def ordered_limits(self):
+        if self.target_per_video_usd>self.hard_per_video_usd: raise ValueError('Target cost cannot exceed the hard per-video limit')
+        return self
+
+
+class ScheduleExecution(ConfigModel):
+    scenario_id: str = Field(min_length=1,max_length=200)
+    scenario_month: str = Field(pattern=r'^\d{4}-\d{2}$')
+    start_date: str | None = None
+    stop_date: str | None = None
+    ready_episode_ids: list[str] = Field(default_factory=list,max_length=1000)
+    test_videos: int = Field(default=0,ge=0,le=1000)
+
+    @model_validator(mode='after')
+    def valid_window(self):
+        from datetime import date
+        date.fromisoformat(self.scenario_month+'-01')
+        begin=date.fromisoformat(self.start_date) if self.start_date else None
+        end=date.fromisoformat(self.stop_date) if self.stop_date else None
+        if begin and end and end<begin:raise ValueError('Schedule stop date is before its start date')
+        if len(self.ready_episode_ids)!=len(set(self.ready_episode_ids)):raise ValueError('Ready episode IDs must be unique')
+        return self
+
+
 class Channel(ConfigModel):
     id: str = 'main'
     name: str = Field(default='Мой канал', min_length=1, max_length=100)
     enabled: bool = True
+    operating_mode: Literal['manual','autotube'] = 'manual'
+    scheduler_enabled: bool = False
+    timezone: str = 'Europe/Minsk'
+    language: str = Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
+    favorite: bool = False
+    niche: NicheSettings = Field(default_factory=NicheSettings)
+    active_course_id: str | None = None
+    network_profile_id: str | None = None
+    network_profile_version: int | None = Field(default=None,ge=1)
+    budget: ChannelBudget = Field(default_factory=ChannelBudget)
+    publishing: PublishingConfig | None = None
+    llm: LLMConfig | None = None
+    agent_profiles: dict[str,AgentProfile] | None = None
+    branding: dict = Field(default_factory=dict)
+    profile_version: int = Field(default=1,ge=1)
+    media_reuse_policy: Literal['unused_intervals','allow_reviewed_reuse'] = 'unused_intervals'
+    pause_reason: str | None = None
     youtube_channel_id: str = ''
     production: Production | None = None
     schedule: list[ScheduleRule] = Field(default_factory=lambda: [ScheduleRule(weekday=0)], min_length=1, max_length=28)
+    schedule_execution: ScheduleExecution | None = None
     monthly_limit_usd: float | None = Field(default=None, gt=0, le=100000)
+
+    @field_validator('timezone')
+    @classmethod
+    def channel_timezone(cls,value):
+        try: ZoneInfo(value)
+        except ZoneInfoNotFoundError as exc: raise ValueError('Unknown IANA timezone') from exc
+        return value
 
     @field_validator('id')
     @classmethod
@@ -149,22 +248,6 @@ class Channel(ConfigModel):
         return self
 
 
-class SchedulerConfig(ConfigModel):
-    auto_start: bool = False
-    lookahead_days: int = Field(default=7, ge=1, le=35)
-    poll_seconds: int = Field(default=60, ge=10, le=3600)
-    max_jobs_per_tick: int = Field(default=1, ge=1, le=10)
-    min_lead_minutes: int = Field(default=60, ge=10, le=10080)
-    max_job_attempts: int = Field(default=2, ge=1, le=5)
-
-
-class PublishingConfig(ConfigModel):
-    enabled: bool = False
-    made_for_kids: bool = False
-    contains_synthetic_media: bool = True
-    category_id: str = '22'
-    default_language: Literal['ru','en'] = 'ru'
-
 
 class BudgetConfig(ConfigModel):
     monthly_limit_usd: float = Field(default=20, gt=0, le=100000)
@@ -172,17 +255,41 @@ class BudgetConfig(ConfigModel):
 
 
 class AutoTubeConfig(ConfigModel):
+    version: Literal[2] = 2
     mode: Literal['demo','live'] = 'demo'
-    language: Literal['ru','en'] = 'ru'
+    language: str = Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
     timezone: str = 'Europe/Minsk'
     production: Production = Field(default_factory=Production)
-    channels: list[Channel] = Field(default_factory=lambda:[Channel()], min_length=1, max_length=10)
+    channels: list[Channel] = Field(default_factory=lambda:[Channel()], min_length=1, max_length=100)
     scheduler: SchedulerConfig = Field(default_factory=SchedulerConfig)
     publishing: PublishingConfig = Field(default_factory=PublishingConfig)
     budget: BudgetConfig = Field(default_factory=BudgetConfig)
     editorial_review: ReviewConfig = Field(default_factory=ReviewConfig)
     llm: LLMConfig = Field(default_factory=LLMConfig)
     agent_profiles: dict[str, AgentProfile] = Field(default_factory=lambda:{role:AgentProfile() for role in ROLES})
+
+    @model_validator(mode='before')
+    @classmethod
+    def migrate_legacy(cls,value):
+        if not isinstance(value,dict): return value
+        if value.get('version',1)==1:
+            import copy
+            value=copy.deepcopy(value); value['version']=2
+            global_production=value.get('production',{})
+            channels=[channel.model_dump() if isinstance(channel,Channel) else channel for channel in value.get('channels',[])]
+            if 'channels' in value:value['channels']=channels
+            if isinstance(value.get('scheduler'),SchedulerConfig):value['scheduler']=value['scheduler'].model_dump()
+            if isinstance(global_production,Production):global_production=global_production.model_dump()
+            for channel in channels:
+                channel.setdefault('operating_mode','autotube')
+                channel.setdefault('scheduler_enabled',channel.get('enabled',True))
+                channel.setdefault('timezone',value.get('timezone','Europe/Minsk'))
+                channel.setdefault('language',value.get('language','ru'))
+                if not channel.get('production'): channel['production']=copy.deepcopy(global_production)
+                if channel.get('monthly_limit_usd') is not None:
+                    channel.setdefault('budget',{})['monthly_limit_usd']=channel['monthly_limit_usd']
+            value.setdefault('scheduler',{}).setdefault('active_channel_ids',[channel['id'] for channel in channels if channel.get('enabled',True)])
+        return value
 
     @field_validator('timezone')
     @classmethod
@@ -196,6 +303,13 @@ class AutoTubeConfig(ConfigModel):
         ids=[channel.id for channel in self.channels]
         if len(ids)!=len(set(ids)):
             raise ValueError('Channel IDs must be unique')
+        real_ids=[channel.youtube_channel_id for channel in self.channels if channel.youtube_channel_id]
+        if len(real_ids)!=len(set(real_ids)): raise ValueError('The same real YouTube channel cannot be bound to two profiles')
+        selected=self.scheduler.active_channel_ids
+        if len(selected)!=len(set(selected)) or not set(selected)<=set(ids): raise ValueError('Active group must contain distinct existing channel IDs')
+        if len(selected)>self.scheduler.active_group_limit: raise ValueError('Selected active group exceeds its limit; choose which channels to keep')
+        for channel in self.channels:
+            if channel.agent_profiles and set(channel.agent_profiles)-set(ROLES):raise ValueError('Unknown channel agent role')
         if set(self.agent_profiles)-set(ROLES):
             raise ValueError('Unknown agent role')
         for role in ROLES:

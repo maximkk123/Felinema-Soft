@@ -34,6 +34,14 @@ for name in ['ffmpeg', 'ffprobe']:
     binaries.append((str(ffmpeg_dir / (name + ('.exe' if sys.platform == 'win32' else ''))), 'desktop/bin'))
 for dll in ffmpeg_dir.glob('*.dll'):
     binaries.append((str(dll), 'desktop/bin'))
+if sys.platform == 'win32':
+    # A system-installed voice on the CI runner must not mask a missing runtime
+    # in the delivered package. Ship its executable, DLLs, data and GPL receipt.
+    sys.path.insert(0, str(root))
+    from desktop.runtime_payloads import espeak_payload
+    voice_binaries, voice_data = espeak_payload(Path(os.environ.get('FELINEMA_ESPEAK', '')))
+    binaries += voice_binaries
+    datas += voice_data
 if sys.platform.startswith('linux'):
     hiddenimports += ['webview.platforms.qt', 'PySide6.QtWebEngineCore', 'PySide6.QtWebEngineWidgets']
 else:

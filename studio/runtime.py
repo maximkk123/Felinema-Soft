@@ -94,9 +94,15 @@ def stop_process(process: subprocess.Popen) -> None:
 
 class JobContext:
     def __init__(self, data_dir: Path, job_id: str, asset_lookup: Callable,
-                 cancel_check: Callable[[], bool], progress_callback: Callable):
+                 cancel_check: Callable[[], bool], progress_callback: Callable,
+                 execution_context: dict | None = None):
         self.data_dir = Path(data_dir)
         self.job_id = job_id
+        # A durable snapshot: retries retain the channel's billing and routing identity.
+        self.execution_context = dict(execution_context or {})
+        for name in ("channel_id", "channel_daily_limit_usd", "channel_monthly_limit_usd", "channel_timezone"):
+            if name in self.execution_context:
+                setattr(self, name, self.execution_context[name])
         self._asset_lookup = asset_lookup
         self._cancel_check = cancel_check
         self._progress_callback = progress_callback

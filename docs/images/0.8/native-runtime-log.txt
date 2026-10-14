@@ -1,0 +1,23 @@
+desktop.log
+2026-10-14 01:57:36,125 INFO Desktop engine ready: port=56841
+2026-10-14 02:04:29,440 INFO Desktop engine ready: port=45707
+
+api.log
+INFO:     Started server process [122656]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:56841 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [122656]
+INFO:     Started server process [131771]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:45707 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [131771]
+
+worker.log

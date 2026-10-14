@@ -23,7 +23,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      - run: uv sync --frozen --extra desktop --extra dev --extra vision
+      - run: uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
       - name: Build frontend
         working-directory: frontend
         run: |
@@ -52,7 +52,7 @@ jobs:
           "FELINEMA_FFPROBE=$folder\ffprobe.exe" >> $env:GITHUB_ENV
           $folder >> $env:GITHUB_PATH
           @("Binary: $base/$asset", "SHA256: $expected", 'Build recipes: https://github.com/BtbN/FFmpeg-Builds', 'FFmpeg source: https://git.ffmpeg.org/ffmpeg.git') | Set-Content "$folder/NOTICE-source.txt"
-      - name: Install verified local Russian voice for real Story tests
+      - name: Extract verified local voice runtime for tests and packaging
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -60,16 +60,60 @@ jobs:
           Invoke-WebRequest 'https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi' -OutFile $installer
           $expected = '7f673c709ea5dd579d3b5ebb98688cc575328a6ab7438d2bc405b88cedaeafb9'
           if ((Get-FileHash $installer -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'eSpeak NG checksum mismatch' }
-          $process = Start-Process msiexec.exe -ArgumentList @('/i',"`"$installer`"",'/qn','/norestart') -Wait -PassThru
-          if ($process.ExitCode -notin @(0,3010)) { throw "eSpeak NG installation failed: $($process.ExitCode)" }
-          $candidates = @("$env:ProgramFiles/eSpeak NG", "${env:ProgramFiles(x86)}/eSpeak NG")
-          $voice = $candidates | Where-Object { Test-Path $_ } | ForEach-Object { Get-ChildItem $_ -Filter espeak-ng.exe -Recurse } | Select-Object -First 1
-          if (-not $voice) { throw 'eSpeak NG executable was not installed' }
+          $msiLog = "$env:RUNNER_TEMP/espeak-install.log"
+          $voiceRoot = "$env:RUNNER_TEMP/espeak-runtime"
+          New-Item -ItemType Directory -Force -Path $voiceRoot | Out-Null
+          $process = Start-Process msiexec.exe -ArgumentList @('/a',"`"$installer`"",'/qn','/norestart',"TARGETDIR=`"$voiceRoot`"",'/l*v',"`"$msiLog`"") -Wait -PassThru
+          if ($process.ExitCode -notin @(0,3010)) {
+            if (Test-Path $msiLog) {
+              $detail = (Get-Content $msiLog -Tail 60) -join "`n"
+              Write-Host $detail
+              $detail = $detail.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+              Write-Host "::error title=eSpeak MSI extraction::$detail"
+            }
+            throw "eSpeak NG runtime extraction failed: $($process.ExitCode). MSI log: $msiLog"
+          }
+          $voice = Get-ChildItem $voiceRoot -Filter espeak-ng.exe -Recurse | Select-Object -First 1
+          if (-not $voice) { throw 'eSpeak NG executable was not extracted' }
           "FELINEMA_ESPEAK=$($voice.FullName)" >> $env:GITHUB_ENV
+          $env:ESPEAK_DATA_PATH = $voice.Directory.FullName
+          "ESPEAK_DATA_PATH=$env:ESPEAK_DATA_PATH" >> $env:GITHUB_ENV
+          $voice.Directory.FullName >> $env:GITHUB_PATH
+          & $voice.FullName --version
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted eSpeak NG runtime does not start' }
+          $license = Join-Path $voice.Directory.FullName 'COPYING-Felinema-eSpeak.txt'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/COPYING' -OutFile $license
+          if ((Get-FileHash $license -Algorithm SHA256).Hash.ToLower() -ne '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903') { throw 'eSpeak NG license checksum mismatch' }
+          @('eSpeak NG 1.52.0, GPL-3.0-or-later', "MSI SHA256: $expected", 'Binary: https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi', 'Corresponding source: https://github.com/espeak-ng/espeak-ng/tree/1.52.0', 'Build instructions: https://github.com/espeak-ng/espeak-ng/blob/1.52.0/docs/building.md') | Set-Content (Join-Path $voice.Directory.FullName 'NOTICE-Felinema-eSpeak.txt')
       - name: Python checks
-        run: uv run --no-sync pytest -q
+        run: uv run --no-sync pytest -q --junitxml="$env:RUNNER_TEMP/windows-tests.xml"
+      - name: Publish actionable test failure annotations
+        if: failure()
+        shell: pwsh
+        run: |
+          $report = "$env:RUNNER_TEMP/windows-tests.xml"
+          if (Test-Path $report) {
+            [xml]$results = Get-Content -Raw $report
+            foreach ($failure in $results.SelectNodes('//testcase/failure | //testcase/error')) {
+              $test = $failure.ParentNode
+              $message = $failure.InnerText
+              if ($message.Length -gt 3500) { $message = $message.Substring($message.Length - 3500) }
+              $message = $message.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+              $title = "$($test.classname).$($test.name)".Replace('%','%25').Replace(':','%3A').Replace(',','%2C').Replace("`r",'%0D').Replace("`n",'%0A')
+              Write-Host "::error title=${title}::$message"
+            }
+          }
       - name: Package Windows executable and installer
-        run: uv run --no-sync python -m desktop.build --skip-frontend --ffmpeg-dir "$env:FELINEMA_BUILD_FFMPEG" --installer
+        shell: pwsh
+        run: |
+          uv run --no-sync python -m desktop.build --skip-frontend --ffmpeg-dir "$env:FELINEMA_BUILD_FFMPEG" --installer 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP/windows-build.log"
+          $buildExit = $LASTEXITCODE
+          if ($buildExit -ne 0) {
+            $detail = (Get-Content "$env:RUNNER_TEMP/windows-build.log" -Tail 50) -join "`n"
+            $detail = $detail.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+            Write-Host "::error title=Windows package build::$detail"
+            exit $buildExit
+          }
       - name: Verify packaged API and worker startup
         shell: pwsh
         run: |
@@ -81,14 +125,20 @@ jobs:
           $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--smoke-test','--smoke-seconds','3','--data-dir',"$env:RUNNER_TEMP/felinema-gui") -PassThru
           if (-not $process.WaitForExit(90000)) { $process.Kill(); throw 'Native GUI smoke timeout' }
           if ($process.ExitCode -ne 0) { throw "Native GUI smoke failed: $($process.ExitCode)" }
+      - name: Free Story using only packaged engines and voice
+        run: uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir "$env:RUNNER_TEMP/felinema-story"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Felinema-0.7.0-Windows-x64
+          name: Felinema-0.8.0-Windows-x64
           path: |
             dist/*.zip
             dist/*.exe
             dist/*.sha256
             ${{ runner.temp }}/felinema-smoke/logs
             ${{ runner.temp }}/felinema-gui/logs
+            ${{ runner.temp }}/felinema-story
+            ${{ runner.temp }}/espeak-install.log
+            ${{ runner.temp }}/windows-tests.xml
+            ${{ runner.temp }}/windows-build.log
           if-no-files-found: warn
