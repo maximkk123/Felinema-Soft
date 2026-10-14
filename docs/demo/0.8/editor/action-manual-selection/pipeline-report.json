@@ -1,0 +1,1768 @@
+{
+  "stages": [
+    {
+      "stage": "selection",
+      "state": "complete",
+      "performer": "human-reviewed source interval; not automatic model selection",
+      "parameters": {
+        "candidate": {
+          "intervals": [
+            {
+              "start": 35,
+              "end": 81.3
+            },
+            {
+              "start": 84.5,
+              "end": 88
+            }
+          ],
+          "asset_id": "sintel",
+          "selection_used": "manual reviewed edit"
+        },
+        "requested_count": 1
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": null,
+      "timing_scope": "index/preparation cache; see preparation_seconds"
+    },
+    {
+      "stage": "pause_removal",
+      "state": "disabled",
+      "performer": "word timestamp intervals",
+      "parameters": {
+        "threshold": 0.6,
+        "padding": 0.12
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": null,
+      "timing_scope": "index/preparation cache; see preparation_seconds"
+    },
+    {
+      "stage": "speech_recognition",
+      "state": "reused_file",
+      "performer": "source transcript/ASR index",
+      "parameters": {
+        "source": "file",
+        "provider": "local",
+        "model": null,
+        "language": "en",
+        "timing": "source",
+        "asset_id": "sintel",
+        "file_hash": "bdbc6fc2f38866435adf4c18eda9668c91d7502e96209e22e326e5c89d77d996"
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": null,
+      "timing_scope": "index/preparation cache; see preparation_seconds"
+    },
+    {
+      "stage": "subtitles",
+      "state": "disabled",
+      "performer": "word_pop",
+      "parameters": {
+        "enabled": false,
+        "export": false,
+        "source": "file",
+        "cue_timing": "source",
+        "cue_asset_id": "sintel",
+        "asset_id": "srt",
+        "language": "en",
+        "provider": "local",
+        "model_path": null,
+        "cloud_model": null,
+        "audio_channel": "mix",
+        "approved": false,
+        "budget_usd": 0.0,
+        "estimate_usd": 0.0,
+        "template_id": "word_pop",
+        "template_version": 1,
+        "preset": "word_pop",
+        "font": "DejaVu Sans",
+        "font_asset": null,
+        "size": 72,
+        "bold": true,
+        "italic": false,
+        "uppercase": true,
+        "spacing": 0.0,
+        "color": "#ffffff",
+        "accent_color": "#72E7F2",
+        "outline_color": "#151716",
+        "outline": 2.0,
+        "shadow": 1.0,
+        "background": false,
+        "background_color": "#151716",
+        "background_opacity": 0.6,
+        "max_lines": 2,
+        "margin_horizontal": 55,
+        "animation_speed": 1.0,
+        "animation_intensity": 1.0,
+        "glow": 0.0,
+        "word_timing_fallback": "phrase",
+        "font_weight": 700,
+        "animation": "pop",
+        "position": "center",
+        "max_words": 5,
+        "margin": 55
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": null,
+      "timing_scope": "index/preparation cache; see preparation_seconds"
+    },
+    {
+      "stage": "text_layout",
+      "state": "not_applicable",
+      "performer": "shared libass safe-area fitting",
+      "parameters": {
+        "format": "1:1",
+        "resolution": 720,
+        "safe_area": 55
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": 7.359556177998456,
+      "timing_scope": "shared finishing pass"
+    },
+    {
+      "stage": "effects",
+      "state": "complete",
+      "performer": "native FFmpeg; actual source/beat timing",
+      "parameters": {
+        "speed_ramp": "none",
+        "dynamic_accents": true,
+        "accent_duration": 0.28,
+        "motion_blur": true,
+        "lut_id": null,
+        "zoom": 0.035,
+        "shake": 0.05,
+        "blur": 0.0,
+        "glow": 0.0,
+        "rgb_split": 0.0,
+        "vignette": 0.0,
+        "grain": 0.0,
+        "flash": true,
+        "contrast": 1.1,
+        "saturation": 0.92,
+        "brightness": 0.0
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": 8.350367090999498,
+      "timing_scope": "shared native segment pass"
+    },
+    {
+      "stage": "face_tracking",
+      "state": "disabled",
+      "performer": "OpenCV Haar proximity tracker; no identity recognition",
+      "parameters": {
+        "target_x": 0.5,
+        "fit": "fill"
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": 8.350367090999498,
+      "timing_scope": "shared native segment pass"
+    },
+    {
+      "stage": "color",
+      "state": "complete",
+      "performer": "SDR contrast/saturation/brightness",
+      "parameters": {
+        "lut_id": null,
+        "contrast": 1.1,
+        "saturation": 0.92,
+        "brightness": 0.0
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": 8.350367090999498,
+      "timing_scope": "shared native segment pass"
+    },
+    {
+      "stage": "music",
+      "state": "complete",
+      "performer": "selected library track",
+      "parameters": {
+        "asset_id": "rhythm",
+        "source_volume": 0.8,
+        "music_volume": 0.2,
+        "ducking": true,
+        "selection": {
+          "asset_id": "rhythm",
+          "method": "measured onset density, duration and tempo heuristic",
+          "estimated_bpm": 120.0,
+          "semantic_mood_verified": false,
+          "onsets": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            4.5,
+            5.0,
+            5.5,
+            6.0,
+            6.5,
+            7.0,
+            7.5,
+            8.0,
+            8.5,
+            9.0,
+            9.5,
+            10.0,
+            10.5,
+            11.0,
+            11.5,
+            12.0,
+            12.5,
+            13.0,
+            13.5,
+            14.0,
+            14.5,
+            15.0,
+            15.5,
+            16.0,
+            16.5,
+            17.0,
+            17.5,
+            18.0,
+            18.5,
+            19.0,
+            19.5,
+            20.0,
+            20.5,
+            21.0,
+            21.5,
+            22.0,
+            22.5,
+            23.0,
+            23.5,
+            24.0,
+            24.5,
+            25.0,
+            25.5,
+            26.0,
+            26.5,
+            27.0,
+            27.5,
+            28.0,
+            28.5,
+            29.0,
+            29.5,
+            30.0,
+            30.5,
+            31.0,
+            31.5,
+            32.0,
+            32.5,
+            33.0,
+            33.5,
+            34.0,
+            34.5,
+            35.0,
+            35.5,
+            36.0,
+            36.5,
+            37.0,
+            37.5,
+            38.0,
+            38.5,
+            39.0,
+            39.5,
+            40.0,
+            40.5,
+            41.0,
+            41.5,
+            42.0,
+            42.5,
+            43.0,
+            43.5,
+            44.0,
+            44.5,
+            45.0,
+            45.5,
+            46.0,
+            46.5,
+            47.0,
+            47.5,
+            48.0,
+            48.5,
+            49.0,
+            49.5
+          ]
+        }
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": 7.359556177998456,
+      "timing_scope": "shared finishing pass"
+    },
+    {
+      "stage": "beat_sync",
+      "state": "complete",
+      "performer": "measured energy onsets; grid remains labeled",
+      "parameters": {
+        "enabled": true,
+        "bpm": 120.0,
+        "phase": 0.0,
+        "start": 34.625,
+        "density": "balanced",
+        "allow_repeats": false,
+        "beat_sync": "onsets",
+        "preserve_speech": true,
+        "placement": "manual",
+        "duration": 14.0,
+        "require_distinct_shots": true,
+        "minimum_shot_duration": 0.16
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": 8.350367090999498,
+      "timing_scope": "shared native segment pass"
+    },
+    {
+      "stage": "transitions",
+      "state": "complete",
+      "performer": "fade",
+      "parameters": {
+        "type": "fade",
+        "duration": 0.08
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": 7.756019664997439,
+      "timing_scope": "independent measured stage"
+    },
+    {
+      "stage": "final_drop",
+      "state": "measured_scene_montage",
+      "performer": "different related source shots, chronological",
+      "parameters": {
+        "status": "measured_scene_montage",
+        "start": 34.625,
+        "duration": 1.875,
+        "distinct_shots": 4,
+        "source_scene_ids": [
+          "s00026",
+          "s00027",
+          "s00028",
+          "s00029"
+        ],
+        "selection": "same narrative candidate, chronological scene order",
+        "beat_source": "measured_onsets",
+        "speech_boundaries_preserved": true
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 35,
+          "end": 81.3
+        },
+        {
+          "start": 84.5,
+          "end": 88
+        }
+      ],
+      "output_duration": 36.5,
+      "processing_seconds": 8.350367090999498,
+      "timing_scope": "shared native segment pass"
+    }
+  ],
+  "preparation_seconds": 0.22945559300205787,
+  "semantic_artistic_review": false,
+  "render_seconds": 28.46920277100071,
+  "technical_verification": {
+    "type": "video",
+    "duration": 36.5,
+    "width": 720,
+    "height": 720,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": "bt709",
+    "sample_rate": 48000,
+    "bytes": 7962907,
+    "video_start_time": 0.0,
+    "video_duration": 36.5,
+    "audio_start_time": 0.0,
+    "audio_duration": 36.5,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -17.926601,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": 0.0,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "checks": [
+      "ffprobe",
+      "full_decode",
+      "duration",
+      "H264_AAC",
+      "resolution",
+      "fps"
+    ],
+    "actual_seconds": 36.5,
+    "content_seconds": 36.5,
+    "final_seconds": 36.5,
+    "preview": false,
+    "source_time_map": [
+      {
+        "asset_id": "sintel",
+        "src_in": 35.0,
+        "src_out": 42.416666666666664,
+        "out_in": 0.0,
+        "out_out": 7.416666666666667,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 42.417,
+        "src_out": 43.083,
+        "out_in": 7.375,
+        "out_out": 8.041666666666666,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 43.083,
+        "src_out": 43.291333333333334,
+        "out_in": 8.0,
+        "out_out": 8.208333333333334,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 43.292,
+        "src_out": 44.0,
+        "out_in": 8.166666666666666,
+        "out_out": 8.875,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 44.0,
+        "src_out": 44.916666666666664,
+        "out_in": 8.833333333333334,
+        "out_out": 9.75,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 44.917,
+        "src_out": 45.208,
+        "out_in": 9.708333333333334,
+        "out_out": 10.0,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 45.208,
+        "src_out": 45.833,
+        "out_in": 9.958333333333334,
+        "out_out": 10.583333333333334,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 45.833,
+        "src_out": 47.333,
+        "out_in": 10.541666666666666,
+        "out_out": 12.041666666666666,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 47.333,
+        "src_out": 48.708,
+        "out_in": 12.0,
+        "out_out": 13.375,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 48.708,
+        "src_out": 52.74966666666666,
+        "out_in": 13.333333333333334,
+        "out_out": 17.375,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 52.75,
+        "src_out": 53.708,
+        "out_in": 17.333333333333332,
+        "out_out": 18.291666666666668,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 53.708,
+        "src_out": 53.91633333333333,
+        "out_in": 18.25,
+        "out_out": 18.458333333333332,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 53.917,
+        "src_out": 54.958,
+        "out_in": 18.416666666666668,
+        "out_out": 19.458333333333332,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 54.958,
+        "src_out": 55.62466666666666,
+        "out_in": 19.416666666666668,
+        "out_out": 20.083333333333332,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 55.625,
+        "src_out": 55.833,
+        "out_in": 20.041666666666668,
+        "out_out": 20.25,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 55.833,
+        "src_out": 57.083,
+        "out_in": 20.208333333333332,
+        "out_out": 21.458333333333332,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 57.083,
+        "src_out": 58.29133333333333,
+        "out_in": 21.416666666666668,
+        "out_out": 22.625,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 58.292,
+        "src_out": 58.792,
+        "out_in": 22.583333333333332,
+        "out_out": 23.083333333333332,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 58.792,
+        "src_out": 59.375,
+        "out_in": 23.041666666666668,
+        "out_out": 23.625,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 59.375,
+        "src_out": 60.625,
+        "out_in": 23.583333333333332,
+        "out_out": 24.833333333333332,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 60.625,
+        "src_out": 62.25,
+        "out_in": 24.791666666666668,
+        "out_out": 26.416666666666668,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 62.25,
+        "src_out": 64.66666666666667,
+        "out_in": 26.375,
+        "out_out": 28.791666666666668,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 64.667,
+        "src_out": 65.5,
+        "out_in": 28.75,
+        "out_out": 29.583333333333332,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 65.5,
+        "src_out": 68.208,
+        "out_in": 29.541666666666668,
+        "out_out": 32.25,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 68.208,
+        "src_out": 69.29133333333333,
+        "out_in": 32.208333333333336,
+        "out_out": 33.291666666666664,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 69.292,
+        "src_out": 70.667,
+        "out_in": 33.25,
+        "out_out": 34.625,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 70.667,
+        "src_out": 70.95866666666666,
+        "out_in": 34.625,
+        "out_out": 34.916666666666664,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "accent-flash",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 70.95866666666666,
+        "src_out": 71.042,
+        "out_in": 34.916666666666664,
+        "out_out": 35.0,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 74.042,
+        "src_out": 74.167,
+        "out_in": 35.0,
+        "out_out": 35.125,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 74.167,
+        "src_out": 74.45866666666666,
+        "out_in": 35.125,
+        "out_out": 35.416666666666664,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "accent",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 74.45866666666666,
+        "src_out": 74.542,
+        "out_in": 35.416666666666664,
+        "out_out": 35.5,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 84.5,
+        "src_out": 84.625,
+        "out_in": 35.5,
+        "out_out": 35.625,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 84.625,
+        "src_out": 84.91666666666666,
+        "out_in": 35.625,
+        "out_out": 35.916666666666664,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "accent-flash",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 84.91666666666666,
+        "src_out": 85.0,
+        "out_in": 35.916666666666664,
+        "out_out": 36.0,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 85.833,
+        "src_out": 85.958,
+        "out_in": 36.0,
+        "out_out": 36.125,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 85.958,
+        "src_out": 86.24966666666666,
+        "out_in": 36.125,
+        "out_out": 36.416666666666664,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "accent",
+        "reason": "manual"
+      },
+      {
+        "asset_id": "sintel",
+        "src_in": 86.24966666666666,
+        "src_out": 86.333,
+        "out_in": 36.416666666666664,
+        "out_out": 36.5,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      }
+    ],
+    "warnings": [
+      "Manual source interval chosen after review; Qwen semantic selection rejected by source validation. No claim of automatic narrative acceptance.",
+      "Для DROP нет временных меток слов: сохранение границ речи требует ручной проверки."
+    ],
+    "render_performance": {
+      "total_seconds": 28.466473440999835,
+      "cache_hits": 24,
+      "segment_count": 37,
+      "final_video_reencoded": true,
+      "stages": [
+        {
+          "stage": "segment-25",
+          "seconds": 1.0701978329998383,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-26",
+          "seconds": 0.8766191830000025,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-27",
+          "seconds": 0.6720729029984795,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-28",
+          "seconds": 0.47053802700247616,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-29",
+          "seconds": 0.6848054559995944,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-30",
+          "seconds": 0.7782628200002364,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-31",
+          "seconds": 0.41866408299756586,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-32",
+          "seconds": 0.48969605800084537,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-33",
+          "seconds": 0.6829939750023186,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-34",
+          "seconds": 0.47954869599925587,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-35",
+          "seconds": 0.5765987810009392,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-36",
+          "seconds": 0.7819968629992218,
+          "video_reencoded": true
+        },
+        {
+          "stage": "segment-37",
+          "seconds": 0.36837241299872403,
+          "video_reencoded": true
+        }
+      ]
+    },
+    "human_artistic_review": false
+  },
+  "output_intervals": [
+    {
+      "asset_id": "sintel",
+      "src_in": 35.0,
+      "src_out": 42.417,
+      "out_in": 0.0,
+      "out_out": 7.416666666666667,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 42.417,
+      "src_out": 43.083,
+      "out_in": 7.375,
+      "out_out": 8.041666666666666,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 43.083,
+      "src_out": 43.292,
+      "out_in": 8.0,
+      "out_out": 8.208333333333334,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 43.292,
+      "src_out": 44.0,
+      "out_in": 8.166666666666666,
+      "out_out": 8.875,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 44.0,
+      "src_out": 44.917,
+      "out_in": 8.833333333333334,
+      "out_out": 9.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 44.917,
+      "src_out": 45.208,
+      "out_in": 9.708333333333334,
+      "out_out": 10.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 45.208,
+      "src_out": 45.833,
+      "out_in": 9.958333333333334,
+      "out_out": 10.583333333333334,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 45.833,
+      "src_out": 47.333,
+      "out_in": 10.541666666666666,
+      "out_out": 12.041666666666666,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 47.333,
+      "src_out": 48.708,
+      "out_in": 12.0,
+      "out_out": 13.375,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 48.708,
+      "src_out": 52.75,
+      "out_in": 13.333333333333334,
+      "out_out": 17.375,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 52.75,
+      "src_out": 53.708,
+      "out_in": 17.333333333333332,
+      "out_out": 18.291666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 53.708,
+      "src_out": 53.917,
+      "out_in": 18.25,
+      "out_out": 18.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 53.917,
+      "src_out": 54.958,
+      "out_in": 18.416666666666668,
+      "out_out": 19.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 54.958,
+      "src_out": 55.625,
+      "out_in": 19.416666666666668,
+      "out_out": 20.083333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 55.625,
+      "src_out": 55.833,
+      "out_in": 20.041666666666668,
+      "out_out": 20.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 55.833,
+      "src_out": 57.083,
+      "out_in": 20.208333333333332,
+      "out_out": 21.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 57.083,
+      "src_out": 58.292,
+      "out_in": 21.416666666666668,
+      "out_out": 22.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 58.292,
+      "src_out": 58.792,
+      "out_in": 22.583333333333332,
+      "out_out": 23.083333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 58.792,
+      "src_out": 59.375,
+      "out_in": 23.041666666666668,
+      "out_out": 23.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 59.375,
+      "src_out": 60.625,
+      "out_in": 23.583333333333332,
+      "out_out": 24.833333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 60.625,
+      "src_out": 62.25,
+      "out_in": 24.791666666666668,
+      "out_out": 26.416666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 62.25,
+      "src_out": 64.667,
+      "out_in": 26.375,
+      "out_out": 28.791666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 64.667,
+      "src_out": 65.5,
+      "out_in": 28.75,
+      "out_out": 29.583333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 65.5,
+      "src_out": 68.208,
+      "out_in": 29.541666666666668,
+      "out_out": 32.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 68.208,
+      "src_out": 69.292,
+      "out_in": 32.208333333333336,
+      "out_out": 33.291666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 69.292,
+      "src_out": 70.667,
+      "out_in": 33.25,
+      "out_out": 34.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 70.667,
+      "src_out": 71.042,
+      "out_in": 34.625,
+      "out_out": 35.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 74.042,
+      "src_out": 74.542,
+      "out_in": 35.0,
+      "out_out": 35.5,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 84.5,
+      "src_out": 85.0,
+      "out_in": 35.5,
+      "out_out": 36.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 85.833,
+      "src_out": 86.333,
+      "out_in": 36.0,
+      "out_out": 36.5,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "face_tracking_observations": [],
+  "pause_removal_observations": [],
+  "frame_validation": "full_decode, chosen dimensions/fps/duration; semantic quality remains reviewable",
+  "job_budget": {
+    "currency": "USD",
+    "month": "2026-10",
+    "monthly_limit_usd": 20.0,
+    "channel_id": null,
+    "committed_estimates_usd": 0.0,
+    "reserved_estimate_usd": 0.0,
+    "confirmed_spend_usd": 0.0,
+    "total_accounted_usd": 0.0,
+    "billing_reconciled": false,
+    "operation_count": 0,
+    "unknown_operations": []
+  }
+}

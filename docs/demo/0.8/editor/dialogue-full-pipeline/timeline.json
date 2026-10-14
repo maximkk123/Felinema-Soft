@@ -1,0 +1,2281 @@
+{
+  "version": 1,
+  "fps": 24,
+  "ticks_per_second": 48000,
+  "content_duration": 36.833333333333336,
+  "final_duration": 36.833333333333336,
+  "spans": [
+    {
+      "asset_id": "sintel",
+      "src_in": 117.88,
+      "src_out": 118.125,
+      "out_in": 0.0,
+      "out_out": 0.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 118.125,
+      "src_out": 120.04166666666667,
+      "out_in": 0.16666666666666666,
+      "out_out": 2.0833333333333335,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 120.042,
+      "src_out": 126.333,
+      "out_in": 1.9583333333333333,
+      "out_out": 8.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 126.333,
+      "src_out": 130.99966666666666,
+      "out_in": 8.125,
+      "out_out": 12.791666666666666,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 131.0,
+      "src_out": 134.04166666666666,
+      "out_in": 12.666666666666666,
+      "out_out": 15.708333333333334,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 134.042,
+      "src_out": 137.70866666666666,
+      "out_in": 15.583333333333334,
+      "out_out": 19.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 137.70866666666666,
+      "src_out": 138.00033333333332,
+      "out_in": 19.25,
+      "out_out": 19.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 138.00033333333332,
+      "src_out": 138.125,
+      "out_in": 19.541666666666668,
+      "out_out": 19.666666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 138.125,
+      "src_out": 138.20833333333334,
+      "out_in": 19.666666666666668,
+      "out_out": 19.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 138.20833333333334,
+      "src_out": 138.5,
+      "out_in": 19.75,
+      "out_out": 20.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 138.5,
+      "src_out": 138.70833333333334,
+      "out_in": 20.041666666666668,
+      "out_out": 20.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 138.70833333333334,
+      "src_out": 139.0,
+      "out_in": 20.25,
+      "out_out": 20.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 139.0,
+      "src_out": 139.20833333333334,
+      "out_in": 20.541666666666668,
+      "out_out": 20.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 139.20833333333334,
+      "src_out": 139.5,
+      "out_in": 20.75,
+      "out_out": 21.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 139.5,
+      "src_out": 139.70833333333334,
+      "out_in": 21.041666666666668,
+      "out_out": 21.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 139.70833333333334,
+      "src_out": 140.0,
+      "out_in": 21.25,
+      "out_out": 21.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 140.0,
+      "src_out": 140.20833333333334,
+      "out_in": 21.541666666666668,
+      "out_out": 21.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 140.20833333333334,
+      "src_out": 140.5,
+      "out_in": 21.75,
+      "out_out": 22.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 140.5,
+      "src_out": 140.70833333333334,
+      "out_in": 22.041666666666668,
+      "out_out": 22.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 140.70833333333334,
+      "src_out": 141.0,
+      "out_in": 22.25,
+      "out_out": 22.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 141.0,
+      "src_out": 141.20833333333334,
+      "out_in": 22.541666666666668,
+      "out_out": 22.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 141.20833333333334,
+      "src_out": 141.5,
+      "out_in": 22.75,
+      "out_out": 23.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 141.5,
+      "src_out": 141.70833333333334,
+      "out_in": 23.041666666666668,
+      "out_out": 23.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 141.70833333333334,
+      "src_out": 142.0,
+      "out_in": 23.25,
+      "out_out": 23.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 142.0,
+      "src_out": 142.20833333333334,
+      "out_in": 23.541666666666668,
+      "out_out": 23.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 142.20833333333334,
+      "src_out": 142.5,
+      "out_in": 23.75,
+      "out_out": 24.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 142.5,
+      "src_out": 142.70833333333334,
+      "out_in": 24.041666666666668,
+      "out_out": 24.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 142.70833333333334,
+      "src_out": 143.0,
+      "out_in": 24.25,
+      "out_out": 24.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 143.0,
+      "src_out": 143.20833333333334,
+      "out_in": 24.541666666666668,
+      "out_out": 24.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 143.20833333333334,
+      "src_out": 143.5,
+      "out_in": 24.75,
+      "out_out": 25.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 143.5,
+      "src_out": 143.70833333333334,
+      "out_in": 25.041666666666668,
+      "out_out": 25.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 143.70833333333334,
+      "src_out": 144.0,
+      "out_in": 25.25,
+      "out_out": 25.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 144.0,
+      "src_out": 144.20833333333334,
+      "out_in": 25.541666666666668,
+      "out_out": 25.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 144.20833333333334,
+      "src_out": 144.5,
+      "out_in": 25.75,
+      "out_out": 26.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 144.5,
+      "src_out": 144.70833333333334,
+      "out_in": 26.041666666666668,
+      "out_out": 26.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 144.70833333333334,
+      "src_out": 145.0,
+      "out_in": 26.25,
+      "out_out": 26.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 145.0,
+      "src_out": 145.20833333333334,
+      "out_in": 26.541666666666668,
+      "out_out": 26.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 145.20833333333334,
+      "src_out": 145.5,
+      "out_in": 26.75,
+      "out_out": 27.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 145.5,
+      "src_out": 145.70833333333334,
+      "out_in": 27.041666666666668,
+      "out_out": 27.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 145.70833333333334,
+      "src_out": 146.0,
+      "out_in": 27.25,
+      "out_out": 27.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 146.0,
+      "src_out": 146.20833333333334,
+      "out_in": 27.541666666666668,
+      "out_out": 27.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 146.20833333333334,
+      "src_out": 146.5,
+      "out_in": 27.75,
+      "out_out": 28.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 146.5,
+      "src_out": 146.70833333333334,
+      "out_in": 28.041666666666668,
+      "out_out": 28.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 146.70833333333334,
+      "src_out": 147.0,
+      "out_in": 28.25,
+      "out_out": 28.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 147.0,
+      "src_out": 147.20833333333334,
+      "out_in": 28.541666666666668,
+      "out_out": 28.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 147.20833333333334,
+      "src_out": 147.5,
+      "out_in": 28.75,
+      "out_out": 29.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 147.5,
+      "src_out": 147.70833333333334,
+      "out_in": 29.041666666666668,
+      "out_out": 29.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 147.70833333333334,
+      "src_out": 148.0,
+      "out_in": 29.25,
+      "out_out": 29.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 148.0,
+      "src_out": 148.20833333333334,
+      "out_in": 29.541666666666668,
+      "out_out": 29.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 148.20833333333334,
+      "src_out": 148.5,
+      "out_in": 29.75,
+      "out_out": 30.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 148.5,
+      "src_out": 148.70833333333334,
+      "out_in": 30.041666666666668,
+      "out_out": 30.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 148.70833333333334,
+      "src_out": 149.0,
+      "out_in": 30.25,
+      "out_out": 30.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 149.0,
+      "src_out": 149.20833333333334,
+      "out_in": 30.541666666666668,
+      "out_out": 30.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 149.20833333333334,
+      "src_out": 149.5,
+      "out_in": 30.75,
+      "out_out": 31.041666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 149.5,
+      "src_out": 149.70833333333334,
+      "out_in": 31.041666666666668,
+      "out_out": 31.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 149.70833333333334,
+      "src_out": 150.0,
+      "out_in": 31.25,
+      "out_out": 31.541666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 150.0,
+      "src_out": 150.20833333333334,
+      "out_in": 31.541666666666668,
+      "out_out": 31.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 150.20833333333334,
+      "src_out": 150.5,
+      "out_in": 31.75,
+      "out_out": 32.041666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 150.5,
+      "src_out": 150.70833333333334,
+      "out_in": 32.041666666666664,
+      "out_out": 32.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 150.70833333333334,
+      "src_out": 151.0,
+      "out_in": 32.25,
+      "out_out": 32.541666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 151.546083,
+      "src_out": 151.75441633333335,
+      "out_in": 32.541666666666664,
+      "out_out": 32.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 151.75441633333335,
+      "src_out": 152.046083,
+      "out_in": 32.75,
+      "out_out": 33.041666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 152.046083,
+      "src_out": 152.25441633333335,
+      "out_in": 33.041666666666664,
+      "out_out": 33.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 152.25441633333335,
+      "src_out": 152.546083,
+      "out_in": 33.25,
+      "out_out": 33.541666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 152.546083,
+      "src_out": 152.75441633333335,
+      "out_in": 33.541666666666664,
+      "out_out": 33.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 152.75441633333335,
+      "src_out": 153.046083,
+      "out_in": 33.75,
+      "out_out": 34.041666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 153.046083,
+      "src_out": 153.25441633333335,
+      "out_in": 34.041666666666664,
+      "out_out": 34.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 153.25441633333335,
+      "src_out": 153.546083,
+      "out_in": 34.25,
+      "out_out": 34.541666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 153.546083,
+      "src_out": 153.75441633333335,
+      "out_in": 34.541666666666664,
+      "out_out": 34.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 153.75441633333335,
+      "src_out": 154.046083,
+      "out_in": 34.75,
+      "out_out": 35.041666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 154.046083,
+      "src_out": 154.25441633333335,
+      "out_in": 35.041666666666664,
+      "out_out": 35.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 154.25441633333335,
+      "src_out": 154.546083,
+      "out_in": 35.25,
+      "out_out": 35.541666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 154.546083,
+      "src_out": 154.75441633333335,
+      "out_in": 35.541666666666664,
+      "out_out": 35.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 154.75441633333335,
+      "src_out": 155.046083,
+      "out_in": 35.75,
+      "out_out": 36.041666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 155.046083,
+      "src_out": 155.25441633333335,
+      "out_in": 36.041666666666664,
+      "out_out": 36.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 155.25441633333335,
+      "src_out": 155.546083,
+      "out_in": 36.25,
+      "out_out": 36.541666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 155.546083,
+      "src_out": 155.75441633333335,
+      "out_in": 36.541666666666664,
+      "out_out": 36.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 155.75441633333335,
+      "src_out": 155.833,
+      "out_in": 36.75,
+      "out_out": 36.833333333333336,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    }
+  ],
+  "ad_start": null,
+  "ad_duration": 0.0,
+  "cues": [
+    {
+      "start": 0.12000000000000455,
+      "end": 3.3663333333333343,
+      "text": "You're a fool for traveling alone,\nso completely unprepared.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 3.6663333333333314,
+      "end": 6.716333333333329,
+      "text": "You're lucky your blood's still flowing.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 7.1663333333333314,
+      "end": 8.21633333333333,
+      "text": "Thank you.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 9.292000000000002,
+      "end": 10.792000000000002,
+      "text": "So...",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 11.192000000000007,
+      "end": 15.466666666666677,
+      "text": "What brings you to\nthe land of the gatekeepers?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 16.541333333333334,
+      "end": 19.041333333333334,
+      "text": "I'm searching for someone.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 19.54133333333334,
+      "end": 23.741666666666656,
+      "text": "Someone very dear?\nA kindred spirit?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 24.941666666666674,
+      "end": 26.541666666666668,
+      "text": "A dragon.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 30.391666666666662,
+      "end": 32.745583666666654,
+      "text": "A dangerous quest for a lone hunter.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 33.94558366666664,
+      "end": 36.82858366666665,
+      "text": "I've been alone for\nas long as I can remember.",
+      "words": [],
+      "accent": false
+    }
+  ],
+  "warnings": [
+    "Для DROP нет временных меток слов: сохранение границ речи требует ручной проверки."
+  ],
+  "drop_plan": [
+    {
+      "time": 19.25,
+      "kind": "bpm_grid",
+      "grid_time": 19.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 19.75,
+      "kind": "bpm_grid",
+      "grid_time": 19.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 20.25,
+      "kind": "bpm_grid",
+      "grid_time": 20.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 20.75,
+      "kind": "bpm_grid",
+      "grid_time": 20.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 21.25,
+      "kind": "bpm_grid",
+      "grid_time": 21.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 21.75,
+      "kind": "bpm_grid",
+      "grid_time": 21.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 22.25,
+      "kind": "bpm_grid",
+      "grid_time": 22.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 22.75,
+      "kind": "bpm_grid",
+      "grid_time": 22.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 23.25,
+      "kind": "bpm_grid",
+      "grid_time": 23.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 23.75,
+      "kind": "bpm_grid",
+      "grid_time": 23.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 24.25,
+      "kind": "bpm_grid",
+      "grid_time": 24.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 24.75,
+      "kind": "bpm_grid",
+      "grid_time": 24.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 25.25,
+      "kind": "bpm_grid",
+      "grid_time": 25.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 25.75,
+      "kind": "bpm_grid",
+      "grid_time": 25.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 26.25,
+      "kind": "bpm_grid",
+      "grid_time": 26.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 26.75,
+      "kind": "bpm_grid",
+      "grid_time": 26.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 27.25,
+      "kind": "bpm_grid",
+      "grid_time": 27.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 27.75,
+      "kind": "bpm_grid",
+      "grid_time": 27.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 28.25,
+      "kind": "bpm_grid",
+      "grid_time": 28.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 28.75,
+      "kind": "bpm_grid",
+      "grid_time": 28.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 29.25,
+      "kind": "bpm_grid",
+      "grid_time": 29.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 29.75,
+      "kind": "bpm_grid",
+      "grid_time": 29.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 30.25,
+      "kind": "bpm_grid",
+      "grid_time": 30.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 30.75,
+      "kind": "bpm_grid",
+      "grid_time": 30.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 31.25,
+      "kind": "bpm_grid",
+      "grid_time": 31.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 31.75,
+      "kind": "bpm_grid",
+      "grid_time": 31.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 32.25,
+      "kind": "bpm_grid",
+      "grid_time": 32.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 32.75,
+      "kind": "bpm_grid",
+      "grid_time": 32.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 33.25,
+      "kind": "bpm_grid",
+      "grid_time": 33.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 33.75,
+      "kind": "bpm_grid",
+      "grid_time": 33.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 34.25,
+      "kind": "bpm_grid",
+      "grid_time": 34.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 34.75,
+      "kind": "bpm_grid",
+      "grid_time": 34.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 35.25,
+      "kind": "bpm_grid",
+      "grid_time": 35.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 35.75,
+      "kind": "bpm_grid",
+      "grid_time": 35.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 36.25,
+      "kind": "bpm_grid",
+      "grid_time": 36.25,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 36.75,
+      "kind": "bpm_grid",
+      "grid_time": 36.75,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    }
+  ],
+  "layers": [],
+  "config": {
+    "version": 2,
+    "name": "Новый проект",
+    "mode": "edits",
+    "clips": [
+      {
+        "asset_id": "sintel",
+        "start": 117.88,
+        "end": 118.125,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 118.125,
+        "end": 120.042,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 120.042,
+        "end": 126.333,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 126.333,
+        "end": 131.0,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 131.0,
+        "end": 134.042,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 134.042,
+        "end": 137.70866666666666,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 137.70866666666666,
+        "end": 138.125,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "cut",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 138.125,
+        "end": 141.0,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "cut",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 141.0,
+        "end": 151.00204200000002,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "cut",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 151.546083,
+        "end": 155.833,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "cut",
+        "speed_curve": []
+      }
+    ],
+    "format": "9:16",
+    "resolution": 720,
+    "fps": 24,
+    "quality": "standard",
+    "fit": "fill",
+    "source_volume": 1.0,
+    "music_id": "rhythm",
+    "music_volume": 0.11,
+    "ducking": true,
+    "normalize": true,
+    "transition": "fade",
+    "transition_duration": 0.14,
+    "subtitles": {
+      "enabled": true,
+      "export": false,
+      "source": "manual",
+      "cue_timing": "source",
+      "cue_asset_id": "sintel",
+      "asset_id": "srt",
+      "cues": [
+        {
+          "start": 107.25,
+          "end": 109.22,
+          "text": "This blade has a dark past.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 111.8,
+          "end": 115.8,
+          "text": "It has shed much innocent blood.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 118.0,
+          "end": 121.45,
+          "text": "You're a fool for traveling alone,\nso completely unprepared.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 121.75,
+          "end": 124.8,
+          "text": "You're lucky your blood's still flowing.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 125.25,
+          "end": 126.3,
+          "text": "Thank you.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 127.5,
+          "end": 129.0,
+          "text": "So...",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 129.4,
+          "end": 133.8,
+          "text": "What brings you to\nthe land of the gatekeepers?",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 135.0,
+          "end": 137.5,
+          "text": "I'm searching for someone.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 138.0,
+          "end": 142.2,
+          "text": "Someone very dear?\nA kindred spirit?",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 143.4,
+          "end": 145.0,
+          "text": "A dragon.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 148.85,
+          "end": 151.75,
+          "text": "A dangerous quest for a lone hunter.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 152.95,
+          "end": 155.87,
+          "text": "I've been alone for\nas long as I can remember.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 207.25,
+          "end": 210.5,
+          "text": "We're almost done. Shhh...",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 210.75,
+          "end": 213.5,
+          "text": "Hey, sit still.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 228.25,
+          "end": 232.25,
+          "text": "Good night, Scales.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 250.35,
+          "end": 253.85,
+          "text": "Get him, Scales! Come on!",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 265.25,
+          "end": 268.25,
+          "text": "Scales?",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 304.0,
+          "end": 307.5,
+          "text": "Yeah! Come on!",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 338.75,
+          "end": 342.0,
+          "text": "Scales!",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 445.85,
+          "end": 447.5,
+          "text": "I have failed.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 452.8,
+          "end": 456.5,
+          "text": "You've only failed to see...",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 457.8,
+          "end": 460.5,
+          "text": "These are dragon lands, Sintel.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 460.85,
+          "end": 464.0,
+          "text": "You are closer than you know.",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 557.6,
+          "end": 559.5,
+          "text": "Scales!",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 621.6,
+          "end": 624.0,
+          "text": "Scales?",
+          "words": [],
+          "accent": false
+        },
+        {
+          "start": 626.2,
+          "end": 629.8,
+          "text": "Scales...",
+          "words": [],
+          "accent": false
+        }
+      ],
+      "language": "en",
+      "provider": "local",
+      "model_path": "<validation-media-dir>/whisper-base",
+      "cloud_model": null,
+      "audio_channel": "center",
+      "approved": false,
+      "budget_usd": 0.0,
+      "estimate_usd": 0.0,
+      "template_id": "bold_shorts",
+      "template_version": 1,
+      "preset": "bold_shorts",
+      "font": "DejaVu Sans",
+      "font_asset": null,
+      "size": 72,
+      "bold": true,
+      "italic": false,
+      "uppercase": true,
+      "spacing": 0.0,
+      "color": "#ffffff",
+      "accent_color": "#FFDF45",
+      "outline_color": "#151716",
+      "outline": 2.0,
+      "shadow": 1.0,
+      "background": false,
+      "background_color": "#151716",
+      "background_opacity": 0.6,
+      "max_lines": 2,
+      "margin_horizontal": 55,
+      "animation_speed": 1.0,
+      "animation_intensity": 1.0,
+      "glow": 0.0,
+      "word_timing_fallback": "phrase",
+      "font_weight": 700,
+      "animation": "pop",
+      "position": "center",
+      "max_words": 5,
+      "margin": 55
+    },
+    "effects": {
+      "speed_ramp": "none",
+      "dynamic_accents": true,
+      "accent_duration": 0.28,
+      "motion_blur": false,
+      "lut_id": null,
+      "zoom": 0.045,
+      "shake": 0.04,
+      "blur": 0.0,
+      "glow": 0.0,
+      "rgb_split": 0.0,
+      "vignette": 0.0,
+      "grain": 0.0,
+      "flash": true,
+      "contrast": 1.08,
+      "saturation": 1.08,
+      "brightness": 0.0
+    },
+    "edits": {
+      "count": 1,
+      "target_duration": 30.0,
+      "min_duration": 22.0,
+      "max_duration": 44.0,
+      "duration_priority": "completion",
+      "topic": "",
+      "character": "",
+      "storyline": "",
+      "concepts": [],
+      "allow_reuse": false,
+      "max_overlap": 0.15,
+      "effect_intensity": 1.0,
+      "selection": "all",
+      "remove_pauses": true,
+      "pause_padding": 0.12,
+      "pause_threshold": 0.6,
+      "pause_silence_db": -42.0,
+      "preserve_sentence_pauses": true,
+      "face_tracking": true,
+      "face_target_x": 0.5,
+      "drop": {
+        "enabled": true,
+        "bpm": 120.0,
+        "phase": 0.0,
+        "start": 19.25,
+        "density": "balanced",
+        "allow_repeats": false,
+        "beat_sync": "onsets",
+        "preserve_speech": true,
+        "placement": "manual",
+        "duration": 18.0,
+        "require_distinct_shots": true,
+        "minimum_shot_duration": 0.16
+      }
+    },
+    "banners": {
+      "template": "one",
+      "webcam_id": null,
+      "webcam_crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "webcam_offset": 0.0,
+      "webcam_height": 0.25,
+      "main_height": 0.53,
+      "gameplay_id": null,
+      "gameplay_start": 0.0,
+      "gameplay_volume": 0.0,
+      "audio_source": "main",
+      "ad": {
+        "enabled": false,
+        "asset_id": null,
+        "image_duration": 5.0,
+        "source_start": 0.0,
+        "source_end": null,
+        "at": 0.0,
+        "width": 0.8,
+        "x": 0.1,
+        "y": 0.3,
+        "volume": 1.0,
+        "gameplay": "freeze"
+      }
+    },
+    "faceless": {
+      "source_mode": "own",
+      "story_config": {},
+      "target_duration": 60.0,
+      "strict": true,
+      "tolerance": 0.5,
+      "topic": "",
+      "language": "ru",
+      "script": "",
+      "script_mode": "manual",
+      "image_mode": "own",
+      "voice_mode": "none",
+      "voice_id": "",
+      "audio_id": null,
+      "text_provider": "openai",
+      "image_provider": "openai",
+      "style_reference_id": null,
+      "duration_mode": "fit_audio",
+      "text_model": "",
+      "image_model": "",
+      "tts_model": "",
+      "style": "Flat illustration, black outlines, ivory, sand and teal, no embedded text",
+      "sources": "",
+      "scenes": [],
+      "budget_usd": 2.0,
+      "approved": false,
+      "max_images": 20
+    },
+    "automation": {
+      "execution_mode": "local",
+      "planner": "local",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "index_enabled": true,
+      "index_sample_interval": 30.0,
+      "scene_threshold": 0.12,
+      "minimum_scene_seconds": 0.2,
+      "visual_analyzer": "none",
+      "visual_model": "qwen3-vl-2b-instruct",
+      "visual_endpoint": "http://127.0.0.1:11435/v1",
+      "visual_provider": "openai",
+      "max_index_frames": 24,
+      "context_seconds": 3.0,
+      "transcript_required": false,
+      "style_id": "ref_edit3",
+      "style_applied_id": "ref_edit3",
+      "reuse_analysis": true,
+      "enabled": false,
+      "mode": "auto",
+      "prompt": "",
+      "provider": "openai",
+      "model": "qwen2.5-3b-instruct",
+      "target_duration": 30.0,
+      "storyboard": [],
+      "auto_music": true,
+      "music_asset_ids": [
+        "rhythm"
+      ],
+      "visual_analysis": true,
+      "approved": false,
+      "budget_usd": 0.0,
+      "approved_estimate_usd": 0.0,
+      "request_estimate": 0.0
+    },
+    "autocut": {
+      "target_duration": null,
+      "duration_priority": "completion",
+      "topic": "",
+      "character": "",
+      "storyline": "",
+      "allow_reuse": false,
+      "max_overlap": 0.15,
+      "kind": "short",
+      "selection": "continuous",
+      "count": 3,
+      "min_duration": 15.0,
+      "max_duration": 60.0
+    },
+    "overlays": [
+      {
+        "asset_id": null,
+        "text": "Sintel · © Blender Foundation\ndurian.blender.org · CC BY 3.0",
+        "start": 0.0,
+        "end": 400.0,
+        "x": 0.035,
+        "y": 0.025,
+        "width": 0.93,
+        "opacity": 1.0,
+        "font_size": 23,
+        "animation": "none",
+        "animation_intensity": 1.0,
+        "color": "#ffffff",
+        "background": true,
+        "background_color": "#151716"
+      }
+    ],
+    "publishing": {
+      "title": "",
+      "description": "",
+      "thumbnail_text": "",
+      "prompt": "",
+      "asset_id": null,
+      "chapters": []
+    },
+    "renderer": {
+      "engine": "native",
+      "afterfx": "",
+      "aerender": "",
+      "template": "",
+      "template_comp": "",
+      "placeholder_layer": "FELINEMA_EDIT",
+      "required_effects": [],
+      "minimum_ae_version": "",
+      "allow_template_resize": false,
+      "timeout": null,
+      "output_module": ""
+    },
+    "hook": {
+      "mode": "off",
+      "type": "quote",
+      "duration": 3.0,
+      "variants": 3,
+      "executor": "rules",
+      "format": "text_overlay",
+      "duration_mode": "within",
+      "text": "",
+      "selected_id": null,
+      "candidates": [],
+      "allow_spoilers": false,
+      "intensity": 1.0,
+      "voice_provider": "none",
+      "voice_model": "fal-ai/inworld-tts",
+      "voice_id": "",
+      "source_volume": 1.0,
+      "music_volume": 0.18,
+      "provider": "openai",
+      "model": "",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "approved": false,
+      "budget_usd": 2.0,
+      "request_estimate": 0.0,
+      "generation": 0
+    }
+  }
+}

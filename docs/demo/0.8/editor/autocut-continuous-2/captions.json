@@ -1,0 +1,133 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.12000000000000455,
+      "end": 1.1700000000000017,
+      "text": "Thank you.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 2.3700000000000045,
+      "end": 3.8700000000000045,
+      "text": "So...",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 4.27000000000001,
+      "end": 8.670000000000016,
+      "text": "What brings you to\nthe land of the gatekeepers?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 9.870000000000005,
+      "end": 12.370000000000005,
+      "text": "I'm searching for someone.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 12.870000000000005,
+      "end": 17.069999999999993,
+      "text": "Someone very dear?\nA kindred spirit?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 18.27000000000001,
+      "end": 19.870000000000005,
+      "text": "A dragon.",
+      "words": [],
+      "accent": false
+    }
+  ],
+  "style": {
+    "enabled": true,
+    "export": false,
+    "source": "file",
+    "cue_timing": "source",
+    "cue_asset_id": "sintel",
+    "asset_id": "srt",
+    "cues": [],
+    "language": "en",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "approved": false,
+    "budget_usd": 0.0,
+    "estimate_usd": 0.0,
+    "template_id": "clean",
+    "template_version": 1,
+    "preset": "clean",
+    "font": "DejaVu Sans",
+    "font_asset": null,
+    "size": 42,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 0.0,
+    "color": "#ffffff",
+    "accent_color": "#e9b19b",
+    "outline_color": "#151716",
+    "outline": 2.0,
+    "shadow": 1.0,
+    "background": false,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1.0,
+    "animation_intensity": 1.0,
+    "glow": 0.0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "none",
+    "position": "bottom",
+    "max_words": 10,
+    "margin": 55
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.12000000000000455,
+      "end": 1.1700000000000017,
+      "text": "Thank you.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 2.3700000000000045,
+      "end": 3.8700000000000045,
+      "text": "So...",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 4.27000000000001,
+      "end": 8.670000000000016,
+      "text": "What brings you to the land of the\ngatekeepers?",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 9.870000000000005,
+      "end": 12.370000000000005,
+      "text": "I'm searching for someone.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 12.870000000000005,
+      "end": 17.069999999999993,
+      "text": "Someone very dear? A kindred spirit?",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 18.27000000000001,
+      "end": 19.870000000000005,
+      "text": "A dragon.",
+      "font": "DejaVu Sans"
+    }
+  ],
+  "warnings": [],
+  "word_timing_source": "unavailable_phrase_fallback"
+}

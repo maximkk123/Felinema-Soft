@@ -1,0 +1,120 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.12000000000000455,
+      "end": 2.0900000000000034,
+      "text": "This blade has a dark past.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 4.670000000000002,
+      "end": 8.670000000000002,
+      "text": "It has shed much innocent blood.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 10.870000000000005,
+      "end": 14.320000000000007,
+      "text": "You're a fool for traveling alone,\nso completely unprepared.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 14.620000000000005,
+      "end": 17.67,
+      "text": "You're lucky your blood's still flowing.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 18.120000000000005,
+      "end": 19.17,
+      "text": "Thank you.",
+      "words": [],
+      "accent": false
+    }
+  ],
+  "style": {
+    "enabled": true,
+    "export": false,
+    "source": "file",
+    "cue_timing": "source",
+    "cue_asset_id": "sintel",
+    "asset_id": "srt",
+    "cues": [],
+    "language": "en",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "approved": false,
+    "budget_usd": 0.0,
+    "estimate_usd": 0.0,
+    "template_id": "clean",
+    "template_version": 1,
+    "preset": "clean",
+    "font": "DejaVu Sans",
+    "font_asset": null,
+    "size": 42,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 0.0,
+    "color": "#ffffff",
+    "accent_color": "#e9b19b",
+    "outline_color": "#151716",
+    "outline": 2.0,
+    "shadow": 1.0,
+    "background": false,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1.0,
+    "animation_intensity": 1.0,
+    "glow": 0.0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "none",
+    "position": "bottom",
+    "max_words": 10,
+    "margin": 55
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.12000000000000455,
+      "end": 2.0900000000000034,
+      "text": "This blade has a dark past.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 4.670000000000002,
+      "end": 8.670000000000002,
+      "text": "It has shed much innocent blood.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 10.870000000000005,
+      "end": 14.320000000000007,
+      "text": "You're a fool for traveling alone, so\ncompletely unprepared.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 14.620000000000005,
+      "end": 17.67,
+      "text": "You're lucky your blood's still flowing.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 18.120000000000005,
+      "end": 19.17,
+      "text": "Thank you.",
+      "font": "DejaVu Sans"
+    }
+  ],
+  "warnings": [],
+  "word_timing_source": "unavailable_phrase_fallback"
+}

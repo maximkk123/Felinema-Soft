@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "method": "local-complete-utterance-rules",
+  "clips": [
+    {
+      "asset_id": "sintel",
+      "start": 107.13,
+      "end": 126.42,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    }
+  ],
+  "candidate": {
+    "id": "utterance-0-4",
+    "title": "This blade has a dark past.",
+    "summary": "This blade has a dark past. It has shed much innocent blood. You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you.",
+    "text": "This blade has a dark past. It has shed much innocent blood. You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you.",
+    "scene_ids": [
+      "s00024"
+    ],
+    "intervals": [
+      {
+        "start": 107.13,
+        "end": 126.42
+      }
+    ],
+    "theme": "alone, blade, blood, blood's, completely, dark, flowing, fool",
+    "characters": [],
+    "closure": "complete",
+    "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+    "context_dependencies": [
+      ""
+    ],
+    "context_before": "",
+    "context_after": "So...",
+    "evidence_quotes": [
+      "This blade has a dark past.",
+      "Thank you."
+    ],
+    "semantic_verified": false,
+    "method": "local-complete-utterance-rules",
+    "asset_id": "sintel",
+    "duration": 19.290000000000006,
+    "montage_status": "adjacent_scene_cuts_without_semantic_jump",
+    "montage_limitation": "Локальные правила не подтвердили безопасные сюжетные пропуски; сохранён непрерывный отрезок с границами сцен.",
+    "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+    "selection_used": "continuous_with_scene_boundaries",
+    "score": 0.8645000000000004
+  },
+  "title": "This blade has a dark past.",
+  "summary": "This blade has a dark past. It has shed much innocent blood. You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you.",
+  "storyline": "alone, blade, blood, blood's, completely, dark, flowing, fool",
+  "completion": {
+    "status": "complete",
+    "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+    "human_reviewed": false
+  },
+  "index_ids": [
+    "2079f74d3326dce1b06f5c89b0c4f3ad1ef1c813faa9afb2b0b440fe388a3bea"
+  ],
+  "duration": 19.291666666666668,
+  "warnings": [
+    "Локальные правила не подтвердили безопасные сюжетные пропуски; сохранён непрерывный отрезок с границами сцен."
+  ]
+}

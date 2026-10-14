@@ -1,0 +1,119 @@
+{
+  "seconds": 109.27931643099873,
+  "api_cost_usd": 0,
+  "result": {
+    "files": [
+      "clip-01/timeline.json",
+      "clip-01/drop_plan.json",
+      "clip-01/captions.json",
+      "clip-01/captions.srt",
+      "clip-01/captions.ass",
+      "clip-01/output.mp4",
+      "clip-01/verification.json",
+      "clip-01/execution.json",
+      "clip-01/pipeline-report.json",
+      "clip-01/plan.json",
+      "outputs.json",
+      "plans.json"
+    ],
+    "output": "clip-01/output.mp4",
+    "outputs": [
+      {
+        "filename": "clip-01/output.mp4",
+        "duration": 36.833333,
+        "width": 720,
+        "height": 1280,
+        "title": "You're a fool for traveling alone,\nso completely unprepared.",
+        "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+        "storyline": "alone, been, blood's, brings, completely, dangerous, dear, dragon",
+        "completion": {
+          "status": "complete",
+          "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+          "human_reviewed": false
+        },
+        "selection_used": "edits"
+      }
+    ],
+    "plans": [
+      {
+        "version": 1,
+        "method": "local-complete-utterance-rules",
+        "clips": [
+          {
+            "asset_id": "sintel",
+            "start": 117.88,
+            "end": 155.99,
+            "speed": 1.0,
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 1.0,
+              "h": 1.0
+            },
+            "transition_before": "inherit",
+            "speed_curve": []
+          }
+        ],
+        "candidate": {
+          "id": "utterance-2-11",
+          "title": "You're a fool for traveling alone,\nso completely unprepared.",
+          "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+          "text": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+          "scene_ids": [
+            "s00033",
+            "s00034",
+            "s00035",
+            "s00036",
+            "s00037",
+            "s00038",
+            "s00039",
+            "s00040",
+            "s00041"
+          ],
+          "intervals": [
+            {
+              "start": 117.88,
+              "end": 155.99
+            }
+          ],
+          "theme": "alone, been, blood's, brings, completely, dangerous, dear, dragon",
+          "characters": [],
+          "closure": "complete",
+          "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+          "context_dependencies": [],
+          "context_before": "It has shed much innocent blood.",
+          "context_after": "We're almost done. Shhh...",
+          "evidence_quotes": [
+            "You're a fool for traveling alone,\nso completely unprepared.",
+            "I've been alone for\nas long as I can remember."
+          ],
+          "semantic_verified": false,
+          "method": "local-complete-utterance-rules",
+          "asset_id": "sintel",
+          "duration": 38.110000000000014,
+          "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+          "selection_used": "edits",
+          "score": 1.1796666666666662
+        },
+        "title": "You're a fool for traveling alone,\nso completely unprepared.",
+        "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+        "storyline": "alone, been, blood's, brings, completely, dangerous, dear, dragon",
+        "completion": {
+          "status": "complete",
+          "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+          "human_reviewed": false
+        },
+        "index_ids": [
+          "b07b336eb51de06e2b2820005fb1e708526db1aa4b3d83198205ecf2392aee22"
+        ],
+        "duration": 38.125,
+        "warnings": []
+      }
+    ],
+    "failures": [],
+    "partial": false,
+    "warnings": [
+      "Для DROP нет временных меток слов: сохранение границ речи требует ручной проверки."
+    ]
+  }
+}

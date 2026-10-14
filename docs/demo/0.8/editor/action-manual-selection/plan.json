@@ -1,0 +1,1037 @@
+{
+  "version": 1,
+  "method": "human-reviewed source interval; not automatic model selection",
+  "title": "Encounter on the mountain pass",
+  "summary": "An encounter and its immediate aftermath. Manual review excludes the bright fade and keeps the visible blade close-up at the end.",
+  "storyline": "mountain encounter",
+  "clips": [
+    {
+      "asset_id": "sintel",
+      "start": 35.0,
+      "end": 42.417,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 42.417,
+      "end": 43.083,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 43.083,
+      "end": 43.292,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 43.292,
+      "end": 44.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 44.0,
+      "end": 44.917,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 44.917,
+      "end": 45.208,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 45.208,
+      "end": 45.833,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 45.833,
+      "end": 47.333,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 47.333,
+      "end": 48.708,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 48.708,
+      "end": 52.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 52.75,
+      "end": 53.708,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 53.708,
+      "end": 53.917,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 53.917,
+      "end": 54.958,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 54.958,
+      "end": 55.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 55.625,
+      "end": 55.833,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 55.833,
+      "end": 57.083,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 57.083,
+      "end": 58.292,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 58.292,
+      "end": 58.792,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 58.792,
+      "end": 59.375,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 59.375,
+      "end": 60.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 60.625,
+      "end": 62.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 62.25,
+      "end": 64.667,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 64.667,
+      "end": 65.5,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 65.5,
+      "end": 68.208,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 68.208,
+      "end": 69.292,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 69.292,
+      "end": 70.667,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 70.667,
+      "end": 71.042,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "cut",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 74.042,
+      "end": 74.542,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "cut",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 84.5,
+      "end": 85.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "cut",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 85.833,
+      "end": 86.333,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "cut",
+      "speed_curve": []
+    }
+  ],
+  "warnings": [
+    "Manual source interval chosen after review; Qwen semantic selection rejected by source validation. No claim of automatic narrative acceptance."
+  ],
+  "candidate": {
+    "intervals": [
+      {
+        "start": 35,
+        "end": 81.3
+      },
+      {
+        "start": 84.5,
+        "end": 88
+      }
+    ],
+    "asset_id": "sintel",
+    "selection_used": "manual reviewed edit"
+  },
+  "completion": {
+    "status": "reviewed excerpt",
+    "human_reviewed": true,
+    "reason": "Source action/contact frames reviewed; no semantic-model success claim."
+  },
+  "music_selection": {
+    "asset_id": "rhythm",
+    "method": "measured onset density, duration and tempo heuristic",
+    "estimated_bpm": 120.0,
+    "semantic_mood_verified": false,
+    "onsets": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5,
+      8.0,
+      8.5,
+      9.0,
+      9.5,
+      10.0,
+      10.5,
+      11.0,
+      11.5,
+      12.0,
+      12.5,
+      13.0,
+      13.5,
+      14.0,
+      14.5,
+      15.0,
+      15.5,
+      16.0,
+      16.5,
+      17.0,
+      17.5,
+      18.0,
+      18.5,
+      19.0,
+      19.5,
+      20.0,
+      20.5,
+      21.0,
+      21.5,
+      22.0,
+      22.5,
+      23.0,
+      23.5,
+      24.0,
+      24.5,
+      25.0,
+      25.5,
+      26.0,
+      26.5,
+      27.0,
+      27.5,
+      28.0,
+      28.5,
+      29.0,
+      29.5,
+      30.0,
+      30.5,
+      31.0,
+      31.5,
+      32.0,
+      32.5,
+      33.0,
+      33.5,
+      34.0,
+      34.5,
+      35.0,
+      35.5,
+      36.0,
+      36.5,
+      37.0,
+      37.5,
+      38.0,
+      38.5,
+      39.0,
+      39.5,
+      40.0,
+      40.5,
+      41.0,
+      41.5,
+      42.0,
+      42.5,
+      43.0,
+      43.5,
+      44.0,
+      44.5,
+      45.0,
+      45.5,
+      46.0,
+      46.5,
+      47.0,
+      47.5,
+      48.0,
+      48.5,
+      49.0,
+      49.5
+    ]
+  },
+  "drop_structure": {
+    "status": "measured_scene_montage",
+    "start": 34.625,
+    "duration": 1.875,
+    "distinct_shots": 4,
+    "source_scene_ids": [
+      "s00026",
+      "s00027",
+      "s00028",
+      "s00029"
+    ],
+    "selection": "same narrative candidate, chronological scene order",
+    "beat_source": "measured_onsets",
+    "speech_boundaries_preserved": true
+  },
+  "pipeline_report": {
+    "stages": [
+      {
+        "stage": "selection",
+        "state": "complete",
+        "performer": "human-reviewed source interval; not automatic model selection",
+        "parameters": {
+          "candidate": {
+            "intervals": [
+              {
+                "start": 35,
+                "end": 81.3
+              },
+              {
+                "start": 84.5,
+                "end": 88
+              }
+            ],
+            "asset_id": "sintel",
+            "selection_used": "manual reviewed edit"
+          },
+          "requested_count": 1
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "pause_removal",
+        "state": "disabled",
+        "performer": "word timestamp intervals",
+        "parameters": {
+          "threshold": 0.6,
+          "padding": 0.12
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "speech_recognition",
+        "state": "reused_file",
+        "performer": "source transcript/ASR index",
+        "parameters": {
+          "source": "file",
+          "provider": "local",
+          "model": null,
+          "language": "en",
+          "timing": "source",
+          "asset_id": "sintel",
+          "file_hash": "bdbc6fc2f38866435adf4c18eda9668c91d7502e96209e22e326e5c89d77d996"
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "subtitles",
+        "state": "disabled",
+        "performer": "word_pop",
+        "parameters": {
+          "enabled": false,
+          "export": false,
+          "source": "file",
+          "cue_timing": "source",
+          "cue_asset_id": "sintel",
+          "asset_id": "srt",
+          "language": "en",
+          "provider": "local",
+          "model_path": null,
+          "cloud_model": null,
+          "audio_channel": "mix",
+          "approved": false,
+          "budget_usd": 0.0,
+          "estimate_usd": 0.0,
+          "template_id": "word_pop",
+          "template_version": 1,
+          "preset": "word_pop",
+          "font": "DejaVu Sans",
+          "font_asset": null,
+          "size": 72,
+          "bold": true,
+          "italic": false,
+          "uppercase": true,
+          "spacing": 0.0,
+          "color": "#ffffff",
+          "accent_color": "#72E7F2",
+          "outline_color": "#151716",
+          "outline": 2.0,
+          "shadow": 1.0,
+          "background": false,
+          "background_color": "#151716",
+          "background_opacity": 0.6,
+          "max_lines": 2,
+          "margin_horizontal": 55,
+          "animation_speed": 1.0,
+          "animation_intensity": 1.0,
+          "glow": 0.0,
+          "word_timing_fallback": "phrase",
+          "font_weight": 700,
+          "animation": "pop",
+          "position": "center",
+          "max_words": 5,
+          "margin": 55
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "text_layout",
+        "state": "not_applicable",
+        "performer": "shared libass safe-area fitting",
+        "parameters": {
+          "format": "1:1",
+          "resolution": 720,
+          "safe_area": 55
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "effects",
+        "state": "enabled",
+        "performer": "native FFmpeg; actual source/beat timing",
+        "parameters": {
+          "speed_ramp": "none",
+          "dynamic_accents": true,
+          "accent_duration": 0.28,
+          "motion_blur": true,
+          "lut_id": null,
+          "zoom": 0.035,
+          "shake": 0.05,
+          "blur": 0.0,
+          "glow": 0.0,
+          "rgb_split": 0.0,
+          "vignette": 0.0,
+          "grain": 0.0,
+          "flash": true,
+          "contrast": 1.1,
+          "saturation": 0.92,
+          "brightness": 0.0
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "face_tracking",
+        "state": "disabled",
+        "performer": "OpenCV Haar proximity tracker; no identity recognition",
+        "parameters": {
+          "target_x": 0.5,
+          "fit": "fill"
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "color",
+        "state": "enabled",
+        "performer": "SDR contrast/saturation/brightness",
+        "parameters": {
+          "lut_id": null,
+          "contrast": 1.1,
+          "saturation": 0.92,
+          "brightness": 0.0
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "music",
+        "state": "enabled",
+        "performer": "selected library track",
+        "parameters": {
+          "asset_id": "rhythm",
+          "source_volume": 0.8,
+          "music_volume": 0.2,
+          "ducking": true,
+          "selection": {
+            "asset_id": "rhythm",
+            "method": "measured onset density, duration and tempo heuristic",
+            "estimated_bpm": 120.0,
+            "semantic_mood_verified": false,
+            "onsets": [
+              0.5,
+              1.0,
+              1.5,
+              2.0,
+              2.5,
+              3.0,
+              3.5,
+              4.0,
+              4.5,
+              5.0,
+              5.5,
+              6.0,
+              6.5,
+              7.0,
+              7.5,
+              8.0,
+              8.5,
+              9.0,
+              9.5,
+              10.0,
+              10.5,
+              11.0,
+              11.5,
+              12.0,
+              12.5,
+              13.0,
+              13.5,
+              14.0,
+              14.5,
+              15.0,
+              15.5,
+              16.0,
+              16.5,
+              17.0,
+              17.5,
+              18.0,
+              18.5,
+              19.0,
+              19.5,
+              20.0,
+              20.5,
+              21.0,
+              21.5,
+              22.0,
+              22.5,
+              23.0,
+              23.5,
+              24.0,
+              24.5,
+              25.0,
+              25.5,
+              26.0,
+              26.5,
+              27.0,
+              27.5,
+              28.0,
+              28.5,
+              29.0,
+              29.5,
+              30.0,
+              30.5,
+              31.0,
+              31.5,
+              32.0,
+              32.5,
+              33.0,
+              33.5,
+              34.0,
+              34.5,
+              35.0,
+              35.5,
+              36.0,
+              36.5,
+              37.0,
+              37.5,
+              38.0,
+              38.5,
+              39.0,
+              39.5,
+              40.0,
+              40.5,
+              41.0,
+              41.5,
+              42.0,
+              42.5,
+              43.0,
+              43.5,
+              44.0,
+              44.5,
+              45.0,
+              45.5,
+              46.0,
+              46.5,
+              47.0,
+              47.5,
+              48.0,
+              48.5,
+              49.0,
+              49.5
+            ]
+          }
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "beat_sync",
+        "state": "enabled",
+        "performer": "measured energy onsets; grid remains labeled",
+        "parameters": {
+          "enabled": true,
+          "bpm": 120.0,
+          "phase": 0.0,
+          "start": 34.625,
+          "density": "balanced",
+          "allow_repeats": false,
+          "beat_sync": "onsets",
+          "preserve_speech": true,
+          "placement": "manual",
+          "duration": 14.0,
+          "require_distinct_shots": true,
+          "minimum_shot_duration": 0.16
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "transitions",
+        "state": "enabled",
+        "performer": "fade",
+        "parameters": {
+          "type": "fade",
+          "duration": 0.08
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      },
+      {
+        "stage": "final_drop",
+        "state": "measured_scene_montage",
+        "performer": "different related source shots, chronological",
+        "parameters": {
+          "status": "measured_scene_montage",
+          "start": 34.625,
+          "duration": 1.875,
+          "distinct_shots": 4,
+          "source_scene_ids": [
+            "s00026",
+            "s00027",
+            "s00028",
+            "s00029"
+          ],
+          "selection": "same narrative candidate, chronological scene order",
+          "beat_source": "measured_onsets",
+          "speech_boundaries_preserved": true
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 35,
+            "end": 81.3
+          },
+          {
+            "start": 84.5,
+            "end": 88
+          }
+        ],
+        "output_duration": 36.5
+      }
+    ],
+    "preparation_seconds": 0.22945559300205787,
+    "semantic_artistic_review": false
+  }
+}

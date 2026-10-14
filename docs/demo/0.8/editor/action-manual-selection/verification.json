@@ -1,0 +1,751 @@
+{
+  "type": "video",
+  "duration": 36.5,
+  "width": 720,
+  "height": 720,
+  "has_audio": true,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": "24/1",
+  "color_transfer": null,
+  "color_primaries": null,
+  "color_space": "bt709",
+  "sample_rate": 48000,
+  "bytes": 7962907,
+  "video_start_time": 0.0,
+  "video_duration": 36.5,
+  "audio_start_time": 0.0,
+  "audio_duration": 36.5,
+  "decoded": true,
+  "verified": true,
+  "signal_checks": {
+    "black_intervals": [],
+    "audio_rms_db": -17.926601,
+    "audio_silent": false,
+    "av_start_delta_seconds": 0.0,
+    "av_end_delta_seconds": 0.0,
+    "warnings": [],
+    "semantic_lip_sync_verified": false
+  },
+  "checks": [
+    "ffprobe",
+    "full_decode",
+    "duration",
+    "H264_AAC",
+    "resolution",
+    "fps"
+  ],
+  "actual_seconds": 36.5,
+  "content_seconds": 36.5,
+  "final_seconds": 36.5,
+  "preview": false,
+  "source_time_map": [
+    {
+      "asset_id": "sintel",
+      "src_in": 35.0,
+      "src_out": 42.416666666666664,
+      "out_in": 0.0,
+      "out_out": 7.416666666666667,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 42.417,
+      "src_out": 43.083,
+      "out_in": 7.375,
+      "out_out": 8.041666666666666,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 43.083,
+      "src_out": 43.291333333333334,
+      "out_in": 8.0,
+      "out_out": 8.208333333333334,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 43.292,
+      "src_out": 44.0,
+      "out_in": 8.166666666666666,
+      "out_out": 8.875,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 44.0,
+      "src_out": 44.916666666666664,
+      "out_in": 8.833333333333334,
+      "out_out": 9.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 44.917,
+      "src_out": 45.208,
+      "out_in": 9.708333333333334,
+      "out_out": 10.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 45.208,
+      "src_out": 45.833,
+      "out_in": 9.958333333333334,
+      "out_out": 10.583333333333334,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 45.833,
+      "src_out": 47.333,
+      "out_in": 10.541666666666666,
+      "out_out": 12.041666666666666,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 47.333,
+      "src_out": 48.708,
+      "out_in": 12.0,
+      "out_out": 13.375,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 48.708,
+      "src_out": 52.74966666666666,
+      "out_in": 13.333333333333334,
+      "out_out": 17.375,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 52.75,
+      "src_out": 53.708,
+      "out_in": 17.333333333333332,
+      "out_out": 18.291666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 53.708,
+      "src_out": 53.91633333333333,
+      "out_in": 18.25,
+      "out_out": 18.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 53.917,
+      "src_out": 54.958,
+      "out_in": 18.416666666666668,
+      "out_out": 19.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 54.958,
+      "src_out": 55.62466666666666,
+      "out_in": 19.416666666666668,
+      "out_out": 20.083333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 55.625,
+      "src_out": 55.833,
+      "out_in": 20.041666666666668,
+      "out_out": 20.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 55.833,
+      "src_out": 57.083,
+      "out_in": 20.208333333333332,
+      "out_out": 21.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 57.083,
+      "src_out": 58.29133333333333,
+      "out_in": 21.416666666666668,
+      "out_out": 22.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 58.292,
+      "src_out": 58.792,
+      "out_in": 22.583333333333332,
+      "out_out": 23.083333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 58.792,
+      "src_out": 59.375,
+      "out_in": 23.041666666666668,
+      "out_out": 23.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 59.375,
+      "src_out": 60.625,
+      "out_in": 23.583333333333332,
+      "out_out": 24.833333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 60.625,
+      "src_out": 62.25,
+      "out_in": 24.791666666666668,
+      "out_out": 26.416666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 62.25,
+      "src_out": 64.66666666666667,
+      "out_in": 26.375,
+      "out_out": 28.791666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 64.667,
+      "src_out": 65.5,
+      "out_in": 28.75,
+      "out_out": 29.583333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 65.5,
+      "src_out": 68.208,
+      "out_in": 29.541666666666668,
+      "out_out": 32.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 68.208,
+      "src_out": 69.29133333333333,
+      "out_in": 32.208333333333336,
+      "out_out": 33.291666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 69.292,
+      "src_out": 70.667,
+      "out_in": 33.25,
+      "out_out": 34.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 70.667,
+      "src_out": 70.95866666666666,
+      "out_in": 34.625,
+      "out_out": 34.916666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 70.95866666666666,
+      "src_out": 71.042,
+      "out_in": 34.916666666666664,
+      "out_out": 35.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 74.042,
+      "src_out": 74.167,
+      "out_in": 35.0,
+      "out_out": 35.125,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 74.167,
+      "src_out": 74.45866666666666,
+      "out_in": 35.125,
+      "out_out": 35.416666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 74.45866666666666,
+      "src_out": 74.542,
+      "out_in": 35.416666666666664,
+      "out_out": 35.5,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 84.5,
+      "src_out": 84.625,
+      "out_in": 35.5,
+      "out_out": 35.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 84.625,
+      "src_out": 84.91666666666666,
+      "out_in": 35.625,
+      "out_out": 35.916666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 84.91666666666666,
+      "src_out": 85.0,
+      "out_in": 35.916666666666664,
+      "out_out": 36.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 85.833,
+      "src_out": 85.958,
+      "out_in": 36.0,
+      "out_out": 36.125,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 85.958,
+      "src_out": 86.24966666666666,
+      "out_in": 36.125,
+      "out_out": 36.416666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 86.24966666666666,
+      "src_out": 86.333,
+      "out_in": 36.416666666666664,
+      "out_out": 36.5,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "warnings": [
+    "Manual source interval chosen after review; Qwen semantic selection rejected by source validation. No claim of automatic narrative acceptance.",
+    "Для DROP нет временных меток слов: сохранение границ речи требует ручной проверки."
+  ],
+  "render_performance": {
+    "total_seconds": 28.466473440999835,
+    "cache_hits": 24,
+    "segment_count": 37,
+    "final_video_reencoded": true,
+    "stages": [
+      {
+        "stage": "segment-25",
+        "seconds": 1.0701978329998383,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-26",
+        "seconds": 0.8766191830000025,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-27",
+        "seconds": 0.6720729029984795,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-28",
+        "seconds": 0.47053802700247616,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-29",
+        "seconds": 0.6848054559995944,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-30",
+        "seconds": 0.7782628200002364,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-31",
+        "seconds": 0.41866408299756586,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-32",
+        "seconds": 0.48969605800084537,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-33",
+        "seconds": 0.6829939750023186,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-34",
+        "seconds": 0.47954869599925587,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-35",
+        "seconds": 0.5765987810009392,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-36",
+        "seconds": 0.7819968629992218,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-37",
+        "seconds": 0.36837241299872403,
+        "video_reencoded": true
+      }
+    ]
+  },
+  "human_artistic_review": false
+}

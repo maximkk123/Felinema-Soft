@@ -1,0 +1,194 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 2.1209583333333333,
+      "text": "Вечером над морем опустился туман.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 2.1209583333333333,
+      "end": 4.378875,
+      "text": "На пустом берегу стоял старый маяк.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 4.378875,
+      "end": 9.3314375,
+      "text": "Каждый день его смотритель проверял лампу и ждал возвращения маленьких рыбацких лодок.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 9.3314375,
+      "end": 12.207,
+      "text": "Вдруг далеко среди волн появился слабый огонёк.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 12.207,
+      "end": 14.330729166666666,
+      "text": "Одна лодка потеряла дорогу к гавани.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 14.330729166666666,
+      "end": 17.932000000000002,
+      "text": "Смотритель поднялся по лестнице и направил свет в сторону моря.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 17.932000000000002,
+      "end": 20.114270833333332,
+      "text": "Тёплый луч пробился сквозь туман.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 20.114270833333332,
+      "end": 22.8331875,
+      "text": "Рыбаки увидели знакомый берег и повернули домой.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 22.8331875,
+      "end": 25.745124999999998,
+      "text": "Когда лодка вошла в гавань, смотритель улыбнулся.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 25.745124999999998,
+      "end": 29.484541666666665,
+      "text": "Этой ночью свет маяка снова помог людям найти безопасный путь.",
+      "words": [],
+      "accent": false
+    }
+  ],
+  "style": {
+    "enabled": false,
+    "export": false,
+    "source": "manual",
+    "cue_timing": "timeline",
+    "cue_asset_id": null,
+    "asset_id": null,
+    "cues": [],
+    "language": "auto",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "audio_channel": "mix",
+    "approved": false,
+    "budget_usd": 0,
+    "estimate_usd": 0,
+    "template_id": "cinematic",
+    "template_version": 1,
+    "preset": "cinematic",
+    "font": "DejaVu Sans",
+    "font_asset": null,
+    "size": 48,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 1.5,
+    "color": "#F2F0E9",
+    "accent_color": "#e9b19b",
+    "outline_color": "#151716",
+    "outline": 2,
+    "shadow": 1,
+    "background": false,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1,
+    "animation_intensity": 1,
+    "glow": 0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "fade",
+    "position": "bottom",
+    "max_words": 10,
+    "margin": 80
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.0,
+      "end": 2.1209583333333333,
+      "text": "Вечером над морем опустился туман.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 2.1209583333333333,
+      "end": 4.378875,
+      "text": "На пустом берегу стоял старый маяк.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 4.378875,
+      "end": 8.457455882352942,
+      "text": "Каждый день его смотритель проверял лампу и ждал\nвозвращения маленьких",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 8.457455882352942,
+      "end": 9.3314375,
+      "text": "рыбацких лодок.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 9.3314375,
+      "end": 12.207,
+      "text": "Вдруг далеко среди волн появился слабый огонёк.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 12.207,
+      "end": 14.330729166666666,
+      "text": "Одна лодка потеряла дорогу к гавани.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 14.330729166666666,
+      "end": 17.932000000000002,
+      "text": "Смотритель поднялся по лестнице и направил свет в сторону\nморя.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 17.932000000000002,
+      "end": 20.114270833333332,
+      "text": "Тёплый луч пробился сквозь туман.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 20.114270833333332,
+      "end": 22.8331875,
+      "text": "Рыбаки увидели знакомый берег и повернули домой.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 22.8331875,
+      "end": 25.745124999999998,
+      "text": "Когда лодка вошла в гавань, смотритель улыбнулся.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 25.745124999999998,
+      "end": 29.484541666666665,
+      "text": "Этой ночью свет маяка снова помог людям найти безопасный\nпуть.",
+      "font": "DejaVu Sans"
+    }
+  ],
+  "warnings": [
+    "Длинная реплика разбита на читаемые фразы внутри её известного интервала; внутренние границы оценочные."
+  ],
+  "word_timing_source": "unavailable_phrase_fallback"
+}

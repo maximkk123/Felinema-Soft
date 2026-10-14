@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "method": "local-complete-utterance-rules",
+  "clips": [
+    {
+      "asset_id": "sintel",
+      "start": 117.88,
+      "end": 118.125,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 118.125,
+      "end": 120.042,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 120.042,
+      "end": 126.333,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 126.333,
+      "end": 131.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 131.0,
+      "end": 134.042,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 134.042,
+      "end": 137.70866666666666,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 137.70866666666666,
+      "end": 138.125,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "cut",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 138.125,
+      "end": 141.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "cut",
+      "speed_curve": []
+    },
+    {
+      "asset_id": "sintel",
+      "start": 141.0,
+      "end": 155.833,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "cut",
+      "speed_curve": []
+    }
+  ],
+  "candidate": {
+    "id": "utterance-2-11",
+    "title": "You're a fool for traveling alone,\nso completely unprepared.",
+    "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+    "text": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+    "scene_ids": [
+      "s00033",
+      "s00034",
+      "s00035",
+      "s00036",
+      "s00037",
+      "s00038",
+      "s00039",
+      "s00040",
+      "s00041"
+    ],
+    "intervals": [
+      {
+        "start": 117.88,
+        "end": 155.99
+      }
+    ],
+    "theme": "alone, been, blood's, brings, completely, dangerous, dear, dragon",
+    "characters": [],
+    "closure": "complete",
+    "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+    "context_dependencies": [],
+    "context_before": "It has shed much innocent blood.",
+    "context_after": "We're almost done. Shhh...",
+    "evidence_quotes": [
+      "You're a fool for traveling alone,\nso completely unprepared.",
+      "I've been alone for\nas long as I can remember."
+    ],
+    "semantic_verified": false,
+    "method": "local-complete-utterance-rules",
+    "asset_id": "sintel",
+    "duration": 38.110000000000014,
+    "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+    "selection_used": "edits",
+    "score": 1.1796666666666662
+  },
+  "title": "You're a fool for traveling alone,\nso completely unprepared.",
+  "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+  "storyline": "alone, been, blood's, brings, completely, dangerous, dear, dragon",
+  "completion": {
+    "status": "complete",
+    "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+    "human_reviewed": false
+  },
+  "index_ids": [
+    "b07b336eb51de06e2b2820005fb1e708526db1aa4b3d83198205ecf2392aee22"
+  ],
+  "duration": 38.125,
+  "warnings": [],
+  "music_selection": {
+    "asset_id": "rhythm",
+    "method": "measured onset density, duration and tempo heuristic",
+    "estimated_bpm": 120.0,
+    "semantic_mood_verified": false,
+    "onsets": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5,
+      8.0,
+      8.5,
+      9.0,
+      9.5,
+      10.0,
+      10.5,
+      11.0,
+      11.5,
+      12.0,
+      12.5,
+      13.0,
+      13.5,
+      14.0,
+      14.5,
+      15.0,
+      15.5,
+      16.0,
+      16.5,
+      17.0,
+      17.5,
+      18.0,
+      18.5,
+      19.0,
+      19.5,
+      20.0,
+      20.5,
+      21.0,
+      21.5,
+      22.0,
+      22.5,
+      23.0,
+      23.5,
+      24.0,
+      24.5,
+      25.0,
+      25.5,
+      26.0,
+      26.5,
+      27.0,
+      27.5,
+      28.0,
+      28.5,
+      29.0,
+      29.5,
+      30.0,
+      30.5,
+      31.0,
+      31.5,
+      32.0,
+      32.5,
+      33.0,
+      33.5,
+      34.0,
+      34.5,
+      35.0,
+      35.5,
+      36.0,
+      36.5,
+      37.0,
+      37.5,
+      38.0
+    ]
+  },
+  "drop_structure": {
+    "status": "measured_scene_montage",
+    "start": 19.25,
+    "duration": 18.12433333333334,
+    "distinct_shots": 3,
+    "source_scene_ids": [
+      "s00038",
+      "s00039",
+      "s00040"
+    ],
+    "selection": "same narrative candidate, chronological scene order",
+    "beat_source": "measured_onsets",
+    "speech_boundaries_preserved": true
+  },
+  "pipeline_report": {
+    "stages": [
+      {
+        "stage": "selection",
+        "state": "complete",
+        "performer": "local-complete-utterance-rules",
+        "parameters": {
+          "candidate": {
+            "id": "utterance-2-11",
+            "title": "You're a fool for traveling alone,\nso completely unprepared.",
+            "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+            "text": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+            "scene_ids": [
+              "s00033",
+              "s00034",
+              "s00035",
+              "s00036",
+              "s00037",
+              "s00038",
+              "s00039",
+              "s00040",
+              "s00041"
+            ],
+            "intervals": [
+              {
+                "start": 117.88,
+                "end": 155.99
+              }
+            ],
+            "theme": "alone, been, blood's, brings, completely, dangerous, dear, dragon",
+            "characters": [],
+            "closure": "complete",
+            "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+            "context_dependencies": [],
+            "context_before": "It has shed much innocent blood.",
+            "context_after": "We're almost done. Shhh...",
+            "evidence_quotes": [
+              "You're a fool for traveling alone,\nso completely unprepared.",
+              "I've been alone for\nas long as I can remember."
+            ],
+            "semantic_verified": false,
+            "method": "local-complete-utterance-rules",
+            "asset_id": "sintel",
+            "duration": 38.110000000000014,
+            "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+            "selection_used": "edits",
+            "score": 1.1796666666666662
+          },
+          "requested_count": 1
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "pause_removal",
+        "state": "enabled",
+        "performer": "word timestamp intervals",
+        "parameters": {
+          "threshold": 0.6,
+          "padding": 0.12
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "speech_recognition",
+        "state": "reused_file",
+        "performer": "source transcript/ASR index",
+        "parameters": {
+          "source": "file",
+          "provider": "local",
+          "model": null,
+          "language": "en",
+          "timing": "source",
+          "asset_id": "sintel",
+          "file_hash": "bdbc6fc2f38866435adf4c18eda9668c91d7502e96209e22e326e5c89d77d996"
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "subtitles",
+        "state": "enabled",
+        "performer": "bold_shorts",
+        "parameters": {
+          "enabled": true,
+          "export": false,
+          "source": "manual",
+          "cue_timing": "source",
+          "cue_asset_id": "sintel",
+          "asset_id": "srt",
+          "language": "en",
+          "provider": "local",
+          "model_path": "<validation-media-dir>/whisper-base",
+          "cloud_model": null,
+          "audio_channel": "center",
+          "approved": false,
+          "budget_usd": 0.0,
+          "estimate_usd": 0.0,
+          "template_id": "bold_shorts",
+          "template_version": 1,
+          "preset": "bold_shorts",
+          "font": "DejaVu Sans",
+          "font_asset": null,
+          "size": 72,
+          "bold": true,
+          "italic": false,
+          "uppercase": true,
+          "spacing": 0.0,
+          "color": "#ffffff",
+          "accent_color": "#FFDF45",
+          "outline_color": "#151716",
+          "outline": 2.0,
+          "shadow": 1.0,
+          "background": false,
+          "background_color": "#151716",
+          "background_opacity": 0.6,
+          "max_lines": 2,
+          "margin_horizontal": 55,
+          "animation_speed": 1.0,
+          "animation_intensity": 1.0,
+          "glow": 0.0,
+          "word_timing_fallback": "phrase",
+          "font_weight": 700,
+          "animation": "pop",
+          "position": "center",
+          "max_words": 5,
+          "margin": 55
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "text_layout",
+        "state": "enabled",
+        "performer": "shared libass safe-area fitting",
+        "parameters": {
+          "format": "9:16",
+          "resolution": 720,
+          "safe_area": 55
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "effects",
+        "state": "enabled",
+        "performer": "native FFmpeg; actual source/beat timing",
+        "parameters": {
+          "speed_ramp": "none",
+          "dynamic_accents": true,
+          "accent_duration": 0.28,
+          "motion_blur": false,
+          "lut_id": null,
+          "zoom": 0.045,
+          "shake": 0.04,
+          "blur": 0.0,
+          "glow": 0.0,
+          "rgb_split": 0.0,
+          "vignette": 0.0,
+          "grain": 0.0,
+          "flash": true,
+          "contrast": 1.08,
+          "saturation": 1.08,
+          "brightness": 0.0
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "face_tracking",
+        "state": "enabled",
+        "performer": "OpenCV Haar proximity tracker; no identity recognition",
+        "parameters": {
+          "target_x": 0.5,
+          "fit": "fill"
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "color",
+        "state": "enabled",
+        "performer": "SDR contrast/saturation/brightness",
+        "parameters": {
+          "lut_id": null,
+          "contrast": 1.08,
+          "saturation": 1.08,
+          "brightness": 0.0
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "music",
+        "state": "enabled",
+        "performer": "selected library track",
+        "parameters": {
+          "asset_id": "rhythm",
+          "source_volume": 1.0,
+          "music_volume": 0.11,
+          "ducking": true,
+          "selection": {
+            "asset_id": "rhythm",
+            "method": "measured onset density, duration and tempo heuristic",
+            "estimated_bpm": 120.0,
+            "semantic_mood_verified": false,
+            "onsets": [
+              0.5,
+              1.0,
+              1.5,
+              2.0,
+              2.5,
+              3.0,
+              3.5,
+              4.0,
+              4.5,
+              5.0,
+              5.5,
+              6.0,
+              6.5,
+              7.0,
+              7.5,
+              8.0,
+              8.5,
+              9.0,
+              9.5,
+              10.0,
+              10.5,
+              11.0,
+              11.5,
+              12.0,
+              12.5,
+              13.0,
+              13.5,
+              14.0,
+              14.5,
+              15.0,
+              15.5,
+              16.0,
+              16.5,
+              17.0,
+              17.5,
+              18.0,
+              18.5,
+              19.0,
+              19.5,
+              20.0,
+              20.5,
+              21.0,
+              21.5,
+              22.0,
+              22.5,
+              23.0,
+              23.5,
+              24.0,
+              24.5,
+              25.0,
+              25.5,
+              26.0,
+              26.5,
+              27.0,
+              27.5,
+              28.0,
+              28.5,
+              29.0,
+              29.5,
+              30.0,
+              30.5,
+              31.0,
+              31.5,
+              32.0,
+              32.5,
+              33.0,
+              33.5,
+              34.0,
+              34.5,
+              35.0,
+              35.5,
+              36.0,
+              36.5,
+              37.0,
+              37.5,
+              38.0
+            ]
+          }
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "beat_sync",
+        "state": "enabled",
+        "performer": "measured energy onsets; grid remains labeled",
+        "parameters": {
+          "enabled": true,
+          "bpm": 120.0,
+          "phase": 0.0,
+          "start": 19.25,
+          "density": "balanced",
+          "allow_repeats": false,
+          "beat_sync": "onsets",
+          "preserve_speech": true,
+          "placement": "manual",
+          "duration": 18.0,
+          "require_distinct_shots": true,
+          "minimum_shot_duration": 0.16
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "transitions",
+        "state": "enabled",
+        "performer": "fade",
+        "parameters": {
+          "type": "fade",
+          "duration": 0.14
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      },
+      {
+        "stage": "final_drop",
+        "state": "measured_scene_montage",
+        "performer": "different related source shots, chronological",
+        "parameters": {
+          "status": "measured_scene_montage",
+          "start": 19.25,
+          "duration": 18.12433333333334,
+          "distinct_shots": 3,
+          "source_scene_ids": [
+            "s00038",
+            "s00039",
+            "s00040"
+          ],
+          "selection": "same narrative candidate, chronological scene order",
+          "beat_source": "measured_onsets",
+          "speech_boundaries_preserved": true
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 117.88,
+            "end": 155.99
+          }
+        ],
+        "output_duration": 37.375
+      }
+    ],
+    "preparation_seconds": 0.22850249799739686,
+    "semantic_artistic_review": false
+  }
+}

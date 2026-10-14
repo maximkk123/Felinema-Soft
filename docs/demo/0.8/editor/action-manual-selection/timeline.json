@@ -1,0 +1,1387 @@
+{
+  "version": 1,
+  "fps": 24,
+  "ticks_per_second": 48000,
+  "content_duration": 36.5,
+  "final_duration": 36.5,
+  "spans": [
+    {
+      "asset_id": "sintel",
+      "src_in": 35.0,
+      "src_out": 42.416666666666664,
+      "out_in": 0.0,
+      "out_out": 7.416666666666667,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 42.417,
+      "src_out": 43.083,
+      "out_in": 7.375,
+      "out_out": 8.041666666666666,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 43.083,
+      "src_out": 43.291333333333334,
+      "out_in": 8.0,
+      "out_out": 8.208333333333334,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 43.292,
+      "src_out": 44.0,
+      "out_in": 8.166666666666666,
+      "out_out": 8.875,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 44.0,
+      "src_out": 44.916666666666664,
+      "out_in": 8.833333333333334,
+      "out_out": 9.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 44.917,
+      "src_out": 45.208,
+      "out_in": 9.708333333333334,
+      "out_out": 10.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 45.208,
+      "src_out": 45.833,
+      "out_in": 9.958333333333334,
+      "out_out": 10.583333333333334,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 45.833,
+      "src_out": 47.333,
+      "out_in": 10.541666666666666,
+      "out_out": 12.041666666666666,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 47.333,
+      "src_out": 48.708,
+      "out_in": 12.0,
+      "out_out": 13.375,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 48.708,
+      "src_out": 52.74966666666666,
+      "out_in": 13.333333333333334,
+      "out_out": 17.375,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 52.75,
+      "src_out": 53.708,
+      "out_in": 17.333333333333332,
+      "out_out": 18.291666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 53.708,
+      "src_out": 53.91633333333333,
+      "out_in": 18.25,
+      "out_out": 18.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 53.917,
+      "src_out": 54.958,
+      "out_in": 18.416666666666668,
+      "out_out": 19.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 54.958,
+      "src_out": 55.62466666666666,
+      "out_in": 19.416666666666668,
+      "out_out": 20.083333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 55.625,
+      "src_out": 55.833,
+      "out_in": 20.041666666666668,
+      "out_out": 20.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 55.833,
+      "src_out": 57.083,
+      "out_in": 20.208333333333332,
+      "out_out": 21.458333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 57.083,
+      "src_out": 58.29133333333333,
+      "out_in": 21.416666666666668,
+      "out_out": 22.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 58.292,
+      "src_out": 58.792,
+      "out_in": 22.583333333333332,
+      "out_out": 23.083333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 58.792,
+      "src_out": 59.375,
+      "out_in": 23.041666666666668,
+      "out_out": 23.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 59.375,
+      "src_out": 60.625,
+      "out_in": 23.583333333333332,
+      "out_out": 24.833333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 60.625,
+      "src_out": 62.25,
+      "out_in": 24.791666666666668,
+      "out_out": 26.416666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 62.25,
+      "src_out": 64.66666666666667,
+      "out_in": 26.375,
+      "out_out": 28.791666666666668,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 64.667,
+      "src_out": 65.5,
+      "out_in": 28.75,
+      "out_out": 29.583333333333332,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 65.5,
+      "src_out": 68.208,
+      "out_in": 29.541666666666668,
+      "out_out": 32.25,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 68.208,
+      "src_out": 69.29133333333333,
+      "out_in": 32.208333333333336,
+      "out_out": 33.291666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 69.292,
+      "src_out": 70.667,
+      "out_in": 33.25,
+      "out_out": 34.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 70.667,
+      "src_out": 70.95866666666666,
+      "out_in": 34.625,
+      "out_out": 34.916666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 70.95866666666666,
+      "src_out": 71.042,
+      "out_in": 34.916666666666664,
+      "out_out": 35.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 74.042,
+      "src_out": 74.167,
+      "out_in": 35.0,
+      "out_out": 35.125,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 74.167,
+      "src_out": 74.45866666666666,
+      "out_in": 35.125,
+      "out_out": 35.416666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 74.45866666666666,
+      "src_out": 74.542,
+      "out_in": 35.416666666666664,
+      "out_out": 35.5,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 84.5,
+      "src_out": 84.625,
+      "out_in": 35.5,
+      "out_out": 35.625,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 84.625,
+      "src_out": 84.91666666666666,
+      "out_in": 35.625,
+      "out_out": 35.916666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent-flash",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 84.91666666666666,
+      "src_out": 85.0,
+      "out_in": 35.916666666666664,
+      "out_out": 36.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 85.833,
+      "src_out": 85.958,
+      "out_in": 36.0,
+      "out_out": 36.125,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 85.958,
+      "src_out": 86.24966666666666,
+      "out_in": 36.125,
+      "out_out": 36.416666666666664,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "accent",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "sintel",
+      "src_in": 86.24966666666666,
+      "src_out": 86.333,
+      "out_in": 36.416666666666664,
+      "out_out": 36.5,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "ad_start": null,
+  "ad_duration": 0.0,
+  "cues": [],
+  "warnings": [
+    "Manual source interval chosen after review; Qwen semantic selection rejected by source validation. No claim of automatic narrative acceptance.",
+    "Для DROP нет временных меток слов: сохранение границ речи требует ручной проверки."
+  ],
+  "drop_plan": [
+    {
+      "time": 34.625,
+      "kind": "bpm_grid",
+      "grid_time": 34.625,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 35.125,
+      "kind": "bpm_grid",
+      "grid_time": 35.125,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    },
+    {
+      "time": 35.625,
+      "kind": "bpm_grid",
+      "grid_time": 35.625,
+      "error_seconds": 0.0,
+      "flash_allowed": true
+    },
+    {
+      "time": 36.125,
+      "kind": "bpm_grid",
+      "grid_time": 36.125,
+      "error_seconds": 0.0,
+      "flash_allowed": false
+    }
+  ],
+  "layers": [],
+  "config": {
+    "version": 2,
+    "name": "Новый проект",
+    "mode": "edits",
+    "clips": [
+      {
+        "asset_id": "sintel",
+        "start": 35.0,
+        "end": 42.417,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 42.417,
+        "end": 43.083,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 43.083,
+        "end": 43.292,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 43.292,
+        "end": 44.0,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 44.0,
+        "end": 44.917,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 44.917,
+        "end": 45.208,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 45.208,
+        "end": 45.833,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 45.833,
+        "end": 47.333,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 47.333,
+        "end": 48.708,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 48.708,
+        "end": 52.75,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 52.75,
+        "end": 53.708,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 53.708,
+        "end": 53.917,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 53.917,
+        "end": 54.958,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 54.958,
+        "end": 55.625,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 55.625,
+        "end": 55.833,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 55.833,
+        "end": 57.083,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 57.083,
+        "end": 58.292,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 58.292,
+        "end": 58.792,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 58.792,
+        "end": 59.375,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 59.375,
+        "end": 60.625,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 60.625,
+        "end": 62.25,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 62.25,
+        "end": 64.667,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 64.667,
+        "end": 65.5,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 65.5,
+        "end": 68.208,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 68.208,
+        "end": 69.292,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 69.292,
+        "end": 70.667,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "inherit",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 70.667,
+        "end": 71.042,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "cut",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 74.042,
+        "end": 74.542,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "cut",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 84.5,
+        "end": 85.0,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "cut",
+        "speed_curve": []
+      },
+      {
+        "asset_id": "sintel",
+        "start": 85.833,
+        "end": 86.333,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "transition_before": "cut",
+        "speed_curve": []
+      }
+    ],
+    "format": "1:1",
+    "resolution": 720,
+    "fps": 24,
+    "quality": "standard",
+    "fit": "fill",
+    "source_volume": 0.8,
+    "music_id": "rhythm",
+    "music_volume": 0.2,
+    "ducking": true,
+    "normalize": true,
+    "transition": "fade",
+    "transition_duration": 0.08,
+    "subtitles": {
+      "enabled": false,
+      "export": false,
+      "source": "file",
+      "cue_timing": "source",
+      "cue_asset_id": "sintel",
+      "asset_id": "srt",
+      "cues": [],
+      "language": "en",
+      "provider": "local",
+      "model_path": null,
+      "cloud_model": null,
+      "audio_channel": "mix",
+      "approved": false,
+      "budget_usd": 0.0,
+      "estimate_usd": 0.0,
+      "template_id": "word_pop",
+      "template_version": 1,
+      "preset": "word_pop",
+      "font": "DejaVu Sans",
+      "font_asset": null,
+      "size": 72,
+      "bold": true,
+      "italic": false,
+      "uppercase": true,
+      "spacing": 0.0,
+      "color": "#ffffff",
+      "accent_color": "#72E7F2",
+      "outline_color": "#151716",
+      "outline": 2.0,
+      "shadow": 1.0,
+      "background": false,
+      "background_color": "#151716",
+      "background_opacity": 0.6,
+      "max_lines": 2,
+      "margin_horizontal": 55,
+      "animation_speed": 1.0,
+      "animation_intensity": 1.0,
+      "glow": 0.0,
+      "word_timing_fallback": "phrase",
+      "font_weight": 700,
+      "animation": "pop",
+      "position": "center",
+      "max_words": 5,
+      "margin": 55
+    },
+    "effects": {
+      "speed_ramp": "none",
+      "dynamic_accents": true,
+      "accent_duration": 0.28,
+      "motion_blur": true,
+      "lut_id": null,
+      "zoom": 0.035,
+      "shake": 0.05,
+      "blur": 0.0,
+      "glow": 0.0,
+      "rgb_split": 0.0,
+      "vignette": 0.0,
+      "grain": 0.0,
+      "flash": true,
+      "contrast": 1.1,
+      "saturation": 0.92,
+      "brightness": 0.0
+    },
+    "edits": {
+      "count": 1,
+      "target_duration": 45.0,
+      "min_duration": 24.0,
+      "max_duration": 55.0,
+      "duration_priority": "completion",
+      "topic": "",
+      "character": "",
+      "storyline": "",
+      "concepts": [],
+      "allow_reuse": false,
+      "max_overlap": 0.15,
+      "effect_intensity": 1.0,
+      "selection": "all",
+      "remove_pauses": false,
+      "pause_padding": 0.12,
+      "pause_threshold": 0.6,
+      "pause_silence_db": -42.0,
+      "preserve_sentence_pauses": true,
+      "face_tracking": false,
+      "face_target_x": 0.5,
+      "drop": {
+        "enabled": true,
+        "bpm": 120.0,
+        "phase": 0.0,
+        "start": 34.625,
+        "density": "balanced",
+        "allow_repeats": false,
+        "beat_sync": "onsets",
+        "preserve_speech": true,
+        "placement": "manual",
+        "duration": 14.0,
+        "require_distinct_shots": true,
+        "minimum_shot_duration": 0.16
+      }
+    },
+    "banners": {
+      "template": "one",
+      "webcam_id": null,
+      "webcam_crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "webcam_offset": 0.0,
+      "webcam_height": 0.25,
+      "main_height": 0.53,
+      "gameplay_id": null,
+      "gameplay_start": 0.0,
+      "gameplay_volume": 0.0,
+      "audio_source": "main",
+      "ad": {
+        "enabled": false,
+        "asset_id": null,
+        "image_duration": 5.0,
+        "source_start": 0.0,
+        "source_end": null,
+        "at": 0.0,
+        "width": 0.8,
+        "x": 0.1,
+        "y": 0.3,
+        "volume": 1.0,
+        "gameplay": "freeze"
+      }
+    },
+    "faceless": {
+      "source_mode": "own",
+      "story_config": {},
+      "target_duration": 60.0,
+      "strict": true,
+      "tolerance": 0.5,
+      "topic": "",
+      "language": "ru",
+      "script": "",
+      "script_mode": "manual",
+      "image_mode": "own",
+      "voice_mode": "none",
+      "voice_id": "",
+      "audio_id": null,
+      "text_provider": "openai",
+      "image_provider": "openai",
+      "style_reference_id": null,
+      "duration_mode": "fit_audio",
+      "text_model": "",
+      "image_model": "",
+      "tts_model": "",
+      "style": "Flat illustration, black outlines, ivory, sand and teal, no embedded text",
+      "sources": "",
+      "scenes": [],
+      "budget_usd": 2.0,
+      "approved": false,
+      "max_images": 20
+    },
+    "automation": {
+      "execution_mode": "local",
+      "planner": "local",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "index_enabled": true,
+      "index_sample_interval": 30.0,
+      "scene_threshold": 0.12,
+      "minimum_scene_seconds": 0.2,
+      "visual_analyzer": "none",
+      "visual_model": "qwen3-vl-2b-instruct",
+      "visual_endpoint": "http://127.0.0.1:11435/v1",
+      "visual_provider": "openai",
+      "max_index_frames": 24,
+      "context_seconds": 3.0,
+      "transcript_required": false,
+      "style_id": "ref_edit6",
+      "style_applied_id": "ref_edit6",
+      "reuse_analysis": true,
+      "enabled": false,
+      "mode": "auto",
+      "prompt": "",
+      "provider": "openai",
+      "model": "qwen2.5-3b-instruct",
+      "target_duration": 30.0,
+      "storyboard": [],
+      "auto_music": true,
+      "music_asset_ids": [
+        "rhythm"
+      ],
+      "visual_analysis": true,
+      "approved": false,
+      "budget_usd": 0.0,
+      "approved_estimate_usd": 0.0,
+      "request_estimate": 0.0
+    },
+    "autocut": {
+      "target_duration": null,
+      "duration_priority": "completion",
+      "topic": "",
+      "character": "",
+      "storyline": "",
+      "allow_reuse": false,
+      "max_overlap": 0.15,
+      "kind": "short",
+      "selection": "continuous",
+      "count": 3,
+      "min_duration": 15.0,
+      "max_duration": 60.0
+    },
+    "overlays": [
+      {
+        "asset_id": null,
+        "text": "Sintel · © Blender Foundation\ndurian.blender.org · CC BY 3.0",
+        "start": 0.0,
+        "end": 400.0,
+        "x": 0.035,
+        "y": 0.025,
+        "width": 0.93,
+        "opacity": 1.0,
+        "font_size": 23,
+        "animation": "none",
+        "animation_intensity": 1.0,
+        "color": "#ffffff",
+        "background": true,
+        "background_color": "#151716"
+      }
+    ],
+    "publishing": {
+      "title": "",
+      "description": "",
+      "thumbnail_text": "",
+      "prompt": "",
+      "asset_id": null,
+      "chapters": []
+    },
+    "renderer": {
+      "engine": "native",
+      "afterfx": "",
+      "aerender": "",
+      "template": "",
+      "template_comp": "",
+      "placeholder_layer": "FELINEMA_EDIT",
+      "required_effects": [],
+      "minimum_ae_version": "",
+      "allow_template_resize": false,
+      "timeout": null,
+      "output_module": ""
+    },
+    "hook": {
+      "mode": "off",
+      "type": "quote",
+      "duration": 3.0,
+      "variants": 3,
+      "executor": "rules",
+      "format": "text_overlay",
+      "duration_mode": "within",
+      "text": "",
+      "selected_id": null,
+      "candidates": [],
+      "allow_spoilers": false,
+      "intensity": 1.0,
+      "voice_provider": "none",
+      "voice_model": "fal-ai/inworld-tts",
+      "voice_id": "",
+      "source_volume": 1.0,
+      "music_volume": 0.18,
+      "provider": "openai",
+      "model": "",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "approved": false,
+      "budget_usd": 2.0,
+      "request_estimate": 0.0,
+      "generation": 0
+    }
+  }
+}

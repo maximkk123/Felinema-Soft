@@ -1,0 +1,365 @@
+{
+  "source": "ASR of actual final MP4 audio, not input subtitles",
+  "model": "faster-whisper base int8 CPU",
+  "api_cost_usd": 0,
+  "seconds": 2.466268414998922,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 2.02,
+      "text": "You're a fool for trailing alone so completely, aren't you?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.1,
+          "text": "a"
+        },
+        {
+          "start": 0.1,
+          "end": 0.24,
+          "text": "fool"
+        },
+        {
+          "start": 0.24,
+          "end": 0.38,
+          "text": "for"
+        },
+        {
+          "start": 0.38,
+          "end": 0.76,
+          "text": "trailing"
+        },
+        {
+          "start": 0.76,
+          "end": 1.0,
+          "text": "alone"
+        },
+        {
+          "start": 1.0,
+          "end": 1.24,
+          "text": "so"
+        },
+        {
+          "start": 1.24,
+          "end": 1.72,
+          "text": "completely,"
+        },
+        {
+          "start": 1.82,
+          "end": 1.94,
+          "text": "aren't"
+        },
+        {
+          "start": 1.94,
+          "end": 2.02,
+          "text": "you?"
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 2.92,
+      "end": 4.72,
+      "text": "You're lucky your blood's still flowing.",
+      "words": [
+        {
+          "start": 2.92,
+          "end": 3.44,
+          "text": "You're"
+        },
+        {
+          "start": 3.44,
+          "end": 3.66,
+          "text": "lucky"
+        },
+        {
+          "start": 3.66,
+          "end": 3.94,
+          "text": "your"
+        },
+        {
+          "start": 3.94,
+          "end": 4.28,
+          "text": "blood's"
+        },
+        {
+          "start": 4.28,
+          "end": 4.4,
+          "text": "still"
+        },
+        {
+          "start": 4.4,
+          "end": 4.72,
+          "text": "flowing."
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 6.74,
+      "end": 7.56,
+      "text": "Thank you.",
+      "words": [
+        {
+          "start": 6.74,
+          "end": 7.12,
+          "text": "Thank"
+        },
+        {
+          "start": 7.12,
+          "end": 7.56,
+          "text": "you."
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 10.12,
+      "end": 12.9,
+      "text": "So what brings you to the land of the gatekeepers?",
+      "words": [
+        {
+          "start": 10.12,
+          "end": 10.64,
+          "text": "So"
+        },
+        {
+          "start": 10.64,
+          "end": 11.16,
+          "text": "what"
+        },
+        {
+          "start": 11.16,
+          "end": 11.42,
+          "text": "brings"
+        },
+        {
+          "start": 11.42,
+          "end": 11.64,
+          "text": "you"
+        },
+        {
+          "start": 11.64,
+          "end": 11.78,
+          "text": "to"
+        },
+        {
+          "start": 11.78,
+          "end": 11.9,
+          "text": "the"
+        },
+        {
+          "start": 11.9,
+          "end": 12.14,
+          "text": "land"
+        },
+        {
+          "start": 12.14,
+          "end": 12.4,
+          "text": "of"
+        },
+        {
+          "start": 12.4,
+          "end": 12.52,
+          "text": "the"
+        },
+        {
+          "start": 12.52,
+          "end": 12.9,
+          "text": "gatekeepers?"
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 16.35,
+      "end": 17.75,
+      "text": "I'm searching for someone.",
+      "words": [
+        {
+          "start": 16.35,
+          "end": 16.73,
+          "text": "I'm"
+        },
+        {
+          "start": 16.73,
+          "end": 17.13,
+          "text": "searching"
+        },
+        {
+          "start": 17.13,
+          "end": 17.41,
+          "text": "for"
+        },
+        {
+          "start": 17.41,
+          "end": 17.75,
+          "text": "someone."
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 18.93,
+      "end": 20.05,
+      "text": "Someone very dear.",
+      "words": [
+        {
+          "start": 18.93,
+          "end": 19.45,
+          "text": "Someone"
+        },
+        {
+          "start": 19.45,
+          "end": 19.79,
+          "text": "very"
+        },
+        {
+          "start": 19.79,
+          "end": 20.05,
+          "text": "dear."
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 21.29,
+      "end": 22.15,
+      "text": "A kindred spirit.",
+      "words": [
+        {
+          "start": 21.29,
+          "end": 21.47,
+          "text": "A"
+        },
+        {
+          "start": 21.47,
+          "end": 21.79,
+          "text": "kindred"
+        },
+        {
+          "start": 21.79,
+          "end": 22.15,
+          "text": "spirit."
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 24.81,
+      "end": 25.39,
+      "text": "A dragon.",
+      "words": [
+        {
+          "start": 24.81,
+          "end": 24.93,
+          "text": "A"
+        },
+        {
+          "start": 24.93,
+          "end": 25.39,
+          "text": "dragon."
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 30.56,
+      "end": 32.2,
+      "text": "Dangerous quest for a lone man.",
+      "words": [
+        {
+          "start": 30.56,
+          "end": 31.08,
+          "text": "Dangerous"
+        },
+        {
+          "start": 31.08,
+          "end": 31.3,
+          "text": "quest"
+        },
+        {
+          "start": 31.3,
+          "end": 31.66,
+          "text": "for"
+        },
+        {
+          "start": 31.66,
+          "end": 31.78,
+          "text": "a"
+        },
+        {
+          "start": 31.78,
+          "end": 31.98,
+          "text": "lone"
+        },
+        {
+          "start": 31.98,
+          "end": 32.2,
+          "text": "man."
+        }
+      ],
+      "accent": false
+    },
+    {
+      "start": 34.07,
+      "end": 36.05,
+      "text": "I've been alone for as long as I can remember.",
+      "words": [
+        {
+          "start": 34.07,
+          "end": 34.25,
+          "text": "I've"
+        },
+        {
+          "start": 34.25,
+          "end": 34.35,
+          "text": "been"
+        },
+        {
+          "start": 34.35,
+          "end": 34.61,
+          "text": "alone"
+        },
+        {
+          "start": 34.61,
+          "end": 34.85,
+          "text": "for"
+        },
+        {
+          "start": 34.85,
+          "end": 35.01,
+          "text": "as"
+        },
+        {
+          "start": 35.01,
+          "end": 35.21,
+          "text": "long"
+        },
+        {
+          "start": 35.21,
+          "end": 35.39,
+          "text": "as"
+        },
+        {
+          "start": 35.39,
+          "end": 35.49,
+          "text": "I"
+        },
+        {
+          "start": 35.49,
+          "end": 35.65,
+          "text": "can"
+        },
+        {
+          "start": 35.65,
+          "end": 36.05,
+          "text": "remember."
+        }
+      ],
+      "accent": false
+    }
+  ],
+  "recognized_text": "You're a fool for trailing alone so completely, aren't you? You're lucky your blood's still flowing. Thank you. So what brings you to the land of the gatekeepers? I'm searching for someone. Someone very dear. A kindred spirit. A dragon. Dangerous quest for a lone man. I've been alone for as long as I can remember.",
+  "limitation": "ASR quality check is fallible; recognition omissions do not establish missing audio."
+}

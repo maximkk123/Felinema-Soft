@@ -1,0 +1,34 @@
+{
+  "v": "story-0.8.0-1",
+  "image": "c0d7b2c32ed8aab19d80287fd01e9a3d1f3964158af5e870c3f0eeb57be4ebde",
+  "prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+  "provider": "local",
+  "model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+  "device": "cpu",
+  "local_model_identity": "77628fd0aed4e1da67b6a0823b951c511b454b35e439f68a64b2ecddd6e1f9df",
+  "resolution": "160p",
+  "size": [
+    288,
+    160
+  ],
+  "seconds": 3.0,
+  "seed": 2042,
+  "actual_provider": {
+    "provider": "local_ltx",
+    "model": "Lightricks/LTX-Video-0.9.5",
+    "revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+    "ai_generated": true,
+    "device": "cpu",
+    "native_width": 288,
+    "native_height": 160,
+    "steps": 30,
+    "weight_sources": [
+      "Lightricks/LTX-Video-0.9.5",
+      "comfyanonymous/flux_text_encoders"
+    ],
+    "text_encoder_variant": "community_fp8_T5_dequantized_to_bf16"
+  },
+  "files": {
+    "motion.mp4": "e861370467c110237e96ac9f9d222bf08112538348823125b922827224454875"
+  }
+}

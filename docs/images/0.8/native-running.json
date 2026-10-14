@@ -1,0 +1,23 @@
+{
+  "commit": "bd16fead56146c867b04dfe14474a58e0b38e394",
+  "version": "0.8.0",
+  "platform": "Linux cloud",
+  "native_window_running": true,
+  "health": {
+    "ok": true,
+    "version": "0.8.0",
+    "worker": {
+      "active_job": null,
+      "active_jobs": [],
+      "alive": true,
+      "at": 1791946188.9794576,
+      "concurrency": 1,
+      "pid": 198142
+    },
+    "ffmpeg": true,
+    "ffprobe": true
+  },
+  "long_story_job_id": "faebc98fc852466eba86efbfd28eaa1e",
+  "screenshot": "native-running.png",
+  "user_physical_computer": false
+}

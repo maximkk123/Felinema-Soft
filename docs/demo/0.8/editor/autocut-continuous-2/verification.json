@@ -1,0 +1,81 @@
+{
+  "type": "video",
+  "duration": 20.0,
+  "width": 720,
+  "height": 1280,
+  "has_audio": true,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": "24/1",
+  "color_transfer": null,
+  "color_primaries": null,
+  "color_space": "bt709",
+  "sample_rate": 48000,
+  "bytes": 4118555,
+  "video_start_time": 0.0,
+  "video_duration": 20.0,
+  "audio_start_time": 0.0,
+  "audio_duration": 20.0,
+  "decoded": true,
+  "verified": true,
+  "signal_checks": {
+    "black_intervals": [],
+    "audio_rms_db": -20.421,
+    "audio_silent": false,
+    "av_start_delta_seconds": 0.0,
+    "av_end_delta_seconds": 0.0,
+    "warnings": [],
+    "semantic_lip_sync_verified": false
+  },
+  "checks": [
+    "ffprobe",
+    "full_decode",
+    "duration",
+    "H264_AAC",
+    "resolution",
+    "fps"
+  ],
+  "actual_seconds": 20.0,
+  "content_seconds": 20.0,
+  "final_seconds": 20.0,
+  "preview": false,
+  "source_time_map": [
+    {
+      "asset_id": "sintel",
+      "src_in": 125.13,
+      "src_out": 145.12,
+      "out_in": 0.0,
+      "out_out": 20.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "warnings": [],
+  "render_performance": {
+    "total_seconds": 16.980156982001063,
+    "cache_hits": 0,
+    "segment_count": 1,
+    "final_video_reencoded": true,
+    "stages": [
+      {
+        "stage": "segment-1",
+        "seconds": 8.707576089000213,
+        "video_reencoded": true
+      }
+    ]
+  },
+  "human_artistic_review": false,
+  "continuous_source_interval": {
+    "asset_id": "sintel",
+    "start": 125.13,
+    "end": 145.12
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "engine": "story-0.8.0-1",
+  "scenes": [
+    {
+      "scene_id": "scene-001",
+      "shot": 0,
+      "image_key": "842af2ff9109cad4ef6afa7d62acfecb3736e0cf47c674a40db08fd14ae2e9a8",
+      "motion_key": "f6739bf65fe410979cce97a4fd7dc3f8be95e788d8f4aec17437ce045cd650e2",
+      "seed": 42,
+      "actual_provider": {
+        "provider": "local_ltx",
+        "model": "Lightricks/LTX-Video-0.9.5",
+        "revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+        "ai_generated": true,
+        "device": "cpu",
+        "native_width": 288,
+        "native_height": 160,
+        "steps": 30,
+        "weight_sources": [
+          "Lightricks/LTX-Video-0.9.5",
+          "comfyanonymous/flux_text_encoders"
+        ],
+        "text_encoder_variant": "community_fp8_T5_dequantized_to_bf16"
+      },
+      "cached": true
+    },
+    {
+      "scene_id": "scene-002",
+      "shot": 0,
+      "image_key": "30217cf386b03e822eebc5aa147b884ef41aaef54c1f9f310152e74d4cb2358a",
+      "motion_key": "dab534631f184b8b7fb2a94020f1996d4fe63d594b9606a717a5d0283f5c1e84",
+      "seed": 1042,
+      "actual_provider": {
+        "provider": "local_ltx",
+        "model": "Lightricks/LTX-Video-0.9.5",
+        "revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+        "ai_generated": true,
+        "device": "cpu",
+        "native_width": 288,
+        "native_height": 160,
+        "steps": 30,
+        "weight_sources": [
+          "Lightricks/LTX-Video-0.9.5",
+          "comfyanonymous/flux_text_encoders"
+        ],
+        "text_encoder_variant": "community_fp8_T5_dequantized_to_bf16"
+      },
+      "cached": false
+    },
+    {
+      "scene_id": "scene-003",
+      "shot": 0,
+      "image_key": "af61d0f84d475b863dae9ba72fa1136c66ce865047f2b9ce6dbd478e5d8a6eab",
+      "motion_key": "65a625760bbb0665344f2bb56180148dec9099dd543d4bfb7cb659d67c443393",
+      "seed": 2042,
+      "actual_provider": {
+        "provider": "local_ltx",
+        "model": "Lightricks/LTX-Video-0.9.5",
+        "revision": "e58e28c39631af4d1468ee57a853764e11c1d37e",
+        "ai_generated": true,
+        "device": "cpu",
+        "native_width": 288,
+        "native_height": 160,
+        "steps": 30,
+        "weight_sources": [
+          "Lightricks/LTX-Video-0.9.5",
+          "comfyanonymous/flux_text_encoders"
+        ],
+        "text_encoder_variant": "community_fp8_T5_dequantized_to_bf16"
+      },
+      "cached": false
+    }
+  ],
+  "paid_calls": false
+}

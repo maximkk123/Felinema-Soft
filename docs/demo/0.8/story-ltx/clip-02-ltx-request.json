@@ -1,0 +1,11 @@
+{
+  "image": "/workspace/story-feature-validation/full-ltx/cache/story/image/30217cf386b03e822eebc5aa147b884ef41aaef54c1f9f310152e74d4cb2358a/image.png",
+  "prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+  "output": "/workspace/story-feature-validation/full-ltx/cache/story/motion/dab534631f184b8b7fb2a94020f1996d4fe63d594b9606a717a5d0283f5c1e84/motion.mp4",
+  "model_dir": "/workspace/ltx-model-bf16",
+  "width": 288,
+  "height": 160,
+  "seconds": 3.0,
+  "seed": 1042,
+  "device": "cpu"
+}

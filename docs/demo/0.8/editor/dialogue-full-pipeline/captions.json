@@ -1,0 +1,407 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.12000000000000455,
+      "end": 3.3663333333333343,
+      "text": "You're a fool for traveling alone,\nso completely unprepared.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 3.6663333333333314,
+      "end": 6.716333333333329,
+      "text": "You're lucky your blood's still flowing.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 7.1663333333333314,
+      "end": 8.21633333333333,
+      "text": "Thank you.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 9.292000000000002,
+      "end": 10.792000000000002,
+      "text": "So...",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 11.192000000000007,
+      "end": 15.466666666666677,
+      "text": "What brings you to\nthe land of the gatekeepers?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 16.541333333333334,
+      "end": 19.041333333333334,
+      "text": "I'm searching for someone.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 19.54133333333334,
+      "end": 23.741666666666656,
+      "text": "Someone very dear?\nA kindred spirit?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 24.941666666666674,
+      "end": 26.541666666666668,
+      "text": "A dragon.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 30.391666666666662,
+      "end": 32.745583666666654,
+      "text": "A dangerous quest for a lone hunter.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "start": 33.94558366666664,
+      "end": 36.82858366666665,
+      "text": "I've been alone for\nas long as I can remember.",
+      "words": [],
+      "accent": false
+    }
+  ],
+  "style": {
+    "enabled": true,
+    "export": false,
+    "source": "manual",
+    "cue_timing": "source",
+    "cue_asset_id": "sintel",
+    "asset_id": "srt",
+    "cues": [
+      {
+        "start": 107.25,
+        "end": 109.22,
+        "text": "This blade has a dark past.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 111.8,
+        "end": 115.8,
+        "text": "It has shed much innocent blood.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 118.0,
+        "end": 121.45,
+        "text": "You're a fool for traveling alone,\nso completely unprepared.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 121.75,
+        "end": 124.8,
+        "text": "You're lucky your blood's still flowing.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 125.25,
+        "end": 126.3,
+        "text": "Thank you.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 127.5,
+        "end": 129.0,
+        "text": "So...",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 129.4,
+        "end": 133.8,
+        "text": "What brings you to\nthe land of the gatekeepers?",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 135.0,
+        "end": 137.5,
+        "text": "I'm searching for someone.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 138.0,
+        "end": 142.2,
+        "text": "Someone very dear?\nA kindred spirit?",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 143.4,
+        "end": 145.0,
+        "text": "A dragon.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 148.85,
+        "end": 151.75,
+        "text": "A dangerous quest for a lone hunter.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 152.95,
+        "end": 155.87,
+        "text": "I've been alone for\nas long as I can remember.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 207.25,
+        "end": 210.5,
+        "text": "We're almost done. Shhh...",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 210.75,
+        "end": 213.5,
+        "text": "Hey, sit still.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 228.25,
+        "end": 232.25,
+        "text": "Good night, Scales.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 250.35,
+        "end": 253.85,
+        "text": "Get him, Scales! Come on!",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 265.25,
+        "end": 268.25,
+        "text": "Scales?",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 304.0,
+        "end": 307.5,
+        "text": "Yeah! Come on!",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 338.75,
+        "end": 342.0,
+        "text": "Scales!",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 445.85,
+        "end": 447.5,
+        "text": "I have failed.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 452.8,
+        "end": 456.5,
+        "text": "You've only failed to see...",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 457.8,
+        "end": 460.5,
+        "text": "These are dragon lands, Sintel.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 460.85,
+        "end": 464.0,
+        "text": "You are closer than you know.",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 557.6,
+        "end": 559.5,
+        "text": "Scales!",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 621.6,
+        "end": 624.0,
+        "text": "Scales?",
+        "words": [],
+        "accent": false
+      },
+      {
+        "start": 626.2,
+        "end": 629.8,
+        "text": "Scales...",
+        "words": [],
+        "accent": false
+      }
+    ],
+    "language": "en",
+    "provider": "local",
+    "model_path": "<validation-media-dir>/whisper-base",
+    "cloud_model": null,
+    "audio_channel": "center",
+    "approved": false,
+    "budget_usd": 0.0,
+    "estimate_usd": 0.0,
+    "template_id": "bold_shorts",
+    "template_version": 1,
+    "preset": "bold_shorts",
+    "font": "DejaVu Sans",
+    "font_asset": null,
+    "size": 72,
+    "bold": true,
+    "italic": false,
+    "uppercase": true,
+    "spacing": 0.0,
+    "color": "#ffffff",
+    "accent_color": "#FFDF45",
+    "outline_color": "#151716",
+    "outline": 2.0,
+    "shadow": 1.0,
+    "background": false,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1.0,
+    "animation_intensity": 1.0,
+    "glow": 0.0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "pop",
+    "position": "center",
+    "max_words": 5,
+    "margin": 55
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.12000000000000455,
+      "end": 1.6056101694915281,
+      "text": "YOU'RE A FOOL FOR\nTRAVELING",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 1.6056101694915281,
+      "end": 3.3663333333333343,
+      "text": "ALONE, SO COMPLETELY\nUNPREPARED.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 3.6663333333333314,
+      "end": 6.090692307692303,
+      "text": "YOU'RE LUCKY YOUR\nBLOOD'S STILL",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 6.090692307692303,
+      "end": 6.716333333333329,
+      "text": "FLOWING.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 7.1663333333333314,
+      "end": 8.21633333333333,
+      "text": "THANK YOU.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 9.292000000000002,
+      "end": 10.792000000000002,
+      "text": "SO...",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 11.192000000000007,
+      "end": 13.236405797101458,
+      "text": "WHAT BRINGS YOU TO\nTHE",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 13.236405797101458,
+      "end": 15.466666666666677,
+      "text": "LAND OF THE\nGATEKEEPERS?",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 16.541333333333334,
+      "end": 19.041333333333334,
+      "text": "I'M SEARCHING FOR\nSOMEONE.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 19.54133333333334,
+      "end": 22.901599999999995,
+      "text": "SOMEONE VERY DEAR? A\nKINDRED",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 22.901599999999995,
+      "end": 23.741666666666656,
+      "text": "SPIRIT?",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 24.941666666666674,
+      "end": 26.541666666666668,
+      "text": "A DRAGON.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 30.391666666666662,
+      "end": 31.9385264095238,
+      "text": "A DANGEROUS QUEST\nFOR A",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 31.9385264095238,
+      "end": 32.745583666666654,
+      "text": "LONE HUNTER.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 33.94558366666664,
+      "end": 35.35505033333332,
+      "text": "I'VE BEEN ALONE FOR AS",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 35.35505033333332,
+      "end": 36.82858366666665,
+      "text": "LONG AS I CAN\nREMEMBER.",
+      "font": "DejaVu Sans"
+    }
+  ],
+  "warnings": [
+    "Длинная реплика разбита на читаемые фразы внутри её известного интервала; внутренние границы оценочные."
+  ],
+  "word_timing_source": "unavailable_phrase_fallback"
+}

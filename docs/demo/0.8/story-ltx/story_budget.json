@@ -1,0 +1,121 @@
+{
+  "stages": [
+    {
+      "stage": "script",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "storyboard",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "metadata",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "novelty",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "images",
+      "units": 3,
+      "unit": "rounded_megapixel",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "animation",
+      "units": 9.0,
+      "unit": "second",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "tts",
+      "units": 0.502,
+      "unit": "1000_characters",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "alignment",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "thumbnail",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "render",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    }
+  ],
+  "subtotal": 0.0,
+  "reserve": 0.0,
+  "total": 0.0,
+  "budget": 2,
+  "within_budget": true,
+  "historical_within_budget": true,
+  "prices_verified": true,
+  "requires_keys": [],
+  "unknown_components": [],
+  "warnings": [],
+  "scene_count": 3,
+  "animated_scene_count": 3,
+  "image_count": 3,
+  "generated_animation_seconds": 9.0,
+  "estimated_duration_seconds": 29.485,
+  "target_duration_seconds": 30.0,
+  "output_width": 1280,
+  "output_height": 720,
+  "image_width": 1280,
+  "image_height": 720,
+  "native_animation_resolution": "160p",
+  "billing_confirmed_usd": null,
+  "local_api_cost_usd": 0,
+  "currency": "USD",
+  "reserved_usd": 0,
+  "confirmed_spent_usd": 0,
+  "note": "API cost zero for procedural demo. Historical estimates are not a reconciled bill."
+}

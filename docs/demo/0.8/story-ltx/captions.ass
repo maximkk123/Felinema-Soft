@@ -1,0 +1,24 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,32.0,&H00E9F0F2,&H009bb1e9,&H00161715,&H66161715,-1,0,0,0,100,100,1.0,0,1,1.3333333333333333,0.6666666666666666,2,45,45,53,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.12,Default,,0,0,0,,{\b700}{\fad(130,130)}Вечером над морем опустился туман.
+Dialogue: 0,0:00:02.12,0:00:04.38,Default,,0,0,0,,{\b700}{\fad(130,130)}На пустом берегу стоял старый маяк.
+Dialogue: 0,0:00:04.38,0:00:08.46,Default,,0,0,0,,{\b700}{\fad(130,130)}Каждый день его смотритель проверял лампу и ждал\Nвозвращения маленьких
+Dialogue: 0,0:00:08.46,0:00:09.33,Default,,0,0,0,,{\b700}{\fad(130,130)}рыбацких лодок.
+Dialogue: 0,0:00:09.33,0:00:12.21,Default,,0,0,0,,{\b700}{\fad(130,130)}Вдруг далеко среди волн появился слабый огонёк.
+Dialogue: 0,0:00:12.21,0:00:14.33,Default,,0,0,0,,{\b700}{\fad(130,130)}Одна лодка потеряла дорогу к гавани.
+Dialogue: 0,0:00:14.33,0:00:17.93,Default,,0,0,0,,{\b700}{\fad(130,130)}Смотритель поднялся по лестнице и направил свет в сторону\Nморя.
+Dialogue: 0,0:00:17.93,0:00:20.11,Default,,0,0,0,,{\b700}{\fad(130,130)}Тёплый луч пробился сквозь туман.
+Dialogue: 0,0:00:20.11,0:00:22.83,Default,,0,0,0,,{\b700}{\fad(130,130)}Рыбаки увидели знакомый берег и повернули домой.
+Dialogue: 0,0:00:22.83,0:00:25.75,Default,,0,0,0,,{\b700}{\fad(130,130)}Когда лодка вошла в гавань, смотритель улыбнулся.
+Dialogue: 0,0:00:25.75,0:00:29.48,Default,,0,0,0,,{\b700}{\fad(130,130)}Этой ночью свет маяка снова помог людям найти безопасный\Nпуть.

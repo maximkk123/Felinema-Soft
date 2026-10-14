@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "method": "local-complete-utterance-rules",
+  "clips": [
+    {
+      "asset_id": "sintel",
+      "start": 125.13,
+      "end": 145.12,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    }
+  ],
+  "candidate": {
+    "id": "utterance-4-9",
+    "title": "Thank you.",
+    "summary": "Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon.",
+    "text": "Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon.",
+    "scene_ids": [
+      "s00024",
+      "s00025",
+      "s00026"
+    ],
+    "intervals": [
+      {
+        "start": 125.13,
+        "end": 145.12
+      }
+    ],
+    "theme": "brings, dear, dragon, gatekeepers, i'm, kindred, land, searching",
+    "characters": [],
+    "closure": "complete",
+    "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+    "context_dependencies": [],
+    "context_before": "You're lucky your blood's still flowing.",
+    "context_after": "A dangerous quest for a lone hunter.",
+    "evidence_quotes": [
+      "Thank you.",
+      "A dragon."
+    ],
+    "semantic_verified": false,
+    "method": "local-complete-utterance-rules",
+    "asset_id": "sintel",
+    "duration": 19.99000000000001,
+    "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+    "selection_used": "continuous",
+    "score": 0.5495000000000005
+  },
+  "title": "Thank you.",
+  "summary": "Thank you. So... What brings you to\nthe land of the gatekeepers? I'm searching for someone. Someone very dear?\nA kindred spirit? A dragon.",
+  "storyline": "brings, dear, dragon, gatekeepers, i'm, kindred, land, searching",
+  "completion": {
+    "status": "complete",
+    "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+    "human_reviewed": false
+  },
+  "index_ids": [
+    "2079f74d3326dce1b06f5c89b0c4f3ad1ef1c813faa9afb2b0b440fe388a3bea"
+  ],
+  "duration": 20.0,
+  "warnings": []
+}

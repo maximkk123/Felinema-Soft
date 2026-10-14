@@ -1,0 +1,4854 @@
+{
+  "version": 3,
+  "id": "b07b336eb51de06e2b2820005fb1e708526db1aa4b3d83198205ecf2392aee22",
+  "asset_id": "sintel",
+  "source_hash": "f12c070e295b38cfc94ebd61ac3357c3bac82d1015985f1e8da93a4c6496c46d",
+  "source_name": "Sintel.2010.720p.mkv",
+  "duration": 888.032,
+  "media": {
+    "type": "video",
+    "duration": 888.032,
+    "width": 1280,
+    "height": 544,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "ac3",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": "bt709",
+    "sample_rate": 48000,
+    "bytes": 681285280
+  },
+  "method": "local-measured-index",
+  "scenes": [
+    {
+      "id": "s00000",
+      "start": 0.0,
+      "end": 31.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f000"
+      ],
+      "onsets": [
+        1.1,
+        7.5,
+        25.6
+      ],
+      "keywords": [],
+      "characters": [
+        "unknown"
+      ],
+      "location": "mountain landscape",
+      "event_summary": "A snowy mountain landscape with a large, jagged peak. The text 'THE NETHERLANDS FILM FUND' is overlaid on the image.",
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f000",
+          "scene_id": "s00000",
+          "time": 18.501,
+          "description": "A snowy mountain landscape with a large, jagged peak. The text 'THE NETHERLANDS FILM FUND' is overlaid on the image.",
+          "characters": [
+            "unknown"
+          ],
+          "location": "mountain landscape",
+          "events": [
+            "a snowy mountain peak is visible"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00001",
+      "start": 31.333,
+      "end": 42.417,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        35.2
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00002",
+      "start": 42.417,
+      "end": 43.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00003",
+      "start": 43.083,
+      "end": 43.292,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00004",
+      "start": 43.292,
+      "end": 44.0,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00005",
+      "start": 44.0,
+      "end": 44.917,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        44.9
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00006",
+      "start": 44.917,
+      "end": 45.208,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00007",
+      "start": 45.208,
+      "end": 45.833,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00008",
+      "start": 45.833,
+      "end": 47.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        46.9
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00009",
+      "start": 47.333,
+      "end": 48.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        47.6
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00010",
+      "start": 48.708,
+      "end": 52.75,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        49.1,
+        49.6
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00011",
+      "start": 52.75,
+      "end": 53.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00012",
+      "start": 53.708,
+      "end": 53.917,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00013",
+      "start": 53.917,
+      "end": 54.958,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00014",
+      "start": 54.958,
+      "end": 55.625,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f001"
+      ],
+      "onsets": [],
+      "keywords": [],
+      "characters": [
+        "unknown"
+      ],
+      "location": "snowy, foggy environment",
+      "event_summary": "Two figures in dark armor are in a snowy, foggy environment. One figure is in the foreground, and another is partially visible behind them.",
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f001",
+          "scene_id": "s00014",
+          "time": 55.502,
+          "description": "Two figures in dark armor are in a snowy, foggy environment. One figure is in the foreground, and another is partially visible behind them.",
+          "characters": [
+            "unknown",
+            "unknown"
+          ],
+          "location": "snowy, foggy environment",
+          "events": [
+            "two figures in dark armor are in a snowy, foggy environment"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00015",
+      "start": 55.625,
+      "end": 55.833,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00016",
+      "start": 55.833,
+      "end": 57.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00017",
+      "start": 57.083,
+      "end": 58.292,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00018",
+      "start": 58.292,
+      "end": 58.792,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        58.3
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00019",
+      "start": 58.792,
+      "end": 59.375,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00020",
+      "start": 59.375,
+      "end": 60.625,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00021",
+      "start": 60.625,
+      "end": 62.25,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00022",
+      "start": 62.25,
+      "end": 64.667,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        62.3
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00023",
+      "start": 64.667,
+      "end": 65.5,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00024",
+      "start": 65.5,
+      "end": 68.208,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00025",
+      "start": 68.208,
+      "end": 69.292,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00026",
+      "start": 69.292,
+      "end": 74.042,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        69.5,
+        73.0
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00027",
+      "start": 74.042,
+      "end": 81.458,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        74.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00028",
+      "start": 81.458,
+      "end": 85.833,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00029",
+      "start": 85.833,
+      "end": 88.542,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00030",
+      "start": 88.542,
+      "end": 101.208,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f002"
+      ],
+      "onsets": [
+        90.8,
+        101.2
+      ],
+      "keywords": [],
+      "characters": [
+        "a person"
+      ],
+      "location": "a snowy, mountainous landscape",
+      "event_summary": "A lone figure stands in a snowy landscape, with a large, stylized logo for 'SINTTEL' visible in the center of the frame.",
+      "context_before": "",
+      "context_after": "This blade has a dark past.",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f002",
+          "scene_id": "s00030",
+          "time": 92.503,
+          "description": "A lone figure stands in a snowy landscape, with a large, stylized logo for 'SINTTEL' visible in the center of the frame.",
+          "characters": [
+            "a person"
+          ],
+          "location": "a snowy, mountainous landscape",
+          "events": [
+            "a person stands in a snowy landscape"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00031",
+      "start": 101.208,
+      "end": 109.333,
+      "text": "This blade has a dark past.",
+      "cue_ids": [
+        "c00000"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        106.9,
+        107.4,
+        108.3,
+        108.7
+      ],
+      "keywords": [
+        "blade",
+        "dark",
+        "past"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "",
+      "context_after": "It has shed much innocent blood.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00032",
+      "start": 109.333,
+      "end": 115.833,
+      "text": "It has shed much innocent blood.",
+      "cue_ids": [
+        "c00001"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        111.5,
+        111.8,
+        112.4,
+        112.7
+      ],
+      "keywords": [
+        "blood",
+        "innocent",
+        "much",
+        "shed"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "This blade has a dark past.",
+      "context_after": "You're a fool for traveling alone,\nso completely unprepared.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00033",
+      "start": 115.833,
+      "end": 118.125,
+      "text": "You're a fool for traveling alone,\nso completely unprepared.",
+      "cue_ids": [
+        "c00002"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        117.7,
+        118.0
+      ],
+      "keywords": [
+        "alone",
+        "completely",
+        "fool",
+        "traveling",
+        "unprepared",
+        "you're"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "It has shed much innocent blood.",
+      "context_after": "You're lucky your blood's still flowing.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00034",
+      "start": 118.125,
+      "end": 120.042,
+      "text": "You're a fool for traveling alone,\nso completely unprepared.",
+      "cue_ids": [
+        "c00002"
+      ],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [
+        "alone",
+        "completely",
+        "fool",
+        "traveling",
+        "unprepared",
+        "you're"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "It has shed much innocent blood.",
+      "context_after": "You're lucky your blood's still flowing.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00035",
+      "start": 120.042,
+      "end": 126.333,
+      "text": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you.",
+      "cue_ids": [
+        "c00002",
+        "c00003",
+        "c00004"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        121.4,
+        122.1,
+        125.1
+      ],
+      "keywords": [
+        "alone",
+        "blood's",
+        "completely",
+        "flowing",
+        "fool",
+        "lucky",
+        "still",
+        "thank",
+        "traveling",
+        "unprepared",
+        "you're"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "It has shed much innocent blood.",
+      "context_after": "So...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00036",
+      "start": 126.333,
+      "end": 131.0,
+      "text": "So... What brings you to\nthe land of the gatekeepers?",
+      "cue_ids": [
+        "c00005",
+        "c00006"
+      ],
+      "frame_ids": [
+        "f003"
+      ],
+      "onsets": [
+        127.5,
+        128.5,
+        129.2,
+        129.5,
+        130.8
+      ],
+      "keywords": [
+        "brings",
+        "gatekeepers",
+        "land"
+      ],
+      "characters": [
+        "a figure holding a blade",
+        "a figure sitting opposite"
+      ],
+      "location": "a circular tent with a fire at the center",
+      "event_summary": "Two figures sit in a dimly lit, circular tent with a fire at the center. One figure is holding a blade, and the other is facing them.",
+      "context_before": "Thank you.",
+      "context_after": "I'm searching for someone.",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f003",
+          "scene_id": "s00036",
+          "time": 129.505,
+          "description": "Two figures sit in a dimly lit, circular tent with a fire at the center. One figure is holding a blade, and the other is facing them.",
+          "characters": [
+            "a figure holding a blade",
+            "a figure sitting opposite"
+          ],
+          "location": "a circular tent with a fire at the center",
+          "events": [
+            "a figure holding a blade",
+            "a figure sitting opposite",
+            "a fire burning in the center"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00037",
+      "start": 131.0,
+      "end": 134.042,
+      "text": "What brings you to\nthe land of the gatekeepers?",
+      "cue_ids": [
+        "c00006"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        133.2
+      ],
+      "keywords": [
+        "brings",
+        "gatekeepers",
+        "land"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "So...",
+      "context_after": "I'm searching for someone.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00038",
+      "start": 134.042,
+      "end": 138.125,
+      "text": "I'm searching for someone. Someone very dear?\nA kindred spirit?",
+      "cue_ids": [
+        "c00007",
+        "c00008"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        135.0,
+        135.3,
+        135.8,
+        137.7,
+        138.1
+      ],
+      "keywords": [
+        "dear",
+        "i'm",
+        "kindred",
+        "searching",
+        "someone",
+        "spirit"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "What brings you to\nthe land of the gatekeepers?",
+      "context_after": "A dragon.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00039",
+      "start": 138.125,
+      "end": 141.0,
+      "text": "Someone very dear?\nA kindred spirit?",
+      "cue_ids": [
+        "c00008"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        138.4,
+        139.8
+      ],
+      "keywords": [
+        "dear",
+        "kindred",
+        "someone",
+        "spirit"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I'm searching for someone.",
+      "context_after": "A dragon.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00040",
+      "start": 141.0,
+      "end": 155.833,
+      "text": "Someone very dear?\nA kindred spirit? A dragon. A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+      "cue_ids": [
+        "c00008",
+        "c00009",
+        "c00010",
+        "c00011"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        143.2,
+        143.5,
+        145.8,
+        146.5,
+        149.0,
+        150.0,
+        153.3,
+        153.8,
+        154.1
+      ],
+      "keywords": [
+        "alone",
+        "been",
+        "dangerous",
+        "dear",
+        "dragon",
+        "hunter",
+        "i've",
+        "kindred",
+        "lone",
+        "long",
+        "quest",
+        "remember",
+        "someone",
+        "spirit"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I'm searching for someone.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00041",
+      "start": 155.833,
+      "end": 162.083,
+      "text": "I've been alone for\nas long as I can remember.",
+      "cue_ids": [
+        "c00011"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        159.5,
+        160.0,
+        160.6
+      ],
+      "keywords": [
+        "alone",
+        "been",
+        "i've",
+        "long",
+        "remember"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "A dangerous quest for a lone hunter.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00042",
+      "start": 162.083,
+      "end": 176.417,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f004"
+      ],
+      "onsets": [
+        162.8,
+        163.4,
+        170.6,
+        173.5,
+        175.0
+      ],
+      "keywords": [],
+      "characters": [
+        "woman"
+      ],
+      "location": "outdoor, weathered area",
+      "event_summary": "A woman with red hair stands in a dimly lit, weathered outdoor environment, holding a large, dark object with her right hand.",
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f004",
+          "scene_id": "s00042",
+          "time": 166.506,
+          "description": "A woman with red hair stands in a dimly lit, weathered outdoor environment, holding a large, dark object with her right hand.",
+          "characters": [
+            "woman"
+          ],
+          "location": "outdoor, weathered area",
+          "events": [
+            "woman holds a large dark object"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00043",
+      "start": 176.417,
+      "end": 177.542,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00044",
+      "start": 177.542,
+      "end": 180.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        177.8,
+        178.3,
+        179.0,
+        179.3
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00045",
+      "start": 180.083,
+      "end": 182.0,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        180.3,
+        181.4
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00046",
+      "start": 182.0,
+      "end": 184.375,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        182.2,
+        182.7,
+        183.4,
+        183.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00047",
+      "start": 184.375,
+      "end": 186.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00048",
+      "start": 186.708,
+      "end": 189.792,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        188.5
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00049",
+      "start": 189.792,
+      "end": 191.875,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00050",
+      "start": 191.875,
+      "end": 194.625,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        192.3
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00051",
+      "start": 194.625,
+      "end": 196.417,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00052",
+      "start": 196.417,
+      "end": 197.625,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00053",
+      "start": 197.625,
+      "end": 203.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        199.3
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00054",
+      "start": 203.125,
+      "end": 205.0,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f005"
+      ],
+      "onsets": [],
+      "keywords": [],
+      "characters": [
+        "female character"
+      ],
+      "location": "an outdoor stone wall setting",
+      "event_summary": "A close-up of a young woman with red hair, looking directly at the camera.",
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f005",
+          "scene_id": "s00054",
+          "time": 203.507,
+          "description": "A close-up of a young woman with red hair, looking directly at the camera.",
+          "characters": [
+            "female character"
+          ],
+          "location": "an outdoor stone wall setting",
+          "events": [
+            "the character looks at the camera"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00055",
+      "start": 205.0,
+      "end": 206.0,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        205.1
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "We're almost done. Shhh...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00056",
+      "start": 206.0,
+      "end": 211.75,
+      "text": "We're almost done. Shhh... Hey, sit still.",
+      "cue_ids": [
+        "c00012",
+        "c00013"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        206.4,
+        209.7,
+        210.5,
+        211.1,
+        211.4
+      ],
+      "keywords": [
+        "almost",
+        "done",
+        "hey",
+        "shhh",
+        "sit",
+        "still",
+        "we're"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I've been alone for\nas long as I can remember.",
+      "context_after": "Good night, Scales.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00057",
+      "start": 211.75,
+      "end": 214.917,
+      "text": "Hey, sit still.",
+      "cue_ids": [
+        "c00013"
+      ],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [
+        "hey",
+        "sit",
+        "still"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "We're almost done. Shhh...",
+      "context_after": "Good night, Scales.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00058",
+      "start": 214.917,
+      "end": 219.458,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        215.2,
+        217.2,
+        217.9
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Hey, sit still.",
+      "context_after": "Good night, Scales.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00059",
+      "start": 219.458,
+      "end": 224.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        220.5,
+        221.9,
+        222.8
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Hey, sit still.",
+      "context_after": "Good night, Scales.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00060",
+      "start": 224.125,
+      "end": 248.167,
+      "text": "Good night, Scales.",
+      "cue_ids": [
+        "c00014"
+      ],
+      "frame_ids": [
+        "f006"
+      ],
+      "onsets": [],
+      "keywords": [
+        "good",
+        "night",
+        "scales"
+      ],
+      "characters": [
+        "woman"
+      ],
+      "location": "interior",
+      "event_summary": "A woman lies in a dimly lit, cluttered interior, viewed from behind a large, textured object.",
+      "context_before": "Hey, sit still.",
+      "context_after": "Get him, Scales! Come on!",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f006",
+          "scene_id": "s00060",
+          "time": 240.509,
+          "description": "A woman lies in a dimly lit, cluttered interior, viewed from behind a large, textured object.",
+          "characters": [
+            "woman"
+          ],
+          "location": "interior",
+          "events": [
+            "woman lying down"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00061",
+      "start": 248.167,
+      "end": 250.875,
+      "text": "Get him, Scales! Come on!",
+      "cue_ids": [
+        "c00015"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        250.1,
+        250.6
+      ],
+      "keywords": [
+        "come",
+        "get",
+        "him",
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Good night, Scales.",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00062",
+      "start": 250.875,
+      "end": 252.958,
+      "text": "Get him, Scales! Come on!",
+      "cue_ids": [
+        "c00015"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        252.8
+      ],
+      "keywords": [
+        "come",
+        "get",
+        "him",
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Good night, Scales.",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00063",
+      "start": 252.958,
+      "end": 254.667,
+      "text": "Get him, Scales! Come on!",
+      "cue_ids": [
+        "c00015"
+      ],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [
+        "come",
+        "get",
+        "him",
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Good night, Scales.",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00064",
+      "start": 254.667,
+      "end": 255.792,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Get him, Scales! Come on!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00065",
+      "start": 255.792,
+      "end": 259.208,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        256.7,
+        257.5,
+        258.5,
+        259.2
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Get him, Scales! Come on!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00066",
+      "start": 259.208,
+      "end": 263.25,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        259.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Get him, Scales! Come on!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00067",
+      "start": 263.25,
+      "end": 265.583,
+      "text": "Scales?",
+      "cue_ids": [
+        "c00016"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        265.0
+      ],
+      "keywords": [
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Get him, Scales! Come on!",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00068",
+      "start": 265.583,
+      "end": 271.625,
+      "text": "Scales?",
+      "cue_ids": [
+        "c00016"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        267.2,
+        268.8,
+        269.2,
+        270.1,
+        270.4
+      ],
+      "keywords": [
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Get him, Scales! Come on!",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00069",
+      "start": 271.625,
+      "end": 273.25,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        271.8,
+        273.2
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00070",
+      "start": 273.25,
+      "end": 275.625,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        273.5,
+        274.4,
+        275.0
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00071",
+      "start": 275.625,
+      "end": 278.792,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f007"
+      ],
+      "onsets": [
+        278.3
+      ],
+      "keywords": [],
+      "characters": [
+        "woman"
+      ],
+      "location": "outdoors on a wooden bench",
+      "event_summary": "A woman with red hair is shown in a close-up, sitting outdoors on a wooden bench. In the background, a bucket, a cloth, and a wooden barrel are visible on the ground.",
+      "context_before": "Scales?",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f007",
+          "scene_id": "s00071",
+          "time": 277.51,
+          "description": "A woman with red hair is shown in a close-up, sitting outdoors on a wooden bench. In the background, a bucket, a cloth, and a wooden barrel are visible on the ground.",
+          "characters": [
+            "woman"
+          ],
+          "location": "outdoors on a wooden bench",
+          "events": [
+            "woman sitting"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00072",
+      "start": 278.792,
+      "end": 283.458,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        279.9
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00073",
+      "start": 283.458,
+      "end": 287.5,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        283.5,
+        285.8
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00074",
+      "start": 287.5,
+      "end": 289.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        287.6
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00075",
+      "start": 289.333,
+      "end": 297.25,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        295.3
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00076",
+      "start": 297.25,
+      "end": 302.75,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Yeah! Come on!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00077",
+      "start": 302.75,
+      "end": 306.292,
+      "text": "Yeah! Come on!",
+      "cue_ids": [
+        "c00017"
+      ],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [
+        "come",
+        "yeah"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00078",
+      "start": 306.292,
+      "end": 308.917,
+      "text": "Yeah! Come on!",
+      "cue_ids": [
+        "c00017"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        308.3
+      ],
+      "keywords": [
+        "come",
+        "yeah"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales?",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00079",
+      "start": 308.917,
+      "end": 311.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00080",
+      "start": 311.125,
+      "end": 312.625,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00081",
+      "start": 312.625,
+      "end": 314.958,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f008"
+      ],
+      "onsets": [
+        314.4
+      ],
+      "keywords": [],
+      "characters": [
+        "winged creature"
+      ],
+      "location": "outdoors at dusk",
+      "event_summary": "A large, winged creature with a long horn is in the foreground, while a smaller, flying creature is visible in the upper left.",
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f008",
+          "scene_id": "s00081",
+          "time": 314.511,
+          "description": "A large, winged creature with a long horn is in the foreground, while a smaller, flying creature is visible in the upper left.",
+          "characters": [
+            "winged creature"
+          ],
+          "location": "outdoors at dusk",
+          "events": [
+            "a large winged creature is in the foreground",
+            "a smaller flying creature is in the upper left"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00082",
+      "start": 314.958,
+      "end": 315.542,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00083",
+      "start": 315.542,
+      "end": 317.583,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00084",
+      "start": 317.583,
+      "end": 319.0,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00085",
+      "start": 319.0,
+      "end": 322.208,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        319.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00086",
+      "start": 322.208,
+      "end": 323.167,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00087",
+      "start": 323.167,
+      "end": 323.375,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00088",
+      "start": 323.375,
+      "end": 323.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        323.6
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00089",
+      "start": 323.708,
+      "end": 328.167,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        324.8
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00090",
+      "start": 328.167,
+      "end": 330.375,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00091",
+      "start": 330.375,
+      "end": 332.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00092",
+      "start": 332.125,
+      "end": 332.542,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00093",
+      "start": 332.542,
+      "end": 332.792,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00094",
+      "start": 332.792,
+      "end": 335.292,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        333.9
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00095",
+      "start": 335.292,
+      "end": 337.458,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00096",
+      "start": 337.458,
+      "end": 339.333,
+      "text": "Scales!",
+      "cue_ids": [
+        "c00018"
+      ],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00097",
+      "start": 339.333,
+      "end": 342.292,
+      "text": "Scales!",
+      "cue_ids": [
+        "c00018"
+      ],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Yeah! Come on!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00098",
+      "start": 342.292,
+      "end": 349.75,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        349.4
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00099",
+      "start": 349.75,
+      "end": 351.458,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        350.7,
+        351.1
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00100",
+      "start": 351.458,
+      "end": 353.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f009"
+      ],
+      "onsets": [
+        351.5
+      ],
+      "keywords": [],
+      "characters": [
+        "person"
+      ],
+      "location": "indoor",
+      "event_summary": "A person with red hair wearing a brown coat stands in a dimly lit, indoor setting.",
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f009",
+          "scene_id": "s00100",
+          "time": 351.513,
+          "description": "A person with red hair wearing a brown coat stands in a dimly lit, indoor setting.",
+          "characters": [
+            "person"
+          ],
+          "location": "indoor",
+          "events": [
+            "standing",
+            "looking forward"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00101",
+      "start": 353.333,
+      "end": 380.542,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        353.4,
+        358.8,
+        359.7,
+        366.0,
+        367.8,
+        369.6,
+        370.5
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00102",
+      "start": 380.542,
+      "end": 382.917,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00103",
+      "start": 382.917,
+      "end": 396.875,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f010"
+      ],
+      "onsets": [
+        388.4,
+        396.5
+      ],
+      "keywords": [],
+      "characters": [
+        "character"
+      ],
+      "location": "rocky outdoor terrain",
+      "event_summary": "A character in a rocky, outdoor environment is interacting with a large, dark creature on the ground.",
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f010",
+          "scene_id": "s00103",
+          "time": 388.514,
+          "description": "A character in a rocky, outdoor environment is interacting with a large, dark creature on the ground.",
+          "characters": [
+            "character"
+          ],
+          "location": "rocky outdoor terrain",
+          "events": [
+            "character is near a large creature on the ground"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00104",
+      "start": 396.875,
+      "end": 415.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        400.1,
+        403.7,
+        407.3,
+        410.9,
+        414.5
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00105",
+      "start": 415.083,
+      "end": 425.833,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f011"
+      ],
+      "onsets": [
+        418.1,
+        423.5,
+        425.4
+      ],
+      "keywords": [],
+      "characters": [
+        "person"
+      ],
+      "location": "snowy, mountainous landscape",
+      "event_summary": "A lone figure stands in a snowy landscape, raising one arm as if reaching for something. A large, icy structure is visible in the background.",
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f011",
+          "scene_id": "s00105",
+          "time": 425.515,
+          "description": "A lone figure stands in a snowy landscape, raising one arm as if reaching for something. A large, icy structure is visible in the background.",
+          "characters": [
+            "person"
+          ],
+          "location": "snowy, mountainous landscape",
+          "events": [
+            "person stands in snow, raises arm"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00106",
+      "start": 425.833,
+      "end": 431.583,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00107",
+      "start": 431.583,
+      "end": 434.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00108",
+      "start": 434.333,
+      "end": 434.917,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        434.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00109",
+      "start": 434.917,
+      "end": 435.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00110",
+      "start": 435.125,
+      "end": 435.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00111",
+      "start": 435.333,
+      "end": 442.375,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "I have failed.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00112",
+      "start": 442.375,
+      "end": 454.458,
+      "text": "I have failed. You've only failed to see...",
+      "cue_ids": [
+        "c00019",
+        "c00020"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        445.7,
+        446.1,
+        448.4,
+        452.6,
+        453.2,
+        453.7
+      ],
+      "keywords": [
+        "failed",
+        "only",
+        "see",
+        "you've"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "These are dragon lands, Sintel.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00113",
+      "start": 454.458,
+      "end": 456.25,
+      "text": "You've only failed to see...",
+      "cue_ids": [
+        "c00020"
+      ],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [
+        "failed",
+        "only",
+        "see",
+        "you've"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I have failed.",
+      "context_after": "These are dragon lands, Sintel.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00114",
+      "start": 456.25,
+      "end": 458.042,
+      "text": "You've only failed to see... These are dragon lands, Sintel.",
+      "cue_ids": [
+        "c00020",
+        "c00021"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        456.3,
+        457.5,
+        458.0
+      ],
+      "keywords": [
+        "dragon",
+        "failed",
+        "lands",
+        "only",
+        "see",
+        "sintel",
+        "these",
+        "you've"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "I have failed.",
+      "context_after": "You are closer than you know.",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00115",
+      "start": 458.042,
+      "end": 462.208,
+      "text": "These are dragon lands, Sintel. You are closer than you know.",
+      "cue_ids": [
+        "c00021",
+        "c00022"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        460.4
+      ],
+      "keywords": [
+        "closer",
+        "dragon",
+        "know",
+        "lands",
+        "sintel",
+        "than",
+        "these"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You've only failed to see...",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00116",
+      "start": 462.208,
+      "end": 466.625,
+      "text": "You are closer than you know.",
+      "cue_ids": [
+        "c00022"
+      ],
+      "frame_ids": [
+        "f012"
+      ],
+      "onsets": [],
+      "keywords": [
+        "closer",
+        "know",
+        "than"
+      ],
+      "characters": [
+        "woman"
+      ],
+      "location": "interior",
+      "event_summary": "A young woman with pink hair looks upward with a concerned expression in a dimly lit interior.",
+      "context_before": "These are dragon lands, Sintel.",
+      "context_after": "Scales!",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f012",
+          "scene_id": "s00116",
+          "time": 462.517,
+          "description": "A young woman with pink hair looks upward with a concerned expression in a dimly lit interior.",
+          "characters": [
+            "woman"
+          ],
+          "location": "interior",
+          "events": [
+            "woman looks upward"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00117",
+      "start": 466.625,
+      "end": 475.0,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00118",
+      "start": 475.0,
+      "end": 478.583,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        476.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00119",
+      "start": 478.583,
+      "end": 483.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        481.2
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00120",
+      "start": 483.708,
+      "end": 487.5,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00121",
+      "start": 487.5,
+      "end": 490.958,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00122",
+      "start": 490.958,
+      "end": 502.458,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f013"
+      ],
+      "onsets": [
+        492.4,
+        499.2,
+        500.8,
+        501.3,
+        502.3
+      ],
+      "keywords": [],
+      "characters": [
+        "character with red hair"
+      ],
+      "location": "dark cavern with crystalline formations",
+      "event_summary": "A character with red hair observes a glowing, serpentine creature in a dark, cavernous environment with crystalline formations.",
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f013",
+          "scene_id": "s00122",
+          "time": 499.518,
+          "description": "A character with red hair observes a glowing, serpentine creature in a dark, cavernous environment with crystalline formations.",
+          "characters": [
+            "character with red hair"
+          ],
+          "location": "dark cavern with crystalline formations",
+          "events": [
+            "character observes a glowing creature"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00123",
+      "start": 502.458,
+      "end": 505.792,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        502.6,
+        503.6,
+        504.9
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00124",
+      "start": 505.792,
+      "end": 508.75,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        506.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00125",
+      "start": 508.75,
+      "end": 512.667,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        509.9,
+        510.6
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00126",
+      "start": 512.667,
+      "end": 516.458,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        514.5
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00127",
+      "start": 516.458,
+      "end": 523.417,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        518.5,
+        520.9,
+        521.4
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00128",
+      "start": 523.417,
+      "end": 526.583,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        523.8,
+        524.6,
+        525.4
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00129",
+      "start": 526.583,
+      "end": 533.625,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        527.0
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00130",
+      "start": 533.625,
+      "end": 536.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        534.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00131",
+      "start": 536.333,
+      "end": 539.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f014"
+      ],
+      "onsets": [
+        538.3,
+        538.8,
+        539.1
+      ],
+      "keywords": [],
+      "characters": [
+        "unknown"
+      ],
+      "location": "a dark, textured surface",
+      "event_summary": "A close-up of a small, dark, textured creature resting on a rough, gray surface. A blurred object is in the foreground.",
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f014",
+          "scene_id": "s00131",
+          "time": 536.519,
+          "description": "A close-up of a small, dark, textured creature resting on a rough, gray surface. A blurred object is in the foreground.",
+          "characters": [
+            "unknown"
+          ],
+          "location": "a dark, textured surface",
+          "events": [
+            "a creature is resting on the surface"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00132",
+      "start": 539.333,
+      "end": 541.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00133",
+      "start": 541.083,
+      "end": 543.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        541.1
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00134",
+      "start": 543.125,
+      "end": 543.542,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00135",
+      "start": 543.542,
+      "end": 546.0,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00136",
+      "start": 546.0,
+      "end": 547.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00137",
+      "start": 547.083,
+      "end": 549.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00138",
+      "start": 549.125,
+      "end": 554.958,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        550.4
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00139",
+      "start": 554.958,
+      "end": 557.167,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales!",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00140",
+      "start": 557.167,
+      "end": 558.583,
+      "text": "Scales!",
+      "cue_ids": [
+        "c00023"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        557.5
+      ],
+      "keywords": [
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00141",
+      "start": 558.583,
+      "end": 559.667,
+      "text": "Scales!",
+      "cue_ids": [
+        "c00023"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        558.9
+      ],
+      "keywords": [
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "You are closer than you know.",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00142",
+      "start": 559.667,
+      "end": 561.208,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00143",
+      "start": 561.208,
+      "end": 567.375,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        562.6,
+        564.0,
+        564.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00144",
+      "start": 567.375,
+      "end": 568.75,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00145",
+      "start": 568.75,
+      "end": 572.958,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00146",
+      "start": 572.958,
+      "end": 585.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f015"
+      ],
+      "onsets": [
+        577.0,
+        578.5
+      ],
+      "keywords": [],
+      "characters": [
+        "woman"
+      ],
+      "location": "dark rocky terrain",
+      "event_summary": "A woman with red hair is on her hands and knees on a dark, rocky surface, looking up.",
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f015",
+          "scene_id": "s00146",
+          "time": 573.521,
+          "description": "A woman with red hair is on her hands and knees on a dark, rocky surface, looking up.",
+          "characters": [
+            "woman"
+          ],
+          "location": "dark rocky terrain",
+          "events": [
+            "woman is on her hands and knees",
+            "she is looking up"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00147",
+      "start": 585.708,
+      "end": 587.167,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        585.8
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00148",
+      "start": 587.167,
+      "end": 588.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        588.1
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00149",
+      "start": 588.125,
+      "end": 589.167,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00150",
+      "start": 589.167,
+      "end": 590.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00151",
+      "start": 590.708,
+      "end": 593.667,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00152",
+      "start": 593.667,
+      "end": 595.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00153",
+      "start": 595.333,
+      "end": 598.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        595.8
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00154",
+      "start": 598.083,
+      "end": 598.958,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00155",
+      "start": 598.958,
+      "end": 603.875,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00156",
+      "start": 603.875,
+      "end": 606.333,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00157",
+      "start": 606.333,
+      "end": 609.167,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00158",
+      "start": 609.167,
+      "end": 610.417,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00159",
+      "start": 610.417,
+      "end": 611.875,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f016"
+      ],
+      "onsets": [],
+      "keywords": [],
+      "characters": [
+        "dragon"
+      ],
+      "location": "dark, blurry environment",
+      "event_summary": "Close-up of a dark, textured dragon's head with glowing red eye.",
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f016",
+          "scene_id": "s00159",
+          "time": 610.522,
+          "description": "Close-up of a dark, textured dragon's head with glowing red eye.",
+          "characters": [
+            "dragon"
+          ],
+          "location": "dark, blurry environment",
+          "events": [
+            "dragon's head is shown in profile"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00160",
+      "start": 611.875,
+      "end": 613.792,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        612.2
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00161",
+      "start": 613.792,
+      "end": 616.75,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00162",
+      "start": 616.75,
+      "end": 619.833,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        617.4
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales?",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00163",
+      "start": 619.833,
+      "end": 621.75,
+      "text": "Scales?",
+      "cue_ids": [
+        "c00024"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        621.5
+      ],
+      "keywords": [
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "Scales...",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00164",
+      "start": 621.75,
+      "end": 641.0,
+      "text": "Scales? Scales...",
+      "cue_ids": [
+        "c00024",
+        "c00025"
+      ],
+      "frame_ids": [],
+      "onsets": [
+        622.2,
+        622.9,
+        623.6,
+        625.2
+      ],
+      "keywords": [
+        "scales"
+      ],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales!",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00165",
+      "start": 641.0,
+      "end": 647.458,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        641.1
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00166",
+      "start": 647.458,
+      "end": 654.958,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f017"
+      ],
+      "onsets": [],
+      "keywords": [],
+      "characters": [
+        "person"
+      ],
+      "location": "dark, rocky environment",
+      "event_summary": "A person stands in a dark, rocky environment next to a large, textured, and partially illuminated object.",
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f017",
+          "scene_id": "s00166",
+          "time": 647.523,
+          "description": "A person stands in a dark, rocky environment next to a large, textured, and partially illuminated object.",
+          "characters": [
+            "person"
+          ],
+          "location": "dark, rocky environment",
+          "events": [
+            "person stands next to a large, textured object"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00167",
+      "start": 654.958,
+      "end": 659.375,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00168",
+      "start": 659.375,
+      "end": 661.125,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00169",
+      "start": 661.125,
+      "end": 662.542,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00170",
+      "start": 662.542,
+      "end": 666.208,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00171",
+      "start": 666.208,
+      "end": 667.667,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00172",
+      "start": 667.667,
+      "end": 671.208,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00173",
+      "start": 671.208,
+      "end": 673.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        671.9,
+        672.6
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00174",
+      "start": 673.708,
+      "end": 676.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        673.9
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00175",
+      "start": 676.083,
+      "end": 684.417,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        676.4
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00176",
+      "start": 684.417,
+      "end": 687.958,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f018"
+      ],
+      "onsets": [],
+      "keywords": [],
+      "characters": [
+        "a distant figure"
+      ],
+      "location": "a desolate, hazy landscape with a large tree and a hill",
+      "event_summary": "A vast, desolate landscape with a massive, ancient tree and a distant figure standing on a hill. The scene is illuminated by a warm, hazy light.",
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f018",
+          "scene_id": "s00176",
+          "time": 684.525,
+          "description": "A vast, desolate landscape with a massive, ancient tree and a distant figure standing on a hill. The scene is illuminated by a warm, hazy light.",
+          "characters": [
+            "a distant figure"
+          ],
+          "location": "a desolate, hazy landscape with a large tree and a hill",
+          "events": [
+            "a figure stands on a hill in a vast, hazy landscape"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00177",
+      "start": 687.958,
+      "end": 700.292,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00178",
+      "start": 700.292,
+      "end": 710.042,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        702.2,
+        704.2
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00179",
+      "start": 710.042,
+      "end": 710.708,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [],
+      "onsets": [
+        710.7
+      ],
+      "keywords": [],
+      "characters": [],
+      "location": null,
+      "event_summary": null,
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "measured_only"
+    },
+    {
+      "id": "s00180",
+      "start": 710.708,
+      "end": 744.083,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f019"
+      ],
+      "onsets": [
+        722.2,
+        722.8,
+        728.8,
+        732.2,
+        737.2,
+        740.5
+      ],
+      "keywords": [],
+      "characters": [
+        "person"
+      ],
+      "location": "a rocky path in a mountainous landscape",
+      "event_summary": "A lone figure walks away from the camera on a rocky path, with mountains in the distance and white flowers in the foreground.",
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f019",
+          "scene_id": "s00180",
+          "time": 721.526,
+          "description": "A lone figure walks away from the camera on a rocky path, with mountains in the distance and white flowers in the foreground.",
+          "characters": [
+            "person"
+          ],
+          "location": "a rocky path in a mountainous landscape",
+          "events": [
+            "a person walks away from the camera"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    },
+    {
+      "id": "s00181",
+      "start": 744.083,
+      "end": 888.032,
+      "text": "",
+      "cue_ids": [],
+      "frame_ids": [
+        "f020",
+        "f021",
+        "f022",
+        "f023"
+      ],
+      "onsets": [
+        744.5,
+        747.2,
+        747.6,
+        748.0,
+        748.4,
+        748.8,
+        754.3,
+        758.9,
+        760.9,
+        767.2,
+        773.6,
+        780.5,
+        782.2,
+        788.0,
+        788.8,
+        803.5,
+        806.8,
+        807.3,
+        809.5,
+        810.4,
+        810.8,
+        840.6,
+        847.1,
+        856.9,
+        866.7
+      ],
+      "keywords": [],
+      "characters": [
+        "David Revoy",
+        "quill pen",
+        "parchment",
+        "list of names",
+        "unknown"
+      ],
+      "location": "unknown; wooden desk; a dark, textured surface; a wooden wall with text",
+      "event_summary": "Black screen with white text displaying 'ART DIRECTION' and 'DAVID REVOY' on a black background. A wooden desk with a quill pen, a parchment with writing, and a list of names on the right side. A knife is visible on the right edge. A dark, textured surface with a dense block of text, a wooden box with a small figurine, and a blue-green object on the left. A close-up of a wooden wall with a list of names and text in a foreign language. A green plant is visible on the left, and a yellow object is on the right.",
+      "context_before": "Scales...",
+      "context_after": "",
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "visual_observations": [
+        {
+          "frame_id": "f020",
+          "scene_id": "s00181",
+          "time": 758.527,
+          "description": "Black screen with white text displaying 'ART DIRECTION' and 'DAVID REVOY' on a black background.",
+          "characters": [
+            "David Revoy"
+          ],
+          "location": "unknown",
+          "events": [
+            "Text appears on a black screen"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        },
+        {
+          "frame_id": "f021",
+          "scene_id": "s00181",
+          "time": 795.529,
+          "description": "A wooden desk with a quill pen, a parchment with writing, and a list of names on the right side. A knife is visible on the right edge.",
+          "characters": [
+            "quill pen",
+            "parchment",
+            "list of names"
+          ],
+          "location": "wooden desk",
+          "events": [
+            "a quill pen and parchment are on a desk"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        },
+        {
+          "frame_id": "f022",
+          "scene_id": "s00181",
+          "time": 832.53,
+          "description": "A dark, textured surface with a dense block of text, a wooden box with a small figurine, and a blue-green object on the left.",
+          "characters": [
+            "unknown"
+          ],
+          "location": "a dark, textured surface",
+          "events": [
+            "a block of text is displayed on the surface"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        },
+        {
+          "frame_id": "f023",
+          "scene_id": "s00181",
+          "time": 869.531,
+          "description": "A close-up of a wooden wall with a list of names and text in a foreign language. A green plant is visible on the left, and a yellow object is on the right.",
+          "characters": [
+            "unknown"
+          ],
+          "location": "a wooden wall with text",
+          "events": [
+            "a list of names and text is displayed on the wall"
+          ],
+          "confidence": 0.5,
+          "method": "local_model/qwen3-vl-2b-instruct",
+          "human_verified": false
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "f000",
+      "at": 18.501,
+      "file": "frame-000.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        164.8,
+        169.9,
+        173.8
+      ],
+      "luminance": 169.1,
+      "visual_description": "A snowy mountain landscape with a large, jagged peak. The text 'THE NETHERLANDS FILM FUND' is overlaid on the image.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f001",
+      "at": 55.502,
+      "file": "frame-001.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        101.0,
+        103.0,
+        104.9
+      ],
+      "luminance": 102.7,
+      "visual_description": "Two figures in dark armor are in a snowy, foggy environment. One figure is in the foreground, and another is partially visible behind them.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f002",
+      "at": 92.503,
+      "file": "frame-002.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        127.7,
+        127.5,
+        129.3
+      ],
+      "luminance": 127.7,
+      "visual_description": "A lone figure stands in a snowy landscape, with a large, stylized logo for 'SINTTEL' visible in the center of the frame.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f003",
+      "at": 129.505,
+      "file": "frame-003.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        41.3,
+        19.5,
+        16.9
+      ],
+      "luminance": 23.9,
+      "visual_description": "Two figures sit in a dimly lit, circular tent with a fire at the center. One figure is holding a blade, and the other is facing them.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f004",
+      "at": 166.506,
+      "file": "frame-004.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        81.0,
+        70.3,
+        59.7
+      ],
+      "luminance": 71.8,
+      "visual_description": "A woman with red hair stands in a dimly lit, weathered outdoor environment, holding a large, dark object with her right hand.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f005",
+      "at": 203.507,
+      "file": "frame-005.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        103.9,
+        80.4,
+        66.6
+      ],
+      "luminance": 84.4,
+      "visual_description": "A close-up of a young woman with red hair, looking directly at the camera.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f006",
+      "at": 240.509,
+      "file": "frame-006.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        118.2,
+        85.7,
+        54.4
+      ],
+      "luminance": 90.3,
+      "visual_description": "A woman lies in a dimly lit, cluttered interior, viewed from behind a large, textured object.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f007",
+      "at": 277.51,
+      "file": "frame-007.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        119.1,
+        95.7,
+        68.6
+      ],
+      "luminance": 98.7,
+      "visual_description": "A woman with red hair is shown in a close-up, sitting outdoors on a wooden bench. In the background, a bucket, a cloth, and a wooden barrel are visible on the ground.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f008",
+      "at": 314.511,
+      "file": "frame-008.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        221.0,
+        177.0,
+        132.2
+      ],
+      "luminance": 183.1,
+      "visual_description": "A large, winged creature with a long horn is in the foreground, while a smaller, flying creature is visible in the upper left.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f009",
+      "at": 351.513,
+      "file": "frame-009.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        36.6,
+        27.7,
+        31.3
+      ],
+      "luminance": 29.9,
+      "visual_description": "A person with red hair wearing a brown coat stands in a dimly lit, indoor setting.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f010",
+      "at": 388.514,
+      "file": "frame-010.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        81.9,
+        56.0,
+        40.8
+      ],
+      "luminance": 60.4,
+      "visual_description": "A character in a rocky, outdoor environment is interacting with a large, dark creature on the ground.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f011",
+      "at": 425.515,
+      "file": "frame-011.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        179.4,
+        184.5,
+        189.8
+      ],
+      "luminance": 183.8,
+      "visual_description": "A lone figure stands in a snowy landscape, raising one arm as if reaching for something. A large, icy structure is visible in the background.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f012",
+      "at": 462.517,
+      "file": "frame-012.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        36.5,
+        21.5,
+        23.4
+      ],
+      "luminance": 24.8,
+      "visual_description": "A young woman with pink hair looks upward with a concerned expression in a dimly lit interior.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f013",
+      "at": 499.518,
+      "file": "frame-013.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        16.3,
+        22.8,
+        25.1
+      ],
+      "luminance": 21.6,
+      "visual_description": "A character with red hair observes a glowing, serpentine creature in a dark, cavernous environment with crystalline formations.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f014",
+      "at": 536.519,
+      "file": "frame-014.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        41.2,
+        49.3,
+        52.6
+      ],
+      "luminance": 47.8,
+      "visual_description": "A close-up of a small, dark, textured creature resting on a rough, gray surface. A blurred object is in the foreground.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f015",
+      "at": 573.521,
+      "file": "frame-015.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        23.7,
+        31.9,
+        33.7
+      ],
+      "luminance": 30.3,
+      "visual_description": "A woman with red hair is on her hands and knees on a dark, rocky surface, looking up.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f016",
+      "at": 610.522,
+      "file": "frame-016.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        21.5,
+        28.0,
+        30.3
+      ],
+      "luminance": 26.8,
+      "visual_description": "Close-up of a dark, textured dragon's head with glowing red eye.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f017",
+      "at": 647.523,
+      "file": "frame-017.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        19.7,
+        27.8,
+        32.4
+      ],
+      "luminance": 26.4,
+      "visual_description": "A person stands in a dark, rocky environment next to a large, textured, and partially illuminated object.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f018",
+      "at": 684.525,
+      "file": "frame-018.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        143.1,
+        118.2,
+        108.2
+      ],
+      "luminance": 122.8,
+      "visual_description": "A vast, desolate landscape with a massive, ancient tree and a distant figure standing on a hill. The scene is illuminated by a warm, hazy light.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f019",
+      "at": 721.526,
+      "file": "frame-019.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        165.7,
+        142.9,
+        122.8
+      ],
+      "luminance": 146.3,
+      "visual_description": "A lone figure walks away from the camera on a rocky path, with mountains in the distance and white flowers in the foreground.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f020",
+      "at": 758.527,
+      "file": "frame-020.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        3.3,
+        3.3,
+        3.3
+      ],
+      "luminance": 3.3,
+      "visual_description": "Black screen with white text displaying 'ART DIRECTION' and 'DAVID REVOY' on a black background.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f021",
+      "at": 795.529,
+      "file": "frame-021.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        85.0,
+        62.2,
+        45.8
+      ],
+      "luminance": 65.9,
+      "visual_description": "A wooden desk with a quill pen, a parchment with writing, and a list of names on the right side. A knife is visible on the right edge.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f022",
+      "at": 832.53,
+      "file": "frame-022.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        87.1,
+        73.6,
+        64.1
+      ],
+      "luminance": 75.8,
+      "visual_description": "A dark, textured surface with a dense block of text, a wooden box with a small figurine, and a blue-green object on the left.",
+      "description_status": "model_observation_unreviewed"
+    },
+    {
+      "id": "f023",
+      "at": 869.531,
+      "file": "frame-023.jpg",
+      "width": 384,
+      "height": 164,
+      "rgb_mean": [
+        74.3,
+        59.5,
+        51.8
+      ],
+      "luminance": 62.1,
+      "visual_description": "A close-up of a wooden wall with a list of names and text in a foreign language. A green plant is visible on the left, and a yellow object is on the right.",
+      "description_status": "model_observation_unreviewed"
+    }
+  ],
+  "cues": [
+    {
+      "id": "c00000",
+      "start": 107.25,
+      "end": 109.22,
+      "text": "This blade has a dark past.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00001",
+      "start": 111.8,
+      "end": 115.8,
+      "text": "It has shed much innocent blood.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00002",
+      "start": 118.0,
+      "end": 121.45,
+      "text": "You're a fool for traveling alone,\nso completely unprepared.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00003",
+      "start": 121.75,
+      "end": 124.8,
+      "text": "You're lucky your blood's still flowing.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00004",
+      "start": 125.25,
+      "end": 126.3,
+      "text": "Thank you.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00005",
+      "start": 127.5,
+      "end": 129.0,
+      "text": "So...",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00006",
+      "start": 129.4,
+      "end": 133.8,
+      "text": "What brings you to\nthe land of the gatekeepers?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00007",
+      "start": 135.0,
+      "end": 137.5,
+      "text": "I'm searching for someone.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00008",
+      "start": 138.0,
+      "end": 142.2,
+      "text": "Someone very dear?\nA kindred spirit?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00009",
+      "start": 143.4,
+      "end": 145.0,
+      "text": "A dragon.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00010",
+      "start": 148.85,
+      "end": 151.75,
+      "text": "A dangerous quest for a lone hunter.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00011",
+      "start": 152.95,
+      "end": 155.87,
+      "text": "I've been alone for\nas long as I can remember.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00012",
+      "start": 207.25,
+      "end": 210.5,
+      "text": "We're almost done. Shhh...",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00013",
+      "start": 210.75,
+      "end": 213.5,
+      "text": "Hey, sit still.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00014",
+      "start": 228.25,
+      "end": 232.25,
+      "text": "Good night, Scales.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00015",
+      "start": 250.35,
+      "end": 253.85,
+      "text": "Get him, Scales! Come on!",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00016",
+      "start": 265.25,
+      "end": 268.25,
+      "text": "Scales?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00017",
+      "start": 304.0,
+      "end": 307.5,
+      "text": "Yeah! Come on!",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00018",
+      "start": 338.75,
+      "end": 342.0,
+      "text": "Scales!",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00019",
+      "start": 445.85,
+      "end": 447.5,
+      "text": "I have failed.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00020",
+      "start": 452.8,
+      "end": 456.5,
+      "text": "You've only failed to see...",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00021",
+      "start": 457.8,
+      "end": 460.5,
+      "text": "These are dragon lands, Sintel.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00022",
+      "start": 460.85,
+      "end": 464.0,
+      "text": "You are closer than you know.",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00023",
+      "start": 557.6,
+      "end": 559.5,
+      "text": "Scales!",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00024",
+      "start": 621.6,
+      "end": 624.0,
+      "text": "Scales?",
+      "words": [],
+      "accent": false
+    },
+    {
+      "id": "c00025",
+      "start": 626.2,
+      "end": 629.8,
+      "text": "Scales...",
+      "words": [],
+      "accent": false
+    }
+  ],
+  "onsets": [
+    1.1,
+    7.5,
+    25.6,
+    35.2,
+    44.9,
+    46.9,
+    47.6,
+    49.1,
+    49.6,
+    58.3,
+    62.3,
+    69.5,
+    73.0,
+    74.7,
+    90.8,
+    101.2,
+    106.9,
+    107.4,
+    108.3,
+    108.7,
+    111.5,
+    111.8,
+    112.4,
+    112.7,
+    117.7,
+    118.0,
+    121.4,
+    122.1,
+    125.1,
+    127.5,
+    128.5,
+    129.2,
+    129.5,
+    130.8,
+    133.2,
+    135.0,
+    135.3,
+    135.8,
+    137.7,
+    138.1,
+    138.4,
+    139.8,
+    143.2,
+    143.5,
+    145.8,
+    146.5,
+    149.0,
+    150.0,
+    153.3,
+    153.8,
+    154.1,
+    159.5,
+    160.0,
+    160.6,
+    162.8,
+    163.4,
+    170.6,
+    173.5,
+    175.0,
+    177.8,
+    178.3,
+    179.0,
+    179.3,
+    180.3,
+    181.4,
+    182.2,
+    182.7,
+    183.4,
+    183.7,
+    188.5,
+    192.3,
+    199.3,
+    205.1,
+    206.4,
+    209.7,
+    210.5,
+    211.1,
+    211.4,
+    215.2,
+    217.2,
+    217.9,
+    220.5,
+    221.9,
+    222.8,
+    250.1,
+    250.6,
+    252.8,
+    256.7,
+    257.5,
+    258.5,
+    259.2,
+    259.7,
+    265.0,
+    267.2,
+    268.8,
+    269.2,
+    270.1,
+    270.4,
+    271.8,
+    273.2,
+    273.5,
+    274.4,
+    275.0,
+    278.3,
+    279.9,
+    283.5,
+    285.8,
+    287.6,
+    295.3,
+    308.3,
+    314.4,
+    319.7,
+    323.6,
+    324.8,
+    333.9,
+    349.4,
+    350.7,
+    351.1,
+    351.5,
+    353.4,
+    358.8,
+    359.7,
+    366.0,
+    367.8,
+    369.6,
+    370.5,
+    388.4,
+    396.5,
+    400.1,
+    403.7,
+    407.3,
+    410.9,
+    414.5,
+    418.1,
+    423.5,
+    425.4,
+    434.7,
+    445.7,
+    446.1,
+    448.4,
+    452.6,
+    453.2,
+    453.7,
+    456.3,
+    457.5,
+    458.0,
+    460.4,
+    476.7,
+    481.2,
+    492.4,
+    499.2,
+    500.8,
+    501.3,
+    502.3,
+    502.6,
+    503.6,
+    504.9,
+    506.7,
+    509.9,
+    510.6,
+    514.5,
+    518.5,
+    520.9,
+    521.4,
+    523.8,
+    524.6,
+    525.4,
+    527.0,
+    534.7,
+    538.3,
+    538.8,
+    539.1,
+    541.1,
+    550.4,
+    557.5,
+    558.9,
+    562.6,
+    564.0,
+    564.7,
+    577.0,
+    578.5,
+    585.8,
+    588.1,
+    595.8,
+    612.2,
+    617.4,
+    621.5,
+    622.2,
+    622.9,
+    623.6,
+    625.2,
+    641.1,
+    671.9,
+    672.6,
+    673.9,
+    676.4,
+    702.2,
+    704.2,
+    710.7,
+    722.2,
+    722.8,
+    728.8,
+    732.2,
+    737.2,
+    740.5,
+    744.5,
+    747.2,
+    747.6,
+    748.0,
+    748.4,
+    748.8,
+    754.3,
+    758.9,
+    760.9,
+    767.2,
+    773.6,
+    780.5,
+    782.2,
+    788.0,
+    788.8,
+    803.5,
+    806.8,
+    807.3,
+    809.5,
+    810.4,
+    810.8,
+    840.6,
+    847.1,
+    856.9,
+    866.7
+  ],
+  "warnings": [],
+  "cache_hit": false,
+  "semantic_annotations": null,
+  "speaker_diarization": "not_available",
+  "transcript_provenance": {
+    "source": "file",
+    "provider": "local",
+    "model": null,
+    "language": "en",
+    "timing": "source",
+    "asset_id": "sintel",
+    "file_hash": "bdbc6fc2f38866435adf4c18eda9668c91d7502e96209e22e326e5c89d77d996"
+  },
+  "visual_annotations": {
+    "model": "qwen3-vl-2b-instruct",
+    "executor": "local_model",
+    "observed_frames": 24,
+    "observed_scenes": 21,
+    "total_scenes": 182,
+    "cache_file": "vision-e1ffcf58f372e16ea66a4363e9851d2543baa5b9597ed7098f51c2b28e948e4d.json",
+    "human_verified": false,
+    "image_binding": "one frame per request",
+    "sampling_limitation": "Unobserved scenes and events between frames remain unknown."
+  }
+}
