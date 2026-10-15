@@ -19,6 +19,7 @@ import {
   Toggle,
 } from "./StudioTools";
 import { LanguageVoice } from "./LanguageVoice";
+import { PronunciationControls } from "./PronunciationControls";
 import { ContentLanguageProfile, effectiveContentLanguages } from "./ContentLanguages";
 import { NicheResearchPanel } from "./NicheResearchPanel";
 import { SubtitleGallery } from "./SubtitleGallery";
@@ -968,11 +969,12 @@ export function ChannelWorkspace({
               <section className="channel-card">
                 <h3>Язык, голос и визуальный стиль</h3>
                 <ContentLanguageProfile value={channel} onChange={patch}/>
+                <PronunciationControls label="Словарь произношения канала" value={channel.pronunciation} onChange={pronunciation=>patch({pronunciation})}/>
                 <p className="microcopy">Это языки канала по умолчанию. Явные языки в настройках Story имеют приоритет; готовые переводы редактируются в Story. Выбор языка голоса ниже закрепляет его для текущего формата.</p>
                 <LanguageVoice
                   key={channel.id}
                   languageLabel="Язык голоса формата"
-                  config={{ ...story, language: effectiveContentLanguages({language:channel.language,language_profile:{...channel.language_profile,...Object.fromEntries(Object.entries(story.language_profile || {}).filter(([,v])=>v!=null))}}).voice_locale }}
+                  config={{ ...story, channel_id:channel.id, pronunciation_inherited:story.pronunciation==null&&Boolean(channel.pronunciation?.entries?.length), preview_pronunciation:story.pronunciation??channel.pronunciation, language: effectiveContentLanguages({language:channel.language,language_profile:{...channel.language_profile,...Object.fromEntries(Object.entries(story.language_profile || {}).filter(([,v])=>v!=null))}}).voice_locale }}
                   onChange={({language,...p}) => storyChange({...p,...(language ? {language_profile:{...story.language_profile,voice_locale:language}} : {})})}
                 />
                 <Field label="Фиксированный визуальный стиль">

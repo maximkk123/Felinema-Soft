@@ -13,6 +13,7 @@ from fastapi import APIRouter,Body,HTTPException
 from pydantic import BaseModel,ConfigDict,Field
 
 from .models import ProjectConfig
+from .voice_samples import VoiceSample, VoiceSampleApproval
 from .providers import PROVIDERS,ProviderError,connections,get_key,model_catalog,redact
 
 
@@ -252,6 +253,24 @@ def create_router(directory:Path,store):
         from .paths import contained_file
         if not re.fullmatch(r'[a-f0-9]{64}\.wav',filename):raise HTTPException(404,'Образец не найден.')
         return FileResponse(contained_file(Path(directory)/'voice-previews',filename),media_type='audio/wav',filename=filename)
+
+    @router.post('/voices/samples/quote')
+    def voice_sample_quote(payload:VoiceSample):
+        from .voice_samples import quote_sample
+        return quote_sample(directory,payload)
+
+    @router.post('/voices/samples/run')
+    def voice_sample_run(payload:VoiceSampleApproval):
+        from .voice_samples import execute_sample
+        return execute_sample(directory,payload)
+
+    @router.get('/voices/samples/{filename}')
+    def voice_sample_audio(filename:str):
+        import re
+        from fastapi.responses import FileResponse
+        from .paths import contained_file
+        if not re.fullmatch(r'[a-f0-9]{64}\.wav',filename):raise HTTPException(404,'Образец не найден.')
+        return FileResponse(contained_file(Path(directory)/'voice-samples',filename),media_type='audio/wav',filename=filename)
 
     @router.post('/local-llm/test')
     def local_model(payload:dict=Body(...)):

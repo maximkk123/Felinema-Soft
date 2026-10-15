@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { api, post } from "./api";
 import type { Config } from "./api";
 import { Field, Select } from "./StudioTools";
+import { PronunciationControls } from "./PronunciationControls";
+import { VoiceSampleControls } from "./VoiceSampleControls";
+import { VoicePreferences } from "./VoicePreferences";
 
 const PREFERENCES_KEY = "felinema.video-language-preferences.v1";
 const PREFERENCES_EVENT = "felinema:video-language-preferences";
@@ -42,7 +45,7 @@ export function LanguageVoice({
   const selectionRequest = useRef(0);
   const selectionController = useRef<AbortController | null>(null);
   const sampleRequest = useRef(0);
-  const identity = `${c.language || "ru"}|${c.tts_provider || "local"}|${c.voice || ""}`;
+  const identity = JSON.stringify([c.language || "ru",c.tts_provider || "local",c.voice || "",c.tts_model,c.pronunciation]);
   const currentIdentity = useRef(identity);
   currentIdentity.current = identity;
   const persistPreferences = (change: (value: LanguagePreferences) => LanguagePreferences) => {
@@ -284,7 +287,7 @@ export function LanguageVoice({
             : "Поддержка и цена зависят от выбранного исполнителя. Проверка совместимости выполняется до генерации."}
         </small>
       )}
-      {c.tts_provider === "local" && (
+      {c.tts_provider === "local" && !c.pronunciation?.entries?.length && !c.pronunciation_inherited && (
         <>
           <Field label="Текст образца голоса">
             <input
@@ -335,6 +338,9 @@ export function LanguageVoice({
           )}
         </>
       )}
+      <VoicePreferences config={c} onChange={onChange}/>
+      <PronunciationControls value={c.pronunciation} inherited={Boolean(c.channel_id)} onChange={pronunciation=>onChange({pronunciation,paid_generation_approved:false})}/>
+      {(c.tts_provider !== "local" || c.pronunciation?.entries?.length || c.pronunciation_inherited) && <VoiceSampleControls config={c}/>}
       {error && <p className="microcopy">Каталог: {error}</p>}
     </>
   );

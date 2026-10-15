@@ -1,0 +1,145 @@
+{
+  "scope": "real local eSpeak and technical procedural visuals; no neural quality claim",
+  "files": [
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/block-voice-001.wav",
+      "bytes": 409160,
+      "sha256": "2ff1a20fa4c1e10849a89f2d3ef40cde0d34a34d088bab1822c6a33340668915"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/captions.srt",
+      "bytes": 226,
+      "sha256": "297faf1b321ca9a7498937a0891b09ffc91803fa909f0d9c25b2c64daafd32ef"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/hook-prefix/captions.srt",
+      "bytes": 38,
+      "sha256": "ff3cde46b58a9c542340db75c9214dc1995bb0a9c11437107f3747dc63678a48"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/hook-prefix/prefix.mp4",
+      "bytes": 25109,
+      "sha256": "5a5bfb84ee11b2e841553df278951c76bbba80ec1cb882bf55c03fe62c1188de"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/hook-prefix/prefix.wav",
+      "bytes": 288044,
+      "sha256": "72516e8e2b952d5f9373764cbb8c3caa0c64f10485e236b48b4b94e99a114038"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/narration-with-hook.wav",
+      "bytes": 899858,
+      "sha256": "7901bf94fce68d62f8fe777ac8c177cffca7ee1b125790d1c27450969e41903f"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/narration.wav",
+      "bytes": 611858,
+      "sha256": "2285c0b9af7dff36935643dae13063ec5ec81ac2dea78d4afe3dd3509192516c"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/output.mp4",
+      "bytes": 369624,
+      "sha256": "5a0d1ad6fa84c1145b9435ab332de21a0c3b73ae4248949b589048a598b9fe30"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/scene-001.mp4",
+      "bytes": 115872,
+      "sha256": "747541a52b7625977b710c9cb03247f0d79d54f65aa8eb280b8a3101d80b77ca"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/scene-001.srt",
+      "bytes": 124,
+      "sha256": "b4fe8693b556caa6cdcf2593a23954c10a896c21286c9deb6ea8a8bd0bf9ebd2"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/scene-002.mp4",
+      "bytes": 74451,
+      "sha256": "ee3d8246e2ba92435dbb1bad502e48170b905b8c9b03c9da037da8bfefe1764f"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/scene-002.srt",
+      "bytes": 123,
+      "sha256": "a9c75a4f82d0c2d001a4bbc05de3333c94184c51195db5368af03d02a46373e3"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/subtitle-scenes/scene-001/captions.srt",
+      "bytes": 124,
+      "sha256": "b4fe8693b556caa6cdcf2593a23954c10a896c21286c9deb6ea8a8bd0bf9ebd2"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/first/subtitle-scenes/scene-002/captions.srt",
+      "bytes": 123,
+      "sha256": "a9c75a4f82d0c2d001a4bbc05de3333c94184c51195db5368af03d02a46373e3"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/block-voice-001.wav",
+      "bytes": 386048,
+      "sha256": "fd62c4ad19a99ecbc57c67868e7e358199ec3d66cddca1486f1daee105466b7f"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/captions.srt",
+      "bytes": 226,
+      "sha256": "77c98d7b710659005bb559bed914386caab385d43adf5bf90c451375be2720da"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/hook-prefix/captions.srt",
+      "bytes": 38,
+      "sha256": "ff3cde46b58a9c542340db75c9214dc1995bb0a9c11437107f3747dc63678a48"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/hook-prefix/prefix.mp4",
+      "bytes": 25109,
+      "sha256": "5a5bfb84ee11b2e841553df278951c76bbba80ec1cb882bf55c03fe62c1188de"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/hook-prefix/prefix.wav",
+      "bytes": 288044,
+      "sha256": "1a87f1f7db46acfd2dcf6ba3c57e204be463151f038cb9ce994899a1ae2a6d81"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/narration-with-hook.wav",
+      "bytes": 876746,
+      "sha256": "d67419e1f22f07cdc7e963e2d8fa08b3ad74efde1769b6359f1f3131b047c2ad"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/narration.wav",
+      "bytes": 588746,
+      "sha256": "c3f48aba1acfcb530bc96e50cfa50eccb0e50d0996559f94ef864bbb63bba72e"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/output.mp4",
+      "bytes": 357258,
+      "sha256": "f71d6dcf5c4c7adc9a9b25bac5b8f51a6992ede2ec1768f34875b97f3cb78ab2"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/scene-001.mp4",
+      "bytes": 112575,
+      "sha256": "a0ea9e621adf59d628c2998d00ecf6cf354ad5d055149293359cad23d60bf8b7"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/scene-001.srt",
+      "bytes": 187,
+      "sha256": "8e92a9d594dd1387a4a51bc916633639e0b56f2c9428e3a7e1b516b38aac10cf"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/scene-002.mp4",
+      "bytes": 72049,
+      "sha256": "6065335cb7929df64e7706ad7fa85a57cd689cb88f20489cc7309ccc3c0f7c00"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/scene-002.srt",
+      "bytes": 62,
+      "sha256": "8fc4f0b6a22d375eb60b154629570732fe2dddca0075e910f627e1c5debf957b"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/subtitle-scenes/scene-001/captions.srt",
+      "bytes": 187,
+      "sha256": "8e92a9d594dd1387a4a51bc916633639e0b56f2c9428e3a7e1b516b38aac10cf"
+    },
+    {
+      "path": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/second/subtitle-scenes/scene-002/captions.srt",
+      "bytes": 62,
+      "sha256": "8fc4f0b6a22d375eb60b154629570732fe2dddca0075e910f627e1c5debf957b"
+    }
+  ]
+}

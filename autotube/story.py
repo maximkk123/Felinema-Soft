@@ -290,7 +290,13 @@ def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
             if known_inputs is not None:
                 def no_translation_request(*_args,**_kwargs):
                     raise ValueError("Предоставленный перевод не должен запускать генерацию.")
-                localize_narration(config,known_inputs,cache_stage=no_translation_request,client=None)
+                known_speech,_=localize_narration(config,known_inputs,cache_stage=no_translation_request,client=None)
+                from studio.pronunciation import voice_pronunciation
+                from studio.language_profiles import resolve_languages
+                pronunciation_config=config.model_copy(update={"language":resolve_languages(config.language_profile,config.language)["voice_locale"]})
+                for item in known_speech:
+                    check=voice_pronunciation(pronunciation_config,item["text"])
+                    warnings.extend(check["warnings"])
         except ValueError as exc:
             errors.append(str(exc))
     warnings.extend(estimate["warnings"])
@@ -542,7 +548,9 @@ def _artifact_lock(path: Path, ctx):
 def _voice(text: str, config: StoryConfig, directory: Path, ctx, client=None, *, request_revision=None) -> dict:
     directory.mkdir(parents=True, exist_ok=True)
     with _artifact_lock(directory/".voice.lock", ctx):
-        return _voice_unlocked(text, config, directory, ctx, client, request_revision=request_revision)
+        from studio.pronunciation import voice_pronunciation
+        result = _voice_unlocked(text, config, directory, ctx, client, request_revision=request_revision)
+        return {**result, "pronunciation": voice_pronunciation(config, text)}
 
 
 def _voice_unlocked(text: str, config: StoryConfig, directory: Path, ctx, client=None, *, request_revision=None) -> dict:
@@ -551,12 +559,19 @@ def _voice_unlocked(text: str, config: StoryConfig, directory: Path, ctx, client
     existing = _cached(directory, ["voice.wav", "cues.json"])
     if existing:
         return {**existing, "cached": True, "path": directory / "voice.wav", "cues": _read_json(directory / "cues.json")}
-    phrases = _phrases(text, 70 if config.orientation == "portrait" else 86)
+    from studio.pronunciation import voice_pronunciation, pronunciation_identity, protect_phrase_terms
+    canonical = " ".join(text.split())
+    pronunciation = voice_pronunciation(config, canonical)
+    limit = 70 if config.orientation == "portrait" else 86
+    phrases = protect_phrase_terms(canonical, _phrases(canonical, limit), pronunciation) if pronunciation["effective_identity"] else _phrases(text, limit)
     cues, pcm_parts, offset = [], [], 0
     for index, phrase in enumerate(phrases):
         ctx.check_cancel()
         phrase_identity={"v":ENGINE_VERSION,"text":phrase,"voice":config.voice,"provider":config.tts_provider,
                             "model":config.tts_model,"speed":config.speech_speed,"language":config.language}
+        phrase_pronunciation = voice_pronunciation(config, phrase)
+        phrase_identity.update(pronunciation_identity(config, phrase))
+        synthesis_text = phrase_pronunciation["synthesis_text"]
         if request_revision:
             phrase_identity["request_revision"]=request_revision
         phrase_key = _hash(phrase_identity)
@@ -573,14 +588,14 @@ def _voice_unlocked(text: str, config: StoryConfig, directory: Path, ctx, client
                 _require_generation(config, "озвучка фрагмента " + phrase_key[:12], ctx)
                 synthesis = {}
                 if config.tts_provider == "local":
-                    _local_speech(phrase, raw, config, ctx)
+                    _local_speech(synthesis_text, raw, config, ctx)
                 else:
                     revision_args={"request_revision":request_revision} if request_revision else {}
-                    synthesis = client.synthesize_voice(phrase, config.voice, raw, provider=config.tts_provider, model=config.tts_model, language=config.language, scene_id=directory.name, **revision_args)
+                    synthesis = client.synthesize_voice(synthesis_text, config.voice, raw, provider=config.tts_provider, model=config.tts_model, language=config.language, scene_id=directory.name, **revision_args)
                 ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-i", str(raw), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(converted)], timeout=120)
                 # Persist each successful request before starting the next one.
                 # A later failure cannot charge these completed phrases again.
-                atomic_json(phrase_dir/"alignment.json", {"character_alignment":synthesis.get("character_alignment")})
+                atomic_json(phrase_dir/"alignment.json", {"character_alignment":synthesis.get("character_alignment"), "pronunciation":phrase_pronunciation})
                 _cache_manifest(phrase_dir, ["voice.wav", "alignment.json"], {"text_hash":_hash(phrase),"provider":config.tts_provider,"request_revision":request_revision})
             with wave.open(str(converted), "rb") as wav:
                 frames = wav.getnframes()
@@ -1112,6 +1127,10 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         originality=_cached_stage(config,ctx,"originality",{**text_identity,"episode":config.episode_id,"channel":config.channel_id,"title":config.title,"narration":narration},
             lambda:reserve_story_plot(ctx.data_dir,config.episode_id,config.channel_id,config.title,narration,ctx=ctx,config=config))
         atomic_json(output_dir/"originality.json",originality)
+    from studio.pronunciation import voice_pronunciation
+    # Validate every final translated segment before the first paid voice.
+    pronunciation_reports=[{"id":item["id"],**voice_pronunciation(voice_config,item["text"])} for item in speech_segments]
+    atomic_json(output_dir/"pronunciation.json",{"dictionary":config.pronunciation.model_dump() if config.pronunciation else None,"segments":pronunciation_reports})
     voices, audio_hits, image_hits, motion_hits = [], 0, 0, 0
     for index, scene in enumerate(scenes):
         _pause(ctx)
@@ -1125,12 +1144,14 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         for speech in scene["speech_segments"]:
             identity={"v": ENGINE_VERSION, "text": speech["text"], "voice": config.voice,
                       "tts": config.tts_provider, "tts_model":config.tts_model, "speed": config.speech_speed, "language": voice_config.language}
+            from studio.pronunciation import pronunciation_identity
+            identity.update(pronunciation_identity(voice_config, speech["text"]))
             if revision:identity["request_revision"]=revision
             key=_hash(identity)
             piece=_voice(speech["text"],voice_config,cache/"voice"/key,ctx,client,request_revision=revision)
             piece["cache_key"]=key
             speech.update(source_text=speech.get("source_text",speech["text"]), start=relative, end=relative+piece["duration"],
-                          voice={"source":str(piece["path"]),"sha256":_file_hash(piece["path"]),"cache_key":key,"measured_seconds":piece["duration"]})
+                          voice={"source":str(piece["path"]),"sha256":_file_hash(piece["path"]),"cache_key":key,"measured_seconds":piece["duration"],"pronunciation":piece["pronunciation"]})
             relative+=piece["duration"];pieces.append(piece)
         audio=pieces[0].copy()
         if len(pieces)>1:
@@ -1186,7 +1207,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             speech["start"]*=timing_scale;speech["end"]*=timing_scale
     _concat_wav([audio["path"] for audio in voices], output_dir / "narration.wav")
     total_duration = sum(audio["duration"] for audio in voices)
-    actual_estimate = estimate_story(config, data_dir=ctx.data_dir, actual_seconds=total_duration, actual_characters=len(narration), actual_scenes=len(scenes),
+    actual_estimate = estimate_story(config, data_dir=ctx.data_dir, actual_seconds=total_duration, actual_characters=sum(len(voice_pronunciation(voice_config,item["text"])["synthesis_text"]) for scene in scenes for item in scene["speech_segments"]), actual_scenes=len(scenes),
                                      actual_scene_durations=[audio["duration"] for audio in voices])
     atomic_json(output_dir / "story_budget.json", {**actual_estimate, "reserved_usd": 0 if not paid_client_active else None,
                 "confirmed_spent_usd": 0 if not paid_client_active else None, "note": "Zero paid API calls only when all selected stages are local/free. Otherwise see durable provider journals; estimate is not a bill."})
@@ -1216,8 +1237,9 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             hook_voice_config=voice_config.model_copy(deep=True)
             if config.hook.voice_provider=="local": hook_voice_config.tts_provider="local";hook_voice_config.voice=config.hook.voice_id or languages["voice_locale"]
             elif config.hook.voice_id: hook_voice_config.voice=config.hook.voice_id
-            hook_key=_hash({"hook_text":hook_manifest["selected"]["text"],"provider":hook_voice_config.tts_provider,"voice":hook_voice_config.voice,"model":hook_voice_config.tts_model,"speed":hook_voice_config.speech_speed,"language":hook_voice_config.language})
+            hook_key=_hash({"hook_text":hook_manifest["selected"]["text"],"provider":hook_voice_config.tts_provider,"voice":hook_voice_config.voice,"model":hook_voice_config.tts_model,"speed":hook_voice_config.speech_speed,"language":hook_voice_config.language,**pronunciation_identity(hook_voice_config,hook_manifest["selected"]["text"])})
             hook_voice=_voice(hook_manifest["selected"]["text"],hook_voice_config,cache/"hook-voice"/hook_key,ctx,client)
+            hook_manifest["pronunciation"] = hook_voice["pronunciation"]
             hook_available = round(config.hook.duration*config.fps)/config.fps if config.hook.duration_mode=="extend" else config.hook.duration
             if hook_voice["duration"]>hook_available+.5/48000:
                 raise ValueError(f"Голос хука длится {hook_voice['duration']:.3f} с, больше доступных {hook_available:g} с. Увеличьте длительность хука; текст не обрезается.")

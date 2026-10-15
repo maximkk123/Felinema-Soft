@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from .gemini import GeminiTextConfig
 from studio.language_profiles import LanguageProfile
+from studio.pronunciation import PronunciationDictionary
 
 ROLES = ('editor', 'researcher', 'writer', 'director', 'quality', 'publisher', 'analyst')
 WINDOWS_RESERVED = {'CON', 'PRN', 'AUX', 'NUL'} | {f'{x}{n}' for x in ('COM', 'LPT') for n in range(1,10)}
@@ -221,6 +222,7 @@ class Channel(ConfigModel):
     timezone: str = 'Europe/Minsk'
     language: str = Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
     language_profile: LanguageProfile = Field(default_factory=LanguageProfile)
+    pronunciation: PronunciationDictionary | None = None
     favorite: bool = False
     niche: NicheSettings = Field(default_factory=NicheSettings)
     active_course_id: str | None = None

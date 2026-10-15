@@ -5444,20 +5444,36 @@
         "autotube/models.py",
         "autotube/story.py",
         "studio/subtitles.py",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/pronunciation.py",
+        "studio/voice_samples.py",
+        "frontend/src/PronunciationControls.tsx",
+        "frontend/src/VoiceSampleControls.tsx",
+        "autotube/config.py",
+        "autotube/service.py",
+        "tests/test_pronunciation_v7.py",
+        "tests/test_voice_samples_v7.py"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "Real eSpeak sample + complete 2-block Story with commentary/hook; dictionary-only rerender proves unaffected audio and images retain cache identity. Exact quotes/approval/unknown-outcome checks for three synthetic HTTP TTS adapters. Two real browser flows.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "fresh_verification",
+          "status": "passed_with_scope_limits",
+          "path": "docs/demo/v7/pronunciation/README.md",
+          "note": "43 focused Python; 11 additional/overlapping sample checks; 64 overlapping Story integration; 2 browser scenarios. No live paid API or linguistic-quality claim."
         }
       ],
       "missing_work": [
-        "Add/verify missing language favorites/recent, separate subtitle/publication-language paths and paid voice samples; render and inspect five RU/EN/Latin/CJK/RTL examples including actual glyphs and audio."
+        "Verify live paid provider accounts and listen to selected voices/locale/pronunciation with qualified reviewers. Native IPA/SSML dictionaries remain unsupported with explicit alias/unchanged fallback."
       ],
-      "blockers": []
+      "blockers": [
+        "No configured external TTS API keys; no live paid generation authorized for this verification."
+      ]
     },
     {
       "id": "B-L004901",
