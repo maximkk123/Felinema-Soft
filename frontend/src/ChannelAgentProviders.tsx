@@ -1,11 +1,13 @@
 import type { Config } from "./api";
 import { Field, NumberField, Select, Toggle } from "./StudioTools";
 import { StoryProviderControls } from "./StoryProviderControls";
+import { LocalRoleControls, localRoleSelection } from "./LocalRoleControls";
 
 const providers: [string, string][] = [
   ["openai_compatible", "OpenAI-совместимый API"],
   ["fal", "fal.ai"],
   ["gemini", "Google Gemini · прямой API"],
+  ["local_model", "Локальная модель · без внешнего API"],
 ];
 const roles = [
   ["editor", "Редактор"], ["researcher", "Исследователь"],
@@ -32,8 +34,8 @@ export function ChannelAgentProviders({ channel, globalConfig, onChange }: {
     <Toggle label="Собственное текстовое подключение канала" value={channel.llm != null}
       onChange={enabled => onChange({ llm: enabled ? structuredClone(base) : null })} />
     {channel.llm != null ? <>
-      <Select label="Провайдер текста канала" value={base.provider || "openai_compatible"} options={providers} onChange={provider => updateBase({ provider })} />
-      {base.provider === "gemini" ? <StoryProviderControls config={{ text_provider: "gemini", gemini: base.gemini }} change={updateBase} /> : <>
+      <Select label="Провайдер текста канала" value={base.provider || "openai_compatible"} options={providers} onChange={provider => updateBase(localRoleSelection(provider, base))} />
+      {base.provider === "local_model" ? <LocalRoleControls value={base} onChange={updateBase} label="Канал" /> : base.provider === "gemini" ? <StoryProviderControls config={{ text_provider: "gemini", gemini: base.gemini }} change={updateBase} /> : <>
         <Field label="Модель текста канала"><input value={base.model || ""} onChange={e => updateBase({ model: e.target.value })} /></Field>
         {base.provider !== "fal" && <Field label="Адрес текстового API канала"><input value={base.base_url || ""} onChange={e => updateBase({ base_url: e.target.value })} /></Field>}
         <Field label="Переменная ключа текста канала"><input value={base.api_key_env || "FELINEMA_AUTOTUBE_LLM_KEY"} onChange={e => updateBase({ api_key_env: e.target.value })} /></Field>
@@ -53,10 +55,10 @@ export function ChannelAgentProviders({ channel, globalConfig, onChange }: {
           onChange={value => updateRole(role, value === "inherit" ? null : value === "channel" ? { enabled: false } : { ...structuredClone(profile), enabled: true })} />
         {selected === "custom" && <>
           <Select label={`Провайдер: ${title}`} value={profile.provider || ""} options={[["", `Как у канала (${base.provider || "openai_compatible"})`], ...providers]}
-            onChange={value => patch({ provider: value || null, ...(value === "gemini" ? { model: null, max_output_tokens: null, timeout_seconds: null } : {}) })} />
-          <Select label={`Ключ: ${title}`} value={profile.key_ref || "shared"} options={[["shared", "Ключ выбранного профиля / канала"], ["role", `Отдельный ключ ${role}`]]} onChange={key_ref => patch({ key_ref })} />
-          {profile.key_ref === "role" && <p className="microcopy">Используется переменная FELINEMA_AUTOTUBE_{role.toUpperCase()}_KEY.</p>}
-          {provider === "gemini" ? <>
+            onChange={value => patch({ ...localRoleSelection(value, { ...base, ...profile, provider }), provider: value || null, ...(value === "gemini" ? { model: null, max_output_tokens: null, timeout_seconds: null } : {}) })} />
+          {provider !== "local_model" && <Select label={`Ключ: ${title}`} value={profile.key_ref || "shared"} options={[["shared", "Ключ выбранного профиля / канала"], ["role", `Отдельный ключ ${role}`]]} onChange={key_ref => patch({ key_ref })} />}
+          {provider !== "local_model" && profile.key_ref === "role" && <p className="microcopy">Используется переменная FELINEMA_AUTOTUBE_{role.toUpperCase()}_KEY.</p>}
+          {provider === "local_model" ? <LocalRoleControls value={{ ...base, ...Object.fromEntries(Object.entries(profile).filter(([, v]) => v != null)), model: profile.model || base.model, base_url: profile.base_url || base.base_url }} onChange={patch} label={title} /> : provider === "gemini" ? <>
             <StoryProviderControls config={{ text_provider: "gemini", gemini: profile.gemini || base.gemini }} change={value => patch({ ...value, model: null, max_output_tokens: null, timeout_seconds: null })} />
             {profile.key_ref === "role" && <p className="microcopy">Отдельная переменная роли заменяет поле ключа в профиле Gemini. Google project ID должен соответствовать проекту этого ключа.</p>}
           </> : <>

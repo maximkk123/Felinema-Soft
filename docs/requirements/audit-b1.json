@@ -3663,17 +3663,28 @@
       "studio/edits_pipeline.py",
       "studio/film_index.py",
       "studio/analysis.py",
-      "studio/render.py"
+      "studio/render.py",
+      "autotube/agents.py",
+      "autotube/config.py",
+      "autotube/workflows.py",
+      "frontend/src/LocalRoleControls.tsx",
+      "studio/local_asr.py"
     ],
     "validation": "Automatically render multiple distinct source-grounded edits; inspect all twelve stage outputs, music synchronization, tracking, effects, final DROP and reusable plan.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "targeted_execution",
+        "description": "153 targeted tests plus actual browser local-role save/catalogue scenario passed. HTTP model replies and ASR transcript outputs are declared fixtures; no pretrained model quality claim.",
+        "path": "docs/verification/local-roles-asr-v7.json"
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Automatically render multiple distinct source-grounded edits; inspect all twelve stage outputs, music synchronization, tracking, effects, final DROP and reusable plan.",
-    "blockers": []
+    "missing_work": "Trained LLM/VLM output quality and RAM/VRAM requirements on target hardware remain unverified; film narrative-quality obligations are not closed by HTTP fixtures.",
+    "blockers": [],
+    "current_state": "Existing semantic backend now also serves explicit AutoTube local_model roles through bounded JSON, real image inputs, cache-first loopback calls and shared resource slots. Exact global/channel/role selection and catalogue readiness are implemented."
   },
   {
     "id": "B-S04-L3330-3",
@@ -3717,17 +3728,28 @@
       "studio/edits_pipeline.py",
       "studio/film_index.py",
       "studio/analysis.py",
-      "studio/render.py"
+      "studio/render.py",
+      "autotube/agents.py",
+      "autotube/config.py",
+      "autotube/workflows.py",
+      "frontend/src/LocalRoleControls.tsx",
+      "studio/local_asr.py"
     ],
     "validation": "Automatically render multiple distinct source-grounded edits; inspect all twelve stage outputs, music synchronization, tracking, effects, final DROP and reusable plan.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "targeted_execution",
+        "description": "153 targeted tests plus actual browser local-role save/catalogue scenario passed. HTTP model replies and ASR transcript outputs are declared fixtures; no pretrained model quality claim.",
+        "path": "docs/verification/local-roles-asr-v7.json"
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Automatically render multiple distinct source-grounded edits; inspect all twelve stage outputs, music synchronization, tracking, effects, final DROP and reusable plan.",
-    "blockers": []
+    "missing_work": "Measured local electricity, time and hardware sizing for trained models remain unverified.",
+    "blockers": [],
+    "current_state": "Explicit local roles reserve external API$0; UI separates this from unmeasured RAM/time/electricity. Other stages retain separate quote and permission requirements."
   },
   {
     "id": "B-S04-L3336-1",
@@ -4014,17 +4036,28 @@
       "studio/edits_pipeline.py",
       "studio/film_index.py",
       "studio/analysis.py",
-      "studio/render.py"
+      "studio/render.py",
+      "autotube/agents.py",
+      "autotube/config.py",
+      "autotube/workflows.py",
+      "frontend/src/LocalRoleControls.tsx",
+      "studio/local_asr.py"
     ],
     "validation": "Automatically render multiple distinct source-grounded edits; inspect all twelve stage outputs, music synchronization, tracking, effects, final DROP and reusable plan.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "targeted_execution",
+        "description": "153 targeted tests plus actual browser local-role save/catalogue scenario passed. HTTP model replies and ASR transcript outputs are declared fixtures; no pretrained model quality claim.",
+        "path": "docs/verification/local-roles-asr-v7.json"
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Automatically render multiple distinct source-grounded edits; inspect all twelve stage outputs, music synchronization, tracking, effects, final DROP and reusable plan.",
-    "blockers": []
+    "missing_work": "Recognition accuracy on real film speech using trained Whisper weights remains unverified; no trained weights were available.",
+    "blockers": [],
+    "current_state": "Both local ASR production paths now share a hash-bound transcript cache and isolated offline CPU/int8 worker under the shared compute slot. Actual process cancellation, pause-before-admission, duplicate suppression and cache after weights/runtime removal are verified using declared transcript fixtures."
   },
   {
     "id": "B-S04-L3357",
@@ -6328,7 +6361,11 @@
       "autotube/models.py",
       "autotube/service.py",
       "studio/visual_references.py",
-      "studio/openai_images.py"
+      "studio/openai_images.py",
+      "autotube/agents.py",
+      "autotube/config.py",
+      "frontend/src/LocalRoleControls.tsx",
+      "studio/local_asr.py"
     ],
     "validation": "Real source-free Story/Faceless at selected scene count and 12/20/30 minute duration; listen full narration, inspect animation in every chosen scene and 1080p/4K output.",
     "evidence": [
@@ -6345,11 +6382,16 @@
         "type": "current_http_contract_and_media",
         "description": "14 tests passed for official OpenAI image wire contract and Story: real multipart reference bytes, cached paid-response safety, local TTS/FFmpeg and thumbnail; model responses are locally drawn fixtures, not live AI generation.",
         "path": "docs/demo/v7/openai-transport-fixture/evidence.json"
+      },
+      {
+        "type": "targeted_execution",
+        "description": "153 targeted tests plus actual browser local-role save/catalogue scenario passed. HTTP model replies and ASR transcript outputs are declared fixtures; no pretrained model quality claim.",
+        "path": "docs/verification/local-roles-asr-v7.json"
       }
     ],
-    "missing_work": "Run requested 12/20/30-minute real provider stories and inspect complete narration, image relevance, full scene object motion and final visual quality; offline contracts do not establish paid/GPU behavior. Native character identity and live image/style consistency are not proven by fixture references.",
+    "missing_work": "A complete trained local-model story and its semantic/artistic quality remain unverified; generic long-writer splitting is tracked in a separate integration change.",
     "blockers": [],
-    "current_state": "Writer receives requested scene count, target duration and voice speed; mismatch stops before images. Director visual/motion prompts become ordered immutable Story blocks; Story renders each complete voiced block. Role-aware image references carry actual bytes and hashes, scoped style/character/location and version; lock validates character reference coverage. OpenAI image adapter supports official pinned Sunburst schema."
+    "current_state": "AutoTube writer/editor/director and other roles can explicitly use the selected local_model JSON endpoint with bounded calls and checkpoint/cache reuse; cloud profiles remain independent. Actual loopback transport/profile persistence/estimates tested."
   },
   {
     "id": "B-S07-L3514-2",
@@ -10977,21 +11019,32 @@
       3798
     ],
     "requirement": "Нужен отдельный профиль производства для каждого канала.",
-    "status": "implemented_unverified",
+    "status": "partial",
     "implementation_paths": [
       "autotube/courses.py",
       "autotube/originality.py",
-      "studio/branding.py"
+      "studio/branding.py",
+      "autotube/agents.py",
+      "autotube/config.py",
+      "autotube/workflows.py",
+      "frontend/src/LocalRoleControls.tsx",
+      "studio/local_asr.py"
     ],
     "validation": "Render three independent channel samples; verify fixed style and semantic plot isolation with durable snapshots and no monetization guarantee.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "targeted_execution",
+        "description": "153 targeted tests plus actual browser local-role save/catalogue scenario passed. HTTP model replies and ASR transcript outputs are declared fixtures; no pretrained model quality claim.",
+        "path": "docs/verification/local-roles-asr-v7.json"
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Render three independent channel samples; verify fixed style and semantic plot isolation with durable snapshots and no monetization guarantee.",
-    "blockers": []
+    "missing_work": "Full cross-mode channel production still requires the separate relevant scenario proofs; this check establishes text role isolation.",
+    "blockers": [],
+    "current_state": "Per-channel text and per-role local_model connections save independently and are frozen into episodes. Actual browser saves one local channel/role and verifies the global/other channel configuration is unchanged. Existing production profile fields preserved."
   },
   {
     "id": "B-S12-L3796-2",
@@ -11419,21 +11472,32 @@
       3817
     ],
     "requirement": "Копирование профиля создаёт независимую конфигурацию.",
-    "status": "implemented_unverified",
+    "status": "partial",
     "implementation_paths": [
       "autotube/courses.py",
       "autotube/originality.py",
-      "studio/branding.py"
+      "studio/branding.py",
+      "autotube/agents.py",
+      "autotube/config.py",
+      "autotube/workflows.py",
+      "frontend/src/LocalRoleControls.tsx",
+      "studio/local_asr.py"
     ],
     "validation": "Render three independent channel samples; verify fixed style and semantic plot isolation with durable snapshots and no monetization guarantee.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "targeted_execution",
+        "description": "153 targeted tests plus actual browser local-role save/catalogue scenario passed. HTTP model replies and ASR transcript outputs are declared fixtures; no pretrained model quality claim.",
+        "path": "docs/verification/local-roles-asr-v7.json"
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Render three independent channel samples; verify fixed style and semantic plot isolation with durable snapshots and no monetization guarantee.",
-    "blockers": []
+    "missing_work": "Non-text creative asset editing and complete production independence remain subject to their dedicated proofs.",
+    "blockers": [],
+    "current_state": "Channel copy/save tests preserve independent effective local role settings and episode snapshots; browser verifies editing one local channel preserves another and the global connection."
   },
   {
     "id": "B-S12-L3819-1",

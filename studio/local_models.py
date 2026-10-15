@@ -233,7 +233,10 @@ def _install_locked(data_dir:Path,size:str):
         # Export still requires a fully verified, atomically promoted target.
 
 
-def transcribe(audio:Path,model_path:Path,*,language='ru'):
+def transcribe(audio:Path,model_path:Path,*,language='ru',ctx=None):
+    if ctx is not None:
+        from .local_asr import transcribe_cached
+        return transcribe_cached(audio,model_path,language=language,ctx=ctx)
     model_path=validate_model_path(model_path)
     try:
         from faster_whisper import WhisperModel
@@ -241,8 +244,9 @@ def transcribe(audio:Path,model_path:Path,*,language='ru'):
         raise ProviderError('Локальное ASR требует пакет faster-whisper. Импортируйте SRT/ASS или установите ASR runtime.') from None
     # Passing a validated local directory and local_files_only prevents implicit
     # Hugging Face downloads from the render path.
-    model=WhisperModel(str(model_path),device='cpu',compute_type='int8',local_files_only=True,cpu_threads=2)
+    model=WhisperModel(str(model_path),device='cpu',compute_type='int8',local_files_only=True,cpu_threads=2,num_workers=1)
     segments,_=model.transcribe(str(audio),language=language or None,vad_filter=True,word_timestamps=True,condition_on_previous_text=False)
-    return [{'start':float(segment.start),'end':float(segment.end),'text':segment.text.strip(),
-             'words':[{'start':float(word.start),'end':float(word.end),'text':word.word} for word in (segment.words or [])]}
-            for segment in segments]
+    return [{'start':max(0.,float(segment.start)),'end':float(segment.end),'text':segment.text.strip(),
+             'words':[{'start':max(0.,float(word.start)),'end':float(word.end),'text':word.word.strip()}
+                      for word in (segment.words or []) if word.word.strip() and word.end>max(0,word.start)]}
+            for segment in segments if segment.text.strip() and segment.end>max(0,segment.start)]

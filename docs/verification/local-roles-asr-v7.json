@@ -1,0 +1,43 @@
+{
+  "status": "implemented_and_contract_verified_with_external_model_limits",
+  "requirements": [
+    "B-S04-L3330-2",
+    "B-S04-L3330-4",
+    "B-S04-L3355",
+    "B-S07-L3514-1",
+    "B-S12-L3796-1",
+    "B-S12-L3814-3",
+    "A46.5"
+  ],
+  "scope": [
+    "Explicit AutoTube local_model global/channel/role profiles; loopback bounded semantic JSON; no implicit fallback",
+    "Effective profile persistence, independent channels and snapshots; external API$0 accounting and catalogue readiness",
+    "Editor local multimodal sends real JPEG/PNG evidence",
+    "Both editor and AutoTube source ASR production paths use one hash-bound cache and cancellable offline CPU child/shared local-compute slot"
+  ],
+  "verification": [
+    {
+      "command": ".venv/bin/python -m pytest tests/test_local_asr_compute_v7.py tests/test_local_compute_v7.py tests/test_autotube_local_roles_v7.py tests/test_autotube.py tests/test_gemini_roles.py tests/test_pipelines_v7.py tests/test_channel_profiles.py tests/test_providers.py tests/test_model_install_resume.py tests/test_course_candidate_regressions.py -q",
+      "result": "153 passed",
+      "evidence": "docs/requirements/evidence/b1-local-roles-asr-final.xml"
+    },
+    {
+      "command": "FELINEMA_TEST_URL=http://127.0.0.1:8909 npx playwright test tests/local-role-profiles-v7.spec.ts",
+      "result": "1 passed; actual browser, temporary saved channel, real loopback GET /models, other channel/global unchanged",
+      "evidence": "docs/requirements/evidence/b1-local-roles/browser.json"
+    },
+    {
+      "command": "npm run build",
+      "result": "passed; 1621 modules; existing bundle-size advisory"
+    }
+  ],
+  "limits": [
+    "Actual LLM/VLM responses are declared JSON/SSE fixtures served over real HTTP; no trained-model generation quality verified",
+    "ASR inference text is a declared child-process fixture using actual WAV bytes; no trained Whisper weights or recognition-quality proof",
+    "Windows child lock retention after parent crash remains unimplemented; ordinary cancellation supported",
+    "Local LLM server may continue computing after disconnected client; server cancellation acknowledgment unavailable",
+    "Local RAM/VRAM, electricity and trained-model performance not priced or benchmarked",
+    "Editorial review still uses separately budgeted Tavily when explicitly enabled; local role does not make external research free",
+    "No paid API calls, model downloads, publishing or credential changes performed"
+  ]
+}
