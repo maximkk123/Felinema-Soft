@@ -1,0 +1,2645 @@
+{
+  "source": "Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt",
+  "source_range": [
+    5660,
+    6074
+  ],
+  "read_completely": true,
+  "source_parts_read_in_chunks": [
+    [
+      5660,
+      5797
+    ],
+    [
+      5798,
+      5935
+    ],
+    [
+      5936,
+      6074
+    ]
+  ],
+  "requirements": [
+    {
+      "id": "C.1.1",
+      "source_id": "C.1.1",
+      "source_part": "C",
+      "section": "C.1",
+      "source_lines": [
+        5680,
+        5684
+      ],
+      "requirement": "C.1.1. Ответь по существу: интегрированы ли именно работающие эффекты/плагины\nAdobe After Effects, какие конкретно и как проверен их результат? Раздели:\nвстроенные эффекты AE; сторонние AE-плагины; шаблоны/пресеты; собственные\nнезависимые аналоги Felinema. Не называй обычный фильтр FFmpeg оригинальным\nAE-плагином. Не выдавай генерацию JSX или экспорт плана за завершённый AE-рендер.",
+      "status": "partial",
+      "implementation_paths": [
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/demo/0.8/editor/README_RU.md",
+        "studio/after_effects.py",
+        "studio/edits_pipeline.py",
+        "tests/test_after_effects_source.py",
+        "tests/test_provider_ae.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/demo/0.8/editor/README_RU.md"
+        ],
+        "finding": "Source-layer Adobe compositor and prior flattened template path now distinguished: original footage, precomps/crop/remapping, supported transforms/Adobe effects and simple captions are described with exact unsupported-operation rejection. JSX/contract tests are not live Adobe render."
+      },
+      "missing_work": "Licensed Windows Adobe execution, exact effect/plugin version availability and actual edit quality comparison remain unverified.",
+      "blockers": []
+    },
+    {
+      "id": "C.1.2",
+      "source_id": "C.1.2",
+      "source_part": "C",
+      "section": "C.1",
+      "source_lines": [
+        5686,
+        5691
+      ],
+      "requirement": "C.1.2. Для каждого используемого эффекта/плагина укажи название, версию,\nдоступные параметры, зависимости, способ автоматического применения,\nпроверенный движок и готовый пример. Название кнопки и наличие адаптера\nне доказывают, что эффект применяется к итоговому видеоряду.\nПроверь совместимую установку AE, нужные плагины, ресурсы и разрешения.\nНе включай чужие закрытые бинарники или нелицензированные шаблоны в поставку.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "studio/after_effects.py",
+        "studio/edits_pipeline.py",
+        "tests/test_provider_ae.py",
+        "docs/demo/0.8/editor/README_RU.md"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/demo/0.8/editor/README_RU.md"
+        ],
+        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+      },
+      "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C.1.3",
+      "source_id": "C.1.3",
+      "source_part": "C",
+      "section": "C.1",
+      "source_lines": [
+        5693,
+        5698
+      ],
+      "requirement": "C.1.3. Исправь примитивность эдитов по доступным пользовательским примерам.\nНужны точный монтаж, осмысленный подбор разных сцен, кривые изменения скорости,\nкачественное движение и размытие, трекинг, маски/слои там, где они требуются,\nцвет, типографика, переходы и согласование с реальной музыкальной структурой.\nОпредели конкретные недостающие приёмы при просмотре образцов, а не подменяй\nзадачу постоянным увеличением кадра, случайными вспышками и одним LUT.",
+      "status": "partial",
+      "implementation_paths": [
+        "studio/after_effects.py",
+        "studio/edits_pipeline.py",
+        "tests/test_provider_ae.py",
+        "docs/demo/0.8/editor/README_RU.md"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/demo/0.8/editor/README_RU.md"
+        ],
+        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+      },
+      "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
+      "blockers": []
+    },
+    {
+      "id": "C.1.4",
+      "source_id": "C.1.4",
+      "source_part": "C",
+      "section": "C.1",
+      "source_lines": [
+        5700,
+        5703
+      ],
+      "requirement": "C.1.4. Программа по-прежнему получает целый фильм и САМА выбирает все моменты\nдля нескольких разных готовых эдитов. Разбор примеров разработчиком нужен\nдля улучшения этих способностей, не для обязательного участия пользователя\nв выборе сцен. Не подготавливай вручную идеальные фрагменты только для демо.",
+      "status": "partial",
+      "implementation_paths": [
+        "studio/after_effects.py",
+        "studio/edits_pipeline.py",
+        "tests/test_provider_ae.py",
+        "docs/demo/0.8/editor/README_RU.md"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/demo/0.8/editor/README_RU.md"
+        ],
+        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+      },
+      "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
+      "blockers": []
+    },
+    {
+      "id": "C.1.5",
+      "source_id": "C.1.5",
+      "source_part": "C",
+      "section": "C.1",
+      "source_lines": [
+        5705,
+        5709
+      ],
+      "requirement": "C.1.5. Сохрани локальный режим без обязательных платных API и Adobe и отдельный\nполноценный AE-режим. Автоматизация AE должна пройти от выбранных программой\nисходников и параметров до композиции, рендера и готового видео в Felinema.\nОтсутствующие зависимости показывай точно; не переключайся на примитивную\nзамену молча и не объявляй результат эквивалентным пользовательскому примеру.",
+      "status": "partial",
+      "implementation_paths": [
+        "studio/after_effects.py",
+        "studio/edits_pipeline.py",
+        "tests/test_provider_ae.py",
+        "docs/demo/0.8/editor/README_RU.md"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/demo/0.8/editor/README_RU.md"
+        ],
+        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+      },
+      "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
+      "blockers": []
+    },
+    {
+      "id": "C.1.6",
+      "source_id": "C.1.6",
+      "source_part": "C",
+      "section": "C.1",
+      "source_lines": [
+        5711,
+        5716
+      ],
+      "requirement": "C.1.6. Покажи реальные видео до/после на одном доступном исходном материале,\nпараметры, применённые эффекты и оставшиеся различия. Дай минимум три разных\nавтоматически собранных эдита согласно исходным требованиям. Реальный AE-тест,\nпроверка native-рендера и mock-тест адаптера имеют разные статусы.\nЕсли в среде нет AE/плагина/примера, укажи, что именно не проверено, и заверши\nвсе независимые исправления вместо выдуманного успешного результата.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "studio/after_effects.py",
+        "studio/edits_pipeline.py",
+        "tests/test_provider_ae.py",
+        "docs/demo/0.8/editor/README_RU.md"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/demo/0.8/editor/README_RU.md"
+        ],
+        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+      },
+      "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C.2.1",
+      "source_id": "C.2.1",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5722,
+        5727
+      ],
+      "requirement": "C.2.1. Основная единица Story — смысловой блок монолога, а не произвольный\nотрезок одинаковой длины и не технический пакет запроса TTS. Разбей сценарий\nна последовательные сюжетные блоки по событиям, обстановке и смыслу.\nДля каждого блока создай подходящую именно ему картинку в стиле канала.\nВ каждой картинке учитывай содержание произносимого текста, состояние героев,\nместо и время действия. Не допускай случайного несоответствующего видеоряда.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.2.2",
+      "source_id": "C.2.2",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5729,
+        5733
+      ],
+      "requirement": "C.2.2. Для каждого блока сохраняй устойчивую связь:\nblock_id → фрагмент окончательного сценария → изображение → анимированный\nисходный клип/цикл → озвучка блока → субтитры → интервал итогового видео.\nОтдельно храни версии, фактические длительности и источники результатов.\nПотеря или перестановка одного элемента не должна смешивать соседние сцены.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.2.3",
+      "source_id": "C.2.3",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5735,
+        5740
+      ],
+      "requirement": "C.2.3. Для этого режима одному смысловому блоку соответствует одна основная\nкартинка и её анимация. Разные блоки получают свои сюжетные изображения.\nНе делай новый кадр на каждое слово и не растягивай одну картинку на всю\nисторию вопреки разбивке. Ручная настройка границ/числа блоков сохраняется.\nЕсли пользователь закрепил число изображений, планирование учитывает его;\nконфликт ограничений показывается явно, без скрытого уменьшения числа сцен.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.2.4",
+      "source_id": "C.2.4",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5742,
+        5745
+      ],
+      "requirement": "C.2.4. Сгенерируй и проверь полную озвучку блока. Если провайдер принимает\nтолько короткие порции текста, собери их в правильном порядке и проверь\nцелостность озвучки одного блока. Ограничение API на длину запроса не должно\nсамо порождать новую сюжетную картинку или терять часть монолога.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.2.5",
+      "source_id": "C.2.5",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5747,
+        5751
+      ],
+      "requirement": "C.2.5. Определи реальную длительность готового аудио. В автоматическом режиме\nона задаёт время показа анимированной картинки этого блока. Новая генерация\nвидео не требуется на каждую секунду речи: короткий анимированный цикл\nповторяется локально до окончания ВСЕГО соответствующего куска монолога.\nПосле его завершения начинается следующий блок со своей картинкой и текстом.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.2.6",
+      "source_id": "C.2.6",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5753,
+        5758
+      ],
+      "requirement": "C.2.6. Период повторения бери из фактически подготовленного бесшовного/смешанного\nцикла, а не только из заказанной у API длины. Локально повтори цикл столько раз,\nсколько нужно, и обрежь видеодорожку по рассчитанной длительности блока.\nНе зацикливай сам голос, не обрывай последнее слово и не оставляй длинный\nстоп-кадр вместо продолжающегося движения. Паузы должны быть естественными\nили явно запланированными, а не компенсацией ошибки тайминга.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.2.7",
+      "source_id": "C.2.7",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5760,
+        5763
+      ],
+      "requirement": "C.2.7. Субтитры используют окончательный озвученный текст и реальные временные\nопоры. Для другого языка субтитров сохраняй смысловую привязку к блоку.\nМузыка, хук, заставки и авторский комментарий входят в общий таймлайн и смету;\nони не должны сдвигать текст на чужую картинку. Голос не заглушается музыкой.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.2.8",
+      "source_id": "C.2.8",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5765,
+        5769
+      ],
+      "requirement": "C.2.8. Перекрытия переходов учитывай при сборке: нельзя сократить суммарный\nвидеоряд crossfade-переходами и затем потерять конец речи. Не накладывай\nмонологи разных блоков друг на друга. Границы аудио и видео согласуются\nна единой шкале времени с учётом кадров, аудиосэмплов и округления.\nНе накапливай рассинхронизацию к концу длинной истории.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.2.9",
+      "source_id": "C.2.9",
+      "source_part": "C",
+      "section": "C.2",
+      "source_lines": [
+        5771,
+        5775
+      ],
+      "requirement": "C.2.9. При изменении текста обновляй зависимые озвучку, тайминг и субтитры;\nсмысловое изменение также проверяет соответствие картинки. Если изображение\nи движение по-прежнему подходят, повторно используй их, продлив/обрезав цикл.\nИзменение только длины показа не должно заново оплачивать I2V.\nПосле сбоя продолжай с сохранённых блоков без повторной оплаты готового.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_features.py",
+        "tests/test_story_generation.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.3.1",
+      "source_id": "C.3.1",
+      "source_part": "C",
+      "section": "C.3",
+      "source_lines": [
+        5781,
+        5785
+      ],
+      "requirement": "C.3.1. Дай независимые настройки длительности всего выпуска и каждого блока.\nНа уровне выпуска нужны: «Автоматически по истории/озвучке»; «Задать вручную»;\n«В пределах диапазона от … до …». Ручная длительность имеет явный выбор\nстрогого значения либо целевого значения с допуском, если это предусмотрено\nпрежними настройками. Не оставляй на фронтенде поле, которое игнорирует worker.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "frontend/src/Story.tsx",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
+      "blockers": []
+    },
+    {
+      "id": "C.3.2",
+      "source_id": "C.3.2",
+      "source_part": "C",
+      "section": "C.3",
+      "source_lines": [
+        5787,
+        5790
+      ],
+      "requirement": "C.3.2. На уровне блока нужны автоматический тайминг по голосу и ручное\nредактирование целевой длительности/границ. Покажи текст, изображение,\nанимированное превью, измеренную длительность голоса и выбранное время показа.\nРучной просмотр — возможность, а не обязательная стадия автоматического запуска.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "frontend/src/Story.tsx",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
+      "blockers": []
+    },
+    {
+      "id": "C.3.3",
+      "source_id": "C.3.3",
+      "source_part": "C",
+      "section": "C.3",
+      "source_lines": [
+        5792,
+        5795
+      ],
+      "requirement": "C.3.3. В автоматическом режиме длительность видео определяется реальной\nсуммой сцен и согласованных вставок/переходов. Не требуй заранее угадывать\nсекунды по числу символов. Предварительная оценка допустима для планирования,\nно финальный тайминг должен опираться на фактически полученную озвучку.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "frontend/src/Story.tsx",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
+      "blockers": []
+    },
+    {
+      "id": "C.3.4",
+      "source_id": "C.3.4",
+      "source_part": "C",
+      "section": "C.3",
+      "source_lines": [
+        5797,
+        5801
+      ],
+      "requirement": "C.3.4. При заданной длине/диапазоне планировщик сначала распределяет смысл и\nориентировочное время между блоками, затем после TTS корректирует расписание.\nДля генерируемого сценария допускается автоматическое редактирование под\nразрешённую длину с сохранением связного рассказа и контролем расходов.\nАвторский неизменяемый текст не переписывай без разрешённой опции адаптации.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "frontend/src/Story.tsx",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
+      "blockers": []
+    },
+    {
+      "id": "C.3.5",
+      "source_id": "C.3.5",
+      "source_part": "C",
+      "section": "C.3",
+      "source_lines": [
+        5803,
+        5808
+      ],
+      "requirement": "C.3.5. Ручная длина не разрешает отрезать голос или ускорять его до неразборчивости.\nДопустимое изменение темпа ограничено настройками и качеством речи.\nЕсли неизменяемый текст объективно не помещается в выбранное время,\nобъясни конкретный конфликт и сохрани материалы. Не выдавай усечённый монолог,\nтишину или пропущенный финал за выполненное требование. В автопилоте исправляй\nконфликт внутри заранее разрешённых способов, без ручного согласования каждой сцены.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "frontend/src/Story.tsx",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
+      "blockers": []
+    },
+    {
+      "id": "C.3.6",
+      "source_id": "C.3.6",
+      "source_part": "C",
+      "section": "C.3",
+      "source_lines": [
+        5810,
+        5813
+      ],
+      "requirement": "C.3.6. Настройки действуют для канала, long/Shorts, отдельного проекта и блока\nс понятным наследованием. Смена канала не перетирает длительность соседнего.\nФинальные главы, субтитры, интервалы сцен, отчёт и проигрыватель используют\nодин согласованный фактический таймлайн.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "frontend/src/Story.tsx",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [],
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/resume-tests.xml"
+        ]
+      },
+      "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
+      "blockers": []
+    },
+    {
+      "id": "C.4.1",
+      "source_id": "C.4.1",
+      "source_part": "C",
+      "section": "C.4",
+      "source_lines": [
+        5819,
+        5823
+      ],
+      "requirement": "C.4.1. Пользователь описал дефект длинной Story: в первой сцене движутся объекты,\nа в остальных работает только приближение/отдаление самой картинки.\nВоспроизведи и устрани этот дефект. Для запрошенного режима настоящего оживления\nВСЕ сюжетные блоки должны получать собственную реальную анимацию объектов/среды,\nкак первая сцена, а не только движение виртуальной камеры.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/local_animation.py",
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-ltx/README.md",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-ltx/README.md"
+        ],
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json"
+        ]
+      },
+      "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
+      "blockers": []
+    },
+    {
+      "id": "C.4.2",
+      "source_id": "C.4.2",
+      "source_part": "C",
+      "section": "C.4",
+      "source_lines": [
+        5825,
+        5830
+      ],
+      "requirement": "C.4.2. Проверь всю цепочку и все сцены: сохранённый пресет → параметры задания →\nплан блоков → очередь I2V → ответы провайдера/локальной модели → скачивание →\nвалидация → подготовка цикла → подстановка в монтаж → итоговый экспорт.\nПроверь индексирование сцен, замыкания/переменные очереди, сброс режима,\nкэш по содержимому, бюджеты, ошибки, отмену, resume и маршрут fallback.\nЭто направления диагностики, а не установленная заранее причина ошибки.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/local_animation.py",
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-ltx/README.md",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-ltx/README.md"
+        ],
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json"
+        ]
+      },
+      "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
+      "blockers": []
+    },
+    {
+      "id": "C.4.3",
+      "source_id": "C.4.3",
+      "source_part": "C",
+      "section": "C.4",
+      "source_lines": [
+        5832,
+        5836
+      ],
+      "requirement": "C.4.3. В режиме «Оживлять все сцены» планируй I2V для каждого блока и учитывай\nполную стоимость заранее. Не ограничивай число реальных анимаций одной сценой\nради сметы или скорости. Если бюджет/квота закончились, сохрани уже готовое,\nиспользуй только разрешённый равноценный путь либо останови недостающие этапы.\nНельзя автоматически закончить остальные блоки зумом и поставить статус успеха.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/local_animation.py",
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-ltx/README.md",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-ltx/README.md"
+        ],
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json"
+        ]
+      },
+      "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
+      "blockers": []
+    },
+    {
+      "id": "C.4.4",
+      "source_id": "C.4.4",
+      "source_part": "C",
+      "section": "C.4",
+      "source_lines": [
+        5838,
+        5841
+      ],
+      "requirement": "C.4.4. На каждой сцене нужны requested_motion_mode, фактический исполнитель,\nисточник клипа, статус проверки и причина отклонения. Имена полей примерные;\nвстрой их в реальную модель данных. Готовность определяется валидным клипом,\nа не наличием имени файла или формальным successful-ответом API.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/local_animation.py",
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-ltx/README.md",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-ltx/README.md"
+        ],
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json"
+        ]
+      },
+      "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
+      "blockers": []
+    },
+    {
+      "id": "C.4.5",
+      "source_id": "C.4.5",
+      "source_part": "C",
+      "section": "C.4",
+      "source_lines": [
+        5843,
+        5848
+      ],
+      "requirement": "C.4.5. Проверяй движение внутри сцены, а не только изменение пикселей от\nмасштабирования, смены субтитров или шума. Для диагностической оценки отделяй\nглобальное движение камеры от локального движения предметов/среды.\nАвтоматическая метрика — вспомогательная проверка; посмотри реальные клипы.\nПри недостаточном/неподходящем движении выполняй ограниченное исправление\nв рамках бюджета либо показывай точный статус, а не придуманную успешную I2V.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/local_animation.py",
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-ltx/README.md",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-ltx/README.md"
+        ],
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json"
+        ]
+      },
+      "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
+      "blockers": []
+    },
+    {
+      "id": "C.4.6",
+      "source_id": "C.4.6",
+      "source_part": "C",
+      "section": "C.4",
+      "source_lines": [
+        5850,
+        5855
+      ],
+      "requirement": "C.4.6. Сохрани ранее добавленные отдельные пользовательские режимы «Только\nприближение/отдаление», «Оживление + камера» и явно выбранный смешанный режим.\nНовое требование запрещает их СКРЫТОЕ применение вместо запрошенного оживления\nвсей истории. Если пользователь выбирает I2V для всех сцен, камера сама по себе\nне считается выполнением ни одного такого блока. Для описанного пользователем\nтестового выпуска выбери именно полноценное оживление всех сцен.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/local_animation.py",
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-ltx/README.md",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-ltx/README.md"
+        ],
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json"
+        ]
+      },
+      "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
+      "blockers": []
+    },
+    {
+      "id": "C.4.7",
+      "source_id": "C.4.7",
+      "source_part": "C",
+      "section": "C.4",
+      "source_lines": [
+        5857,
+        5860
+      ],
+      "requirement": "C.4.7. Стиль, персонажи и содержательная связь сохраняются во всех блоках.\nЦикл каждой сцены должен подходить для повторения: не заставляй героя бесконечно\nзаново выполнять необратимое действие. Проверяй стыки, деформации, двоение,\nнежелательный дрейф композиции и отсутствие одного чужого клипа во всех сценах.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/local_animation.py",
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-ltx/README.md",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-ltx/README.md"
+        ],
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json"
+        ]
+      },
+      "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
+      "blockers": []
+    },
+    {
+      "id": "C.5.1",
+      "source_id": "C.5.1",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5866,
+        5870
+      ],
+      "requirement": "C.5.1. Пользователь недоволен низким качеством реального Story-видео.\nНайди этап потери качества: исходная картинка, её передача в I2V, разрешение\nгенерации, декодирование/промежуточные файлы, масштабирование, фильтры,\nкодирование, цвет, частота кадров или выбор неправильного файла для экспорта.\nНе ограничивай исправление установкой флага «4K» в интерфейсе.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": []
+    },
+    {
+      "id": "C.5.2",
+      "source_id": "C.5.2",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5872,
+        5876
+      ],
+      "requirement": "C.5.2. Для каждого блока сохраняй исходные пиксельные размеры картинки,\nразмеры/FPS анимированного клипа, путь обработки и параметры финального рендера.\nНе используй thumbnail/proxy как источник финального видео по ошибке.\nПрокси нужны для отзывчивого просмотра, а итог собирается из лучших сохранённых\nисходников. Проверь, что quality preset доходит до каждого нужного этапа.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": []
+    },
+    {
+      "id": "C.5.3",
+      "source_id": "C.5.3",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5878,
+        5882
+      ],
+      "requirement": "C.5.3. Обеспечь реальный экспорт 4K: горизонтальный 3840×2160 и вертикальный\n2160×3840 для соответствующего формата. Для иных соотношений сторон указывай\nточные размеры, не растягивай лица. Текст/субтитры и графические элементы\nрисуются в выходном разрешении. Проверяй воспроизводимость и фактические\nпараметры файла, а не только расширение и название.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": []
+    },
+    {
+      "id": "C.5.4",
+      "source_id": "C.5.4",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5884,
+        5890
+      ],
+      "requirement": "C.5.4. Нативная генерация анимации 4K, увеличение меньшего видео и финальный\nэкспорт 4K — разные вещи. Покажи их отдельно. Простое растягивание размытого\n480p-клипа не является доказанным исправлением жалобы на качество.\nИспользуй более качественные доступные исходники/режимы генерации и при\nнеобходимости отдельный проверенный upscaler. Обоснуй улучшение реальными\nкадрами до/после, включая поздние сцены, а не только красивой первой картинкой.\nНе называй апскейл нативной генерацией.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": []
+    },
+    {
+      "id": "C.5.5",
+      "source_id": "C.5.5",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5892,
+        5896
+      ],
+      "requirement": "C.5.5. Не создавай лишних потерь многократным пережатием: согласуй промежуточные\nформаты, цветовой pipeline, качество кодирования, FPS, обработку циклов и\nфинальную сборку. Исключи чёрные края из-за неверного crop, артефакты компрессии,\nдёрганую камеру, смазанные субтитры, случайную смену палитры и пропавший звук.\nЗначения параметров выбирай по реальному рендереру и тестам, не по названию preset.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": []
+    },
+    {
+      "id": "C.5.6",
+      "source_id": "C.5.6",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5898,
+        5902
+      ],
+      "requirement": "C.5.6. Предоставь реальные доступные файлы примеров в 4K, а не только скриншоты:\nполноценную длинную Story с оживлением всех блоков и короткие отрывки из её\nначала, середины и конца. Добавь сопоставление с прежним результатом там,\nгде старый файл доступен. Отрывки не заменяют проверку полного таймлайна.\nНе считай монтаж только первой сцены подтверждением качества всего выпуска.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C.5.7",
+      "source_id": "C.5.7",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5904,
+        5907
+      ],
+      "requirement": "C.5.7. Для примеров укажи длительность, число блоков и новых анимаций, режимы,\nразмеры исходников и экспорта, модели/версии, реальные затраты или статус оценки,\nвремя обработки и тестовое оборудование. Проверь каждый сюжетный блок и\nминимум несколько повторений его цикла. Сохрани общий per-scene отчёт.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": []
+    },
+    {
+      "id": "C.5.8",
+      "source_id": "C.5.8",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5909,
+        5913
+      ],
+      "requirement": "C.5.8. Экономные и качественные конвейеры остаются на выбор; требования к\nвариативности API/ключей/моделей, Gemini Free и локальным стадиям сохраняются.\nНе обещай любой вариант нативного качества за прежние $2. Рассчитай выбранный\nрежим честно и не превышай лимит без разрешения. Качественный 4K-пример имеет\nявную смету/профиль; он не подтверждает автоматически цену экономного профиля.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": []
+    },
+    {
+      "id": "C.5.9",
+      "source_id": "C.5.9",
+      "source_part": "C",
+      "section": "C.5",
+      "source_lines": [
+        5915,
+        5919
+      ],
+      "requirement": "C.5.9. Реальные платные тесты выполняй только с предоставленными доступами и\nразрешённым бюджетом. Если их нет, выполни независимые исправления, проверки\nрендера и контрактов, но отметь полноценную генерацию 4K как непроверенную.\nНе выдавай синтетический тестовый кадр или растянутую заглушку за готовую\nнейросетевую историю, которую пользователь просит увидеть.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/demo/0.8/story-long/README.md",
+        "examples/story/4k/verification.json",
+        "scripts/validate_story_blocks.py",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/demo/0.8/story-long/README.md"
+        ],
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "fresh_local_validation": true,
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/block-tests.xml",
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json"
+        ]
+      },
+      "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C.6.1",
+      "source_id": "C.6.1",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5925,
+        5928
+      ],
+      "requirement": "C.6.1. Обнови описание проекта и документацию в актуальном репозитории Felinema.\nЭто часть задания на реализацию. Нужен аккуратный информативный README с фирменным\nстилем приложения, понятным назначением и действительными возможностями.\nСохрани полезную имеющуюся документацию и рабочие ссылки, не заменяй их рекламой.",
+      "status": "partial",
+      "implementation_paths": [
+        "PLANS.md",
+        "README.md",
+        "README_DESKTOP.md",
+        "TASKS.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "README.md now describes all six areas, provider paths, actual V7 work and limitations; prior useful documents retained."
+      },
+      "missing_work": "Final link/clean-install review and remaining full-project acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.2",
+      "source_id": "C.6.2",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5930,
+        5935
+      ],
+      "requirement": "C.6.2. В README должны быть: краткое описание; настоящие скриншоты интерфейса;\nдемонстрации/галерея результатов; быстрый старт; разделы Edits, Story, AutoCut,\nFaceless, General и AutoTube; сравнение локального/API/гибридного/AE-режимов;\nсубтитры, настройки каналов, референсы и модели; навигация к подробным инструкциям.\nДобавь таблицу «что требуется для выбранного режима», чтобы новичок не пытался\nустанавливать все необязательные модели ради обычного экспорта.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/INSTALL_RU.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "README includes actual desktop screenshot, six modes, mode/resources tables, startup and linked gallery/model/API instructions."
+      },
+      "missing_work": "New V7 manual scene/UI evidence and complete required gallery remain to be reviewed.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.3",
+      "source_id": "C.6.3",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5937,
+        5941
+      ],
+      "requirement": "C.6.3. Оформи ссылки на существующие Releases, исходники, руководство и примеры.\nБейджи сборки/тестов должны относиться к реальным workflows. Не рисуй фиктивные\npassed-статусы, результаты качества, число пользователей, Stars или монетизацию.\nСнимки интерфейса делай из приложения без ключей и приватных данных.\nНе используй чужие закрытые графические материалы для имитации бренда.",
+      "status": "partial",
+      "implementation_paths": [
+        ".github/workflows/desktop.yml",
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Links point to actual repository Releases/workflows and existing artifacts; README explicitly distinguishes workflow existence from a proven Windows release."
+      },
+      "missing_work": "Validate authenticated remote release availability; Windows package not executed here.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.4",
+      "source_id": "C.6.4",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5943,
+        5947
+      ],
+      "requirement": "C.6.4. Раздели установку готовой Windows-сборки и запуск из исходников.\nДля каждой объясни, что скачать, что уже включено, куда распаковать/установить,\nкак запустить, как обновить без потери проектов и как удалить приложение.\nИсходный ZIP не называй готовым установщиком. Команды должны соответствовать\nактуальному репозиторию и работать с пробелами/Unicode в пути.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/INSTALL_RU.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Windows package and source startup now documented separately with update/remove/data preservation and quoted Unicode/spaced paths."
+      },
+      "missing_work": "Fresh Windows install/update/uninstall unavailable in Linux; current source commands must be validated in clean accessible environment.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.5",
+      "source_id": "C.6.5",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5949,
+        5954
+      ],
+      "requirement": "C.6.5. Подготовь полный реестр фактических зависимостей: библиотека/утилита,\nроль, точная совместимая версия или диапазон, источник, способ установки,\nобязательность для режима и проверка готовности. Сверь Python/Node, package\nmanagers, frontend/backend dependencies, FFmpeg/ffprobe, кодеки, GPU runtime,\nрендер текста и остальные действительно используемые компоненты.\nНе придумывай версии и команды для библиотек, которых нет в коде.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "scripts/dependency_inventory.py",
+        "studio/doctor.py",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Generated dependency inventory enumerates direct and resolved Python/Node dependencies from manifests/locks with sources, roles and optional groups; external tools documented."
+      },
+      "missing_work": "Hardware-specific GPU/Adobe compatibility and all platform runtime checks remain unverified.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.6",
+      "source_id": "C.6.6",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5956,
+        5960
+      ],
+      "requirement": "C.6.6. Согласуй manifests и lock-файлы, установочные/диагностические скрипты\nи текст руководства. Избегай конфликтующих requirements с инструкциями.\nДля встроенных компонентов не требуй лишней глобальной установки; для\nвнешних объясни официальный способ получения и настройку пути.\nНужны понятная проверка окружения, сообщения об ошибках и воспроизводимый smoke test.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/INSTALL_RU.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "scripts/setup_cloud.sh",
+        "scripts/start_cloud.sh",
+        "studio/doctor.py",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Installer/setup/doctor and generated manifest inventory now document frozen uv/npm install, independent model selection and non-network media smoke."
+      },
+      "missing_work": "Clean Windows/macOS reproducibility remains unverified; retain explicit platform distinctions.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.7",
+      "source_id": "C.6.7",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5962,
+        5968
+      ],
+      "requirement": "C.6.7. Для ВСЕХ поддержанных локальных моделей сделай каталог:\nточный ID/версия/revision; назначение (сценарий, ASR, изображения, I2V, TTS,\nalignment, tracking, upscale и другие реально используемые роли); официальный\nисточник; лицензия/условия доступа; формат весов и вариант квантизации;\nразмер скачивания/диска; RAM/VRAM; совместимость CPU/GPU/ОС; установка;\nпуть хранения; выбор в Felinema; команда или действие проверки; известные ограничения.\nПокажи, что проверено на конкретном оборудовании, а что только заявлено автором.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/LOCAL_MODELS_RU.md",
+        "docs/PROVIDERS.md",
+        "docs/demo/0.8/ltx/weight-provenance.json",
+        "examples/local_models/manifest.json",
+        "pyproject.toml",
+        "studio/doctor.py",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Local model catalog now records supported roles, exact historical GGUF/LTX revisions, format/quantization/license/source, measured or unknown memory, commands and honest unsupported image/upscale/alignment roles."
+      },
+      "missing_work": "Fresh LLM/LTX weights and inference unavailable; exact total LTX storage and measured platform-specific RAM/VRAM remain incomplete. ASR immutable snapshot metadata is recorded at selected installation, not a claimed universal ready model.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.8",
+      "source_id": "C.6.8",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5970,
+        5974
+      ],
+      "requirement": "C.6.8. Не требуй скачивать все тяжёлые веса сразу. Добавь понятный выбор наборов\nпо режиму, прогресс скачивания, продолжение после сбоя и проверку целостности\nпри наличии официальных контрольных сумм. Поддержи существующую установку весов\nв пользовательской папке и повторное использование без второго скачивания.\nНастройка «Модель установлена» и успешный реальный инференс — разные проверки.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/INSTALL_RU.md",
+        "docs/LOCAL_MODELS_RU.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "studio/local_models.py",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Docs select runtime/model by mode; pinned ASR installer supports integrity/resume and existing weights; LTX path is explicit and runtime readiness separated from inference."
+      },
+      "missing_work": "Real interrupted remote model download and complete LTX/LLM managed installer not verified in blocked network environment.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.9",
+      "source_id": "C.6.9",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5976,
+        5981
+      ],
+      "requirement": "C.6.9. Документируй получение и настройку поддержанных API-ключей с официальными\nссылками, ролями моделей, тарифными режимами и проверкой подключения.\nРаздели ключ Gemini/его бесплатный режим, OpenAI, fal, Google image/video,\nTTS-провайдеров и YouTube OAuth. Сохрани весь выбор прежних интеграций.\nВ .env.example/config examples оставляй только placeholders; не публикуй\nнастоящие ключи, токены, cookies, пароли прокси или личные пути.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/GEMINI_RU.md",
+        "docs/PROVIDERS.md",
+        "docs/demo/v7/VEO_API_RU.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Provider documentation separates Gemini tier/key, OpenAI images/text, fal I2V, TTS and YouTube OAuth; budget approval and live-validation limits remain explicit."
+      },
+      "missing_work": "Live connection/model/tariff checks require actual credentials and authorized external spend.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.10",
+      "source_id": "C.6.10",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5983,
+        5987
+      ],
+      "requirement": "C.6.10. Сделай отдельную инструкцию AE: установка поддерживаемой версии,\nпути, проверка эффектов/плагинов/шрифтов, шаблоны, запуск из Felinema,\nминимальный тест, диагностика missing footage/plugin, timeout и отмена.\nОбъясни, какие эффекты работают в native и какие требуют выбранного AE-движка.\nНе добавляй обход лицензий в установку.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "studio/after_effects.py",
+        "tests/test_after_effects_source.py",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Dedicated AE instructions explain source-layer compositor versus flattened-template bridge, minimum recipe version, fonts/effect matchNames, paths, status/aerender, safe process and unsupported operations."
+      },
+      "missing_work": "Actual licensed Adobe version/plugins/render quality and Windows diagnosis still unavailable.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.11",
+      "source_id": "C.6.11",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5989,
+        5995
+      ],
+      "requirement": "C.6.11. В troubleshooting включи: не запускается программа; нет FFmpeg;\nошибки импорта; неподдерживаемый кодек; GPU/память; не скачались веса;\n429/квоты; нет подходящего голоса; не совпадает длительность; анимируется\nтолько первая сцена; низкое качество; нет кириллицы; не найден AE-плагин;\nпрерванный рендер; продолжение проекта и сохранение оплаченных материалов.\nДля каждого — проверяемая причина/диагностика и безопасный способ устранения,\nа не универсальный совет всё переустановить.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/PROVIDERS.md",
+        "docs/TROUBLESHOOTING_RU.md",
+        "pyproject.toml",
+        "studio/doctor.py",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Troubleshooting has specific diagnosis/remediation rows for FFmpeg/import/codecs, GPU/weights/429, voices/duration/all-scene motion/quality/fonts/AE, interruption and persistent cache."
+      },
+      "missing_work": "Validate remedies on target Windows/Adobe/GPU/provider systems; offline tests cannot certify those environments.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.12",
+      "source_id": "C.6.12",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        5997,
+        6002
+      ],
+      "requirement": "C.6.12. Галерея GitHub должна содержать реальные проверенные примеры:\nэдиты; разные субтитры; Story с анимацией всех сцен; 4K; локальный зум как\nотдельный режим; ручной и автоматический запуск. Подпиши provenance, режим\nи ограничения. Большие фильмы, видео, модели, node_modules и виртуальные\nокружения не складывай в обычную историю Git; используй согласованные\nартефакты релиза/хранилище, а в README — рабочие ссылки и лёгкие превью.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/PROVIDERS.md",
+        "docs/demo/0.8/editor/README_RU.md",
+        "docs/validation/v7/story/README.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "Existing gallery preserved; scoped V7 real renderer/20 procedural blocks/4K manifests and previews distinguish historical neural sources, camera, demos and actual file decode."
+      },
+      "missing_work": "Required long all-scene neural Story/quality 4K/AE and complete manual/automatic gallery still absent; do not label procedural 4K as AI quality acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.6.13",
+      "source_id": "C.6.13",
+      "source_part": "C",
+      "section": "C.6",
+      "source_lines": [
+        6004,
+        6009
+      ],
+      "requirement": "C.6.13. При доступе к репозиторию внеси реальные изменения README/docs и\nсвязанных установочных файлов; представь diff/commit/PR по рабочему процессу.\nЕсли запись на GitHub недоступна, сохрани готовые файлы/патч и укажи это точно.\nНе заявляй, что оформление уже опубликовано, когда создан только локальный README.\nПроверь ссылки, команды и установку на чистом доступном окружении; отдельно\nотмечай, если Windows, AE или конкретная локальная модель не проверялись.",
+      "status": "partial",
+      "implementation_paths": [
+        "PLANS.md",
+        "README.md",
+        "README_DESKTOP.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/INSTALL_RU.md",
+        "docs/PROVIDERS.md",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/PROVIDERS.md"
+        ],
+        "finding": "README/docs/setup/diagnostic files are modified in shared checkout; task map records local implementation and proof without claiming published GitHub changes."
+      },
+      "missing_work": "Root checkpoint/clean-environment link/command review and final git summary pending; remote publication not authorized/performed.",
+      "blockers": []
+    },
+    {
+      "id": "C-N01",
+      "source_id": "N01",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6019,
+        6020
+      ],
+      "requirement": "N01. Оба исходных текста учтены полностью; карта требований содержит происхождение\n     A/B/C, реализацию, проверку и непроверенные пункты без потери повторяющихся тем.",
+      "status": "partial",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+      },
+      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C-N02",
+      "source_id": "N02",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6021,
+        6021
+      ],
+      "requirement": "N02. Реестр AE отделяет встроенные эффекты, сторонние плагины, шаблоны и native.",
+      "status": "partial",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+      },
+      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C-N03",
+      "source_id": "N03",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6022,
+        6023
+      ],
+      "requirement": "N03. На реальном доступном материале показаны улучшенные эдиты и конкретные\n     отличия от прежней примитивной обработки, а не только новый список эффектов.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+      },
+      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C-N04",
+      "source_id": "N04",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6024,
+        6025
+      ],
+      "requirement": "N04. Один полный фильм даёт несколько самостоятельных эдитов без ручного выбора\n     сцен; сквозной AE и локальный запуск проверяются раздельно.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+      },
+      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C-N05",
+      "source_id": "N05",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6026,
+        6027
+      ],
+      "requirement": "N05. Каждый сюжетный блок Story связан со своим текстом, изображением,\n     анимацией, озвучкой, субтитрами и финальным интервалом.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N06",
+      "source_id": "N06",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6028,
+        6029
+      ],
+      "requirement": "N06. Разбиение монолога сохраняет смысл и весь окончательный текст без потерь\n     на технических границах TTS-запросов.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N07",
+      "source_id": "N07",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6030,
+        6031
+      ],
+      "requirement": "N07. Картинка с анимацией остаётся на экране до окончания полного монолога блока;\n     следующий блок не начинается раньше и не использует чужую озвучку.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N08",
+      "source_id": "N08",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6032,
+        6033
+      ],
+      "requirement": "N08. Короткий цикл повторяется до фактической длительности голоса без новых\n     I2V-платежей, стоп-кадров и повторного воспроизведения самого голоса.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N09",
+      "source_id": "N09",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6034,
+        6035
+      ],
+      "requirement": "N09. Длительность блока работает в автоматическом и ручном режимах; длина\n     всего видео — автоматически, вручную и в выбранном диапазоне.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N10",
+      "source_id": "N10",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6036,
+        6037
+      ],
+      "requirement": "N10. Несовместимые жёсткие ограничения не приводят к обрезанным словам,\n     неразборчивому ускорению, длинной тишине или скрытой переписи авторского текста.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N11",
+      "source_id": "N11",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6038,
+        6039
+      ],
+      "requirement": "N11. Хуки, комментарии, переходы и субтитры входят в согласованный таймлайн;\n     к концу длинной истории не накапливается рассинхронизация.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N12",
+      "source_id": "N12",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6040,
+        6041
+      ],
+      "requirement": "N12. В режиме оживления всех сцен первая, промежуточные и последняя сцены\n     действительно имеют движение объектов/среды, не только камеры.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+      },
+      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C-N13",
+      "source_id": "N13",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6042,
+        6043
+      ],
+      "requirement": "N13. На тесте минимум 20 сюжетных блоков проверены все сцены, а не только\n     три удобных фрагмента; поздние сцены не становятся зумом после resume.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+      },
+      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C-N14",
+      "source_id": "N14",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6044,
+        6045
+      ],
+      "requirement": "N14. Ошибка I2V, исчерпание квоты/бюджета и повреждённый клип не приводят\n     к скрытому переходу на приближение с фиктивным успешным статусом.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N15",
+      "source_id": "N15",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6046,
+        6047
+      ],
+      "requirement": "N15. Явно выбранный режим зума и выбранный смешанный режим остаются рабочими,\n     но не подменяют I2V; вариативность API/ключей и Gemini Free сохранена.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N16",
+      "source_id": "N16",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6048,
+        6049
+      ],
+      "requirement": "N16. Финальная Story реально экспортирована в заявленных 4K-размерах;\n     источник каждой сцены, его качество и способ масштабирования указаны.",
+      "status": "partial",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": []
+    },
+    {
+      "id": "C-N17",
+      "source_id": "N17",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6050,
+        6051
+      ],
+      "requirement": "N17. Исправление качества видно на реальных кадрах/движении начала, середины\n     и конца, а не только в свойствах файла 3840×2160.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "autotube/models.py",
+        "autotube/motion_validation.py",
+        "autotube/story.py",
+        "docs/requirements/audit-c.json",
+        "tests/test_story_blocks_v7.py"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+      },
+      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C-N18",
+      "source_id": "N18",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6052,
+        6053
+      ],
+      "requirement": "N18. Готов длинный тестовый выпуск с оживлением всех сцен и отдельные 4K-отрывки,\n     с реальными затратами/параметрами либо точным перечнем непроведённых live-тестов.",
+      "status": "external_blocker",
+      "implementation_paths": [
+        "README.md",
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/INSTALL_RU.md",
+        "docs/LOCAL_MODELS_RU.md",
+        "docs/TROUBLESHOOTING_RU.md",
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open."
+      },
+      "missing_work": "Complete all underlying C.1–C.6 live/target-platform/quality scenarios; documentation changes do not prove unavailable inference or Adobe.",
+      "blockers": [
+        "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
+      ]
+    },
+    {
+      "id": "C-N19",
+      "source_id": "N19",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6054,
+        6055
+      ],
+      "requirement": "N19. Голос слышен полностью и разборчиво; субтитры читаемы в конечном разрешении;\n     нет потерянных частей монолога, чёрных провалов и случайного повторения блоков.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/INSTALL_RU.md",
+        "docs/LOCAL_MODELS_RU.md",
+        "docs/TROUBLESHOOTING_RU.md",
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/README.md"
+        ]
+      },
+      "missing_work": "Complete all underlying C.1–C.6 live/target-platform/quality scenarios; documentation changes do not prove unavailable inference or Adobe.",
+      "blockers": []
+    },
+    {
+      "id": "C-N20",
+      "source_id": "N20",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6056,
+        6057
+      ],
+      "requirement": "N20. README оформлен, содержит действительные функции, скриншоты и видео,\n     рабочую навигацию и различает реализованные и непроверенные возможности.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/INSTALL_RU.md",
+        "docs/LOCAL_MODELS_RU.md",
+        "docs/TROUBLESHOOTING_RU.md",
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open."
+      },
+      "missing_work": "Complete all underlying C.1–C.6 live/target-platform/quality scenarios; documentation changes do not prove unavailable inference or Adobe.",
+      "blockers": []
+    },
+    {
+      "id": "C-N21",
+      "source_id": "N21",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6058,
+        6059
+      ],
+      "requirement": "N21. Инструкция готовой сборки и инструкция запуска из исходников проверяемы,\n     соответствуют manifests/lock-файлам и не требуют несуществующих команд.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/INSTALL_RU.md",
+        "docs/LOCAL_MODELS_RU.md",
+        "docs/TROUBLESHOOTING_RU.md",
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open."
+      },
+      "missing_work": "Complete all underlying C.1–C.6 live/target-platform/quality scenarios; documentation changes do not prove unavailable inference or Adobe.",
+      "blockers": []
+    },
+    {
+      "id": "C-N22",
+      "source_id": "N22",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6060,
+        6061
+      ],
+      "requirement": "N22. Все поддержанные библиотеки, утилиты и локальные модели описаны с ролью,\n     установкой, ресурсами, источником, версией и проверкой готовности.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/INSTALL_RU.md",
+        "docs/LOCAL_MODELS_RU.md",
+        "docs/TROUBLESHOOTING_RU.md",
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open."
+      },
+      "missing_work": "Complete all underlying C.1–C.6 live/target-platform/quality scenarios; documentation changes do not prove unavailable inference or Adobe.",
+      "blockers": []
+    },
+    {
+      "id": "C-N23",
+      "source_id": "N23",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6062,
+        6063
+      ],
+      "requirement": "N23. Диагностика, обновление, сохранение проектов, настройка API/AE и восстановление\n     описаны; секреты и тяжёлые веса не попали в публичные исходники.",
+      "status": "partial",
+      "implementation_paths": [
+        "README.md",
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/DEPENDENCIES_RU.md",
+        "docs/INSTALL_RU.md",
+        "docs/LOCAL_MODELS_RU.md",
+        "docs/TROUBLESHOOTING_RU.md",
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "current_repository_documentation_review",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open."
+      },
+      "missing_work": "Complete all underlying C.1–C.6 live/target-platform/quality scenarios; documentation changes do not prove unavailable inference or Adobe.",
+      "blockers": []
+    },
+    {
+      "id": "C-N24",
+      "source_id": "N24",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6064,
+        6065
+      ],
+      "requirement": "N24. Итоговый отчёт различает фактический commit/PR, локальный патч, live/API,\n     native/AE, GPU/Windows, mock и визуальную проверку. Непроверенное не выдано за успех.",
+      "status": "partial",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "historical_artifacts": [
+          "docs/requirements/audit-c.json"
+        ],
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+      },
+      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "blockers": []
+    },
+    {
+      "id": "C.PROSE.5668",
+      "source_id": "C.0",
+      "source_part": "C",
+      "section": "C.0",
+      "source_lines": [
+        5668,
+        5674
+      ],
+      "requirement": "Ты интегрировал плагины из Adobe After Effects? Что-то очень плохое качество у эдитов и они очень примитивны. С озвучкой никаких проблем не должно быть, поскольку по сюжету должны генерироваться картинки. Для каждого кусочка монолога одна картинка, эта картинка зацикливается с анимацией до тех пор пока весь кусочек монолога не будет озвучен (все разбивается на сюжетные блоки и для каждого блока своя картинка и текст из сценария, время картинки и текста для нее выбирается либо автоматически, либо вручную, длина всего видео тоже автоматически либо вручную либо диапазон!). Всё просто! И в длинной истории первая картинка действительно анимируется (на ней движутся объекты), а на всех остальных движется только сама картинка (приближается и отдаляется) - это неправильно, должно быть всегда как с первой картинкой. И очень плохое качество у Story видео, очень низкое, нужно примеры с 4K. Так же оформи по красоте в гитхабе описание софта и гайд на установку! Со всеми библиотеками и локальными моделями и тд\n\nДалее — отдельная конкретизация исполнения и проверки этого нового уточнения.\nСообщения о плохом качестве и поведении первой/последующих сцен — наблюдения\nпользователя. Воспроизведи их на доступных материалах; не утверждай, что причина\nуже установлена или ошибка исправлена, только на основании текста задания.\nЭто дополнение является заданием разработчику, а не отчётом о готовом продукте.",
+      "status": "partial",
+      "implementation_paths": [
+        "docs/demo/0.8/story-long/README.md"
+      ],
+      "validation": "Inspect original examples and actual configuration/history.",
+      "evidence": {
+        "kind": "repository_inspection_only",
+        "fresh_validation": false,
+        "finding": "Historical long-story documentation explicitly says 1 LTX + 19 camera, rather than silent runtime degradation."
+      },
+      "missing_work": "Inspect actual media and all-scene pipeline; record reproducible findings.",
+      "blockers": []
+    },
+    {
+      "id": "C.PROSE.6067",
+      "source_id": "C.final",
+      "source_part": "C",
+      "section": "C.final",
+      "source_lines": [
+        6067,
+        6070
+      ],
+      "requirement": "Предоставь реальные исправления в текущем проекте, готовые примеры и документацию.\nСам этот объединённый промпт не означает, что функции уже реализованы.\nСохранение обеих исходных частей обязательно; новое дополнение не является\nразрешением сократить прежние функции или заменить их одним тестовым роликом.",
+      "status": "in_progress",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "Cross-part requirement matrix and evidence reviewed before declaring complete.",
+      "evidence": {
+        "kind": "audit",
+        "fresh_validation": false
+      },
+      "missing_work": "Implementation, full independent acceptance and exact unresolved blockers.",
+      "blockers": []
+    },
+    {
+      "id": "C.PROSE.6015",
+      "source_id": "C.7.namespace",
+      "source_part": "C",
+      "section": "C.7",
+      "source_lines": [
+        6015,
+        6017
+      ],
+      "requirement": "Идентификаторы N относятся только к этой части C и не переименовывают тесты\nв исходных документах. Для совпадающих ID исходников используй ссылки на\nчасть A/часть B и исходное имя, не меняя их текст и нумерацию.",
+      "status": "verified",
+      "implementation_paths": [
+        "docs/requirements/audit-c.json"
+      ],
+      "validation": "All C acceptance IDs use C-N01..C-N24 and retain original source_id N01..N24; no renumbering of source.",
+      "evidence": {
+        "kind": "source_namespace_check",
+        "fresh_validation": true,
+        "finding": "24 distinct prefixed C acceptance rows and unique requirement IDs; exact source lines retained."
+      },
+      "missing_work": "",
+      "blockers": []
+    }
+  ],
+  "source_sha256": "5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60"
+}

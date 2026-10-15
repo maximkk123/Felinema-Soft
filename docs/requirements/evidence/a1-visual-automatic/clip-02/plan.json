@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "method": "local-measured-visual-boundaries",
+  "clips": [
+    {
+      "asset_id": "whole-available-action-excerpt",
+      "start": 12.041667,
+      "end": 20.083333,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    }
+  ],
+  "candidate": {
+    "id": "visual-9-s00014",
+    "title": "Визуальная последовательность 12.0–20.1",
+    "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+    "text": "",
+    "scene_ids": [
+      "s00009",
+      "s00010",
+      "s00011",
+      "s00012",
+      "s00013",
+      "s00014"
+    ],
+    "intervals": [
+      {
+        "start": 12.041667,
+        "end": 20.083333
+      }
+    ],
+    "theme": "visual-only",
+    "characters": [],
+    "closure": "unknown",
+    "closure_reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+    "context_dependencies": [
+      "no_transcript"
+    ],
+    "semantic_verified": false,
+    "method": "local-measured-visual-boundaries",
+    "asset_id": "whole-available-action-excerpt",
+    "duration": 8.041666,
+    "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+    "selection_used": "edits",
+    "score": -2.00520825
+  },
+  "title": "Визуальная последовательность 12.0–20.1",
+  "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+  "storyline": "visual-only",
+  "completion": {
+    "status": "unknown",
+    "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+    "human_reviewed": false
+  },
+  "index_ids": [
+    "7fa95eb4fd040e1ef493cd0c32b58d4a0829542c84c9b2b6155196cd427cebd4"
+  ],
+  "duration": 8.041666666666666,
+  "warnings": [
+    "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+  ],
+  "analysis_coverage": {
+    "7fa95eb4fd040e1ef493cd0c32b58d4a0829542c84c9b2b6155196cd427cebd4": {
+      "duration_seconds": 36.5,
+      "measured_intervals": [
+        {
+          "start": 0.0,
+          "end": 36.5,
+          "operations": [
+            "shot_boundaries",
+            "audio_energy"
+          ]
+        }
+      ],
+      "sampled_frame_times": [
+        9.125,
+        27.375
+      ],
+      "transcript_intervals": [],
+      "semantic_scene_ids": [],
+      "failed_intervals": [],
+      "limitations": [
+        "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+      ]
+    }
+  },
+  "batch_selection": {
+    "requested_count": 3,
+    "selected_count": 3,
+    "source_overlap_limit": 0.0,
+    "reuse_allowed": false
+  },
+  "pipeline_report": {
+    "stages": [
+      {
+        "stage": "selection",
+        "state": "complete",
+        "performer": "local-measured-visual-boundaries",
+        "parameters": {
+          "candidate": {
+            "id": "visual-9-s00014",
+            "title": "Визуальная последовательность 12.0–20.1",
+            "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+            "text": "",
+            "scene_ids": [
+              "s00009",
+              "s00010",
+              "s00011",
+              "s00012",
+              "s00013",
+              "s00014"
+            ],
+            "intervals": [
+              {
+                "start": 12.041667,
+                "end": 20.083333
+              }
+            ],
+            "theme": "visual-only",
+            "characters": [],
+            "closure": "unknown",
+            "closure_reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+            "context_dependencies": [
+              "no_transcript"
+            ],
+            "semantic_verified": false,
+            "method": "local-measured-visual-boundaries",
+            "asset_id": "whole-available-action-excerpt",
+            "duration": 8.041666,
+            "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+            "selection_used": "edits",
+            "score": -2.00520825
+          },
+          "requested_count": 3
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "pause_removal",
+        "state": "disabled",
+        "performer": "word timestamp intervals",
+        "parameters": {
+          "threshold": 0.6,
+          "padding": 0.12
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "speech_recognition",
+        "state": "not_applicable",
+        "performer": "source transcript/ASR index",
+        "parameters": {
+          "source": "manual",
+          "provider": "local",
+          "model": null,
+          "language": "auto",
+          "timing": "timeline",
+          "asset_id": null
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "subtitles",
+        "state": "disabled",
+        "performer": "clean",
+        "parameters": {
+          "enabled": false,
+          "export": false,
+          "source": "manual",
+          "cue_timing": "timeline",
+          "cue_asset_id": null,
+          "asset_id": null,
+          "language": "auto",
+          "provider": "local",
+          "model_path": null,
+          "cloud_model": null,
+          "audio_channel": "mix",
+          "approved": false,
+          "budget_usd": 0.0,
+          "estimate_usd": 0.0,
+          "template_id": "clean",
+          "template_version": 1,
+          "preset": "clean",
+          "word_mode": "phrase",
+          "keywords": [],
+          "show_speaker": false,
+          "exit_animation": "none",
+          "font": "DejaVu Sans",
+          "font_asset": null,
+          "size": 42,
+          "bold": true,
+          "italic": false,
+          "uppercase": false,
+          "spacing": 0.0,
+          "line_spacing": 1.15,
+          "color": "#ffffff",
+          "accent_color": "#e9b19b",
+          "outline_color": "#151716",
+          "outline": 2.0,
+          "shadow": 1.0,
+          "background": false,
+          "background_color": "#151716",
+          "background_opacity": 0.6,
+          "max_lines": 2,
+          "margin_horizontal": 55,
+          "animation_speed": 1.0,
+          "animation_intensity": 1.0,
+          "glow": 0.0,
+          "word_timing_fallback": "phrase",
+          "font_weight": 700,
+          "animation": "none",
+          "position": "bottom",
+          "max_words": 10,
+          "margin": 55
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "text_layout",
+        "state": "not_applicable",
+        "performer": "shared libass safe-area fitting",
+        "parameters": {
+          "format": "1:1",
+          "resolution": 360,
+          "safe_area": 55
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "effects",
+        "state": "enabled",
+        "performer": "native FFmpeg; actual source/beat timing",
+        "parameters": {
+          "speed_ramp": "none",
+          "dynamic_accents": false,
+          "accent_duration": 0.28,
+          "motion_blur": false,
+          "lut_id": null,
+          "zoom": 0.12,
+          "shake": 0.0,
+          "blur": 0.0,
+          "glow": 0.0,
+          "rgb_split": 0.0,
+          "vignette": 0.0,
+          "grain": 0.0,
+          "flash": false,
+          "contrast": 1.0,
+          "saturation": 1.0,
+          "brightness": 0.0
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "face_tracking",
+        "state": "disabled",
+        "performer": "OpenCV Haar proximity tracker; no identity recognition",
+        "parameters": {
+          "target_x": 0.5,
+          "fit": "fill"
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "color",
+        "state": "enabled",
+        "performer": "SDR contrast/saturation/brightness",
+        "parameters": {
+          "lut_id": null,
+          "contrast": 1.0,
+          "saturation": 1.0,
+          "brightness": 0.0
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "music",
+        "state": "disabled",
+        "performer": "no track selected",
+        "parameters": {
+          "asset_id": null,
+          "source_volume": 1.0,
+          "music_volume": 0.18,
+          "ducking": true,
+          "selection": null
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "beat_sync",
+        "state": "disabled",
+        "performer": "measured energy onsets; grid remains labeled",
+        "parameters": {
+          "enabled": false,
+          "bpm": 120.0,
+          "phase": 0.0,
+          "start": 0.0,
+          "density": "balanced",
+          "allow_repeats": false,
+          "beat_sync": "onsets",
+          "preserve_speech": true,
+          "placement": "end",
+          "duration": null,
+          "require_distinct_shots": true,
+          "minimum_shot_duration": 0.16
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "transitions",
+        "state": "cut",
+        "performer": "cut",
+        "parameters": {
+          "type": "cut",
+          "duration": 0.25
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      },
+      {
+        "stage": "final_drop",
+        "state": "disabled",
+        "performer": "different related source shots, chronological",
+        "parameters": {},
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "output_duration": 8.041666666666666
+      }
+    ],
+    "preparation_seconds": 0.0009864999997262203,
+    "semantic_artistic_review": false
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "inspected_roots": [
+    {
+      "path": "/workspace/shared",
+      "exists": true,
+      "files": []
+    },
+    {
+      "path": "/workspace/library-files",
+      "exists": true,
+      "files": []
+    },
+    {
+      "path": "/workspace/attachments",
+      "exists": true,
+      "files": [
+        {
+          "path": "/workspace/attachments/1b87285a-b741-4c02-8462-e26ad4e9c829/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt",
+          "size": 674562,
+          "sha256": "5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60"
+        },
+        {
+          "path": "/workspace/attachments/f8b5fd21-31b2-44ad-99e0-4ae964efb723/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt",
+          "size": 674562,
+          "sha256": "5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60"
+        },
+        {
+          "path": "/workspace/attachments/5b5ff9c3-189a-4a2b-bcc8-0f0d34b2f031/Felinema_Codex_Work_Until_Verified_Result.txt",
+          "size": 15694,
+          "sha256": "fa9b0f001ced592e2a8d05b2e5081c7e94a8f84ed68c5559fa23e05865ea4d41"
+        },
+        {
+          "path": "/workspace/attachments/82199943-3818-4656-9f6f-f5af21549099/Felinema_Codex_Work_Until_Verified_Result (1).txt",
+          "size": 15694,
+          "sha256": "fa9b0f001ced592e2a8d05b2e5081c7e94a8f84ed68c5559fa23e05865ea4d41"
+        }
+      ]
+    }
+  ],
+  "media_candidates": [],
+  "source_recording_status": "missing-input",
+  "prior_chat_access": false
+}

@@ -1,0 +1,77 @@
+{
+  "reports": {
+    "baseline": {
+      "video": "baseline/output.mp4",
+      "duration": 5.0,
+      "source_map": [
+        {
+          "asset_id": "complete-available-action-excerpt",
+          "src_in": 0.0,
+          "src_out": 5.0,
+          "out_in": 0.0,
+          "out_out": 5.0,
+          "speed": 1.0,
+          "crop": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 1.0,
+            "h": 1.0
+          },
+          "speed_curve": [],
+          "effect": "",
+          "reason": "manual"
+        }
+      ]
+    },
+    "animated": {
+      "video": "animated/output.mp4",
+      "duration": 5.0,
+      "source_map": [
+        {
+          "asset_id": "complete-available-action-excerpt",
+          "src_in": 0.0,
+          "src_out": 5.0,
+          "out_in": 0.0,
+          "out_out": 5.0,
+          "speed": 1.0,
+          "crop": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 1.0,
+            "h": 1.0
+          },
+          "speed_curve": [],
+          "effect": "",
+          "reason": "manual"
+        }
+      ]
+    }
+  },
+  "frame_metrics": [
+    {
+      "at": 0,
+      "mean_pixel_difference": 0.5818801440329218
+    },
+    {
+      "at": 2.5,
+      "mean_pixel_difference": 15.6446579218107
+    },
+    {
+      "at": 4.958333333333333,
+      "mean_pixel_difference": 1.539727366255144
+    }
+  ],
+  "audio_sha256": {
+    "baseline": "75fc72f7d4c6a83ded2ca77d8811256fcec1d5696e2e1c06492a018700219a4a",
+    "animated": "75fc72f7d4c6a83ded2ca77d8811256fcec1d5696e2e1c06492a018700219a4a"
+  },
+  "audio_identical": true,
+  "elapsed_seconds": 4.127471129999776,
+  "api_cost_usd": 0,
+  "source": "docs/demo/0.8/editor/action-manual-selection/output.mp4",
+  "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
+  "source_material": "Existing manually selected Sintel action excerpt; this test changes only zoom on deterministic first5 seconds, not scene-selection acceptance.",
+  "copyright": "Blender Foundation | durian.blender.org",
+  "license": "CC BY 3.0",
+  "scope": "Actual animated effect and preservation of timing/audio. No full-film semantic/AE/reference-equivalence claim."
+}

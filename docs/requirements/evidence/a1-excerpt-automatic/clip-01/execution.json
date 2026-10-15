@@ -1,0 +1,10 @@
+{
+  "engine": "native-editor-0.8.0-v2",
+  "cloud_requests": 0,
+  "planner": "local-complete-utterance-rules",
+  "asr": null,
+  "elapsed_seconds": 0.9000406909999583,
+  "warnings": [
+    "Найдено 2 подходящих неповторяющихся фрагментов из 4; случайные куски и дубликаты не добавлены."
+  ]
+}

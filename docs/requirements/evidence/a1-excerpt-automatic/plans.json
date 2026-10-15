@@ -1,0 +1,302 @@
+{
+  "plans": [
+    {
+      "version": 1,
+      "method": "local-complete-utterance-rules",
+      "clips": [
+        {
+          "asset_id": "whole-available-excerpt",
+          "start": 0.0,
+          "end": 8.335999999999999,
+          "speed": 1.0,
+          "crop": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 1.0,
+            "h": 1.0
+          },
+          "transition_before": "inherit",
+          "speed_curve": []
+        }
+      ],
+      "candidate": {
+        "id": "utterance-0-2",
+        "title": "You're a fool for traveling alone,\nso completely unprepared.",
+        "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you.",
+        "text": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you.",
+        "scene_ids": [
+          "s00000",
+          "s00001"
+        ],
+        "intervals": [
+          {
+            "start": 0,
+            "end": 8.335999999999999
+          }
+        ],
+        "theme": "alone, blood's, completely, flowing, fool, lucky, still, thank",
+        "characters": [],
+        "closure": "complete",
+        "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+        "context_dependencies": [],
+        "context_before": "",
+        "context_after": "So...",
+        "evidence_quotes": [
+          "You're a fool for traveling alone,\nso completely unprepared.",
+          "Thank you."
+        ],
+        "semantic_verified": false,
+        "method": "local-complete-utterance-rules",
+        "asset_id": "whole-available-excerpt",
+        "duration": 8.335999999999999,
+        "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+        "selection_used": "edits",
+        "score": 0.5080000000000002
+      },
+      "title": "You're a fool for traveling alone,\nso completely unprepared.",
+      "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you.",
+      "storyline": "alone, blood's, completely, flowing, fool, lucky, still, thank",
+      "completion": {
+        "status": "complete",
+        "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+        "human_reviewed": false
+      },
+      "index_ids": [
+        "4ee7852f7baa2b2d78c2f00fde2723ad43c34631a04eb6b40d37bd3e052995ae"
+      ],
+      "duration": 8.333333333333334,
+      "warnings": [
+        "Найдено 2 подходящих неповторяющихся фрагментов из 4; случайные куски и дубликаты не добавлены."
+      ],
+      "analysis_coverage": {
+        "4ee7852f7baa2b2d78c2f00fde2723ad43c34631a04eb6b40d37bd3e052995ae": {
+          "duration_seconds": 36.833333,
+          "measured_intervals": [
+            {
+              "start": 0.0,
+              "end": 36.833333,
+              "operations": [
+                "shot_boundaries",
+                "audio_energy"
+              ]
+            }
+          ],
+          "sampled_frame_times": [
+            9.208,
+            27.625
+          ],
+          "transcript_intervals": [
+            {
+              "start": 0.12,
+              "end": 3.366
+            },
+            {
+              "start": 3.666,
+              "end": 6.716
+            },
+            {
+              "start": 7.166,
+              "end": 8.216
+            },
+            {
+              "start": 9.292,
+              "end": 10.792
+            },
+            {
+              "start": 11.192,
+              "end": 15.467
+            },
+            {
+              "start": 16.541,
+              "end": 19.041
+            },
+            {
+              "start": 19.541,
+              "end": 23.742
+            },
+            {
+              "start": 24.942,
+              "end": 26.542
+            },
+            {
+              "start": 30.392,
+              "end": 32.746
+            },
+            {
+              "start": 33.946,
+              "end": 36.829
+            }
+          ],
+          "semantic_scene_ids": [],
+          "failed_intervals": [],
+          "limitations": [
+            "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+          ]
+        }
+      },
+      "batch_selection": {
+        "requested_count": 4,
+        "selected_count": 2,
+        "source_overlap_limit": 0.0,
+        "reuse_allowed": false
+      }
+    },
+    {
+      "version": 1,
+      "method": "local-complete-utterance-rules",
+      "clips": [
+        {
+          "asset_id": "whole-available-excerpt",
+          "start": 30.272,
+          "end": 36.833333,
+          "speed": 1.0,
+          "crop": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 1.0,
+            "h": 1.0
+          },
+          "transition_before": "inherit",
+          "speed_curve": []
+        }
+      ],
+      "candidate": {
+        "id": "utterance-8-9",
+        "title": "A dangerous quest for a lone hunter.",
+        "summary": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+        "text": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+        "scene_ids": [
+          "s00017",
+          "s00018",
+          "s00019",
+          "s00020",
+          "s00021",
+          "s00022",
+          "s00023",
+          "s00024",
+          "s00025",
+          "s00026",
+          "s00027",
+          "s00028",
+          "s00029",
+          "s00030",
+          "s00031"
+        ],
+        "intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "theme": "alone, been, dangerous, hunter, i've, lone, long, quest",
+        "characters": [],
+        "closure": "complete",
+        "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+        "context_dependencies": [],
+        "context_before": "A dragon.",
+        "context_after": "",
+        "evidence_quotes": [
+          "A dangerous quest for a lone hunter.",
+          "I've been alone for\nas long as I can remember."
+        ],
+        "semantic_verified": false,
+        "method": "local-complete-utterance-rules",
+        "asset_id": "whole-available-excerpt",
+        "duration": 6.561333000000005,
+        "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+        "selection_used": "edits",
+        "score": 0.2701666250000006
+      },
+      "title": "A dangerous quest for a lone hunter.",
+      "summary": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+      "storyline": "alone, been, dangerous, hunter, i've, lone, long, quest",
+      "completion": {
+        "status": "complete",
+        "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+        "human_reviewed": false
+      },
+      "index_ids": [
+        "4ee7852f7baa2b2d78c2f00fde2723ad43c34631a04eb6b40d37bd3e052995ae"
+      ],
+      "duration": 6.541666666666667,
+      "warnings": [
+        "Найдено 2 подходящих неповторяющихся фрагментов из 4; случайные куски и дубликаты не добавлены."
+      ],
+      "analysis_coverage": {
+        "4ee7852f7baa2b2d78c2f00fde2723ad43c34631a04eb6b40d37bd3e052995ae": {
+          "duration_seconds": 36.833333,
+          "measured_intervals": [
+            {
+              "start": 0.0,
+              "end": 36.833333,
+              "operations": [
+                "shot_boundaries",
+                "audio_energy"
+              ]
+            }
+          ],
+          "sampled_frame_times": [
+            9.208,
+            27.625
+          ],
+          "transcript_intervals": [
+            {
+              "start": 0.12,
+              "end": 3.366
+            },
+            {
+              "start": 3.666,
+              "end": 6.716
+            },
+            {
+              "start": 7.166,
+              "end": 8.216
+            },
+            {
+              "start": 9.292,
+              "end": 10.792
+            },
+            {
+              "start": 11.192,
+              "end": 15.467
+            },
+            {
+              "start": 16.541,
+              "end": 19.041
+            },
+            {
+              "start": 19.541,
+              "end": 23.742
+            },
+            {
+              "start": 24.942,
+              "end": 26.542
+            },
+            {
+              "start": 30.392,
+              "end": 32.746
+            },
+            {
+              "start": 33.946,
+              "end": 36.829
+            }
+          ],
+          "semantic_scene_ids": [],
+          "failed_intervals": [],
+          "limitations": [
+            "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+          ]
+        }
+      },
+      "batch_selection": {
+        "requested_count": 4,
+        "selected_count": 2,
+        "source_overlap_limit": 0.0,
+        "reuse_allowed": false
+      }
+    }
+  ],
+  "index_ids": [
+    "4ee7852f7baa2b2d78c2f00fde2723ad43c34631a04eb6b40d37bd3e052995ae"
+  ]
+}

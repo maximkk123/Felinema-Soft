@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "method": "local-complete-utterance-rules",
+  "clips": [
+    {
+      "asset_id": "whole-available-excerpt",
+      "start": 30.272,
+      "end": 36.833333,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "transition_before": "inherit",
+      "speed_curve": []
+    }
+  ],
+  "candidate": {
+    "id": "utterance-8-9",
+    "title": "A dangerous quest for a lone hunter.",
+    "summary": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+    "text": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+    "scene_ids": [
+      "s00017",
+      "s00018",
+      "s00019",
+      "s00020",
+      "s00021",
+      "s00022",
+      "s00023",
+      "s00024",
+      "s00025",
+      "s00026",
+      "s00027",
+      "s00028",
+      "s00029",
+      "s00030",
+      "s00031"
+    ],
+    "intervals": [
+      {
+        "start": 30.272,
+        "end": 36.833333
+      }
+    ],
+    "theme": "alone, been, dangerous, hunter, i've, lone, long, quest",
+    "characters": [],
+    "closure": "complete",
+    "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+    "context_dependencies": [],
+    "context_before": "A dragon.",
+    "context_after": "",
+    "evidence_quotes": [
+      "A dangerous quest for a lone hunter.",
+      "I've been alone for\nas long as I can remember."
+    ],
+    "semantic_verified": false,
+    "method": "local-complete-utterance-rules",
+    "asset_id": "whole-available-excerpt",
+    "duration": 6.561333000000005,
+    "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+    "selection_used": "edits",
+    "score": 0.2701666250000006
+  },
+  "title": "A dangerous quest for a lone hunter.",
+  "summary": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+  "storyline": "alone, been, dangerous, hunter, i've, lone, long, quest",
+  "completion": {
+    "status": "complete",
+    "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+    "human_reviewed": false
+  },
+  "index_ids": [
+    "4ee7852f7baa2b2d78c2f00fde2723ad43c34631a04eb6b40d37bd3e052995ae"
+  ],
+  "duration": 6.541666666666667,
+  "warnings": [
+    "Найдено 2 подходящих неповторяющихся фрагментов из 4; случайные куски и дубликаты не добавлены."
+  ],
+  "analysis_coverage": {
+    "4ee7852f7baa2b2d78c2f00fde2723ad43c34631a04eb6b40d37bd3e052995ae": {
+      "duration_seconds": 36.833333,
+      "measured_intervals": [
+        {
+          "start": 0.0,
+          "end": 36.833333,
+          "operations": [
+            "shot_boundaries",
+            "audio_energy"
+          ]
+        }
+      ],
+      "sampled_frame_times": [
+        9.208,
+        27.625
+      ],
+      "transcript_intervals": [
+        {
+          "start": 0.12,
+          "end": 3.366
+        },
+        {
+          "start": 3.666,
+          "end": 6.716
+        },
+        {
+          "start": 7.166,
+          "end": 8.216
+        },
+        {
+          "start": 9.292,
+          "end": 10.792
+        },
+        {
+          "start": 11.192,
+          "end": 15.467
+        },
+        {
+          "start": 16.541,
+          "end": 19.041
+        },
+        {
+          "start": 19.541,
+          "end": 23.742
+        },
+        {
+          "start": 24.942,
+          "end": 26.542
+        },
+        {
+          "start": 30.392,
+          "end": 32.746
+        },
+        {
+          "start": 33.946,
+          "end": 36.829
+        }
+      ],
+      "semantic_scene_ids": [],
+      "failed_intervals": [],
+      "limitations": [
+        "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+      ]
+    }
+  },
+  "batch_selection": {
+    "requested_count": 4,
+    "selected_count": 2,
+    "source_overlap_limit": 0.0,
+    "reuse_allowed": false
+  },
+  "pipeline_report": {
+    "stages": [
+      {
+        "stage": "selection",
+        "state": "complete",
+        "performer": "local-complete-utterance-rules",
+        "parameters": {
+          "candidate": {
+            "id": "utterance-8-9",
+            "title": "A dangerous quest for a lone hunter.",
+            "summary": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+            "text": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+            "scene_ids": [
+              "s00017",
+              "s00018",
+              "s00019",
+              "s00020",
+              "s00021",
+              "s00022",
+              "s00023",
+              "s00024",
+              "s00025",
+              "s00026",
+              "s00027",
+              "s00028",
+              "s00029",
+              "s00030",
+              "s00031"
+            ],
+            "intervals": [
+              {
+                "start": 30.272,
+                "end": 36.833333
+              }
+            ],
+            "theme": "alone, been, dangerous, hunter, i've, lone, long, quest",
+            "characters": [],
+            "closure": "complete",
+            "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+            "context_dependencies": [],
+            "context_before": "A dragon.",
+            "context_after": "",
+            "evidence_quotes": [
+              "A dangerous quest for a lone hunter.",
+              "I've been alone for\nas long as I can remember."
+            ],
+            "semantic_verified": false,
+            "method": "local-complete-utterance-rules",
+            "asset_id": "whole-available-excerpt",
+            "duration": 6.561333000000005,
+            "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+            "selection_used": "edits",
+            "score": 0.2701666250000006
+          },
+          "requested_count": 4
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "pause_removal",
+        "state": "disabled",
+        "performer": "word timestamp intervals",
+        "parameters": {
+          "threshold": 0.6,
+          "padding": 0.12
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "speech_recognition",
+        "state": "reused_manual",
+        "performer": "source transcript/ASR index",
+        "parameters": {
+          "source": "manual",
+          "provider": "local",
+          "model": null,
+          "language": "auto",
+          "timing": "source",
+          "asset_id": "whole-available-excerpt",
+          "cues": [
+            {
+              "start": 0.12,
+              "end": 3.366,
+              "text": "You're a fool for traveling alone,\nso completely unprepared.",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 3.666,
+              "end": 6.716,
+              "text": "You're lucky your blood's still flowing.",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 7.166,
+              "end": 8.216,
+              "text": "Thank you.",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 9.292,
+              "end": 10.792,
+              "text": "So...",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 11.192,
+              "end": 15.467,
+              "text": "What brings you to\nthe land of the gatekeepers?",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 16.541,
+              "end": 19.041,
+              "text": "I'm searching for someone.",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 19.541,
+              "end": 23.742,
+              "text": "Someone very dear?\nA kindred spirit?",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 24.942,
+              "end": 26.542,
+              "text": "A dragon.",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 30.392,
+              "end": 32.746,
+              "text": "A dangerous quest for a lone hunter.",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            },
+            {
+              "start": 33.946,
+              "end": 36.829,
+              "text": "I've been alone for\nas long as I can remember.",
+              "words": [],
+              "accent": false,
+              "speaker": ""
+            }
+          ]
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "subtitles",
+        "state": "disabled",
+        "performer": "clean",
+        "parameters": {
+          "enabled": false,
+          "export": false,
+          "source": "manual",
+          "cue_timing": "source",
+          "cue_asset_id": "whole-available-excerpt",
+          "asset_id": null,
+          "language": "auto",
+          "provider": "local",
+          "model_path": null,
+          "cloud_model": null,
+          "audio_channel": "mix",
+          "approved": false,
+          "budget_usd": 0.0,
+          "estimate_usd": 0.0,
+          "template_id": "clean",
+          "template_version": 1,
+          "preset": "clean",
+          "word_mode": "phrase",
+          "keywords": [],
+          "show_speaker": false,
+          "exit_animation": "none",
+          "font": "DejaVu Sans",
+          "font_asset": null,
+          "size": 42,
+          "bold": true,
+          "italic": false,
+          "uppercase": false,
+          "spacing": 0.0,
+          "line_spacing": 1.15,
+          "color": "#ffffff",
+          "accent_color": "#e9b19b",
+          "outline_color": "#151716",
+          "outline": 2.0,
+          "shadow": 1.0,
+          "background": false,
+          "background_color": "#151716",
+          "background_opacity": 0.6,
+          "max_lines": 2,
+          "margin_horizontal": 55,
+          "animation_speed": 1.0,
+          "animation_intensity": 1.0,
+          "glow": 0.0,
+          "word_timing_fallback": "phrase",
+          "font_weight": 700,
+          "animation": "none",
+          "position": "bottom",
+          "max_words": 10,
+          "margin": 55
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "text_layout",
+        "state": "not_applicable",
+        "performer": "shared libass safe-area fitting",
+        "parameters": {
+          "format": "9:16",
+          "resolution": 360,
+          "safe_area": 55
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "effects",
+        "state": "disabled",
+        "performer": "native FFmpeg; actual source/beat timing",
+        "parameters": {
+          "speed_ramp": "none",
+          "dynamic_accents": false,
+          "accent_duration": 0.28,
+          "motion_blur": false,
+          "lut_id": null,
+          "zoom": 0.0,
+          "shake": 0.0,
+          "blur": 0.0,
+          "glow": 0.0,
+          "rgb_split": 0.0,
+          "vignette": 0.0,
+          "grain": 0.0,
+          "flash": false,
+          "contrast": 1.0,
+          "saturation": 1.0,
+          "brightness": 0.0
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "face_tracking",
+        "state": "disabled",
+        "performer": "OpenCV Haar proximity tracker; no identity recognition",
+        "parameters": {
+          "target_x": 0.5,
+          "fit": "fill"
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "color",
+        "state": "enabled",
+        "performer": "SDR contrast/saturation/brightness",
+        "parameters": {
+          "lut_id": null,
+          "contrast": 1.0,
+          "saturation": 1.0,
+          "brightness": 0.0
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "music",
+        "state": "disabled",
+        "performer": "no track selected",
+        "parameters": {
+          "asset_id": null,
+          "source_volume": 1.0,
+          "music_volume": 0.18,
+          "ducking": true,
+          "selection": null
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "beat_sync",
+        "state": "disabled",
+        "performer": "measured energy onsets; grid remains labeled",
+        "parameters": {
+          "enabled": false,
+          "bpm": 120.0,
+          "phase": 0.0,
+          "start": 0.0,
+          "density": "balanced",
+          "allow_repeats": false,
+          "beat_sync": "onsets",
+          "preserve_speech": true,
+          "placement": "end",
+          "duration": null,
+          "require_distinct_shots": true,
+          "minimum_shot_duration": 0.16
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "transitions",
+        "state": "cut",
+        "performer": "cut",
+        "parameters": {
+          "type": "cut",
+          "duration": 0.25
+        },
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      },
+      {
+        "stage": "final_drop",
+        "state": "disabled",
+        "performer": "different related source shots, chronological",
+        "parameters": {},
+        "api_cost": 0,
+        "input_intervals": [
+          {
+            "start": 30.272,
+            "end": 36.833333
+          }
+        ],
+        "output_duration": 6.541666666666667
+      }
+    ],
+    "preparation_seconds": 0.001112381999973877,
+    "semantic_artistic_review": false
+  }
+}

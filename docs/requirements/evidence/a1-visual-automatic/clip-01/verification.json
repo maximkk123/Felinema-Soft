@@ -1,0 +1,72 @@
+{
+  "type": "video",
+  "duration": 8.0,
+  "width": 360,
+  "height": 360,
+  "has_audio": true,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": "24/1",
+  "color_transfer": null,
+  "color_primaries": null,
+  "color_space": "bt709",
+  "sample_rate": 48000,
+  "bytes": 705316,
+  "video_start_time": 0.0,
+  "video_duration": 8.0,
+  "audio_start_time": 0.0,
+  "audio_duration": 8.0,
+  "decoded": true,
+  "verified": true,
+  "signal_checks": {
+    "black_intervals": [],
+    "audio_rms_db": -20.582463,
+    "audio_silent": false,
+    "av_start_delta_seconds": 0.0,
+    "av_end_delta_seconds": 0.0,
+    "warnings": [],
+    "semantic_lip_sync_verified": false
+  },
+  "checks": [
+    "ffprobe",
+    "full_decode",
+    "duration",
+    "H264_AAC",
+    "resolution",
+    "fps"
+  ],
+  "actual_seconds": 8.0,
+  "content_seconds": 8.0,
+  "final_seconds": 8.0,
+  "preview": false,
+  "source_time_map": [
+    {
+      "asset_id": "whole-available-action-excerpt",
+      "src_in": 28.5,
+      "src_out": 36.5,
+      "out_in": 0.0,
+      "out_out": 8.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "warnings": [
+    "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+  ],
+  "render_performance": {
+    "total_seconds": 0.9285906799996155,
+    "cache_hits": 1,
+    "segment_count": 1,
+    "final_video_reencoded": false,
+    "stages": []
+  },
+  "human_artistic_review": false
+}

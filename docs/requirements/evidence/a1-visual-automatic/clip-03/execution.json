@@ -1,0 +1,10 @@
+{
+  "engine": "native-editor-0.8.0-v2",
+  "cloud_requests": 0,
+  "planner": "local-measured-visual-boundaries",
+  "asr": null,
+  "elapsed_seconds": 0.7951077499997155,
+  "warnings": [
+    "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+  ]
+}

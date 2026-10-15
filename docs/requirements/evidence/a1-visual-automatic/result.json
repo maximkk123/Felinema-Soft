@@ -1,0 +1,385 @@
+{
+  "files": [
+    "clip-01/timeline.json",
+    "clip-01/output.mp4",
+    "clip-01/verification.json",
+    "clip-01/execution.json",
+    "clip-01/pipeline-report.json",
+    "clip-01/plan.json",
+    "clip-02/timeline.json",
+    "clip-02/output.mp4",
+    "clip-02/verification.json",
+    "clip-02/execution.json",
+    "clip-02/pipeline-report.json",
+    "clip-02/plan.json",
+    "clip-03/timeline.json",
+    "clip-03/output.mp4",
+    "clip-03/verification.json",
+    "clip-03/execution.json",
+    "clip-03/pipeline-report.json",
+    "clip-03/plan.json",
+    "outputs.json",
+    "plans.json"
+  ],
+  "output": "clip-01/output.mp4",
+  "outputs": [
+    {
+      "filename": "clip-01/output.mp4",
+      "duration": 8.0,
+      "width": 360,
+      "height": 360,
+      "title": "Визуальная последовательность 28.5–36.5",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "selection_used": "edits"
+    },
+    {
+      "filename": "clip-02/output.mp4",
+      "duration": 8.041667,
+      "width": 360,
+      "height": 360,
+      "title": "Визуальная последовательность 12.0–20.1",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "selection_used": "edits"
+    },
+    {
+      "filename": "clip-03/output.mp4",
+      "duration": 8.041667,
+      "width": 360,
+      "height": 360,
+      "title": "Визуальная последовательность 0.0–8.0",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "selection_used": "edits"
+    }
+  ],
+  "plans": [
+    {
+      "version": 1,
+      "method": "local-measured-visual-boundaries",
+      "clips": [
+        {
+          "asset_id": "whole-available-action-excerpt",
+          "start": 28.5,
+          "end": 36.5,
+          "speed": 1.0,
+          "crop": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 1.0,
+            "h": 1.0
+          },
+          "transition_before": "inherit",
+          "speed_curve": []
+        }
+      ],
+      "candidate": {
+        "id": "visual-25-s00036",
+        "title": "Визуальная последовательность 28.5–36.5",
+        "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+        "text": "",
+        "scene_ids": [
+          "s00025",
+          "s00026",
+          "s00027",
+          "s00028",
+          "s00029",
+          "s00030",
+          "s00031",
+          "s00032",
+          "s00033",
+          "s00034",
+          "s00035",
+          "s00036"
+        ],
+        "intervals": [
+          {
+            "start": 28.5,
+            "end": 36.5
+          }
+        ],
+        "theme": "visual-only",
+        "characters": [],
+        "closure": "unknown",
+        "closure_reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "context_dependencies": [
+          "no_transcript"
+        ],
+        "semantic_verified": false,
+        "method": "local-measured-visual-boundaries",
+        "asset_id": "whole-available-action-excerpt",
+        "duration": 8.0,
+        "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+        "selection_used": "edits",
+        "score": -2.0
+      },
+      "title": "Визуальная последовательность 28.5–36.5",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "index_ids": [
+        "7fa95eb4fd040e1ef493cd0c32b58d4a0829542c84c9b2b6155196cd427cebd4"
+      ],
+      "duration": 8.0,
+      "warnings": [
+        "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+      ],
+      "analysis_coverage": {
+        "7fa95eb4fd040e1ef493cd0c32b58d4a0829542c84c9b2b6155196cd427cebd4": {
+          "duration_seconds": 36.5,
+          "measured_intervals": [
+            {
+              "start": 0.0,
+              "end": 36.5,
+              "operations": [
+                "shot_boundaries",
+                "audio_energy"
+              ]
+            }
+          ],
+          "sampled_frame_times": [
+            9.125,
+            27.375
+          ],
+          "transcript_intervals": [],
+          "semantic_scene_ids": [],
+          "failed_intervals": [],
+          "limitations": [
+            "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+          ]
+        }
+      },
+      "batch_selection": {
+        "requested_count": 3,
+        "selected_count": 3,
+        "source_overlap_limit": 0.0,
+        "reuse_allowed": false
+      }
+    },
+    {
+      "version": 1,
+      "method": "local-measured-visual-boundaries",
+      "clips": [
+        {
+          "asset_id": "whole-available-action-excerpt",
+          "start": 12.041667,
+          "end": 20.083333,
+          "speed": 1.0,
+          "crop": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 1.0,
+            "h": 1.0
+          },
+          "transition_before": "inherit",
+          "speed_curve": []
+        }
+      ],
+      "candidate": {
+        "id": "visual-9-s00014",
+        "title": "Визуальная последовательность 12.0–20.1",
+        "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+        "text": "",
+        "scene_ids": [
+          "s00009",
+          "s00010",
+          "s00011",
+          "s00012",
+          "s00013",
+          "s00014"
+        ],
+        "intervals": [
+          {
+            "start": 12.041667,
+            "end": 20.083333
+          }
+        ],
+        "theme": "visual-only",
+        "characters": [],
+        "closure": "unknown",
+        "closure_reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "context_dependencies": [
+          "no_transcript"
+        ],
+        "semantic_verified": false,
+        "method": "local-measured-visual-boundaries",
+        "asset_id": "whole-available-action-excerpt",
+        "duration": 8.041666,
+        "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+        "selection_used": "edits",
+        "score": -2.00520825
+      },
+      "title": "Визуальная последовательность 12.0–20.1",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "index_ids": [
+        "7fa95eb4fd040e1ef493cd0c32b58d4a0829542c84c9b2b6155196cd427cebd4"
+      ],
+      "duration": 8.041666666666666,
+      "warnings": [
+        "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+      ],
+      "analysis_coverage": {
+        "7fa95eb4fd040e1ef493cd0c32b58d4a0829542c84c9b2b6155196cd427cebd4": {
+          "duration_seconds": 36.5,
+          "measured_intervals": [
+            {
+              "start": 0.0,
+              "end": 36.5,
+              "operations": [
+                "shot_boundaries",
+                "audio_energy"
+              ]
+            }
+          ],
+          "sampled_frame_times": [
+            9.125,
+            27.375
+          ],
+          "transcript_intervals": [],
+          "semantic_scene_ids": [],
+          "failed_intervals": [],
+          "limitations": [
+            "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+          ]
+        }
+      },
+      "batch_selection": {
+        "requested_count": 3,
+        "selected_count": 3,
+        "source_overlap_limit": 0.0,
+        "reuse_allowed": false
+      }
+    },
+    {
+      "version": 1,
+      "method": "local-measured-visual-boundaries",
+      "clips": [
+        {
+          "asset_id": "whole-available-action-excerpt",
+          "start": 0.0,
+          "end": 8.041667,
+          "speed": 1.0,
+          "crop": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 1.0,
+            "h": 1.0
+          },
+          "transition_before": "inherit",
+          "speed_curve": []
+        }
+      ],
+      "candidate": {
+        "id": "visual-0-s00001",
+        "title": "Визуальная последовательность 0.0–8.0",
+        "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+        "text": "",
+        "scene_ids": [
+          "s00000",
+          "s00001"
+        ],
+        "intervals": [
+          {
+            "start": 0.0,
+            "end": 8.041667
+          }
+        ],
+        "theme": "visual-only",
+        "characters": [],
+        "closure": "unknown",
+        "closure_reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "context_dependencies": [
+          "no_transcript"
+        ],
+        "semantic_verified": false,
+        "method": "local-measured-visual-boundaries",
+        "asset_id": "whole-available-action-excerpt",
+        "duration": 8.041667,
+        "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+        "selection_used": "edits",
+        "score": -2.005208375
+      },
+      "title": "Визуальная последовательность 0.0–8.0",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "index_ids": [
+        "7fa95eb4fd040e1ef493cd0c32b58d4a0829542c84c9b2b6155196cd427cebd4"
+      ],
+      "duration": 8.041666666666666,
+      "warnings": [
+        "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+      ],
+      "analysis_coverage": {
+        "7fa95eb4fd040e1ef493cd0c32b58d4a0829542c84c9b2b6155196cd427cebd4": {
+          "duration_seconds": 36.5,
+          "measured_intervals": [
+            {
+              "start": 0.0,
+              "end": 36.5,
+              "operations": [
+                "shot_boundaries",
+                "audio_energy"
+              ]
+            }
+          ],
+          "sampled_frame_times": [
+            9.125,
+            27.375
+          ],
+          "transcript_intervals": [],
+          "semantic_scene_ids": [],
+          "failed_intervals": [],
+          "limitations": [
+            "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+          ]
+        }
+      },
+      "batch_selection": {
+        "requested_count": 3,
+        "selected_count": 3,
+        "source_overlap_limit": 0.0,
+        "reuse_allowed": false
+      }
+    }
+  ],
+  "failures": [],
+  "requested_count": 3,
+  "selected_count": 3,
+  "completed_count": 3,
+  "shortfall": 0,
+  "partial": false,
+  "warnings": [
+    "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+  ]
+}

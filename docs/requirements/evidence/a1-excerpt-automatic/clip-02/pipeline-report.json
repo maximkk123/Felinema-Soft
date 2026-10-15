@@ -1,0 +1,547 @@
+{
+  "stages": [
+    {
+      "stage": "selection",
+      "state": "complete",
+      "performer": "local-complete-utterance-rules",
+      "parameters": {
+        "candidate": {
+          "id": "utterance-8-9",
+          "title": "A dangerous quest for a lone hunter.",
+          "summary": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+          "text": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+          "scene_ids": [
+            "s00017",
+            "s00018",
+            "s00019",
+            "s00020",
+            "s00021",
+            "s00022",
+            "s00023",
+            "s00024",
+            "s00025",
+            "s00026",
+            "s00027",
+            "s00028",
+            "s00029",
+            "s00030",
+            "s00031"
+          ],
+          "intervals": [
+            {
+              "start": 30.272,
+              "end": 36.833333
+            }
+          ],
+          "theme": "alone, been, dangerous, hunter, i've, lone, long, quest",
+          "characters": [],
+          "closure": "complete",
+          "closure_reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+          "context_dependencies": [],
+          "context_before": "A dragon.",
+          "context_after": "",
+          "evidence_quotes": [
+            "A dangerous quest for a lone hunter.",
+            "I've been alone for\nas long as I can remember."
+          ],
+          "semantic_verified": false,
+          "method": "local-complete-utterance-rules",
+          "asset_id": "whole-available-excerpt",
+          "duration": 6.561333000000005,
+          "interest_reason": "Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется",
+          "selection_used": "edits",
+          "score": 0.2701666250000006
+        },
+        "requested_count": 4
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": null,
+      "timing_scope": "index/preparation cache; see preparation_seconds"
+    },
+    {
+      "stage": "pause_removal",
+      "state": "disabled",
+      "performer": "word timestamp intervals",
+      "parameters": {
+        "threshold": 0.6,
+        "padding": 0.12
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": null,
+      "timing_scope": "index/preparation cache; see preparation_seconds"
+    },
+    {
+      "stage": "speech_recognition",
+      "state": "reused_manual",
+      "performer": "source transcript/ASR index",
+      "parameters": {
+        "source": "manual",
+        "provider": "local",
+        "model": null,
+        "language": "auto",
+        "timing": "source",
+        "asset_id": "whole-available-excerpt",
+        "cues": [
+          {
+            "start": 0.12,
+            "end": 3.366,
+            "text": "You're a fool for traveling alone,\nso completely unprepared.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 3.666,
+            "end": 6.716,
+            "text": "You're lucky your blood's still flowing.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 7.166,
+            "end": 8.216,
+            "text": "Thank you.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 9.292,
+            "end": 10.792,
+            "text": "So...",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 11.192,
+            "end": 15.467,
+            "text": "What brings you to\nthe land of the gatekeepers?",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 16.541,
+            "end": 19.041,
+            "text": "I'm searching for someone.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 19.541,
+            "end": 23.742,
+            "text": "Someone very dear?\nA kindred spirit?",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 24.942,
+            "end": 26.542,
+            "text": "A dragon.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 30.392,
+            "end": 32.746,
+            "text": "A dangerous quest for a lone hunter.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 33.946,
+            "end": 36.829,
+            "text": "I've been alone for\nas long as I can remember.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          }
+        ]
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": null,
+      "timing_scope": "index/preparation cache; see preparation_seconds"
+    },
+    {
+      "stage": "subtitles",
+      "state": "disabled",
+      "performer": "clean",
+      "parameters": {
+        "enabled": false,
+        "export": false,
+        "source": "manual",
+        "cue_timing": "source",
+        "cue_asset_id": "whole-available-excerpt",
+        "asset_id": null,
+        "language": "auto",
+        "provider": "local",
+        "model_path": null,
+        "cloud_model": null,
+        "audio_channel": "mix",
+        "approved": false,
+        "budget_usd": 0.0,
+        "estimate_usd": 0.0,
+        "template_id": "clean",
+        "template_version": 1,
+        "preset": "clean",
+        "word_mode": "phrase",
+        "keywords": [],
+        "show_speaker": false,
+        "exit_animation": "none",
+        "font": "DejaVu Sans",
+        "font_asset": null,
+        "size": 42,
+        "bold": true,
+        "italic": false,
+        "uppercase": false,
+        "spacing": 0.0,
+        "line_spacing": 1.15,
+        "color": "#ffffff",
+        "accent_color": "#e9b19b",
+        "outline_color": "#151716",
+        "outline": 2.0,
+        "shadow": 1.0,
+        "background": false,
+        "background_color": "#151716",
+        "background_opacity": 0.6,
+        "max_lines": 2,
+        "margin_horizontal": 55,
+        "animation_speed": 1.0,
+        "animation_intensity": 1.0,
+        "glow": 0.0,
+        "word_timing_fallback": "phrase",
+        "font_weight": 700,
+        "animation": "none",
+        "position": "bottom",
+        "max_words": 10,
+        "margin": 55
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": null,
+      "timing_scope": "index/preparation cache; see preparation_seconds"
+    },
+    {
+      "stage": "text_layout",
+      "state": "not_applicable",
+      "performer": "shared libass safe-area fitting",
+      "parameters": {
+        "format": "9:16",
+        "resolution": 360,
+        "safe_area": 55
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": 0.40153385999997226,
+      "timing_scope": "shared finishing pass"
+    },
+    {
+      "stage": "effects",
+      "state": "disabled",
+      "performer": "native FFmpeg; actual source/beat timing",
+      "parameters": {
+        "speed_ramp": "none",
+        "dynamic_accents": false,
+        "accent_duration": 0.28,
+        "motion_blur": false,
+        "lut_id": null,
+        "zoom": 0.0,
+        "shake": 0.0,
+        "blur": 0.0,
+        "glow": 0.0,
+        "rgb_split": 0.0,
+        "vignette": 0.0,
+        "grain": 0.0,
+        "flash": false,
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "brightness": 0.0
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": 0,
+      "timing_scope": "shared native segment pass"
+    },
+    {
+      "stage": "face_tracking",
+      "state": "disabled",
+      "performer": "OpenCV Haar proximity tracker; no identity recognition",
+      "parameters": {
+        "target_x": 0.5,
+        "fit": "fill"
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": 0,
+      "timing_scope": "shared native segment pass"
+    },
+    {
+      "stage": "color",
+      "state": "complete",
+      "performer": "SDR contrast/saturation/brightness",
+      "parameters": {
+        "lut_id": null,
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "brightness": 0.0
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": 0,
+      "timing_scope": "shared native segment pass"
+    },
+    {
+      "stage": "music",
+      "state": "disabled",
+      "performer": "no track selected",
+      "parameters": {
+        "asset_id": null,
+        "source_volume": 1.0,
+        "music_volume": 0.18,
+        "ducking": true,
+        "selection": null
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": 0.40153385999997226,
+      "timing_scope": "shared finishing pass"
+    },
+    {
+      "stage": "beat_sync",
+      "state": "disabled",
+      "performer": "measured energy onsets; grid remains labeled",
+      "parameters": {
+        "enabled": false,
+        "bpm": 120.0,
+        "phase": 0.0,
+        "start": 0.0,
+        "density": "balanced",
+        "allow_repeats": false,
+        "beat_sync": "onsets",
+        "preserve_speech": true,
+        "placement": "end",
+        "duration": null,
+        "require_distinct_shots": true,
+        "minimum_shot_duration": 0.16
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": 0,
+      "timing_scope": "shared native segment pass"
+    },
+    {
+      "stage": "transitions",
+      "state": "cut",
+      "performer": "cut",
+      "parameters": {
+        "type": "cut",
+        "duration": 0.25
+      },
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": 0.0007599450000270735,
+      "timing_scope": "independent measured stage"
+    },
+    {
+      "stage": "final_drop",
+      "state": "disabled",
+      "performer": "different related source shots, chronological",
+      "parameters": {},
+      "api_cost": 0,
+      "input_intervals": [
+        {
+          "start": 30.272,
+          "end": 36.833333
+        }
+      ],
+      "output_duration": 6.541666666666667,
+      "processing_seconds": 0,
+      "timing_scope": "shared native segment pass"
+    }
+  ],
+  "preparation_seconds": 0.001112381999973877,
+  "semantic_artistic_review": false,
+  "render_seconds": 0.7829774210001688,
+  "technical_verification": {
+    "type": "video",
+    "duration": 6.541667,
+    "width": 360,
+    "height": 640,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": "bt709",
+    "sample_rate": 48000,
+    "bytes": 706808,
+    "video_start_time": 0.0,
+    "video_duration": 6.541667,
+    "audio_start_time": 0.0,
+    "audio_duration": 6.541,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -19.606575,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": -0.000667,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "checks": [
+      "ffprobe",
+      "full_decode",
+      "duration",
+      "H264_AAC",
+      "resolution",
+      "fps"
+    ],
+    "actual_seconds": 6.541667,
+    "content_seconds": 6.541666666666667,
+    "final_seconds": 6.541666666666667,
+    "preview": false,
+    "source_time_map": [
+      {
+        "asset_id": "whole-available-excerpt",
+        "src_in": 30.272,
+        "src_out": 36.833333,
+        "out_in": 0.0,
+        "out_out": 6.541666666666667,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      }
+    ],
+    "warnings": [
+      "Найдено 2 подходящих неповторяющихся фрагментов из 4; случайные куски и дубликаты не добавлены."
+    ],
+    "render_performance": {
+      "total_seconds": 0.7805597090000447,
+      "cache_hits": 1,
+      "segment_count": 1,
+      "final_video_reencoded": false,
+      "stages": []
+    },
+    "human_artistic_review": false
+  },
+  "output_intervals": [
+    {
+      "asset_id": "whole-available-excerpt",
+      "src_in": 30.272,
+      "src_out": 36.833333,
+      "out_in": 0.0,
+      "out_out": 6.541666666666667,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "face_tracking_observations": [],
+  "pause_removal_observations": [],
+  "frame_validation": "full_decode, chosen dimensions/fps/duration; semantic quality remains reviewable",
+  "job_budget": {
+    "currency": "USD",
+    "month": "2026-10",
+    "monthly_limit_usd": 20.0,
+    "channel_id": null,
+    "committed_estimates_usd": 0.0,
+    "reserved_estimate_usd": 0.0,
+    "confirmed_spend_usd": 0.0,
+    "total_accounted_usd": 0.0,
+    "billing_reconciled": false,
+    "operation_count": 0,
+    "unknown_operations": []
+  }
+}

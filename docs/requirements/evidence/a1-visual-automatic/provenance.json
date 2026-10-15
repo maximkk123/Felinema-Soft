@@ -1,0 +1,36 @@
+{
+  "source": "docs/demo/0.8/editor/action-manual-selection/output.mp4",
+  "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
+  "source_duration": 36.5,
+  "copyright": "Blender Foundation | durian.blender.org",
+  "license": "CC BY 3.0",
+  "source_material": "Previously manually selected/rendered short Sintel action excerpt, not the complete original film.",
+  "selection": "Current batch uses the entire supplied excerpt without manually chosen intervals; local measured scene boundaries only.",
+  "closure": "unknown",
+  "semantic_model_used": false,
+  "human_semantic_acceptance": false,
+  "requested_count": 3,
+  "created_count": 3,
+  "nonoverlapping_intervals": [
+    {
+      "start": 28.5,
+      "end": 36.5
+    },
+    {
+      "start": 12.041667,
+      "end": 20.083333
+    },
+    {
+      "start": 0.0,
+      "end": 8.041667
+    }
+  ],
+  "output_sha256": [
+    "3a2b3d71ea9e9302e842428b6ed524327ca4b74722581235b85d4c3228c038d9",
+    "8676e2b7ba15b8881637bcaab3ecb4909bc8b5deb5c0b1c4de3fc7497cd8a44a",
+    "ecea62db96db2d5ab382d8eb3925d5e385990761d718ef55c884613ca5fbc979"
+  ],
+  "elapsed_seconds": 3.6492068339998696,
+  "api_cost_usd": 0,
+  "claim": "Technical automatic non-overlapping multi-export and animated zoom only. No full-film, narrative completeness, AE or artistic-reference acceptance."
+}

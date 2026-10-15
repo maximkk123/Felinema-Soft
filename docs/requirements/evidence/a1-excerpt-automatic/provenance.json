@@ -1,0 +1,16 @@
+{
+  "source": "docs/demo/0.8/editor/dialogue-full-pipeline/output.mp4",
+  "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+  "source_duration": 36.833333,
+  "material": "Previously rendered 36.83s excerpt of Sintel (2010); not a full film.",
+  "copyright": "Blender Foundation | durian.blender.org",
+  "license": "CC BY 3.0",
+  "new_operations": "Automatically selected source intervals over all supplied excerpt, resized for technical batch test. No manually selected source times. Existing burned-in captions/effects are part of input.",
+  "selection": "local utterance/window heuristics, no model inference",
+  "new_subtitles": false,
+  "requested_count": 4,
+  "created_count": 2,
+  "elapsed_seconds": 1.7325350210001034,
+  "api_cost_usd": 0,
+  "claim": "Technical automated batch integrity only; not semantic/full-film/AE/artistic acceptance."
+}

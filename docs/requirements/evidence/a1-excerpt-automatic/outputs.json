@@ -1,0 +1,40 @@
+{
+  "outputs": [
+    {
+      "filename": "clip-01/output.mp4",
+      "duration": 8.333333,
+      "width": 360,
+      "height": 640,
+      "title": "You're a fool for traveling alone,\nso completely unprepared.",
+      "summary": "You're a fool for traveling alone,\nso completely unprepared. You're lucky your blood's still flowing. Thank you.",
+      "storyline": "alone, blood's, completely, flowing, fool, lucky, still, thank",
+      "completion": {
+        "status": "complete",
+        "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+        "human_reviewed": false
+      },
+      "selection_used": "edits"
+    },
+    {
+      "filename": "clip-02/output.mp4",
+      "duration": 6.541667,
+      "width": 360,
+      "height": 640,
+      "title": "A dangerous quest for a lone hunter.",
+      "summary": "A dangerous quest for a lone hunter. I've been alone for\nas long as I can remember.",
+      "storyline": "alone, been, dangerous, hunter, i've, lone, long, quest",
+      "completion": {
+        "status": "complete",
+        "reason": "Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.",
+        "human_reviewed": false
+      },
+      "selection_used": "edits"
+    }
+  ],
+  "failures": [],
+  "requested_count": 4,
+  "selected_count": 2,
+  "completed_count": 2,
+  "shortfall": 2,
+  "partial": true
+}

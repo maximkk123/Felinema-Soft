@@ -1,0 +1,55 @@
+{
+  "outputs": [
+    {
+      "filename": "clip-01/output.mp4",
+      "duration": 8.0,
+      "width": 360,
+      "height": 360,
+      "title": "Визуальная последовательность 28.5–36.5",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "selection_used": "edits"
+    },
+    {
+      "filename": "clip-02/output.mp4",
+      "duration": 8.041667,
+      "width": 360,
+      "height": 360,
+      "title": "Визуальная последовательность 12.0–20.1",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "selection_used": "edits"
+    },
+    {
+      "filename": "clip-03/output.mp4",
+      "duration": 8.041667,
+      "width": 360,
+      "height": 360,
+      "title": "Визуальная последовательность 0.0–8.0",
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "storyline": "visual-only",
+      "completion": {
+        "status": "unknown",
+        "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+        "human_reviewed": false
+      },
+      "selection_used": "edits"
+    }
+  ],
+  "failures": [],
+  "requested_count": 3,
+  "selected_count": 3,
+  "completed_count": 3,
+  "shortfall": 0,
+  "partial": false
+}
