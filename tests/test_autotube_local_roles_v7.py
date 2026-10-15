@@ -173,6 +173,52 @@ def test_existing_readiness_endpoint_has_no_generation_side_effect(tmp_path):
         assert len(seen)==1 and seen[0]['method']=='GET'
 
 
+def test_supplied_script_adaptation_uses_story_provider_not_unused_autotube_writer(tmp_path):
+    from autotube.config import effective_llm_config
+    app,service=service_at(tmp_path)
+    with loopback() as (endpoint,seen,_):
+        config=service.config()
+        config.agent_profiles['writer']=AgentProfile(enabled=True,provider='local_model',base_url=endpoint,model='missing-writer')
+        production=Production(story=demo_config().model_dump()|{'input_mode':'script','adapt_script':True,
+            'text_provider':'local_model','local_text_model':'director-fixture','local_text_endpoint':endpoint})
+        config.production=production
+        config.channels[0].production=production
+        service.save_config(config.model_dump())
+        quote=service.test_estimate('main')
+        assert not any(row['stage']=='autotube_writer' for row in quote['editorial_stages'])
+        writer=effective_llm_config(config,'writer')
+        story=service._story(production)
+        facts=assess_pipeline(story,tmp_path,quote=quote,prepared_text_profile=writer,probe_runtime=True)
+        assert facts['admissible'],facts
+        text=next(row for row in facts['stages'] if row['stage']=='text')
+        assert text['model']=='director-fixture' and text.get('source')!='autotube_writer'
+        checks={item['name']:item for item in service.doctor()['checks']}
+        assert checks['main:story']['ok'],checks['main:story']
+        config.agent_profiles['publisher']=AgentProfile(enabled=True,provider='local_model',base_url=endpoint,model='missing-publisher')
+        service.save_config(config.model_dump())
+        checks={item['name']:item for item in service.doctor()['checks']}
+        assert not checks['main:story']['ok'] and 'publisher' in checks['main:story']['detail'],checks['main:story']
+        assert seen and all(row['method']=='GET' for row in seen)
+
+
+def test_mixed_cloud_writer_and_local_publisher_keep_actual_readiness_routes(tmp_path,monkeypatch):
+    app,service=service_at(tmp_path)
+    monkeypatch.setenv('OPENAI_API_KEY','contract-fixture-no-network')
+    monkeypatch.setattr('studio.cloud.validate_public_api_url',lambda value: value)
+    with loopback() as (endpoint,seen,_):
+        config=service.config()
+        config.llm=LLMConfig(provider='openai_compatible',base_url='https://api.openai.com/v1',model='cloud-writer-fixture',api_key_env='OPENAI_API_KEY')
+        config.budget.paid_operations_approved=True
+        config.agent_profiles['publisher']=AgentProfile(enabled=True,provider='local_model',base_url=endpoint,model='local-role-fixture')
+        production=Production(story=demo_config().model_dump()|{'input_mode':'idea','script_text':'','idea':'A new episode','text_provider':'local_rules'})
+        config.production=production;config.channels[0].production=production
+        service.save_config(config.model_dump())
+        checks={item['name']:item for item in service.doctor()['checks']}
+        assert checks['main:story']['ok'],checks['main:story']
+        assert checks['main:story']['text_provider']=='openai_compatible'
+        assert seen and all(row['method']=='GET' for row in seen)
+
+
 def test_local_multimodal_editor_receives_actual_reference_bytes_and_reuses_cache(tmp_path,monkeypatch):
     import base64,hashlib,io
     from PIL import Image

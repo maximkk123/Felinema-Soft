@@ -66,6 +66,15 @@ def _validated(rows):
     return result
 
 
+def _assert_inputs_unchanged(audio, model_path, identity, ctx):
+    # Admission and inference can be long. Never associate the answer with an
+    # identity measured before the wait if a user's files changed meanwhile.
+    if _file_hash(audio, ctx) != identity["audio_sha256"]:
+        raise ValueError("Исходное аудио изменилось во время распознавания или ожидания; результат не использован")
+    if model_manifest(model_path, ctx)["sha256"] != identity["model_sha256"]:
+        raise ValueError("Файлы модели ASR изменились во время распознавания или ожидания; результат не использован")
+
+
 def transcribe_cached(audio, model_path, *, language, ctx):
     """Both production ASR entry points use this path; no downloads/fallback."""
     ctx.check_cancel()
@@ -88,6 +97,7 @@ def transcribe_cached(audio, model_path, *, language, ctx):
         except Timeout:
             time.sleep(.1)
     try:
+        _assert_inputs_unchanged(audio, model_path, identity, ctx)
         if receipt.is_file():
             try:
                 cached = json.loads(receipt.read_text(encoding="utf-8"))
@@ -108,9 +118,7 @@ def transcribe_cached(audio, model_path, *, language, ctx):
             run_local_compute(ctx, [sys.executable, str(WORKER), str(request)], stage="local_asr", timeout=21600)
             ctx.check_cancel()
             rows = _validated(json.loads(result.read_text(encoding="utf-8")))
-            # Reject files changed during the child operation before committing.
-            if _file_hash(audio, ctx) != identity["audio_sha256"]:
-                raise ValueError("Исходное аудио изменилось во время распознавания; результат не сохранён")
+            _assert_inputs_unchanged(audio, model_path, identity, ctx)
             atomic_json(receipt, {"identity": identity, "cues": rows, "cues_sha256": _hash(rows),
                                   "provider": "local_faster_whisper", "external_api_cost_usd": 0})
             return rows

@@ -20,16 +20,43 @@ def _asr_input_audio(config,ctx,asset):
     raw=ctx.run([ffprobe(),'-v','error','-select_streams','a:0','-show_entries','stream=channels,channel_layout','-of','json',str(asset['path'])])
     streams=json.loads(raw.stdout).get('streams',[]);layout=streams[0].get('channel_layout','') if streams else ''
     if not layout or not any(x in layout for x in ('5.1','7.1','3.0','3.1','4.0','5.0','6.1','6.0')):raise ValueError('В исходнике не подтверждён центральный канал FC; выберите обычное смешивание каналов')
+    from filelock import FileLock, Timeout
+    from .local_asr import _file_hash
+    from .media import probe
+    import time
+    import uuid
     folder=Path(ctx.data_dir)/'cache'/'asr-audio';folder.mkdir(parents=True,exist_ok=True)
-    key=hashlib.sha256(json.dumps({'hash':asset.get('hash'),'path':str(asset['path']),'channel':'FC','rate':16000},sort_keys=True).encode()).hexdigest();output=folder/(key+'.wav')
-    if not output.is_file():
-        partial=folder/(key+'.partial.wav')
+    source_hash=_file_hash(Path(asset['path']),ctx)
+    identity={'audio_sha256':source_hash,'channel':'FC','rate':16000,'version':2}
+    key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+    output=folder/(key+'.wav');receipt=folder/(key+'.json')
+    lock=FileLock(str(folder/(key+'.lock')))
+    while True:
+        (getattr(ctx,'check_pause',None) or ctx.check_cancel)()
+        try:
+            lock.acquire(timeout=0);break
+        except Timeout:time.sleep(.1)
+    partial=folder/(key+'.partial-'+uuid.uuid4().hex+'.wav')
+    try:
+        if _file_hash(Path(asset['path']),ctx)!=source_hash:
+            raise ValueError('Исходное аудио изменилось во время ожидания извлечения центрального канала')
+        if output.is_file() and not output.is_symlink() and receipt.is_file() and not receipt.is_symlink():
+            try:
+                saved=json.loads(receipt.read_text(encoding='utf-8'))
+                if saved['identity']==identity and saved['sha256']==_file_hash(output,ctx):return output
+            except (OSError,ValueError,KeyError,TypeError):pass
         ctx.run([ffmpeg(),'-hide_banner','-loglevel','error','-nostdin','-y','-i',str(asset['path']),'-vn','-sn','-af','pan=mono|c0=FC','-ar','16000','-c:a','pcm_s16le',str(partial)])
-        from .media import probe
         info=probe(partial)
         if not info.get('has_audio') or abs(info['duration']-asset['metadata']['duration'])>.3:raise ValueError('Извлечённый канал речи изменил длительность исходника')
+        if _file_hash(Path(asset['path']),ctx)!=source_hash:
+            raise ValueError('Исходное аудио изменилось во время извлечения центрального канала')
+        checksum=_file_hash(partial,ctx)
         partial.replace(output)
-    return output
+        atomic_json(receipt,{'identity':identity,'sha256':checksum,'duration':info['duration']})
+        return output
+    finally:
+        partial.unlink(missing_ok=True)
+        lock.release()
 
 
 def transcribe_asset(config, ctx, asset_id):

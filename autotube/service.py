@@ -966,20 +966,21 @@ class AutoTubeService:
                 try:
                     from .story import preflight_story
                     story=self._story(production,global_config=effective).model_copy(update={'mode':production.format,'language':channel.language})
-                    from .config import effective_llm_config
+                    from .config import ROLES,effective_llm_config
                     writer=effective_llm_config(effective,'writer')
-                    use_local_writer=writer.provider=='local_model' and writer.model and (story.input_mode=='idea' or story.adapt_script)
-                    if use_local_writer:
+                    use_autotube_writer=bool(writer.model) and (not story.script_text or story.input_mode=='idea')
+                    local_profile_selected=any(effective_llm_config(effective,role).provider=='local_model' for role in ROLES)
+                    if local_profile_selected:
                         from studio.pipelines import assess_pipeline
                         quote=self.test_estimate(channel.id,production=production,config_override=effective,_pipeline_resolved=True)
-                        facts=assess_pipeline(story,self.data_dir,quote=quote,prepared_text_profile=writer,probe_runtime=True,prepared_text_paid_approved=effective.budget.paid_operations_approved)
+                        facts=assess_pipeline(story,self.data_dir,quote=quote,prepared_text_profile=writer if use_autotube_writer else None,probe_runtime=True,prepared_text_paid_approved=effective.budget.paid_operations_approved)
                         estimate=quote['story']
                         flight={'ok':facts['admissible'],'errors':facts['reasons']+facts['unknowns'],'warnings':[],'estimate':estimate}
                     else:
                         key=story.model_dump_json()
                         if key not in preflights:preflights[key]=preflight_story(story,data_dir=self.data_dir)
                         flight=preflights[key];estimate=flight['estimate']
-                    checks.append({'name':channel.id+':'+production.format,'ok':flight['ok'],'detail':json.dumps(flight['errors'],ensure_ascii=False) if flight['errors'] else 'Configured Story stages are ready; no generation performed','text_provider':writer.provider if use_local_writer else story.resolved_text_provider(),'requires_keys':estimate.get('requires_keys',[])})
+                    checks.append({'name':channel.id+':'+production.format,'ok':flight['ok'],'detail':json.dumps(flight['errors'],ensure_ascii=False) if flight['errors'] else 'Configured Story stages are ready; no generation performed','text_provider':writer.provider if local_profile_selected and use_autotube_writer else story.resolved_text_provider(),'requires_keys':estimate.get('requires_keys',[])})
                     checks.append({'name':channel.id+':story_budget','ok':bool(estimate.get('within_budget',False)) and float(estimate.get('total',0))<=channel.budget.hard_per_video_usd,'detail':json.dumps(estimate.get('warnings',[]),ensure_ascii=False)})
                     warnings.extend(channel.id+': '+value for value in flight['warnings'])
                     if estimate.get('requires_keys'):

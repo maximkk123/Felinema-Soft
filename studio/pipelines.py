@@ -239,7 +239,7 @@ def assess_pipeline(config,data_dir,*,constraints=None,probe_runtime=False,quote
         ('animation',config.animation_provider,config.animation_model,active_animation),
         ('tts',config.tts_provider,config.tts_model,True),
     ]:
-        if role=='text' and prepared_text_profile is not None and (config.input_mode=='idea' or config.adapt_script):
+        if role=='text' and prepared_text_profile is not None and (not config.script_text or config.input_mode=='idea'):
             row=_prepared_text_stage(prepared_text_profile,quote,prepared_text_paid_approved,probe_runtime)
             if row['runtime_ready'] is None and not row['errors']:unknown.append('Не проверена готовность локальной роли writer.')
             reasons.extend(row['errors']);stages.append(row);continue
@@ -302,7 +302,7 @@ def assess_pipeline(config,data_dir,*,constraints=None,probe_runtime=False,quote
     # Every selected local editorial role can use a different loopback/model.
     # A ready writer does not prove that editor/director/metadata are available.
     for role,profile in quote.get('editorial_profiles',{}).items():
-        if profile.get('provider')!='local_model' or (role=='writer' and prepared_text_profile is not None and (config.input_mode=='idea' or config.adapt_script)):continue
+        if profile.get('provider')!='local_model' or (role=='writer' and prepared_text_profile is not None and (not config.script_text or config.input_mode=='idea')):continue
         row=_prepared_text_stage(profile,quote,prepared_text_paid_approved,probe_runtime,role=role)
         if row['runtime_ready'] is None and not row['errors']:unknown.append('Не проверена готовность локальной роли '+role+'.')
         reasons.extend(row['errors']);stages.append(row)

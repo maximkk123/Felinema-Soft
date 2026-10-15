@@ -39,5 +39,34 @@
     "Local RAM/VRAM, electricity and trained-model performance not priced or benchmarked",
     "Editorial review still uses separately budgeted Tavily when explicitly enabled; local role does not make external research free",
     "No paid API calls, model downloads, publishing or credential changes performed"
-  ]
+  ],
+  "follow_up_review": {
+    "scope": "Read-only security/correctness review followed by reproduced narrow fixes; no main checkout changes",
+    "confirmed_before_fix": [
+      "Model modified during child inference could be committed under previous model hash",
+      "Audio/model modified while waiting for the transcript lock could return stale cached cues",
+      "Center-channel extraction trusted catalogue hash and reused stale or damaged WAV",
+      "Supplied-script adaptation readiness checked unused AutoTube writer instead of actual Story text adapter",
+      "Doctor reported a supplied-script channel ready despite missing actually selected local publisher model"
+    ],
+    "regressions": "tests/test_local_asr_compute_v7.py and tests/test_autotube_local_roles_v7.py",
+    "evidence": "docs/requirements/evidence/b1-local-roles-review-final.xml",
+    "scope_limits": [
+      "No trained inference or model downloads",
+      "Shared local-compute lease mechanism unchanged; prior POSIX crash tests still apply",
+      "ASR hard-parent-crash may leave temporary completed output; automatic adoption/recovery is not implemented, next explicit request can recompute after inherited lease releases",
+      "Existing Windows parent-crash and external local-LLM server cancellation limits unchanged"
+    ],
+    "verification": [
+      {
+        "result": "63 passed",
+        "command": ".venv/bin/python -m pytest tests/test_autotube_local_roles_v7.py tests/test_pipelines_v7.py tests/test_autotube.py tests/test_local_asr_compute_v7.py -q",
+        "evidence": "docs/requirements/evidence/b1-local-roles-review-final.xml"
+      },
+      {
+        "result": "78 passed before final doctor mixed-route expansion; provider and ASR fixes covered",
+        "evidence": "docs/requirements/evidence/b1-local-roles-review.xml"
+      }
+    ]
+  }
 }

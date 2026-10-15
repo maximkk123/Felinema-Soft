@@ -95,6 +95,19 @@ def test_both_production_asr_entrypoints_share_verified_cache_after_weights_remo
         transcribe_asset(config, ctx, "audio")
 
 
+def test_unknown_model_path_cannot_adopt_another_models_offline_receipt(tmp_path, monkeypatch):
+    model, audio = material(tmp_path)
+    ctx = context(tmp_path / "data")
+    manifest = local_asr.model_manifest(model, ctx)
+    missing = tmp_path / "never-connected-model"
+    # Simulate a misplaced receipt: its path binding must remain authoritative.
+    forged_name = local_asr._hash(str(missing)) + ".json"
+    (ctx.data_dir / "cache" / "asr-models" / forged_name).write_text(json.dumps(manifest))
+    monkeypatch.setattr(local_asr, "run_local_compute", lambda *args, **kwargs: pytest.fail("unknown model started inference"))
+    with pytest.raises(Exception, match="модель не установлена"):
+        transcribe(audio, missing, language="ru", ctx=ctx)
+
+
 def test_shared_slots_serialize_distinct_asr_and_deduplicate_same_audio(tmp_path, monkeypatch):
     model, audio = material(tmp_path)
     other = tmp_path / "different.wav"
@@ -168,6 +181,65 @@ def test_model_bytes_change_invalidates_transcript_without_timestamp_assumption(
     os.utime(model / "model.bin", ns=(old.st_atime_ns, old.st_mtime_ns))
     transcribe(audio, model, language="ru", ctx=ctx)
     assert len(events.read_text().splitlines()) == 4
+
+
+def test_model_changed_during_inference_is_not_committed_under_previous_hash(tmp_path, monkeypatch):
+    model, audio = material(tmp_path)
+    events = worker_fixture(tmp_path, monkeypatch, delay=.3)
+    data = tmp_path / "data"
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(transcribe, audio, model, language="ru", ctx=context(data))
+        wait_started(events)
+        (model / "model.bin").write_bytes(b"weights updated while the child was loading")
+        with pytest.raises(ValueError, match="модел.*измен"):
+            pending.result(timeout=5)
+    assert not list((data / "cache" / "asr-v3").glob("*.json"))
+
+
+@pytest.mark.parametrize("changed", ["audio", "model"])
+def test_changed_input_during_cache_lock_wait_never_returns_stale_transcript(tmp_path, monkeypatch, changed):
+    from filelock import FileLock
+    model, audio = material(tmp_path)
+    events = worker_fixture(tmp_path, monkeypatch)
+    data = tmp_path / "data"
+    transcribe(audio, model, language="ru", ctx=context(data))
+    receipt = next((data / "cache" / "asr-v3").glob("*.json"))
+    waiting = threading.Event()
+    original = FileLock.acquire
+    def acquire(lock, *args, **kwargs):
+        if threading.current_thread() is not threading.main_thread(): waiting.set()
+        return original(lock, *args, **kwargs)
+    monkeypatch.setattr(FileLock, "acquire", acquire)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with FileLock(str(receipt.with_suffix(".lock"))):
+            pending = pool.submit(transcribe, audio, model, language="ru", ctx=context(data))
+            assert waiting.wait(5)
+            target = audio if changed == "audio" else model / "model.bin"
+            with target.open("ab") as out: out.write(b"changed while waiting")
+        with pytest.raises(ValueError, match="измен"):
+            pending.result(timeout=5)
+    assert len(events.read_text().splitlines()) == 2
+
+
+def test_center_channel_cache_tracks_real_source_bytes_and_rejects_damaged_extraction(tmp_path):
+    from studio.analysis import _asr_input_audio
+    from studio.runtime import ffmpeg
+    ctx = context(tmp_path / "data")
+    source = tmp_path / "surround.wav"
+    def surround(level):
+        ctx.run([ffmpeg(), "-v", "error", "-y", "-f", "lavfi", "-i",
+                 f"aevalsrc=0|0|{level}|0|0|0:s=16000:d=0.2:c=5.1", "-c:a", "pcm_s16le", str(source)])
+    asset = {"path": str(source), "hash": "unchanged-catalogue-hash", "metadata": {"duration": .2}}
+    config = SimpleNamespace(audio_channel="center")
+    surround(.1)
+    first = _asr_input_audio(config, ctx, asset)
+    original = first.read_bytes()
+    surround(.7)
+    second = _asr_input_audio(config, ctx, asset)
+    assert first != second and second.read_bytes() != original
+    expected = second.read_bytes()
+    second.write_bytes(b"broken extracted audio")
+    assert _asr_input_audio(config, ctx, asset).read_bytes() == expected
 
 
 def test_autotube_source_director_receives_cached_asr_without_installed_weights(tmp_path, monkeypatch):
