@@ -1601,11 +1601,12 @@
         "Current source inspection only; repository historical demonstrations are not current-run evidence.",
         "docs/CREATIVE_POLICIES_V7_RU.md",
         "docs/demo/v7/creative-policies/python-tests.xml",
-        "docs/demo/v7/creative-policies/browser-tests.xml"
+        "docs/demo/v7/creative-policies/browser-tests.xml",
+        "docs/demo/v7/creative-policies/render.json"
       ],
       "missing_work": "Complete monthly forecast use of short/long overrides; merge newer main C2.9/reference/pronunciation changes; broad scheduler/retry regression; remaining non-Story creative properties. Check actual browser report; no paid/live model quality claim.",
       "blockers": [],
-      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified."
+      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified. Final real Chromium 2/2 passed9.5s: UI/project/local worker actual MP4 fully decoded with source text/count and effective style preserved; channel policies and separate short/long values persisted and isolated. No paid calls or generative artistic-quality claim."
     },
     {
       "id": "A-56.3",
@@ -1629,11 +1630,12 @@
         "Current source inspection only; repository historical demonstrations are not current-run evidence.",
         "docs/CREATIVE_POLICIES_V7_RU.md",
         "docs/demo/v7/creative-policies/python-tests.xml",
-        "docs/demo/v7/creative-policies/browser-tests.xml"
+        "docs/demo/v7/creative-policies/browser-tests.xml",
+        "docs/demo/v7/creative-policies/render.json"
       ],
       "missing_work": "Complete monthly forecast use of short/long overrides; merge newer main C2.9/reference/pronunciation changes; broad scheduler/retry regression; remaining non-Story creative properties. Check actual browser report; no paid/live model quality claim.",
       "blockers": [],
-      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified."
+      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified. Final real Chromium 2/2 passed9.5s: UI/project/local worker actual MP4 fully decoded with source text/count and effective style preserved; channel policies and separate short/long values persisted and isolated. No paid calls or generative artistic-quality claim."
     },
     {
       "id": "A-56.4",
@@ -1664,11 +1666,12 @@
         "docs/demo/v7/parallel-channels/README.md",
         "docs/CREATIVE_POLICIES_V7_RU.md",
         "docs/demo/v7/creative-policies/python-tests.xml",
-        "docs/demo/v7/creative-policies/browser-tests.xml"
+        "docs/demo/v7/creative-policies/browser-tests.xml",
+        "docs/demo/v7/creative-policies/render.json"
       ],
       "missing_work": "Complete monthly forecast use of short/long overrides; merge newer main C2.9/reference/pronunciation changes; broad scheduler/retry regression; remaining non-Story creative properties. Check actual browser report; no paid/live model quality claim.",
       "blockers": [],
-      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified."
+      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified. Final real Chromium 2/2 passed9.5s: UI/project/local worker actual MP4 fully decoded with source text/count and effective style preserved; channel policies and separate short/long values persisted and isolated. No paid calls or generative artistic-quality claim."
     },
     {
       "id": "A-56.5",

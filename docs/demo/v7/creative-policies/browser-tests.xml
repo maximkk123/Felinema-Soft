@@ -1,90 +1,10 @@
-<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="2" time="34.252121">
-<testsuite name="creative-policies-v7.spec.ts" timestamp="2026-10-15T21:23:40.686Z" hostname="" tests="2" failures="0" skipped="0" time="32.566" errors="2">
-<testcase name="Story pins and ranges persist in project and actual frozen local render" classname="creative-policies-v7.spec.ts" time="16.481">
-<system-out>
-<![CDATA[
-[[ATTACHMENT|../../../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-Story-242e1--actual-frozen-local-render/test-failed-1.png]]
-
-[[ATTACHMENT|../../../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-Story-242e1--actual-frozen-local-render/error-context.md]]
-
-[[ATTACHMENT|../../../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-Story-242e1--actual-frozen-local-render/trace.zip]]
-]]>
-</system-out>
-<error message="locator.selectOption: Timeout 15000ms exceeded." type="TimeoutError">
-<![CDATA[  creative-policies-v7.spec.ts:8:1 › Story pins and ranges persist in project and actual frozen local render 
-
-    TimeoutError: locator.selectOption: Timeout 15000ms exceeded.
-    Call log:
-      - waiting for getByTestId('creative-policies').getByLabel('Правило выбора', { exact: true })
-
-
-      21 |   const panel = page.getByTestId("creative-policies");
-      22 |   await expect(panel.getByTestId("creative-current")).toContainText("Blue ink");
-    > 23 |   await panel.getByLabel("Правило выбора", { exact: true }).selectOption("pinned");
-         |                                                             ^
-      24 |   await panel.getByLabel("Творческое свойство", { exact: true }).selectOption("generation_count");
-      25 |   await panel.getByLabel("Правило выбора", { exact: true }).selectOption("range");
-      26 |   await panel.getByLabel("Минимум", { exact: true }).fill("2"); await panel.getByLabel("Максимум", { exact: true }).fill("4");
-        at /workspace/felinema-next-creative-policies/frontend/tests/creative-policies-v7.spec.ts:23:61
-
-    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-Story-242e1--actual-frozen-local-render/test-failed-1.png
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    Error Context: ../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-Story-242e1--actual-frozen-local-render/error-context.md
-
-    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
-    ../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-Story-242e1--actual-frozen-local-render/trace.zip
-    Usage:
-
-        npx playwright show-trace ../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-Story-242e1--actual-frozen-local-render/trace.zip
-
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-]]>
-</error>
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="9.515968999999998">
+<testsuite name="creative-policies-v7.spec.ts" timestamp="2026-10-15T21:25:18.146Z" hostname="" tests="2" failures="0" skipped="0" time="8.697" errors="0">
+<testcase name="Story pins and ranges persist in project and actual frozen local render" classname="creative-policies-v7.spec.ts" time="5.957">
+<system-err>
+</system-err>
 </testcase>
-<testcase name="channel policies and independent Shorts/long overrides survive save and reload" classname="creative-policies-v7.spec.ts" time="16.085">
-<system-out>
-<![CDATA[
-[[ATTACHMENT|../../../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-chann-ef5c5-des-survive-save-and-reload/test-failed-1.png]]
-
-[[ATTACHMENT|../../../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-chann-ef5c5-des-survive-save-and-reload/error-context.md]]
-
-[[ATTACHMENT|../../../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-chann-ef5c5-des-survive-save-and-reload/trace.zip]]
-]]>
-</system-out>
-<error message="locator.selectOption: Timeout 15000ms exceeded." type="TimeoutError">
-<![CDATA[  creative-policies-v7.spec.ts:62:1 › channel policies and independent Shorts/long overrides survive save and reload 
-
-    TimeoutError: locator.selectOption: Timeout 15000ms exceeded.
-    Call log:
-      - waiting for getByTestId('creative-policies').getByLabel('Правило выбора', { exact: true })
-
-
-      73 |   await page.goto("/"); await open();
-      74 |   const panel = page.getByTestId("creative-policies"); await panel.locator(":scope > summary").click();
-    > 75 |   await panel.getByLabel("Правило выбора", { exact: true }).selectOption("pinned");
-         |                                                             ^
-      76 |   const outputs = page.getByTestId("creative-output-profiles"); await outputs.locator(":scope > summary").click();
-      77 |   await outputs.getByLabel("Значение для типа выпуска", { exact: true }).fill("30");
-      78 |   await outputs.getByLabel("Правило типа выпуска", { exact: true }).selectOption("range");
-        at /workspace/felinema-next-creative-policies/frontend/tests/creative-policies-v7.spec.ts:75:61
-
-    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-chann-ef5c5-des-survive-save-and-reload/test-failed-1.png
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    Error Context: ../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-chann-ef5c5-des-survive-save-and-reload/error-context.md
-
-    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
-    ../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-chann-ef5c5-des-survive-save-and-reload/trace.zip
-    Usage:
-
-        npx playwright show-trace ../../../../tmp/felinema-a3-playwright-creative-policies/creative-policies-v7-chann-ef5c5-des-survive-save-and-reload/trace.zip
-
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-]]>
-</error>
+<testcase name="channel policies and independent Shorts/long overrides survive save and reload" classname="creative-policies-v7.spec.ts" time="2.74">
 </testcase>
 </testsuite>
 </testsuites>
