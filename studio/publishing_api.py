@@ -121,7 +121,7 @@ class PublishingService:
         ident=body.get('account_id') or uuid.uuid4().hex
         if body.get('account_id'): self.account(ident)
         with self.db() as db:
-            if not body.get('account_id') and db.execute('SELECT count(*) FROM accounts').fetchone()[0]>=100: raise ValueError('At most 100 YouTube accounts can be connected')
+            if not body.get('account_id') and db.execute('SELECT count(*) FROM accounts').fetchone()[0]>=1000: raise ValueError('Keep at most 1000 pending/local account entries; verified connections are limited separately to 100')
         client=body.get('client_json')
         if isinstance(client,str): client=json.loads(client)
         if not client:
@@ -157,13 +157,20 @@ class PublishingService:
             if ident:
                 with self.db() as db: db.execute("UPDATE accounts SET status='failed',error=? WHERE id=?",(redact(str(exc)),ident))
             raise
-        with self.db() as db:
-            db.execute('BEGIN IMMEDIATE')
-            if db.execute('SELECT 1 FROM accounts WHERE youtube_channel_id=? AND id<>?',(result['youtube_channel_id'],result['channel_id'])).fetchone():
-                if previous:publisher.secrets.set('token:'+result['channel_id'],previous)
-                else:publisher.secrets.delete('token:'+result['channel_id'])
-                raise ValueError('This real YouTube channel is already connected')
-            db.execute("UPDATE accounts SET status='connected',youtube_channel_id=?,error=NULL WHERE id=?",(result['youtube_channel_id'],result['channel_id']))
+        from .channel_quota import accept_connection
+        try:
+            with accept_connection(self.directory,'manual',result['channel_id'],result['youtube_channel_id'],stores={'manual':publisher.secrets}):
+                with self.db() as db:
+                    db.execute('BEGIN IMMEDIATE')
+                    if db.execute('SELECT 1 FROM accounts WHERE youtube_channel_id=? AND id<>?',(result['youtube_channel_id'],result['channel_id'])).fetchone():
+                        if previous:publisher.secrets.set('token:'+result['channel_id'],previous)
+                        else:publisher.secrets.delete('token:'+result['channel_id'])
+                        raise ValueError('This real YouTube channel is already connected')
+                    db.execute("UPDATE accounts SET status='connected',youtube_channel_id=?,error=NULL WHERE id=?",(result['youtube_channel_id'],result['channel_id']))
+        except Exception:
+            if previous:publisher.secrets.set('token:'+result['channel_id'],previous)
+            else:publisher.secrets.delete('token:'+result['channel_id'])
+            raise
         return self.account(result['channel_id'])
 
     def disconnect(self,ident):

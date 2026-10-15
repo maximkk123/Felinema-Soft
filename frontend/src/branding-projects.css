@@ -1,0 +1,16 @@
+
+/* Independent channel concepts and actual device crops. */
+.brand-projects { width: 100%; padding: 24px; overflow-y: auto; min-height: 0; }
+.brand-project-editor { border: 0; margin: 0; padding: 0; display: grid; gap: 20px; }
+.brand-concept-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 16px 0; }
+.brand-concept { text-align: left; border: 1px solid var(--border, #52635b); border-radius: 12px; overflow: hidden; padding: 0 0 12px; background: var(--surface, #17251f); color: inherit; cursor: pointer; }
+.brand-concept[aria-pressed="true"] { outline: 3px solid var(--accent, #e9ae94); }
+.brand-concept img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+.brand-concept strong, .brand-concept span { display: block; padding: 7px 12px 0; }
+.brand-concept span { font-size: 12px; opacity: .8; }
+.brand-device-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.brand-device-grid figure { margin: 0; padding: 12px; background: #14201c; border-radius: 12px; }
+.brand-device-grid img { width: 100%; max-height: 310px; object-fit: contain; display: block; }
+.brand-device-grid figcaption { padding-top: 8px; font-size: 12px; }
+.brand-kit-preview { min-width: 0; }
+@media(max-width: 900px) { .brand-concept-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .brand-device-grid { grid-template-columns: 1fr; } }

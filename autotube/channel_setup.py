@@ -24,6 +24,7 @@ class ChannelSetup:
         self.service=service
         with service.db() as db:
             db.execute('CREATE TABLE IF NOT EXISTS channel_setup(channel TEXT PRIMARY KEY,draft TEXT NOT NULL,verified TEXT,updated TEXT NOT NULL,revision INTEGER NOT NULL DEFAULT 1)')
+            db.execute('CREATE TABLE IF NOT EXISTS channel_setup_imports(channel TEXT PRIMARY KEY,result TEXT NOT NULL,updated TEXT NOT NULL)')
             if 'revision' not in {row['name'] for row in db.execute('PRAGMA table_info(channel_setup)')}:
                 db.execute('ALTER TABLE channel_setup ADD COLUMN revision INTEGER NOT NULL DEFAULT 1')
 
@@ -62,6 +63,36 @@ class ChannelSetup:
             if ident and store.asset(ident)['category']!='image':raise ValueError('Branding artwork must be an imported image')
         with self.service.db() as db:
             db.execute('INSERT INTO channel_setup(channel,draft,verified,updated) VALUES(?,?,NULL,?) ON CONFLICT(channel) DO UPDATE SET draft=excluded.draft,verified=NULL,revision=channel_setup.revision+1,updated=excluded.updated WHERE channel_setup.draft!=excluded.draft',(channel_id,draft.model_dump_json(),datetime.now(timezone.utc).isoformat()))
+        return self.status(channel_id)
+
+    def read_current(self,channel_id):
+        _,channel=self.service.channel_config(channel_id)
+        if not channel.youtube_channel_id:raise ValueError('Сначала подключите конкретный канал через OAuth.')
+        result=self.service.publisher_for(channel).read_channel_branding(channel.id,channel.youtube_channel_id)
+        with self.service.db() as db:
+            db.execute('INSERT INTO channel_setup_imports VALUES(?,?,?) ON CONFLICT(channel) DO UPDATE SET result=excluded.result,updated=excluded.updated',(channel_id,json.dumps(result,ensure_ascii=False),datetime.now(timezone.utc).isoformat()))
+        return result
+
+    def import_current(self,channel_id,*,expected_youtube_channel_id,expected_draft_revision):
+        # Import changes the local draft only. CAS protects an edit made while
+        # the read-only HTTP request is in flight.
+        import shlex
+        before=self.status(channel_id)
+        if before['youtube_channel_id']!=expected_youtube_channel_id or before['draft_revision']!=expected_draft_revision:raise ValueError('Подключение или черновик изменились; обновите данные перед импортом.')
+        result=self.read_current(channel_id)
+        try:keywords=shlex.split(result.get('keywords') or '')[:30]
+        except ValueError:keywords=[result.get('keywords','')[:100]]
+        draft={**before['draft'],'name':result['name'][:100],'desired_handle':result['desired_handle'][:100],
+            'description':result['description'][:1000],'keywords':keywords,'language':result.get('language') or before['draft']['language']}
+        # Imported metadata does not silently replace selected artwork files.
+        value=SetupDraft.model_validate(draft)
+        with self.service.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row=db.execute('SELECT revision FROM channel_setup WHERE channel=?',(channel_id,)).fetchone()
+            if (row['revision'] if row else 0)!=expected_draft_revision:raise ValueError('Черновик изменился во время чтения YouTube; импорт не применён.')
+            _,channel=self.service.channel_config(channel_id)
+            if channel.youtube_channel_id!=expected_youtube_channel_id:raise ValueError('Подключённый аккаунт изменился; импорт не применён.')
+            db.execute('INSERT INTO channel_setup(channel,draft,updated) VALUES(?,?,?) ON CONFLICT(channel) DO UPDATE SET draft=excluded.draft,verified=NULL,revision=channel_setup.revision+1,updated=excluded.updated',(channel_id,value.model_dump_json(),datetime.now(timezone.utc).isoformat()))
         return self.status(channel_id)
 
     def apply(self,channel_id,*,confirm=False,expected_youtube_channel_id=None,expected_draft_revision=None):

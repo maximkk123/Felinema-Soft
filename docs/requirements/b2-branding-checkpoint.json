@@ -1,0 +1,61 @@
+{
+  "part": "B",
+  "source_range": [
+    4601,
+    4820
+  ],
+  "checkpoint_kind": "work_in_progress",
+  "branch": "codex/v7-branding",
+  "base": "ba0d1f0",
+  "completion_claim": false,
+  "requirements": [
+    "B-L004629",
+    "B-L004636",
+    "B-L004637",
+    "B-L004638",
+    "B-L004639",
+    "B-L004640",
+    "B-L004641",
+    "B-L004642",
+    "B-L004643",
+    "B-L004644",
+    "B-L004645",
+    "B-L004646",
+    "B-L004648",
+    "B-L004653",
+    "B-L004659",
+    "B-L004664",
+    "B-L004747",
+    "B-L004753",
+    "B-L004759",
+    "B-L004765",
+    "B-L004777",
+    "B-L004782",
+    "B-L004787",
+    "B-L004794"
+  ],
+  "status": "partial",
+  "evidence": [
+    {
+      "kind": "local_art_and_prior_setup_regressions",
+      "path": "docs/demo/v7/branding-next-art-tests.xml",
+      "result": "18 passed; before final generation/quota/UI integration"
+    },
+    {
+      "kind": "typecheck",
+      "result": "passed; CSS import added afterward"
+    },
+    {
+      "kind": "actual_local_smoke",
+      "result": "create/propose/CAS/save/render/promote passed; no external calls"
+    }
+  ],
+  "continuation": "docs/BRANDING_WIP_CHECKPOINT_RU.md",
+  "unverified": [
+    "New generation finance/retry/cancellation paths",
+    "Shared verified OAuth quota and bind concurrency",
+    "Browser end-to-end workflow",
+    "Three final demo packages",
+    "Live API/local trained model/OAuth/YouTube changes"
+  ]
+}

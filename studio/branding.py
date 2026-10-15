@@ -85,38 +85,7 @@ def render_brand_overlay(size,config:BrandingConfig,output:Path):
     return output
 
 
-def render_brand_kit(output_dir:Path,config:BrandingConfig):
-    """Prepare local assets. Upload/applying YouTube settings is another action."""
-    from .runtime import atomic_json
-    output_dir.mkdir(parents=True,exist_ok=True)
-    title=config.channel_name.strip() or 'Felinema'
-    avatar=gradient((800,800),config.background_color,'#0B1514')
-    draw=ImageDraw.Draw(avatar)
-    draw.ellipse((76,76,724,724),outline=config.accent_color,width=12)
-    # An original geometric play motif, not a YouTube logo.
-    draw.polygon([(310,230),(310,520),(550,375)],fill=config.accent_color)
-    initials=''.join(word[0] for word in title.split()[:3])
-    font=_font(initials,config.font,96,620)
-    draw.text((400,630),initials,font=font,anchor='mm',fill=config.text_color)
-    avatar.save(output_dir/'avatar.png')
-    banner=gradient((2560,1440),config.background_color,'#091311')
-    draw=ImageDraw.Draw(banner)
-    for index in range(7):
-        x=90+index*420
-        draw.arc((x-500,80,x+700,1300),30,300,fill=config.accent_color,width=2)
-    # All essential text is inside the standard 1546x423 centered safe region.
-    safe=(507,509,2053,931)
-    draw.rounded_rectangle((safe[0],safe[1],safe[2],safe[3]),radius=35,fill=config.background_color)
-    font=_font(title,config.font,110,1400)
-    draw.text((1280,690),title,font=font,anchor='mm',fill=config.text_color)
-    if config.tagline:
-        tag=_font(config.tagline,config.font,46,1400)
-        draw.text((1280,810),config.tagline,font=tag,anchor='mm',fill=config.accent_color)
-    banner.save(output_dir/'banner.png')
-    preview=banner.copy();d=ImageDraw.Draw(preview);d.rectangle(safe,outline='#FFFFFF',width=3)
-    preview.save(output_dir/'banner-safe-area.png')
-    meta={'files':['avatar.png','banner.png','banner-safe-area.png'],'avatar':{'width':800,'height':800},
-          'banner':{'width':2560,'height':1440,'safe_area':list(safe)},'provider':'local_pillow','api_cost_usd':0,
-          'youtube_changes_applied':False,'platform_logo_used':False,'config':config.model_dump()}
-    atomic_json(output_dir/'branding.json',meta)
-    return meta
+def render_brand_kit(output_dir:Path,config:BrandingConfig,art=None,**sources):
+    """Prepare local exports; generation and YouTube application are separate."""
+    from .brand_kits import render_kit
+    return render_kit(output_dir,config,art,**sources)

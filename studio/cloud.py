@@ -653,7 +653,7 @@ class ProviderClient:
             raise ProviderError('Модель вернула пустой текст; оплаченный ответ сохранён.')
         return text
 
-    def generate_image(self,prompt,model,width,height,output:Path,*,seed=None,references=None,scene_id=None):
+    def generate_image(self,prompt,model,width,height,output:Path,*,seed=None,references=None,scene_id=None,operation_stage="image"):
         if isinstance(references,(str,Path)):
             raise ProviderError('Референсы передаются списком изображений, а не одной строкой пути.')
         references=list(references or [])
@@ -690,10 +690,10 @@ class ProviderClient:
         else:
             raise UnsupportedModel('Для модели нет адаптера изображения.')
         if references:
-            payload,identity,_=self._prepare_image_payload(payload,model,'image',{'image_urls':list(references)})
+            payload,identity,_=self._prepare_image_payload(payload,model,operation_stage,{'image_urls':list(references)})
         else:
             identity=payload
-        value,operation,cached=self._queue(payload,model,stage='image',cost=cost*1.15,scene_id=scene_id,identity=identity)
+        value,operation,cached=self._queue(payload,model,stage=operation_stage,cost=cost*1.15,scene_id=scene_id,identity=identity)
         images=value.get('images')
         if not isinstance(images,list) or not images or not isinstance(images[0],dict):
             raise ProviderError('В ответе провайдера нет изображения.')

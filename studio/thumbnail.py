@@ -211,43 +211,66 @@ def create_router(data_dir:Path,asset_lookup=None):
         return {**result,'url':f'/api/thumbnail-templates/files/{key}/preview.jpg'}
     @router.get('/files/{ident}/{filename}')
     def file(ident:str,filename:str):
-        if not __import__('re').fullmatch(r'[0-9a-f]{32}',ident) or filename not in {'preview.jpg','avatar.png','banner.png','banner-safe-area.png','branding.json'}: raise ValueError('Неверный файл.')
+        if not __import__('re').fullmatch(r'[0-9a-f]{32}',ident) or filename not in {'preview.jpg','avatar.png','avatar-circle.png','banner.png','banner.jpg','banner-no-text.png','banner-safe-area.png','preview-tv.jpg','preview-desktop.jpg','preview-mobile.jpg','thumbnail-example.jpg','video-background.jpg','subtitle-example.png','hook-example.jpg','branding.json'}: raise ValueError('Неверный файл.')
         return FileResponse(Path(data_dir)/'thumbnail-previews'/ident/filename)
+    @router.get('/brand-concepts')
+    def brand_concepts():
+        from .brand_kits import CONCEPTS,ART_VERSION,BrandArtConfig,concept_defaults
+        from filelock import FileLock
+        values=[]
+        for concept in CONCEPTS:
+            key=hashlib.sha256((ART_VERSION+':catalog:'+concept['id']).encode()).hexdigest()[:32]
+            folder=Path(data_dir)/'thumbnail-previews'/key;folder.parent.mkdir(parents=True,exist_ok=True)
+            with FileLock(str(folder)+'.lock'):
+                if not (folder/'branding.json').is_file():
+                    render_brand_kit(folder,BrandingConfig(channel_name=concept['name'],tagline=concept['mood'],**concept_defaults(concept['id'])),BrandArtConfig(concept=concept['id']))
+            values.append({**concept,'defaults':concept_defaults(concept['id']),'preview_url':f'/api/thumbnail-templates/files/{key}/thumbnail-example.jpg'})
+        return {'concepts':values,'api_cost_usd':0}
     @router.post('/brand-kit')
     def brand(payload:dict=Body(...)):
-        from filelock import FileLock
-        from .store import Store,new_id
-        import shutil
-        config=BrandingConfig.model_validate(payload.get('config',payload))
-        key=hashlib.sha256(json.dumps(['local-brand-kit-v2',config.model_dump()],sort_keys=True).encode()).hexdigest()[:32]
-        folder=Path(data_dir)/'thumbnail-previews'/key
-        folder.parent.mkdir(parents=True,exist_ok=True)
-        with FileLock(str(folder)+'.lock'):
-            metadata=folder/'branding.json'
-            valid=metadata.is_file()
-            if valid:
-                try:
-                    for name in ('avatar.png','banner.png','banner-safe-area.png'):
-                        with Image.open(folder/name) as image:image.verify()
-                    result=json.loads(metadata.read_text())
-                except (OSError,ValueError):valid=False
-            if not valid:result=render_brand_kit(folder,config)
-            library=Store(data_dir);assets={}
-            # Register durable originals, never the safe-area guide. Content
-            # identities prevent duplicate assets on button retry/restart.
-            for kind in ('avatar','banner'):
-                source=folder/(kind+'.png');digest=hashlib.sha256(source.read_bytes()).hexdigest()
-                existing=next((a for a in library.assets() if a['hash']==digest and Path(a['path']).is_file() and hashlib.sha256(Path(a['path']).read_bytes()).hexdigest()==digest),None)
-                if existing is None:
-                    ident=new_id();target=Path(data_dir)/'assets'/(ident+'.png')
-                    shutil.copyfile(source,target)
-                    with Image.open(target) as image:width,height=image.size
-                    try:
-                        existing=library.add_asset({'id':ident,'name':f'{config.channel_name or "Felinema"} {kind}.png','path':str(target),'category':'image','hash':digest,'metadata':{'type':'image','width':width,'height':height,'bytes':target.stat().st_size,'role':'brand_'+kind,'provider':'local_pillow'}})
-                    except BaseException:
-                        target.unlink(missing_ok=True);raise
-                assets[kind+'_asset_id']=existing['id']
-            result['assets']=assets
-        result['urls']={name:f'/api/thumbnail-templates/files/{key}/{name}' for name in result['files']}
-        return result
+        return create_brand_kit(data_dir,payload)
     return router
+
+
+def create_brand_kit(data_dir:Path,payload:dict):
+    from .branding import BrandingConfig,render_brand_kit
+    from filelock import FileLock
+    from .store import Store,new_id
+    import shutil
+    from .brand_kits import BrandArtConfig,ART_VERSION,resolve_art_sources
+    config=BrandingConfig.model_validate(payload.get('config',payload))
+    art=BrandArtConfig.model_validate(payload.get('art',{}))
+    paths,identities=resolve_art_sources(data_dir,art)
+    key=hashlib.sha256(json.dumps([ART_VERSION,config.model_dump(),art.model_dump(),identities],sort_keys=True).encode()).hexdigest()[:32]
+    folder=Path(data_dir)/'thumbnail-previews'/key
+    folder.parent.mkdir(parents=True,exist_ok=True)
+    with FileLock(str(folder)+'.lock'):
+        metadata=folder/'branding.json'
+        valid=metadata.is_file()
+        if valid:
+            try:
+                result=json.loads(metadata.read_text())
+                for name,digest in result['sha256'].items():
+                    if hashlib.sha256((folder/name).read_bytes()).hexdigest()!=digest:raise ValueError('Cached brand export changed')
+                    with Image.open(folder/name) as image:image.verify()
+            except (OSError,ValueError):valid=False
+        if not valid:result=render_brand_kit(folder,config,art,**paths,source_identity=identities)
+        library=Store(data_dir);assets={}
+        # Register durable originals, never the safe-area guide. Content
+        # identities prevent duplicate assets on button retry/restart.
+        for kind in ('avatar','banner'):
+            source=folder/(kind+'.png');digest=hashlib.sha256(source.read_bytes()).hexdigest()
+            existing=next((a for a in library.assets() if a['hash']==digest and Path(a['path']).is_file() and hashlib.sha256(Path(a['path']).read_bytes()).hexdigest()==digest),None)
+            if existing is None:
+                ident=new_id();target=Path(data_dir)/'assets'/(ident+'.png')
+                shutil.copyfile(source,target)
+                with Image.open(target) as image:width,height=image.size
+                try:
+                    existing=library.add_asset({'id':ident,'name':f'{config.channel_name or "Felinema"} {kind}.png','path':str(target),'category':'image','hash':digest,'metadata':{'type':'image','width':width,'height':height,'bytes':target.stat().st_size,'role':'brand_'+kind,'provider':'local_pillow'}})
+                except BaseException:
+                    target.unlink(missing_ok=True);raise
+            assets[kind+'_asset_id']=existing['id']
+        result['assets']=assets
+    result['kit_id']=key
+    result['urls']={name:f'/api/thumbnail-templates/files/{key}/{name}' for name in result['files']}
+    return result
