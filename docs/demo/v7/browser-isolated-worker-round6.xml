@@ -1,0 +1,62 @@
+<testsuites id="" name="" tests="12" failures="0" skipped="0" errors="0" time="97.013136">
+<testsuite name="camera-composition-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="1" failures="0" skipped="0" time="6.121" errors="0">
+<testcase name="CPU camera uses actual block/result images, persists regions and ignores stale preview" classname="camera-composition-v7.spec.ts" time="6.121">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="content-languages-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="2" failures="0" skipped="0" time="10.942" errors="0">
+<testcase name="four independent Story languages preserve the original through real playback and reload" classname="content-languages-v7.spec.ts" time="9.481">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel default language profile persists without rewriting source language or episode overrides" classname="content-languages-v7.spec.ts" time="1.461">
+</testcase>
+</testsuite>
+<testsuite name="story-audio-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="1" failures="0" skipped="0" time="13.012" errors="0">
+<testcase name="Story music and commentary survive real rendering and local volume rebuild" classname="story-audio-v7.spec.ts" time="13.012">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-job-revisions-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="1" failures="0" skipped="0" time="5.469" errors="0">
+<testcase name="same Story job pauses, saves one scene with CAS history and resumes to a real complete video" classname="story-job-revisions-v7.spec.ts" time="5.469">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="2" failures="0" skipped="0" time="13.269" errors="0">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="7.091">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="6.178">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-pipelines-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="2" failures="0" skipped="0" time="14.783" errors="0">
+<testcase name="pipeline preview, constraints and templates persist; actual P7/P8 retain authored source IDs" classname="story-pipelines-v7.spec.ts" time="12.545">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="finite cheapest proposal and two-scene P8 selection persist without starting generation" classname="story-pipelines-v7.spec.ts" time="2.238">
+</testcase>
+</testsuite>
+<testsuite name="story-scene-editor-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="1" failures="0" skipped="0" time="20.735" errors="0">
+<testcase name="Story scene cards edit one clip, reuse other materials and rebuild without generation" classname="story-scene-editor-v7.spec.ts" time="20.735">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-variant-cancel-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="1" failures="0" skipped="0" time="1.418" errors="0">
+<testcase name="variant UI cancellation reaches real backend before delayed generation and recovery stays local" classname="story-variant-cancel-v7.spec.ts" time="1.418">
+</testcase>
+</testsuite>
+<testsuite name="story-visual-review-v7.spec.ts" timestamp="2026-10-15T21:11:45.559Z" hostname="" tests="1" failures="0" skipped="0" time="10.293" errors="0">
+<testcase name="changed narration requires human source review, then keeps actual image/clip bytes and refreshes voice" classname="story-visual-review-v7.spec.ts" time="10.293">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

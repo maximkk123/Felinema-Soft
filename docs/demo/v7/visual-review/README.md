@@ -8,6 +8,12 @@ Scene cards capture immutable source proof under
 `cache/story/visual-review-sources`. It binds the source job and block to the
 original narration context, generation inputs and actual image/clip SHA256.
 The context includes provided spoken translation and commentary for that block.
+New `blocks.json` files bind an immutable, SHA-checked Story configuration
+snapshot. A failed resume cannot make a newer draft the context of old frames.
+For older edited jobs, the first hash-checked history archive containing the
+same `blocks.json` supplies the source context. Missing or corrupt provenance
+blocks confirmation explicitly. The generic cloud model name is ignored for
+local images; imported sources are compared by actual bytes, not asset IDs.
 Changing output dimensions, camera path, timing, caption style or the voice's
 locale within the same language does not require a new visual decision.
 Whitespace normalization alone does not declare a semantic change.
@@ -26,6 +32,9 @@ as new, unreviewed materials. A motion-only change cannot waive review of an
 unchanged image; changing a prompt cannot waive review of an imported image.
 At export, actual source hashes are compared again: a confirmation never
 transfers to different output source bytes. `semantic_ai_verified` remains false.
+If new generation settings return the old files, the saved report and cards
+show `retained_material_unreviewed`; different files never inherit a declaration
+for the old hashes. Existing older proof recipes require a new source capture.
 
 `verification.json` and `reviewed-output.mp4` are from a real Chromium → HTTP →
 worker scenario. The initial video used a checked local red rectangle and an
@@ -33,16 +42,24 @@ imported camera-motion clip. Editing narration was rejected with no new job.
 After explicit review, the new video fully decoded, reused exact image/clip
 hashes, replaced only the changed block's voice and retained the other voice.
 The imported clip is a CPU camera fixture, not neural object motion. The
-screenshot records the actual review UI. Audio naturalness has not been reviewed.
+screenshot records the actual review UI. `reviewed-frame.png` was extracted
+from the final MP4 and inspected: the red rectangle and new English caption are
+visible. Audio naturalness has not been reviewed.
 
 Validation artifacts:
 
 - `tests.xml`: 11 local unit/HTTP tests including corrupt/missing source,
   symlink, block mismatch, forged receipt without a durable declaration,
   commentary/translation context and unchanged delivery/cache identity.
-- `editor-tests.xml`: 29 combined review/editor/rebuild tests.
+- `editor-tests.xml`: 34 combined review/editor/rebuild and actual Story tests.
+- `source-boundary-tests.xml`: 7 checks covering legacy original/early-failed
+  resume, missing/corrupt history, immutable config SHA and path confinement.
+  These overlap the combined scope and are not added to its count.
 - `browser.xml`: actual review scenario, including delayed real response.
-- `final-browser.xml`: final review and existing scene-editor regression.
+- `final-browser.xml`: final actual review scenario passed; the scene-editor
+  test was skipped because its separate data variable was missing.
+- `scene-editor-browser.xml`: the skipped existing scene-editor scenario was
+  then run with its explicit data variable, independently of the review test.
 - Core Story guard test additionally forbids image/motion generators and
   verifies that approved reuse retains both blocks' media caches.
 

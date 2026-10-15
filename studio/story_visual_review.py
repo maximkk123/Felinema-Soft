@@ -210,7 +210,7 @@ def _block_report(config, directory, block, index):
                 "approval_payload": payload, "approval_sha256": token,
                 "reason": "Человек подтвердил соответствие сохранённых материалов текущему тексту." if approved else "Текст или озвучиваемый контекст изменён. Просмотрите сохранённую картинку и клип: подтвердите соответствие или измените исходные материалы/промпт.",
                 **({} if approved else {"error": f"Блок {value['block_id']}: требуется ручная проверка сохранённой картинки/клипа после изменения текста. Генерация не запускалась."})}
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
         return {**base, "status": "source_unavailable", "error": "Источник ручной проверки отсутствует, изменён или повреждён: " + str(exc)}
 
 

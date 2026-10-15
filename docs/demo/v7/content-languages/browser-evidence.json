@@ -1,5 +1,5 @@
 {
-  "job_id": "90853055e9b64ef3bd67ee970bb3e7fc",
+  "job_id": "8fda8a1a75e24e8b86893760035d2d11",
   "profile": {
     "script_language": "ru",
     "voice_locale": "en-US",
@@ -84,7 +84,7 @@
         "text": "At dusk, the lighthouse lit the shore.",
         "text_sha256": "70f22f0cd3ea96af5b6dd152fde372a05b99a9e76e7320df9401cda8c1f30935",
         "method": "provided",
-        "revision": "manual-1792096291252"
+        "revision": "manual-1792098713291"
       },
       {
         "source_id": "block-2",
@@ -94,7 +94,7 @@
         "text": "The boat returned home.",
         "text_sha256": "6f5b77957e89ab6faa5f52ae47a47190d92d1882a0559513ba3b1014b66dd507",
         "method": "provided",
-        "revision": "manual-1792096291356"
+        "revision": "manual-1792098713361"
       }
     ],
     "glossary": [],
@@ -115,7 +115,12 @@
       "subtitle_language": "ar",
       "packaging_language": "de"
     },
-    "spoken_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home."
+    "spoken_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+    "narration_track_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+    "hook": {
+      "text": null,
+      "spoken": false
+    }
   },
   "captions": {
     "cue_timing": "final",

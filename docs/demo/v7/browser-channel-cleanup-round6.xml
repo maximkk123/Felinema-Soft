@@ -1,0 +1,56 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="7.163431">
+<testsuite name="content-languages-v7.spec.ts" timestamp="2026-10-15T21:10:36.643Z" hostname="" tests="1" failures="1" skipped="0" time="6.348" errors="0">
+<testcase name="channel default language profile persists without rewriting source language or episode overrides" classname="content-languages-v7.spec.ts" time="6.348">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-root-channel-cleanup-round6/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-root-channel-cleanup-round6/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-root-channel-cleanup-round6/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toHaveText(expected) failed" type="expect.toHaveText">
+<![CDATA[  content-languages-v7.spec.ts:68:1 › channel default language profile persists without rewriting source language or episode overrides 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('button', { name: 'Сохранить канал', exact: true })
+    Expected: "Сохранено"
+    Received: "Сохранить канал"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('button', { name: 'Сохранить канал', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Сохранить канал', exact: true })
+        14 × locator resolved to <button class="button subtle" aria-label="Сохранить канал">…</button>
+           - unexpected value "Сохранить канал"
+
+
+      82 |   await expect(page.getByLabel("Язык голоса формата",{exact:true})).toHaveValue("en-US");
+      83 |   await page.getByRole("button",{name:"Сохранить канал",exact:true}).click();
+    > 84 |   await expect(page.getByRole("button",{name:"Сохранить канал",exact:true})).toHaveText("Сохранено");
+         |                                                                              ^
+      85 |   const persisted=await(await request.get("/api/autotube/config")).json();
+      86 |   const saved=persisted.channels.find((row:any)=>row.id===channel.id);
+      87 |   expect(persisted.channels.filter((row:any)=>row.id!==channel.id)).toEqual(originalConfig.channels);
+        at /workspace/Felinema-Soft/frontend/tests/content-languages-v7.spec.ts:84:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-root-channel-cleanup-round6/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-root-channel-cleanup-round6/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-root-channel-cleanup-round6/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-root-channel-cleanup-round6/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

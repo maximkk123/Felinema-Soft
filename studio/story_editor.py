@@ -248,7 +248,7 @@ def scene_cards(directory, store, ident):
                             "visual_prompt": scene.get("visual_prompt", ""), "motion_prompt": scene.get("motion_prompt", ""),
                             "image_seed": block["image_seed"], "motion_seed": block["motion_seed"]}
             review = source_binding(directory, ident, source_config, index, source_block, scene)
-        except (OSError, ValueError, KeyError) as exc:
+        except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
             # A gallery remains readable when one source is damaged; approval
             # cannot be created from this missing/invalid proof.
             # Keep an explicit unavailable binding: dropping it would make a

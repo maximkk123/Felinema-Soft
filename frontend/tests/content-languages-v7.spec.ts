@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
+import { randomUUID } from "node:crypto";
 
 test("four independent Story languages preserve the original through real playback and reload", async ({page,request}) => {
   test.setTimeout(180_000);
@@ -69,8 +70,9 @@ test("channel default language profile persists without rewriting source languag
   const originalConfig=structuredClone(config);
   try {
   const sample=JSON.parse(readFileSync(resolve("../docs/demo/v7/content-languages/config.json"),"utf8"));
-  const channel={...config.channels[0],id:"language-channel-ui",name:"Языки проверяемого канала",language:"ru",language_profile:{},production:{...config.production,format:"story",story:{...sample,language_profile:{subtitle_language:"fr"}}}};
-  config.channels=[channel];
+  const channel={...config.channels[0],id:`lang-${randomUUID()}`,name:"Языки проверяемого канала",language:"ru",language_profile:{},production:{...config.production,format:"story",story:{...sample,language_profile:{subtitle_language:"fr"}}}};
+  // Keep every stable channel ID: removing one deliberately retires its history.
+  config.channels=[channel,...originalConfig.channels];
   config.scheduler={...config.scheduler,active_channel_ids:[]};
   await page.addInitScript(value=>{if(!localStorage.getItem("felinema-workspaces-v070"))localStorage.setItem("felinema-workspaces-v070",JSON.stringify({autotube:{config:value,name:"Language channel",revision:0,dirty:false}}));},config);
   await page.goto("/");await page.getByRole("button",{name:"AutoTube",exact:true}).click();
@@ -78,10 +80,13 @@ test("channel default language profile persists without rewriting source languag
   await page.getByRole("button",{name:"Стиль",exact:true}).click();
   for(const[label,language]of[["Язык исходного сценария","ru"],["Язык и локаль озвучки","en-US"],["Язык субтитров","ar"],["Язык оформления выпуска","de"]])await page.getByLabel(label,{exact:true}).selectOption(language);
   await expect(page.getByLabel("Язык голоса формата",{exact:true})).toHaveValue("en-US");
+  const saving=page.waitForResponse(r=>r.url().endsWith("/api/autotube/config") && r.request().method()==="PUT");
   await page.getByRole("button",{name:"Сохранить канал",exact:true}).click();
+  const saveResponse=await saving;expect(saveResponse.ok(),await saveResponse.text()).toBeTruthy();
   await expect(page.getByRole("button",{name:"Сохранить канал",exact:true})).toHaveText("Сохранено");
   const persisted=await(await request.get("/api/autotube/config")).json();
   const saved=persisted.channels.find((row:any)=>row.id===channel.id);
+  expect(persisted.channels.filter((row:any)=>row.id!==channel.id)).toEqual(originalConfig.channels);
   expect(saved.language).toBe("ru");expect(saved.language_profile).toEqual(sample.language_profile);
   expect(saved.production.story.language_profile.subtitle_language).toBe("fr");
   expect(saved.production.story.script_text).toBe(sample.script_text);

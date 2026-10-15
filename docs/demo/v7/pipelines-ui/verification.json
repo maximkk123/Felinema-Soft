@@ -3,7 +3,7 @@
   "captures": [
     {
       "id": "P7",
-      "job_id": "d8492706af03481c8acdd5956f649592",
+      "job_id": "23fb058050ae40468f2587719deb8a55",
       "config": {
         "adapt_script": false,
         "animated_scene_count": 0,
@@ -120,9 +120,9 @@
         },
         "idea": "",
         "image_asset_ids": [
-          "253925b42dce4f39abc0940762790389",
-          "253925b42dce4f39abc0940762790389",
-          "253925b42dce4f39abc0940762790389"
+          "9d0012d38e6e4f95a60aa81fe2c124cd",
+          "9d0012d38e6e4f95a60aa81fe2c124cd",
+          "9d0012d38e6e4f95a60aa81fe2c124cd"
         ],
         "image_height": 720,
         "image_model": "fal-ai/flux/schnell",
@@ -206,7 +206,8 @@
             "candidate_ids": [
               "P7"
             ],
-            "checked_at": "2026-10-15T20:36:36.147890+00:00",
+            "checked_at": "2026-10-15T21:12:38.061983+00:00",
+            "policy_sha256": "511d4fcba040ababb76b382a7eb8ce857e26d1ef82248981fffc707db0bea872",
             "selected_id": "P7",
             "selection_mode": "manual",
             "settings_sha256": "c2d0b4b4caa143e896f57d707f10a9d7753434f7c428809fbf79fa4bdf388c51",
@@ -228,7 +229,7 @@
             "block_id": "opening",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -237,6 +238,7 @@
             "target_duration_seconds": null,
             "text": "A red shape appears in the centre.",
             "visual_prompt": "",
+            "visual_review": null,
             "voice_revision": 0,
             "voice_revision_scope": null
           },
@@ -244,7 +246,7 @@
             "block_id": "authored-middle",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -253,6 +255,7 @@
             "target_duration_seconds": null,
             "text": "The picture moves slowly during this scene.",
             "visual_prompt": "",
+            "visual_review": null,
             "voice_revision": 0,
             "voice_revision_scope": null
           },
@@ -260,7 +263,7 @@
             "block_id": "ending",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -269,6 +272,7 @@
             "target_duration_seconds": null,
             "text": "The final image stays clear and visible.",
             "visual_prompt": "",
+            "visual_review": null,
             "voice_revision": 0,
             "voice_revision_scope": null
           }
@@ -325,7 +329,7 @@
         "voice": "en-us"
       },
       "cards": {
-        "job_id": "d8492706af03481c8acdd5956f649592",
+        "job_id": "23fb058050ae40468f2587719deb8a55",
         "job_status": "completed",
         "status": "rendered_and_decoded",
         "scenes": [
@@ -372,7 +376,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/opening/media/image/0"
+              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/opening/media/image/0"
             },
             "voice": {
               "sha256": "3654fcb38aa111006275a770179d0d914567f537298150eb14255a8fca3232b6",
@@ -383,7 +387,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/opening/media/voice/0"
+              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/opening/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -393,6 +397,16 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "visual_review": {
+              "source_available": true,
+              "error": null,
+              "semantic_ai_verified": false
+            },
+            "visual_review_saved": {
+              "semantic_ai_verified": false,
+              "status": "unreviewed",
+              "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
             },
             "visual_references": []
           },
@@ -439,7 +453,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/authored-middle/media/image/0"
+              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/authored-middle/media/image/0"
             },
             "voice": {
               "sha256": "729f0b301641b56e3f99d266f0ea214a5b014c0dbeb741e7e1553aba7e78cb84",
@@ -450,7 +464,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/authored-middle/media/voice/0"
+              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/authored-middle/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -460,6 +474,16 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "visual_review": {
+              "source_available": true,
+              "error": null,
+              "semantic_ai_verified": false
+            },
+            "visual_review_saved": {
+              "semantic_ai_verified": false,
+              "status": "unreviewed",
+              "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
             },
             "visual_references": []
           },
@@ -506,7 +530,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/ending/media/image/0"
+              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/ending/media/image/0"
             },
             "voice": {
               "sha256": "4a023cccb35a4f041ad2829fca1403b651557ea5668e0a4f31bab8f6d17ec6be",
@@ -517,7 +541,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/ending/media/voice/0"
+              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/ending/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -528,6 +552,16 @@
               "batch_reserved_usd": 0,
               "billing_reconciled": false
             },
+            "visual_review": {
+              "source_available": true,
+              "error": null,
+              "semantic_ai_verified": false
+            },
+            "visual_review_saved": {
+              "semantic_ai_verified": false,
+              "status": "unreviewed",
+              "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
+            },
             "visual_references": []
           }
         ],
@@ -536,7 +570,7 @@
             "block_id": "opening",
             "clip_asset_id": null,
             "heading": "Scene 1",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": 42,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -545,6 +579,10 @@
             "target_duration_seconds": null,
             "text": "A red shape appears in the centre.",
             "visual_prompt": "cinematic animation. . A red shape appears in the centre.",
+            "visual_review": {
+              "source_id": "7a01c32c9d3022267b03b81ec7e55fe4f52f0440f41d7ea365444e77de2168ac",
+              "approved_for": null
+            },
             "voice_revision": 0,
             "voice_revision_scope": null
           },
@@ -552,7 +590,7 @@
             "block_id": "authored-middle",
             "clip_asset_id": null,
             "heading": "Scene 2",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": 43,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -561,6 +599,10 @@
             "target_duration_seconds": null,
             "text": "The picture moves slowly during this scene.",
             "visual_prompt": "cinematic animation. . The picture moves slowly during this scene.",
+            "visual_review": {
+              "source_id": "7e3b7163f656e392ab885b39bb6cd06622f3aba7e24c15f2f247e251183de34f",
+              "approved_for": null
+            },
             "voice_revision": 0,
             "voice_revision_scope": null
           },
@@ -568,7 +610,7 @@
             "block_id": "ending",
             "clip_asset_id": null,
             "heading": "Scene 3",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": 44,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -577,6 +619,10 @@
             "target_duration_seconds": null,
             "text": "The final image stays clear and visible.",
             "visual_prompt": "cinematic animation. . The final image stays clear and visible.",
+            "visual_review": {
+              "source_id": "e67b870d8d795101b3945d3879527f2cc568f461f9dcbedd3dca22c82c3387a7",
+              "approved_for": null
+            },
             "voice_revision": 0,
             "voice_revision_scope": null
           }
@@ -646,7 +692,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,
@@ -660,7 +706,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,
@@ -674,7 +720,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,
@@ -686,7 +732,7 @@
     },
     {
       "id": "P8",
-      "job_id": "e8cc9196f759407587ba808a371ac71d",
+      "job_id": "665a13a9986d4a15aea7ed41490591b0",
       "config": {
         "adapt_script": false,
         "animated_scene_count": 1,
@@ -805,9 +851,9 @@
         },
         "idea": "",
         "image_asset_ids": [
-          "253925b42dce4f39abc0940762790389",
-          "253925b42dce4f39abc0940762790389",
-          "253925b42dce4f39abc0940762790389"
+          "9d0012d38e6e4f95a60aa81fe2c124cd",
+          "9d0012d38e6e4f95a60aa81fe2c124cd",
+          "9d0012d38e6e4f95a60aa81fe2c124cd"
         ],
         "image_height": 720,
         "image_model": "fal-ai/flux/schnell",
@@ -891,7 +937,8 @@
             "candidate_ids": [
               "P8"
             ],
-            "checked_at": "2026-10-15T20:36:40.994994+00:00",
+            "checked_at": "2026-10-15T21:12:43.759238+00:00",
+            "policy_sha256": "e8b3c0753b9bc51b833c1d3410ccfcb63c8de7c161041b0d19c87096b39da7c6",
             "selected_id": "P8",
             "selection_mode": "manual",
             "settings_sha256": "6bd2bbead15907c767d867b815ef8c3ee053c226462c50c01e796a6d7b0f3cc9",
@@ -913,7 +960,7 @@
             "block_id": "opening",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -922,14 +969,15 @@
             "target_duration_seconds": null,
             "text": "A red shape appears in the centre.",
             "visual_prompt": "",
+            "visual_review": null,
             "voice_revision": 0,
             "voice_revision_scope": null
           },
           {
             "block_id": "authored-middle",
-            "clip_asset_id": "bf71d511bc0e4a7b83264883280b33b9",
+            "clip_asset_id": "0a7c60b3c0a8479587130736613fd58b",
             "heading": "",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -938,6 +986,7 @@
             "target_duration_seconds": null,
             "text": "The picture moves slowly during this scene.",
             "visual_prompt": "",
+            "visual_review": null,
             "voice_revision": 0,
             "voice_revision_scope": null
           },
@@ -945,7 +994,7 @@
             "block_id": "ending",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -954,6 +1003,7 @@
             "target_duration_seconds": null,
             "text": "The final image stays clear and visible.",
             "visual_prompt": "",
+            "visual_review": null,
             "voice_revision": 0,
             "voice_revision_scope": null
           }
@@ -1010,7 +1060,7 @@
         "voice": "en-us"
       },
       "cards": {
-        "job_id": "e8cc9196f759407587ba808a371ac71d",
+        "job_id": "665a13a9986d4a15aea7ed41490591b0",
         "job_status": "completed",
         "status": "rendered_and_decoded",
         "scenes": [
@@ -1057,7 +1107,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/opening/media/image/0"
+              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/opening/media/image/0"
             },
             "voice": {
               "sha256": "3654fcb38aa111006275a770179d0d914567f537298150eb14255a8fca3232b6",
@@ -1068,7 +1118,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/opening/media/voice/0"
+              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/opening/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -1078,6 +1128,16 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "visual_review": {
+              "source_available": true,
+              "error": null,
+              "semantic_ai_verified": false
+            },
+            "visual_review_saved": {
+              "semantic_ai_verified": false,
+              "status": "unreviewed",
+              "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
             },
             "visual_references": []
           },
@@ -1104,7 +1164,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/authored-middle/media/image/0"
+              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/authored-middle/media/image/0"
             },
             "voice": {
               "sha256": "729f0b301641b56e3f99d266f0ea214a5b014c0dbeb741e7e1553aba7e78cb84",
@@ -1115,7 +1175,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/authored-middle/media/voice/0"
+              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/authored-middle/media/voice/0"
             },
             "clips": [
               {
@@ -1151,7 +1211,7 @@
                     "semantic_lip_sync_verified": false
                   }
                 },
-                "cached": true,
+                "cached": false,
                 "motion_check": {
                   "status": "user_clip_unreviewed",
                   "visual_reviewed": false
@@ -1159,7 +1219,7 @@
                 "requested_motion_mode": "asset",
                 "provider": "user_clip",
                 "ai_generated": false,
-                "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/authored-middle/media/clip/0",
+                "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/authored-middle/media/clip/0",
                 "seed": 1042
               }
             ],
@@ -1170,6 +1230,16 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "visual_review": {
+              "source_available": true,
+              "error": null,
+              "semantic_ai_verified": false
+            },
+            "visual_review_saved": {
+              "semantic_ai_verified": false,
+              "status": "unreviewed",
+              "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
             },
             "visual_references": []
           },
@@ -1216,7 +1286,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/ending/media/image/0"
+              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/ending/media/image/0"
             },
             "voice": {
               "sha256": "4a023cccb35a4f041ad2829fca1403b651557ea5668e0a4f31bab8f6d17ec6be",
@@ -1227,7 +1297,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/ending/media/voice/0"
+              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/ending/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -1238,6 +1308,16 @@
               "batch_reserved_usd": 0,
               "billing_reconciled": false
             },
+            "visual_review": {
+              "source_available": true,
+              "error": null,
+              "semantic_ai_verified": false
+            },
+            "visual_review_saved": {
+              "semantic_ai_verified": false,
+              "status": "unreviewed",
+              "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
+            },
             "visual_references": []
           }
         ],
@@ -1246,7 +1326,7 @@
             "block_id": "opening",
             "clip_asset_id": null,
             "heading": "Scene 1",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": 42,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -1255,14 +1335,18 @@
             "target_duration_seconds": null,
             "text": "A red shape appears in the centre.",
             "visual_prompt": "cinematic animation. . A red shape appears in the centre.",
+            "visual_review": {
+              "source_id": "92a39631604f3f39b6d72a2b2ae20ca989455cc8a141de08607022ef747f886f",
+              "approved_for": null
+            },
             "voice_revision": 0,
             "voice_revision_scope": null
           },
           {
             "block_id": "authored-middle",
-            "clip_asset_id": "bf71d511bc0e4a7b83264883280b33b9",
+            "clip_asset_id": "0a7c60b3c0a8479587130736613fd58b",
             "heading": "Scene 2",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": 43,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -1271,6 +1355,10 @@
             "target_duration_seconds": null,
             "text": "The picture moves slowly during this scene.",
             "visual_prompt": "cinematic animation. . The picture moves slowly during this scene.",
+            "visual_review": {
+              "source_id": "563765e1518947a333785b0dcee2b424abda9102bf0e9a341bb4c704c573a07e",
+              "approved_for": null
+            },
             "voice_revision": 0,
             "voice_revision_scope": null
           },
@@ -1278,7 +1366,7 @@
             "block_id": "ending",
             "clip_asset_id": null,
             "heading": "Scene 3",
-            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
             "image_revision": 0,
             "image_seed": 44,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -1287,6 +1375,10 @@
             "target_duration_seconds": null,
             "text": "The final image stays clear and visible.",
             "visual_prompt": "cinematic animation. . The final image stays clear and visible.",
+            "visual_review": {
+              "source_id": "543d0e2ba7d457c9dbea01fa9741655935ba58f844837ed102b93040580ac672",
+              "approved_for": null
+            },
             "voice_revision": 0,
             "voice_revision_scope": null
           }
@@ -1356,7 +1448,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,
@@ -1370,7 +1462,7 @@
               "status": "user_clip_unreviewed",
               "visual_reviewed": false
             },
-            "source_clip": "/tmp/felinema-camera-browser-v7/cache/story/motion/8a11ee9fba30871adc5331ce391e1589f9bdb635f59a727f60020b22f69b6edc/motion.mp4",
+            "source_clip": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/motion/8a11ee9fba30871adc5331ce391e1589f9bdb635f59a727f60020b22f69b6edc/motion.mp4",
             "source_metadata": {
               "type": "video",
               "duration": 6,
@@ -1409,10 +1501,10 @@
             "actual_provider": {
               "provider": "user_clip",
               "ai_generated": false,
-              "asset_id": "98b5609f11b7400486f83851de9da020",
+              "asset_id": "0a7c60b3c0a8479587130736613fd58b",
               "source_sha256": "ddaf94e6a58d1d32bd90f930dc5ebc9d4e065cc13825d30477cf020217f07ad8"
             },
-            "cached": true
+            "cached": false
           },
           {
             "scene_id": "scene-003",
@@ -1422,7 +1514,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,

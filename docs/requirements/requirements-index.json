@@ -71138,7 +71138,7 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Full exact narrated words and block-bound cue timing verified over26m30s; caption editing and cache-only720p delivery passed actual browser. Hooks share measured timeline; automatic subtitle style frozen once per episode. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests. New actual local Story music/commentary: measured full comment follows its block before next image, original PCM preserved byte-for-byte; synthetic spectral test verifies voice amplitude and music ducking. Actual UI render then gain-only cache-only rebuild reused 2/2/2 media artifacts, same SHA and duration. Combined voiced hook+commentary+music+display-caption edit preserves prefix sample clock and spoken cues. Source-bound language stages independently preserve source script, voice locale, display subtitles and packaging; actual multilingual short Story evidence remains distinct from full long neural validation.",
+        "finding": "Full exact narrated words and block-bound cue timing verified over26m30s; caption editing and cache-only720p delivery passed actual browser. Hooks share measured timeline; automatic subtitle style frozen once per episode. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests. New actual local Story music/commentary: measured full comment follows its block before next image, original PCM preserved byte-for-byte; synthetic spectral test verifies voice amplitude and music ducking. Actual UI render then gain-only cache-only rebuild reused 2/2/2 media artifacts, same SHA and duration. Combined voiced hook+commentary+music+display-caption edit preserves prefix sample clock and spoken cues. Source-bound language stages independently preserve source script, voice locale, display subtitles and packaging; actual multilingual short Story evidence remains distinct from full long neural validation. Full-suite actual WAV exposed a sidechain EOF race that erased music after voice; silence-padding the detector preserves the finite music interval. Captured before/after retains identical voice amplitude and restores late music. Six actual endpoint variants retain strict amplitude assertions.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/demo/v7/content-languages/README.md",
@@ -71147,10 +71147,12 @@
           "docs/validation/v7/story/audio-browser/report.json",
           "docs/validation/v7/story/audio-budget-tests.xml",
           "docs/validation/v7/story/audio-language-tests.xml",
+          "docs/validation/v7/story/audio-review-regressions.xml",
           "docs/validation/v7/story/block-tests.xml",
           "docs/validation/v7/story/hook-boundary-report.json",
           "docs/validation/v7/story/hook-boundary-tests.xml",
           "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/music-eof-report.json",
           "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
           "docs/validation/v7/story/twenty-blocks.json"
@@ -71234,11 +71236,12 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts. Actual local 2-scene Story now verifies changed source/commentary/provided spoken translation against immutable prior media/text proof. Retained visual requires explicit user confirmation before any generation; approved text edit reused both images/motion with generators poisoned, changed only one voice. Approval metadata does not invalidate prepared cache, actual rendered SHA must match reviewed media. Integer 5 / float 5.0 duration cache spelling regression found and fixed without changing global identities.",
+        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts. Actual local 2-scene Story now verifies changed source/commentary/provided spoken translation against immutable prior media/text proof. Retained visual requires explicit user confirmation before any generation; approved text edit reused both images/motion with generators poisoned, changed only one voice. Approval metadata does not invalidate prepared cache, actual rendered SHA must match reviewed media. Integer 5 / float 5.0 duration cache spelling regression found and fixed without changing global identities. Each partial/final blocks document now binds an immutable content-hashed source config. Actual same-job early failure changed mutable production.json while old blocks and their source snapshot remained unchanged, preventing a newer draft from falsely approving older visual media.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-review-regressions.xml",
           "docs/validation/v7/story/block-tests.xml",
           "docs/validation/v7/story/cache-only-tests.xml",
           "docs/validation/v7/story/longform-rebuilt-report.json",
@@ -73190,7 +73193,7 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests. New actual local Story music/commentary: measured full comment follows its block before next image, original PCM preserved byte-for-byte; synthetic spectral test verifies voice amplitude and music ducking. Actual UI render then gain-only cache-only rebuild reused 2/2/2 media artifacts, same SHA and duration. Combined voiced hook+commentary+music+display-caption edit preserves prefix sample clock and spoken cues. Source-bound language stages independently preserve source script, voice locale, display subtitles and packaging; actual multilingual short Story evidence remains distinct from full long neural validation.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests. New actual local Story music/commentary: measured full comment follows its block before next image, original PCM preserved byte-for-byte; synthetic spectral test verifies voice amplitude and music ducking. Actual UI render then gain-only cache-only rebuild reused 2/2/2 media artifacts, same SHA and duration. Combined voiced hook+commentary+music+display-caption edit preserves prefix sample clock and spoken cues. Source-bound language stages independently preserve source script, voice locale, display subtitles and packaging; actual multilingual short Story evidence remains distinct from full long neural validation. Full-suite actual WAV exposed a sidechain EOF race that erased music after voice; silence-padding the detector preserves the finite music interval. Captured before/after retains identical voice amplitude and restores late music. Six actual endpoint variants retain strict amplitude assertions.",
         "fresh_evidence": [
           "docs/demo/v7/content-languages/README.md",
           "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
@@ -73199,10 +73202,12 @@
           "docs/validation/v7/story/audio-budget-tests.xml",
           "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/audio-language-tests.xml",
+          "docs/validation/v7/story/audio-review-regressions.xml",
           "docs/validation/v7/story/cache-only-tests.xml",
           "docs/validation/v7/story/hook-boundary-report.json",
           "docs/validation/v7/story/hook-boundary-tests.xml",
-          "docs/validation/v7/story/longform-rebuilt-report.json"
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/music-eof-report.json"
         ]
       },
       "missing_work": "Long combined neural-quality acceptance with all requested live providers, subject motion, artistic intelligibility review and translated semantic fidelity remains unverified. Technical local short mixed timeline and separate 26-minute full-voice pipeline are evidenced; no claim that a procedural render proves neural or Adobe quality.",

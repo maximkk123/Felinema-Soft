@@ -1,0 +1,104 @@
+<testsuites id="" name="" tests="12" failures="1" skipped="0" errors="0" time="105.269341">
+<testsuite name="camera-composition-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="1" failures="0" skipped="0" time="6.663" errors="0">
+<testcase name="CPU camera uses actual block/result images, persists regions and ignores stale preview" classname="camera-composition-v7.spec.ts" time="6.663">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="content-languages-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="2" failures="1" skipped="0" time="11.802" errors="0">
+<testcase name="four independent Story languages preserve the original through real playback and reload" classname="content-languages-v7.spec.ts" time="9.796">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel default language profile persists without rewriting source language or episode overrides" classname="content-languages-v7.spec.ts" time="2.006">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-root-playwright-isolated-round5/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-root-playwright-isolated-round5/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-root-playwright-isolated-round5/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/trace.zip]]
+]]>
+</system-out>
+<failure message="{&quot;detail&quot;:&quot;This stable channel ID was retired; use a new ID. Its budget and episode history remain preserved.&quot;}" type="expect.toBeTruthy">
+<![CDATA[  content-languages-v7.spec.ts:67:1 › channel default language profile persists without rewriting source language or episode overrides 
+
+    Error: {"detail":"This stable channel ID was retired; use a new ID. Its budget and episode history remain preserved."}
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      93 |   } finally {
+      94 |     const restored=await request.put("/api/autotube/config",{headers:{"X-Felinema":"1"},data:{config:originalConfig}});
+    > 95 |     expect(restored.ok(),await restored.text()).toBeTruthy();
+         |                                                 ^
+      96 |   }
+      97 | });
+      98 |
+        at /workspace/Felinema-Soft/frontend/tests/content-languages-v7.spec.ts:95:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-root-playwright-isolated-round5/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-root-playwright-isolated-round5/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-root-playwright-isolated-round5/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-root-playwright-isolated-round5/content-languages-v7-chann-0fc55-nguage-or-episode-overrides/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="story-audio-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="1" failures="0" skipped="0" time="11.563" errors="0">
+<testcase name="Story music and commentary survive real rendering and local volume rebuild" classname="story-audio-v7.spec.ts" time="11.563">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-job-revisions-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="1" failures="0" skipped="0" time="5.363" errors="0">
+<testcase name="same Story job pauses, saves one scene with CAS history and resumes to a real complete video" classname="story-job-revisions-v7.spec.ts" time="5.363">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="2" failures="0" skipped="0" time="18.234" errors="0">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="9.363">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="8.871">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-pipelines-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="2" failures="0" skipped="0" time="16.458" errors="0">
+<testcase name="pipeline preview, constraints and templates persist; actual P7/P8 retain authored source IDs" classname="story-pipelines-v7.spec.ts" time="13.864">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="finite cheapest proposal and two-scene P8 selection persist without starting generation" classname="story-pipelines-v7.spec.ts" time="2.594">
+</testcase>
+</testsuite>
+<testsuite name="story-scene-editor-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="1" failures="0" skipped="0" time="20.89" errors="0">
+<testcase name="Story scene cards edit one clip, reuse other materials and rebuild without generation" classname="story-scene-editor-v7.spec.ts" time="20.89">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-variant-cancel-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="1" failures="0" skipped="0" time="1.535" errors="0">
+<testcase name="variant UI cancellation reaches real backend before delayed generation and recovery stays local" classname="story-variant-cancel-v7.spec.ts" time="1.535">
+</testcase>
+</testsuite>
+<testsuite name="story-visual-review-v7.spec.ts" timestamp="2026-10-15T21:05:01.214Z" hostname="" tests="1" failures="0" skipped="0" time="11.034" errors="0">
+<testcase name="changed narration requires human source review, then keeps actual image/clip bytes and refreshes voice" classname="story-visual-review-v7.spec.ts" time="11.034">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

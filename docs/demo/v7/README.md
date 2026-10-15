@@ -35,22 +35,32 @@
 
 ## Общие прогоны
 
-Последний согласованный Python-прогон: **757 passed**, 225.26 с,
-[round4 JUnit](python-regression-round4.xml). Предыдущие отчёты сохранены:
+Последний согласованный Python-прогон: **948 passed**, 300.29 с,
+без skip, включая реальный CPU-inference на случайных тестовых весах,
+[round6 JUnit](python-regression-round6.xml). Round5: 935 passed / 2 failed;
+сохранён [исходный отчёт](python-regression-round5.xml). Исправлены обрыв
+музыки на EOF detector input и устаревшее тестовое ожидание языкового snapshot.
+Предыдущие отчёты сохранены: 757 passed [round4](python-regression-round4.xml),
 448 passed [round1](python-regression.xml), 566 passed / 1 failed
 [round2](python-regression-round2.xml), 754 passed
 [round3](python-regression-round3.xml).
 
-Последний общий Chromium-прогон: **26 passed**,
-[round4 JUnit](browser-regression-round4.xml). Ещё **2 passed** в
-[группе с собственным worker](browser-isolated-worker-round3.xml):
-редактор сцен/точечная регенерация/пересборка и отмена вариантов.
-Все 28 сценариев выполнены без skip. Предыдущий неуспешный прогон
+Последний общий Chromium-прогон: **30 passed**, без skip,
+[round5 JUnit](browser-regression-round5.xml). Группа с собственным worker
+проверяется отдельно: первоначально 11 passed / 1 failed
+([round5](browser-isolated-worker-round5.xml)). Тест языков удалял прежние
+каналы и затем пытался восстановить их retired ID. Исправленная подготовка
+сохраняет прежние каналы и проверяет их неизменность; защиту истории не меняли.
+Точечный [повтор](browser-channel-cleanup-round6-fixed.xml): 1 passed.
+Повтор всей отдельной группы: **12 passed**, 1.6 мин, без skip,
+[round6](browser-isolated-worker-round6.xml). Вместе две непересекающиеся
+группы выполнили 42 browser-сценария. Неуспешные отчёты сохранены.
+Предыдущий неуспешный прогон
 24 passed / 2 failed сохранён в [round3](browser-regression-round3.xml).
 Оба test failures исправлены точными selectors и учётом сохранённых
 пользовательских стилей, без удаления данных или ослабления assertions.
 
-Production build и [нативный smoke](native-desktop-round3.json) прошли.
+Production build и [нативный smoke](native-desktop-round5.json) прошли.
 Реальная 26-минутная Story проверена целиком: [отчёт](../../validation/v7/story/longform-rebuilt-report.json).
 Отдельно исправлена и проверена граница вступления со всей озвучкой:
 [hook report](../../validation/v7/story/hook-boundary-report.json).

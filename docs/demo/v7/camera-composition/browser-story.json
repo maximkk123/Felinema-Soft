@@ -1,6 +1,6 @@
 {
   "scope": "Actual local API/worker/Chromium; delayed real response for race test; no cloud",
-  "job": "0326b2d262764d2fae74ba5273bfa4cb",
+  "job": "249732d79bc845dabb3ed0581139d86f",
   "verified": {
     "type": "video",
     "duration": 5.416667,
@@ -37,7 +37,7 @@
     "windows_tested": false
   },
   "cards": {
-    "job_id": "0326b2d262764d2fae74ba5273bfa4cb",
+    "job_id": "249732d79bc845dabb3ed0581139d86f",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -146,7 +146,7 @@
               "requires_gpu": false
             },
             "api_requests": 0,
-            "cache_hit": true,
+            "cache_hit": false,
             "cache_key": "532463fa25aa0f079d6c72f7367a25de3edadf6e0f4aeb1b52bbbf4a237848d0"
           },
           "regions": [
@@ -219,7 +219,7 @@
           "duration": 0,
           "provider": "user_image",
           "ai_generated": false,
-          "url": "/api/story/jobs/0326b2d262764d2fae74ba5273bfa4cb/scenes/object/media/image/0"
+          "url": "/api/story/jobs/249732d79bc845dabb3ed0581139d86f/scenes/object/media/image/0"
         },
         "voice": {
           "sha256": "9371d6f3499c87415e467726ca3a62f0a8381085b1e63322204ad51310ff04af",
@@ -230,7 +230,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/0326b2d262764d2fae74ba5273bfa4cb/scenes/object/media/voice/0"
+          "url": "/api/story/jobs/249732d79bc845dabb3ed0581139d86f/scenes/object/media/voice/0"
         },
         "clips": [],
         "cost": {
@@ -240,6 +240,16 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "visual_review": {
+          "source_available": true,
+          "error": null,
+          "semantic_ai_verified": false
+        },
+        "visual_review_saved": {
+          "semantic_ai_verified": false,
+          "status": "unreviewed",
+          "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
         },
         "visual_references": []
       },
@@ -359,7 +369,7 @@
               "requires_gpu": false
             },
             "api_requests": 0,
-            "cache_hit": true,
+            "cache_hit": false,
             "cache_key": "ba8934203bf9f0576f3f2e62c4529f851a482284e5fd0454f5ca53b10c7768bc"
           },
           "regions": [
@@ -446,7 +456,7 @@
           "duration": 0,
           "provider": "user_image",
           "ai_generated": false,
-          "url": "/api/story/jobs/0326b2d262764d2fae74ba5273bfa4cb/scenes/chart/media/image/0"
+          "url": "/api/story/jobs/249732d79bc845dabb3ed0581139d86f/scenes/chart/media/image/0"
         },
         "voice": {
           "sha256": "c16243b34636eb6f57e9f6d8d8ab8dd69259f47de9d8400f578f6c5c02d61d9b",
@@ -457,7 +467,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/0326b2d262764d2fae74ba5273bfa4cb/scenes/chart/media/voice/0"
+          "url": "/api/story/jobs/249732d79bc845dabb3ed0581139d86f/scenes/chart/media/voice/0"
         },
         "clips": [],
         "cost": {
@@ -468,6 +478,16 @@
           "batch_reserved_usd": 0,
           "billing_reconciled": false
         },
+        "visual_review": {
+          "source_available": true,
+          "error": null,
+          "semantic_ai_verified": false
+        },
+        "visual_review_saved": {
+          "semantic_ai_verified": false,
+          "status": "unreviewed",
+          "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
+        },
         "visual_references": []
       }
     ],
@@ -476,7 +496,7 @@
         "block_id": "object",
         "clip_asset_id": null,
         "heading": "Scene 1",
-        "image_asset_id": "95fa5c914f53421ba4f06ed401168a2e",
+        "image_asset_id": "eb7b2415ebe24565af0104deb31ee55c",
         "image_revision": 0,
         "image_seed": 42,
         "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -485,6 +505,10 @@
         "target_duration_seconds": null,
         "text": "A bright shape remains fully visible.",
         "visual_prompt": "cinematic animation. . A bright shape remains fully visible.",
+        "visual_review": {
+          "source_id": "3713048d5fb95ee3e82e001543084e723ae0e10ed935e47596fed7d36aef6775",
+          "approved_for": null
+        },
         "voice_revision": 0,
         "voice_revision_scope": null
       },
@@ -492,7 +516,7 @@
         "block_id": "chart",
         "clip_asset_id": null,
         "heading": "Scene 2",
-        "image_asset_id": "726fc9c92ef645c99b2d1bde0d76ff3d",
+        "image_asset_id": "d68cac5c29f646d59d1857eb0367cae8",
         "image_revision": 0,
         "image_seed": 43,
         "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -501,6 +525,10 @@
         "target_duration_seconds": null,
         "text": "The important label stays beside the chart.",
         "visual_prompt": "cinematic animation. . The important label stays beside the chart.",
+        "visual_review": {
+          "source_id": "f59707df629fc547a648f2449f91d54744d60836834d781c77b4987e635b6bce",
+          "approved_for": null
+        },
         "voice_revision": 0,
         "voice_revision_scope": null
       }

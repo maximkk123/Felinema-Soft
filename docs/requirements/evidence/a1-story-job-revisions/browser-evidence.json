@@ -1,6 +1,6 @@
 {
   "scope": "Actual browser queued pause, CAS scene edit and same-ID resume; real local procedural media/TTS/FFmpeg. Active-stage drain proved separately in Python integration; no paid live acceptance.",
-  "job_id": "8a80747e570f469eb0ccd93829844555",
+  "job_id": "29fcb8b4fd194935b72aa17919cade72",
   "revision": 1,
   "saved_config": {
     "adapt_script": false,
@@ -199,7 +199,8 @@
         "candidate_ids": [
           "P6"
         ],
-        "checked_at": "2026-10-15T20:32:16.412189+00:00",
+        "checked_at": "2026-10-15T21:12:16.392447+00:00",
+        "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
         "selected_id": "P6",
         "selection_mode": "manual",
         "settings_sha256": "e32a9fd602a7cba8bce00b45217529d922c5ce02e3b7a5565aec915a3e9b45d4",
@@ -230,6 +231,7 @@
         "target_duration_seconds": null,
         "text": "Кот уснул у окна.",
         "visual_prompt": "",
+        "visual_review": null,
         "voice_revision": 0,
         "voice_revision_scope": null
       },
@@ -246,6 +248,7 @@
         "target_duration_seconds": null,
         "text": "Море шумит у далёкого маяка.",
         "visual_prompt": "",
+        "visual_review": null,
         "voice_revision": 0,
         "voice_revision_scope": null
       }
@@ -302,7 +305,7 @@
     "voice": "ru"
   },
   "history": {
-    "job_id": "8a80747e570f469eb0ccd93829844555",
+    "job_id": "29fcb8b4fd194935b72aa17919cade72",
     "revision": 1,
     "status": "completed",
     "entries": [
@@ -505,7 +508,8 @@
               "candidate_ids": [
                 "P6"
               ],
-              "checked_at": "2026-10-15T20:32:16.412189+00:00",
+              "checked_at": "2026-10-15T21:12:16.392447+00:00",
+              "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
               "selected_id": "P6",
               "selection_mode": "manual",
               "settings_sha256": "e32a9fd602a7cba8bce00b45217529d922c5ce02e3b7a5565aec915a3e9b45d4",
@@ -536,6 +540,7 @@
               "target_duration_seconds": null,
               "text": "Кот уснул у окна.",
               "visual_prompt": "",
+              "visual_review": null,
               "voice_revision": 0,
               "voice_revision_scope": null
             },
@@ -552,6 +557,7 @@
               "target_duration_seconds": null,
               "text": "Море шумит у далёкого маяка.",
               "visual_prompt": "",
+              "visual_review": null,
               "voice_revision": 0,
               "voice_revision_scope": null
             }
@@ -607,7 +613,7 @@
           "visual_style": "cozy cinematic illustration",
           "voice": "ru"
         },
-        "created": "2026-10-15T20:32:17.922662+00:00",
+        "created": "2026-10-15T21:12:17.481561+00:00",
         "snapshot": null
       },
       {
@@ -809,7 +815,8 @@
               "candidate_ids": [
                 "P6"
               ],
-              "checked_at": "2026-10-15T20:32:16.412189+00:00",
+              "checked_at": "2026-10-15T21:12:16.392447+00:00",
+              "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
               "selected_id": "P6",
               "selection_mode": "manual",
               "settings_sha256": "e32a9fd602a7cba8bce00b45217529d922c5ce02e3b7a5565aec915a3e9b45d4",
@@ -840,6 +847,7 @@
               "target_duration_seconds": null,
               "text": "Кот уснул у окна.",
               "visual_prompt": "",
+              "visual_review": null,
               "voice_revision": 0,
               "voice_revision_scope": null
             },
@@ -856,6 +864,7 @@
               "target_duration_seconds": null,
               "text": "Море тихо шумит.",
               "visual_prompt": "",
+              "visual_review": null,
               "voice_revision": 0,
               "voice_revision_scope": null
             }
@@ -911,17 +920,17 @@
           "visual_style": "cozy cinematic illustration",
           "voice": "ru"
         },
-        "created": "2026-10-15T20:32:16.460007+00:00",
+        "created": "2026-10-15T21:12:16.409357+00:00",
         "snapshot": {
-          "bytes": 211,
-          "file": "history/revision-000000-baef5f1c3ba044f78924cc2ba039db24.zip",
-          "sha256": "811c358df01912a2e644a507249eb32fa604b25be4987b532b5431996e894041"
+          "bytes": 6513,
+          "file": "history/revision-000000-9b484e14af6643dd85f9fcbe249ad19c.zip",
+          "sha256": "777340a125e57803ad3598893d192b8e4d12ecb8d49c1ad35333426e0a9e1fcb"
         }
       }
     ]
   },
   "cards": {
-    "job_id": "8a80747e570f469eb0ccd93829844555",
+    "job_id": "29fcb8b4fd194935b72aa17919cade72",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -948,7 +957,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/8a80747e570f469eb0ccd93829844555/scenes/home/media/image/0",
+          "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/home/media/image/0",
           "seed": 42
         },
         "voice": {
@@ -960,7 +969,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/8a80747e570f469eb0ccd93829844555/scenes/home/media/voice/0"
+          "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/home/media/voice/0"
         },
         "clips": [
           {
@@ -996,7 +1005,7 @@
                 "semantic_lip_sync_verified": false
               }
             },
-            "cached": true,
+            "cached": false,
             "motion_check": {
               "status": "procedural_demo",
               "visual_reviewed": false
@@ -1004,7 +1013,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/8a80747e570f469eb0ccd93829844555/scenes/home/media/clip/0",
+            "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/home/media/clip/0",
             "seed": 42
           }
         ],
@@ -1015,6 +1024,16 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "visual_review": {
+          "source_available": true,
+          "error": null,
+          "semantic_ai_verified": false
+        },
+        "visual_review_saved": {
+          "semantic_ai_verified": false,
+          "status": "unreviewed",
+          "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
         },
         "visual_references": []
       },
@@ -1041,7 +1060,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/8a80747e570f469eb0ccd93829844555/scenes/sea/media/image/0",
+          "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/sea/media/image/0",
           "seed": 43
         },
         "voice": {
@@ -1053,7 +1072,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/8a80747e570f469eb0ccd93829844555/scenes/sea/media/voice/0"
+          "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/sea/media/voice/0"
         },
         "clips": [
           {
@@ -1089,7 +1108,7 @@
                 "semantic_lip_sync_verified": false
               }
             },
-            "cached": true,
+            "cached": false,
             "motion_check": {
               "status": "procedural_demo",
               "visual_reviewed": false
@@ -1097,7 +1116,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/8a80747e570f469eb0ccd93829844555/scenes/sea/media/clip/0",
+            "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/sea/media/clip/0",
             "seed": 1042
           }
         ],
@@ -1108,6 +1127,16 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "visual_review": {
+          "source_available": true,
+          "error": null,
+          "semantic_ai_verified": false
+        },
+        "visual_review_saved": {
+          "semantic_ai_verified": false,
+          "status": "unreviewed",
+          "reason": "Соответствие нового изображения смыслу текста ещё не проверено человеком."
         },
         "visual_references": []
       }
@@ -1126,6 +1155,10 @@
         "target_duration_seconds": null,
         "text": "Кот уснул у окна.",
         "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Кот уснул у окна.",
+        "visual_review": {
+          "source_id": "5c64b4a09e9b861fb994173b6edde1421a0dc531dcf67f6f52e82a8596e5cc2e",
+          "approved_for": null
+        },
         "voice_revision": 0,
         "voice_revision_scope": null
       },
@@ -1142,6 +1175,10 @@
         "target_duration_seconds": null,
         "text": "Море шумит у далёкого маяка.",
         "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Море шумит у далёкого маяка.",
+        "visual_review": {
+          "source_id": "9b42dc9f3c88ca52842526bcd37440fb34567d675bf19d6750a1f16b7c871bb2",
+          "approved_for": null
+        },
         "voice_revision": 0,
         "voice_revision_scope": null
       }
