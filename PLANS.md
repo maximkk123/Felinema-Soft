@@ -206,3 +206,25 @@ browser UI/API/save/apply/reload и production build прошли. Исходн�
 Handoff и точные ограничения: `docs/STORY_VIDEO_REFERENCES_RU.md`; переносимые MP4/PNG/контрольные суммы: `docs/requirements/evidence/a1-video-references/browser/artifacts.json`. Исходные требования не изменялись; полная приёмка A-L0332–0346/T03–T06 остаётся partial.
 
 Первый следующий шаг: перенести scoped commit поверх исправленного main, соединить selected profile fields с C2.9 canonical image/motion intents и повторить импорт scene cards→cache-only/variants/channel isolation. Затем полный regression. Другие программные gaps: общий бюджет paid reference analysis+render, точный rhythm/transition executor, frame→conditioning import, stage resume и portable profile archive. Внешняя приёмка: установленная trained VLM и actual neural artistic quality; offline fixture и palette remap её не заменяют. Остановка — контрольная точка, не завершение Felinema.
+
+## Возобновление 16 октября: локальное объединение веток
+
+По просьбе пользователя работа возобновлена от `b19eff9`. Среда и история
+проверены, пользовательских незакоммиченных изменений не было. Пять веток
+перенесены в рабочий checkout с сохранением новых main исправлений:
+local roles `833aeb9`, bounded writer `0c9177c`, pronunciation `1a170ba`,
+video references `d39e995`, creative policies `9a96b6e`/`4f81969`.
+Конфликты разрешены совместно: сохранены local $0/editorial profiles и bounded
+call counts, pronunciation inheritance и pinned languages, обе UI панели.
+
+Первый совместный targeted прогон: **133 passed**, 41.83 с, без skip,
+`docs/demo/v7/branch-integration-round1.xml`. Production build прошёл.
+Это ещё не полный merged regression. Брендинг пока остаётся в отдельной ветке.
+
+В параллельном review воспроизведены stale review-cache при изменении сценария/
+источников и ASR race при изменении модели/аудио. Исправления готовятся в
+исходных ветках с отдельными regression tests. Также продолжаются visual-intent
+binding reference profiles, short/long monthly forecasts и финансовые/browser
+проверки брендинга. Следующий шаг: общий прогон текущего объединения, перенос
+проверенных исправлений, повтор затронутых сценариев и следующая локальная
+контрольная точка. Новая работа пока не отправляется в GitHub.
