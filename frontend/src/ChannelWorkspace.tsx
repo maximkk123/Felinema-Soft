@@ -1379,6 +1379,14 @@ export function ChannelWorkspace({
                       · {workingForecast.forecast?.total?.new_productions} новых
                       выпусков
                     </p>
+                    <dl aria-label="Эксплуатационные расходы рабочего расписания">
+                      {[["Полная стоимость в месяц",workingForecast.baseline?.operational_monthly_usd],
+                        ["Предстоящий платёж",workingForecast.baseline?.cash_payment_monthly_usd],
+                        ["Разовая настройка в этом месяце",workingForecast.baseline?.setup_usd]].map(([label,value])=>(
+                        <div key={String(label)}><dt>{label}</dt><dd>{typeof value==="number"?`$${value.toFixed(2)}`:"Неизвестно"}</dd></div>
+                      ))}
+                    </dl>
+                    {(workingForecast.forecast?.warnings || []).map((message:string,index:number)=><p className="microcopy" key={index}>{message}</p>)}
                     <button
                       className="button primary"
                       disabled={busy || !workingForecast.baseline?.prices_known}

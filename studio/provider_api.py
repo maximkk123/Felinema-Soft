@@ -273,6 +273,11 @@ def create_router(directory:Path,store):
     def scenarios():
         return store.setting('budget_scenarios',[])
 
+    @router.post('/budget/marginal')
+    def marginal(payload:dict=Body(...)):
+        from .budget import marginal_budget
+        return marginal_budget(payload.get('scenario'),payload.get('channel_id'),data_dir=directory)
+
     @router.post('/budget/scenarios')
     def save_scenario(payload:dict=Body(...)):
         from .budget import BudgetScenario,calculate_budget

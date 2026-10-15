@@ -1,0 +1,47 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="17.33431">
+<testsuite name="operating-budget-v7.spec.ts" timestamp="2026-10-15T21:19:49.581Z" hostname="" tests="1" failures="0" skipped="0" time="16.264" errors="1">
+<testcase name="network assumptions and one-time setup survive saved calculator and working forecast" classname="operating-budget-v7.spec.ts" time="16.264">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-operating-browser-initial/operating-budget-v7-networ-411bc-ulator-and-working-forecast/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-operating-browser-initial/operating-budget-v7-networ-411bc-ulator-and-working-forecast/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-operating-browser-initial/operating-budget-v7-networ-411bc-ulator-and-working-forecast/trace.zip]]
+]]>
+</system-out>
+<error message="locator.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  operating-budget-v7.spec.ts:6:1 › network assumptions and one-time setup survive saved calculator and working forecast 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Общий платёжный аккаунт сети', { exact: true })
+
+
+      21 |     await page.getByLabel("Сервер",{exact:true}).fill("proxy.example");
+      22 |     await page.getByLabel("Прокси за месяц, USD",{exact:true}).fill("12");
+    > 23 |     await page.getByLabel("Общий платёжный аккаунт сети",{exact:true}).fill(`account-${randomUUID()}`);
+         |                                                                        ^
+      24 |     await page.getByLabel("Трафик, ГБ на видео",{exact:true}).fill("0.5");
+      25 |     await page.getByLabel("Цена трафика, USD/ГБ",{exact:true}).fill("2");
+      26 |     const created=page.waitForResponse(r=>r.url().endsWith("/api/network-profiles")&&r.request().method()==="POST");
+        at /workspace/Felinema-Soft/frontend/tests/operating-budget-v7.spec.ts:23:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-operating-browser-initial/operating-budget-v7-networ-411bc-ulator-and-working-forecast/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-operating-browser-initial/operating-budget-v7-networ-411bc-ulator-and-working-forecast/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-operating-browser-initial/operating-budget-v7-networ-411bc-ulator-and-working-forecast/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-operating-browser-initial/operating-budget-v7-networ-411bc-ulator-and-working-forecast/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

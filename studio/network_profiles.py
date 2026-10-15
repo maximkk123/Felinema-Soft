@@ -105,6 +105,9 @@ class NetworkProfile(BaseModel):
     dns: Literal["remote"] = "remote"
     scope: Literal["publishing"] = "publishing"
     monthly_cost_usd: float = Field(default=0, ge=0, le=100000)
+    billing_account_id: str = Field(default="", max_length=120, pattern=r"^[A-Za-z0-9_-]*$")
+    traffic_gb_per_video: float | None = Field(default=None, ge=0, le=1000)
+    traffic_usd_per_gb: float | None = Field(default=None, ge=0, le=1000)
     traffic_limit_gb: float = Field(default=0, ge=0)
     expires_at: str = ""
 

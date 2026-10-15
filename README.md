@@ -1,5 +1,8 @@
 # Felinema
 
+**Продолжение V7:** [контрольная точка, сохранённые ветки и следующий шаг](docs/CONTINUE_V7_RU.md).
+Полное ТЗ ещё не выполнено; проверенный основной код и незавершённые ветки отмечены отдельно.
+
 [![Desktop checks and Windows packages](https://github.com/maximkk123/Felinema-Soft/actions/workflows/desktop.yml/badge.svg)](https://github.com/maximkk123/Felinema-Soft/actions/workflows/desktop.yml)
 
 **[Установка](docs/INSTALL_RU.md) · [Зависимости](docs/DEPENDENCIES_RU.md) · [Локальные модели](docs/LOCAL_MODELS_RU.md) · [Диагностика](docs/TROUBLESHOOTING_RU.md) · [Releases](https://github.com/maximkk123/Felinema-Soft/releases)**

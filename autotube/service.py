@@ -368,7 +368,7 @@ class AutoTubeService:
             for index,plan in enumerate(formats):
                 plan['schedule'].update({'start_date':execution.start_date,'stop_date':execution.stop_date,'ready_stock':sum(stock_by_day[day] for day in plan['schedule']['weekdays']),'test_videos':execution.test_videos if index==0 and execution.scenario_month==month else 0})
         scope={'api':'api','operating':'operational','payments':'cash_payment'}[channel.budget.limit_scope]
-        scenario={'month':month,'channels':[{'channel_id':channel_id,'name':channel.name,'timezone':channel.timezone,'formats':formats,'monthly_budget_usd':channel.budget.monthly_limit_usd,'budget_scope':scope}],'workspace_monthly_limit_usd':config.budget.monthly_limit_usd}
+        scenario={'month':month,'channels':[{'channel_id':channel_id,'name':channel.name,'timezone':channel.timezone,'formats':formats,'monthly_budget_usd':channel.budget.monthly_limit_usd,'budget_scope':scope,'network_profile_id':channel.network_profile_id,'network_profile_version':channel.network_profile_version}],'workspace_monthly_limit_usd':config.budget.monthly_limit_usd}
         if channel.schedule_execution:
             scenario['channels'][0].update({'scenario_id':channel.schedule_execution.scenario_id,'ready_episode_ids':channel.schedule_execution.ready_episode_ids})
         if channel.budget.selected_scenario_id:
@@ -377,15 +377,24 @@ class AutoTubeService:
             selected=next((item for item in saved['channels'] if item['channel_id']==channel_id),None)
             if selected:
                 scenario['accounts']=saved.get('accounts',[])
-                scenario['channels'][0]['billing_accounts']=selected.get('billing_accounts',{})
-                scenario['channels'][0]['fixed_monthly_usd']=selected.get('fixed_monthly_usd',0)
                 current=scenario['channels'][0]
-                scenario['channels']=[current if item['channel_id']==channel_id else item for item in saved['channels']]
+                for key in ('include_tax','tax_percent','available_production_hours','available_gpu_hours'):
+                    if key in saved:scenario[key]=saved[key]
+                for key in ('billing_accounts','fixed_monthly_usd','setup_cost_usd'):
+                    if key in selected:current[key]=selected[key]
+                current['include_setup']=bool(selected.get('include_setup')) and saved['month']==month
+                costs=('expected_paid_retries','production_minutes_per_video','gpu_hours_per_video','power_watts','electricity_usd_per_kwh','proxy_gb_per_video','proxy_usd_per_gb')
+                candidates=[item for item in selected['formats'] if item['format']==production.format]
+                distinct={json.dumps({key:item[key] for key in costs if key in item},sort_keys=True) for item in candidates}
+                if len(distinct)>1:raise ValueError('Saved formats have different operating costs; select one execution format before forecasting this channel')
+                assumptions=json.loads(next(iter(distinct))) if distinct else {}
+                for plan in current['formats']:plan.update(assumptions)
+                scenario['channels']=[current if item['channel_id']==channel_id else item|{'include_setup':bool(item.get('include_setup')) and saved['month']==month} for item in saved['channels']]
         forecast=calculate_budget(scenario,data_dir=self.data_dir)
         own=next(row for row in forecast['channels'] if row['channel_id']==channel_id)
         count=own['new_productions'];extra=per_video['editorial_reservation_usd']*count
-        baseline={'per_video_usd':per_video['estimated_usd'],'monthly_usd':own['conservative_api_usd'],'month':month,'editorial_reservation_monthly_usd':round(extra,6),'prices_known':forecast['prices_known'],'profile_version':channel.profile_version}
-        digest=hashlib.sha256(json.dumps({'scenario':scenario,'baseline':baseline},sort_keys=True).encode()).hexdigest()
+        baseline={'per_video_usd':per_video['estimated_usd'],'monthly_usd':own['conservative_api_usd'],'operational_monthly_usd':own['operational_usd'],'cash_payment_monthly_usd':own['cash_payment_usd'],'setup_usd':own['setup_usd'],'month':month,'editorial_reservation_monthly_usd':round(extra,6),'prices_known':forecast['prices_known'],'profile_version':channel.profile_version}
+        digest=hashlib.sha256(json.dumps({'scenario':scenario,'baseline':baseline,'network':forecast['network']},sort_keys=True).encode()).hexdigest()
         return {'forecast':forecast,'baseline':baseline,'scenario':scenario,'forecast_hash':digest,'no_paid_requests':True}
 
     def apply_budget_scenario(self,channel_id,scenario_id):
@@ -445,6 +454,8 @@ class AutoTubeService:
         if forecast_hash!=forecast['forecast_hash']:raise ValueError('Forecast changed; review the current calculation before accepting')
         if not forecast['baseline']['prices_known']:raise ValueError('Unknown tariffs cannot be accepted as a fixed cost baseline; review current prices first')
         _,channel=self.channel_config(channel_id)
+        selected={'api':forecast['baseline']['monthly_usd'],'operating':forecast['baseline']['operational_monthly_usd'],'payments':forecast['baseline']['cash_payment_monthly_usd']}[channel.budget.limit_scope]
+        if selected is None:raise ValueError('The selected budget scope has unknown operating costs; complete its traffic, energy and renewal assumptions first')
         old=channel.budget.baseline or {}
         baseline=forecast['baseline']|{'accepted_at':now_iso(),'forecast_hash':forecast_hash,'original_forecast_hash':old.get('original_forecast_hash',old.get('forecast_hash',forecast_hash))}
         from studio.runtime import atomic_json

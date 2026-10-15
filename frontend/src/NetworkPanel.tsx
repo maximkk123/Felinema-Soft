@@ -24,6 +24,9 @@ export function NetworkPanel({
     dns: "remote",
     scope: "publishing",
     monthly_cost_usd: 0,
+    billing_account_id: "",
+    traffic_gb_per_video: null,
+    traffic_usd_per_gb: null,
     traffic_limit_gb: 0,
     expires_at: "",
   });
@@ -189,6 +192,22 @@ export function NetworkPanel({
             step={0.1}
             onChange={(v) => setDraft({ ...draft, monthly_cost_usd: v })}
           />
+          <Field label="Общий платёжный аккаунт сети">
+            <input aria-label="Общий платёжный аккаунт сети" value={draft.billing_account_id || ""} maxLength={120}
+              onChange={e=>setDraft({...draft,billing_account_id:e.target.value})} />
+            <small>Один ID для нескольких маршрутов одной подписки. Пусто — отдельный счёт этого профиля. Тарифы должны совпадать.</small>
+          </Field>
+          <div className="fields-row">
+            <Field label="Трафик, ГБ на видео">
+              <input type="number" min={0} max={1000} step="0.01" value={draft.traffic_gb_per_video ?? ""}
+                onChange={e=>setDraft({...draft,traffic_gb_per_video:e.target.value===""?null:Number(e.target.value)})} />
+            </Field>
+            <Field label="Цена трафика, USD/ГБ">
+              <input type="number" min={0} max={1000} step="0.01" value={draft.traffic_usd_per_gb ?? ""}
+                onChange={e=>setDraft({...draft,traffic_usd_per_gb:e.target.value===""?null:Number(e.target.value)})} />
+            </Field>
+          </div>
+          <p className="microcopy">Пустые значения означают неизвестную стоимость. Для тарифа без платы за трафик явно укажите цену 0. Это ваши допущения, не измерение провайдера.</p>
           <button
             className="button primary"
             disabled={busy || !draft.host.trim()}

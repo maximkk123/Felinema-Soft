@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="4.33979">
+<testsuite name="operating-budget-v7.spec.ts" timestamp="2026-10-15T21:24:11.120Z" hostname="" tests="1" failures="0" skipped="0" time="3.396" errors="0">
+<testcase name="network assumptions and one-time setup survive saved calculator and working forecast" classname="operating-budget-v7.spec.ts" time="3.396">
+</testcase>
+</testsuite>
+</testsuites>

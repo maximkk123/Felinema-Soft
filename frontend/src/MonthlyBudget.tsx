@@ -31,10 +31,12 @@ export function MonthlyBudget({
   const [savedScenarios, setSavedScenarios] = useState<Config[]>([]);
   const [savedId, setSavedId] = useState("");
   const [notice, setNotice] = useState("");
+  const [marginal, setMarginal] = useState<Config | null>(null);
   useEffect(() => {
     setResult(null);
     setVariants([]);
     setSelectedVariant(null);
+    setMarginal(null);
   }, [scenario]);
   const forecast = scenario.channels?.find(
     (c: Config) => c.channel_id === channel.id,
@@ -51,6 +53,8 @@ export function MonthlyBudget({
       monthly_budget_usd: c.budget?.monthly_limit_usd ?? 60,
       budget_scope: "api",
       billing_accounts: {},
+      network_profile_id: c.network_profile_id || null,
+      network_profile_version: c.network_profile_version || null,
       formats: [
         {
           id: "main",
@@ -481,12 +485,24 @@ export function MonthlyBudget({
                   />
                 </div>
                 <NumberField
-                  label="Прокси / сервисы в месяц, USD"
+                  label="Прочие фиксированные расходы в месяц, USD"
                   value={forecast.fixed_monthly_usd || 0}
                   min={0}
                   step={0.1}
                   onChange={(v) => patchChannel({ fixed_monthly_usd: v })}
                 />
+                <p className="microcopy">Подписка назначенной сети учитывается отдельно один раз на общий аккаунт. Не включайте её повторно в прочие расходы.</p>
+                <div className="fields-row">
+                  <Field label="Прокси: ГБ на видео">
+                    <input type="number" min={0} max={1000} step="0.01" value={production.proxy_gb_per_video ?? ""}
+                      onChange={e=>patchProduction({proxy_gb_per_video:e.target.value===""?null:Number(e.target.value)})} />
+                  </Field>
+                  <Field label="Прокси: USD/ГБ">
+                    <input type="number" min={0} max={1000} step="0.01" value={production.proxy_usd_per_gb ?? ""}
+                      onChange={e=>patchProduction({proxy_usd_per_gb:e.target.value===""?null:Number(e.target.value)})} />
+                  </Field>
+                </div>
+                <p className="microcopy">Если допущения не заданы, используются поля выбранного сетевого профиля. Неизвестный трафик не считается бесплатным.</p>
                 <NumberField
                   label="Ожидаемые платные повторы, доля"
                   value={production.expected_paid_retries || 0}
@@ -532,10 +548,20 @@ export function MonthlyBudget({
                 >
                   Сохранить смету без применения
                 </button>
+                <button className="button subtle" disabled={busy} onClick={async()=>{
+                  setBusy(true);setError("");
+                  try{setMarginal(await post<Config>("/budget/marginal",{scenario,channel_id:channel.id}));}
+                  catch(e){setError((e as Error).message);}finally{setBusy(false);}
+                }}>Стоимость добавления канала</button>
               </div>
             </section>
             <section className="budget-result-panel">
               <h3>Потребление, стоимость и оплата</h3>
+              {marginal && <section aria-label="Стоимость добавления канала" className="notice">
+                <h4>Дополнительно к остальной группе</h4>
+                <p>API: {money(marginal.additional?.api_usage_usd)} · Эксплуатация: {money(marginal.additional?.operational_usd)} · К оплате: {money(marginal.additional?.cash_payment_usd)}</p>
+                {(marginal.assumptions || []).map((text:string,index:number)=><p className="microcopy" key={index}>{text}</p>)}
+              </section>}
               {result ? (
                 <>
                   <div className="budget-results">
@@ -581,6 +607,10 @@ export function MonthlyBudget({
                                     ?.total_accounted_usd,
                                 )}
                               </dd>
+                            </div>
+                            <div>
+                              <dt>Из них настройка и брендинг</dt>
+                              <dd>{money(result.reconciliation.actual?.categories?.setup?.total_accounted_usd)}</dd>
                             </div>
                             <div>
                               <dt>Осталось новых выпусков</dt>

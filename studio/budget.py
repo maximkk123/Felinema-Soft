@@ -64,7 +64,7 @@ class ProductionPlan(Strict):
     gpu_hours_per_video:float|None=Field(default=None,ge=0,le=1000)
     power_watts:float|None=Field(default=None,ge=0,le=10000)
     electricity_usd_per_kwh:float|None=Field(default=None,ge=0,le=10)
-    proxy_gb_per_video:float=Field(default=0,ge=0,le=1000)
+    proxy_gb_per_video:float|None=Field(default=0,ge=0,le=1000)
     proxy_usd_per_gb:float|None=Field(default=None,ge=0,le=1000)
 
 
@@ -82,6 +82,8 @@ class ChannelForecast(Strict):
     fixed_monthly_usd:float=Field(default=0,ge=0,le=1000000)
     setup_cost_usd:float=Field(default=0,ge=0,le=1000000)
     include_setup:bool=False
+    network_profile_id:str|None=Field(default=None,max_length=200)
+    network_profile_version:int|None=Field(default=None,ge=1)
     @model_validator(mode='after')
     def timezone_valid(self):
         ZoneInfo(self.timezone)
@@ -120,7 +122,7 @@ class AccountPlan(Strict):
 class BudgetScenario(Strict):
     month:str=Field(pattern=r'^\d{4}-\d{2}$')
     channels:list[ChannelForecast]=Field(min_length=1,max_length=100)
-    accounts:list[AccountPlan]=Field(default_factory=list,max_length=100)
+    accounts:list[AccountPlan]=Field(default_factory=list,max_length=300)
     available_production_hours:float|None=Field(default=None,ge=0,le=100000)
     available_gpu_hours:float|None=Field(default=None,ge=0,le=100000)
     workspace_monthly_limit_usd:float=Field(default=20,ge=0,le=100000000)
@@ -388,10 +390,12 @@ def reconcile_forecast(scenario,channel_rows,*,data_dir,as_of=None):
 
 def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
     scenario=scenario if isinstance(scenario,BudgetScenario) else BudgetScenario.model_validate(scenario)
+    from .network_budget import resolve_network_costs
+    scenario,network=resolve_network_costs(scenario,data_dir=data_dir)
     month_start=date.fromisoformat(scenario.month+'-01')
     month_end=month_start.replace(day=calendar.monthrange(month_start.year,month_start.month)[1])
     accounts={x.account_id:x for x in scenario.accounts}
-    contributions=[];channel_rows=[];warnings=[]
+    contributions=[];channel_rows=[];warnings=list(network['warnings'])
     all_known=True;total_production_hours=0.;total_gpu_hours=0.;performance_known=True;gpu_known=True
     for channel in scenario.channels:
         if not channel.enabled:continue
@@ -450,7 +454,9 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
             if plan.power_watts is not None and plan.electricity_usd_per_kwh is not None and plan.production_minutes_per_video is not None and row['electricity_usd'] is not None:
                 row['electricity_usd']+=n*plan.production_minutes_per_video/60*plan.power_watts/1000*plan.electricity_usd_per_kwh
             elif n:row['electricity_usd']=None
-            if plan.proxy_gb_per_video:
+            if n and plan.proxy_usd_per_gb!=0 and plan.proxy_gb_per_video is None:
+                row['proxy_variable_usd']=None
+            elif n and plan.proxy_gb_per_video:
                 if plan.proxy_usd_per_gb is None:row['proxy_variable_usd']=None
                 elif row['proxy_variable_usd'] is not None:row['proxy_variable_usd']+=n*plan.proxy_gb_per_video*plan.proxy_usd_per_gb
             row['formats'].append({'id':plan.id,'format':plan.format,'schedule':{k:v for k,v in schedule.items() if k!='dates'},'per_video':estimate,
@@ -507,13 +513,14 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
         due=(Decimal(str(plan.annual_upfront_usd)) if plan and plan.annual_upfront_usd is not None and plan.annual_payment_due else Decimal(0)) if plan and plan.annual_upfront_usd is not None else subscription
         payment=due+topup
         breakdown={}
+        bound=[c.channel_id for c in scenario.channels if c.enabled and account_id in c.billing_accounts.values()]
         for channel_id in allocated:
             consumption=sum((x['amount'] or Decimal(0) for x in usage if x['channel']==channel_id),Decimal(0))
-            weight=consumption/subtotal if subtotal else Decimal(0)
+            weight=consumption/subtotal if subtotal else Decimal(1)/len(bound) if channel_id in bound else Decimal(0)
             share={'subscription_usd':float(subscription*weight),'metered_usd':float(metered*weight),'cash_payment_usd':float(payment*weight)}
             breakdown[channel_id]=share
             for key,value in share.items():allocated[channel_id][key]+=value
-        if not subtotal:unallocated+=float(subscription)
+        if not subtotal and not bound:unallocated+=float(subscription)
         billing.append({'account_id':account_id,'provider':plan.provider if plan else usage[0]['provider'],'name':plan.name if plan else 'Pay-as-you-go',
                         'known':known,'usage_equivalent_usd':_round(subtotal) if known else None,'subscription_monthly_equivalent_usd':_round(subscription),
                         'included_used_usd':_round(coverage) if known else None,'metered_consumption_usd':_round(metered) if known else None,
@@ -533,9 +540,10 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
         allocation=allocated[row['channel_id']]
         row['allocation']={key:_round(value) for key,value in allocation.items()}
         operational=allocation['subscription_usd']+allocation['metered_usd']+row['fixed_monthly_usd']+row['setup_usd']
-        complete=row['costs_known'] and row['electricity_usd'] is not None and row['proxy_variable_usd'] is not None
+        row['network']=network['channels'].get(row['channel_id'])
+        complete=row['costs_known'] and row['electricity_usd'] is not None and row['proxy_variable_usd'] is not None and (not row['network'] or row['network']['costs_known'])
         row['operational_usd']=_round(operational+(row['electricity_usd'] or 0)+(row['proxy_variable_usd'] or 0)) if complete else None
-        row['cash_payment_usd']=_round(allocation['cash_payment_usd']+row['fixed_monthly_usd']+row['setup_usd']) if row['costs_known'] else None
+        row['cash_payment_usd']=_round(allocation['cash_payment_usd']+row['fixed_monthly_usd']+row['setup_usd']+(row['electricity_usd'] or 0)+(row['proxy_variable_usd'] or 0)) if complete else None
         if scenario.include_tax:
             factor=Decimal(1)+Decimal(str(scenario.tax_percent))/100
             for key in ('operational_usd','cash_payment_usd'):
@@ -548,12 +556,12 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
     conservative=sum(row['conservative_api_usd'] or 0 for row in channel_rows) if all_known else None
     tax_factor=1+scenario.tax_percent/100 if scenario.include_tax else 1
     operational=sum(row['operational_usd'] or 0 for row in channel_rows)+unallocated*tax_factor if all_known and all(row['operational_usd'] is not None for row in channel_rows) else None
-    cash=sum(item['cash_payment_usd'] or 0 for item in billing)+sum(row['fixed_monthly_usd']+row['setup_usd'] for row in channel_rows) if all_known else None
+    cash=sum((Decimal(str(item['cash_payment_usd'] or 0)) for item in billing),Decimal(0))+sum((sum((Decimal(str(row[key] or 0)) for key in ('fixed_monthly_usd','setup_usd','electricity_usd','proxy_variable_usd')),Decimal(0)) for row in channel_rows),Decimal(0)) if all_known and all(row['cash_payment_usd'] is not None for row in channel_rows) else None
     if scenario.include_tax:
-        factor=1+scenario.tax_percent/100
+        factor=Decimal(1)+Decimal(str(scenario.tax_percent))/100
         cash=None if cash is None else cash*factor
     reconciliation=reconcile_forecast(scenario,channel_rows,data_dir=data_dir)
-    return {'version':1,'month':scenario.month,'currency':'USD','channels':channel_rows,'accounts':billing,'prices_known':all_known,'reconciliation':reconciliation,
+    return {'version':1,'month':scenario.month,'currency':'USD','channels':channel_rows,'accounts':billing,'prices_known':all_known,'reconciliation':reconciliation,'network':network,
             'total':{'new_productions':sum(row['new_productions'] for row in channel_rows),'output_minutes':sum(row['output_minutes'] for row in channel_rows),
                      'new_images':sum(row['new_images'] for row in channel_rows),'new_animation_seconds':sum(row['new_animation_seconds'] for row in channel_rows),
                      'api_usage_usd':None if api_total is None else _round(api_total),'conservative_api_usd':None if conservative is None else _round(conservative),
@@ -564,8 +572,28 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
                          'gpu_capacity_fits':None if not gpu_known or scenario.available_gpu_hours is None else total_gpu_hours<=scenario.available_gpu_hours},
             'actual':ledger.summary(month=scenario.month),'warnings':warnings,
             'assumptions':{'tax_included':scenario.include_tax,'tax_percent':scenario.tax_percent if scenario.include_tax else None,
-                           'exchange_rate':'USD only','fees':'not_included','quota_policy':'one shared billing-account pool; proportional allocation by usage',
+                           'exchange_rate':'USD only','fees':'not_included','quota_policy':'one shared billing-account pool; proportional allocation by usage, equal explicit bindings when usage is zero',
                            'local_energy':'only measured/user-entered power, time and electricity tariff','no_paid_requests':True}}
+
+
+def marginal_budget(scenario:BudgetScenario|dict,channel_id:str,*,data_dir):
+    """Cost of adding one channel, by recalculating the shared account pool."""
+    value=scenario if isinstance(scenario,BudgetScenario) else BudgetScenario.model_validate(scenario)
+    selected=next((c for c in value.channels if c.channel_id==channel_id),None)
+    if selected is None or not selected.enabled:raise ProviderError('Выберите включённый канал из текущей сметы.')
+    before=value.model_copy(deep=True)
+    next(c for c in before.channels if c.channel_id==channel_id).enabled=False
+    baseline=calculate_budget(before,data_dir=data_dir)
+    expanded=calculate_budget(value,data_dir=data_dir)
+    delta={}
+    for key in ('api_usage_usd','conservative_api_usd','operational_usd','cash_payment_usd'):
+        a,b=baseline['total'][key],expanded['total'][key]
+        delta[key]=None if a is None or b is None else _round(Decimal(str(b))-Decimal(str(a)))
+    return {'channel_id':channel_id,'month':value.month,'before':baseline,'with_channel':expanded,'additional':delta,
+            'no_paid_requests':True,'assumptions':[
+                'Сравниваются два полных расчёта общего пула; доля подписки канала не подменяет дополнительный платёж.',
+                'Явно введённые API-подписки сохраняются до и после добавления. Сетевой тариф подключается по выбранным каналам.',
+                'Неизвестная энергия, трафик или цена дают неизвестную разницу; фактические счета не запрашиваются.']}
 
 
 def economical_alternatives(scenario:BudgetScenario|dict,*,data_dir):

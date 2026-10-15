@@ -278,10 +278,19 @@ class BudgetLedger:
         inflight = sum(x['reservation_micros'] for x in rows if x['confirmed_micros'] is None and x['status'] not in ('succeeded','downloaded'))
         confirmed = sum(x['confirmed_micros'] or 0 for x in rows)
         holds=[x for x in rows if x['batch_total_micros'] is not None]
+        categories={}
+        for name,predicate in [('setup',lambda x:x['stage'].startswith('setup_')),('production',lambda x:not x['stage'].startswith('setup_'))]:
+            group=[x for x in rows if predicate(x)]
+            categories[name]={'confirmed_spend_usd':sum(x['confirmed_micros'] or 0 for x in group)/1e6,
+                'committed_estimates_usd':sum(x['reservation_micros'] for x in group if x['confirmed_micros'] is None and x['status'] in ('succeeded','downloaded'))/1e6,
+                'reserved_estimate_usd':sum(x['reservation_micros'] for x in group if x['confirmed_micros'] is None and x['status'] not in ('succeeded','downloaded'))/1e6,
+                'total_accounted_usd':sum(x['confirmed_micros'] if x['confirmed_micros'] is not None else x['reservation_micros'] for x in group)/1e6,
+                'operation_count':sum(x['batch_total_micros'] is None for x in group),
+                'batch_hold_count':sum(x['batch_total_micros'] is not None for x in group)}
         return {'currency':'USD', 'month':month, 'monthly_limit_usd':monthly/1e6,'channel_id':channel_id,
                 'committed_estimates_usd':committed/1e6, 'reserved_estimate_usd':inflight/1e6,
                 'confirmed_spend_usd':confirmed/1e6, 'total_accounted_usd':(committed+inflight+confirmed)/1e6,
-                'billing_reconciled':False,'operation_count':len(rows)-len(holds),
+                'billing_reconciled':False,'operation_count':len(rows)-len(holds),'categories':categories,
                 'batch_hold_count':len(holds),'batch_reserved_usd':sum(x['reservation_micros'] for x in holds)/1e6,
                 'unknown_operations':[x['operation_id'] for x in rows if x['status'] in ('submitting','outcome_unknown')]}
 

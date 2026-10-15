@@ -3,8 +3,8 @@
   "sha256": "5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60",
   "line_count": 6074,
   "status_counts": {
-    "partial": 1115,
-    "implemented_unverified": 668,
+    "partial": 1119,
+    "implemented_unverified": 664,
     "external_blocker": 31,
     "verified": 8,
     "in_progress": 40
@@ -59074,12 +59074,16 @@
         "end": 4519
       },
       "requirement": "Добавь в отчёт отдельные статьи: proxy subscription, оплачиваемые GB,\nзагрузка видео и прочий проксируемый трафик. Показывай общий эксплуатационный\nрасход рядом с API-генерацией. Если $2 относится только к AI API, так и\nподпиши; не называй это полной себестоимостью с платным прокси. При выбранном\nлимите на весь выпуск учитывай распределённые/переменные proxy-расходы.\nОдин общий API-ключ/проект может иметь общую квоту и бюджет независимо\nот числа IP; эти лимиты считаются по реальному аккаунту провайдера.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/network_profiles.py",
         "autotube/publisher.py",
         "frontend/src/NetworkPanel.tsx",
-        "tests/test_network_profiles.py"
+        "tests/test_network_profiles.py",
+        "studio/network_budget.py",
+        "studio/budget.py",
+        "autotube/service.py",
+        "studio/cloud.py"
       ],
       "validation": "Controlled local HTTP CONNECT/SOCKS proxy logs with channel/OAuth identity, 100 interleaved jobs, strict failure and resume tests; verify no secrets in diagnostics/export.",
       "evidence": [
@@ -59094,10 +59098,20 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "local_functional_verification",
+          "status": "passed",
+          "note": "111 targeted Python + actual local UI/API save/apply/reload browser; shared network subscription, setup only original month, preserved operating fields, marginal shared pool, ledger setup categories. No paid network/API requests.",
+          "paths": [
+            "docs/demo/v7/operating-forecast-marginal.xml",
+            "docs/demo/v7/operating-budget-browser-final.xml",
+            "docs/OPERATING_BUDGET_RU.md"
+          ]
         }
       ],
       "missing_work": [
-        "Run controlled proxy traffic tests including refresh, redirect/resume, TLS/DNS classifications, restart and actual IP endpoint; no live external proxy credentials are available."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ],
       "blockers": [],
       "source_lines": [
@@ -59107,7 +59121,7 @@
       "source_text": "Добавь в отчёт отдельные статьи: proxy subscription, оплачиваемые GB,\nзагрузка видео и прочий проксируемый трафик. Показывай общий эксплуатационный\nрасход рядом с API-генерацией. Если $2 относится только к AI API, так и\nподпиши; не называй это полной себестоимостью с платным прокси. При выбранном\nлимите на весь выпуск учитывай распределённые/переменные proxy-расходы.\nОдин общий API-ключ/проект может иметь общую квоту и бюджет независимо\nот числа IP; эти лимиты считаются по реальному аккаунту провайдера.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Run controlled proxy traffic tests including refresh, redirect/resume, TLS/DNS classifications, restart and actual IP endpoint; no live external proxy credentials are available."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ]
     },
     {
@@ -66547,14 +66561,16 @@
         "end": 5161
       },
       "requirement": "— прокси, платный трафик, хранение и прочие используемые эксплуатационные статьи.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/network_budget.py",
+        "studio/cloud.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -66562,10 +66578,20 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_functional_verification",
+          "status": "passed",
+          "note": "111 targeted Python + actual local UI/API save/apply/reload browser; shared network subscription, setup only original month, preserved operating fields, marginal shared pool, ledger setup categories. No paid network/API requests.",
+          "paths": [
+            "docs/demo/v7/operating-forecast-marginal.xml",
+            "docs/demo/v7/operating-budget-browser-final.xml",
+            "docs/OPERATING_BUDGET_RU.md"
+          ]
         }
       ],
       "missing_work": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ],
       "blockers": [],
       "source_lines": [
@@ -66575,7 +66601,7 @@
       "source_text": "— прокси, платный трафик, хранение и прочие используемые эксплуатационные статьи.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ]
     },
     {
@@ -66588,14 +66614,16 @@
         "end": 5166
       },
       "requirement": "Первоначальную генерацию бренда и анализ ниши/референсов показывай отдельно\nкак разовые расходы настройки. Пользователь может включить их в первый месяц.\nТе же готовые материалы не должны оплачиваться повторно в прогнозе каждого\nвыпуска, если выбранный workflow действительно их повторно использует.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/network_budget.py",
+        "studio/cloud.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -66603,10 +66631,20 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_functional_verification",
+          "status": "passed",
+          "note": "111 targeted Python + actual local UI/API save/apply/reload browser; shared network subscription, setup only original month, preserved operating fields, marginal shared pool, ledger setup categories. No paid network/API requests.",
+          "paths": [
+            "docs/demo/v7/operating-forecast-marginal.xml",
+            "docs/demo/v7/operating-budget-browser-final.xml",
+            "docs/OPERATING_BUDGET_RU.md"
+          ]
         }
       ],
       "missing_work": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ],
       "blockers": [],
       "source_lines": [
@@ -66616,7 +66654,7 @@
       "source_text": "Первоначальную генерацию бренда и анализ ниши/референсов показывай отдельно\nкак разовые расходы настройки. Пользователь может включить их в первый месяц.\nТе же готовые материалы не должны оплачиваться повторно в прогнозе каждого\nвыпуска, если выбранный workflow действительно их повторно использует.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ]
     },
     {
@@ -67121,14 +67159,16 @@
         "end": 5226
       },
       "requirement": "Привязывай подписку, кредиты и бесплатные квоты к фактическому платёжному\nаккаунту/проекту провайдера, а не к каждому ключу или каналу отдельно.\nОбщие расходы учитываются один раз во всём workspace. Для одного канала\nпоказывай собственное потребление, согласованную долю общих расходов и\nдополнительную сумму, которую потребует его добавление к текущей группе.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/network_budget.py",
+        "studio/cloud.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -67136,10 +67176,20 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_functional_verification",
+          "status": "passed",
+          "note": "111 targeted Python + actual local UI/API save/apply/reload browser; shared network subscription, setup only original month, preserved operating fields, marginal shared pool, ledger setup categories. No paid network/API requests.",
+          "paths": [
+            "docs/demo/v7/operating-forecast-marginal.xml",
+            "docs/demo/v7/operating-budget-browser-final.xml",
+            "docs/OPERATING_BUDGET_RU.md"
+          ]
         }
       ],
       "missing_work": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ],
       "blockers": [],
       "source_lines": [
@@ -67149,7 +67199,7 @@
       "source_text": "Привязывай подписку, кредиты и бесплатные квоты к фактическому платёжному\nаккаунту/проекту провайдера, а не к каждому ключу или каналу отдельно.\nОбщие расходы учитываются один раз во всём workspace. Для одного канала\nпоказывай собственное потребление, согласованную долю общих расходов и\nдополнительную сумму, которую потребует его добавление к текущей группе.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ]
     },
     {
@@ -67899,7 +67949,8 @@
         "studio/pipelines.py",
         "studio/pipeline_models.py",
         "studio/pipeline_api.py",
-        "tests/test_pipelines_v7.py"
+        "tests/test_pipelines_v7.py",
+        "studio/network_budget.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
@@ -67935,10 +67986,20 @@
           "status": "passed",
           "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
           "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
+        },
+        {
+          "kind": "local_functional_verification",
+          "status": "passed",
+          "note": "111 targeted Python + actual local UI/API save/apply/reload browser; shared network subscription, setup only original month, preserved operating fields, marginal shared pool, ledger setup categories. No paid network/API requests.",
+          "paths": [
+            "docs/demo/v7/operating-forecast-marginal.xml",
+            "docs/demo/v7/operating-budget-browser-final.xml",
+            "docs/OPERATING_BUDGET_RU.md"
+          ]
         }
       ],
       "missing_work": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ],
       "blockers": [],
       "source_lines": [
@@ -67948,7 +68009,7 @@
       "source_text": "Используй один расчётный модуль и правила тарификации для UI-калькулятора,\nсметы job, резервирования и месячных ограничителей планировщика.\nПланировщик учитывает месячный лимит при запуске новых платных заданий;\nпользователь видит причину ожидания бюджета и доступные изменения.\nПрогноз не заменяет атомарные резервы и фактический контроль расходов.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
       ]
     },
     {
