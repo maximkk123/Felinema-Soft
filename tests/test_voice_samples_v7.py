@@ -138,3 +138,26 @@ def test_preview_rejects_unsupported_speed_and_unbounded_alias_expansion(tmp_pat
         VoiceSample(provider='openai',model='tts-1',voice='alloy',text='Hello.',speech_speed=100)
     payload=VoiceSample(voice='en',language='en',text='M '*100,pronunciation={'id':'a','entries':[{'id':'m','term':'M','value':'Mary the careful cartographer'}]})
     with pytest.raises(ValueError,match='1000'):quote_sample(tmp_path,payload)
+
+
+@pytest.mark.parametrize('provider',['fal','openai','elevenlabs'])
+def test_provider_response_reuse_does_not_report_a_second_reservation(tmp_path,monkeypatch,provider):
+    payload,posts,transport=prepare(tmp_path,monkeypatch,provider)
+    def run(request):
+        quote=quote_sample(tmp_path,request)
+        return execute_sample(tmp_path,VoiceSampleApproval(quote_id=quote['quote_id'],approved=True,max_cost_usd=quote['price']['reserved_usd']),transport=transport)
+    first=run(payload)
+    # Different source/display spelling and therefore sample ID, identical
+    # concrete provider input Mary. The shared durable operation already exists.
+    second=run(payload.model_copy(update={'text':'Mary.'}))
+    assert first['sample_id']!=second['sample_id']
+    assert first['sha256']==second['sha256'] and len(posts)==1
+    assert first['new_reserved_usd']==.00115
+    assert second['new_reserved_usd']==0
+    assert second['actual']['accounting']['total_accounted_usd']==0
+    assert BudgetLedger(tmp_path).summary()['total_accounted_usd']==.00115
+
+
+def test_local_sample_does_not_accept_a_silent_model_substitution():
+    with pytest.raises(ValueError,match='модель'):
+        VoiceSample(provider='local',model='a-model-that-is-not-installed',voice='en',language='en',text='Mara.')

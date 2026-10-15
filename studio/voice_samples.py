@@ -24,6 +24,8 @@ class VoiceSample(BaseModel):
 
     @model_validator(mode='after')
     def supported_sample_speed(self):
+        if self.provider=='local' and self.model!='system':
+            raise ValueError('Локальный образец поддерживает только модель system; другой движок не подставляется автоматически.')
         if self.provider!='local' and self.speech_speed!=165:
             raise ValueError('Настройка темпа платного образца не реализована этим адаптером; используйте исходный темп провайдера (165 — маркер по умолчанию).')
         return self
@@ -141,6 +143,7 @@ def execute_sample(data_dir,approval:VoiceSampleApproval,*,transport=None):
         if request.provider!='local' and (not approval.approved or _money(approval.max_cost_usd)!=_money(cost)):
             raise ProviderError('Платный образец требует явного подтверждения показанной точной суммы.')
         temporary=root/(key+'.partial.wav')
+        new_reserved_usd=0
         try:
             if request.provider=='local':
                 from autotube.models import StoryConfig
@@ -151,9 +154,14 @@ def execute_sample(data_dir,approval:VoiceSampleApproval,*,transport=None):
             else:
                 client=ProviderClient(Path(data_dir),'voice-sample-'+key,cost,approved=True,transport=transport,**limits)
                 try:
+                    before=client.ledger.summary('voice-sample-'+key)
                     actual=client.synthesize_voice(document['pronunciation']['synthesis_text'],request.voice,temporary,
                         provider=request.provider,model=request.model,language=request.language,scene_id='preview')
                     actual['accounting']=client.ledger.summary('voice-sample-'+key)
+                    # The concrete input may already belong to another saved
+                    # Story/sample operation. A quote is a ceiling, not proof
+                    # that this execution reserved or spent that amount.
+                    new_reserved_usd=max(0,(_money(actual['accounting']['total_accounted_usd'])-_money(before['total_accounted_usd']))/1e6)
                 finally:client.close()
             from .media import probe
             metadata=probe(temporary)
@@ -163,7 +171,7 @@ def execute_sample(data_dir,approval:VoiceSampleApproval,*,transport=None):
             result={'sample_id':key,'audio_url':'/api/voices/samples/'+key+'.wav','sha256':_filehash(audio),
                     'duration':float(metadata['duration']),'provider':request.provider,'model':request.model,'voice':request.voice,
                     'language':request.language,'text':request.text,'pronunciation':document['pronunciation'],'price':price,
-                    'actual':actual,'cached':False,'new_reserved_usd':cost,'quality_verified':False}
+                    'actual':actual,'cached':False,'new_reserved_usd':new_reserved_usd,'quality_verified':False}
             atomic_json(manifest,result)
             return result
         finally:temporary.unlink(missing_ok=True)
