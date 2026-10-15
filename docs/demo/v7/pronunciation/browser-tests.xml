@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="4.9050839999999996">
+<testsuite name="pronunciation-v7.spec.ts" timestamp="2026-10-15T21:19:14.289Z" hostname="" tests="2" failures="0" skipped="0" time="3.874" errors="0">
+<testcase name="real local dictionary preview persists canonical text, version and cached audio; preferences never generate" classname="pronunciation-v7.spec.ts" time="2.432">
+</testcase>
+<testcase name="paid preview requires exact quote consent and editing text clears permission without POST generation" classname="pronunciation-v7.spec.ts" time="1.442">
+</testcase>
+</testsuite>
+</testsuites>

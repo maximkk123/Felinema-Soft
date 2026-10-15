@@ -1,0 +1,221 @@
+{
+  "first": {
+    "type": "video",
+    "duration": 9.375,
+    "width": 854,
+    "height": 480,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 369624,
+    "video_start_time": 0.0,
+    "video_duration": 9.375,
+    "audio_start_time": 0.0,
+    "audio_duration": 9.375,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -18.012722,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": 0.0,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "spoken_caption_words_match": true,
+    "display_subtitle_language": "en",
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  },
+  "second": {
+    "type": "video",
+    "duration": 9.166667,
+    "width": 854,
+    "height": 480,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 357258,
+    "video_start_time": 0.0,
+    "video_duration": 9.166667,
+    "audio_start_time": 0.0,
+    "audio_duration": 9.166,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -18.698618,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": -0.000667,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "spoken_caption_words_match": true,
+    "display_subtitle_language": "en",
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  },
+  "original_script": "Mara brought the old map home.\n\nThe harbor was quiet at dawn.",
+  "speech": [
+    {
+      "id": "one",
+      "block_id": "one",
+      "kind": "narration",
+      "text": "Mara brought the old map home.",
+      "source_text": "Mara brought the old map home.",
+      "source_sha256": "2bb88450f147e9840b26da9f1603091a172ee3e528852d2d459e56dbe3ba5111",
+      "start": 3.0,
+      "end": 5.1235,
+      "voice": {
+        "source": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/cache/story/voice/8b35731c34bc977010a9b1da7f2535aaa9796c4f884455371df33f0b274061de/voice.wav",
+        "sha256": "c0a74da08923683261c2f0294e37b7476268f2a3de277e20bb88e0842f0eff6c",
+        "cache_key": "8b35731c34bc977010a9b1da7f2535aaa9796c4f884455371df33f0b274061de",
+        "measured_seconds": 2.1235,
+        "pronunciation": {
+          "source_text": "Mara brought the old map home.",
+          "synthesis_text": "Mary brought the old map home.",
+          "locale": "en",
+          "dictionary": {
+            "id": "channel-a",
+            "version": 2
+          },
+          "matches": [
+            {
+              "id": "mara",
+              "version": 2,
+              "term": "Mara",
+              "kind": "alias",
+              "value": "Mary",
+              "locale": "en",
+              "method": "alias",
+              "replacement": "Mary",
+              "case_sensitive": true,
+              "match_mode": "word",
+              "source_start": 0,
+              "source_end": 4,
+              "source": "Mara"
+            }
+          ],
+          "warnings": [],
+          "capabilities": {
+            "provider": "local",
+            "model": "fal-ai/inworld-tts",
+            "plain_text_alias": true,
+            "native_ipa": false,
+            "native_ssml": false,
+            "native_dictionary": false,
+            "method": "application_plain_text_alias",
+            "quality_verified": false,
+            "note": "\u0422\u0435\u043a\u0441\u0442\u043e\u0432\u044b\u0435 \u0437\u0430\u043c\u0435\u043d\u044b \u043f\u0435\u0440\u0435\u0434 TTS; \u043d\u0430\u0442\u0438\u0432\u043d\u044b\u0439 \u0441\u043b\u043e\u0432\u0430\u0440\u044c \u0444\u043e\u043d\u0435\u043c/SSML \u043d\u0435 \u0440\u0435\u0430\u043b\u0438\u0437\u043e\u0432\u0430\u043d. \u041f\u0440\u043e\u0438\u0437\u043d\u043e\u0448\u0435\u043d\u0438\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043f\u0440\u043e\u0441\u043b\u0443\u0448\u0438\u0432\u0430\u043d\u0438\u044f."
+          },
+          "effective_identity": {
+            "dictionary_id": "channel-a",
+            "entries": [
+              {
+                "id": "mara",
+                "version": 2,
+                "term": "Mara",
+                "kind": "alias",
+                "value": "Mary",
+                "locale": "en",
+                "method": "alias",
+                "replacement": "Mary",
+                "case_sensitive": true,
+                "match_mode": "word"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "commentary:note",
+      "block_id": "one",
+      "kind": "commentary",
+      "commentary_id": "note",
+      "heading": "",
+      "text": "Mara remembered every name.",
+      "source_text": "Mara remembered every name.",
+      "source_sha256": "e77a793cfc49e85c4499657cc212e31f23afd6753aed8d9d6d907f2973c9aec7",
+      "start": 5.1235,
+      "end": 7.020875,
+      "voice": {
+        "source": "/workspace/felinema-v7-evidence/pronunciation-final/test_real_story_alias_changes_0/cache/story/voice/8eab2e3abdf4de99699a951b282ffb0229e44a6d31c5b6dd38876f460ca38ec3/voice.wav",
+        "sha256": "875f003e68f50fe73581b82faa94a9dbffeed49641423aa1695eb2b3cecf659f",
+        "cache_key": "8eab2e3abdf4de99699a951b282ffb0229e44a6d31c5b6dd38876f460ca38ec3",
+        "measured_seconds": 1.897375,
+        "pronunciation": {
+          "source_text": "Mara remembered every name.",
+          "synthesis_text": "Mary remembered every name.",
+          "locale": "en",
+          "dictionary": {
+            "id": "channel-a",
+            "version": 2
+          },
+          "matches": [
+            {
+              "id": "mara",
+              "version": 2,
+              "term": "Mara",
+              "kind": "alias",
+              "value": "Mary",
+              "locale": "en",
+              "method": "alias",
+              "replacement": "Mary",
+              "case_sensitive": true,
+              "match_mode": "word",
+              "source_start": 0,
+              "source_end": 4,
+              "source": "Mara"
+            }
+          ],
+          "warnings": [],
+          "capabilities": {
+            "provider": "local",
+            "model": "fal-ai/inworld-tts",
+            "plain_text_alias": true,
+            "native_ipa": false,
+            "native_ssml": false,
+            "native_dictionary": false,
+            "method": "application_plain_text_alias",
+            "quality_verified": false,
+            "note": "\u0422\u0435\u043a\u0441\u0442\u043e\u0432\u044b\u0435 \u0437\u0430\u043c\u0435\u043d\u044b \u043f\u0435\u0440\u0435\u0434 TTS; \u043d\u0430\u0442\u0438\u0432\u043d\u044b\u0439 \u0441\u043b\u043e\u0432\u0430\u0440\u044c \u0444\u043e\u043d\u0435\u043c/SSML \u043d\u0435 \u0440\u0435\u0430\u043b\u0438\u0437\u043e\u0432\u0430\u043d. \u041f\u0440\u043e\u0438\u0437\u043d\u043e\u0448\u0435\u043d\u0438\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043f\u0440\u043e\u0441\u043b\u0443\u0448\u0438\u0432\u0430\u043d\u0438\u044f."
+          },
+          "effective_identity": {
+            "dictionary_id": "channel-a",
+            "entries": [
+              {
+                "id": "mara",
+                "version": 2,
+                "term": "Mara",
+                "kind": "alias",
+                "value": "Mary",
+                "locale": "en",
+                "method": "alias",
+                "replacement": "Mary",
+                "case_sensitive": true,
+                "match_mode": "word"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "dictionary_only_reused_images": true,
+  "unaffected_block_audio_reused": true
+}

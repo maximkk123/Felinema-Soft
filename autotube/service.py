@@ -279,7 +279,8 @@ class AutoTubeService:
         story=self._story(result)
         merged=merge_language_profiles(channel.language_profile,story.language_profile)
         languages=resolve_languages(merged,channel.language)
-        result.story=story.model_dump()|{'language_profile':{name:languages[name] for name in LanguageProfile.model_fields}}
+        result.story=story.model_dump()|{'language_profile':{name:languages[name] for name in LanguageProfile.model_fields},
+            'pronunciation':(story.pronunciation if story.pronunciation is not None else channel.pronunciation).model_dump() if (story.pronunciation is not None or channel.pronunciation is not None) else None}
         return result
 
     def test_estimate(self,channel_id,production=None,config_override=None,scheduled=False,_pipeline_resolved=False):

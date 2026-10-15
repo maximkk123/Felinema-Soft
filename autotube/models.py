@@ -13,6 +13,7 @@ from studio.story_visual_review import VisualReviewBinding
 from studio.pipeline_models import PipelineSelection
 from studio.language_profiles import LanguageProfile, TranslationSettings, resolve_languages
 from studio.local_images import LocalImageConfig
+from studio.pronunciation import PronunciationDictionary
 from .gemini import GeminiTextConfig
 from .openai_text import OpenAITextConfig
 
@@ -101,6 +102,7 @@ class StoryConfig(BaseModel):
     language_profile: LanguageProfile = Field(default_factory=LanguageProfile)
     translations: TranslationSettings = Field(default_factory=TranslationSettings)
     voice: str = "ru"
+    pronunciation: PronunciationDictionary | None = None
     speech_speed: int = Field(default=160, ge=80, le=240, strict=True)
     speech_chars_per_second: float = Field(default=13, ge=5, le=30)
     tts_provider: Literal["local", "fal", "elevenlabs", "openai"] = "local"

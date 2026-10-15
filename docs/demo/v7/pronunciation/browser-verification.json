@@ -1,0 +1,289 @@
+{
+  "quote": {
+    "quote_id": "ccd9b1c5a55a6c0812d67f6132cbf1653102b724cb8fabc54d899e0bce0096c7",
+    "request": {
+      "provider": "local",
+      "model": "system",
+      "language": "en-US",
+      "voice": "en-us",
+      "text": "Mara brought the old map home.",
+      "speech_speed": 160,
+      "pronunciation": {
+        "id": "dictionary-f04a6016-b108-42e9-bc98-34dabfc02fbc",
+        "version": 4,
+        "entries": [
+          {
+            "id": "term-c4adc19f-980b-4459-96a8-8a10759d7202",
+            "version": 4,
+            "term": "Mara",
+            "value": "Mah rah",
+            "locale": "en",
+            "case_sensitive": true,
+            "match_mode": "word",
+            "kind": "alias",
+            "unsupported": "error",
+            "fallback_alias": ""
+          }
+        ]
+      },
+      "channel_id": null
+    },
+    "identity": {
+      "provider": "local",
+      "model": "system",
+      "language": "en-US",
+      "voice": "en-us",
+      "text": "Mara brought the old map home.",
+      "speech_speed": 160,
+      "channel_id": null,
+      "pronunciation": {
+        "dictionary_id": "dictionary-f04a6016-b108-42e9-bc98-34dabfc02fbc",
+        "entries": [
+          {
+            "id": "term-c4adc19f-980b-4459-96a8-8a10759d7202",
+            "version": 4,
+            "term": "Mara",
+            "kind": "alias",
+            "value": "Mah rah",
+            "locale": "en",
+            "method": "alias",
+            "replacement": "Mah rah",
+            "case_sensitive": true,
+            "match_mode": "word"
+          }
+        ]
+      }
+    },
+    "sample_id": "3d54dfc269b98bbe0e543f62f3c28fdc479abef82bb9922e2b7994e1fd7c4a63",
+    "pronunciation": {
+      "source_text": "Mara brought the old map home.",
+      "synthesis_text": "Mah rah brought the old map home.",
+      "locale": "en-US",
+      "dictionary": {
+        "id": "dictionary-f04a6016-b108-42e9-bc98-34dabfc02fbc",
+        "version": 4
+      },
+      "matches": [
+        {
+          "id": "term-c4adc19f-980b-4459-96a8-8a10759d7202",
+          "version": 4,
+          "term": "Mara",
+          "kind": "alias",
+          "value": "Mah rah",
+          "locale": "en",
+          "method": "alias",
+          "replacement": "Mah rah",
+          "case_sensitive": true,
+          "match_mode": "word",
+          "source_start": 0,
+          "source_end": 4,
+          "source": "Mara"
+        }
+      ],
+      "warnings": [],
+      "capabilities": {
+        "provider": "local",
+        "model": "system",
+        "plain_text_alias": true,
+        "native_ipa": false,
+        "native_ssml": false,
+        "native_dictionary": false,
+        "method": "application_plain_text_alias",
+        "quality_verified": false,
+        "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+      },
+      "effective_identity": {
+        "dictionary_id": "dictionary-f04a6016-b108-42e9-bc98-34dabfc02fbc",
+        "entries": [
+          {
+            "id": "term-c4adc19f-980b-4459-96a8-8a10759d7202",
+            "version": 4,
+            "term": "Mara",
+            "kind": "alias",
+            "value": "Mah rah",
+            "locale": "en",
+            "method": "alias",
+            "replacement": "Mah rah",
+            "case_sensitive": true,
+            "match_mode": "word"
+          }
+        ]
+      }
+    },
+    "price": {
+      "reserved_usd": 0,
+      "verified": true,
+      "tariff": null,
+      "synthesis_characters": 33
+    },
+    "compatibility": {
+      "compatible": true,
+      "verification": "runtime_check_required",
+      "locale": "en-US"
+    },
+    "cached": false,
+    "requires_approval": false,
+    "quality_verified": false,
+    "audio_url": null
+  },
+  "sample": {
+    "sample_id": "3d54dfc269b98bbe0e543f62f3c28fdc479abef82bb9922e2b7994e1fd7c4a63",
+    "audio_url": "/api/voices/samples/3d54dfc269b98bbe0e543f62f3c28fdc479abef82bb9922e2b7994e1fd7c4a63.wav",
+    "sha256": "2850e001d9e9745f468bfa5c01c3d12c8729d4b3b57a7326990dc2c4c07ddd6d",
+    "duration": 2.31551,
+    "provider": "local",
+    "model": "system",
+    "voice": "en-us",
+    "language": "en-US",
+    "text": "Mara brought the old map home.",
+    "pronunciation": {
+      "source_text": "Mara brought the old map home.",
+      "synthesis_text": "Mah rah brought the old map home.",
+      "locale": "en-US",
+      "dictionary": {
+        "id": "dictionary-f04a6016-b108-42e9-bc98-34dabfc02fbc",
+        "version": 4
+      },
+      "matches": [
+        {
+          "id": "term-c4adc19f-980b-4459-96a8-8a10759d7202",
+          "version": 4,
+          "term": "Mara",
+          "kind": "alias",
+          "value": "Mah rah",
+          "locale": "en",
+          "method": "alias",
+          "replacement": "Mah rah",
+          "case_sensitive": true,
+          "match_mode": "word",
+          "source_start": 0,
+          "source_end": 4,
+          "source": "Mara"
+        }
+      ],
+      "warnings": [],
+      "capabilities": {
+        "provider": "local",
+        "model": "system",
+        "plain_text_alias": true,
+        "native_ipa": false,
+        "native_ssml": false,
+        "native_dictionary": false,
+        "method": "application_plain_text_alias",
+        "quality_verified": false,
+        "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+      },
+      "effective_identity": {
+        "dictionary_id": "dictionary-f04a6016-b108-42e9-bc98-34dabfc02fbc",
+        "entries": [
+          {
+            "id": "term-c4adc19f-980b-4459-96a8-8a10759d7202",
+            "version": 4,
+            "term": "Mara",
+            "kind": "alias",
+            "value": "Mah rah",
+            "locale": "en",
+            "method": "alias",
+            "replacement": "Mah rah",
+            "case_sensitive": true,
+            "match_mode": "word"
+          }
+        ]
+      }
+    },
+    "price": {
+      "reserved_usd": 0,
+      "verified": true,
+      "tariff": null,
+      "synthesis_characters": 33
+    },
+    "actual": {
+      "provider": "local",
+      "api_cost_usd": 0
+    },
+    "cached": false,
+    "new_reserved_usd": 0,
+    "quality_verified": false
+  },
+  "cached": {
+    "sample_id": "3d54dfc269b98bbe0e543f62f3c28fdc479abef82bb9922e2b7994e1fd7c4a63",
+    "audio_url": "/api/voices/samples/3d54dfc269b98bbe0e543f62f3c28fdc479abef82bb9922e2b7994e1fd7c4a63.wav",
+    "sha256": "2850e001d9e9745f468bfa5c01c3d12c8729d4b3b57a7326990dc2c4c07ddd6d",
+    "duration": 2.31551,
+    "provider": "local",
+    "model": "system",
+    "voice": "en-us",
+    "language": "en-US",
+    "text": "Mara brought the old map home.",
+    "pronunciation": {
+      "source_text": "Mara brought the old map home.",
+      "synthesis_text": "Mah rah brought the old map home.",
+      "locale": "en-US",
+      "dictionary": {
+        "id": "dictionary-f04a6016-b108-42e9-bc98-34dabfc02fbc",
+        "version": 4
+      },
+      "matches": [
+        {
+          "id": "term-c4adc19f-980b-4459-96a8-8a10759d7202",
+          "version": 4,
+          "term": "Mara",
+          "kind": "alias",
+          "value": "Mah rah",
+          "locale": "en",
+          "method": "alias",
+          "replacement": "Mah rah",
+          "case_sensitive": true,
+          "match_mode": "word",
+          "source_start": 0,
+          "source_end": 4,
+          "source": "Mara"
+        }
+      ],
+      "warnings": [],
+      "capabilities": {
+        "provider": "local",
+        "model": "system",
+        "plain_text_alias": true,
+        "native_ipa": false,
+        "native_ssml": false,
+        "native_dictionary": false,
+        "method": "application_plain_text_alias",
+        "quality_verified": false,
+        "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+      },
+      "effective_identity": {
+        "dictionary_id": "dictionary-f04a6016-b108-42e9-bc98-34dabfc02fbc",
+        "entries": [
+          {
+            "id": "term-c4adc19f-980b-4459-96a8-8a10759d7202",
+            "version": 4,
+            "term": "Mara",
+            "kind": "alias",
+            "value": "Mah rah",
+            "locale": "en",
+            "method": "alias",
+            "replacement": "Mah rah",
+            "case_sensitive": true,
+            "match_mode": "word"
+          }
+        ]
+      }
+    },
+    "price": {
+      "reserved_usd": 0,
+      "verified": true,
+      "tariff": null,
+      "synthesis_characters": 33
+    },
+    "actual": {
+      "provider": "local",
+      "api_cost_usd": 0
+    },
+    "cached": true,
+    "new_reserved_usd": 0,
+    "quality_verified": false
+  },
+  "canonical_script_preserved": true,
+  "external_api_calls": 0
+}

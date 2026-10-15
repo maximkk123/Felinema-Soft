@@ -202,11 +202,13 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
         from studio.veo import veo_preflight
         if veo_preflight(config):
             unknown.append('animation_configuration')
+    from studio.pronunciation import conservative_characters
+    tts_characters = characters if actual_characters is not None else conservative_characters(config,characters)
     tts_model = "fal-ai/inworld-tts" if config.tts_provider == "fal" else config.tts_model if config.tts_provider == "local" else f"{config.tts_provider}/{config.tts_model}"
-    add("tts", D(characters) / 1000, ".01" if config.tts_provider == "fal" else None, "1000_characters", config.tts_provider != "local", tts_model)
+    add("tts", D(tts_characters) / 1000, ".01" if config.tts_provider == "fal" else None, "1000_characters", config.tts_provider != "local", tts_model)
     if config.hook.mode != "off" and config.hook.voice_provider == "api":
         hook_characters=translation_quote.get("conservative_hook_characters",len(config.hook.text)) if config.hook.mode=="manual" else max(80,round(config.hook.duration*24))
-        add("hook_tts", D(hook_characters)/1000, ".01" if config.tts_provider=="fal" else None, "1000_characters", True, tts_model)
+        add("hook_tts", D(conservative_characters(config,hook_characters))/1000, ".01" if config.tts_provider=="fal" else None, "1000_characters", True, tts_model)
     if config.hook.mode != "off" and config.hook.executor in {"api", "hybrid"}:
         add("hook", 1, config.hook.request_estimate or None, "request", True, config.hook.model)
     if config.thumbnail and config.thumbnail_style.source == "generate":
@@ -260,6 +262,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
             "requires_keys": sorted(set((["fal"] if (paid_text and llm_calls) or (config.image_provider=="fal" and (generated_image_count or thumbnail_generation)) or (config.animation_provider=="fal" and animated_count) else []) + ([config.tts_provider] if config.tts_provider!="local" else []) + ([config.hook.provider] if config.hook.mode!="off" and config.hook.executor in {"api","hybrid"} else []))), "unknown_components": unknown, "warnings": warnings,
             "scene_count": scene_count, "animated_scene_count": animated_count, "image_count": generated_image_count, "generated_animation_seconds": animation_seconds,
             "imported_image_scene_count":len(imported_image_indices),"imported_clip_scene_count":len(imported_clip_indices),
+            "tts_characters":tts_characters,"pronunciation_estimate":"actual_synthesis_input" if actual_characters is not None else "conservative_alias_expansion_bound",
             "commentary_characters":sum(len(item.text) for item in config.audio.commentary),"translation":translation_quote,"duration_plan":duration_plan,"configuration_errors":configuration_errors,
             "estimated_duration_seconds": round(duration+duration_plan['hook_prefix_seconds'], 3), "target_duration_seconds": config.target_duration_seconds,
             "output_width": config.output_size()[0], "output_height": config.output_size()[1],
