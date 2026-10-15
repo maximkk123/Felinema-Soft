@@ -25,9 +25,11 @@ function languagePreferences(): LanguagePreferences {
 export function LanguageVoice({
   config: c,
   onChange,
+  languageLabel = "Язык видео",
 }: {
   config: Config;
   onChange: (patch: Config) => void;
+  languageLabel?: string;
 }) {
   const [languages, setLanguages] = useState<Config[]>([]);
   const [voices, setVoices] = useState<Config[]>([]);
@@ -114,6 +116,7 @@ export function LanguageVoice({
       );
       if (request !== selectionRequest.current || originalIdentity !== currentIdentity.current) return;
       const voice =
+        available.find(item => String(item.locale || item.language).toLowerCase() === language.toLowerCase())?.id ||
         available[0]?.id ||
         (c.tts_provider === "local"
           ? language
@@ -156,7 +159,7 @@ export function LanguageVoice({
         />
       </Field>
       <Select
-        label="Язык видео"
+        label={languageLabel}
         value={c.language || "ru"}
         options={
           visibleLanguages.length

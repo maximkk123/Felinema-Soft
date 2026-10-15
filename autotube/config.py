@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from .gemini import GeminiTextConfig
+from studio.language_profiles import LanguageProfile
 
 ROLES = ('editor', 'researcher', 'writer', 'director', 'quality', 'publisher', 'analyst')
 WINDOWS_RESERVED = {'CON', 'PRN', 'AUX', 'NUL'} | {f'{x}{n}' for x in ('COM', 'LPT') for n in range(1,10)}
@@ -161,6 +162,9 @@ class NicheSettings(ConfigModel):
     research_mode: Literal['off','youtube'] = 'off'
     research_region: str = Field(default='US',pattern=r'^[A-Z]{2}$')
     research_refresh_hours: int = Field(default=24,ge=24,le=168)
+    research_scope: Literal['sample','discovery'] = 'sample'
+    research_max_queries: int = Field(default=2,ge=1,le=4)
+    research_max_quota_units: int = Field(default=203,ge=102,le=405)
     mode: Literal['auto','references'] = 'auto'
     text: str = Field(default='',max_length=20000)
     reference_asset_ids: list[str] = Field(default_factory=list,max_length=20)
@@ -216,6 +220,7 @@ class Channel(ConfigModel):
     scheduler_enabled: bool = False
     timezone: str = 'Europe/Minsk'
     language: str = Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
+    language_profile: LanguageProfile = Field(default_factory=LanguageProfile)
     favorite: bool = False
     niche: NicheSettings = Field(default_factory=NicheSettings)
     active_course_id: str | None = None

@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-10-15T19:44:00.547976+00:00",
-  "command": "FELINEMA_TEST_URL=http://127.0.0.1:8878 FELINEMA_STORY_EDITOR_DATA=/workspace/felinema-v7-evidence/story-scene-editor npx playwright test tests/story-scene-editor-v7.spec.ts --reporter=list",
+  "checked_at": "2026-10-15",
+  "command": "FELINEMA_TEST_URL=http://127.0.0.1:8878 FELINEMA_STORY_EDITOR_DATA=/workspace/felinema-v7-evidence/story-nested npx playwright test tests/story-scene-editor-v7.spec.ts --reporter=list --output=/tmp/felinema-a1-playwright-scene",
   "cwd": "frontend",
   "result": "1 passed",
-  "duration_seconds": 18.2,
+  "duration_seconds": 20.1,
   "environment": "Actual local API, browser, worker, eSpeak and FFmpeg; no mocked media/provider responses in this browser test",
   "api_cost_usd": 0,
   "paid_provider_invoked": false,
-  "artistic_ai_acceptance": false
+  "artistic_ai_acceptance": false,
+  "previous_run": {
+    "checked_at": "2026-10-15T19:44:00.547976+00:00",
+    "duration_seconds": 18.2,
+    "command": "FELINEMA_TEST_URL=http://127.0.0.1:8878 FELINEMA_STORY_EDITOR_DATA=/workspace/felinema-v7-evidence/story-scene-editor npx playwright test tests/story-scene-editor-v7.spec.ts --reporter=list"
+  },
+  "process_seconds": 20.8,
+  "infrastructure_note": "Affected test rerun with unique output after concurrent Playwright removed shared trace files; assertions unchanged."
 }

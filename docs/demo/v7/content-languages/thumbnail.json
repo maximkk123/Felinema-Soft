@@ -1,0 +1,36 @@
+{
+  "path": "/workspace/felinema-v7-evidence/content-languages/result/thumbnail.jpg",
+  "width": 1280,
+  "height": 720,
+  "format": "JPEG",
+  "bytes": 63431,
+  "template": {
+    "template_id": "cinematic",
+    "template_version": 1,
+    "title": "",
+    "subtitle": "",
+    "channel_name": "",
+    "font": "DejaVu Sans",
+    "title_size": 72,
+    "text_color": "#FFFFFF",
+    "accent_color": "#EAB092",
+    "background_color": "#14241F",
+    "text_position": "auto",
+    "image_focus": 0.5,
+    "source": "scene",
+    "source_asset_id": null,
+    "generation_prompt": "",
+    "opacity": 0.85
+  },
+  "title": "Das Licht des Leuchtturms",
+  "text_lines": [
+    "Das Licht des Leuchtturms"
+  ],
+  "font": "DejaVu Sans",
+  "provider": "local_pillow",
+  "api_cost_usd": 0,
+  "youtube_upload_verified": false,
+  "source": "scene",
+  "image_generation_paid": false,
+  "composition_api_cost_usd": 0
+}

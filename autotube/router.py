@@ -92,6 +92,28 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
         try:return research.collect(channel_id,query=body.get('query',''),region=body.get('region','US'),language=body.get('language','en'),max_results=body.get('max_results',12))
         except (ValueError,RuntimeError) as exc:raise error(exc) from None
 
+    @router.get('/channels/{channel_id}/niche/discovery')
+    def latest_discovery(channel_id:str):
+        from .niche_discovery import NicheDiscovery
+        try:return {'run':NicheDiscovery(service).latest(channel_id)}
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
+    @router.post('/channels/{channel_id}/niche/discovery')
+    def discover_niches(channel_id:str,body:dict=Body(...)):
+        from .niche_discovery import NicheDiscovery
+        try:
+            allowed={'request_id','region','language','max_queries','max_results','max_quota_units'}
+            if set(body)-allowed:raise ValueError('Неизвестные параметры исследования')
+            if 'request_id' not in body:raise ValueError('Нужен стабильный request_id исследования')
+            return NicheDiscovery(service).run(channel_id,**body)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
+    @router.post('/channels/{channel_id}/niche/discovery/{run_id}/cancel')
+    def cancel_discovery(channel_id:str,run_id:str):
+        from .niche_discovery import NicheDiscovery
+        try:return NicheDiscovery(service).cancel(channel_id,run_id)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
     @router.post('/channels/{channel_id}/niche/propose')
     def propose(channel_id:str,body:dict=Body(default={})):
         try:return service.courses.propose(channel_id,mode=body.get('mode'),text=body.get('text'),reference_asset_ids=body.get('reference_asset_ids'),method=body.get('method','local'))

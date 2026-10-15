@@ -1,0 +1,26 @@
+{
+  "scope": "Actual synthesized two-tone WAV inputs and FFmpeg PCM mixing; no model or paid API",
+  "before": {
+    "path": "/workspace/felinema-v7-evidence/story-audio/sidechain-eof-before.wav",
+    "sha256": "04cac7b7557843d1a43dd8c5881f059a8e4221b5f374ca4c5a4124c6ced0e565",
+    "frames": 192000,
+    "sample_rate": 48000,
+    "duration": 4.0,
+    "voice_amplitude": 0.335675649589855,
+    "music_during_voice": 0.00783391214202759,
+    "music_after_voice": 0.0
+  },
+  "after": {
+    "path": "/workspace/felinema-v7-evidence/story-audio/sidechain-eof-after.wav",
+    "sha256": "90acb7ff513fd188cbafef5333dc072bd29b48c23a3dfb366c4694f3aaa2307d",
+    "frames": 192000,
+    "sample_rate": 48000,
+    "duration": 4.0,
+    "voice_amplitude": 0.335675649589855,
+    "music_during_voice": 0.00783391214202759,
+    "music_after_voice": 0.07767965951632892
+  },
+  "cause": "finite sidechain detector EOF can discard pending music packets under real filter scheduling",
+  "fix": "silence-pad sidechain detector; finite music trim and full narration determine endpoint",
+  "regression": "six actual mixes over three sample endpoints; retained voice amplitude and late music amplitude required"
+}

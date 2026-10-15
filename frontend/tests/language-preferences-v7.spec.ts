@@ -3,13 +3,23 @@ import { expect, test, type Page } from "@playwright/test";
 async function openLanguages(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: "Story", exact: true }).click();
-  const language = page.getByLabel("Язык видео", { exact: true });
+  const language = page.getByLabel("Язык голоса", { exact: true });
   if (!(await language.isVisible()))
     await page.getByText("Озвучка и субтитры", { exact: true }).click();
   await expect(language).toBeVisible();
   await expect(language.locator("option[value='en']")).toHaveCount(1);
   return language;
 }
+
+test("selecting a voice locale prefers its installed matching voice and preserves script language",async({page})=>{
+  const language=await openLanguages(page);
+  await language.selectOption("en-US");
+  await expect(language).toHaveValue("en-US");
+  await expect(page.getByLabel("Голос",{exact:true})).toHaveValue("en-us");
+  const config=await page.evaluate(()=>JSON.parse(localStorage.getItem("felinema-workspaces-v070")!).story.config);
+  expect(config.language).toBe("ru");
+  expect(config.language_profile.voice_locale).toBe("en-US");
+});
 
 test("favorite and recent languages persist without launching generation", async ({ page }) => {
   const paidOrPublishing: string[] = [];

@@ -8,6 +8,11 @@ from studio.branding import BrandingConfig
 from studio.thumbnail import ThumbnailConfig
 from studio.camera import CameraTransform
 from studio.openai_images import OpenAIImageConfig
+from studio.story_audio import StoryAudioConfig
+from studio.story_visual_review import VisualReviewBinding
+from studio.pipeline_models import PipelineSelection
+from studio.language_profiles import LanguageProfile, TranslationSettings, resolve_languages
+from studio.local_images import LocalImageConfig
 from .gemini import GeminiTextConfig
 from .openai_text import OpenAITextConfig
 
@@ -37,6 +42,7 @@ class StoryBlock(BaseModel):
     image_revision: int = Field(default=0, ge=0, le=1000000, strict=True)
     motion_revision: int = Field(default=0, ge=0, le=1000000, strict=True)
     voice_revision: int = Field(default=0, ge=0, le=1000000, strict=True)
+    visual_review: VisualReviewBinding | None = None
     voice_revision_scope: str | None = Field(default=None, pattern=r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
     image_asset_id: str | None = Field(default=None, min_length=1, max_length=200)
     clip_asset_id: str | None = Field(default=None, min_length=1, max_length=200)
@@ -57,6 +63,7 @@ class StoryConfig(BaseModel):
     input_mode: Literal["script", "idea"] = "script"
     script_source: Literal["user", "generated"] = "user"
     generation_policy: Literal["allow", "cache_only"] = "allow"
+    pipeline: PipelineSelection = Field(default_factory=PipelineSelection)
     script_text: str = Field(default="", max_length=60000)
     idea: str = Field(default="", max_length=8000)
     adapt_script: bool = Field(default=False, strict=True)
@@ -74,10 +81,12 @@ class StoryConfig(BaseModel):
     camera: CameraTransform = Field(default_factory=CameraTransform)
     scene_camera: dict[str, CameraTransform] = Field(default_factory=dict)
     animated_scene_count: int | None = Field(default=None, ge=0, le=200)
+    animation_block_ids: list[str] | None = Field(default=None, max_length=200)
     animation_model: str = "fal-ai/longcat-video/distilled/image-to-video/480p"
     animation_resolution: Literal["160p", "480p", "720p", "1080p", "2160p"] = "480p"
     clip_seconds: float = Field(default=5, ge=3, le=10, strict=True)
-    image_provider: Literal["demo", "fal", "assets", "openai"] = "demo"
+    image_provider: Literal["demo", "fal", "assets", "openai", "local"] = "demo"
+    local_image: LocalImageConfig = Field(default_factory=LocalImageConfig)
     openai_image: OpenAIImageConfig = Field(default_factory=OpenAIImageConfig)
     image_model: str = "fal-ai/flux/schnell"
     image_size_mode: Literal["auto", "preset", "custom"] = "auto"
@@ -89,6 +98,8 @@ class StoryConfig(BaseModel):
     fps: int = Field(default=24, ge=15, le=60, strict=True)
     fit: Literal["pad", "crop"] = "pad"
     language: str = "ru"
+    language_profile: LanguageProfile = Field(default_factory=LanguageProfile)
+    translations: TranslationSettings = Field(default_factory=TranslationSettings)
     voice: str = "ru"
     speech_speed: int = Field(default=160, ge=80, le=240, strict=True)
     speech_chars_per_second: float = Field(default=13, ge=5, le=30)
@@ -111,6 +122,7 @@ class StoryConfig(BaseModel):
     episode_id: str = ""
     subtitle_style: Subtitles | None = None
     hook: HookConfig = Field(default_factory=HookConfig)
+    audio: StoryAudioConfig = Field(default_factory=StoryAudioConfig)
     branding: BrandingConfig = Field(default_factory=BrandingConfig)
     thumbnail_style: ThumbnailConfig = Field(default_factory=ThumbnailConfig)
     seed: int = Field(default=42, ge=0, le=2147483647, strict=True)
@@ -176,6 +188,19 @@ class StoryConfig(BaseModel):
             normalize = lambda text: " ".join(text.split())
             if normalize(" ".join(block.text for block in self.story_blocks)) != normalize(self.script_text):
                 raise ValueError("Сюжетные блоки должны сохранять весь сценарий в исходном порядке.")
+        block_ids = {block.block_id for block in self.story_blocks} or {f"scene-{i+1:03d}" for i in range(self.generation_count)}
+        if self.hook.mode == "manual" and "hook" in block_ids:
+            raise ValueError("ID блока hook зарезервирован для ручного вступления. Переименуйте этот сюжетный блок.")
+        if any(item.after_block_id not in block_ids for item in self.audio.commentary):
+            raise ValueError("Авторский комментарий должен ссылаться на существующий сюжетный блок.")
+        if self.animation_block_ids is not None:
+            if len(set(self.animation_block_ids)) != len(self.animation_block_ids) or not set(self.animation_block_ids) <= block_ids:
+                raise ValueError("Выберите уникальные существующие ID блоков для оживления.")
+            if self.animation_provider == "camera" and self.animation_block_ids:
+                raise ValueError("Режим только камеры не выполняет выбранное оживление блоков.")
+            if self.animated_scene_count is not None and self.animated_scene_count != len(self.animation_block_ids):
+                raise ValueError("Число оживляемых блоков не совпадает с явным списком ID.")
+            object.__setattr__(self, "animated_scene_count", len(self.animation_block_ids))
         prefix = "fal-ai/longcat-video/distilled/image-to-video/"
         if self.animation_model.startswith(prefix) and self.animation_resolution in {"480p", "720p"}:
             object.__setattr__(self, "animation_model", prefix + self.animation_resolution)
@@ -183,10 +208,11 @@ class StoryConfig(BaseModel):
         object.__setattr__(self, "language", normalize_locale(self.language))
         if self.animated_scene_count is not None and self.animated_scene_count > self.generation_count:
             raise ValueError("Число оживляемых сцен не может превышать общее число сцен.")
-        if self.tts_provider == "local" and self.voice in {"ru", "en"} and base_language(self.language) != self.voice:
+        voice_language = resolve_languages(self.language_profile, self.language)["voice_locale"]
+        if self.tts_provider == "local" and self.voice in {"ru", "en"} and base_language(voice_language) != self.voice:
             raise ValueError("Локальный голос должен соответствовать языку сценария.")
         if self.tts_provider != "local":
-            validate_voice(self.tts_provider, self.tts_model, self.language, self.voice, require_installed=False)
+            validate_voice(self.tts_provider, self.tts_model, voice_language, self.voice, require_installed=False)
         if self.max_video_budget_usd > 2 and not self.budget_override_approved:
             raise ValueError("Бюджет Story выше $2 требует явного подтверждения нового лимита; разрешение платных запросов задаётся отдельно.")
         return self
@@ -202,6 +228,9 @@ class StoryConfig(BaseModel):
         return min(self.generation_count, max(math.ceil(self.target_duration_seconds / seconds), math.ceil(self.generation_count / 12)))
 
     def animation_indices(self) -> set[int]:
+        if self.animation_block_ids is not None:
+            block_ids = [block.block_id for block in self.story_blocks] or [f"scene-{i+1:03d}" for i in range(self.generation_count)]
+            return {i for i, block_id in enumerate(block_ids) if block_id in self.animation_block_ids}
         count = self.generation_count if self.animated_scene_count is None else self.animated_scene_count
         if self.animation_provider == "camera":
             return set()

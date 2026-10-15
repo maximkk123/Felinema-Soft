@@ -19,6 +19,7 @@ import {
   Toggle,
 } from "./StudioTools";
 import { LanguageVoice } from "./LanguageVoice";
+import { ContentLanguageProfile, effectiveContentLanguages } from "./ContentLanguages";
 import { NicheResearchPanel } from "./NicheResearchPanel";
 import { SubtitleGallery } from "./SubtitleGallery";
 import { HookControls } from "./HookControls";
@@ -32,6 +33,7 @@ import { ChannelOnboarding } from "./ChannelOnboarding";
 import { ProviderCatalog } from "./ProviderCatalog";
 import { VisualReferences } from "./VisualReferences";
 import { OpenAIImageControls } from "./OpenAIImageControls";
+import { LocalImageControls } from "./LocalImageControls";
 import { ChannelAgentProviders } from "./ChannelAgentProviders";
 import { CreativePresetTools } from "./CreativePresetTools";
 
@@ -603,6 +605,11 @@ export function ChannelWorkspace({
                     <span className="badge">
                       {candidate.state} · версия {candidate.version}
                     </span>
+                    {candidate.evidence?.production_feasibility && <div className="notice">
+                      <p>Проверка производства: {candidate.evidence.production_feasibility.status}.</p>
+                      {[...(candidate.evidence.production_feasibility.reasons || []), ...(candidate.evidence.production_feasibility.unknowns || [])].map((reason: string) => <p key={reason}>{reason}</p>)}
+                      <p>При одобрении программа повторно проверит актуальный профиль. Качество будущего выпуска и права на материалы оцениваются отдельно.</p>
+                    </div>}
                     {editingCourse ? (
                       <>
                         {[
@@ -667,6 +674,16 @@ export function ChannelWorkspace({
                             })
                           }
                         />
+                        {candidate.evidence?.discovery_id && <>
+                          <Field label="ID карточки исследования"><input value={courseDraft.research_card_id || ""} onChange={e => setCourseDraft({ ...courseDraft, research_card_id: e.target.value || null })} /></Field>
+                          <Select label="Материалы для предложенного курса" value={courseDraft.production_requirements?.media_origin || "generated"}
+                            options={[["generated", "Новые сгенерированные иллюстрации"], ["provided", "Собственные зарегистрированные иллюстрации"], ["recording", "Новая съёмка реального мира"]]}
+                            onChange={v => setCourseDraft({ ...courseDraft, production_requirements: { ...courseDraft.production_requirements, media_origin: v } })} />
+                          <Toggle label="Курсу требуется движение объектов каждой сцены" value={courseDraft.production_requirements?.object_motion_required || false}
+                            onChange={v => setCourseDraft({ ...courseDraft, production_requirements: { ...courseDraft.production_requirements, object_motion_required: v } })} />
+                          <Toggle label="Курсу требуется постоянный персонаж" value={courseDraft.production_requirements?.recurring_subject_required || false}
+                            onChange={v => setCourseDraft({ ...courseDraft, production_requirements: { ...courseDraft.production_requirements, recurring_subject_required: v } })} />
+                        </>}
                         <button
                           className="button primary"
                           onClick={() =>
@@ -950,15 +967,13 @@ export function ChannelWorkspace({
             <div className="channel-two-columns">
               <section className="channel-card">
                 <h3>Язык, голос и визуальный стиль</h3>
+                <ContentLanguageProfile value={channel} onChange={patch}/>
+                <p className="microcopy">Это языки канала по умолчанию. Явные языки в настройках Story имеют приоритет; готовые переводы редактируются в Story. Выбор языка голоса ниже закрепляет его для текущего формата.</p>
                 <LanguageVoice
                   key={channel.id}
-                  config={{ ...story, language: channel.language }}
-                  onChange={(p) =>
-                    patch({
-                      ...(p.language ? { language: p.language } : {}),
-                      production: { ...production, story: { ...story, ...p } },
-                    })
-                  }
+                  languageLabel="Язык голоса формата"
+                  config={{ ...story, language: effectiveContentLanguages({language:channel.language,language_profile:{...channel.language_profile,...Object.fromEntries(Object.entries(story.language_profile || {}).filter(([,v])=>v!=null))}}).voice_locale }}
+                  onChange={({language,...p}) => storyChange({...p,...(language ? {language_profile:{...story.language_profile,voice_locale:language}} : {})})}
                 />
                 <Field label="Фиксированный визуальный стиль">
                   <textarea
@@ -975,6 +990,7 @@ export function ChannelWorkspace({
                   value={story.image_provider || "demo"}
                   options={[
                     ["demo", "Процедурный образец"],
+                    ["local", "Локальный Stable Diffusion 1.x"],
                     ["fal", "fal.ai · изображения"],
                     ["openai", "OpenAI · GPT Image Sunburst / Flare"],
                     ["assets", "Собственные изображения"],
@@ -987,6 +1003,7 @@ export function ChannelWorkspace({
                   }
                 />
                 {story.image_provider === "openai" && <OpenAIImageControls value={story.openai_image || {}} story={story} onChange={(p) => storyChange({ openai_image: { ...story.openai_image, ...p } })} />}
+                {story.image_provider === "local" && <LocalImageControls key={channel.id} config={story} onChange={storyChange} />}
                 <Field label="Модель изображений fal.ai">
                   <input
                     value={story.image_model || ""}

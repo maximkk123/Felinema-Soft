@@ -15,6 +15,7 @@ import { Field, NumberField, Select, Toggle } from "./StudioTools";
 import { Story } from "./Story";
 import { ChannelWorkspace } from "./ChannelWorkspace";
 import { VideoPreview } from "./VideoPreview";
+import { StorySourcePicker } from "./StorySourcePicker";
 const tabs = [
   ["overview", "Обзор"],
   ["production", "Производство"],
@@ -44,6 +45,7 @@ export function AutoTube({
   const [doctor, setDoctor] = useState<Config | null>(null);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [selectedStoryJob, setSelectedStoryJob] = useState<Job>();
   useEffect(() => {
     let alive = true;
     const update = () =>
@@ -291,6 +293,9 @@ export function AutoTube({
               />
             </div>
             {c.production.format === "story" ? (
+              <>
+              <StorySourcePicker episodes={episodes} job={job} onSelect={setSelectedStoryJob}
+                onLoadConfig={story => patch("production", { story })} />
               <Story
                 config={c.production.story}
                 onChange={(v) =>
@@ -300,10 +305,11 @@ export function AutoTube({
                 }
                 onJob={onJob}
                 onError={onError}
-                job={job}
+                job={selectedStoryJob}
                 assets={assets}
                 nested
               />
+              </>
             ) : (
               <div className="production-form">
                 <div className="panel form-card">
@@ -545,6 +551,7 @@ export function AutoTube({
                     {episode.error && (
                       <p className="notice error">{episode.error}</p>
                     )}
+                    {episode.next_attempt_at > 0 && <p className="muted">Следующая попытка: {new Date(episode.next_attempt_at * 1000).toLocaleString()}</p>}
                     {["failed", "interrupted", "cancelled"].includes(
                       episode.state,
                     ) && (

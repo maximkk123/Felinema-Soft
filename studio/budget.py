@@ -174,7 +174,19 @@ def video_estimate(config,format='story',*,data_dir,for_channel=False):
         from autotube.models import StoryConfig
         from autotube.story_budget import estimate_story
         normalized=StoryConfig.model_validate(config)
+        comparison=None
+        if normalized.pipeline.mode=='cheapest' and normalized.generation_policy!='cache_only' and not normalized.pipeline.snapshot:
+            from .pipelines import compare_pipelines
+            comparison=compare_pipelines(normalized,data_dir,probe_runtime=False,
+                estimate_fn=lambda candidate:estimate_story(candidate,data_dir=data_dir,for_channel=for_channel))
+            chosen=next((row for row in comparison['candidates'] if row['id']==comparison['selected_id']),None)
+            if chosen:normalized=StoryConfig.model_validate(chosen['config'])
         value=estimate_story(normalized,data_dir=data_dir,for_channel=for_channel)
+        if comparison:
+            value['pipeline_comparison']=comparison
+            if comparison['selected_id'] is None:
+                value['prices_verified']=False;value['within_budget']=False
+                value['unknown_components']=list(value['unknown_components'])+['pipeline_capability_selection']
         stages=[]
         for item in value['stages']:
             item=copy.deepcopy(item)
@@ -560,32 +572,49 @@ def economical_alternatives(scenario:BudgetScenario|dict,*,data_dir):
     scenario=scenario if isinstance(scenario,BudgetScenario) else BudgetScenario.model_validate(scenario)
     variants=[]
     for name,label in [('current','Текущие настройки'),('economical_api','Минимальный API-бюджет'),('hybrid','Гибрид с локальной I2V'),('local','Локальные этапы'),('subscription','Пакеты общего API-аккаунта'),('quality','Качество в лимите')]:
-        value=scenario.model_copy(deep=True);changes=[];limitations=[]
+        value=scenario.model_copy(deep=True);changes=[];limitations=[];capabilities=[];preparation_errors=[]
         for channel in value.channels:
             for plan in channel.formats:
                 if plan.format not in ('story','faceless'):continue
                 config=plan.config
+                # Historical calculator scenarios may omit the selected voice.
+                # Resolve only an absent local default; an explicit incompatible
+                # voice must remain visible as an invalid proposal.
+                if config.get('tts_provider','local')=='local' and 'voice' not in config:
+                    from .language_profiles import resolve_languages
+                    try:config['voice']=resolve_languages(config.get('language_profile'),config.get('language','ru'))['voice_locale']
+                    except (ValueError,ProviderError) as exc:
+                        preparation_errors.append(str(exc));continue
                 if name in ('economical_api','hybrid'):
                     config.update(image_provider='fal',image_model='fal-ai/flux/schnell',tts_provider='fal',tts_model='fal-ai/inworld-tts')
                     from .languages import voice_catalog
                     voices=voice_catalog('fal',config.get('language','ru'))
                     if voices:config['voice']=voices[0]['id']
                     else:limitations.append('Inworld не поддерживает выбранный язык; вариант неприменим без совместимого TTS.')
-                    if name=='hybrid':config['animation_provider']='local';limitations.append('Нужны установленные совместимые I2V-веса и NVIDIA GPU; производительность требуется измерить.')
+                    if name=='hybrid':config['animation_provider']='local';limitations.append('Нужны установленные совместимые I2V-веса и проверенная среда CPU/CUDA; производительность требуется измерить.')
                     else:config.update(animation_provider='fal',animation_resolution='480p',animation_model='fal-ai/longcat-video/distilled/image-to-video/480p',animation_mode='loop')
                     changes.append({'channel_id':channel.channel_id,'format':plan.id,'changes':'Явная замена генераторов на экономные; финальный размер, язык, длительность и число сцен сохранены.'})
                 elif name=='local':
-                    # No claim that free drawing is a substitute for generative I2V.
-                    limitations.append('Полностью локальные генераторы текста/изображений/I2V должны быть установлены. Автоматическое скачивание и подмена AI-анимации демо не выполняются.')
+                    from .pipelines import recipe,assess_pipeline
+                    try:
+                        local=recipe(config,'P1')
+                        report=assess_pipeline(local,data_dir,probe_runtime=False)
+                    except (ValueError,ProviderError) as exc:
+                        preparation_errors.append(str(exc));continue
+                    plan.config=local.model_dump(mode='json')
+                    capabilities.append({'channel_id':channel.channel_id,'format_id':plan.id,'assessment':report})
+                    changes.append({'channel_id':channel.channel_id,'format':plan.id,'changes':'Локальные LLM, изображения, LTX и TTS; сохранены размеры, содержание, язык и разрешения.'})
+                    limitations.append('Локальные модели необходимо явно подключить и проверить; $0 внешнего API не означает нулевое время/электричество. Прогноз не запускает установки или генерацию.')
                 elif name=='quality':
                     config.update(image_provider='fal',image_model='fal-ai/nano-banana-pro')
                     changes.append({'channel_id':channel.channel_id,'format':plan.id,'changes':'Nano Banana Pro; остальные требования сохранены.'})
+        limitations.extend(preparation_errors)
         if name=='subscription' and not value.accounts:limitations.append('Нет подключённого API-тарифа с подтверждёнными условиями; веб-подписка не заменяет API.')
         try:
             calculation=calculate_budget(value,data_dir=data_dir)
-            applicable=name!='local' and not any('не поддерживает' in x for x in limitations) and not (name=='subscription' and not value.accounts)
+            applicable=not preparation_errors and (name!='local' or bool(capabilities) and all(item['assessment']['admissible'] for item in capabilities)) and not any('не поддерживает' in x for x in limitations) and not (name=='subscription' and not value.accounts)
             variants.append({'id':name,'name':label,'scenario':value.model_dump(mode='json'),'calculation':calculation,'changes':changes,'limitations':limitations,
-                             'requirements_preserved':True,'applicable':applicable,'within_budget':applicable and calculation['prices_known'] and calculation['workspace_within_limit'] and all(c['within_budget'] for c in calculation['channels'])})
+                             'capabilities':capabilities,'requirements_preserved':True,'applicable':applicable,'within_budget':applicable and calculation['prices_known'] and calculation['workspace_within_limit'] and all(c['within_budget'] for c in calculation['channels'])})
         except (ValueError,ProviderError) as exc:
             variants.append({'id':name,'name':label,'scenario':value.model_dump(mode='json'),'calculation':None,'changes':changes,'limitations':limitations+[str(exc)],'requirements_preserved':True,'applicable':False,'within_budget':False})
     return {'variants':variants,'automatic_apply':False,'any_within_budget':any(v['within_budget'] for v in variants),

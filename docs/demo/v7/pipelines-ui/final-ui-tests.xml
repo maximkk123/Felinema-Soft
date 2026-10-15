@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="22.033007">
+<testsuite name="camera-composition-v7.spec.ts" timestamp="2026-10-15T20:36:27.584Z" hostname="" tests="1" failures="0" skipped="0" time="5.01" errors="0">
+<testcase name="CPU camera uses actual block/result images, persists regions and ignores stale preview" classname="camera-composition-v7.spec.ts" time="5.01">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-pipelines-v7.spec.ts" timestamp="2026-10-15T20:36:27.584Z" hostname="" tests="2" failures="0" skipped="0" time="13.885" errors="0">
+<testcase name="pipeline preview, constraints and templates persist; actual P7/P8 retain authored source IDs" classname="story-pipelines-v7.spec.ts" time="11.673">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="finite cheapest proposal and two-scene P8 selection persist without starting generation" classname="story-pipelines-v7.spec.ts" time="2.212">
+</testcase>
+</testsuite>
+<testsuite name="story-providers-camera-v7.spec.ts" timestamp="2026-10-15T20:36:27.584Z" hostname="" tests="1" failures="0" skipped="0" time="2.326" errors="0">
+<testcase name="Gemini policy and camera trajectory persist without generation or publication" classname="story-providers-camera-v7.spec.ts" time="2.326">
+</testcase>
+</testsuite>
+</testsuites>

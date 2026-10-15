@@ -156,8 +156,16 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
             result["outputs"] = outputs
         return {**job, "result": result or None}
 
-    def preflight(payload: JobPayload) -> dict:
+    def preflight(payload: JobPayload, *, resolved=False) -> dict:
         config = validate_config(payload.mode, payload.config)
+        selection = None
+        nested_story=payload.mode=="faceless" and config.get("faceless",{}).get("source_mode")=="generated"
+        if (payload.mode == "story" or nested_story) and not resolved:
+            from .pipelines import resolve_pipeline
+            source=config["faceless"]["story_config"] if nested_story else config
+            effective, selection = resolve_pipeline(source, directory, reuse_snapshot=bool(payload.execution_context.get("pipeline_frozen")))
+            if nested_story:config["faceless"]["story_config"]=effective.model_dump(mode="json")
+            else:config = effective.model_dump(mode="json")
         errors, warnings = [], []
         try:
             ffmpeg()
@@ -185,7 +193,7 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
             report = editor_preflight(ProjectConfig.model_validate(config), payload.kind, context)
             errors.extend(report.get("errors", []))
             warnings.extend(report.get("warnings", []))
-        return {"ok": not errors, "errors": errors, "warnings": warnings, "estimate": estimate}
+        return {"ok": not errors, "errors": errors, "warnings": warnings, "estimate": estimate, "config": config, "pipeline_comparison": selection}
 
     def enqueue(payload: dict):
         parsed = JobPayload.model_validate(payload)
@@ -196,6 +204,10 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
         report = preflight(parsed)
         if not report["ok"]:
             raise ValueError("; ".join(str(item) for item in report["errors"]))
+        normalized["config"] = report["config"]
+        source=normalized["config"] if parsed.mode=="story" else normalized["config"].get("faceless",{}).get("story_config",{}) if parsed.mode=="faceless" else {}
+        if source.get("pipeline", {}).get("snapshot"):
+            normalized["execution_context"]["pipeline_frozen"] = True
         return public_job(store.enqueue(normalized))
 
     @app.get("/api/health")
@@ -411,16 +423,30 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     def story_estimate(payload: dict = Body(...)):
         from autotube.models import StoryConfig
         from autotube.story import estimate_story
-        return estimate_story(StoryConfig.model_validate(payload), data_dir=directory)
+        cfg=StoryConfig.model_validate(payload)
+        if cfg.pipeline.mode=="cheapest" and cfg.generation_policy!="cache_only":
+            from .pipelines import compare_pipelines
+            comparison=compare_pipelines(cfg,directory,probe_runtime=True)
+            chosen=next((row for row in comparison["candidates"] if row["id"]==comparison["selected_id"]),None)
+            quote=chosen["quote"] if chosen else estimate_story(cfg,data_dir=directory)
+            return {**quote,"pipeline_comparison":comparison,"effective_config":chosen["config"] if chosen else None,
+                    "within_budget":bool(chosen) and quote.get("within_budget",False)}
+        return estimate_story(cfg, data_dir=directory)
 
     @app.post("/api/story/run")
     def story_run(payload: dict = Body(...)):
         return enqueue({"mode": "story", "config": payload, "kind": "automatic"})
 
     from .story_editor import register_story_editor
-    register_story_editor(app, directory, store)
+    register_story_editor(app, directory, store, enqueue, lambda payload: preflight(JobPayload.model_validate(payload)))
     from .story_variants import register_story_variants
     register_story_variants(app, directory, store)
+    from .local_images import register_local_images
+    register_local_images(app, directory)
+    from .pipeline_api import register_pipeline_api
+    register_pipeline_api(app, directory, store)
+    from .camera_api import register_camera_api
+    register_camera_api(app, directory, store)
 
     @app.get("/api/connections")
     def connections():

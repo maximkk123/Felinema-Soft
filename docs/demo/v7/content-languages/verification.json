@@ -1,0 +1,16 @@
+{
+  "output": "/workspace/felinema-v7-evidence/content-languages/result/output.mp4",
+  "output_sha256": "9793db53ff745c3fe41978e8a21c7f7acf57c10f8e13209730c4999ae98d10ba",
+  "source_sha256": "a084ed1be527fa943cea55564a50539a317501fb7e00f73d49e038b7de3e9a0e",
+  "source_text_preserved": true,
+  "audio_rms_pcm16": 2695.2,
+  "full_av_decode": "passed",
+  "cue_intervals_preserved": true,
+  "translated_word_timestamps": false,
+  "translation_method": "author_supplied",
+  "semantic_fidelity_verified": false,
+  "native_speech_review": false,
+  "provider_requests": 0,
+  "published": false,
+  "duration": 4.25
+}

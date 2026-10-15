@@ -1,0 +1,63 @@
+{
+  "scope": "Actual CPU Diffusers loading and inference using random, untrained local test tensors; no trained-model quality claim",
+  "source": "tests/fixtures/build_tiny_sd15.py",
+  "model_fingerprint": "f4de3a6db98cc7e88e9a60806b435dcfc750e984708dbe6bd322301745e6048d",
+  "runtime_fingerprint": "0354c977a0617e16ee1d9c044ed56c3b430cbe572215b9e512a839941503c13a",
+  "result": {
+    "provider": "local_diffusers",
+    "model": "StableDiffusionPipeline/SD1.x",
+    "path": "random-untrained-cpu.png",
+    "sha256": "e169624f1ffe6352358356d0139aedbae90f1c7125144df4a688c713efbf9e55",
+    "identity": {
+      "provider": "local_diffusers",
+      "adapter": "sd15-safetensors-offline-v1",
+      "model_fingerprint": "f4de3a6db98cc7e88e9a60806b435dcfc750e984708dbe6bd322301745e6048d",
+      "runtime_fingerprint": "0354c977a0617e16ee1d9c044ed56c3b430cbe572215b9e512a839941503c13a",
+      "device": "cpu",
+      "steps": 2,
+      "guidance_scale": 7.5,
+      "negative_prompt": "",
+      "scheduler": "DDIMScheduler",
+      "dtype": "float32",
+      "cpu_threads": 2,
+      "prompt": "A gate.",
+      "width": 256,
+      "height": 256,
+      "seed": 42
+    },
+    "seed": 42,
+    "scene_id": "gate",
+    "native_width": 256,
+    "native_height": 256,
+    "ai_generated": true,
+    "runtime": {
+      "ready": true,
+      "errors": [],
+      "versions": {
+        "torch": "2.8.0+cpu",
+        "diffusers": "0.35.2",
+        "transformers": "4.57.1",
+        "safetensors": "0.6.2",
+        "numpy": "2.3.3",
+        "Pillow": "11.3.0",
+        "python": "3.12.14",
+        "platform": "linux"
+      },
+      "runtime_fingerprint": "0354c977a0617e16ee1d9c044ed56c3b430cbe572215b9e512a839941503c13a",
+      "device": "cpu",
+      "cuda_available": false,
+      "inference_verified": true,
+      "downloads_automatic": false,
+      "elapsed_seconds": 3.083,
+      "steps": 2,
+      "scheduler": "DDIMScheduler",
+      "safety_checker_present": false
+    },
+    "accounted_estimate_usd": 0,
+    "billing_confirmed_usd": 0,
+    "cache_reused": false
+  },
+  "cache_after_weights_runtime_removal": true,
+  "external_api_calls": 0,
+  "model_downloads": 0
+}

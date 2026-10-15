@@ -486,7 +486,12 @@
       "implementation_paths": [
         "autotube/motion_validation.py",
         "autotube/story.py",
+        "frontend/src/StoryAudioControls.tsx",
         "scripts/validate_story_blocks.py",
+        "studio/language_profiles.py",
+        "studio/story_audio.py",
+        "tests/test_content_language_story.py",
+        "tests/test_story_audio_v7.py",
         "tests/test_story_blocks_v7.py",
         "tests/test_story_features.py",
         "tests/test_story_generation.py"
@@ -496,11 +501,15 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Full exact narrated words and block-bound cue timing verified over26m30s; caption editing and cache-only720p delivery passed actual browser. Hooks share measured timeline; automatic subtitle style frozen once per episode. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests.",
+        "finding": "Full exact narrated words and block-bound cue timing verified over26m30s; caption editing and cache-only720p delivery passed actual browser. Hooks share measured timeline; automatic subtitle style frozen once per episode. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests. New actual local Story music/commentary: measured full comment follows its block before next image, original PCM preserved byte-for-byte; synthetic spectral test verifies voice amplitude and music ducking. Actual UI render then gain-only cache-only rebuild reused 2/2/2 media artifacts, same SHA and duration. Combined voiced hook+commentary+music+display-caption edit preserves prefix sample clock and spoken cues. Source-bound language stages independently preserve source script, voice locale, display subtitles and packaging; actual multilingual short Story evidence remains distinct from full long neural validation.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/demo/v7/content-languages/README.md",
           "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-browser/report.json",
+          "docs/validation/v7/story/audio-budget-tests.xml",
+          "docs/validation/v7/story/audio-language-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
           "docs/validation/v7/story/hook-boundary-report.json",
           "docs/validation/v7/story/hook-boundary-tests.xml",
@@ -510,7 +519,7 @@
           "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
-      "missing_work": "Story still lacks background music/commentary mixing controls and separately bound translated subtitle tracks; do not relax exact narration checks to simulate translation.",
+      "missing_work": "Long combined neural-quality acceptance with all requested live providers, subject motion, artistic intelligibility review and translated semantic fidelity remains unverified. Technical local short mixed timeline and separate 26-minute full-voice pipeline are evidenced; no claim that a procedural render proves neural or Adobe quality.",
       "blockers": []
     },
     {
@@ -551,7 +560,7 @@
           "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
-      "missing_work": "Configurable overlapping Story transitions and combination with future music/commentary need explicit timeline validation; current cut-based assembly is verified without speech overlap.",
+      "missing_work": "Inter-block overlapping transition variants remain unverified; current cut assembly and measured single-clip cycle crossfades preserve speech. Music/commentary integration is now separately measured, not a future placeholder.",
       "blockers": []
     },
     {
@@ -569,16 +578,18 @@
         "autotube/motion_validation.py",
         "autotube/story.py",
         "scripts/validate_story_blocks.py",
+        "studio/story_visual_review.py",
         "tests/test_story_blocks_v7.py",
         "tests/test_story_features.py",
-        "tests/test_story_generation.py"
+        "tests/test_story_generation.py",
+        "tests/test_story_visual_guard_v7.py"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts.",
+        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts. Actual local 2-scene Story now verifies changed source/commentary/provided spoken translation against immutable prior media/text proof. Retained visual requires explicit user confirmation before any generation; approved text edit reused both images/motion with generators poisoned, changed only one voice. Approval metadata does not invalidate prepared cache, actual rendered SHA must match reviewed media. Integer 5 / float 5.0 duration cache spelling regression found and fixed without changing global identities.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
@@ -590,10 +601,11 @@
           "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
           "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/visual-guard-audio-tests.xml",
           "docs/validation/v7/story/voice-revision-tests.xml"
         ]
       },
-      "missing_work": "Semantic suitability of retained explicit image/visual prompt after narration edits is not automatically re-evaluated; implement explicit review/invalidation decision without hidden paid regeneration.",
+      "missing_work": "Manual source/media-bound review is implemented and mechanically tested, not an automatic semantic AI evaluator. Human artistic judgement of chosen neural results and live-provider all-scene acceptance remain unverified; new source materials honestly remain unreviewed.",
       "blockers": []
     },
     {
@@ -735,8 +747,10 @@
         "autotube/models.py",
         "autotube/motion_validation.py",
         "autotube/story.py",
+        "autotube/story_budget.py",
         "frontend/src/Story.tsx",
         "scripts/validate_story_blocks.py",
+        "tests/test_story_audio_v7.py",
         "tests/test_story_blocks_v7.py"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
@@ -744,11 +758,12 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode. Current manual scene UI and26m30.417s actual local Story verify full timeline; final AAC sample-clock regression prevents tail loss. Generated channel scripts retain provenance and measured duration gate.",
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode. Current manual scene UI and26m30.417s actual local Story verify full timeline; final AAC sample-clock regression prevents tail loss. Generated channel scripts retain provenance and measured duration gate. Generated/adapted writer target now subtracts frame-rounded prefix and planned spoken commentary, including provided translations. Impossible insert duration fails before writer. Identity excludes music-only changes and unchanged original authored text remains immutable. Contract tests exercise exact writer seconds and no-call failure; live model writing quality remains unverified.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-budget-tests.xml",
           "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
           "docs/validation/v7/story/longform-rebuilt-report.json",
@@ -1644,6 +1659,8 @@
         "pyproject.toml",
         "scripts/dependency_inventory.py",
         "studio/doctor.py",
+        "studio/system_voices.py",
+        "tests/test_system_voice_locales_v7.py",
         "uv.lock"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
@@ -1653,7 +1670,10 @@
         "historical_artifacts": [
           "docs/PROVIDERS.md"
         ],
-        "finding": "Generated dependency inventory enumerates direct and resolved Python/Node dependencies from manifests/locks with sources, roles and optional groups; external tools documented."
+        "finding": "Generated dependency inventory enumerates direct and resolved Python/Node dependencies from manifests/locks with sources, roles and optional groups; external tools documented. Native fallback locale mapping corrected: SAPI region matches Culture.Name exactly, base language uses TwoLetterISOLanguageName; macOS underscore locale maps BCP47 and preserves full voice name. Three Linux command-contract tests passed; no native OS execution claimed.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/visual-guard-audio-tests.xml"
+        ]
       },
       "missing_work": "Hardware-specific GPU/Adobe compatibility and all platform runtime checks remain unverified.",
       "blockers": []
@@ -1707,12 +1727,16 @@
       "implementation_paths": [
         "README.md",
         "README_DESKTOP.md",
+        "docs/LOCAL_IMAGES_RU.md",
         "docs/LOCAL_MODELS_RU.md",
         "docs/PROVIDERS.md",
         "docs/demo/0.8/ltx/weight-provenance.json",
         "examples/local_models/manifest.json",
         "pyproject.toml",
         "studio/doctor.py",
+        "studio/local_image_worker.py",
+        "studio/local_images.py",
+        "tests/fixtures/build_tiny_sd15.py",
         "uv.lock"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
@@ -1722,7 +1746,12 @@
         "historical_artifacts": [
           "docs/PROVIDERS.md"
         ],
-        "finding": "Local model catalog now records supported roles, exact historical GGUF/LTX revisions, format/quantization/license/source, measured or unknown memory, commands and honest unsupported image/upscale/alignment roles."
+        "finding": "Local model catalog now records supported roles, exact historical GGUF/LTX revisions, format/quantization/license/source, measured or unknown memory, commands and honest unsupported image/upscale/alignment roles. Fresh actual Diffusers 0.35.2 / torch 2.8.0+cpu inference used locally created random untrained SD1.x tensors, 2 DDIM steps, native 256x256 PNG; cache restored after runtime/weight path removal. It is actual execution of model code, not pretrained SD1.5 quality or a real trained model download.",
+        "fresh_evidence": [
+          "docs/requirements/evidence/b1-local-images-inference.xml",
+          "docs/requirements/evidence/b1-local-images/random-untrained-inference.json",
+          "docs/verification/local-images-v7.json"
+        ]
       },
       "missing_work": "Fresh LLM/LTX weights and inference unavailable; exact total LTX storage and measured platform-specific RAM/VRAM remain incomplete. ASR immutable snapshot metadata is recorded at selected installation, not a claimed universal ready model.",
       "blockers": []
@@ -1755,7 +1784,11 @@
         "historical_artifacts": [
           "docs/PROVIDERS.md"
         ],
-        "finding": "Docs select runtime/model by mode; pinned ASR installer supports integrity/resume and existing weights; LTX path is explicit and runtime readiness separated from inference."
+        "finding": "Docs select runtime/model by mode; pinned ASR installer supports integrity/resume and existing weights; LTX path is explicit and runtime readiness separated from inference. Local image connector validates existing user directory hashes, freezes runtime/model identity, and reuses verified output without a second model load/download. Random untrained CPU inference tested separately from connection; real interrupted remote trained-model download still not evidenced.",
+        "fresh_evidence": [
+          "docs/LOCAL_IMAGES_RU.md",
+          "docs/requirements/evidence/b1-local-images-inference.xml"
+        ]
       },
       "missing_work": "Real interrupted remote model download and complete LTX/LLM managed installer not verified in blocked network environment.",
       "blockers": []
@@ -2287,6 +2320,11 @@
         "autotube/motion_validation.py",
         "autotube/story.py",
         "docs/requirements/audit-c.json",
+        "frontend/src/StoryAudioControls.tsx",
+        "studio/language_profiles.py",
+        "studio/story_audio.py",
+        "tests/test_content_language_story.py",
+        "tests/test_story_audio_v7.py",
         "tests/test_story_blocks_v7.py"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
@@ -2296,18 +2334,22 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests. New actual local Story music/commentary: measured full comment follows its block before next image, original PCM preserved byte-for-byte; synthetic spectral test verifies voice amplitude and music ducking. Actual UI render then gain-only cache-only rebuild reused 2/2/2 media artifacts, same SHA and duration. Combined voiced hook+commentary+music+display-caption edit preserves prefix sample clock and spoken cues. Source-bound language stages independently preserve source script, voice locale, display subtitles and packaging; actual multilingual short Story evidence remains distinct from full long neural validation.",
         "fresh_evidence": [
+          "docs/demo/v7/content-languages/README.md",
           "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-browser/report.json",
+          "docs/validation/v7/story/audio-budget-tests.xml",
           "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/audio-language-tests.xml",
           "docs/validation/v7/story/cache-only-tests.xml",
           "docs/validation/v7/story/hook-boundary-report.json",
           "docs/validation/v7/story/hook-boundary-tests.xml",
           "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
-      "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
+      "missing_work": "Long combined neural-quality acceptance with all requested live providers, subject motion, artistic intelligibility review and translated semantic fidelity remains unverified. Technical local short mixed timeline and separate 26-minute full-voice pipeline are evidenced; no claim that a procedural render proves neural or Adobe quality.",
       "blockers": []
     },
     {

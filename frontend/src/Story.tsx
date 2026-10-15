@@ -29,6 +29,12 @@ import { StoryBlockControls } from "./StoryBlockControls";
 import { VisualReferences } from "./VisualReferences";
 import { OpenAIImageControls } from "./OpenAIImageControls";
 import { StoryCaptionEditor } from "./StoryCaptionEditor";
+import { isStoryJob } from "./storyJobs";
+import { ContentLanguages, voiceLanguageConfig, voiceLanguagePatch } from "./ContentLanguages";
+import { LocalImageControls } from "./LocalImageControls";
+import { StoryAudioControls } from "./StoryAudioControls";
+import { StoryJobControls } from "./StoryJobControls";
+import { StoryPipelineControls } from "./StoryPipelineControls";
 export interface StoryProps {
   config: Config;
   onChange: (patch: Config) => void;
@@ -95,17 +101,18 @@ export function Story({
     };
   }, [c]);
   const run = async (policy: "allow" | "cache_only" = "allow") => {
-    if (onRun) {
+    if (onRun && policy === "allow") {
       onRun();
       return;
     }
     setBusy(true);
     try {
-      const job = await post<Job>(
-        nested ? "/autotube/story/start" : "/story/run",
-        nested ? { config: { ...c, generation_policy: policy } } : { ...c, generation_policy: policy },
-      );
-      onJob(job);
+      if (policy === "cache_only" && !isStoryJob(job)) throw new Error("Выберите исходное задание Story для пересборки его материалов.");
+      const created = policy === "cache_only"
+        ? await post<Job>(`/story/jobs/${encodeURIComponent(job!.id)}/rebuild`, { config: c, request_id: crypto.randomUUID() })
+        : await post<Job>(nested ? "/autotube/story/start" : "/story/run",
+          nested ? { config: { ...c, generation_policy: "allow" } } : { ...c, generation_policy: "allow" });
+      onJob(created);
     } catch (error) {
       onError((error as Error).message);
     } finally {
@@ -266,6 +273,7 @@ export function Story({
               </>
             )}
             <StoryBlockControls config={c} change={change} assets={assets} job={job} onError={onError} />
+            <StoryJobControls config={c} change={change} job={job} onJob={onJob} onError={onError} />
             <Toggle
               label="Подогнать текст под длительность"
               value={c.adapt_script}
@@ -429,9 +437,10 @@ export function Story({
             <Section title="Финальный экспорт">
               <OutputSettings config={c} change={change} story />
             </Section>
+            <StoryPipelineControls config={c} onChange={change} />
             <VisualReferences value={c} assets={assets} onChange={change} />
             <Section title="Локальная камера" open={false}>
-              <StoryCameraControls config={c} change={change} assets={assets} />
+              <StoryCameraControls config={c} change={change} assets={assets} job={job} />
             </Section>
             <Section title="Сцены и анимация">
               <Select
@@ -595,11 +604,13 @@ export function Story({
                   ["demo", "Процедурные иллюстрации"],
                   ["fal", "fal.ai"],
                   ["openai", "OpenAI · GPT Image"],
+                  ["local", "Локальная модель изображений"],
                   ["assets", "Мои изображения"],
                 ]}
                 onChange={(v) => change({ image_provider: v })}
               />
               {c.image_provider === "openai" && <OpenAIImageControls value={c.openai_image || {}} story={c} onChange={patch => change({ openai_image: { ...(c.openai_image || {}), ...patch } })} />}
+              {c.image_provider === "local" && <LocalImageControls config={c} onChange={change} />}
               {c.image_provider === "fal" && (
                 <>
                   <Select
@@ -681,7 +692,9 @@ export function Story({
                   ))}
             </Section>
             <Section title="Озвучка и субтитры" open={false}>
-              <LanguageVoice config={c} onChange={change} />
+              <ContentLanguages value={c} onChange={change} jobId={job?.id} />
+              <LanguageVoice config={voiceLanguageConfig(c)} onChange={v => change(voiceLanguagePatch(c, v))} languageLabel="Язык голоса" />
+              <StoryAudioControls config={c} onChange={change} assets={assets} />
               <Toggle
                 label="Субтитры из озвученного сценария"
                 value={c.subtitles}
@@ -798,12 +811,12 @@ export function Story({
               : `анимация ${c.animation_resolution}`}
           </small>
         </div>
-        {!onRun && !nested && <button
+        <button
           className="button subtle"
           onClick={() => run("cache_only")}
-          disabled={busy}
+          disabled={busy || !isStoryJob(job) || ["queued", "running"].includes(job.status)}
           title="Использовать только сохранённые сценарий, голос, изображения и клипы. При отсутствии материала задание остановится без генерации и оплаты."
-        >Пересобрать из готовых материалов</button>}
+        >Пересобрать из готовых материалов</button>
         <button
           className="button primary"
           onClick={() => run("allow")}

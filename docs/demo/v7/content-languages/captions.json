@@ -1,0 +1,107 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 2.5252291666666666,
+      "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 2.5252291666666666,
+      "end": 4.242333333333333,
+      "text": "عاد القارب إلى البيت.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    }
+  ],
+  "style": {
+    "enabled": false,
+    "export": false,
+    "source": "manual",
+    "cue_timing": "timeline",
+    "cue_asset_id": null,
+    "asset_id": null,
+    "cues": [],
+    "language": "auto",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "audio_channel": "mix",
+    "approved": false,
+    "budget_usd": 0,
+    "estimate_usd": 0,
+    "template_id": "clean",
+    "template_version": 1,
+    "selection_mode": "pinned",
+    "allowed_families": [],
+    "auto_keywords": false,
+    "style_locks": [],
+    "preset": "clean",
+    "word_mode": "highlight",
+    "keywords": [],
+    "show_speaker": false,
+    "exit_animation": "none",
+    "font": "DejaVu Sans",
+    "font_asset": null,
+    "size": 52,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 0,
+    "line_spacing": 1.15,
+    "color": "#ffffff",
+    "accent_color": "#e9b19b",
+    "outline_color": "#151716",
+    "outline": 2,
+    "shadow": 1,
+    "background": true,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1,
+    "animation_intensity": 1,
+    "glow": 0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "none",
+    "position": "bottom",
+    "max_words": 10,
+    "margin": 55
+  },
+  "style_selection": {
+    "policy_version": 1,
+    "mode": "pinned",
+    "template_id": "clean",
+    "reason": "Пользователь закрепил шаблон; оформление сохранено.",
+    "keywords": [],
+    "changed": false
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.0,
+      "end": 2.5252291666666666,
+      "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+      "font": "Noto Sans Arabic",
+      "font_size": 62.85,
+      "automatic_font_scale": 1.8131
+    },
+    {
+      "start": 2.5252291666666666,
+      "end": 4.242333333333333,
+      "text": "عاد القارب إلى البيت.",
+      "font": "Noto Sans Arabic",
+      "font_size": 62.85,
+      "automatic_font_scale": 1.8131
+    }
+  ],
+  "warnings": [
+    "Нет достоверных word timestamps: вместо пословной подсветки применяется фразовый стиль."
+  ],
+  "word_timing_source": "unavailable_phrase_fallback"
+}

@@ -1290,12 +1290,14 @@
         "end": 4489
       },
       "requirement": "Job сохраняет версию сетевого профиля, но не копию пароля в открытом виде.\nРедактирование/удаление профиля не должно менять маршрут уже идущего upload\nпосередине операции. Либо продолжай с согласованным снимком настроек,\nлибо поставь job на безопасную паузу и явно возобнови с новым профилем.\nПосле restart восстанавливаются правильные канал, токен и upload session.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/network_profiles.py",
         "autotube/publisher.py",
         "frontend/src/NetworkPanel.tsx",
-        "tests/test_network_profiles.py"
+        "tests/test_network_profiles.py",
+        "autotube/service.py",
+        "tests/test_autotube_connection_wait_v7.py"
       ],
       "validation": "Controlled local HTTP CONNECT/SOCKS proxy logs with channel/OAuth identity, 100 interleaved jobs, strict failure and resume tests; verify no secrets in diagnostics/export.",
       "evidence": [
@@ -1310,10 +1312,16 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "persisted_network_recovery_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/connection-wait-tests.xml",
+          "note": "Root integration reports 66 passed in 9.82s: waiting_connection/backoff survives restart, frozen route/account/journal preserved, another channel progresses, scheduler stop respected; uncertain create/final outcomes stay UploadUncertain. Local/synthetic contracts, no live OAuth or external proxy claim."
         }
       ],
       "missing_work": [
-        "Run controlled proxy traffic tests including refresh, redirect/resume, TLS/DNS classifications, restart and actual IP endpoint; no live external proxy credentials are available."
+        "Complete controlled SOCKS/DNS/IPv4/IPv6/IP-endpoint and real authorized OAuth/proxy recovery acceptance; persisted waiting_connection and independent-channel contract recovery are now implemented and tested."
       ],
       "blockers": []
     },
@@ -1327,12 +1335,14 @@
         "end": 4495
       },
       "requirement": "Если обязательный прокси недоступен, поставь соответствующие задания\nв «Ожидание соединения». Другие каналы продолжают работу, если их собственные\nусловия выполнения соблюдены. Отдельно различай неверные credentials,\nнедоступный сервер, timeout, DNS, TLS, OAuth и ответ об ограничении платформы.\nНе трактуй 403 автоматически как повод менять IP или аккаунт.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/network_profiles.py",
         "autotube/publisher.py",
         "frontend/src/NetworkPanel.tsx",
-        "tests/test_network_profiles.py"
+        "tests/test_network_profiles.py",
+        "autotube/service.py",
+        "tests/test_autotube_connection_wait_v7.py"
       ],
       "validation": "Controlled local HTTP CONNECT/SOCKS proxy logs with channel/OAuth identity, 100 interleaved jobs, strict failure and resume tests; verify no secrets in diagnostics/export.",
       "evidence": [
@@ -1347,10 +1357,16 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "persisted_network_recovery_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/connection-wait-tests.xml",
+          "note": "Root integration reports 66 passed in 9.82s: waiting_connection/backoff survives restart, frozen route/account/journal preserved, another channel progresses, scheduler stop respected; uncertain create/final outcomes stay UploadUncertain. Local/synthetic contracts, no live OAuth or external proxy claim."
         }
       ],
       "missing_work": [
-        "Run controlled proxy traffic tests including refresh, redirect/resume, TLS/DNS classifications, restart and actual IP endpoint; no live external proxy credentials are available."
+        "Complete controlled SOCKS/DNS/IPv4/IPv6/IP-endpoint and real authorized OAuth/proxy recovery acceptance; persisted waiting_connection and independent-channel contract recovery are now implemented and tested."
       ],
       "blockers": []
     },
@@ -1364,12 +1380,14 @@
         "end": 4499
       },
       "requirement": "Сетевой timeout после платного submit не доказывает, что запрос не выполнен.\nСохраняй резерв и request_id/uncertain state. Повторный маршрут не должен\nсоздавать второй платный запрос или повторную публикацию.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/network_profiles.py",
         "autotube/publisher.py",
         "frontend/src/NetworkPanel.tsx",
-        "tests/test_network_profiles.py"
+        "tests/test_network_profiles.py",
+        "autotube/service.py",
+        "tests/test_autotube_connection_wait_v7.py"
       ],
       "validation": "Controlled local HTTP CONNECT/SOCKS proxy logs with channel/OAuth identity, 100 interleaved jobs, strict failure and resume tests; verify no secrets in diagnostics/export.",
       "evidence": [
@@ -1384,10 +1402,16 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "persisted_network_recovery_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/connection-wait-tests.xml",
+          "note": "Root integration reports 66 passed in 9.82s: waiting_connection/backoff survives restart, frozen route/account/journal preserved, another channel progresses, scheduler stop respected; uncertain create/final outcomes stay UploadUncertain. Local/synthetic contracts, no live OAuth or external proxy claim."
         }
       ],
       "missing_work": [
-        "Run controlled proxy traffic tests including refresh, redirect/resume, TLS/DNS classifications, restart and actual IP endpoint; no live external proxy credentials are available."
+        "Complete controlled SOCKS/DNS/IPv4/IPv6/IP-endpoint and real authorized OAuth/proxy recovery acceptance; persisted waiting_connection and independent-channel contract recovery are now implemented and tested."
       ],
       "blockers": []
     },
@@ -5246,7 +5270,9 @@
         "autotube/story.py",
         "studio/subtitles.py",
         "tests/test_provider_features.py",
-        "studio/publishing_api.py"
+        "studio/publishing_api.py",
+        "autotube/service.py",
+        "tests/test_pipelines_v7.py"
       ],
       "validation": "Run relevant behavioral tests and create the requested real local/API artifact where available; inspect frames, audio, subtitles and saved configuration, recording external blockers explicitly.",
       "evidence": [
@@ -5260,6 +5286,12 @@
           "status": "passed",
           "path": "docs/demo/v7/root-integration-tests.xml",
           "note": "20 tests passed including publishing language en-GB and metadata readback; actual OAuth/publication unavailable, external persistence unverified."
+        },
+        {
+          "kind": "actual_saved_metadata_contract",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "AutoTube reconcile keeps saved Story packaging language/audio locale/title/description/tags and translated chapters instead of legacy Channel.language. Live YouTube/OAuth readback remains externally blocked."
         }
       ],
       "missing_work": [
@@ -6772,9 +6804,13 @@
         "frontend/src/AccountPlans.tsx",
         "tests/test_provider_features.py",
         "autotube/workflows.py",
-        "tests/test_budget_providers_v7.py"
+        "tests/test_budget_providers_v7.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "tests/test_pipelines_v7.py"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -6791,6 +6827,28 @@
           "kind": "scope_and_limitations",
           "path": "docs/demo/v7/BUDGET_PROVIDER_AUDIT_RU.md",
           "note": "Exact fixes and external evidence limitations; this report does not verify every subrequirement in section 25."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "121 targeted tests passed; finite complete-production comparisons and fixed stage snapshots, no external live generation."
+        },
+        {
+          "kind": "actual_local_render_and_synthetic_provider_contract",
+          "path": "docs/demo/v7/pipelines/report.json",
+          "note": "P7 actual decoded MP4 zero I2V; P8 exact authored selection with actual HTTP contract and synthetic video response. No live AI quality claim."
+        },
+        {
+          "kind": "planning_projection",
+          "path": "docs/demo/v7/pipelines/duration-comparison.json",
+          "note": "64 forecasts: 8 profiles ×5/10/20/30min ×20/30scenes; no media generation."
+        },
+        {
+          "kind": "independent_review_regressions",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
+          "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
         }
       ],
       "missing_work": [
@@ -6968,21 +7026,47 @@
         "end": 5153
       },
       "requirement": "— число/долю анимируемых сцен, длительность новых клипов и модель I2V;",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "tests/test_pipelines_v7.py"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "121 targeted tests passed; finite complete-production comparisons and fixed stage snapshots, no external live generation."
+        },
+        {
+          "kind": "actual_local_render_and_synthetic_provider_contract",
+          "path": "docs/demo/v7/pipelines/report.json",
+          "note": "P7 actual decoded MP4 zero I2V; P8 exact authored selection with actual HTTP contract and synthetic video response. No live AI quality claim."
+        },
+        {
+          "kind": "planning_projection",
+          "path": "docs/demo/v7/pipelines/duration-comparison.json",
+          "note": "64 forecasts: 8 profiles ×5/10/20/30min ×20/30scenes; no media generation."
+        },
+        {
+          "kind": "independent_review_regressions",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
+          "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
         }
       ],
       "missing_work": [
@@ -7000,21 +7084,47 @@
         "end": 5154
       },
       "requirement": "— режим анимации: локальный, API, движения камеры, петли или смешанный;",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "tests/test_pipelines_v7.py"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "121 targeted tests passed; finite complete-production comparisons and fixed stage snapshots, no external live generation."
+        },
+        {
+          "kind": "actual_local_render_and_synthetic_provider_contract",
+          "path": "docs/demo/v7/pipelines/report.json",
+          "note": "P7 actual decoded MP4 zero I2V; P8 exact authored selection with actual HTTP contract and synthetic video response. No live AI quality claim."
+        },
+        {
+          "kind": "planning_projection",
+          "path": "docs/demo/v7/pipelines/duration-comparison.json",
+          "note": "64 forecasts: 8 profiles ×5/10/20/30min ×20/30scenes; no media generation."
+        },
+        {
+          "kind": "independent_review_regressions",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
+          "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
         }
       ],
       "missing_work": [
@@ -7032,21 +7142,47 @@
         "end": 5155
       },
       "requirement": "— язык сценария и речи, модель LLM, объём текста, голос, скорость и TTS;",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "tests/test_pipelines_v7.py"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "121 targeted tests passed; finite complete-production comparisons and fixed stage snapshots, no external live generation."
+        },
+        {
+          "kind": "actual_local_render_and_synthetic_provider_contract",
+          "path": "docs/demo/v7/pipelines/report.json",
+          "note": "P7 actual decoded MP4 zero I2V; P8 exact authored selection with actual HTTP contract and synthetic video response. No live AI quality claim."
+        },
+        {
+          "kind": "planning_projection",
+          "path": "docs/demo/v7/pipelines/duration-comparison.json",
+          "note": "64 forecasts: 8 profiles ×5/10/20/30min ×20/30scenes; no media generation."
+        },
+        {
+          "kind": "independent_review_regressions",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
+          "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
         }
       ],
       "missing_work": [
@@ -8015,21 +8151,47 @@
         "end": 5268
       },
       "requirement": "Для каждого варианта покажи ожидаемые расходы на выпуск и месяц,\nконсервативную оценку, платёж сейчас, необходимые подключения/подписки,\nвремя производства, требования к оборудованию и ограничения качества.\nУ тарифа есть официальная ссылка, дата проверки и версия. Неизвестные\nили устаревшие ставки явно помечай; разреши ручной ввод цены с отметкой\n«Пользовательская оценка». Валюту, курс, налоги и комиссии показывай\nкак включённые либо неучтённые допущения, а не скрытые гарантии счёта.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "tests/test_pipelines_v7.py"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "121 targeted tests passed; finite complete-production comparisons and fixed stage snapshots, no external live generation."
+        },
+        {
+          "kind": "actual_local_render_and_synthetic_provider_contract",
+          "path": "docs/demo/v7/pipelines/report.json",
+          "note": "P7 actual decoded MP4 zero I2V; P8 exact authored selection with actual HTTP contract and synthetic video response. No live AI quality claim."
+        },
+        {
+          "kind": "planning_projection",
+          "path": "docs/demo/v7/pipelines/duration-comparison.json",
+          "note": "64 forecasts: 8 profiles ×5/10/20/30min ×20/30scenes; no media generation."
+        },
+        {
+          "kind": "independent_review_regressions",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
+          "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
         }
       ],
       "missing_work": [
@@ -8047,7 +8209,7 @@
         "end": 5273
       },
       "requirement": "Добавь поле «Мой бюджет на канал в месяц» и кнопку «Подобрать варианты».\nПользователь выбирает, что ограничивает: внешний API-расход, полный\nэксплуатационный расход или сумму предстоящих платежей. Показывай все\nтри показателя рядом, чтобы предел не терял смысл при смене модели оплаты.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
@@ -8056,9 +8218,13 @@
         "frontend/src/AccountPlans.tsx",
         "tests/test_provider_features.py",
         "studio/cloud.py",
-        "tests/test_budget_batch_credit_v7.py"
+        "tests/test_budget_batch_credit_v7.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "tests/test_pipelines_v7.py"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -8070,6 +8236,28 @@
           "status": "passed",
           "path": "docs/demo/v7/b2-budget-batch-tests.xml",
           "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "121 targeted tests passed; finite complete-production comparisons and fixed stage snapshots, no external live generation."
+        },
+        {
+          "kind": "actual_local_render_and_synthetic_provider_contract",
+          "path": "docs/demo/v7/pipelines/report.json",
+          "note": "P7 actual decoded MP4 zero I2V; P8 exact authored selection with actual HTTP contract and synthetic video response. No live AI quality claim."
+        },
+        {
+          "kind": "planning_projection",
+          "path": "docs/demo/v7/pipelines/duration-comparison.json",
+          "note": "64 forecasts: 8 profiles ×5/10/20/30min ×20/30scenes; no media generation."
+        },
+        {
+          "kind": "independent_review_regressions",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
+          "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
         }
       ],
       "missing_work": [
@@ -8087,7 +8275,7 @@
         "end": 5281
       },
       "requirement": "Подбор сохраняет заданные число выпусков, длительность, количество картинок,\nязык, итоговое разрешение и обязательные требования к контенту. Можно менять\nсовместимые модели, сочетание local/API и тарифные планы. Если ни один\nвариант не проходит бюджет и производительность, честно сообщи об этом\nи покажи минимальный найденный расчёт. Варианты с изменением требований\nдолжны отдельно указывать, что именно предлагается уменьшить или поменять;\nне применяй эти изменения скрыто ради красивой суммы.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
@@ -8096,9 +8284,14 @@
         "frontend/src/AccountPlans.tsx",
         "tests/test_provider_features.py",
         "studio/cloud.py",
-        "tests/test_budget_batch_credit_v7.py"
+        "tests/test_budget_batch_credit_v7.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "tests/test_pipelines_v7.py",
+        "tests/test_budget_alternatives_review_v7.py"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -8110,6 +8303,34 @@
           "status": "passed",
           "path": "docs/demo/v7/b2-budget-batch-tests.xml",
           "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "121 targeted tests passed; finite complete-production comparisons and fixed stage snapshots, no external live generation."
+        },
+        {
+          "kind": "actual_local_render_and_synthetic_provider_contract",
+          "path": "docs/demo/v7/pipelines/report.json",
+          "note": "P7 actual decoded MP4 zero I2V; P8 exact authored selection with actual HTTP contract and synthetic video response. No live AI quality claim."
+        },
+        {
+          "kind": "planning_projection",
+          "path": "docs/demo/v7/pipelines/duration-comparison.json",
+          "note": "64 forecasts: 8 profiles ×5/10/20/30min ×20/30scenes; no media generation."
+        },
+        {
+          "kind": "independent_review_regressions",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
+          "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
+        },
+        {
+          "kind": "legacy_budget_alternative_regression_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-alternatives-review-tests.xml",
+          "note": "62 passed. Missing local voice resolves only effective locale; explicit mismatch remains invalid; one unusable recipe does not abort all six alternatives. Source scenario and paid permissions preserved."
         }
       ],
       "missing_work": [
@@ -8231,7 +8452,7 @@
         "end": 5307
       },
       "requirement": "Используй один расчётный модуль и правила тарификации для UI-калькулятора,\nсметы job, резервирования и месячных ограничителей планировщика.\nПланировщик учитывает месячный лимит при запуске новых платных заданий;\nпользователь видит причину ожидания бюджета и доступные изменения.\nПрогноз не заменяет атомарные резервы и фактический контроль расходов.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
@@ -8240,9 +8461,13 @@
         "frontend/src/AccountPlans.tsx",
         "tests/test_provider_features.py",
         "studio/cloud.py",
-        "tests/test_budget_batch_credit_v7.py"
+        "tests/test_budget_batch_credit_v7.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "tests/test_pipelines_v7.py"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -8254,6 +8479,28 @@
           "status": "passed",
           "path": "docs/demo/v7/b2-budget-batch-tests.xml",
           "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipelines-tests.xml",
+          "note": "121 targeted tests passed; finite complete-production comparisons and fixed stage snapshots, no external live generation."
+        },
+        {
+          "kind": "actual_local_render_and_synthetic_provider_contract",
+          "path": "docs/demo/v7/pipelines/report.json",
+          "note": "P7 actual decoded MP4 zero I2V; P8 exact authored selection with actual HTTP contract and synthetic video response. No live AI quality claim."
+        },
+        {
+          "kind": "planning_projection",
+          "path": "docs/demo/v7/pipelines/duration-comparison.json",
+          "note": "64 forecasts: 8 profiles ×5/10/20/30min ×20/30scenes; no media generation."
+        },
+        {
+          "kind": "independent_review_regressions",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-pipeline-review-tests.xml",
+          "note": "152 passed,2 integration deselected after fixing original/effective course capability mismatch and changed-policy frozen snapshot bypass; actual P7/P8 contract renders rerun separately."
         }
       ],
       "missing_work": [

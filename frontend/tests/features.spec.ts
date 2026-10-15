@@ -249,7 +249,7 @@ test("subtitle gallery renders real previews, persists favorites and custom styl
     path: "/workspace/felinema-features-evidence/story-hook-completed.png",
   });
   await page.getByLabel("Поиск языка", { exact: true }).fill("Español");
-  await page.getByLabel("Язык видео", { exact: true }).selectOption("es");
+  await page.getByLabel("Язык голоса", { exact: true }).selectOption("es");
   await expect(page.getByLabel("Голос", { exact: true })).not.toHaveValue("ru");
 });
 

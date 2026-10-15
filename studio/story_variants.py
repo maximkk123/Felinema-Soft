@@ -18,7 +18,7 @@ from .paths import contained_file
 from .providers import ProviderError, get_key
 from .runtime import Cancelled, JobContext, atomic_json, redact
 from .store import Conflict, NotFound
-from .story_editor import _document, _path
+from .story_editor import _document, _path, story_config
 from .visual_references import references_for_scene, resolve_visual_references
 
 
@@ -95,7 +95,7 @@ def _read_batches(directory, store, root, block_id):
 
 
 def _prepare(directory, store, job, root, scene, block_id, count):
-    config = StoryConfig.model_validate(job["config"])
+    config = StoryConfig.model_validate(story_config(job))
     ctx = JobContext(directory, job["id"], store.asset, lambda: False, lambda *_: None, job.get("execution_context"))
     _path(directory, root, scene["image"], verify_hash=True)
     # Structural/hash checks apply to all inputs. Financial scope is checked for
@@ -125,6 +125,11 @@ def _prepare(directory, store, job, root, scene, block_id, count):
             unit = (info["price_4k_usd"] if max(width, height) > 2560 else info["price"]["usd"]) * 1.15
         else:
             errors.append("Для выбранной модели нет адаптера вариантов изображений.")
+    elif config.image_provider == "local":
+        from .local_images import local_image_preflight
+        status = local_image_preflight(config.local_image, width=width, height=height, references=refs["paths"])
+        errors.extend(status["errors"])
+        unit, model = 0.0, "StableDiffusionPipeline/SD1.x"
     elif config.image_provider == "demo":
         unit = 0.0
         model = "local_procedural_demo"
@@ -184,7 +189,36 @@ def _register_asset(directory, store, output, manifest, index, metadata):
     return asset
 
 
+def assert_variants_settled(directory, job_id):
+    """Read-only guard; callers hold the shared .story-config.lock for mutations."""
+    root = Path(directory) / "jobs" / job_id
+    for path in (root / "image-variants").glob("*/*/batch.json"):
+        manifest = json.loads(contained_file(root, path.relative_to(root).as_posix()).read_text(encoding="utf-8"))
+        if manifest.get("status") in {"generating", "outcome_unknown"}:
+            raise Conflict("Партия изображений ещё выполняется или имеет неопределённый исход. Остановите её и восстановите сохранённые результаты перед изменением задания.")
+
+
+def _with_job_lock(directory, store, ident, action):
+    from filelock import FileLock, Timeout
+    job = store.job(ident)
+    root = Path(directory) / "jobs" / job["id"]
+    root.mkdir(parents=True, exist_ok=True)
+    lock = FileLock(str(contained_file(root, ".story-config.lock", required=False)))
+    try:
+        lock.acquire(timeout=0)
+    except Timeout:
+        raise Conflict("Задание или партия изображений сейчас изменяется. Дождитесь окончания операции; новый запрос генерации не отправлен.") from None
+    try:
+        return action()
+    finally:
+        lock.release()
+
+
 def generate_variants(directory, store, ident, block_id, request):
+    return _with_job_lock(directory, store, ident, lambda: _generate_variants_locked(directory, store, ident, block_id, request))
+
+
+def _generate_variants_locked(directory, store, ident, block_id, request):
     from autotube.story import _artifact_lock
     request = VariantRequest.model_validate(request)
     job, root, scene, identity = _scene(directory, store, ident, block_id)
@@ -204,12 +238,14 @@ def generate_variants(directory, store, ident, block_id, request):
             # Pure replay: expired price, revoked permission or missing key do not
             # invalidate existing image assets. Incomplete work is not resubmitted.
             return _public_batch(directory, store, manifest)
+        if job["status"] in {"paused", "pausing"}:
+            raise Conflict("Новую партию нельзя запускать во время паузы редактирования. Сохранённые варианты доступны для выбора без генерации.")
         if any(batch["status"] in {"generating", "outcome_unknown"} for batch in _read_batches(directory, store, root, block_id)):
             raise Conflict("У предыдущей партии есть неопределённый исход. Сначала сверьте его с провайдером; повторный запрос не отправлен.")
         config, ctx, refs, prompt, quote = _prepare(directory, store, job, root, scene, block_id, request.count)
         if quote["errors"]:
             raise ProviderError(" ".join(quote["errors"]))
-        paid = config.image_provider != "demo"
+        paid = config.image_provider in {"fal", "openai"}
         if paid and not request.paid_approved:
             raise ProviderError("Подтвердите отдельный расход на всю партию вариантов.")
         key = get_key("openai", env_name=config.openai_image.key_env) if config.image_provider == "openai" else get_key("fal") if paid else None
@@ -248,13 +284,19 @@ def generate_variants(directory, store, ident, block_id, request):
             for index in range(request.count):
                 ctx.check_cancel()
                 row = {"index": index, "status": "generating"}
+                scene_id = f"variant-{block_id}-{request.batch_id}-{index + 1}"
+                seed = int(_hash(scene_id)[:8], 16) % 2147483648
+                if config.image_provider == "local":
+                    from .local_images import local_image_request_identity, local_image_cache_key
+                    local_identity = local_image_request_identity(config.local_image, prompt, width=quote["width"], height=quote["height"], seed=seed, references=refs["paths"])
+                    # Commit the exact recovery recipe before the child can
+                    # save its PNG, including the crash-before-batch-hash gap.
+                    row["local_image_request"] = {"identity": local_identity, "cache_key": local_image_cache_key(local_identity)}
                 manifest["variants"].append(row)
                 atomic_json(manifest_path, manifest)
                 extension = config.openai_image.output_format if config.image_provider == "openai" else "png"
                 output = contained_file(batch_folder, f"variant-{index + 1}.{extension}", required=False)
                 contained_file(batch_folder, output.name + ".part", required=False)
-                scene_id = f"variant-{block_id}-{request.batch_id}-{index + 1}"
-                seed = int(_hash(scene_id)[:8], 16) % 2147483648
                 if config.image_provider == "openai":
                     from .openai_images import generate_openai_image
                     metadata = generate_openai_image(config.openai_image, prompt, output, ctx, width=quote["width"], height=quote["height"], references=refs["paths"], budget_usd=config.max_video_budget_usd, paid_approved=True, scene_id=scene_id)
@@ -265,6 +307,9 @@ def generate_variants(directory, store, ident, block_id, request):
                     finally:
                         client.close()
                     metadata.update(provider="fal", accounted_estimate_usd=quote["request_allowance_usd"])
+                elif config.image_provider == "local":
+                    from .local_images import generate_local_image
+                    metadata = generate_local_image(config.local_image, prompt, output, ctx, width=quote["width"], height=quote["height"], seed=seed, scene_id=scene_id, references=refs["paths"])
                 else:
                     from autotube.illustrations import render_illustration
                     render_illustration(prompt, scene.get("narration", ""), output, config.image_size(), seed)
@@ -306,6 +351,10 @@ def cancel_variants(directory, store, ident, block_id, batch_id):
 
 
 def recover_variants(directory, store, ident, block_id, batch_id):
+    return _with_job_lock(directory, store, ident, lambda: _recover_variants_locked(directory, store, ident, block_id, batch_id))
+
+
+def _recover_variants_locked(directory, store, ident, block_id, batch_id):
     """Recover only verified local images/cached OpenAI bytes; never enter adapters."""
     from filelock import FileLock, Timeout
     _batch_id(batch_id)
@@ -319,7 +368,7 @@ def recover_variants(directory, store, ident, block_id, batch_id):
         raise Conflict("Партия ещё выполняется. Отмена доступна отдельно; восстановление проверяет только остановленную партию.") from None
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
-        config = StoryConfig.model_validate(job["config"])
+        config = StoryConfig.model_validate(story_config(job))
         hold_hash = manifest.get("budget_hold_request_hash")
         ledger = BudgetLedger(directory) if hold_hash else None
         if ledger and not ledger.get(hold_hash):
@@ -335,10 +384,30 @@ def recover_variants(directory, store, ident, block_id, batch_id):
                 with ledger.connect() as db:
                     saved = db.execute("SELECT * FROM operations WHERE batch_credit_hash=? AND (scene_id=? OR stage=?)", (hold_hash, scene_id, "image:" + scene_id)).fetchone()
                 operation = dict(saved) if saved else None
-            extension = config.openai_image.output_format if config.image_provider == "openai" else "png"
+            frozen_local = manifest.get("quote", {}).get("provider") == "local"
+            extension = "png" if frozen_local else config.openai_image.output_format if config.image_provider == "openai" else "png"
             output = contained_file(path.parent, f"variant-{index + 1}.{extension}", required=False)
             expected = (operation or {}).get("output_hash") or row.get("output_sha256")
             try:
+                local_metadata = None
+                if frozen_local and row.get("local_image_request") and (not expected or not output.is_file()):
+                    from .local_images import recover_local_image, local_image_cache_key
+                    saved = row["local_image_request"]
+                    identity = saved.get("identity") if isinstance(saved, dict) else None
+                    seed = int(_hash(scene_id)[:8], 16) % 2147483648
+                    if (not isinstance(identity, dict) or saved.get("cache_key") != local_image_cache_key(identity)
+                        or identity.get("seed") != seed or identity.get("width") != manifest["quote"]["width"]
+                        or identity.get("height") != manifest["quote"]["height"]
+                        or manifest.get("recipe_hash") != _hash({"prompt": identity.get("prompt"), "references": [], "quote": manifest["quote"]})):
+                        raise ValueError("Сохранённый рецепт локального варианта не соответствует партии.")
+                    # Runtime, key and mutable current image settings are not
+                    # prerequisites for recovering this already-computed PNG.
+                    output = contained_file(path.parent, f"variant-{index + 1}.png", required=False)
+                    contained_file(path.parent, output.name + ".part", required=False)
+                    recovery_ctx = JobContext(directory, ident, store.asset, lambda: False, lambda *_: None, job.get("execution_context"))
+                    local_metadata = recover_local_image(identity, output, recovery_ctx, scene_id=scene_id, expected_sha256=expected)
+                    expected = local_metadata["sha256"]
+                    row["output_sha256"] = expected
                 if not output.is_file() and operation and operation.get("output_path") and expected:
                     saved_path = Path(operation["output_path"]).absolute()
                     for allowed_root in (directory / "provider-cache", path.parent):
@@ -363,7 +432,7 @@ def recover_variants(directory, store, ident, block_id, batch_id):
                     ledger.update(operation["operation_id"], status="downloaded", output_path=str(output), output_hash=expected)
                 if not expected or not output.is_file() or _digest(output) != expected:
                     raise ValueError("Нет изображения с подтверждённым хешем на диске. Внешняя загрузка или генерация не запускалась.")
-                metadata = {"provider": (operation or {}).get("provider", "local_procedural_demo"), "accounted_estimate_usd": operation["reservation_micros"] / 1e6 if operation else 0}
+                metadata = local_metadata or {"provider": (operation or {}).get("provider", "local_diffusers" if frozen_local or config.image_provider == "local" else "local_procedural_demo"), "accounted_estimate_usd": operation["reservation_micros"] / 1e6 if operation else 0}
                 asset = _register_asset(directory, store, output, manifest, index, metadata)
                 row.update(status="ready", asset_id=asset["id"], sha256=asset["hash"], provider=metadata["provider"], accounted_estimate_usd=metadata["accounted_estimate_usd"], billing_confirmed_usd=None)
                 row.pop("error", None)

@@ -25,6 +25,8 @@ UPLOAD='https://www.googleapis.com/upload/youtube/v3'
 
 class PublicationBlocked(ValueError): pass
 class UploadUncertain(PublicationBlocked): pass
+class PublicationConnectionDeferred(PublicationBlocked):
+    """Transport unavailable at a checkpoint that can safely resume its journal."""
 
 
 class SecureStore:
@@ -193,6 +195,7 @@ class YouTubePublisher:
     @staticmethod
     def _verify_metadata(item,metadata,category_id):
         expected={'title':metadata['title'],'description':metadata.get('description',''),'tags':metadata.get('tags',[]),'categoryId':category_id,'defaultLanguage':metadata.get('language','ru')}
+        if metadata.get('audio_language'):expected['defaultAudioLanguage']=metadata['audio_language']
         snippet=item.get('snippet',{})
         for key,value in expected.items():
             actual=snippet.get(key,[] if key=='tags' else None)
@@ -220,6 +223,7 @@ class YouTubePublisher:
             state={'channel':channel,'youtube_channel_id':youtube_channel_id,'sha256':digest,'size':size,'metadata':metadata,'requested_publish_at':publish_at,'created_at':datetime.now(timezone.utc).isoformat(),'uploaded_bytes':0,'state':'initializing','video_id':None,'thumbnail_status':'pending','thumbnail_attempts':0}
             _atomic(journal,state)
             body={'snippet':{'title':metadata['title'],'description':metadata.get('description',''),'tags':metadata.get('tags',[]),'categoryId':category_id,'defaultLanguage':metadata.get('language','ru')},'status':{'privacyStatus':'private','selfDeclaredMadeForKids':made_for_kids,'containsSyntheticMedia':contains_synthetic_media}}
+            if metadata.get('audio_language'):body['snippet']['defaultAudioLanguage']=metadata['audio_language']
             try:
                 response=self.client.post(UPLOAD+'/videos',params={'uploadType':'resumable','part':'snippet,status'},headers={**headers,'X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(size)},json=body)
             except httpx.HTTPError:
@@ -235,7 +239,7 @@ class YouTubePublisher:
             session=secret['url']; self._check_session_url(session)
             # Query the server before resuming; never trust only the local offset.
             try: response=self.client.put(session,headers={**headers,'Content-Length':'0','Content-Range':f'bytes */{size}'},content=b'')
-            except httpx.HTTPError: raise PublicationBlocked('Upload is paused; the existing session will be resumed') from None
+            except httpx.HTTPError as exc: raise PublicationConnectionDeferred('Upload is paused; the existing session will be resumed') from exc
             self._accept_response(response,state,journal,size,query=True)
             if not state.get('video_id'):
                 with video.open('rb') as stream:
@@ -243,10 +247,10 @@ class YouTubePublisher:
                         start=state['uploaded_bytes']; stream.seek(start); chunk=stream.read(chunk_size); end=start+len(chunk)-1
                         if not chunk: raise PublicationBlocked('Video ended before its frozen byte size')
                         try: response=self.client.put(session,headers={**headers,'Content-Type':'video/mp4','Content-Length':str(len(chunk)),'Content-Range':f'bytes {start}-{end}/{size}'},content=chunk)
-                        except httpx.HTTPError:
+                        except httpx.HTTPError as exc:
                             state['state']='upload_uncertain' if end+1==size else 'upload_paused'; _atomic(journal,state)
                             if state['state']=='upload_uncertain': raise UploadUncertain('Final upload response was lost; check YouTube Studio before retry') from None
-                            raise PublicationBlocked('Upload paused; retry will resume the existing session') from None
+                            raise PublicationConnectionDeferred('Upload paused; retry will resume the existing session') from exc
                         self._accept_response(response,state,journal,size)
                         if state.get('video_id'): break
                         if state['uploaded_bytes']<=start: raise PublicationBlocked('YouTube did not advance the upload offset')
@@ -258,6 +262,7 @@ class YouTubePublisher:
         except (PublicationBlocked,httpx.HTTPError,ValueError) as exc:
             state['state']='metadata_pending';state['metadata_readback']={'verified':False,'status':'pending','checked_at':datetime.now(timezone.utc).isoformat()};_atomic(journal,state)
             if isinstance(exc,PublicationBlocked):raise
+            if isinstance(exc,httpx.HTTPError):raise PublicationConnectionDeferred('Video uploaded; connection unavailable for metadata read-back') from exc
             raise PublicationBlocked('Video uploaded; metadata read-back could not complete. Retry checks the existing video') from None
         if item.get('processingDetails',{}).get('processingStatus')=='failed':
             state['state']='processing_failed';_atomic(journal,state);raise PublicationBlocked('YouTube video processing failed')
@@ -279,7 +284,8 @@ class YouTubePublisher:
                 # server first, so a lost GET cannot create another upload.
                 state['state']='schedule_pending';_atomic(journal,state)
                 try:confirmed=self._video_readback(video_id,youtube_channel_id,headers).get('status',{})
-                except (PublicationBlocked,httpx.HTTPError,ValueError):raise PublicationBlocked('Schedule submitted; read-back is pending for the existing video') from None
+                except httpx.HTTPError as exc:raise PublicationConnectionDeferred('Schedule submitted; connection unavailable for read-back of the existing video') from exc
+                except (PublicationBlocked,ValueError):raise PublicationBlocked('Schedule submitted; read-back is pending for the existing video') from None
                 if confirmed.get('privacyStatus')!='private' or not self._same_time(confirmed.get('publishAt'),publish_at):
                     raise PublicationBlocked('YouTube did not confirm the requested publication time; inspect YouTube Studio')
                 state['state']='scheduled'

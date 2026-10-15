@@ -1,0 +1,87 @@
+{
+  "version": "source-bound-translation-v1",
+  "role": "subtitles",
+  "source_language": "en-US",
+  "target_language": "ar",
+  "mode": "provided",
+  "original_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+  "translated_text": "عند الغروب، أضاءت المنارة الشاطئ.\n\nعاد القارب إلى البيت.",
+  "segments": [
+    {
+      "source_id": "cue-000001",
+      "source_text": "At dusk, the lighthouse lit the shore.",
+      "source_sha256": "70f22f0cd3ea96af5b6dd152fde372a05b99a9e76e7320df9401cda8c1f30935",
+      "source_language": "en-US",
+      "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+      "text_sha256": "01e6494df9322556dc866d7750231c735aa9c6014489993176a404783cf79995",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    },
+    {
+      "source_id": "cue-000002",
+      "source_text": "The boat returned home.",
+      "source_sha256": "6f5b77957e89ab6faa5f52ae47a47190d92d1882a0559513ba3b1014b66dd507",
+      "source_language": "en-US",
+      "text": "عاد القارب إلى البيت.",
+      "text_sha256": "2bece2acd71c2a1fab687a387e32260c452b83d284103e3d71d2ff1f053ba925",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    }
+  ],
+  "glossary": [],
+  "semantic_fidelity_verified": false,
+  "checks": [
+    "stable source IDs and order",
+    "written numbers unchanged",
+    "explicit glossary preserved"
+  ],
+  "limits": [
+    "Structural checks and model instructions do not prove absence of all added or omitted meaning.",
+    "No translation output changes permissions or provider budgets."
+  ],
+  "effective_languages": {
+    "script_language": "ru",
+    "voice_locale": "en-US",
+    "voice_language": "en",
+    "subtitle_language": "ar",
+    "packaging_language": "de"
+  },
+  "source_cues": [
+    {
+      "start": 0.0,
+      "end": 2.5252291666666666,
+      "text": "At dusk, the lighthouse lit the shore.",
+      "block_id": "block-1",
+      "words": []
+    },
+    {
+      "start": 2.5252291666666666,
+      "end": 4.242333333333333,
+      "text": "The boat returned home.",
+      "block_id": "block-2",
+      "words": []
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 2.5252291666666666,
+      "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+      "block_id": "block-1",
+      "words": []
+    },
+    {
+      "start": 2.5252291666666666,
+      "end": 4.242333333333333,
+      "text": "عاد القارب إلى البيت.",
+      "block_id": "block-2",
+      "words": []
+    }
+  ],
+  "timing_source": "measured_source_phrase_intervals",
+  "word_alignment": "unavailable_translated_phrase_fallback",
+  "source_cue_ids": [
+    "cue-000001",
+    "cue-000002"
+  ]
+}

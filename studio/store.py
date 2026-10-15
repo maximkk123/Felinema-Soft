@@ -79,10 +79,10 @@ class Store:
         db = sqlite3.connect(self.path, timeout=30)
         try:
             version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version > 4:
+            if version > 5:
                 raise RuntimeError("База создана новой версией Felinema. Понижение версии недопустимо.")
             tables = db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
-            if tables and version < 4:
+            if tables and version < 5:
                 backup = self.directory / "backups" / f"studio-v{version}-{time.time_ns()}.sqlite3"
                 with sqlite3.connect(backup) as target:
                     db.backup(target)
@@ -109,6 +109,9 @@ class Store:
                 CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY,value TEXT NOT NULL);
                 CREATE INDEX IF NOT EXISTS jobs_project_status ON jobs(project_id,status);
                 CREATE INDEX IF NOT EXISTS events_job ON events(job_id,id);
+                CREATE TABLE IF NOT EXISTS job_config_history (
+                    job_id TEXT NOT NULL,revision INTEGER NOT NULL,config TEXT NOT NULL,created TEXT NOT NULL,
+                    snapshot TEXT,PRIMARY KEY(job_id,revision));
             """)
             # Deterministic migration of an ordinary-editor v1 database.
             for table in ("projects", "presets", "jobs"):
@@ -126,9 +129,14 @@ class Store:
                     db.execute("ALTER TABLE jobs ADD COLUMN execution_context TEXT NOT NULL DEFAULT '{}'")
                 if table == "jobs" and "next_attempt_at" not in columns:
                     db.execute("ALTER TABLE jobs ADD COLUMN next_attempt_at REAL NOT NULL DEFAULT 0")
+                if table == "jobs" and "pause_requested" not in columns:
+                    db.execute("ALTER TABLE jobs ADD COLUMN pause_requested INTEGER NOT NULL DEFAULT 0")
+                if table == "jobs" and "revision" not in columns:
+                    db.execute("ALTER TABLE jobs ADD COLUMN revision INTEGER NOT NULL DEFAULT 0")
+            db.execute("INSERT OR IGNORE INTO job_config_history(job_id,revision,config,created) SELECT id,revision,config,created FROM jobs")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS jobs_external_id ON jobs(external_id) WHERE external_id IS NOT NULL")
             db.execute("CREATE INDEX IF NOT EXISTS jobs_due ON jobs(status,next_attempt_at)")
-            db.execute("PRAGMA user_version=4")
+            db.execute("PRAGMA user_version=5")
             db.commit()
         finally:
             db.close()
@@ -273,6 +281,7 @@ class Store:
             db.execute("INSERT INTO jobs(id,project_id,mode,config,kind,plan,status,stage,created,updated,external_id,execution_context) VALUES(?,?,?,?,?,?,'queued','queued',?,?,?,?)",
                        (ident, project_id, payload["mode"], encoded(payload["config"]), payload.get("kind", "automatic"), encoded(payload["plan"]) if payload.get("plan") is not None else None, created, created, external_id, encoded(payload.get("execution_context") or {})))
             db.execute("INSERT INTO events(job_id,at,stage,message) VALUES(?,?,'queued','Задание добавлено в очередь')", (ident, created))
+            db.execute("INSERT INTO job_config_history(job_id,revision,config,created) VALUES(?,0,?,?)", (ident, encoded(payload["config"]), created))
         return self.job(ident)
 
     def jobs(self) -> list[dict]:
@@ -326,7 +335,7 @@ class Store:
     def finish_job(self, ident: str, status: str, *, result: dict | None = None, error: str | None = None):
         now = timestamp()
         with self.connection(write=True) as db:
-            db.execute("UPDATE jobs SET status=?,stage=?,progress=CASE WHEN ?='completed' THEN 1 ELSE progress END,result=COALESCE(?,result),error=?,updated=? WHERE id=?",
+            db.execute("UPDATE jobs SET status=?,stage=?,pause_requested=0,progress=CASE WHEN ?='completed' THEN 1 ELSE progress END,result=COALESCE(?,result),error=?,updated=? WHERE id=?",
                        (status, status, status, encoded(result) if result is not None else None, redact(error) if error else None, now, ident))
             db.execute("INSERT INTO events(job_id,at,stage,message) VALUES(?,?,?,?)", (ident, now, status, redact(error or ("Готово" if status == "completed" else status))))
 
@@ -340,8 +349,8 @@ class Store:
             row = db.execute("SELECT status FROM jobs WHERE id=?", (ident,)).fetchone()
             if not row:
                 raise NotFound("Задание не найдено.")
-            if row[0] in {"queued", "running"}:
-                status = "cancelled" if row[0] == "queued" else "running"
+            if row[0] in {"queued", "running", "paused"}:
+                status = "running" if row[0] == "running" else "cancelled"
                 db.execute("UPDATE jobs SET cancel=1,status=?,updated=? WHERE id=?", (status, timestamp(), ident))
         return self.job(ident)
 
@@ -356,14 +365,36 @@ class Store:
                 raise Conflict("Сначала восстановите проект из корзины.")
             if not row[1] and db.execute("SELECT p.id FROM projects p JOIN project_trash t ON t.project_id=p.id WHERE p.config=?", (row[2],)).fetchone():
                 raise Conflict("Сначала восстановите проект из корзины.")
-            db.execute("UPDATE jobs SET status='queued',stage='queued',cancel=0,error=NULL,progress=0,next_attempt_at=0,updated=? WHERE id=?", (timestamp(), ident))
+            db.execute("UPDATE jobs SET status='queued',stage='queued',cancel=0,pause_requested=0,error=NULL,progress=0,next_attempt_at=0,updated=? WHERE id=?", (timestamp(), ident))
             db.execute("INSERT INTO events(job_id,at,stage,message) VALUES(?,?,'queued','Продолжение с сохранёнными материалами')", (ident, timestamp()))
         return self.job(ident)
 
     def recover_interrupted(self):
         with self.connection(write=True) as db:
             db.execute("UPDATE jobs SET status='cancelled',stage='cancelled',error='Отмена сохранена до завершения предыдущего worker.',updated=? WHERE status='running' AND cancel=1", (timestamp(),))
+            db.execute("UPDATE jobs SET status='paused',stage='paused',error=NULL,updated=? WHERE status='running' AND cancel=0 AND pause_requested=1", (timestamp(),))
             db.execute("UPDATE jobs SET status='interrupted',stage='interrupted',error='Предыдущий worker завершился. Доступно продолжение с сохранёнными материалами.',updated=? WHERE status='running' AND cancel=0", (timestamp(),))
+
+    def is_pause_requested(self, ident: str) -> bool:
+        with self.connection() as db:
+            row = db.execute("SELECT pause_requested FROM jobs WHERE id=?", (ident,)).fetchone()
+        return bool(row and row[0])
+
+    def pause_job(self, ident: str) -> dict:
+        from .job_revisions import pause_job
+        return pause_job(self, ident)
+
+    def acknowledge_pause(self, ident: str) -> dict:
+        from .job_revisions import acknowledge_pause
+        return acknowledge_pause(self, ident)
+
+    def save_job_draft(self, ident: str, config: dict, expected_revision: int) -> dict:
+        from .job_revisions import save_job_draft
+        return save_job_draft(self, ident, config, expected_revision)
+
+    def resume_job(self, ident: str, expected_revision: int) -> dict:
+        from .job_revisions import resume_job
+        return resume_job(self, ident, expected_revision)
 
     def setting(self, name: str, default=None):
         with self.connection() as db:

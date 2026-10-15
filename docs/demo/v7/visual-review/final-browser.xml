@@ -1,0 +1,14 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="32.621274">
+<testsuite name="story-scene-editor-v7.spec.ts" timestamp="2026-10-15T20:51:54.530Z" hostname="" tests="1" failures="0" skipped="0" time="20.901" errors="0">
+<testcase name="Story scene cards edit one clip, reuse other materials and rebuild without generation" classname="story-scene-editor-v7.spec.ts" time="20.901">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-visual-review-v7.spec.ts" timestamp="2026-10-15T20:51:54.530Z" hostname="" tests="1" failures="0" skipped="0" time="10.948" errors="0">
+<testcase name="changed narration requires human source review, then keeps actual image/clip bytes and refreshes voice" classname="story-visual-review-v7.spec.ts" time="10.948">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

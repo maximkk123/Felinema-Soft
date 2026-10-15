@@ -15,6 +15,7 @@ from studio.api import create_app
 from studio.cloud import BudgetLedger
 from studio.openai_images import image_allowance_scope
 from studio.runtime import atomic_json
+from test_local_images_v7 import snapshot, connected, fixture_worker
 
 
 def hashfile(path):
@@ -66,6 +67,174 @@ def image_response(index):
     output = io.BytesIO()
     Image.new("RGB", (256, 256), (40 + index * 35, 80, 150)).save(output, "PNG")
     return httpx.Response(200, json={"data": [{"b64_json": base64.b64encode(output.getvalue()).decode()}]})
+
+
+def test_local_variants_generate_without_paid_approval_then_replay_without_runtime(project, connected, tmp_path, monkeypatch):
+    app, store, job, root, original, config = project
+    fixture_worker(tmp_path, monkeypatch)
+    updated = config.model_copy(update={"image_provider": "local", "local_image": connected, "paid_generation_approved": False})
+    with store.connection(write=True) as db:
+        db.execute("UPDATE jobs SET config=? WHERE id=?", (json.dumps(updated.model_dump(mode="json")), job["id"]))
+    with TestClient(app, headers={"X-Felinema": "1"}) as client:
+        report = client.get(endpoint(job)).json()
+        assert report["quote"]["batch_allowance_usd"] == 0 and not report["quote"]["errors"]
+        response = client.post(endpoint(job), json=payload(count=2, paid_approved=False))
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result["status"] == "ready" and len(result["variants"]) == 2
+        assert all(row["provider"] == "local_diffusers" for row in result["variants"])
+        assert result["variants"][0]["asset"]["hash"] != result["variants"][1]["asset"]["hash"]
+        monkeypatch.setattr("studio.local_images.generate_local_image", lambda *args, **kwargs: pytest.fail("Replay must not generate"))
+        assert client.post(endpoint(job), json=payload(count=2, paid_approved=False)).json() == result
+        assert BudgetLedger(tmp_path).summary(job["id"])["operation_count"] == 0
+
+
+@pytest.fixture
+def committed_local_variant_crash(project, connected, tmp_path, monkeypatch):
+    """Real fixture child commits its PNG/receipt, then batch journal is lost."""
+    import studio.story_variants as variants
+    app, store, job, root, original, config = project
+    fixture_worker(tmp_path, monkeypatch)
+    config = config.model_copy(update={"image_provider": "local", "local_image": connected, "paid_generation_approved": False})
+    with store.connection(write=True) as db:
+        db.execute("UPDATE jobs SET config=? WHERE id=?", (config.model_dump_json(), job["id"]))
+    original_digest = variants._digest
+    def crash(path):
+        if path.name == "variant-1.png":
+            raise SystemExit("Fixture hard exit after adapter receipt, before batch digest")
+        return original_digest(path)
+    monkeypatch.setattr(variants, "_digest", crash)
+    with pytest.raises(SystemExit):
+        variants.generate_variants(app.state.data_dir, store, job["id"], "gate", payload(count=1, paid_approved=False))
+    monkeypatch.setattr(variants, "_digest", original_digest)
+    path = variants._batch_root(root, "gate") / "test-batch-123/batch.json"
+    saved = json.loads(path.read_text())
+    assert saved["variants"][0]["local_image_request"]["cache_key"]
+    assert "output_sha256" not in saved["variants"][0]
+    cache = tmp_path / "cache/local-images"
+    receipts = list(cache.glob("*.json"))
+    assert len(receipts) == 1
+    config.local_image.python = "/removed/runtime"
+    config.local_image.model_dir = "/removed/weights"
+    # Also alter current generation settings to prove recovery uses the saved
+    # request, rather than a mutable job recipe or recomputation.
+    config.local_image.steps += 1
+    with store.connection(write=True) as db:
+        db.execute("UPDATE jobs SET config=? WHERE id=?", (config.model_dump_json(), job["id"]))
+    for name in ("generate_local_image", "inspect_model", "_runtime"):
+        monkeypatch.setattr("studio.local_images." + name, lambda *args, **kwargs: pytest.fail("Receipt recovery must not probe models or generate"))
+    return project, path, receipts[0]
+
+
+@pytest.mark.parametrize("missing_output", [False, True])
+def test_local_variant_recovers_committed_receipt_before_batch_hash_without_runtime(committed_local_variant_crash, missing_output):
+    from studio.story_variants import recover_variants
+    project, path, receipt = committed_local_variant_crash
+    app, store, job, root, original, config = project
+    output = path.parent / "variant-1.png"
+    expected = output.read_bytes()
+    if missing_output:
+        output.unlink()
+    result = recover_variants(app.state.data_dir, store, job["id"], "gate", "test-batch-123")
+    assert result["status"] == "ready" and result["count"] == 1
+    assert output.read_bytes() == expected
+    row = result["variants"][0]
+    assert row["provider"] == "local_diffusers" and row["asset"]["hash"] == hashlib.sha256(expected).hexdigest()
+    with store.connection() as db:
+        before = db.execute("SELECT count(*) FROM assets").fetchone()[0]
+    assert recover_variants(app.state.data_dir, store, job["id"], "gate", "test-batch-123") == result
+    with store.connection() as db:
+        assert db.execute("SELECT count(*) FROM assets").fetchone()[0] == before
+    assert BudgetLedger(app.state.data_dir).summary(job["id"])["operation_count"] == 0
+
+
+@pytest.mark.parametrize("damage", ["receipt_hash", "receipt_identity", "missing_receipt", "cache_bytes", "destination_changed", "batch_recipe"])
+def test_local_variant_recovery_rejects_damage_without_overwriting_or_generating(committed_local_variant_crash, damage):
+    from studio.story_variants import recover_variants
+    project, path, receipt = committed_local_variant_crash
+    app, store, job, root, original, config = project
+    cache_image = receipt.with_suffix(".png")
+    output = path.parent / "variant-1.png"
+    if damage in {"receipt_hash", "receipt_identity"}:
+        saved = json.loads(receipt.read_text())
+        if damage == "receipt_hash": saved["sha256"] = "0" * 64
+        else: saved["identity"]["prompt"] = "A different scene"
+        atomic_json(receipt, saved)
+    elif damage == "missing_receipt": receipt.unlink()
+    elif damage == "cache_bytes": cache_image.write_bytes(b"corrupt fixture")
+    elif damage == "destination_changed": Image.new("RGB", (256, 256), "red").save(output)
+    else:
+        saved = json.loads(path.read_text()); saved["recipe_hash"] = "0" * 64; atomic_json(path, saved)
+    preserved = output.read_bytes()
+    result = recover_variants(app.state.data_dir, store, job["id"], "gate", "test-batch-123")
+    assert result["status"] == "failed" and result["variants"][0]["error"]
+    assert "asset" not in result["variants"][0]
+    assert output.read_bytes() == preserved
+
+
+def test_local_variant_known_batch_hash_recovers_without_deleted_secondary_cache(committed_local_variant_crash):
+    from studio.story_variants import recover_variants
+    project, path, receipt = committed_local_variant_crash
+    app, store, job, root, original, config = project
+    saved = json.loads(path.read_text())
+    saved["variants"][0]["output_sha256"] = hashfile(path.parent / "variant-1.png")
+    atomic_json(path, saved)
+    receipt.with_suffix(".png").unlink()
+    receipt.unlink()
+    changed = store.job(job["id"])["config"]
+    changed["image_provider"] = "openai"
+    changed["openai_image"]["output_format"] = "jpeg"
+    with store.connection(write=True) as db:
+        db.execute("UPDATE jobs SET config=? WHERE id=?", (json.dumps(changed), job["id"]))
+    result = recover_variants(app.state.data_dir, store, job["id"], "gate", "test-batch-123")
+    assert result["status"] == "ready"
+    assert result["variants"][0]["provider"] == "local_diffusers"
+    assert result["variants"][0]["asset"]["hash"] == saved["variants"][0]["output_sha256"]
+
+
+def test_generated_faceless_variants_use_nested_frozen_story_config(project):
+    app, store, job, root, original, config = project
+    config = config.model_copy(update={"image_provider": "demo", "mode": "faceless"})
+    saved = {"mode": "faceless", "faceless": {"source_mode": "generated", "story_config": config.model_dump(mode="json")}}
+    with store.connection(write=True) as db:
+        db.execute("UPDATE jobs SET mode='faceless', config=? WHERE id=?", (json.dumps(saved), job["id"]))
+    with TestClient(app, headers={"X-Felinema": "1"}) as client:
+        report = client.get(endpoint(job)).json()
+        assert report["quote"]["provider"] == "demo" and not report["quote"]["errors"]
+        response = client.post(endpoint(job), json=payload(count=1, paid_approved=False))
+        assert response.status_code == 200 and response.json()["status"] == "ready", response.text
+        assert store.job(job["id"])["config"] == saved
+
+
+def test_paused_scene_replays_existing_variants_but_rejects_new_batch(project):
+    app, store, job, root, original, config = project
+    config = config.model_copy(update={"image_provider": "demo"})
+    with store.connection(write=True) as db:
+        db.execute("UPDATE jobs SET config=? WHERE id=?", (config.model_dump_json(), job["id"]))
+    with TestClient(app, headers={"X-Felinema": "1"}) as client:
+        result = client.post(endpoint(job), json=payload(count=1, paid_approved=False)).json()
+        assert result["status"] == "ready"
+        with store.connection(write=True) as db:
+            db.execute("UPDATE jobs SET status='paused' WHERE id=?", (job["id"],))
+        assert client.post(endpoint(job), json=payload(count=1, paid_approved=False)).json() == result
+        assert client.post(endpoint(job), json=payload(batch_id="new-paused-batch", count=1, paid_approved=False)).status_code == 409
+
+
+def test_shared_job_revision_lock_rejects_variants_and_unsettled_guard_is_readonly(project):
+    from filelock import FileLock
+    from studio.story_variants import assert_variants_settled, _batch_root
+    from studio.store import Conflict
+    app, store, job, root, original, config = project
+    with FileLock(str(root / ".story-config.lock")):
+        with TestClient(app, headers={"X-Felinema": "1"}) as client:
+            response = client.post(endpoint(job), json=payload())
+            assert response.status_code == 409 and "не отправлен" in response.text
+    path = _batch_root(root, "gate") / "uncertain-test" / "batch.json"
+    atomic_json(path, {"status": "outcome_unknown"})
+    before = path.read_bytes()
+    with pytest.raises(Conflict, match="неопределённый"):
+        assert_variants_settled(app.state.data_dir, job["id"])
+    assert path.read_bytes() == before
 
 
 def test_variants_reserve_whole_batch_then_register_real_images_and_replay_keylessly(project, monkeypatch):

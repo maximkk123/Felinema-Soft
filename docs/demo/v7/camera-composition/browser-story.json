@@ -1,0 +1,527 @@
+{
+  "scope": "Actual local API/worker/Chromium; delayed real response for race test; no cloud",
+  "job": "0326b2d262764d2fae74ba5273bfa4cb",
+  "verified": {
+    "type": "video",
+    "duration": 5.416667,
+    "width": 854,
+    "height": 480,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 139286,
+    "video_start_time": 0,
+    "video_duration": 5.416667,
+    "audio_start_time": 0,
+    "audio_duration": 5.416,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -17.667647,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0,
+      "av_end_delta_seconds": -0.000667,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "spoken_caption_words_match": true,
+    "display_subtitle_language": "en-US",
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  },
+  "cards": {
+    "job_id": "0326b2d262764d2fae74ba5273bfa4cb",
+    "job_status": "completed",
+    "status": "rendered_and_decoded",
+    "scenes": [
+      {
+        "id": "scene-001",
+        "block_id": "object",
+        "heading": "Scene 1",
+        "narration": "A bright shape remains fully visible.",
+        "start": 0,
+        "end": 2.5068958333333335,
+        "duration": 2.5068958333333335,
+        "render_start": 0,
+        "render_end": 2.5,
+        "status": "rendered",
+        "requested_motion_mode": "camera",
+        "motion_validation_status": "explicit_camera",
+        "camera": {
+          "preset": "custom",
+          "zoom_start": 1,
+          "zoom_end": 1.015,
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "center_end": [
+            0.4926108374384237,
+            0.5013888888888889
+          ],
+          "reason": "explicit camera path",
+          "easing": "smooth",
+          "hold_start": 0,
+          "hold_end": 0,
+          "api_cost_usd": 0,
+          "object_animation": false,
+          "timeline": "whole_output_scene",
+          "auto_choice": "focus"
+        },
+        "camera_analysis": {
+          "status": "motion",
+          "api_requests": 0,
+          "fit_blocked": false,
+          "is_video": false,
+          "scene_seconds": 2.5,
+          "semantic_quality_verified": false,
+          "analysis": {
+            "width": 640,
+            "height": 360,
+            "exif_orientation": 1,
+            "regions": [
+              {
+                "kind": "foreground_geometry",
+                "bbox": [
+                  0.35,
+                  0.25277777777777777,
+                  0.6203125,
+                  0.75
+                ],
+                "confidence": "supported_geometry",
+                "score_kind": "uniform_border_contrast_not_object_class",
+                "foreground_fraction": 0.09853
+              }
+            ],
+            "coverage": {
+              "face": "frontal_haar_only_not_all_faces",
+              "text": "english_ocr_only_other_scripts_unverified",
+              "object_semantics": "unavailable",
+              "geometry": "uniform_border_foreground_envelope"
+            },
+            "diagnostics": [],
+            "semantic_quality_verified": false,
+            "limitations": [
+              "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+              "English OCR does not cover all scripts or prove text meaning.",
+              "Foreground geometry is not object, chart or scene-semantic recognition."
+            ],
+            "version": "cpu-composition-v1",
+            "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+            "capabilities": {
+              "version": "cpu-composition-v1",
+              "face": {
+                "available": true,
+                "method": "opencv_haar",
+                "semantic_identity": false,
+                "version": "4.14.0",
+                "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+              },
+              "ocr": {
+                "available": true,
+                "method": "tesseract_tsv",
+                "languages": [
+                  "eng",
+                  "osd"
+                ],
+                "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+                "traineddata": {
+                  "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                  "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+                }
+              },
+              "geometry": {
+                "available": true,
+                "method": "uniform_border_foreground",
+                "semantic_object_classes": false
+              },
+              "api_requests": 0,
+              "requires_gpu": false
+            },
+            "api_requests": 0,
+            "cache_hit": true,
+            "cache_key": "532463fa25aa0f079d6c72f7367a25de3edadf6e0f4aeb1b52bbbf4a237848d0"
+          },
+          "regions": [
+            {
+              "kind": "foreground_geometry",
+              "bbox": [
+                0.35011709601873536,
+                0.25277777777777777,
+                0.6202185792349726,
+                0.75
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "uniform_border_contrast_not_object_class",
+              "foreground_fraction": 0.09853,
+              "source_bbox": [
+                0.35,
+                0.25277777777777777,
+                0.6203125,
+                0.75
+              ]
+            }
+          ],
+          "lost_by_base_fit": [],
+          "decision_key": "9aa01fc4a55c6646d468be166d9ad52aa51f3170dafcfe3b7a7632d2fc235a90",
+          "choice": "focus",
+          "path": {
+            "preset": "custom",
+            "zoom_start": 1,
+            "zoom_end": 1.015,
+            "center_start": [
+              0.5,
+              0.5
+            ],
+            "center_end": [
+              0.4926108374384237,
+              0.5013888888888889
+            ],
+            "reason": "explicit camera path",
+            "easing": "smooth",
+            "hold_start": 0,
+            "hold_end": 0,
+            "api_cost_usd": 0,
+            "object_animation": false,
+            "timeline": "whole_output_scene",
+            "auto_choice": "focus"
+          },
+          "tested_candidates": [
+            {
+              "choice": "focus",
+              "all_path_contains_protected_regions": true
+            }
+          ],
+          "protected_regions": [
+            [
+              0.35011709601873536,
+              0.25277777777777777,
+              0.6202185792349726,
+              0.75
+            ]
+          ],
+          "reason": "Локальные области внимания сохранены на всей траектории; скорость ограничена длительностью сцены. Геометрия не доказывает смысловую полноту."
+        },
+        "image": {
+          "sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+          "cache_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+          "source_provider": "asset",
+          "source_quality": "original_cached_image",
+          "width": 640,
+          "height": 360,
+          "duration": 0,
+          "provider": "user_image",
+          "ai_generated": false,
+          "url": "/api/story/jobs/0326b2d262764d2fae74ba5273bfa4cb/scenes/object/media/image/0"
+        },
+        "voice": {
+          "sha256": "9371d6f3499c87415e467726ca3a62f0a8381085b1e63322204ad51310ff04af",
+          "cache_key": "a437a8216d37d17cdf535aa26be47620806349689cf3672c8a88823ba2cb6d37",
+          "measured_seconds": 2.5068958333333335,
+          "render_seconds": 2.5068958333333335,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/0326b2d262764d2fae74ba5273bfa4cb/scenes/object/media/voice/0"
+        },
+        "clips": [],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      },
+      {
+        "id": "scene-002",
+        "block_id": "chart",
+        "heading": "Scene 2",
+        "narration": "The important label stays beside the chart.",
+        "start": 2.5068958333333335,
+        "end": 5.39275,
+        "duration": 2.885854166666667,
+        "render_start": 2.5,
+        "render_end": 5.416666666666667,
+        "status": "rendered",
+        "requested_motion_mode": "camera",
+        "motion_validation_status": "explicit_camera",
+        "camera": {
+          "preset": "static",
+          "zoom_start": 1,
+          "zoom_end": 1,
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "center_end": [
+            0.5,
+            0.5
+          ],
+          "reason": "explicit camera path",
+          "easing": "smooth",
+          "hold_start": 0,
+          "hold_end": 0,
+          "api_cost_usd": 0,
+          "object_animation": false,
+          "timeline": "whole_output_scene"
+        },
+        "camera_analysis": {
+          "status": "static",
+          "api_requests": 0,
+          "fit_blocked": false,
+          "is_video": false,
+          "scene_seconds": 2.916666666666667,
+          "semantic_quality_verified": false,
+          "analysis": {
+            "width": 640,
+            "height": 360,
+            "exif_orientation": 1,
+            "regions": [
+              {
+                "kind": "text_candidate",
+                "bbox": [
+                  0,
+                  0,
+                  0.37125,
+                  0.10944444444444444
+                ],
+                "confidence": "supported_geometry",
+                "score_kind": "ocr_word_threshold_55_not_semantic",
+                "word_count": 3
+              },
+              {
+                "kind": "foreground_geometry",
+                "bbox": [
+                  0,
+                  0,
+                  0.6203125,
+                  0.9722222222222222
+                ],
+                "confidence": "supported_geometry",
+                "score_kind": "uniform_border_contrast_not_object_class",
+                "foreground_fraction": 0.10863
+              }
+            ],
+            "coverage": {
+              "face": "frontal_haar_only_not_all_faces",
+              "text": "english_ocr_only_other_scripts_unverified",
+              "object_semantics": "unavailable",
+              "geometry": "uniform_border_foreground_envelope"
+            },
+            "diagnostics": [],
+            "semantic_quality_verified": false,
+            "limitations": [
+              "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+              "English OCR does not cover all scripts or prove text meaning.",
+              "Foreground geometry is not object, chart or scene-semantic recognition."
+            ],
+            "version": "cpu-composition-v1",
+            "source_sha256": "d37e52d970c51c96065020e117951d196808131a2e04a6ea2da1469babe2058e",
+            "capabilities": {
+              "version": "cpu-composition-v1",
+              "face": {
+                "available": true,
+                "method": "opencv_haar",
+                "semantic_identity": false,
+                "version": "4.14.0",
+                "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+              },
+              "ocr": {
+                "available": true,
+                "method": "tesseract_tsv",
+                "languages": [
+                  "eng",
+                  "osd"
+                ],
+                "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+                "traineddata": {
+                  "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                  "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+                }
+              },
+              "geometry": {
+                "available": true,
+                "method": "uniform_border_foreground",
+                "semantic_object_classes": false
+              },
+              "api_requests": 0,
+              "requires_gpu": false
+            },
+            "api_requests": 0,
+            "cache_hit": true,
+            "cache_key": "ba8934203bf9f0576f3f2e62c4529f851a482284e5fd0454f5ca53b10c7768bc"
+          },
+          "regions": [
+            {
+              "kind": "text_candidate",
+              "bbox": [
+                0.0003903200624512544,
+                0,
+                0.3713505074160812,
+                0.10944444444444444
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "ocr_word_threshold_55_not_semantic",
+              "word_count": 3,
+              "source_bbox": [
+                0,
+                0,
+                0.37125,
+                0.10944444444444444
+              ]
+            },
+            {
+              "kind": "foreground_geometry",
+              "bbox": [
+                0.0003903200624512544,
+                0,
+                0.6202185792349726,
+                0.9722222222222221
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "uniform_border_contrast_not_object_class",
+              "foreground_fraction": 0.10863,
+              "source_bbox": [
+                0,
+                0,
+                0.6203125,
+                0.9722222222222222
+              ]
+            }
+          ],
+          "lost_by_base_fit": [],
+          "decision_key": "3c9f330dba27b8a597d6fa13baef40fa9401ec0cddaee476a2f63d226c5e1710",
+          "tested_candidates": [
+            {
+              "choice": "reveal",
+              "all_path_contains_protected_regions": false
+            },
+            {
+              "choice": "pan_right",
+              "all_path_contains_protected_regions": false
+            },
+            {
+              "choice": "pan_left",
+              "all_path_contains_protected_regions": false
+            },
+            {
+              "choice": "focus",
+              "all_path_contains_protected_regions": false
+            }
+          ],
+          "protected_regions": [
+            [
+              0.0003903200624512544,
+              0,
+              0.3713505074160812,
+              0.10944444444444444
+            ],
+            [
+              0.0003903200624512544,
+              0,
+              0.6202185792349726,
+              0.9722222222222221
+            ]
+          ],
+          "reason": "Допустимое движение обрезало бы защищённые области; сохранён полный кадр."
+        },
+        "image": {
+          "sha256": "d37e52d970c51c96065020e117951d196808131a2e04a6ea2da1469babe2058e",
+          "cache_key": "5f2f57eec6c79ddfa084c6948aeadc9e14fffc2b44b6c793a8cab9a667c28f8a",
+          "source_provider": "asset",
+          "source_quality": "original_cached_image",
+          "width": 640,
+          "height": 360,
+          "duration": 0,
+          "provider": "user_image",
+          "ai_generated": false,
+          "url": "/api/story/jobs/0326b2d262764d2fae74ba5273bfa4cb/scenes/chart/media/image/0"
+        },
+        "voice": {
+          "sha256": "c16243b34636eb6f57e9f6d8d8ab8dd69259f47de9d8400f578f6c5c02d61d9b",
+          "cache_key": "aa9cc381dd60f10bb0b0ec20c0f761a1dfc71d9b335de8af7be31e353f82fe44",
+          "measured_seconds": 2.885854166666667,
+          "render_seconds": 2.885854166666667,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/0326b2d262764d2fae74ba5273bfa4cb/scenes/chart/media/voice/0"
+        },
+        "clips": [],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      }
+    ],
+    "authored_blocks": [
+      {
+        "block_id": "object",
+        "clip_asset_id": null,
+        "heading": "Scene 1",
+        "image_asset_id": "95fa5c914f53421ba4f06ed401168a2e",
+        "image_revision": 0,
+        "image_seed": 42,
+        "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+        "motion_revision": 0,
+        "motion_seed": 42,
+        "target_duration_seconds": null,
+        "text": "A bright shape remains fully visible.",
+        "visual_prompt": "cinematic animation. . A bright shape remains fully visible.",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      },
+      {
+        "block_id": "chart",
+        "clip_asset_id": null,
+        "heading": "Scene 2",
+        "image_asset_id": "726fc9c92ef645c99b2d1bde0d76ff3d",
+        "image_revision": 0,
+        "image_seed": 43,
+        "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+        "motion_revision": 0,
+        "motion_seed": 1042,
+        "target_duration_seconds": null,
+        "text": "The important label stays beside the chart.",
+        "visual_prompt": "cinematic animation. . The important label stays beside the chart.",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      }
+    ],
+    "cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "error": null,
+    "unallocated_cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
+  }
+}

@@ -1,0 +1,12 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="7.302439000000001">
+<testsuite name="camera-composition-v7.spec.ts" timestamp="2026-10-15T20:21:49.479Z" hostname="" tests="1" failures="0" skipped="0" time="4.808" errors="0">
+<testcase name="CPU camera uses actual block/result images, persists regions and ignores stale preview" classname="camera-composition-v7.spec.ts" time="4.808">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-providers-camera-v7.spec.ts" timestamp="2026-10-15T20:21:49.479Z" hostname="" tests="1" failures="0" skipped="0" time="1.768" errors="0">
+<testcase name="Gemini policy and camera trajectory persist without generation or publication" classname="story-providers-camera-v7.spec.ts" time="1.768">
+</testcase>
+</testsuite>
+</testsuites>

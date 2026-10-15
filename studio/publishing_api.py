@@ -39,6 +39,7 @@ class UploadRequest(BaseModel):
     description:str=Field(default='',max_length=5000)
     tags:list[str]=Field(default_factory=list,max_length=20)
     language:str=Field(default='ru',min_length=2,max_length=35)
+    audio_language:str|None=Field(default=None,min_length=2,max_length=35)
     privacy:Literal['private','unlisted','public']='private'
     made_for_kids:bool=Field(default=False,strict=True)
     contains_synthetic_media:bool=Field(default=True,strict=True)
@@ -57,11 +58,11 @@ class UploadRequest(BaseModel):
         if tag_cost(value)>500: raise ValueError('YouTube tags exceed the 500-character accounting limit')
         return clean_tags(value,20)
 
-    @field_validator('language')
+    @field_validator('language','audio_language')
     @classmethod
     def language_tag(cls,value):
         from .languages import normalize_locale
-        return normalize_locale(value)
+        return normalize_locale(value) if value is not None else None
 
 
 class PublishingService:
@@ -203,7 +204,22 @@ class PublishingService:
             scenes.append({'start':start,'end':end,'narration':text or '', 'heading':label or 'Сцена'})
         config=job.get('config',{}); publishing=config.get('publishing',{})
         metadata=prepare_metadata(scene_timings=scenes,duration=measured['duration'],kind='short' if measured['height']>measured['width'] and measured['duration']<=180 else 'long',title=publishing.get('title') or config.get('title') or config.get('name','Felinema'),description=publishing.get('description',''),tags=publishing.get('tags',[]),language=config.get('language','ru'))
-        metadata.update({'job_id':job_id,'output_index':index,'paid_api_calls':0,'method':'local measured timeline','duration':measured['duration']})
+        method='local measured timeline'
+        story_config=config if job.get('mode')=='story' else config.get('faceless',{}).get('story_config') if job.get('mode')=='faceless' else None
+        if story_config is not None:
+            from .language_profiles import resolve_languages
+            languages=resolve_languages(story_config.get('language_profile'),story_config.get('language','ru'))
+            metadata.update(language=languages['packaging_language'],audio_language=languages['voice_locale'])
+            saved_path=path.parent/'metadata.json'
+            if saved_path.is_file() and saved_path.stat().st_size<=128*1024:
+                saved=json.loads(saved_path.read_text(encoding='utf-8'))
+                if isinstance(saved,dict):
+                    reviewed=UploadRequest(account_id='metadata',job_id=job_id,title=saved.get('title') or metadata['title'],
+                        description=saved.get('description',metadata['description']),tags=saved.get('tags',metadata['tags']),
+                        language=saved.get('language',metadata['language']),audio_language=saved.get('audio_language',metadata['audio_language']))
+                    metadata.update({field:getattr(reviewed,field) for field in ('title','description','tags','language','audio_language')})
+                    method='saved production metadata with measured duration'
+        metadata.update({'job_id':job_id,'output_index':index,'paid_api_calls':0,'method':method,'duration':measured['duration']})
         return metadata
 
     def uploads(self):
@@ -277,6 +293,7 @@ class PublishingService:
                 # Verify again immediately before the first byte may leave this machine.
                 measured=verify_video(path)
                 metadata={'title':request.title,'description':request.description,'tags':request.tags,'language':request.language}
+                if request.audio_language:metadata['audio_language']=request.audio_language
                 journal=self.root/'uploads'/ident/'upload_state.json'
                 previous=json.loads(journal.read_text(encoding='utf-8')) if journal.is_file() else {}
                 if previous.get('video_id'):

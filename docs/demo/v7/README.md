@@ -20,8 +20,15 @@
 | Точечная озвучка | [Версии TTS](TTS_REVISION_RU.md) | Реальные WAV с HTTP fixtures, повтор не создаёт вторую операцию |
 | Veo | [Контракт и ограничения](VEO_API_RU.md) | Официальные SDK-схемы и transport tests; live generation отсутствует |
 | YouTube | [Read-back и восстановление](YOUTUBE_READBACK_RU.md) | Локальные контрактные проверки; настоящий OAuth/публикация не выполнялись |
+| Языки каждого этапа | [RU → EN → AR → DE](content-languages/README.md) | Реальный MP4 с заданными переводами; автоматический перевод через API проверен контрактно |
+| Анализ композиции камеры | [Композиция](camera-composition/README.md) | CPU-анализ, защищённые области и фактические клипы; неизвестные объекты не выдаются за распознанные |
+| P1–P8 | [Расчёт и стадии](pipelines/report.json), [интерфейс и реальные выпуски](pipelines-ui/README.md) | P7/P8 локальный worker/render; внешний I2V-ответ синтетический, качество AI не подтверждено |
+| Исследование тем | [Инструкция](../../NICHE_RESEARCH_RU.md), [Python](niche-discovery-tests.xml), [браузер](niche-discovery-browser.xml) | Настоящий API приложения, границы квоты и гонки; внешний YouTube использует HTTP fixtures |
+| Локальные изображения | [Runtime и ограничения](../../LOCAL_IMAGES_RU.md), [отчёт](../../verification/local-images-v7.json) | Реальный CPU-инференс на случайных весах; качество обученной модели и CUDA не проверены |
+| Музыка и авторские комментарии | [Результат](../../validation/v7/story/audio-browser/report.json) | Реальные речь, музыка и пересборка из кэша; контроль полного текста и выбранных материалов |
 
 Дополнительные инструкции: [Gemini](../../GEMINI_RU.md),
+[повторить проверки](../../VALIDATION_V7_RU.md),
 [профили каналов](../../CHANNEL_PROFILES_V7_RU.md),
 [исследование ниш](../../NICHE_RESEARCH_RU.md),
 [After Effects](../../AFTER_EFFECTS_RU.md), [установка](../../INSTALL_RU.md).

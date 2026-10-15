@@ -1,0 +1,129 @@
+{
+  "checks": [
+    {
+      "profile": "P7",
+      "saved_snapshot": {
+        "candidate_ids": [
+          "P7"
+        ],
+        "checked_at": "2026-10-15T20:40:27.477298+00:00",
+        "policy_sha256": "a0e975315efb25d733e75726dc4623692e8aca24c200229bbc59fdc1c498fe53",
+        "selected_id": "P7",
+        "selection_mode": "manual",
+        "settings_sha256": "1287d422dc44484754ba4b3cecb72a4f27659c9e2332d168aea9b140e9f573c9",
+        "version": 1
+      },
+      "animated_block_ids": [],
+      "synthetic_queue_submits": 0,
+      "real_external_requests": 0,
+      "video": "/workspace/Felinema-Soft/docs/demo/v7/pipelines/P7/video.mp4",
+      "decoded": true,
+      "duration": 2.833333,
+      "has_audio": true,
+      "native_output": [
+        854,
+        480
+      ],
+      "provider_response": "no I2V calls",
+      "live_ai_quality_verified": false,
+      "synthetic_http_calls": []
+    },
+    {
+      "profile": "P8",
+      "saved_snapshot": {
+        "candidate_ids": [
+          "P8"
+        ],
+        "checked_at": "2026-10-15T20:40:30.034573+00:00",
+        "policy_sha256": "391ed9d2ebe659c33fb5700acf3e4bb67aa4bc13ac410c8b0df0723650cf7048",
+        "selected_id": "P8",
+        "selection_mode": "manual",
+        "settings_sha256": "d7b2e6b85606804c503d091f9d7f5f85d9801587fa63b2a585bcb977b4077490",
+        "version": 1
+      },
+      "animated_block_ids": [
+        "lighthouse"
+      ],
+      "synthetic_queue_submits": 1,
+      "real_external_requests": 0,
+      "video": "/workspace/Felinema-Soft/docs/demo/v7/pipelines/P8/video.mp4",
+      "decoded": true,
+      "duration": 2.833333,
+      "has_audio": true,
+      "native_output": [
+        854,
+        480
+      ],
+      "provider_response": "synthetic contract video",
+      "live_ai_quality_verified": false,
+      "synthetic_http_calls": [
+        {
+          "method": "POST",
+          "host": "rest.fal.ai",
+          "path": "/storage/upload/initiate",
+          "body": {
+            "content_type": "image/png",
+            "file_name": "0533e4b0f028805122ed630179d1395ab41fe354f78332b15604315b4a293906.png"
+          }
+        },
+        {
+          "method": "PUT",
+          "host": "fal.media",
+          "path": "/upload.png"
+        },
+        {
+          "method": "POST",
+          "host": "queue.fal.run",
+          "path": "/fal-ai/longcat-video/distilled/image-to-video/480p",
+          "body": {
+            "prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+            "num_frames": 45,
+            "fps": 15,
+            "num_inference_steps": 12,
+            "enable_prompt_expansion": false,
+            "enable_safety_checker": true,
+            "video_output_type": "X264 (.mp4)",
+            "video_quality": "high",
+            "video_write_mode": "balanced",
+            "sync_mode": false,
+            "seed": 1042,
+            "image_url": "https://fal.media/input.png"
+          }
+        },
+        {
+          "method": "GET",
+          "host": "queue.fal.run",
+          "path": "/fal-ai/longcat-video/requests/synthetic-fixture-request/status"
+        },
+        {
+          "method": "GET",
+          "host": "queue.fal.run",
+          "path": "/fal-ai/longcat-video/requests/synthetic-fixture-request"
+        },
+        {
+          "method": "GET",
+          "host": "fal.media",
+          "path": "/synthetic-output.mp4"
+        }
+      ]
+    }
+  ],
+  "scope": "API preview/apply → persisted config → actual render/decode; P8 HTTP contract fixture only",
+  "paid_live_calls": 0,
+  "actual_account_access_verified": false,
+  "ledger": {
+    "currency": "USD",
+    "month": "2026-10",
+    "monthly_limit_usd": 20.0,
+    "channel_id": null,
+    "committed_estimates_usd": 0.0345,
+    "reserved_estimate_usd": 0.0,
+    "confirmed_spend_usd": 0.0,
+    "total_accounted_usd": 0.0345,
+    "billing_reconciled": false,
+    "operation_count": 1,
+    "batch_hold_count": 0,
+    "batch_reserved_usd": 0.0,
+    "unknown_operations": []
+  }
+}

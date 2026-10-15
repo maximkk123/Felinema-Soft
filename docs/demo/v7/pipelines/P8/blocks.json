@@ -1,0 +1,433 @@
+{
+  "status": "rendered_and_decoded",
+  "semantic_visual_review": false,
+  "scenes": [
+    {
+      "id": "scene-001",
+      "block_id": "cat",
+      "text_version": "cd8c02ce1d1dc100ced7bb47ab1e009e9546efb92eba438c3cbf0b7e679c5a28",
+      "source_start": null,
+      "source_end": null,
+      "narration": "Кот вернулся домой.",
+      "heading": "Сцена 1",
+      "target_duration_seconds": null,
+      "image_revision": 0,
+      "motion_revision": 0,
+      "voice_revision": 0,
+      "voice_revision_scope": null,
+      "image_asset_id": null,
+      "clip_asset_id": null,
+      "image_seed": 42,
+      "motion_seed": 42,
+      "visual_prompt": "cinematic animation. . Кот вернулся домой.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "source_narration": "Кот вернулся домой.",
+      "speech_segments": [
+        {
+          "id": "cat",
+          "block_id": "cat",
+          "kind": "narration",
+          "text": "Кот вернулся домой.",
+          "source_text": "Кот вернулся домой.",
+          "source_sha256": "fe5c0628035987c749338bd047d3a148cec3bc71487832682bd69782f6fda211",
+          "start": 0.0,
+          "end": 1.3550625,
+          "voice": {
+            "source": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/voice/651df5d55727eb957ed5e889feacadec91571a6b00a944661ca12ed8cc934c4a/voice.wav",
+            "sha256": "aea1b6e8e7868a7a6d55720332b9635ae1d226f479d051df14a809162f082fa3",
+            "cache_key": "651df5d55727eb957ed5e889feacadec91571a6b00a944661ca12ed8cc934c4a",
+            "measured_seconds": 1.3550625
+          }
+        }
+      ],
+      "start": 0.0,
+      "end": 1.3550625,
+      "duration": 1.3550625,
+      "voice": {
+        "cache_key": "651df5d55727eb957ed5e889feacadec91571a6b00a944661ca12ed8cc934c4a",
+        "source": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/voice/651df5d55727eb957ed5e889feacadec91571a6b00a944661ca12ed8cc934c4a/voice.wav",
+        "sha256": "aea1b6e8e7868a7a6d55720332b9635ae1d226f479d051df14a809162f082fa3",
+        "measured_seconds": 1.3550625,
+        "render_seconds": 1.3550625,
+        "tempo_ratio": 1,
+        "padding_seconds": 0,
+        "request_revision": null
+      },
+      "image_generation_seed": 42,
+      "motion_generation_seed": 42,
+      "visual_references": [],
+      "image": {
+        "path": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/image/9cce9d1e2403dd1b9f81f640ede21d15e10fead7ef05f2311f7196e746155b48/image.png",
+        "sha256": "c919627435b780f2c6590af0eb069fe784be1735121f27c01a6ed1f2ec009584",
+        "type": "image",
+        "width": 848,
+        "height": 480,
+        "duration": 0,
+        "has_audio": false,
+        "format": "PNG",
+        "cache_key": "9cce9d1e2403dd1b9f81f640ede21d15e10fead7ef05f2311f7196e746155b48",
+        "source_provider": "demo",
+        "actual_provider": null,
+        "source_quality": "original_cached_image",
+        "reference_conditioning_applied": false
+      },
+      "requested_motion_mode": "camera",
+      "motion_validation_status": "explicit_camera",
+      "clips": [],
+      "camera_analysis": {
+        "status": "static",
+        "api_requests": 0,
+        "fit_blocked": false,
+        "is_video": false,
+        "scene_seconds": 1.375,
+        "semantic_quality_verified": false,
+        "analysis": {
+          "width": 848,
+          "height": 480,
+          "exif_orientation": 1,
+          "regions": [],
+          "coverage": {
+            "face": "frontal_haar_only_not_all_faces",
+            "text": "english_ocr_only_other_scripts_unverified",
+            "object_semantics": "unavailable",
+            "geometry": "unknown_complex_background"
+          },
+          "diagnostics": [],
+          "semantic_quality_verified": false,
+          "limitations": [
+            "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+            "English OCR does not cover all scripts or prove text meaning.",
+            "Foreground geometry is not object, chart or scene-semantic recognition."
+          ],
+          "version": "cpu-composition-v1",
+          "source_sha256": "c919627435b780f2c6590af0eb069fe784be1735121f27c01a6ed1f2ec009584",
+          "capabilities": {
+            "version": "cpu-composition-v1",
+            "face": {
+              "available": true,
+              "method": "opencv_haar",
+              "semantic_identity": false,
+              "version": "4.14.0",
+              "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+            },
+            "ocr": {
+              "available": true,
+              "method": "tesseract_tsv",
+              "languages": [
+                "eng",
+                "osd"
+              ],
+              "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+              "traineddata": {
+                "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+              }
+            },
+            "geometry": {
+              "available": true,
+              "method": "uniform_border_foreground",
+              "semantic_object_classes": false
+            },
+            "api_requests": 0,
+            "requires_gpu": false
+          },
+          "api_requests": 0,
+          "cache_hit": true,
+          "cache_key": "2798a97503460f52bce96061bd6dbc9a0e942845850f1a3784fbc3c32f44a270"
+        },
+        "regions": [],
+        "lost_by_base_fit": [],
+        "decision_key": "e96b2f49e46a3b1407fca187840525b4fc00b021e1fac8da8d331ce38752ac67",
+        "reason": "Недостаточно надёжных данных об областях внимания; сохранена полная композиция."
+      },
+      "camera": {
+        "preset": "static",
+        "zoom_start": 1.0,
+        "zoom_end": 1.0,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "reason": "explicit camera path",
+        "easing": "smooth",
+        "hold_start": 0.0,
+        "hold_end": 0.0,
+        "api_cost_usd": 0,
+        "object_animation": false,
+        "timeline": "whole_output_scene"
+      },
+      "render_start": 0.0,
+      "render_end": 1.375,
+      "image_cache_key": "9cce9d1e2403dd1b9f81f640ede21d15e10fead7ef05f2311f7196e746155b48",
+      "rendered_segment": "/tmp/felinema-pipeline-proof-dd3j5mc2/jobs/efe13e552b66432cb4d6423fba04a638/scene-001.mp4",
+      "subtitle_file": "scene-001.ass",
+      "status": "rendered"
+    },
+    {
+      "id": "scene-002",
+      "block_id": "lighthouse",
+      "text_version": "2e509e73a6312b233a76c2e9e290acba4abef4a490902a3c23b16124a4f970a4",
+      "source_start": null,
+      "source_end": null,
+      "narration": "У моря зажёгся маяк.",
+      "heading": "Сцена 2",
+      "target_duration_seconds": null,
+      "image_revision": 0,
+      "motion_revision": 0,
+      "voice_revision": 0,
+      "voice_revision_scope": null,
+      "image_asset_id": null,
+      "clip_asset_id": null,
+      "image_seed": 43,
+      "motion_seed": 1042,
+      "visual_prompt": "cinematic animation. . У моря зажёгся маяк.",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "source_narration": "У моря зажёгся маяк.",
+      "speech_segments": [
+        {
+          "id": "lighthouse",
+          "block_id": "lighthouse",
+          "kind": "narration",
+          "text": "У моря зажёгся маяк.",
+          "source_text": "У моря зажёгся маяк.",
+          "source_sha256": "ee4fabae9534f0771d77f868a32e0f0ad0007354e3a294bd3c00f1c5c821a4a4",
+          "start": 1.3550625,
+          "end": 2.7961666666666667,
+          "voice": {
+            "source": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/voice/efd60caafe5898d25c133523dc1b50f692859f223b8d435d84f029784dbf5a16/voice.wav",
+            "sha256": "ed871aac7b84e066146356427c410949b82aecc0149bfaf3e920df41e71abc83",
+            "cache_key": "efd60caafe5898d25c133523dc1b50f692859f223b8d435d84f029784dbf5a16",
+            "measured_seconds": 1.4411041666666666
+          }
+        }
+      ],
+      "start": 1.3550625,
+      "end": 2.7961666666666667,
+      "duration": 1.4411041666666666,
+      "voice": {
+        "cache_key": "efd60caafe5898d25c133523dc1b50f692859f223b8d435d84f029784dbf5a16",
+        "source": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/voice/efd60caafe5898d25c133523dc1b50f692859f223b8d435d84f029784dbf5a16/voice.wav",
+        "sha256": "ed871aac7b84e066146356427c410949b82aecc0149bfaf3e920df41e71abc83",
+        "measured_seconds": 1.4411041666666666,
+        "render_seconds": 1.4411041666666666,
+        "tempo_ratio": 1,
+        "padding_seconds": 0,
+        "request_revision": null
+      },
+      "image_generation_seed": 43,
+      "motion_generation_seed": 1042,
+      "visual_references": [],
+      "image": {
+        "path": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/image/572d16527c9d3105b29000332ef4adfd96a7f2cad786688002ecf9ce6947d503/image.png",
+        "sha256": "0533e4b0f028805122ed630179d1395ab41fe354f78332b15604315b4a293906",
+        "type": "image",
+        "width": 848,
+        "height": 480,
+        "duration": 0,
+        "has_audio": false,
+        "format": "PNG",
+        "cache_key": "572d16527c9d3105b29000332ef4adfd96a7f2cad786688002ecf9ce6947d503",
+        "source_provider": "demo",
+        "actual_provider": null,
+        "source_quality": "original_cached_image",
+        "reference_conditioning_applied": false
+      },
+      "requested_motion_mode": "fal",
+      "motion_validation_status": "local_motion_observed",
+      "clips": [
+        {
+          "path": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/motion/357edc5f1904c7b9ecd2c0b7208cb8b65491b46f38641b2bcaa7a302594aa50e/motion.mp4",
+          "sha256": "4ab8612da2f2008d4b94dfd9c8cc057feeeff51b645c966cb901bd4426f98a82",
+          "metadata": {
+            "type": "video",
+            "duration": 3.0,
+            "width": 848,
+            "height": 480,
+            "has_audio": false,
+            "video_codec": "h264",
+            "audio_codec": null,
+            "fps": "24/1",
+            "color_transfer": null,
+            "color_primaries": null,
+            "color_space": null,
+            "sample_rate": 0,
+            "bytes": 1114742,
+            "video_start_time": 0.0,
+            "video_duration": 3.0,
+            "audio_start_time": null,
+            "audio_duration": null,
+            "decoded": true,
+            "verified": true,
+            "signal_checks": {
+              "black_intervals": [],
+              "audio_rms_db": null,
+              "audio_silent": false,
+              "av_start_delta_seconds": null,
+              "av_end_delta_seconds": null,
+              "warnings": [],
+              "semantic_lip_sync_verified": false
+            }
+          },
+          "actual_provider": {
+            "path": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/motion/357edc5f1904c7b9ecd2c0b7208cb8b65491b46f38641b2bcaa7a302594aa50e/motion.mp4",
+            "operation_id": "e229cfd264e842d1be784d7bf9b7ed5f",
+            "model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+            "provider": "fal",
+            "cache_key": "cd550d773abc917f77e0227decdd1d7d11591a39dc7a12a65ab747cdf4f2c3e3",
+            "source_url": "https://fal.media/synthetic-output.mp4",
+            "type": "video",
+            "duration": 3.0,
+            "width": 848,
+            "height": 480,
+            "has_audio": false,
+            "video_codec": "h264",
+            "audio_codec": null,
+            "fps": "24/1",
+            "color_transfer": null,
+            "color_primaries": null,
+            "color_space": null,
+            "sample_rate": 0,
+            "bytes": 1114742,
+            "video_start_time": 0.0,
+            "video_duration": 3.0,
+            "audio_start_time": null,
+            "audio_duration": null,
+            "decoded": true,
+            "verified": true,
+            "signal_checks": {
+              "black_intervals": [],
+              "audio_rms_db": null,
+              "audio_silent": false,
+              "av_start_delta_seconds": null,
+              "av_end_delta_seconds": null,
+              "warnings": [],
+              "semantic_lip_sync_verified": false
+            },
+            "cached": false,
+            "native_resolution": "480p"
+          },
+          "requested_motion_mode": "fal",
+          "motion_check": {
+            "status": "local_motion_observed",
+            "reason": "Независимое движение обнаружено после компенсации камеры.",
+            "method": "sparse_forward_backward_flow_affine_residual_v1",
+            "sampled_frames": 13,
+            "pairs": [
+              {
+                "tracked_points": 155,
+                "local_points": 100,
+                "local_fraction": 0.64516,
+                "residual_p90_px": 27.2991,
+                "median_global_motion_px": 27.207
+              },
+              {
+                "tracked_points": 188,
+                "local_points": 49,
+                "local_fraction": 0.26064,
+                "residual_p90_px": 32.7579,
+                "median_global_motion_px": 0.0717
+              },
+              {
+                "tracked_points": 171,
+                "local_points": 17,
+                "local_fraction": 0.09942,
+                "residual_p90_px": 1.1844,
+                "median_global_motion_px": 0.0169
+              },
+              {
+                "tracked_points": 159,
+                "local_points": 21,
+                "local_fraction": 0.13208,
+                "residual_p90_px": 31.5855,
+                "median_global_motion_px": 0.0417
+              },
+              {
+                "tracked_points": 195,
+                "local_points": 34,
+                "local_fraction": 0.17436,
+                "residual_p90_px": 31.6024,
+                "median_global_motion_px": 0.0375
+              },
+              {
+                "tracked_points": 164,
+                "local_points": 25,
+                "local_fraction": 0.15244,
+                "residual_p90_px": 23.0152,
+                "median_global_motion_px": 0.0295
+              },
+              {
+                "tracked_points": 156,
+                "local_points": 24,
+                "local_fraction": 0.15385,
+                "residual_p90_px": 16.9886,
+                "median_global_motion_px": 0.0124
+              },
+              {
+                "tracked_points": 169,
+                "local_points": 2,
+                "local_fraction": 0.01183,
+                "residual_p90_px": 0.3599,
+                "median_global_motion_px": 0.043
+              },
+              {
+                "tracked_points": 166,
+                "local_points": 24,
+                "local_fraction": 0.14458,
+                "residual_p90_px": 31.4751,
+                "median_global_motion_px": 0.0464
+              },
+              {
+                "tracked_points": 166,
+                "local_points": 22,
+                "local_fraction": 0.13253,
+                "residual_p90_px": 12.5996,
+                "median_global_motion_px": 0.0349
+              },
+              {
+                "tracked_points": 182,
+                "local_points": 37,
+                "local_fraction": 0.2033,
+                "residual_p90_px": 32.8071,
+                "median_global_motion_px": 0.0485
+              },
+              {
+                "tracked_points": 216,
+                "local_points": 53,
+                "local_fraction": 0.24537,
+                "residual_p90_px": 32.7433,
+                "median_global_motion_px": 0.0587
+              }
+            ],
+            "qualifying_pairs": 11,
+            "visual_reviewed": false,
+            "semantic_motion_verified": false
+          },
+          "cache_key": "357edc5f1904c7b9ecd2c0b7208cb8b65491b46f38641b2bcaa7a302594aa50e",
+          "cached": false,
+          "cycle_path": "/tmp/felinema-pipeline-proof-dd3j5mc2/cache/story/motion/357edc5f1904c7b9ecd2c0b7208cb8b65491b46f38641b2bcaa7a302594aa50e/motion_cycle.mp4",
+          "cycle_sha256": "26e06e832249771d46bcf48c925814156da82fdb495d3008ffbc0194d8bb7d30",
+          "measured_cycle_seconds": 2.75,
+          "repeats": 1
+        }
+      ],
+      "render_start": 1.375,
+      "render_end": 2.8333333333333335,
+      "image_cache_key": "572d16527c9d3105b29000332ef4adfd96a7f2cad786688002ecf9ce6947d503",
+      "rendered_segment": "/tmp/felinema-pipeline-proof-dd3j5mc2/jobs/efe13e552b66432cb4d6423fba04a638/scene-002.mp4",
+      "subtitle_file": "scene-002.ass",
+      "status": "rendered"
+    }
+  ],
+  "output": {
+    "width": 854,
+    "height": 480,
+    "fps": 24,
+    "codec": "h264",
+    "fit": "pad"
+  },
+  "duration": 2.8333333333333335
+}

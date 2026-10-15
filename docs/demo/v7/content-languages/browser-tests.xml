@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="18.002331">
+<testsuite name="content-languages-v7.spec.ts" timestamp="2026-10-15T20:31:28.587Z" hostname="" tests="2" failures="0" skipped="0" time="11.418" errors="0">
+<testcase name="four independent Story languages preserve the original through real playback and reload" classname="content-languages-v7.spec.ts" time="9.769">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel default language profile persists without rewriting source language or episode overrides" classname="content-languages-v7.spec.ts" time="1.649">
+</testcase>
+</testsuite>
+<testsuite name="language-preferences-v7.spec.ts" timestamp="2026-10-15T20:31:28.587Z" hostname="" tests="4" failures="0" skipped="0" time="5.653" errors="0">
+<testcase name="selecting a voice locale prefers its installed matching voice and preserves script language" classname="language-preferences-v7.spec.ts" time="1.007">
+</testcase>
+<testcase name="favorite and recent languages persist without launching generation" classname="language-preferences-v7.spec.ts" time="2.529">
+</testcase>
+<testcase name="a delayed language lookup cannot overwrite the latest choice" classname="language-preferences-v7.spec.ts" time="1.024">
+</testcase>
+<testcase name="a previous-language voice sample stays hidden after switching" classname="language-preferences-v7.spec.ts" time="1.093">
+</testcase>
+</testsuite>
+</testsuites>

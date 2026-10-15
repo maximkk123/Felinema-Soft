@@ -8773,21 +8773,31 @@
       3652
     ],
     "requirement": "Готовые сцены и озвучку используй повторно при возобновлении.",
-    "status": "implemented_unverified",
+    "status": "partial",
     "implementation_paths": [
       "studio/cloud.py",
       "studio/budget.py",
-      "autotube/story_budget.py"
+      "autotube/story_budget.py",
+      "studio/local_images.py",
+      "studio/story_variants.py",
+      "tests/test_story_variants_v7.py",
+      "docs/LOCAL_IMAGES_RU.md"
     ],
     "validation": "Run atomic reservation/concurrency/recovery regressions and verify real estimate/usage/budget snapshots across monthly scenarios without paid generation.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "fresh_local_receipt_crash_recovery_tests",
+        "path": "docs/requirements/evidence/b1-local-variant-recovery.xml",
+        "description": "60 passed across variants/local-images/local-compute: real fixture child PNG commit followed by SystemExit before batch SHA, recover with removed runtime/weights, missing destination restore, idempotent asset registration, exact recipe/receipt/hash validation, damaged destination preservation and known-batch-hash recovery after secondary cache deletion. No paid calls; fixture images are not trained neural quality evidence."
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Run atomic reservation/concurrency/recovery regressions and verify real estimate/usage/budget snapshots across monthly scenarios without paid generation.",
-    "blockers": []
+    "missing_work": "Complete interruption/restart scenarios across every selected live provider and long-form media. Legacy local batches without a persisted request identity or trusted output hash cannot safely reconstruct missing receipt identity and remain explicitly blocked rather than regenerated.",
+    "blockers": [],
+    "current_state": "Durable scene/voice/provider caches preserve known outputs. Local image batches now persist exact request identity/cache key before inference and recover committed PNG+SHA receipts after a crash before the batch hash, with no generator/runtime probe. Recovery is idempotent, respects frozen provider/recipe and preserves changed destination bytes."
   },
   {
     "id": "B-S09-L3654",
@@ -10694,21 +10704,34 @@
       3776
     ],
     "requirement": "Учитывай VRAM/RAM/диск, очередь, API rate limits, YouTube quota и денежные ограничения.",
-    "status": "implemented_unverified",
+    "status": "partial",
     "implementation_paths": [
       "autotube/config.py",
       "autotube/service.py",
-      "frontend/src/ChannelWorkspace.tsx"
+      "frontend/src/ChannelWorkspace.tsx",
+      "studio/local_compute.py",
+      "studio/runtime.py",
+      "studio/local_images.py",
+      "autotube/local_animation.py",
+      "studio/cloud.py",
+      "tests/test_local_compute_v7.py",
+      "docs/LOCAL_COMPUTE_RU.md"
     ],
     "validation": "Persist/reload/migrate 100 isolated profiles; test 12/25/100 eligibility and bounded concurrent jobs, account bindings and tokens.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "fresh_physical_process_and_adapter_tests",
+        "path": "docs/requirements/evidence/b1-local-compute-inference.xml",
+        "description": "12 passed: 11 shared-slot concurrency/cancel/pause/process-crash tests plus real offline CPU Diffusers inference using locally created random untrained SD1.x tensors. No paid requests or pretrained-weight download; no artistic-quality claim."
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Persist/reload/migrate 100 isolated profiles; test 12/25/100 eligibility and bounded concurrent jobs, account bindings and tokens.",
-    "blockers": []
+    "missing_work": "Measure actual trained-model RAM/VRAM/disk needs and verify target platforms. Windows child lock inheritance after parent crash is not implemented; an external local LLM server may continue computing after HTTP cancellation. This result does not establish external YouTube/account quota readiness. Whisper ASR paths studio/analysis.py and studio/local_models.py are not integrated into shared slots yet.",
+    "blockers": [],
+    "current_state": "Shared per-data-directory OS-lock inference admission now covers local SD images/manual variants, LTX and loopback LLM requests. It reads the existing independent concurrency setting; cancelled/paused waiters leave before inference, reduced limits drain all active slots, and POSIX children retain the slot after parent SIGKILL."
   },
   {
     "id": "B-S11-L3773-3",
@@ -12939,21 +12962,34 @@
       3932
     ],
     "requirement": "Очередь использует сохранённое состояние, блокировки/leases, heartbeat, ограниченное число повторов, backoff и справедливое распределение каналов.",
-    "status": "implemented_unverified",
+    "status": "partial",
     "implementation_paths": [
       "autotube/service.py",
       "autotube/publisher.py",
-      "autotube/scheduling.py"
+      "autotube/scheduling.py",
+      "studio/local_compute.py",
+      "studio/runtime.py",
+      "studio/local_images.py",
+      "autotube/local_animation.py",
+      "studio/cloud.py",
+      "tests/test_local_compute_v7.py",
+      "docs/LOCAL_COMPUTE_RU.md"
     ],
     "validation": "Run end-to-end production/recovery/metadata/queue tests, then authorized real YouTube test upload separately; inspect lease, slot and token isolation.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "fresh_physical_process_and_adapter_tests",
+        "path": "docs/requirements/evidence/b1-local-compute-inference.xml",
+        "description": "12 passed: 11 shared-slot concurrency/cancel/pause/process-crash tests plus real offline CPU Diffusers inference using locally created random untrained SD1.x tensors. No paid requests or pretrained-weight download; no artistic-quality claim."
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Run end-to-end production/recovery/metadata/queue tests, then authorized real YouTube test upload separately; inspect lease, slot and token isolation.",
-    "blockers": []
+    "missing_work": "Complete end-to-end queue, channel fairness, all provider unknown-outcome and authorized publication recovery scenarios. The new slot controls inference admission, not a full stage DAG scheduler or independently running external model servers.",
+    "blockers": [],
+    "current_state": "Durable AutoTube queue and existing worker concurrency remain; shared local-inference admission adds OS-lock ownership, FIFO waiters, cancellation/pause, stale-waiter cleanup and crash recovery across API/worker processes. A live POSIX inference child retains its slot after parent SIGKILL."
   },
   {
     "id": "B-S14-L3929-2",
@@ -17908,21 +17944,34 @@
       4175
     ],
     "requirement": "T31. Число активных каналов и число параллельных задач настраиваются отдельно.",
-    "status": "implemented_unverified",
+    "status": "partial",
     "implementation_paths": [
       "autotube/config.py",
       "autotube/service.py",
-      "frontend/src/ChannelWorkspace.tsx"
+      "frontend/src/ChannelWorkspace.tsx",
+      "studio/local_compute.py",
+      "studio/runtime.py",
+      "studio/local_images.py",
+      "autotube/local_animation.py",
+      "studio/cloud.py",
+      "tests/test_local_compute_v7.py",
+      "docs/LOCAL_COMPUTE_RU.md"
     ],
     "validation": "Persist/reload/migrate 100 isolated profiles; test 12/25/100 eligibility and bounded concurrent jobs, account bindings and tokens.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "fresh_physical_process_and_adapter_tests",
+        "path": "docs/requirements/evidence/b1-local-compute-inference.xml",
+        "description": "12 passed: 11 shared-slot concurrency/cancel/pause/process-crash tests plus real offline CPU Diffusers inference using locally created random untrained SD1.x tensors. No paid requests or pretrained-weight download; no artistic-quality claim."
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Persist/reload/migrate 100 isolated profiles; test 12/25/100 eligibility and bounded concurrent jobs, account bindings and tokens.",
-    "blockers": []
+    "missing_work": "Verify full multi-channel UI/configuration migration and sustained mixed production workloads on target hardware; existing worker/AutoTube admission can impose additional conservative limits.",
+    "blockers": [],
+    "current_state": "Channel count, render_concurrency and local_model_concurrency remain independent settings. The saved local-model maximum now governs shared SD/LTX/LLM stage admission across worker/API processes; actual process tests cover limit2 and lowering it to1 while two slots remain active."
   },
   {
     "id": "B-T032",
@@ -18456,18 +18505,27 @@
     "implementation_paths": [
       "autotube/story.py",
       "autotube/workflows.py",
-      "autotube/models.py"
+      "autotube/models.py",
+      "studio/local_images.py",
+      "studio/story_variants.py",
+      "tests/test_story_variants_v7.py",
+      "docs/LOCAL_IMAGES_RU.md"
     ],
     "validation": "Real source-free Story/Faceless at selected scene count and 12/20/30 minute duration; listen full narration, inspect animation in every chosen scene and 1080p/4K output.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "fresh_local_receipt_crash_recovery_tests",
+        "path": "docs/requirements/evidence/b1-local-variant-recovery.xml",
+        "description": "60 passed across variants/local-images/local-compute: real fixture child PNG commit followed by SystemExit before batch SHA, recover with removed runtime/weights, missing destination restore, idempotent asset registration, exact recipe/receipt/hash validation, damaged destination preservation and known-batch-hash recovery after secondary cache deletion. No paid calls; fixture images are not trained neural quality evidence."
       }
     ],
-    "missing_work": "Complete interruption/restart scenarios across every selected live provider and long-form media; fixtures prove only selected cache transitions.",
+    "missing_work": "Complete interruption/restart scenarios across every selected live provider and long-form media. Legacy local batches without a persisted request identity or trusted output hash cannot safely reconstruct missing receipt identity and remain explicitly blocked rather than regenerated.",
     "blockers": [],
-    "current_state": "Durable scene/voice/provider caches and reservations preserve known responses; OpenAI unknown-outcome contracts block blind resubmission."
+    "current_state": "Durable scene/voice/provider caches preserve known outputs. Local image batches now persist exact request identity/cache key before inference and recover committed PNG+SHA receipts after a crash before the batch hash, with no generator/runtime probe. Recovery is idempotent, respects frozen provider/recipe and preserves changed destination bytes."
   },
   {
     "id": "B-T051",

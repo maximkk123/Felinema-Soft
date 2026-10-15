@@ -1,0 +1,204 @@
+{
+  "stages": [
+    {
+      "stage": "script",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "storyboard",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "metadata",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "novelty",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "narration_translation",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "subtitles_translation",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "packaging_translation",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "local_camera",
+      "units": 2,
+      "unit": "local_scene",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "images",
+      "units": 2,
+      "unit": "rounded_megapixel",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "animation",
+      "units": 0.0,
+      "unit": "second",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "tts",
+      "units": 0.041,
+      "unit": "1000_characters",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "alignment",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "thumbnail",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "render",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    }
+  ],
+  "subtotal": 0.0,
+  "reserve": 0.0,
+  "total": 0.0,
+  "budget": 2.0,
+  "within_budget": true,
+  "historical_within_budget": true,
+  "prices_verified": true,
+  "requires_keys": [],
+  "unknown_components": [],
+  "warnings": [
+    "Длина определяется вашим озвученным текстом; целевая длительность без адаптации не гарантируется."
+  ],
+  "scene_count": 2,
+  "animated_scene_count": 0,
+  "image_count": 2,
+  "generated_animation_seconds": 0.0,
+  "imported_image_scene_count": 0,
+  "imported_clip_scene_count": 0,
+  "commentary_characters": 0,
+  "translation": {
+    "roles": {
+      "narration": {
+        "auto_calls": 0,
+        "estimated_segments": 2,
+        "source_language": "ru",
+        "target_language": "ru",
+        "mode": "provided"
+      },
+      "subtitles": {
+        "auto_calls": 0,
+        "estimated_segments": 2,
+        "source_language": "ru",
+        "target_language": "ru",
+        "mode": "provided"
+      },
+      "packaging": {
+        "auto_calls": 0,
+        "estimated_segments": 24,
+        "source_language": "ru",
+        "target_language": "ru",
+        "mode": "provided"
+      }
+    },
+    "auto_calls": 0,
+    "conservative_voice_characters": 41,
+    "conservative_hook_characters": 0,
+    "limits": [
+      "Counts are conservative estimates; guarded provider operations enforce the actual shared budget."
+    ]
+  },
+  "duration_plan": {
+    "applies_to_generated_text": false,
+    "target_episode_seconds": 8.0,
+    "hook_prefix_seconds": 0,
+    "commentary_seconds": 0,
+    "source_narration_seconds": 8.0,
+    "commentary": [],
+    "timing_basis": "estimated_before_speech; measured full speech is validated before visuals"
+  },
+  "estimated_duration_seconds": 3.0,
+  "target_duration_seconds": 8.0,
+  "output_width": 854,
+  "output_height": 480,
+  "image_width": 848,
+  "image_height": 480,
+  "native_animation_resolution": "480p",
+  "billing_confirmed_usd": null,
+  "local_api_cost_usd": 0,
+  "currency": "USD",
+  "text_provider": "local_rules",
+  "text_credential_profile": null,
+  "text_requires_key": null,
+  "text_project_limits": null,
+  "image_requires_key": null
+}

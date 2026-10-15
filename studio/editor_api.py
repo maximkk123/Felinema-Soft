@@ -94,7 +94,7 @@ def create_router(directory:Path,store,enqueue):
 
     @router.post('/hooks/propose')
     async def hooks_propose(payload:HookProposal):
-        from .hooks import evidence_for_editor,evidence_for_story,generate_hook_events
+        from .hooks import evidence_for_editor,evidence_for_story,evidence_for_story_voice,generate_hook_events
         from .models import HookConfig
         def propose():
             mode=payload.mode or payload.config.get('mode','edits')
@@ -104,11 +104,18 @@ def create_router(directory:Path,store,enqueue):
             if mode=='story' or (mode=='faceless' and 'input_mode' in payload.config):
                 from autotube.models import StoryConfig
                 cfg=StoryConfig.model_validate(payload.config)
-                evidence=evidence_for_story(cfg.model_dump());hook=cfg.hook
+                hook=cfg.hook
+                if hook.mode=='manual':
+                    from .language_profiles import resolve_languages
+                    language=resolve_languages(cfg.language_profile,cfg.language)['script_language']
+                    evidence=evidence_for_story(cfg.model_dump())
+                else:evidence,language=evidence_for_story_voice(cfg)
             else:
                 cfg=ProjectConfig.model_validate(payload.config);evidence=evidence_for_editor(cfg,ctx);hook=cfg.hook
+                language=cfg.faceless.language if cfg.mode=='faceless' else cfg.subtitles.language
+                if language=='auto':language='ru'
                 if cfg.automation.execution_mode=='local' and hook.executor in ('api','hybrid'):raise ValueError('Локальный профиль запрещает API-хук; выберите локальные правила или локальную модель')
-            return generate_hook_events(hook,evidence,ctx)
+            return generate_hook_events(hook,evidence,ctx,language=language)
         try:return await asyncio.to_thread(propose)
         except (ValueError,RuntimeError) as exc:raise HTTPException(422,str(exc)) from exc
 

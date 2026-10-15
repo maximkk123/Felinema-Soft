@@ -52,6 +52,7 @@ export function Editor({
   importFiles,
   uploading,
   job,
+  onJob,
   run,
   busy,
   openLibrary,
@@ -63,6 +64,7 @@ export function Editor({
   importFiles: (files: File[]) => void;
   uploading: number | null;
   job?: Job;
+  onJob: (job: Job) => void;
   run: (kind: string, plan?: Config) => void;
   busy: boolean;
   openLibrary: () => void;
@@ -145,7 +147,7 @@ export function Editor({
           }
           assets={assets}
           job={job}
-          onJob={() => {}}
+          onJob={onJob}
           onError={setGeneratedError}
           onRun={() => run("automatic")}
         />

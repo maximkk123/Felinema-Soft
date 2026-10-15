@@ -1,0 +1,23 @@
+{
+  "scope": "Actual local browser/API/worker, no paid API or neural quality claim",
+  "faceless": {
+    "test_passed": 1,
+    "test_seconds": 8.5
+  },
+  "autotube": {
+    "test_passed": 1,
+    "test_seconds": 9.8
+  },
+  "command": "FELINEMA_TEST_URL=http://127.0.0.1:8878 FELINEMA_STORY_EDITOR_DATA=/workspace/felinema-v7-evidence/story-nested npx playwright test tests/story-nested-rebuild-v7.spec.ts --output=/tmp/felinema-a1-nested-browser",
+  "failed_iteration": "Initial AutoTube selector used button instead of existing tab role; corrected role, assertions retained.",
+  "previous_backend": {
+    "passed": 17,
+    "seconds": 10.76
+  },
+  "current_backend": {
+    "passed": 80,
+    "seconds": 24.67,
+    "scope": "Combined overlapping editor/rebuild/variants/store tests",
+    "xml": "../a1-story-job-revisions/backend-tests.xml"
+  }
+}

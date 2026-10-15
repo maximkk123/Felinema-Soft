@@ -47,7 +47,13 @@ class NicheResearch:
             now = datetime.now(timezone.utc)
             language = channel.language.split('-')[0].lower()
             report = self.latest(channel_id)
-            if report and report.get('items') and report.get('query') == '' and report.get('region') == settings.research_region and report.get('language') == language:
+            scope = getattr(settings,'research_scope','sample')
+            matches_scope = report and report.get('research_scope','sample') == scope
+            if matches_scope and scope == 'discovery':
+                options = report.get('discovery_options',{})
+                matches_scope = (report.get('selection_ready') and options.get('max_queries') == settings.research_max_queries
+                                 and options.get('max_quota_units') == settings.research_max_quota_units)
+            if matches_scope and report.get('items') and report.get('query') == '' and report.get('region') == settings.research_region and report.get('language') == language:
                 observed = datetime.fromisoformat(report['observed_at'])
                 if now - observed < timedelta(hours=settings.research_refresh_hours):
                     return report
@@ -62,7 +68,15 @@ class NicheResearch:
                 db.execute('INSERT INTO niche_research_refresh VALUES(?,?,?) ON CONFLICT(channel) DO UPDATE SET next_attempt=excluded.next_attempt,diagnostic=excluded.diagnostic',
                     (channel_id, due, 'Предыдущий запрос ещё не подтверждён'))
             try:
-                report = self.collect(channel_id, region=settings.research_region, language=language)
+                if scope == 'discovery':
+                    from .niche_discovery import NicheDiscovery
+                    result = NicheDiscovery(self.service).run(channel_id, request_id=str(uuid.uuid4()), region=settings.research_region,
+                        language=language, max_queries=settings.research_max_queries, max_quota_units=settings.research_max_quota_units)
+                    report = result['report']
+                    if not report or not report.get('selection_ready'):
+                        raise PublicationBlocked('Исследование сохранено, но свежих независимых примеров недостаточно для автоматического выбора')
+                else:
+                    report = self.collect(channel_id, region=settings.research_region, language=language)
                 if not report['items']:
                     raise PublicationBlocked('YouTube не вернул актуальных примеров; автоматический выбор по свежим данным остановлен')
             except (ValueError, RuntimeError):
@@ -86,7 +100,7 @@ class NicheResearch:
             row=db.execute('SELECT report FROM niche_research WHERE channel=? ORDER BY observed DESC LIMIT 1',(channel_id,)).fetchone()
         return json.loads(row['report']) if row else None
 
-    def collect(self,channel_id,*,query='',region='US',language='en',max_results=12):
+    def collect(self,channel_id,*,query='',region='US',language='en',max_results=12,_request_budget=None,_save=True):
         if not isinstance(query,str) or len(query)>200:raise ValueError('Поисковый запрос должен быть строкой до 200 символов')
         if not isinstance(region,str) or not re.fullmatch('[A-Z]{2}',region):raise ValueError('Нужен двухбуквенный регион YouTube')
         if not isinstance(language,str) or not re.fullmatch('[a-z]{2,3}',language):raise ValueError('Нужен код языка из 2–3 букв')
@@ -100,7 +114,7 @@ class NicheResearch:
             raise PublicationBlocked('Не удалось проверить OAuth YouTube из-за ошибки сети; исследование не запущено') from None
         headers={'Authorization':'Bearer '+token}
         calls=[]
-        def request(resource,params):
+        def fetch(resource,params):
             # Exactly one chart request, or search + detail, no uncontrolled paging.
             try:
                 response=publisher.client.get(API+'/'+resource,params=params,headers=headers)
@@ -116,6 +130,10 @@ class NicheResearch:
                 or len(data['items'])>max_results or any(not isinstance(item,dict) for item in data['items'])):
                 raise ValueError('Неизвестный или превышающий лимит ответ YouTube Data API')
             return data['items']
+        def request(resource,params):
+            if _request_budget is not None:
+                return _request_budget.request(resource,params,lambda:fetch(resource,params))
+            return fetch(resource,params)
         if query.strip():
             results=request('search',{'part':'snippet','type':'video','q':query,'regionCode':region,'relevanceLanguage':language,'maxResults':max_results,'order':'relevance'})
             ids=[r.get('id',{}).get('videoId') for r in results if isinstance(r.get('id'),dict)]
@@ -124,7 +142,8 @@ class NicheResearch:
             items=request('videos',{'part':'snippet,contentDetails,statistics','id':','.join(ids),'maxResults':max_results}) if ids else []
         else:
             items=request('videos',{'part':'snippet,contentDetails,statistics','chart':'mostPopular','regionCode':region,'maxResults':max_results})
-        now=datetime.now(timezone.utc)
+        now=(datetime.fromisoformat(_request_budget.last_observed_at)
+             if _request_budget is not None and _request_budget.last_observed_at else datetime.now(timezone.utc))
         evidence=[]
         for item in items:
             ident=item.get('id','');snippet=item.get('snippet',{});stats=item.get('statistics',{})
@@ -152,8 +171,9 @@ class NicheResearch:
                     'Производные рейтинги YouTube выключены до проверки применимых Developer Policies; raw viewCount не равен скорости роста.',
                     'Нет CTR, retention, дохода конкурентов или уверенного faceless/Shorts распознавания.',
                     'Реальный переход к оригинальному выпуску требует разрешённого сценариста, production profile и бюджета.']}
-        with self.service.db() as db:
-            db.execute('INSERT INTO niche_research VALUES(?,?,?,?,?)',(report['id'],channel_id,report['observed_at'],report['expires_at'],json.dumps(report,ensure_ascii=False)))
+        if _save:
+            with self.service.db() as db:
+                db.execute('INSERT INTO niche_research VALUES(?,?,?,?,?)',(report['id'],channel_id,report['observed_at'],report['expires_at'],json.dumps(report,ensure_ascii=False)))
         return report
 
 

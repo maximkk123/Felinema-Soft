@@ -1,0 +1,22 @@
+{
+  "adapter": "sd15-safetensors-offline-v1",
+  "source_kind": "official upstream source inspected read-only before implementation",
+  "diffusers_commit": "b71269675ec1b85193107a691dd35c308e46f0a5",
+  "diffusers_tag": "v0.35.2",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/diffusers/b71269675ec1b85193107a691dd35c308e46f0a5/src/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion.py",
+      "bytes": 55721,
+      "sha256": "7466201901e68667164344a9fb58596d9d253e524c9addad38494ee6bc1f7e08"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/huggingface/diffusers/b71269675ec1b85193107a691dd35c308e46f0a5/src/diffusers/pipelines/pipeline_utils.py",
+      "bytes": 105794,
+      "sha256": "bbe29188f715ae260a1ef10bfdd4f73ef9a5043090062aa61545677b15f1f281"
+    }
+  ],
+  "implemented_scope": "Fixed StableDiffusionPipeline SD 1.x; explicit built-in component classes, DDIM, float32, safetensors, offline local files only; no remote custom code",
+  "local_limits": "256..768 per side, divisible by 8, one image per execution; these are adapter limits, not a universal Diffusers model guarantee",
+  "not_implemented": ["ComfyUI transport", "Reference image conditioning", "Automatic trained-weight downloads", "Automatic package installation"],
+  "trained_model_inference_verified": false
+}

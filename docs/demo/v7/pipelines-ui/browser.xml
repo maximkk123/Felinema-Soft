@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="15.641187">
+<testsuite name="story-pipelines-v7.spec.ts" timestamp="2026-10-15T20:31:56.868Z" hostname="" tests="2" failures="0" skipped="0" time="14.772" errors="0">
+<testcase name="pipeline preview, constraints and templates persist; actual P7/P8 retain authored source IDs" classname="story-pipelines-v7.spec.ts" time="11.95">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="finite cheapest proposal and two-scene P8 selection persist without starting generation" classname="story-pipelines-v7.spec.ts" time="2.822">
+</testcase>
+</testsuite>
+</testsuites>

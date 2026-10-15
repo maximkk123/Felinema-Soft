@@ -1,0 +1,56 @@
+{
+  "status": "implemented_and_targeted_verified_with_platform_limits",
+  "requirements": [
+    "A46.5 source lines1927-1930",
+    "B-S11-L3773-2",
+    "B-S14-L3929-1",
+    "B-T031"
+  ],
+  "implementation": [
+    "studio/local_compute.py",
+    "studio/runtime.py",
+    "studio/local_images.py",
+    "autotube/local_animation.py",
+    "studio/cloud.py"
+  ],
+  "verification": [
+    {
+      "command": ".venv/bin/python -m pytest tests/test_local_compute_v7.py -q",
+      "result": "11 passed",
+      "evidence": "docs/requirements/evidence/b1-local-compute.xml"
+    },
+    {
+      "command": "FELINEMA_LOCAL_IMAGE_PYTHON=/workspace/felinema-local-image-runtime/bin/python FELINEMA_LOCAL_IMAGE_EVIDENCE=docs/requirements/evidence/b1-local-images .venv/bin/python -m pytest tests/test_local_images_inference_v7.py tests/test_local_compute_v7.py -q",
+      "result": "12 passed; includes real random-untrained CPU Diffusers inference, 256x256, two steps",
+      "evidence": "docs/requirements/evidence/b1-local-compute-inference.xml"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_local_compute_v7.py tests/test_local_images_v7.py tests/test_local_image_story_v7.py tests/test_story_variants_v7.py tests/test_worker_concurrency.py tests/test_provider_features.py -q",
+      "result": "86 passed, 1 unrelated existing fixture failed because language=en had default Russian local voice under the new voice compatibility validation; owner notified",
+      "evidence": "docs/requirements/evidence/b1-local-compute-integration.xml"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_story_variants_v7.py tests/test_local_images_v7.py tests/test_local_compute_v7.py -q",
+      "result": "60 passed after final local receipt recovery changes",
+      "evidence": "docs/requirements/evidence/b1-local-variant-recovery.xml"
+    }
+  ],
+  "tested_behaviour": [
+    "Two distinct OS processes obey one data-directory setting",
+    "Lowering 2 to1 drains both live slots before admitting a new operation",
+    "FIFO and dead-waiter cleanup",
+    "Cancellation and pause before starting SD/LTX/LLM",
+    "Killed owner releases a slot without time-based forced reclamation",
+    "POSIX inference child retains its inherited flock after actual parent SIGKILL",
+    "Verified image and local-LLM caches and ordinary CPU subprocess remain usable while compute slot is occupied",
+    "Local image pipeline and variants regression coverage"
+  ],
+  "limits": [
+    "Windows child lock inheritance after parent crash is not implemented; explicit adapter log and documentation",
+    "Local OpenAI-compatible HTTP server cancellation is not acknowledged; limit controls active client requests, server compute may outlive a disconnected client",
+    "Scope is one data directory and the three integrated inference adapters, not all unmanaged host processes or external apps",
+    "RAM/VRAM sizing, GPU scheduling, trained-model quality and complete stage-DAG fairness remain separate obligations",
+    "Existing worker/AutoTube conservative guards remain; maximum is not a promised degree of parallelism",
+    "Whisper ASR in studio/analysis.py and studio/local_models.py is not yet governed; separate follow-up, not claimed covered"
+  ]
+}

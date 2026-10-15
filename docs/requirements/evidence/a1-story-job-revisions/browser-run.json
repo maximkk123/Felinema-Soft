@@ -1,0 +1,31 @@
+{
+  "tests": [
+    {
+      "name": "same-job undo/redo+CAS+resume",
+      "passed": 1,
+      "test_seconds": 5.6
+    },
+    {
+      "name": "nested Faceless",
+      "passed": 1,
+      "test_seconds": 8.5
+    },
+    {
+      "name": "nested AutoTube",
+      "passed": 1,
+      "test_seconds": 9.8
+    },
+    {
+      "name": "legacy five-stage scene editor",
+      "passed": 1,
+      "test_seconds": 20.1,
+      "process_seconds": 20.8
+    }
+  ],
+  "backend": {
+    "passed": 80,
+    "seconds": 24.67
+  },
+  "scope": "Local real TTS/FFmpeg + procedural images/motion; no live paid acceptance. Dedicated pytest media export repeats one included integration case; final archive-config assertion is one affected regression, not extra acceptance coverage.",
+  "infrastructure_note": "Concurrent Playwright runs initially shared frontend/test-results and removed trace files. Reran affected legacy test with unique --output=/tmp/felinema-a1-playwright-scene; assertions unchanged."
+}

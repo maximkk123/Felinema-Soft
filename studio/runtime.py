@@ -19,6 +19,11 @@ class Cancelled(RuntimeError):
     pass
 
 
+class Paused(RuntimeError):
+    """A safe stage boundary was reached after active work drained."""
+    pass
+
+
 def executable(name: str, variable: str) -> str:
     configured = os.environ.get(variable)
     if configured:
@@ -96,7 +101,7 @@ def stop_process(process: subprocess.Popen) -> None:
 class JobContext:
     def __init__(self, data_dir: Path, job_id: str, asset_lookup: Callable,
                  cancel_check: Callable[[], bool], progress_callback: Callable,
-                 execution_context: dict | None = None):
+                 execution_context: dict | None = None, pause_check: Callable[[], bool] | None = None):
         self.data_dir = Path(data_dir)
         self.job_id = job_id
         # A durable snapshot: retries retain the channel's billing and routing identity.
@@ -106,6 +111,7 @@ class JobContext:
                 setattr(self, name, self.execution_context[name])
         self._asset_lookup = asset_lookup
         self._cancel_check = cancel_check
+        self._pause_check = pause_check or (lambda: False)
         self._progress_callback = progress_callback
         self._value = 0.0
         self._stage = "prepare"
@@ -124,6 +130,13 @@ class JobContext:
         if self._cancel_check():
             raise Cancelled("Создание видео отменено. Сохранённые материалы доступны для продолжения.")
 
+    def check_pause(self) -> None:
+        # Deliberately separate from check_cancel: never interrupt provider
+        # polling/downloads or FFmpeg while waiting to edit a saved stage.
+        self.check_cancel()
+        if self._pause_check():
+            raise Paused("Текущий этап завершён. Задание приостановлено для редактирования.")
+
     def progress(self, value: float, stage: str, message: str = "") -> None:
         self.check_cancel()
         self._value = max(0.0, min(1.0, float(value)))
@@ -134,8 +147,13 @@ class JobContext:
         self._progress_callback(self._value, stage, redact(message))
 
     def run(self, command: list[str], *, timeout: float | None = None,
-            cwd: Path | None = None, capture_output: bool = True) -> subprocess.CompletedProcess:
+            cwd: Path | None = None, capture_output: bool = True,
+            inherited_fds: tuple[int, ...] = ()) -> subprocess.CompletedProcess:
         self.check_cancel()
+        if not isinstance(inherited_fds, tuple) or any(type(fd) is not int or fd < 3 for fd in inherited_fds):
+            raise ValueError("Передавать дочернему процессу можно только внутренние файловые дескрипторы.")
+        if inherited_fds and os.name != "posix":
+            raise ValueError("Передача блокировки локальной модели дочернему процессу поддерживается только на POSIX.")
         cmd = [str(arg) for arg in command]
         started = time.monotonic()
         is_encoder = Path(cmd[0]).name.lower().startswith("ffmpeg")
@@ -149,6 +167,7 @@ class JobContext:
                     cmd, stdin=subprocess.DEVNULL, stdout=out, stderr=err, cwd=cwd,
                     start_new_session=os.name != "nt",
                     creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                    **({"pass_fds": inherited_fds} if inherited_fds else {}),
                 )
                 last_progress = 0.0
                 try:

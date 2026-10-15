@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="3.0250559999999997">
+<testsuite name="content-languages-v7.spec.ts" timestamp="2026-10-15T20:32:40.333Z" hostname="" tests="1" failures="0" skipped="0" time="1.901" errors="0">
+<testcase name="channel default language profile persists without rewriting source language or episode overrides" classname="content-languages-v7.spec.ts" time="1.901">
+</testcase>
+</testsuite>
+</testsuites>

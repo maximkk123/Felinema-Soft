@@ -6,6 +6,28 @@ import re
 from .models import StoryConfig
 
 
+def generation_duration_plan(config: StoryConfig) -> dict:
+    """Reserve explicit timeline inserts before asking a writer for new text."""
+    from studio.language_profiles import resolve_languages,needs_translation
+    target=config.target_duration_seconds
+    if config.duration_mode=='range':target=min(max(target,config.duration_min_seconds),config.duration_max_seconds)
+    prefix=round(config.hook.duration*config.fps)/config.fps if config.hook.mode!='off' and config.hook.duration_mode=='extend' else 0
+    languages=resolve_languages(config.language_profile,config.language)
+    translating=needs_translation(languages['script_language'],languages['voice_locale'])
+    supplied={item.source_id:item for item in config.translations.narration.segments}
+    comments=[]
+    for item in config.audio.commentary:
+        provided=supplied.get('commentary:'+item.id)
+        characters=len(provided.text) if provided else len(item.text)*6+200 if translating and config.translations.narration.mode=='auto' else len(item.text)
+        comments.append({'id':item.id,'characters':characters,'estimated_seconds':characters/config.speech_chars_per_second,
+                         'basis':'provided_voice_text' if provided else 'conservative_translation_bound' if translating and config.translations.narration.mode=='auto' else 'source_text'})
+    commentary=sum(item['estimated_seconds'] for item in comments)
+    return {'applies_to_generated_text':bool(config.input_mode=='idea' or config.adapt_script),
+            'target_episode_seconds':target,'hook_prefix_seconds':prefix,'commentary_seconds':commentary,
+            'source_narration_seconds':target-prefix-commentary,'commentary':comments,
+            'timing_basis':'estimated_before_speech; measured full speech is validated before visuals'}
+
+
 def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float | None = None,
                    actual_characters: int | None = None, actual_scenes: int | None = None,
                    actual_scene_durations: list[float] | None = None, for_channel: bool = False) -> dict:
@@ -13,15 +35,43 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     scene_count = actual_scenes or min(config.generation_count, max(1, len(config.script_text) if re.search(r"[\u3400-\u9fff]",config.script_text) else len(config.script_text.split()))) if config.input_mode == "script" else config.generation_count
     if actual_scenes is not None:
         scene_count = actual_scenes
-    characters = actual_characters if actual_characters is not None else len(config.script_text) if config.input_mode == "script" and not config.adapt_script else round(config.target_duration_seconds * config.speech_chars_per_second)
+    duration_plan=generation_duration_plan(config)
+    characters = actual_characters if actual_characters is not None else len(config.script_text) if config.input_mode == "script" and not config.adapt_script else round(max(0,duration_plan['source_narration_seconds']) * config.speech_chars_per_second)
+    if actual_characters is None:
+        characters += sum(len(item.text) for item in config.audio.commentary)
+    from studio.language_profiles import translation_estimate
+    translation_quote=translation_estimate(config,source_characters=characters,segment_count=scene_count+len(config.audio.commentary))
+    if actual_characters is None:
+        characters=max(characters,translation_quote["conservative_voice_characters"])
     duration = actual_seconds if actual_seconds is not None else characters / config.speech_chars_per_second
+    planned_scene_durations=None
     if actual_seconds is None:
         if config.story_blocks:
-            duration = sum(block.target_duration_seconds or len(block.text) / config.speech_chars_per_second for block in config.story_blocks)
+            from studio.language_profiles import resolve_languages,needs_translation
+            languages=resolve_languages(config.language_profile,config.language)
+            translating=needs_translation(languages['script_language'],languages['voice_locale'])
+            supplied={segment.source_id:segment.text for segment in config.translations.narration.segments}
+            def speech_characters(ident,text):
+                if ident in supplied:return max(len(text),len(supplied[ident]))
+                return len(text)*6+200 if translating and config.translations.narration.mode=='auto' else len(text)
+            planned_scene_durations=[]
+            for block in config.story_blocks:
+                amount=speech_characters(block.block_id,block.text)+sum(speech_characters('commentary:'+item.id,item.text) for item in config.audio.commentary if item.after_block_id==block.block_id)
+                planned_scene_durations.append(block.target_duration_seconds or amount/config.speech_chars_per_second)
+            duration=sum(planned_scene_durations)
         if config.duration_mode == "exact":
-            duration = config.target_duration_seconds
+            duration = max(0,config.target_duration_seconds-duration_plan['hook_prefix_seconds'])
         elif config.duration_mode == "range":
-            duration = min(max(duration, config.duration_min_seconds), config.duration_max_seconds)
+            duration = max(0,min(max(duration+duration_plan['hook_prefix_seconds'], config.duration_min_seconds), config.duration_max_seconds)-duration_plan['hook_prefix_seconds'])
+        if planned_scene_durations and duration>sum(planned_scene_durations):
+            # A longer episode target allocates extra time only to automatic
+            # blocks, just as the measured runtime does. Never reduce the
+            # conservative pre-speech translation reserve to meet a shorter goal.
+            adjustable=[i for i,block in enumerate(config.story_blocks) if block.target_duration_seconds is None]
+            denominator=sum(planned_scene_durations[i] for i in adjustable)
+            extra=duration-sum(planned_scene_durations)
+            if denominator:
+                for index in adjustable:planned_scene_durations[index]+=extra*planned_scene_durations[index]/denominator
     imported_clip_indices={i for i,block in enumerate(config.story_blocks[:scene_count]) if block.clip_asset_id}
     imported_image_indices={i for i,block in enumerate(config.story_blocks[:scene_count]) if block.image_asset_id or block.clip_asset_id}
     if config.image_provider=='assets':imported_image_indices=set(range(scene_count))
@@ -33,10 +83,14 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
         animation_seconds = animated_count * config.clip_seconds
     elif actual_scene_durations is not None:
         animation_seconds = sum(math.ceil(value / config.clip_seconds) * config.clip_seconds for i, value in enumerate(actual_scene_durations) if i in animated_indices)
+    elif planned_scene_durations is not None:
+        animation_seconds=sum(math.ceil(value/config.clip_seconds)*config.clip_seconds for i,value in enumerate(planned_scene_durations) if i in animated_indices)
     else:
         # Every scene has its own last shot. Include conservative independent
         # rounding until measured speech durations replace this reserve.
-        animation_seconds = (math.ceil(max(0, duration) * animated_count/max(1,scene_count) / config.clip_seconds) + max(0, animated_count - 1)) * config.clip_seconds
+        # Before semantic boundaries exist, a selected block could contain
+        # nearly all narration. Averaging by scene count can underquote it.
+        animation_seconds = (math.ceil(max(0, duration) / config.clip_seconds) + max(0, animated_count - 1)) * config.clip_seconds if animated_count else 0
     if config.animation_provider == "fal":
         provider_fps = 15 if config.animation_resolution == "480p" else 30
         billed_clip_seconds = math.ceil(config.clip_seconds * provider_fps) / provider_fps
@@ -51,6 +105,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     novelty_calls = 2 if paid_text and channel_novelty else 0
     image_width, image_height = config.image_size()
     megapixels = math.ceil(image_width * image_height / 1_000_000)
+    configuration_errors = ['Хук и комментарий занимают всю цель; для основного сценария не осталось времени.'] if duration_plan['applies_to_generated_text'] and duration_plan['source_narration_seconds']<=0 else []
     unknown = []
     stages = []
 
@@ -81,11 +136,14 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
                        "source": info.get("source") if info else None})
         return cost
 
-    llm_calls = text_calls + planning_calls + paid_metadata + novelty_calls
+    translation_calls={role+"_translation":quote["auto_calls"] for role,quote in translation_quote["roles"].items()}
+    llm_calls = text_calls + planning_calls + paid_metadata + novelty_calls + (sum(translation_calls.values()) if paid_text else 0)
     llm_actual = add("script", text_calls, ".06", "request", text_calls > 0, config.text_model)
     llm_actual += add("storyboard", planning_calls, ".06", "request", planning_calls > 0, config.text_model)
     llm_actual += add("metadata", paid_metadata, ".06", "request", paid_metadata > 0, config.text_model)
     llm_actual += add("novelty", novelty_calls, ".06", "request", novelty_calls > 0, config.text_model)
+    for name,calls in translation_calls.items():
+        llm_actual += add(name,calls,".06","request",paid_text,config.text_model)
     llm_total = max(D(config.llm_reserve_usd), llm_actual) if llm_calls else D(0)
     if llm_total > llm_actual:
         stages.append({"stage": "llm_minimum_reserve", "units":0, "unit":"reserve", "provider":"fal", "model":config.text_model, "estimated_usd": float(llm_total - llm_actual), "price_status": "application_reserve"})
@@ -95,6 +153,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
             "script": 1 + config.narration_part_count() if config.input_mode == "idea" else 1 if config.adapt_script else 0,
             "storyboard": math.ceil(scene_count / 12), "metadata": 1,
             "novelty": 2 if channel_novelty else 0,
+            **translation_calls,
         }
         for stage in stages:
             if stage["stage"] in gemini_calls:
@@ -111,6 +170,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
             "script": 1 + config.narration_part_count() if config.input_mode == "idea" else 1 if config.adapt_script else 0,
             "storyboard": math.ceil(scene_count / 12), "metadata": 1,
             "novelty": 2 if channel_novelty else 0,
+            **translation_calls,
         }
         for stage in stages:
             if stage["stage"] in direct_calls:
@@ -145,13 +205,13 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     tts_model = "fal-ai/inworld-tts" if config.tts_provider == "fal" else config.tts_model if config.tts_provider == "local" else f"{config.tts_provider}/{config.tts_model}"
     add("tts", D(characters) / 1000, ".01" if config.tts_provider == "fal" else None, "1000_characters", config.tts_provider != "local", tts_model)
     if config.hook.mode != "off" and config.hook.voice_provider == "api":
-        hook_characters=len(config.hook.text) if config.hook.mode=="manual" else max(80,round(config.hook.duration*24))
+        hook_characters=translation_quote.get("conservative_hook_characters",len(config.hook.text)) if config.hook.mode=="manual" else max(80,round(config.hook.duration*24))
         add("hook_tts", D(hook_characters)/1000, ".01" if config.tts_provider=="fal" else None, "1000_characters", True, tts_model)
     if config.hook.mode != "off" and config.hook.executor in {"api", "hybrid"}:
         add("hook", 1, config.hook.request_estimate or None, "request", True, config.hook.model)
     if config.thumbnail and config.thumbnail_style.source == "generate":
         thumbnail_model='fal-ai/nano-banana-pro/edit' if config.image_provider=='fal' and nano and all_reference_counts and all_reference_counts[0] else config.image_model
-        add("thumbnail_image", 1 if nano else megapixels, image_rate, "image", True, thumbnail_model,
+        add("thumbnail_image", 1 if nano else megapixels, image_rate, "image", config.image_provider in {"fal","openai"}, thumbnail_model,
             high_resolution=nano and max(image_width,image_height)>2560)
     if config.image_provider == "openai":
         from studio.openai_images import openai_image_estimate
@@ -184,6 +244,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     reserve = (subtotal * D(max(.15,config.safety_margin))).quantize(D(".000001"), rounding=ROUND_CEILING)
     total = subtotal + reserve
     warnings = []
+    warnings.extend(configuration_errors)
     if unknown:
         warnings.append("Тарифы из архива не сверены с текущим провайдером. Строгий бюджет блокирует платный запуск до проверки тарифов.")
     if config.animation_provider == "demo":
@@ -194,12 +255,13 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
         warnings.append("Для длинной истории рекомендуется не менее 20 различных сцен.")
     from .gemini import project_limit_status
     return {"stages": stages, "subtotal": float(subtotal), "reserve": float(reserve), "total": float(total),
-            "budget": config.max_video_budget_usd, "within_budget": not unknown and total <= D(config.max_video_budget_usd),
+            "budget": config.max_video_budget_usd, "within_budget": not unknown and not configuration_errors and total <= D(config.max_video_budget_usd),
             "historical_within_budget": total <= D(config.max_video_budget_usd) and all(stage["estimated_usd"] is not None for stage in stages), "prices_verified": not unknown,
             "requires_keys": sorted(set((["fal"] if (paid_text and llm_calls) or (config.image_provider=="fal" and (generated_image_count or thumbnail_generation)) or (config.animation_provider=="fal" and animated_count) else []) + ([config.tts_provider] if config.tts_provider!="local" else []) + ([config.hook.provider] if config.hook.mode!="off" and config.hook.executor in {"api","hybrid"} else []))), "unknown_components": unknown, "warnings": warnings,
             "scene_count": scene_count, "animated_scene_count": animated_count, "image_count": generated_image_count, "generated_animation_seconds": animation_seconds,
             "imported_image_scene_count":len(imported_image_indices),"imported_clip_scene_count":len(imported_clip_indices),
-            "estimated_duration_seconds": round(duration, 3), "target_duration_seconds": config.target_duration_seconds,
+            "commentary_characters":sum(len(item.text) for item in config.audio.commentary),"translation":translation_quote,"duration_plan":duration_plan,"configuration_errors":configuration_errors,
+            "estimated_duration_seconds": round(duration+duration_plan['hook_prefix_seconds'], 3), "target_duration_seconds": config.target_duration_seconds,
             "output_width": config.output_size()[0], "output_height": config.output_size()[1],
             "image_width": image_width, "image_height": image_height,
             "native_animation_resolution": config.animation_resolution, "billing_confirmed_usd": None,

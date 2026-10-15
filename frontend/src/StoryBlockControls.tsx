@@ -3,6 +3,8 @@ import { api } from "./api";
 import type { Asset, Config, Job } from "./api";
 import { Field, NumberField, Section, Select } from "./StudioTools";
 import { StoryImageVariants } from "./StoryImageVariants";
+import { isStoryJob } from "./storyJobs";
+import { StoryVisualReview } from "./StoryVisualReview";
 
 const motionLabels: Record<string, string> = {
   local_motion_observed: "Измерено движение внутри кадра; художественная проверка отдельно",
@@ -24,6 +26,8 @@ function SceneEvidence({ scene }: { scene: Config }) {
       {` · ${scene.status === "rendered" ? "Сцена собрана" : "Подготовка сцены"}`}
     </p>
     <p className="microcopy">{scene.requested_motion_mode === "asset" ? "Импортированный клип; AI-оживление не подтверждено" : motionLabels[scene.motion_validation_status] || (scene.requested_motion_mode === "camera" ? "Движение камеры" : "Результат движения ещё не проверен")}</p>
+    {["new_material_unreviewed", "retained_material_unreviewed"].includes(scene.visual_review_saved?.status) && <p role="alert" className="notice error">{scene.visual_review_saved.reason}</p>}
+    {scene.visual_review_saved?.status === "user_confirmed" && <p className="microcopy">Сохранённый результат: соответствие текста этим исходным файлам подтверждено человеком. Смысловая AI-оценка не выполнялась.</p>}
     {scene.clips?.filter((clip: Config) => clip.motion_check?.reason).map((clip: Config, index: number) => <p key={index} className="notice error">{clip.motion_check.reason}</p>)}
     {!!scene.visual_references?.length && <p className="microcopy">Референсы: {scene.visual_references.map((ref: Config) => `${({ style: "стиль", character: "персонаж", location: "локация", object: "предмет", composition: "композиция" } as Record<string, string>)[ref.role] || ref.role} — ${ref.label || ref.asset_id} (версия ${ref.version || 1})`).join("; ")}</p>}
     <p className="microcopy">{(scene.cost?.operation_count || scene.cost?.batch_reserved_usd) ? `По журналу задания: подтверждено ${money(scene.cost.confirmed_usd)}, неподтверждённый резерв ${money(scene.cost.unconfirmed_reserved_usd)}` : "Новых записей платного API для этой сцены в задании нет. Ранее оплаченный кэш учитывается в исходном задании."}</p>
@@ -38,7 +42,7 @@ export function StoryBlockControls({ config: c, change, assets = [], job, onErro
   const [selectedAssets, setSelectedAssets] = useState<Asset[]>([]);
   useEffect(() => {
     setLoadError("");
-    if (!job || job.mode !== "story") { setReport(null); return; }
+    if (!isStoryJob(job)) { setReport(null); return; }
     setReport(previous => previous?.job_id === job.id ? previous : null);
     const controller = new AbortController();
     api(`/story/jobs/${encodeURIComponent(job.id)}/scenes`, { signal: controller.signal })
@@ -51,14 +55,18 @@ export function StoryBlockControls({ config: c, change, assets = [], job, onErro
     paid_generation_approved: false,
     ...(c.animated_scene_count != null ? { animated_scene_count: Math.min(c.animated_scene_count, next.length || c.generation_count) } : {}),
     ...(next.length ? { script_text: next.map(b => b.text).join("\n\n"), input_mode: "script", adapt_script: false } : {}), ...provenance });
-  const update = (index: number, patch: Config) => save(blocks.map((b, n) => n === index ? { ...b, ...patch } : b), "text" in patch ? { script_source: "user" } : {});
+  const update = (index: number, patch: Config) => save(blocks.map((b, n) => {
+    if (n !== index) return b;
+    const previous = report?.authored_blocks?.find((saved: Config) => saved.block_id === b.block_id)?.visual_review;
+    return { ...b, ...(!b.visual_review && previous ? { visual_review: previous } : {}), ...patch };
+  }), "text" in patch ? { script_source: "user" } : {});
   const scenes: Config[] = report?.scenes || [];
   const matching = (blockId: string) => scenes.find(scene => scene.block_id === blockId);
   const availableAssets = [...new Map([...assets, ...selectedAssets].map(asset => [asset.id, asset])).values()];
   const images = availableAssets.filter(asset => asset.category === "image" || asset.metadata.type === "image");
   const videos = assets.filter(asset => asset.category === "video" || asset.metadata.type === "video");
   return <Section title="Сюжетные блоки и ручная раскадровка" open={false}>
-    <p className="microcopy">Карточки показывают сохранённые материалы последнего задания. Правки сохраняются в проекте; результат обновится после нового запуска. Текст, картинка и клип имеют отдельный кэш.</p>
+    <p className="microcopy">Карточки показывают сохранённые материалы выбранного задания. Правки сохраняются в проекте; результат обновится после нового запуска. Текст, картинка и клип имеют отдельный кэш.</p>
     {loadError && <p role="alert" className="notice error">{loadError}</p>}
     {report?.error && <p role="alert" className="notice error">Последнее задание остановлено: {report.error}. Готовые материалы сохранены.</p>}
     {!!scenes.length && <>
@@ -83,9 +91,10 @@ export function StoryBlockControls({ config: c, change, assets = [], job, onErro
       const savedBlock = report?.authored_blocks?.find((saved: Config) => saved.block_id === block.block_id);
       return <details key={block.block_id} className="story-scene-card" open={blocks.length < 3}>
         <summary>{index + 1}. {block.heading || block.block_id}</summary>
-        {scene && <><SceneEvidence scene={scene} />{block.text !== scene.narration && <p className="microcopy">Текст изменён. Показанные озвучка и видео относятся к предыдущей версии.</p>}</>}
+        {scene && <><SceneEvidence scene={scene} />{block.text !== (savedBlock?.text ?? scene.narration) && <p className="microcopy">Текст изменён. Показанные озвучка и видео относятся к предыдущей версии.</p>}</>}
         <Field label={`Название блока ${index + 1}`}><input value={block.heading || ""} onChange={e => update(index, { heading: e.target.value })} /></Field>
         <Field label={`Полный текст блока ${index + 1}`}><textarea value={block.text} onChange={e => update(index, { text: e.target.value })} /></Field>
+        <StoryVisualReview config={c} block={block} onChange={patch => update(index, patch)} />
         <Field label={`Кадр блока ${index + 1}`}><textarea value={block.visual_prompt || ""} onChange={e => update(index, { visual_prompt: e.target.value })} /></Field>
         <Field label={`Движение объектов блока ${index + 1}`}><textarea value={block.motion_prompt || ""} onChange={e => update(index, { motion_prompt: e.target.value })} /></Field>
         <NumberField label={`Цель блока ${index + 1}, секунд (0 = по речи)`} value={block.target_duration_seconds || 0} min={0} max={7200} step={.1} onChange={v => update(index, { target_duration_seconds: v || null })} />

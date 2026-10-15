@@ -28,8 +28,8 @@ export function StoryImageVariants({ jobId, jobStatus, scene, onSelect, disabled
   }, [route, count, scene.image?.cache_key, scene.image?.sha256, jobStatus]);
   useEffect(() => { if (disabled) setApproved(false); }, [disabled]);
   const quote = report?.quote;
-  const paid = quote?.provider !== "demo";
-  const blocked = ["queued", "running"].includes(jobStatus || "") || quote?.errors?.length || report?.batches?.some((batch: Config) => ["generating", "outcome_unknown"].includes(batch.status));
+  const paid = ["fal", "openai"].includes(quote?.provider);
+  const blocked = ["queued", "running", "paused", "pausing"].includes(jobStatus || "") || quote?.errors?.length || report?.batches?.some((batch: Config) => ["generating", "outcome_unknown"].includes(batch.status));
   const generate = async () => {
     if (!report || busy) return;
     const current = sequence.current;
@@ -76,6 +76,7 @@ export function StoryImageVariants({ jobId, jobStatus, scene, onSelect, disabled
     <summary>Варианты картинки: {scene.heading || scene.block_id}</summary>
     <p className="microcopy">Генерируются по сохранённому промпту этой сцены. Один вариант — один запрос; озвучка и другие сцены сохраняются. Выбор готовой картинки не обращается к API. Оживление выбранной картинки может потребовать отдельного запуска.</p>
     {disabled && <p className="microcopy">Промпт или текст изменён. Сначала создайте результат текущей версии, затем закажите варианты по нему.</p>}
+    {["paused", "pausing"].includes(jobStatus || "") && <p className="microcopy">Во время паузы можно выбрать сохранённую картинку; новая партия доступна после завершения рендера.</p>}
     <label>Количество вариантов <select aria-label={`Количество вариантов: ${scene.block_id}`} value={count} disabled={busy} onChange={event => setCount(Number(event.target.value))}>
       {[1, 2, 3, 4].map(value => <option key={value} value={value}>{value}</option>)}
     </select></label>

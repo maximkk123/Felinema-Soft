@@ -218,7 +218,7 @@ function App() {
       ...all.filter((existing) => existing.id !== job.id),
     ]);
     setSelectedJobs((all) => ({ ...all, [mode]: job.id, [job.mode]: job.id }));
-    setNotice("Задание добавлено в очередь. Можно продолжать редактировать.");
+    setNotice(job.status === "queued" ? "Задание добавлено в очередь. Можно продолжать редактировать." : "Состояние задания обновлено.");
   };
   const refreshProjects = useCallback(() => {
     const token = ++projectRequest.current;
@@ -663,6 +663,7 @@ function App() {
               importFiles={importFiles}
               uploading={uploading}
               job={currentJob}
+              onJob={onJob}
               run={run}
               busy={busy}
               openLibrary={() => setDialog("library")}

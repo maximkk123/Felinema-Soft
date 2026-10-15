@@ -1,0 +1,30 @@
+{
+  "status": "targeted_verified",
+  "requirements": [
+    "A13 source line493",
+    "A46.2 source lines1906-1910",
+    "B-S09-L3649-4",
+    "B-T050"
+  ],
+  "implementation": [
+    "studio/local_images.py:local_image_request_identity/recover_local_image",
+    "studio/story_variants.py:local request snapshot and receipt recovery"
+  ],
+  "regression_command": ".venv/bin/python -m pytest tests/test_story_variants_v7.py tests/test_local_images_v7.py tests/test_local_compute_v7.py -q",
+  "result": "60 passed, one upstream Starlette deprecation warning",
+  "evidence": "docs/requirements/evidence/b1-local-variant-recovery.xml",
+  "verified": [
+    "Exact local request identity and cache key committed before inference",
+    "Real local fixture child writes decoded PNG and hash receipt; SystemExit occurs before batch output hash",
+    "Recovery succeeds without runtime/weights/generator even after current settings change",
+    "Missing variant output restored from exact committed cache receipt",
+    "Repeat recovery uses same asset ID without duplicate asset registration or provider operations",
+    "Missing/damaged receipt, mismatched receipt identity/recipe hash, corrupted bytes and changed destination never trigger inference or overwrite user content",
+    "Known batch output hash remains sufficient when secondary local cache was deleted; frozen PNG provider remains local after current provider changes"
+  ],
+  "limits": [
+    "Tests use a real isolated fixture process producing PNG, not pretrained neural output quality evidence",
+    "Legacy interrupted batches without trusted output SHA or saved request identity require manual inspection; no guessed recipe or automatic regeneration",
+    "All live-provider/long-form restart scenarios remain separate verification obligations"
+  ]
+}

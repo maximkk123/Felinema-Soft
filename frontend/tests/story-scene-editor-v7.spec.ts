@@ -109,7 +109,7 @@ test("Story scene cards edit one clip, reuse other materials and rebuild without
   expect(editedCues.map((cue: any) => cue.text).join(" ").split(/\s+/)).toEqual(config.script_text.split(/\s+/));
   // Delivery change through the real UI, followed by explicit no-generation action.
   await page.getByLabel("Качество экспорта", { exact: true }).selectOption("720p");
-  const rebuiltResponse = page.waitForResponse(r => r.url().endsWith("/api/story/run") && r.request().method() === "POST");
+  const rebuiltResponse = page.waitForResponse(r => r.url().endsWith(`/api/story/jobs/${voiced.id}/rebuild`) && r.request().method() === "POST");
   await page.getByRole("button", { name: "Пересобрать из готовых материалов", exact: true }).click();
   const rebuildJob = await (await rebuiltResponse).json();
   expect(rebuildJob.config.generation_policy).toBe("cache_only"); work();

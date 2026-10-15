@@ -202,3 +202,26 @@ def test_scene_cards_read_during_fresh_ledger_initialization(project):
         assert response.json()['cost']['operation_count']==0
     with sqlite3.connect(ledger) as db:
         assert db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()==[]
+
+
+def test_caption_editor_keeps_spoken_timing_separate_from_translated_display(project):
+    app,job,root,image,rows=project
+    original_config={**job["config"],"language_profile":{"script_language":"ru","voice_locale":"en-US","subtitle_language":"ar","packaging_language":"de"}}
+    with app.state.store.connection(write=True) as db:
+        db.execute("UPDATE jobs SET config=? WHERE id=?",(json.dumps(original_config),job["id"]))
+    atomic_json(root/"script.json",{"narration_script":"Исходный сценарий на другом языке."})
+    spoken=[{"start":0,"end":2.4,"text":rows[0]["narration"]},{"start":2.4,"end":4.8,"text":rows[1]["narration"]}]
+    displayed=[{**cue,"text":text} for cue,text in zip(spoken,["الجملة الأولى كاملة.","الجملة الثانية كاملة."])]
+    atomic_json(root/"spoken-cues.json",{"cues":spoken,"language":"en-US"})
+    atomic_json(root/"subtitle_cues.json",{"cues":displayed,"text_source":"narration_script"})
+    (root/"narration.wav").write_bytes(b'presence fixture; multilingual rendered audio verified separately')
+    with TestClient(app) as client:
+        response=client.get(f"/api/story/jobs/{job['id']}/captions")
+        assert response.status_code==200,response.text
+        value=response.json()
+        assert value["cues"]==spoken
+        assert value["display_cues"]==displayed
+        assert value["languages"]["voice_locale"]=="en-US"
+        assert value["languages"]["subtitle_language"]=="ar"
+        atomic_json(root/"spoken-cues.json",{"cues":spoken[:1]})
+        assert client.get(f"/api/story/jobs/{job['id']}/captions").status_code==400

@@ -1,0 +1,1436 @@
+{
+  "scope": "Actual browser → saved config → local API/worker → fully decoded P7/P8. P8 uses imported user MP4, no live I2V or paid API evidence.",
+  "captures": [
+    {
+      "id": "P7",
+      "job_id": "d8492706af03481c8acdd5956f649592",
+      "config": {
+        "adapt_script": false,
+        "animated_scene_count": 0,
+        "animation_block_ids": [],
+        "animation_mode": "loop",
+        "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+        "animation_provider": "camera",
+        "animation_resolution": "480p",
+        "audio": {
+          "commentary": [],
+          "ducking": true,
+          "music_asset_id": null,
+          "music_volume": 0.18
+        },
+        "branding": {
+          "accent_color": "#E9AE94",
+          "background_color": "#14241F",
+          "channel_name": "",
+          "enabled": false,
+          "end": null,
+          "font": "DejaVu Sans",
+          "frame_width": 4,
+          "margin": 0.045,
+          "opacity": 0.7,
+          "position": "top_right",
+          "scale": 0.23,
+          "show_play_symbol": false,
+          "start": 0,
+          "tagline": "",
+          "template": "watermark",
+          "text_color": "#F2F4EE"
+        },
+        "budget_override_approved": false,
+        "camera": {
+          "apply_to_animation": false,
+          "center_end": [
+            0.5,
+            0.5
+          ],
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "easing": "smooth",
+          "enabled": true,
+          "hold_end": 0,
+          "hold_start": 0,
+          "intensity": 1,
+          "preset": "zoom_in",
+          "protected_regions": [],
+          "zoom_end": 1.12,
+          "zoom_start": 1
+        },
+        "channel_id": "",
+        "character_lock": false,
+        "character_mode": "auto",
+        "characters": "",
+        "clip_seconds": 5,
+        "duration_max_seconds": 7200,
+        "duration_min_seconds": 1,
+        "duration_mode": "natural",
+        "duration_tolerance_seconds": 0,
+        "episode_id": "",
+        "fit": "pad",
+        "fps": 24,
+        "gemini": {
+          "billing_tier": "unknown",
+          "data_use_accepted": false,
+          "input_usd_per_million": null,
+          "key_env": "GEMINI_API_KEY",
+          "max_output_tokens": 8192,
+          "max_parallel": 1,
+          "model": "",
+          "model_free_tier_confirmed": false,
+          "output_usd_per_million": null,
+          "paid_fallback_approved": false,
+          "price_confirmed_at": "",
+          "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "profile_id": "default",
+          "project_id": "",
+          "requests_per_minute": 5,
+          "spend_policy": "free_only",
+          "tier_confirmed_at": "",
+          "tier_source": "https://aistudio.google.com/",
+          "timeout_seconds": 120
+        },
+        "generation_count": 3,
+        "generation_policy": "allow",
+        "hook": {
+          "allow_spoilers": false,
+          "approved": false,
+          "budget_usd": 2,
+          "candidates": [],
+          "duration": 3,
+          "duration_mode": "within",
+          "executor": "rules",
+          "format": "text_overlay",
+          "generation": 0,
+          "intensity": 1,
+          "local_endpoint": "http://127.0.0.1:11434/v1",
+          "mode": "off",
+          "model": "",
+          "music_volume": 0.18,
+          "provider": "openai",
+          "request_estimate": 0,
+          "selected_id": null,
+          "source_volume": 1,
+          "text": "",
+          "type": "quote",
+          "variants": 3,
+          "voice_id": "",
+          "voice_model": "fal-ai/inworld-tts",
+          "voice_provider": "none"
+        },
+        "idea": "",
+        "image_asset_ids": [
+          "253925b42dce4f39abc0940762790389",
+          "253925b42dce4f39abc0940762790389",
+          "253925b42dce4f39abc0940762790389"
+        ],
+        "image_height": 720,
+        "image_model": "fal-ai/flux/schnell",
+        "image_provider": "assets",
+        "image_size_mode": "auto",
+        "image_width": 1280,
+        "input_mode": "script",
+        "language": "en-US",
+        "language_profile": {
+          "packaging_language": null,
+          "script_language": null,
+          "subtitle_language": null,
+          "voice_locale": null
+        },
+        "llm_reserve_usd": 0.2,
+        "local_device": "auto",
+        "local_image": {
+          "cpu_threads": 4,
+          "device": "cpu",
+          "guidance_scale": 7.5,
+          "model_dir": "",
+          "model_fingerprint": "",
+          "negative_prompt": "",
+          "python": "",
+          "runtime_fingerprint": "",
+          "steps": 20,
+          "timeout_seconds": 3600
+        },
+        "local_model_dir": "",
+        "local_python": "",
+        "local_text_endpoint": "http://127.0.0.1:11434/v1",
+        "local_text_model": "",
+        "max_speech_tempo": 1.2,
+        "max_video_budget_usd": 0,
+        "min_speech_tempo": 0.8,
+        "mode": "story",
+        "openai_image": {
+          "allowance_scope": null,
+          "background": "opaque",
+          "full_cost_allowance_confirmed": false,
+          "key_env": "OPENAI_API_KEY",
+          "model": "gpt-image-2.5-sunburst-2026-09-08",
+          "output_format": "png",
+          "price_source": "https://developers.openai.com/api/docs/pricing",
+          "price_verified_at": "",
+          "quality": "high",
+          "request_cost_usd": null,
+          "timeout_seconds": 300
+        },
+        "openai_text": {
+          "key_env": "OPENAI_API_KEY",
+          "max_output_tokens": 8192,
+          "model": "",
+          "reservation_usd_per_call": 0.2
+        },
+        "orientation": "landscape",
+        "output_resolution": "480p",
+        "paid_generation_approved": false,
+        "pipeline": {
+          "allowed_profiles": [
+            "P6",
+            "P7"
+          ],
+          "constraints": {
+            "allowed_motion": [],
+            "locked_stages": [
+              "text",
+              "image",
+              "animation",
+              "tts"
+            ],
+            "min_animation_pixels": null,
+            "min_export_pixels": 409920,
+            "min_image_pixels": null,
+            "preserve_i2v_count": true,
+            "require_live_access_evidence": false
+          },
+          "mode": "manual",
+          "profile_id": "P7",
+          "snapshot": {
+            "candidate_ids": [
+              "P7"
+            ],
+            "checked_at": "2026-10-15T20:36:36.147890+00:00",
+            "selected_id": "P7",
+            "selection_mode": "manual",
+            "settings_sha256": "c2d0b4b4caa143e896f57d707f10a9d7753434f7c428809fbf79fa4bdf388c51",
+            "version": 1
+          },
+          "template_id": null,
+          "template_version": null
+        },
+        "recurring_characters": [],
+        "safety_margin": 0.15,
+        "scene_camera": {},
+        "script_source": "user",
+        "script_text": "A red shape appears in the centre.\n\nThe picture moves slowly during this scene.\n\nThe final image stays clear and visible.",
+        "seed": 42,
+        "speech_chars_per_second": 13,
+        "speech_speed": 160,
+        "story_blocks": [
+          {
+            "block_id": "opening",
+            "clip_asset_id": null,
+            "heading": "",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": null,
+            "motion_prompt": "",
+            "motion_revision": 0,
+            "motion_seed": null,
+            "target_duration_seconds": null,
+            "text": "A red shape appears in the centre.",
+            "visual_prompt": "",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "authored-middle",
+            "clip_asset_id": null,
+            "heading": "",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": null,
+            "motion_prompt": "",
+            "motion_revision": 0,
+            "motion_seed": null,
+            "target_duration_seconds": null,
+            "text": "The picture moves slowly during this scene.",
+            "visual_prompt": "",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "ending",
+            "clip_asset_id": null,
+            "heading": "",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": null,
+            "motion_prompt": "",
+            "motion_revision": 0,
+            "motion_seed": null,
+            "target_duration_seconds": null,
+            "text": "The final image stays clear and visible.",
+            "visual_prompt": "",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          }
+        ],
+        "style_profile": {},
+        "subtitle_color": "#FFFFFF",
+        "subtitle_cues": null,
+        "subtitle_font_size": 48,
+        "subtitle_position": "bottom",
+        "subtitle_style": null,
+        "subtitles": false,
+        "target_duration_seconds": 15,
+        "text_model": "openai/gpt-4.1-mini",
+        "text_provider": "local_rules",
+        "thumbnail": false,
+        "thumbnail_style": {
+          "accent_color": "#EAB092",
+          "background_color": "#14241F",
+          "channel_name": "",
+          "font": "DejaVu Sans",
+          "generation_prompt": "",
+          "image_focus": 0.5,
+          "opacity": 0.85,
+          "source": "scene",
+          "source_asset_id": null,
+          "subtitle": "",
+          "template_id": "cinematic",
+          "template_version": 1,
+          "text_color": "#FFFFFF",
+          "text_position": "auto",
+          "title": "",
+          "title_size": 72
+        },
+        "title": "Pipeline UI P7",
+        "translations": {
+          "glossary": [],
+          "narration": {
+            "mode": "provided",
+            "segments": []
+          },
+          "packaging": {
+            "mode": "provided",
+            "segments": []
+          },
+          "subtitles": {
+            "mode": "provided",
+            "segments": []
+          }
+        },
+        "tts_model": "fal-ai/inworld-tts",
+        "tts_provider": "local",
+        "visual_references": [],
+        "visual_style": "cinematic animation",
+        "voice": "en-us"
+      },
+      "cards": {
+        "job_id": "d8492706af03481c8acdd5956f649592",
+        "job_status": "completed",
+        "status": "rendered_and_decoded",
+        "scenes": [
+          {
+            "id": "scene-001",
+            "block_id": "opening",
+            "heading": "Scene 1",
+            "narration": "A red shape appears in the centre.",
+            "start": 0,
+            "end": 2.1622708333333334,
+            "duration": 2.1622708333333334,
+            "render_start": 0,
+            "render_end": 2.1666666666666665,
+            "status": "rendered",
+            "requested_motion_mode": "camera",
+            "motion_validation_status": "explicit_camera",
+            "camera": {
+              "preset": "zoom_in",
+              "zoom_start": 1,
+              "zoom_end": 1.12,
+              "center_start": [
+                0.5,
+                0.5
+              ],
+              "center_end": [
+                0.5,
+                0.5
+              ],
+              "reason": "explicit camera path",
+              "easing": "smooth",
+              "hold_start": 0,
+              "hold_end": 0,
+              "api_cost_usd": 0,
+              "object_animation": false,
+              "timeline": "whole_output_scene"
+            },
+            "image": {
+              "sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+              "cache_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+              "source_provider": "asset",
+              "source_quality": "original_cached_image",
+              "width": 640,
+              "height": 360,
+              "duration": 0,
+              "provider": "user_image",
+              "ai_generated": false,
+              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/opening/media/image/0"
+            },
+            "voice": {
+              "sha256": "3654fcb38aa111006275a770179d0d914567f537298150eb14255a8fca3232b6",
+              "cache_key": "8a65b90d2bfa2587f6751ad49f38b01975721d4bf055452518497d9eaa468493",
+              "measured_seconds": 2.1622708333333334,
+              "render_seconds": 2.1622708333333334,
+              "tempo_ratio": 1,
+              "padding_seconds": 0,
+              "provider": null,
+              "ai_generated": null,
+              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/opening/media/voice/0"
+            },
+            "clips": [],
+            "cost": {
+              "confirmed_usd": 0,
+              "unconfirmed_reserved_usd": 0,
+              "operation_count": 0,
+              "batch_hold_count": 0,
+              "batch_reserved_usd": 0,
+              "billing_reconciled": false
+            },
+            "visual_references": []
+          },
+          {
+            "id": "scene-002",
+            "block_id": "authored-middle",
+            "heading": "Scene 2",
+            "narration": "The picture moves slowly during this scene.",
+            "start": 2.1622708333333334,
+            "end": 4.8846875,
+            "duration": 2.7224166666666667,
+            "render_start": 2.1666666666666665,
+            "render_end": 4.916666666666667,
+            "status": "rendered",
+            "requested_motion_mode": "camera",
+            "motion_validation_status": "explicit_camera",
+            "camera": {
+              "preset": "zoom_in",
+              "zoom_start": 1,
+              "zoom_end": 1.12,
+              "center_start": [
+                0.5,
+                0.5
+              ],
+              "center_end": [
+                0.5,
+                0.5
+              ],
+              "reason": "explicit camera path",
+              "easing": "smooth",
+              "hold_start": 0,
+              "hold_end": 0,
+              "api_cost_usd": 0,
+              "object_animation": false,
+              "timeline": "whole_output_scene"
+            },
+            "image": {
+              "sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+              "cache_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+              "source_provider": "asset",
+              "source_quality": "original_cached_image",
+              "width": 640,
+              "height": 360,
+              "duration": 0,
+              "provider": "user_image",
+              "ai_generated": false,
+              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/authored-middle/media/image/0"
+            },
+            "voice": {
+              "sha256": "729f0b301641b56e3f99d266f0ea214a5b014c0dbeb741e7e1553aba7e78cb84",
+              "cache_key": "fe0d045a42f6500a1703192d0165fcb93e3486ea1940cf7e66569580972b4f31",
+              "measured_seconds": 2.7224166666666667,
+              "render_seconds": 2.7224166666666667,
+              "tempo_ratio": 1,
+              "padding_seconds": 0,
+              "provider": null,
+              "ai_generated": null,
+              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/authored-middle/media/voice/0"
+            },
+            "clips": [],
+            "cost": {
+              "confirmed_usd": 0,
+              "unconfirmed_reserved_usd": 0,
+              "operation_count": 0,
+              "batch_hold_count": 0,
+              "batch_reserved_usd": 0,
+              "billing_reconciled": false
+            },
+            "visual_references": []
+          },
+          {
+            "id": "scene-003",
+            "block_id": "ending",
+            "heading": "Scene 3",
+            "narration": "The final image stays clear and visible.",
+            "start": 4.8846875,
+            "end": 7.793958333333333,
+            "duration": 2.9092708333333333,
+            "render_start": 4.916666666666667,
+            "render_end": 7.833333333333333,
+            "status": "rendered",
+            "requested_motion_mode": "camera",
+            "motion_validation_status": "explicit_camera",
+            "camera": {
+              "preset": "zoom_in",
+              "zoom_start": 1,
+              "zoom_end": 1.12,
+              "center_start": [
+                0.5,
+                0.5
+              ],
+              "center_end": [
+                0.5,
+                0.5
+              ],
+              "reason": "explicit camera path",
+              "easing": "smooth",
+              "hold_start": 0,
+              "hold_end": 0,
+              "api_cost_usd": 0,
+              "object_animation": false,
+              "timeline": "whole_output_scene"
+            },
+            "image": {
+              "sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+              "cache_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+              "source_provider": "asset",
+              "source_quality": "original_cached_image",
+              "width": 640,
+              "height": 360,
+              "duration": 0,
+              "provider": "user_image",
+              "ai_generated": false,
+              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/ending/media/image/0"
+            },
+            "voice": {
+              "sha256": "4a023cccb35a4f041ad2829fca1403b651557ea5668e0a4f31bab8f6d17ec6be",
+              "cache_key": "93e673bc9cd79a263320b8f442812c5fc067ceb3e3271a92f64fda7d0acda612",
+              "measured_seconds": 2.9092708333333333,
+              "render_seconds": 2.9092708333333333,
+              "tempo_ratio": 1,
+              "padding_seconds": 0,
+              "provider": null,
+              "ai_generated": null,
+              "url": "/api/story/jobs/d8492706af03481c8acdd5956f649592/scenes/ending/media/voice/0"
+            },
+            "clips": [],
+            "cost": {
+              "confirmed_usd": 0,
+              "unconfirmed_reserved_usd": 0,
+              "operation_count": 0,
+              "batch_hold_count": 0,
+              "batch_reserved_usd": 0,
+              "billing_reconciled": false
+            },
+            "visual_references": []
+          }
+        ],
+        "authored_blocks": [
+          {
+            "block_id": "opening",
+            "clip_asset_id": null,
+            "heading": "Scene 1",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": 42,
+            "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+            "motion_revision": 0,
+            "motion_seed": 42,
+            "target_duration_seconds": null,
+            "text": "A red shape appears in the centre.",
+            "visual_prompt": "cinematic animation. . A red shape appears in the centre.",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "authored-middle",
+            "clip_asset_id": null,
+            "heading": "Scene 2",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": 43,
+            "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+            "motion_revision": 0,
+            "motion_seed": 1042,
+            "target_duration_seconds": null,
+            "text": "The picture moves slowly during this scene.",
+            "visual_prompt": "cinematic animation. . The picture moves slowly during this scene.",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "ending",
+            "clip_asset_id": null,
+            "heading": "Scene 3",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": 44,
+            "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+            "motion_revision": 0,
+            "motion_seed": 2042,
+            "target_duration_seconds": null,
+            "text": "The final image stays clear and visible.",
+            "visual_prompt": "cinematic animation. . The final image stays clear and visible.",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "error": null,
+        "unallocated_cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
+      },
+      "verification": {
+        "type": "video",
+        "duration": 7.833333,
+        "width": 854,
+        "height": 480,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 48000,
+        "bytes": 221813,
+        "video_start_time": 0,
+        "video_duration": 7.833333,
+        "audio_start_time": 0,
+        "audio_duration": 7.833,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": -17.127114,
+          "audio_silent": false,
+          "av_start_delta_seconds": 0,
+          "av_end_delta_seconds": -0.000333,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        },
+        "caption_words_match": true,
+        "spoken_caption_words_match": true,
+        "display_subtitle_language": "en-US",
+        "caption_timing": "measured_phrase_audio",
+        "windows_tested": false
+      },
+      "motion": {
+        "engine": "story-0.8.0-1",
+        "scenes": [
+          {
+            "scene_id": "scene-001",
+            "block_id": "opening",
+            "requested_motion_mode": "camera",
+            "actual_provider": {
+              "provider": "local_camera",
+              "ai_generated": false
+            },
+            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+            "motion_key": null,
+            "cached": false,
+            "generated_seconds": 0
+          },
+          {
+            "scene_id": "scene-002",
+            "block_id": "authored-middle",
+            "requested_motion_mode": "camera",
+            "actual_provider": {
+              "provider": "local_camera",
+              "ai_generated": false
+            },
+            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+            "motion_key": null,
+            "cached": false,
+            "generated_seconds": 0
+          },
+          {
+            "scene_id": "scene-003",
+            "block_id": "ending",
+            "requested_motion_mode": "camera",
+            "actual_provider": {
+              "provider": "local_camera",
+              "ai_generated": false
+            },
+            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+            "motion_key": null,
+            "cached": false,
+            "generated_seconds": 0
+          }
+        ],
+        "paid_calls": false
+      }
+    },
+    {
+      "id": "P8",
+      "job_id": "e8cc9196f759407587ba808a371ac71d",
+      "config": {
+        "adapt_script": false,
+        "animated_scene_count": 1,
+        "animation_block_ids": [
+          "authored-middle"
+        ],
+        "animation_mode": "loop",
+        "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+        "animation_provider": "fal",
+        "animation_resolution": "480p",
+        "audio": {
+          "commentary": [],
+          "ducking": true,
+          "music_asset_id": null,
+          "music_volume": 0.18
+        },
+        "branding": {
+          "accent_color": "#E9AE94",
+          "background_color": "#14241F",
+          "channel_name": "",
+          "enabled": false,
+          "end": null,
+          "font": "DejaVu Sans",
+          "frame_width": 4,
+          "margin": 0.045,
+          "opacity": 0.7,
+          "position": "top_right",
+          "scale": 0.23,
+          "show_play_symbol": false,
+          "start": 0,
+          "tagline": "",
+          "template": "watermark",
+          "text_color": "#F2F4EE"
+        },
+        "budget_override_approved": false,
+        "camera": {
+          "apply_to_animation": false,
+          "center_end": [
+            0.5,
+            0.5
+          ],
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "easing": "smooth",
+          "enabled": true,
+          "hold_end": 0,
+          "hold_start": 0,
+          "intensity": 1,
+          "preset": "zoom_in",
+          "protected_regions": [],
+          "zoom_end": 1.12,
+          "zoom_start": 1
+        },
+        "channel_id": "",
+        "character_lock": false,
+        "character_mode": "auto",
+        "characters": "",
+        "clip_seconds": 5,
+        "duration_max_seconds": 7200,
+        "duration_min_seconds": 1,
+        "duration_mode": "natural",
+        "duration_tolerance_seconds": 0,
+        "episode_id": "",
+        "fit": "pad",
+        "fps": 24,
+        "gemini": {
+          "billing_tier": "unknown",
+          "data_use_accepted": false,
+          "input_usd_per_million": null,
+          "key_env": "GEMINI_API_KEY",
+          "max_output_tokens": 8192,
+          "max_parallel": 1,
+          "model": "",
+          "model_free_tier_confirmed": false,
+          "output_usd_per_million": null,
+          "paid_fallback_approved": false,
+          "price_confirmed_at": "",
+          "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "profile_id": "default",
+          "project_id": "",
+          "requests_per_minute": 5,
+          "spend_policy": "free_only",
+          "tier_confirmed_at": "",
+          "tier_source": "https://aistudio.google.com/",
+          "timeout_seconds": 120
+        },
+        "generation_count": 3,
+        "generation_policy": "allow",
+        "hook": {
+          "allow_spoilers": false,
+          "approved": false,
+          "budget_usd": 2,
+          "candidates": [],
+          "duration": 3,
+          "duration_mode": "within",
+          "executor": "rules",
+          "format": "text_overlay",
+          "generation": 0,
+          "intensity": 1,
+          "local_endpoint": "http://127.0.0.1:11434/v1",
+          "mode": "off",
+          "model": "",
+          "music_volume": 0.18,
+          "provider": "openai",
+          "request_estimate": 0,
+          "selected_id": null,
+          "source_volume": 1,
+          "text": "",
+          "type": "quote",
+          "variants": 3,
+          "voice_id": "",
+          "voice_model": "fal-ai/inworld-tts",
+          "voice_provider": "none"
+        },
+        "idea": "",
+        "image_asset_ids": [
+          "253925b42dce4f39abc0940762790389",
+          "253925b42dce4f39abc0940762790389",
+          "253925b42dce4f39abc0940762790389"
+        ],
+        "image_height": 720,
+        "image_model": "fal-ai/flux/schnell",
+        "image_provider": "assets",
+        "image_size_mode": "auto",
+        "image_width": 1280,
+        "input_mode": "script",
+        "language": "en-US",
+        "language_profile": {
+          "packaging_language": null,
+          "script_language": null,
+          "subtitle_language": null,
+          "voice_locale": null
+        },
+        "llm_reserve_usd": 0.2,
+        "local_device": "auto",
+        "local_image": {
+          "cpu_threads": 4,
+          "device": "cpu",
+          "guidance_scale": 7.5,
+          "model_dir": "",
+          "model_fingerprint": "",
+          "negative_prompt": "",
+          "python": "",
+          "runtime_fingerprint": "",
+          "steps": 20,
+          "timeout_seconds": 3600
+        },
+        "local_model_dir": "",
+        "local_python": "",
+        "local_text_endpoint": "http://127.0.0.1:11434/v1",
+        "local_text_model": "",
+        "max_speech_tempo": 1.2,
+        "max_video_budget_usd": 0,
+        "min_speech_tempo": 0.8,
+        "mode": "story",
+        "openai_image": {
+          "allowance_scope": null,
+          "background": "opaque",
+          "full_cost_allowance_confirmed": false,
+          "key_env": "OPENAI_API_KEY",
+          "model": "gpt-image-2.5-sunburst-2026-09-08",
+          "output_format": "png",
+          "price_source": "https://developers.openai.com/api/docs/pricing",
+          "price_verified_at": "",
+          "quality": "high",
+          "request_cost_usd": null,
+          "timeout_seconds": 300
+        },
+        "openai_text": {
+          "key_env": "OPENAI_API_KEY",
+          "max_output_tokens": 8192,
+          "model": "",
+          "reservation_usd_per_call": 0.2
+        },
+        "orientation": "landscape",
+        "output_resolution": "480p",
+        "paid_generation_approved": false,
+        "pipeline": {
+          "allowed_profiles": [
+            "P6",
+            "P7"
+          ],
+          "constraints": {
+            "allowed_motion": [],
+            "locked_stages": [
+              "text",
+              "image",
+              "animation",
+              "tts"
+            ],
+            "min_animation_pixels": null,
+            "min_export_pixels": 409920,
+            "min_image_pixels": null,
+            "preserve_i2v_count": true,
+            "require_live_access_evidence": false
+          },
+          "mode": "manual",
+          "profile_id": "P8",
+          "snapshot": {
+            "candidate_ids": [
+              "P8"
+            ],
+            "checked_at": "2026-10-15T20:36:40.994994+00:00",
+            "selected_id": "P8",
+            "selection_mode": "manual",
+            "settings_sha256": "6bd2bbead15907c767d867b815ef8c3ee053c226462c50c01e796a6d7b0f3cc9",
+            "version": 1
+          },
+          "template_id": null,
+          "template_version": null
+        },
+        "recurring_characters": [],
+        "safety_margin": 0.15,
+        "scene_camera": {},
+        "script_source": "user",
+        "script_text": "A red shape appears in the centre.\n\nThe picture moves slowly during this scene.\n\nThe final image stays clear and visible.",
+        "seed": 42,
+        "speech_chars_per_second": 13,
+        "speech_speed": 160,
+        "story_blocks": [
+          {
+            "block_id": "opening",
+            "clip_asset_id": null,
+            "heading": "",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": null,
+            "motion_prompt": "",
+            "motion_revision": 0,
+            "motion_seed": null,
+            "target_duration_seconds": null,
+            "text": "A red shape appears in the centre.",
+            "visual_prompt": "",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "authored-middle",
+            "clip_asset_id": "bf71d511bc0e4a7b83264883280b33b9",
+            "heading": "",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": null,
+            "motion_prompt": "",
+            "motion_revision": 0,
+            "motion_seed": null,
+            "target_duration_seconds": null,
+            "text": "The picture moves slowly during this scene.",
+            "visual_prompt": "",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "ending",
+            "clip_asset_id": null,
+            "heading": "",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": null,
+            "motion_prompt": "",
+            "motion_revision": 0,
+            "motion_seed": null,
+            "target_duration_seconds": null,
+            "text": "The final image stays clear and visible.",
+            "visual_prompt": "",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          }
+        ],
+        "style_profile": {},
+        "subtitle_color": "#FFFFFF",
+        "subtitle_cues": null,
+        "subtitle_font_size": 48,
+        "subtitle_position": "bottom",
+        "subtitle_style": null,
+        "subtitles": false,
+        "target_duration_seconds": 15,
+        "text_model": "openai/gpt-4.1-mini",
+        "text_provider": "local_rules",
+        "thumbnail": false,
+        "thumbnail_style": {
+          "accent_color": "#EAB092",
+          "background_color": "#14241F",
+          "channel_name": "",
+          "font": "DejaVu Sans",
+          "generation_prompt": "",
+          "image_focus": 0.5,
+          "opacity": 0.85,
+          "source": "scene",
+          "source_asset_id": null,
+          "subtitle": "",
+          "template_id": "cinematic",
+          "template_version": 1,
+          "text_color": "#FFFFFF",
+          "text_position": "auto",
+          "title": "",
+          "title_size": 72
+        },
+        "title": "Pipeline UI P8",
+        "translations": {
+          "glossary": [],
+          "narration": {
+            "mode": "provided",
+            "segments": []
+          },
+          "packaging": {
+            "mode": "provided",
+            "segments": []
+          },
+          "subtitles": {
+            "mode": "provided",
+            "segments": []
+          }
+        },
+        "tts_model": "fal-ai/inworld-tts",
+        "tts_provider": "local",
+        "visual_references": [],
+        "visual_style": "cinematic animation",
+        "voice": "en-us"
+      },
+      "cards": {
+        "job_id": "e8cc9196f759407587ba808a371ac71d",
+        "job_status": "completed",
+        "status": "rendered_and_decoded",
+        "scenes": [
+          {
+            "id": "scene-001",
+            "block_id": "opening",
+            "heading": "Scene 1",
+            "narration": "A red shape appears in the centre.",
+            "start": 0,
+            "end": 2.1622708333333334,
+            "duration": 2.1622708333333334,
+            "render_start": 0,
+            "render_end": 2.1666666666666665,
+            "status": "rendered",
+            "requested_motion_mode": "camera",
+            "motion_validation_status": "explicit_camera",
+            "camera": {
+              "preset": "zoom_in",
+              "zoom_start": 1,
+              "zoom_end": 1.12,
+              "center_start": [
+                0.5,
+                0.5
+              ],
+              "center_end": [
+                0.5,
+                0.5
+              ],
+              "reason": "explicit camera path",
+              "easing": "smooth",
+              "hold_start": 0,
+              "hold_end": 0,
+              "api_cost_usd": 0,
+              "object_animation": false,
+              "timeline": "whole_output_scene"
+            },
+            "image": {
+              "sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+              "cache_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+              "source_provider": "asset",
+              "source_quality": "original_cached_image",
+              "width": 640,
+              "height": 360,
+              "duration": 0,
+              "provider": "user_image",
+              "ai_generated": false,
+              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/opening/media/image/0"
+            },
+            "voice": {
+              "sha256": "3654fcb38aa111006275a770179d0d914567f537298150eb14255a8fca3232b6",
+              "cache_key": "8a65b90d2bfa2587f6751ad49f38b01975721d4bf055452518497d9eaa468493",
+              "measured_seconds": 2.1622708333333334,
+              "render_seconds": 2.1622708333333334,
+              "tempo_ratio": 1,
+              "padding_seconds": 0,
+              "provider": null,
+              "ai_generated": null,
+              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/opening/media/voice/0"
+            },
+            "clips": [],
+            "cost": {
+              "confirmed_usd": 0,
+              "unconfirmed_reserved_usd": 0,
+              "operation_count": 0,
+              "batch_hold_count": 0,
+              "batch_reserved_usd": 0,
+              "billing_reconciled": false
+            },
+            "visual_references": []
+          },
+          {
+            "id": "scene-002",
+            "block_id": "authored-middle",
+            "heading": "Scene 2",
+            "narration": "The picture moves slowly during this scene.",
+            "start": 2.1622708333333334,
+            "end": 4.8846875,
+            "duration": 2.7224166666666667,
+            "render_start": 2.1666666666666665,
+            "render_end": 4.916666666666667,
+            "status": "rendered",
+            "requested_motion_mode": "asset",
+            "motion_validation_status": "user_clip_unreviewed",
+            "image": {
+              "sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+              "cache_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+              "source_provider": "asset",
+              "source_quality": "original_cached_image",
+              "width": 640,
+              "height": 360,
+              "duration": 0,
+              "provider": "user_image",
+              "ai_generated": false,
+              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/authored-middle/media/image/0"
+            },
+            "voice": {
+              "sha256": "729f0b301641b56e3f99d266f0ea214a5b014c0dbeb741e7e1553aba7e78cb84",
+              "cache_key": "fe0d045a42f6500a1703192d0165fcb93e3486ea1940cf7e66569580972b4f31",
+              "measured_seconds": 2.7224166666666667,
+              "render_seconds": 2.7224166666666667,
+              "tempo_ratio": 1,
+              "padding_seconds": 0,
+              "provider": null,
+              "ai_generated": null,
+              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/authored-middle/media/voice/0"
+            },
+            "clips": [
+              {
+                "sha256": "ddaf94e6a58d1d32bd90f930dc5ebc9d4e065cc13825d30477cf020217f07ad8",
+                "cache_key": "8a11ee9fba30871adc5331ce391e1589f9bdb635f59a727f60020b22f69b6edc",
+                "metadata": {
+                  "type": "video",
+                  "duration": 6,
+                  "width": 640,
+                  "height": 360,
+                  "has_audio": false,
+                  "video_codec": "h264",
+                  "audio_codec": null,
+                  "fps": "24/1",
+                  "color_transfer": null,
+                  "color_primaries": null,
+                  "color_space": null,
+                  "sample_rate": 0,
+                  "bytes": 15550,
+                  "video_start_time": 0,
+                  "video_duration": 6,
+                  "audio_start_time": null,
+                  "audio_duration": null,
+                  "decoded": true,
+                  "verified": true,
+                  "signal_checks": {
+                    "black_intervals": [],
+                    "audio_rms_db": null,
+                    "audio_silent": false,
+                    "av_start_delta_seconds": null,
+                    "av_end_delta_seconds": null,
+                    "warnings": [],
+                    "semantic_lip_sync_verified": false
+                  }
+                },
+                "cached": true,
+                "motion_check": {
+                  "status": "user_clip_unreviewed",
+                  "visual_reviewed": false
+                },
+                "requested_motion_mode": "asset",
+                "provider": "user_clip",
+                "ai_generated": false,
+                "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/authored-middle/media/clip/0",
+                "seed": 1042
+              }
+            ],
+            "cost": {
+              "confirmed_usd": 0,
+              "unconfirmed_reserved_usd": 0,
+              "operation_count": 0,
+              "batch_hold_count": 0,
+              "batch_reserved_usd": 0,
+              "billing_reconciled": false
+            },
+            "visual_references": []
+          },
+          {
+            "id": "scene-003",
+            "block_id": "ending",
+            "heading": "Scene 3",
+            "narration": "The final image stays clear and visible.",
+            "start": 4.8846875,
+            "end": 7.793958333333333,
+            "duration": 2.9092708333333333,
+            "render_start": 4.916666666666667,
+            "render_end": 7.833333333333333,
+            "status": "rendered",
+            "requested_motion_mode": "camera",
+            "motion_validation_status": "explicit_camera",
+            "camera": {
+              "preset": "zoom_in",
+              "zoom_start": 1,
+              "zoom_end": 1.12,
+              "center_start": [
+                0.5,
+                0.5
+              ],
+              "center_end": [
+                0.5,
+                0.5
+              ],
+              "reason": "explicit camera path",
+              "easing": "smooth",
+              "hold_start": 0,
+              "hold_end": 0,
+              "api_cost_usd": 0,
+              "object_animation": false,
+              "timeline": "whole_output_scene"
+            },
+            "image": {
+              "sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+              "cache_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+              "source_provider": "asset",
+              "source_quality": "original_cached_image",
+              "width": 640,
+              "height": 360,
+              "duration": 0,
+              "provider": "user_image",
+              "ai_generated": false,
+              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/ending/media/image/0"
+            },
+            "voice": {
+              "sha256": "4a023cccb35a4f041ad2829fca1403b651557ea5668e0a4f31bab8f6d17ec6be",
+              "cache_key": "93e673bc9cd79a263320b8f442812c5fc067ceb3e3271a92f64fda7d0acda612",
+              "measured_seconds": 2.9092708333333333,
+              "render_seconds": 2.9092708333333333,
+              "tempo_ratio": 1,
+              "padding_seconds": 0,
+              "provider": null,
+              "ai_generated": null,
+              "url": "/api/story/jobs/e8cc9196f759407587ba808a371ac71d/scenes/ending/media/voice/0"
+            },
+            "clips": [],
+            "cost": {
+              "confirmed_usd": 0,
+              "unconfirmed_reserved_usd": 0,
+              "operation_count": 0,
+              "batch_hold_count": 0,
+              "batch_reserved_usd": 0,
+              "billing_reconciled": false
+            },
+            "visual_references": []
+          }
+        ],
+        "authored_blocks": [
+          {
+            "block_id": "opening",
+            "clip_asset_id": null,
+            "heading": "Scene 1",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": 42,
+            "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+            "motion_revision": 0,
+            "motion_seed": 42,
+            "target_duration_seconds": null,
+            "text": "A red shape appears in the centre.",
+            "visual_prompt": "cinematic animation. . A red shape appears in the centre.",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "authored-middle",
+            "clip_asset_id": "bf71d511bc0e4a7b83264883280b33b9",
+            "heading": "Scene 2",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": 43,
+            "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+            "motion_revision": 0,
+            "motion_seed": 1042,
+            "target_duration_seconds": null,
+            "text": "The picture moves slowly during this scene.",
+            "visual_prompt": "cinematic animation. . The picture moves slowly during this scene.",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "ending",
+            "clip_asset_id": null,
+            "heading": "Scene 3",
+            "image_asset_id": "253925b42dce4f39abc0940762790389",
+            "image_revision": 0,
+            "image_seed": 44,
+            "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+            "motion_revision": 0,
+            "motion_seed": 2042,
+            "target_duration_seconds": null,
+            "text": "The final image stays clear and visible.",
+            "visual_prompt": "cinematic animation. . The final image stays clear and visible.",
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "error": null,
+        "unallocated_cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
+      },
+      "verification": {
+        "type": "video",
+        "duration": 7.833333,
+        "width": 854,
+        "height": 480,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 48000,
+        "bytes": 217801,
+        "video_start_time": 0,
+        "video_duration": 7.833333,
+        "audio_start_time": 0,
+        "audio_duration": 7.833,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": -17.127114,
+          "audio_silent": false,
+          "av_start_delta_seconds": 0,
+          "av_end_delta_seconds": -0.000333,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        },
+        "caption_words_match": true,
+        "spoken_caption_words_match": true,
+        "display_subtitle_language": "en-US",
+        "caption_timing": "measured_phrase_audio",
+        "windows_tested": false
+      },
+      "motion": {
+        "engine": "story-0.8.0-1",
+        "scenes": [
+          {
+            "scene_id": "scene-001",
+            "block_id": "opening",
+            "requested_motion_mode": "camera",
+            "actual_provider": {
+              "provider": "local_camera",
+              "ai_generated": false
+            },
+            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+            "motion_key": null,
+            "cached": false,
+            "generated_seconds": 0
+          },
+          {
+            "scene_id": "scene-002",
+            "block_id": "authored-middle",
+            "requested_motion_mode": "asset",
+            "validation": {
+              "status": "user_clip_unreviewed",
+              "visual_reviewed": false
+            },
+            "source_clip": "/tmp/felinema-camera-browser-v7/cache/story/motion/8a11ee9fba30871adc5331ce391e1589f9bdb635f59a727f60020b22f69b6edc/motion.mp4",
+            "source_metadata": {
+              "type": "video",
+              "duration": 6,
+              "width": 640,
+              "height": 360,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "24/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 15550,
+              "video_start_time": 0,
+              "video_duration": 6,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cycle_period_seconds": 5.75,
+            "shot": 0,
+            "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+            "motion_key": "8a11ee9fba30871adc5331ce391e1589f9bdb635f59a727f60020b22f69b6edc",
+            "seed": 1042,
+            "actual_provider": {
+              "provider": "user_clip",
+              "ai_generated": false,
+              "asset_id": "98b5609f11b7400486f83851de9da020",
+              "source_sha256": "ddaf94e6a58d1d32bd90f930dc5ebc9d4e065cc13825d30477cf020217f07ad8"
+            },
+            "cached": true
+          },
+          {
+            "scene_id": "scene-003",
+            "block_id": "ending",
+            "requested_motion_mode": "camera",
+            "actual_provider": {
+              "provider": "local_camera",
+              "ai_generated": false
+            },
+            "source_image": "/tmp/felinema-camera-browser-v7/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
+            "motion_key": null,
+            "cached": false,
+            "generated_seconds": 0
+          }
+        ],
+        "paid_calls": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="10.349716">
+<testsuite name="story-visual-review-v7.spec.ts" timestamp="2026-10-15T20:50:53.703Z" hostname="" tests="1" failures="0" skipped="0" time="9.527" errors="0">
+<testcase name="changed narration requires human source review, then keeps actual image/clip bytes and refreshes voice" classname="story-visual-review-v7.spec.ts" time="9.527">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,12 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="5.055465">
+<testsuite name="niche-discovery-v7.spec.ts" timestamp="2026-10-15T20:36:18.690Z" hostname="" tests="2" failures="0" skipped="0" time="3.086" errors="0">
+<testcase name="bounded research persists, missing OAuth is explicit, and a delayed result stays with its channel" classname="niche-discovery-v7.spec.ts" time="1.733">
+</testcase>
+<testcase name="stale initial reads cannot erase a completed discovery; lost responses retain the exact request identity" classname="niche-discovery-v7.spec.ts" time="1.353">
+</testcase>
+</testsuite>
+<testsuite name="niche-research-v7.spec.ts" timestamp="2026-10-15T20:36:18.690Z" hostname="" tests="1" failures="0" skipped="0" time="1.219" errors="0">
+<testcase name="niche research opens without a fabricated report and saves an explicit per-channel policy" classname="niche-research-v7.spec.ts" time="1.219">
+</testcase>
+</testsuite>
+</testsuites>

@@ -6,8 +6,28 @@ from pathlib import Path
 import re
 from .models import HookConfig, HookCandidate, Clip, Overlay, Cue
 from .runtime import atomic_json, ffmpeg
+from .languages import base_language, normalize_locale
 
-_SAFE_QUESTIONS={'Что произошло дальше?','Чем закончилась эта история?','Что изменилось в этот момент?','What happened next?','How did this story end?'}
+_QUESTION_BY_LANGUAGE={
+    'ru':'Что произошло дальше?', 'en':'What happened next?', 'de':'Was geschah danach?',
+    'fr':"Que s’est-il passé ensuite ?", 'es':'¿Qué pasó después?', 'ar':'ماذا حدث بعد ذلك؟',
+    'zh':'接下来发生了什么？', 'pt':'O que aconteceu depois?', 'it':'Che cosa è successo dopo?',
+    'ja':'その後、何が起きたのでしょうか？', 'ko':'그다음에 무슨 일이 일어났을까요?',
+    'uk':'Що сталося далі?', 'hi':'आगे क्या हुआ?', 'tr':'Sonra ne oldu?',
+}
+_SAFE_QUESTIONS=set(_QUESTION_BY_LANGUAGE.values())|{'Чем закончилась эта история?','Что изменилось в этот момент?','How did this story end?'}
+_QUESTION_LANGUAGES={text:language for language,text in _QUESTION_BY_LANGUAGE.items()}|{
+    'Чем закончилась эта история?':'ru','Что изменилось в этот момент?':'ru','How did this story end?':'en'}
+
+
+def _question(language):
+    text=_QUESTION_BY_LANGUAGE.get(base_language(language))
+    if text is None:
+        raise ValueError(f'Готовый вопрос для языка {language} отсутствует. Введите хук на нужном языке вручную или выберите дословную цитату; другой язык автоматически не подставляется.')
+    return text
+
+
+def _has_question(text):return any(mark in text for mark in '?？؟')
 
 
 def _hash(value):return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
@@ -47,9 +67,32 @@ def evidence_for_story(config):
     return result
 
 
-def generate_hook_events(hook,evidence,ctx):
+def evidence_for_story_voice(config):
+    """Preview only known source/provided speech, without generating translations."""
+    from autotube.story import _known_speech_inputs
+    from .language_profiles import localize_narration,resolve_languages,needs_translation
+    languages=resolve_languages(config.language_profile,config.language)
+    inputs=_known_speech_inputs(config)
+    if inputs is None:
+        if needs_translation(languages['script_language'],languages['voice_locale']):
+            raise ValueError('Для вариантов хука сначала предоставьте сюжетные блоки и переводы озвучки; скрытый перевод или генерация сценария не запускаются.')
+        return evidence_for_story(config.model_dump()),languages['voice_locale']
+    def unavailable(*args):
+        raise ValueError('Для предпросмотра хука добавьте готовые переводы озвучки. Автоперевод выполняется только при явном запуске Story с разрешённым бюджетом.')
+    spoken,_=localize_narration(config,inputs,cache_stage=unavailable,client=None)
+    blocks=[item for item in spoken if item.get('kind')=='narration']
+    evidence=[]
+    for index,block in enumerate(blocks):
+        text='\n\n'.join(item['text'] for item in spoken if item.get('block_id')==block['block_id'])
+        evidence.append({'id':f'scene-{index+1:03d}','text':text,'start':index*config.clip_seconds,'end':(index+1)*config.clip_seconds,
+                         'source':'provided_spoken_text','is_spoiler':index==len(blocks)-1})
+    return evidence,languages['voice_locale']
+
+
+def generate_hook_events(hook,evidence,ctx,*,language='ru'):
     hook=HookConfig.model_validate(hook.model_dump() if isinstance(hook,HookConfig) else hook)
     if hook.mode=='off':return {'candidates':[],'selected':None,'events':[],'duration_delta':0,'warnings':[],'provenance':{'executor':'disabled','api_calls':0}}
+    language=normalize_locale(language)
     known={str(e['id']):e for e in evidence};warnings=[];candidates=[]
     eligible=[e for e in evidence if hook.allow_spoilers or not e.get('is_spoiler')]
     if not eligible:eligible=evidence[:1]
@@ -64,9 +107,15 @@ def generate_hook_events(hook,evidence,ctx):
             for clip in candidate.clips:
                 if not any(known[i].get('asset_id')==clip.asset_id and known[i].get('start',0)<=clip.start and known[i].get('end',0)>=(clip.end or 0) for i in candidate.evidence_ids):raise ValueError('Интервал хука не подтверждён исходным материалом')
             if candidate.verified_quote and not any(candidate.text in known[i].get('text','') for i in candidate.evidence_ids):raise ValueError('Цитата хука отсутствует в исходнике')
+            if candidate.text in _SAFE_QUESTIONS and not candidate.verified_quote and _QUESTION_LANGUAGES[candidate.text]!=base_language(language):
+                raise ValueError('Сохранённый вопрос хука не соответствует выбранному языку. Создайте варианты заново или задайте собственный текст.')
         candidates=hook.candidates
     else:
-        ranked=sorted(eligible,key=lambda e:-(int('?' in e.get('text',''))+int(bool(re.search(r'\b(no|not|never|нет|не|никогда)\b',e.get('text',''),re.I)))+.5*int(bool(e.get('text')))))
+        ranked=sorted(eligible,key=lambda e:-(int(_has_question(e.get('text','')))+int(bool(re.search(r'\b(no|not|never|нет|не|никогда)\b',e.get('text',''),re.I)))+.5*int(bool(e.get('text')))))
+        if hook.type=='question' and not any(_has_question(e.get('text','')) for e in ranked):
+            _question(language)  # Fail unsupported fallback before any model request.
+        if hook.type=='question' and base_language(language) not in _QUESTION_BY_LANGUAGE:
+            ranked=[item for item in ranked if _has_question(item.get('text',''))]
         if hook.executor in ('local_model','api','hybrid'):
             from .cloud import semantic_json
             limited=[{k:v for k,v in e.items() if k in ('id','text','start','end','source')} for e in ranked[:40]]
@@ -85,7 +134,7 @@ def generate_hook_events(hook,evidence,ctx):
         seen=set()
         for e in ranked:
             text=e.get('hook_text',e.get('text','')).strip()
-            if hook.type=='question' and '?' not in text:text='Что произошло дальше?'
+            if hook.type=='question' and not _has_question(text):text=_question(language)
             if hook.type=='visual':text=''
             if len(text)>max(80,int(hook.duration*24)):
                 # Readability never justifies inventing or cutting a quotation mid-word.
@@ -104,7 +153,7 @@ def generate_hook_events(hook,evidence,ctx):
     if len(candidates)<hook.variants:warnings.append(f'Достаточных разных вариантов найдено {len(candidates)} из {hook.variants}; выдуманные реплики не добавлены.')
     if hook.executor=='rules':warnings.append('Хук выбран локальными правилами по доступным фактам; нейросетевое понимание и рост удержания не заявляются.')
     if hook.voice_provider!='none':warnings.append('Голос применяется только при рендере выбранного варианта; создание текстовых вариантов не синтезирует речь.')
-    return {'candidates':[c.model_dump() for c in candidates],'selected':selected.model_dump(),'events':[{'start':0,'end':hook.duration,'text':selected.text,'style':{'animation':'pop' if hook.intensity else 'none','intensity':hook.intensity}}] if selected.text else [],'duration_delta':hook.duration if hook.duration_mode=='extend' else 0,'warnings':warnings,'provenance':{'executor':hook.executor,'model':hook.model if hook.executor!='rules' else None,'api_calls':0 if hook.executor in ('rules','local_model') else 'provider_ledger','evidence_ids':selected.evidence_ids,'quote_verified':selected.verified_quote}}
+    return {'candidates':[c.model_dump() for c in candidates],'selected':selected.model_dump(),'events':[{'start':0,'end':hook.duration,'text':selected.text,'style':{'animation':'pop' if hook.intensity else 'none','intensity':hook.intensity}}] if selected.text else [],'duration_delta':hook.duration if hook.duration_mode=='extend' else 0,'warnings':warnings,'provenance':{'executor':hook.executor,'model':hook.model if hook.executor!='rules' else None,'api_calls':0 if hook.executor in ('rules','local_model') else 'provider_ledger','evidence_ids':selected.evidence_ids,'quote_verified':selected.verified_quote,'language':language}}
 
 
 def apply_editor_hook(config,plan,ctx,output_dir=None):
@@ -115,7 +164,8 @@ def apply_editor_hook(config,plan,ctx,output_dir=None):
     if hook.mode=='off':return config,plan,None
     if config.mode=='autocut' and config.autocut.selection=='continuous' and (hook.duration_mode=='extend' or hook.format=='montage'):
         raise ValueError('Цельный AutoCut допускает хук только поверх начала без добавочного интервала; выберите сюжетную сборку для тизера')
-    evidence=evidence_for_editor(config,ctx);manifest=generate_hook_events(hook,evidence,ctx)
+    language=config.faceless.language if config.mode=='faceless' else config.subtitles.language
+    evidence=evidence_for_editor(config,ctx);manifest=generate_hook_events(hook,evidence,ctx,language=language if language!='auto' else 'ru')
     selected=HookCandidate.model_validate(manifest['selected'])
     if hook.duration_mode=='extend':
         # An explicit teaser uses only a validated interval; all old final-time cues shift.

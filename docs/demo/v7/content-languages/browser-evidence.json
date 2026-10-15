@@ -1,0 +1,247 @@
+{
+  "job_id": "90853055e9b64ef3bd67ee970bb3e7fc",
+  "profile": {
+    "script_language": "ru",
+    "voice_locale": "en-US",
+    "subtitle_language": "ar",
+    "packaging_language": "de"
+  },
+  "source_preserved": true,
+  "playback": true,
+  "provider_requests": 0,
+  "metadata": {
+    "title": "Das Licht des Leuchtturms",
+    "description": "Am Abend erhellte der Leuchtturm die Küste.\n\nDas Boot kehrte nach Hause zurück.",
+    "tags": [
+      "Felinema",
+      "en-US"
+    ],
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Am Abend"
+      },
+      {
+        "start": 2.525,
+        "title": "Nach Hause"
+      }
+    ],
+    "contains_synthetic_media": true,
+    "format": "long",
+    "published": false,
+    "language": "de",
+    "audio_language": "en-US"
+  },
+  "verification": {
+    "type": "video",
+    "duration": 4.25,
+    "width": 1280,
+    "height": 720,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 198949,
+    "video_start_time": 0,
+    "video_duration": 4.25,
+    "audio_start_time": 0,
+    "audio_duration": 4.25,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -17.883487,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0,
+      "av_end_delta_seconds": 0,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": false,
+    "spoken_caption_words_match": true,
+    "display_subtitle_language": "ar",
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  },
+  "narration": {
+    "version": "source-bound-translation-v1",
+    "role": "narration",
+    "source_language": "ru",
+    "target_language": "en-US",
+    "mode": "provided",
+    "original_text": "Вечером маяк зажёг свет.\n\nЛодка вернулась домой.",
+    "translated_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+    "segments": [
+      {
+        "source_id": "block-1",
+        "source_text": "Вечером маяк зажёг свет.",
+        "source_sha256": "2cdb621190fe4a11f7ccd95175d5dee5cbf69caa1641c937438bb7d0bfe49a25",
+        "source_language": "ru",
+        "text": "At dusk, the lighthouse lit the shore.",
+        "text_sha256": "70f22f0cd3ea96af5b6dd152fde372a05b99a9e76e7320df9401cda8c1f30935",
+        "method": "provided",
+        "revision": "manual-1792096291252"
+      },
+      {
+        "source_id": "block-2",
+        "source_text": "Лодка вернулась домой.",
+        "source_sha256": "276a4eac64b284351563fac753151dc466022b39f614cbc2b6cb80e36891dbf5",
+        "source_language": "ru",
+        "text": "The boat returned home.",
+        "text_sha256": "6f5b77957e89ab6faa5f52ae47a47190d92d1882a0559513ba3b1014b66dd507",
+        "method": "provided",
+        "revision": "manual-1792096291356"
+      }
+    ],
+    "glossary": [],
+    "semantic_fidelity_verified": false,
+    "checks": [
+      "stable source IDs and order",
+      "written numbers unchanged",
+      "explicit glossary preserved"
+    ],
+    "limits": [
+      "Structural checks and model instructions do not prove absence of all added or omitted meaning.",
+      "No translation output changes permissions or provider budgets."
+    ],
+    "effective_languages": {
+      "script_language": "ru",
+      "voice_locale": "en-US",
+      "voice_language": "en",
+      "subtitle_language": "ar",
+      "packaging_language": "de"
+    },
+    "spoken_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home."
+  },
+  "captions": {
+    "cue_timing": "final",
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.5252291666666666,
+        "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+        "words": [],
+        "accent": false,
+        "speaker": ""
+      },
+      {
+        "start": 2.5252291666666666,
+        "end": 4.242333333333333,
+        "text": "عاد القارب إلى البيت.",
+        "words": [],
+        "accent": false,
+        "speaker": ""
+      }
+    ],
+    "style": {
+      "enabled": false,
+      "export": false,
+      "source": "manual",
+      "cue_timing": "timeline",
+      "cue_asset_id": null,
+      "asset_id": null,
+      "cues": [],
+      "language": "auto",
+      "provider": "local",
+      "model_path": null,
+      "cloud_model": null,
+      "audio_channel": "mix",
+      "approved": false,
+      "budget_usd": 0,
+      "estimate_usd": 0,
+      "template_id": "clean",
+      "template_version": 1,
+      "selection_mode": "pinned",
+      "allowed_families": [],
+      "auto_keywords": false,
+      "style_locks": [],
+      "preset": "clean",
+      "word_mode": "highlight",
+      "keywords": [],
+      "show_speaker": false,
+      "exit_animation": "none",
+      "font": "DejaVu Sans",
+      "font_asset": null,
+      "size": 52,
+      "bold": true,
+      "italic": false,
+      "uppercase": false,
+      "spacing": 0,
+      "line_spacing": 1.15,
+      "color": "#ffffff",
+      "accent_color": "#e9b19b",
+      "outline_color": "#151716",
+      "outline": 2,
+      "shadow": 1,
+      "background": true,
+      "background_color": "#151716",
+      "background_opacity": 0.6,
+      "max_lines": 2,
+      "margin_horizontal": 55,
+      "animation_speed": 1,
+      "animation_intensity": 1,
+      "glow": 0,
+      "word_timing_fallback": "phrase",
+      "font_weight": 700,
+      "animation": "none",
+      "position": "bottom",
+      "max_words": 10,
+      "margin": 55
+    },
+    "style_selection": {
+      "policy_version": 1,
+      "mode": "pinned",
+      "template_id": "clean",
+      "reason": "Пользователь закрепил шаблон; оформление сохранено.",
+      "keywords": [],
+      "changed": false
+    },
+    "renderer": "libass",
+    "renderer_cues": [
+      {
+        "start": 0,
+        "end": 2.5252291666666666,
+        "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+        "font": "Noto Sans Arabic",
+        "font_size": 62.85,
+        "automatic_font_scale": 1.8131
+      },
+      {
+        "start": 2.5252291666666666,
+        "end": 4.242333333333333,
+        "text": "عاد القارب إلى البيت.",
+        "font": "Noto Sans Arabic",
+        "font_size": 62.85,
+        "automatic_font_scale": 1.8131
+      }
+    ],
+    "warnings": [
+      "Нет достоверных word timestamps: вместо пословной подсветки применяется фразовый стиль."
+    ],
+    "word_timing_source": "unavailable_phrase_fallback"
+  },
+  "spoken": {
+    "cues": [
+      {
+        "start": 0,
+        "end": 2.5252291666666666,
+        "text": "At dusk, the lighthouse lit the shore.",
+        "block_id": "block-1",
+        "words": []
+      },
+      {
+        "start": 2.5252291666666666,
+        "end": 4.242333333333333,
+        "text": "The boat returned home.",
+        "block_id": "block-2",
+        "words": []
+      }
+    ],
+    "language": "en-US",
+    "text_source": "full_spoken_narration"
+  }
+}

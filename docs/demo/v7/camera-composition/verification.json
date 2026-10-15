@@ -1,0 +1,1578 @@
+{
+  "kind": "real_local_cpu_composition_and_ffmpeg_render",
+  "provider_requests": 0,
+  "capabilities": {
+    "version": "cpu-composition-v1",
+    "face": {
+      "available": true,
+      "method": "opencv_haar",
+      "semantic_identity": false,
+      "version": "4.14.0",
+      "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+    },
+    "ocr": {
+      "available": true,
+      "method": "tesseract_tsv",
+      "languages": [
+        "eng",
+        "osd"
+      ],
+      "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+      "traineddata": {
+        "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+        "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+      }
+    },
+    "geometry": {
+      "available": true,
+      "method": "uniform_border_foreground",
+      "semantic_object_classes": false
+    },
+    "api_requests": 0,
+    "requires_gpu": false
+  },
+  "source_modules": {
+    "studio/camera.py": "614cdc3a08f6e5a3d308637265acfb069f2f4f262eed3ce02f9f80703f5a3b7a",
+    "studio/camera_analysis.py": "477c787b35e96f8f78e8b35308c63c2672c1f230a40cd2ef496f67e8a2c011e3"
+  },
+  "limitations": [
+    "Geometry/English OCR/frontal Haar are not semantic understanding or all-script/all-face coverage.",
+    "Matplotlib installed sample photo used for local analysis/render; no face identity inference.",
+    "Camera only; no neural image generation or object animation."
+  ],
+  "cases": [
+    {
+      "name": "object-focus",
+      "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+      "source": "/workspace/Felinema-Soft/docs/demo/v7/camera-composition/local-object.png",
+      "video_sha256": "ddaf94e6a58d1d32bd90f930dc5ebc9d4e065cc13825d30477cf020217f07ad8",
+      "output": "object-focus.mp4",
+      "measured": {
+        "type": "video",
+        "duration": 6.0,
+        "width": 640,
+        "height": 360,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 15550,
+        "video_start_time": 0.0,
+        "video_duration": 6.0,
+        "audio_start_time": null,
+        "audio_duration": null
+      },
+      "full_decode": true,
+      "red_region_widths": [
+        141,
+        143,
+        145
+      ],
+      "camera": {
+        "enabled": true,
+        "apply_to_animation": false,
+        "preset": "custom",
+        "zoom_start": 1.0,
+        "zoom_end": 1.036,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.48515625,
+          0.5013888888888889
+        ],
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "intensity": 1.0,
+        "protected_regions": []
+      },
+      "evidence": {
+        "status": "motion",
+        "api_requests": 0,
+        "fit_blocked": false,
+        "is_video": false,
+        "scene_seconds": 6,
+        "semantic_quality_verified": false,
+        "analysis": {
+          "width": 640,
+          "height": 360,
+          "exif_orientation": 1,
+          "regions": [
+            {
+              "kind": "foreground_geometry",
+              "bbox": [
+                0.35,
+                0.25277777777777777,
+                0.6203125,
+                0.75
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "uniform_border_contrast_not_object_class",
+              "foreground_fraction": 0.09853
+            }
+          ],
+          "coverage": {
+            "face": "frontal_haar_only_not_all_faces",
+            "text": "english_ocr_only_other_scripts_unverified",
+            "object_semantics": "unavailable",
+            "geometry": "uniform_border_foreground_envelope"
+          },
+          "diagnostics": [],
+          "semantic_quality_verified": false,
+          "limitations": [
+            "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+            "English OCR does not cover all scripts or prove text meaning.",
+            "Foreground geometry is not object, chart or scene-semantic recognition."
+          ],
+          "version": "cpu-composition-v1",
+          "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+          "capabilities": {
+            "version": "cpu-composition-v1",
+            "face": {
+              "available": true,
+              "method": "opencv_haar",
+              "semantic_identity": false,
+              "version": "4.14.0",
+              "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+            },
+            "ocr": {
+              "available": true,
+              "method": "tesseract_tsv",
+              "languages": [
+                "eng",
+                "osd"
+              ],
+              "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+              "traineddata": {
+                "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+              }
+            },
+            "geometry": {
+              "available": true,
+              "method": "uniform_border_foreground",
+              "semantic_object_classes": false
+            },
+            "api_requests": 0,
+            "requires_gpu": false
+          },
+          "api_requests": 0,
+          "cache_hit": true,
+          "cache_key": "532463fa25aa0f079d6c72f7367a25de3edadf6e0f4aeb1b52bbbf4a237848d0"
+        },
+        "regions": [
+          {
+            "kind": "foreground_geometry",
+            "bbox": [
+              0.35,
+              0.25277777777777777,
+              0.6203125,
+              0.75
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "uniform_border_contrast_not_object_class",
+            "foreground_fraction": 0.09853,
+            "source_bbox": [
+              0.35,
+              0.25277777777777777,
+              0.6203125,
+              0.75
+            ]
+          }
+        ],
+        "lost_by_base_fit": [],
+        "decision_key": "8428686f4ab7d0993948cead94b8542ea59611bfdef7df0b46ec135adbd55554",
+        "choice": "focus",
+        "path": {
+          "preset": "custom",
+          "zoom_start": 1.0,
+          "zoom_end": 1.036,
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "center_end": [
+            0.48515625,
+            0.5013888888888889
+          ],
+          "reason": "explicit camera path",
+          "easing": "smooth",
+          "hold_start": 0,
+          "hold_end": 0,
+          "api_cost_usd": 0,
+          "object_animation": false,
+          "timeline": "whole_output_scene",
+          "auto_choice": "focus"
+        },
+        "tested_candidates": [
+          {
+            "choice": "focus",
+            "all_path_contains_protected_regions": true
+          }
+        ],
+        "protected_regions": [
+          [
+            0.35,
+            0.25277777777777777,
+            0.6203125,
+            0.75
+          ]
+        ],
+        "reason": "Локальные области внимания сохранены на всей траектории; скорость ограничена длительностью сцены. Геометрия не доказывает смысловую полноту."
+      }
+    },
+    {
+      "name": "object-neighbour",
+      "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+      "source": "/workspace/Felinema-Soft/docs/demo/v7/camera-composition/local-object.png",
+      "video_sha256": "3cf047d214b9479d3797373909591000860ef30260b04acbb6ff2907848e0a5e",
+      "output": "object-neighbour.mp4",
+      "measured": {
+        "type": "video",
+        "duration": 6.0,
+        "width": 640,
+        "height": 360,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 15065,
+        "video_start_time": 0.0,
+        "video_duration": 6.0,
+        "audio_start_time": null,
+        "audio_duration": null
+      },
+      "full_decode": true,
+      "red_region_widths": [
+        145,
+        143,
+        141
+      ],
+      "camera": {
+        "enabled": true,
+        "apply_to_animation": false,
+        "preset": "custom",
+        "zoom_start": 1.036,
+        "zoom_end": 1.0,
+        "center_start": [
+          0.48515625,
+          0.5013888888888889
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "intensity": 1.0,
+        "protected_regions": []
+      },
+      "evidence": {
+        "status": "motion",
+        "api_requests": 0,
+        "fit_blocked": false,
+        "is_video": false,
+        "scene_seconds": 6,
+        "semantic_quality_verified": false,
+        "analysis": {
+          "width": 640,
+          "height": 360,
+          "exif_orientation": 1,
+          "regions": [
+            {
+              "kind": "foreground_geometry",
+              "bbox": [
+                0.35,
+                0.25277777777777777,
+                0.6203125,
+                0.75
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "uniform_border_contrast_not_object_class",
+              "foreground_fraction": 0.09853
+            }
+          ],
+          "coverage": {
+            "face": "frontal_haar_only_not_all_faces",
+            "text": "english_ocr_only_other_scripts_unverified",
+            "object_semantics": "unavailable",
+            "geometry": "uniform_border_foreground_envelope"
+          },
+          "diagnostics": [],
+          "semantic_quality_verified": false,
+          "limitations": [
+            "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+            "English OCR does not cover all scripts or prove text meaning.",
+            "Foreground geometry is not object, chart or scene-semantic recognition."
+          ],
+          "version": "cpu-composition-v1",
+          "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+          "capabilities": {
+            "version": "cpu-composition-v1",
+            "face": {
+              "available": true,
+              "method": "opencv_haar",
+              "semantic_identity": false,
+              "version": "4.14.0",
+              "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+            },
+            "ocr": {
+              "available": true,
+              "method": "tesseract_tsv",
+              "languages": [
+                "eng",
+                "osd"
+              ],
+              "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+              "traineddata": {
+                "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+              }
+            },
+            "geometry": {
+              "available": true,
+              "method": "uniform_border_foreground",
+              "semantic_object_classes": false
+            },
+            "api_requests": 0,
+            "requires_gpu": false
+          },
+          "api_requests": 0,
+          "cache_hit": true,
+          "cache_key": "532463fa25aa0f079d6c72f7367a25de3edadf6e0f4aeb1b52bbbf4a237848d0"
+        },
+        "regions": [
+          {
+            "kind": "foreground_geometry",
+            "bbox": [
+              0.35,
+              0.25277777777777777,
+              0.6203125,
+              0.75
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "uniform_border_contrast_not_object_class",
+            "foreground_fraction": 0.09853,
+            "source_bbox": [
+              0.35,
+              0.25277777777777777,
+              0.6203125,
+              0.75
+            ]
+          }
+        ],
+        "lost_by_base_fit": [],
+        "decision_key": "ac2fe7ca1db6d04833c0df0bfcb93ec2e0be2c567d67ca010225077f0378a913",
+        "choice": "reveal",
+        "path": {
+          "preset": "custom",
+          "zoom_start": 1.036,
+          "zoom_end": 1.0,
+          "center_start": [
+            0.48515625,
+            0.5013888888888889
+          ],
+          "center_end": [
+            0.5,
+            0.5
+          ],
+          "reason": "explicit camera path",
+          "easing": "smooth",
+          "hold_start": 0,
+          "hold_end": 0,
+          "api_cost_usd": 0,
+          "object_animation": false,
+          "timeline": "whole_output_scene",
+          "auto_choice": "reveal"
+        },
+        "tested_candidates": [
+          {
+            "choice": "reveal",
+            "all_path_contains_protected_regions": true
+          }
+        ],
+        "protected_regions": [
+          [
+            0.35,
+            0.25277777777777777,
+            0.6203125,
+            0.75
+          ]
+        ],
+        "reason": "Локальные области внимания сохранены на всей траектории; скорость ограничена длительностью сцены. Геометрия не доказывает смысловую полноту."
+      }
+    },
+    {
+      "name": "edge-chart",
+      "source_sha256": "d37e52d970c51c96065020e117951d196808131a2e04a6ea2da1469babe2058e",
+      "source": "/workspace/Felinema-Soft/docs/demo/v7/camera-composition/local-chart.png",
+      "video_sha256": "f51f7e890493b5fce9023657099635536498697938fd7a4e60a9d4c14672343d",
+      "output": "edge-chart.mp4",
+      "measured": {
+        "type": "video",
+        "duration": 6.0,
+        "width": 640,
+        "height": 360,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 8024,
+        "video_start_time": 0.0,
+        "video_duration": 6.0,
+        "audio_start_time": null,
+        "audio_duration": null
+      },
+      "full_decode": true,
+      "red_region_widths": [
+        141,
+        141,
+        141
+      ],
+      "camera": {
+        "enabled": true,
+        "apply_to_animation": false,
+        "preset": "static",
+        "zoom_start": 1.0,
+        "zoom_end": 1.0,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "intensity": 1,
+        "protected_regions": []
+      },
+      "evidence": {
+        "status": "static",
+        "api_requests": 0,
+        "fit_blocked": false,
+        "is_video": false,
+        "scene_seconds": 6,
+        "semantic_quality_verified": false,
+        "analysis": {
+          "width": 640,
+          "height": 360,
+          "exif_orientation": 1,
+          "regions": [
+            {
+              "kind": "text_candidate",
+              "bbox": [
+                0.0,
+                0.0,
+                0.37125,
+                0.10944444444444444
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "ocr_word_threshold_55_not_semantic",
+              "word_count": 3
+            },
+            {
+              "kind": "foreground_geometry",
+              "bbox": [
+                0.0,
+                0.0,
+                0.6203125,
+                0.9722222222222222
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "uniform_border_contrast_not_object_class",
+              "foreground_fraction": 0.10863
+            }
+          ],
+          "coverage": {
+            "face": "frontal_haar_only_not_all_faces",
+            "text": "english_ocr_only_other_scripts_unverified",
+            "object_semantics": "unavailable",
+            "geometry": "uniform_border_foreground_envelope"
+          },
+          "diagnostics": [],
+          "semantic_quality_verified": false,
+          "limitations": [
+            "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+            "English OCR does not cover all scripts or prove text meaning.",
+            "Foreground geometry is not object, chart or scene-semantic recognition."
+          ],
+          "version": "cpu-composition-v1",
+          "source_sha256": "d37e52d970c51c96065020e117951d196808131a2e04a6ea2da1469babe2058e",
+          "capabilities": {
+            "version": "cpu-composition-v1",
+            "face": {
+              "available": true,
+              "method": "opencv_haar",
+              "semantic_identity": false,
+              "version": "4.14.0",
+              "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+            },
+            "ocr": {
+              "available": true,
+              "method": "tesseract_tsv",
+              "languages": [
+                "eng",
+                "osd"
+              ],
+              "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+              "traineddata": {
+                "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+              }
+            },
+            "geometry": {
+              "available": true,
+              "method": "uniform_border_foreground",
+              "semantic_object_classes": false
+            },
+            "api_requests": 0,
+            "requires_gpu": false
+          },
+          "api_requests": 0,
+          "cache_hit": true,
+          "cache_key": "ba8934203bf9f0576f3f2e62c4529f851a482284e5fd0454f5ca53b10c7768bc"
+        },
+        "regions": [
+          {
+            "kind": "text_candidate",
+            "bbox": [
+              0.0,
+              0.0,
+              0.37125,
+              0.10944444444444444
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "ocr_word_threshold_55_not_semantic",
+            "word_count": 3,
+            "source_bbox": [
+              0.0,
+              0.0,
+              0.37125,
+              0.10944444444444444
+            ]
+          },
+          {
+            "kind": "foreground_geometry",
+            "bbox": [
+              0.0,
+              0.0,
+              0.6203125,
+              0.9722222222222222
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "uniform_border_contrast_not_object_class",
+            "foreground_fraction": 0.10863,
+            "source_bbox": [
+              0.0,
+              0.0,
+              0.6203125,
+              0.9722222222222222
+            ]
+          }
+        ],
+        "lost_by_base_fit": [],
+        "decision_key": "65d49e6372e53a04b2adde9728521a8c50532ef7839b4913b5f81de4807665ec",
+        "tested_candidates": [
+          {
+            "choice": "focus",
+            "all_path_contains_protected_regions": false
+          },
+          {
+            "choice": "reveal",
+            "all_path_contains_protected_regions": false
+          },
+          {
+            "choice": "pan_right",
+            "all_path_contains_protected_regions": false
+          },
+          {
+            "choice": "pan_left",
+            "all_path_contains_protected_regions": false
+          }
+        ],
+        "protected_regions": [
+          [
+            0.0,
+            0.0,
+            0.37125,
+            0.10944444444444444
+          ],
+          [
+            0.0,
+            0.0,
+            0.6203125,
+            0.9722222222222222
+          ]
+        ],
+        "reason": "Допустимое движение обрезало бы защищённые области; сохранён полный кадр."
+      }
+    },
+    {
+      "name": "real-photo",
+      "source_sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+      "source": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/matplotlib/mpl-data/sample_data/grace_hopper.jpg",
+      "video_sha256": "c56754a78f0f458ff8ac93ee7fd612ab6c752e9e90952a82e2ff2d237048ab5e",
+      "output": "real-photo.mp4",
+      "measured": {
+        "type": "video",
+        "duration": 6.0,
+        "width": 640,
+        "height": 360,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": "bt470bg",
+        "sample_rate": 0,
+        "bytes": 215083,
+        "video_start_time": 0.0,
+        "video_duration": 6.0,
+        "audio_start_time": null,
+        "audio_duration": null
+      },
+      "full_decode": true,
+      "red_region_widths": [
+        268,
+        272,
+        278
+      ],
+      "camera": {
+        "enabled": true,
+        "apply_to_animation": false,
+        "preset": "custom",
+        "zoom_start": 1.0,
+        "zoom_end": 1.036,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.4826254826254826,
+          0.4826254826254826
+        ],
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "intensity": 1.0,
+        "protected_regions": []
+      },
+      "evidence": {
+        "status": "motion",
+        "api_requests": 0,
+        "fit_blocked": false,
+        "is_video": false,
+        "scene_seconds": 6,
+        "semantic_quality_verified": false,
+        "analysis": {
+          "width": 512,
+          "height": 600,
+          "exif_orientation": 1,
+          "regions": [
+            {
+              "kind": "face_candidate",
+              "bbox": [
+                0.262734375,
+                0.13499999999999998,
+                0.776328125,
+                0.5850000000000001
+              ],
+              "confidence": "supported",
+              "score_kind": "haar_margin_not_probability",
+              "score": 4.5832
+            },
+            {
+              "kind": "text_candidate",
+              "bbox": [
+                0.0,
+                0.06833333333333333,
+                0.08140625,
+                0.18666666666666665
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "ocr_word_threshold_55_not_semantic",
+              "word_count": 1
+            },
+            {
+              "kind": "text_candidate",
+              "bbox": [
+                0.438125,
+                0.44666666666666666,
+                0.499375,
+                0.48333333333333334
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "ocr_word_threshold_55_not_semantic",
+              "word_count": 1
+            },
+            {
+              "kind": "text_candidate",
+              "bbox": [
+                0.139296875,
+                0.7916666666666666,
+                0.341171875,
+                0.8766666666666667
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "ocr_word_threshold_55_not_semantic",
+              "word_count": 1
+            }
+          ],
+          "coverage": {
+            "face": "frontal_haar_only_not_all_faces",
+            "text": "english_ocr_only_other_scripts_unverified",
+            "object_semantics": "unavailable",
+            "geometry": "unknown_complex_background"
+          },
+          "diagnostics": [],
+          "semantic_quality_verified": false,
+          "limitations": [
+            "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+            "English OCR does not cover all scripts or prove text meaning.",
+            "Foreground geometry is not object, chart or scene-semantic recognition."
+          ],
+          "version": "cpu-composition-v1",
+          "source_sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+          "capabilities": {
+            "version": "cpu-composition-v1",
+            "face": {
+              "available": true,
+              "method": "opencv_haar",
+              "semantic_identity": false,
+              "version": "4.14.0",
+              "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+            },
+            "ocr": {
+              "available": true,
+              "method": "tesseract_tsv",
+              "languages": [
+                "eng",
+                "osd"
+              ],
+              "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+              "traineddata": {
+                "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+              }
+            },
+            "geometry": {
+              "available": true,
+              "method": "uniform_border_foreground",
+              "semantic_object_classes": false
+            },
+            "api_requests": 0,
+            "requires_gpu": false
+          },
+          "api_requests": 0,
+          "cache_hit": true,
+          "cache_key": "9e7acff5b8a826630dd2ada8cb1223b261c1a23dea4e5808418e5b9435f3ded3"
+        },
+        "regions": [
+          {
+            "kind": "face_candidate",
+            "bbox": [
+              0.3861125,
+              0.13499999999999995,
+              0.6326375000000001,
+              0.5850000000000001
+            ],
+            "confidence": "supported",
+            "score_kind": "haar_margin_not_probability",
+            "score": 4.5832,
+            "source_bbox": [
+              0.262734375,
+              0.13499999999999998,
+              0.776328125,
+              0.5850000000000001
+            ]
+          },
+          {
+            "kind": "text_candidate",
+            "bbox": [
+              0.26,
+              0.06833333333333333,
+              0.29907500000000004,
+              0.18666666666666665
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "ocr_word_threshold_55_not_semantic",
+            "word_count": 1,
+            "source_bbox": [
+              0.0,
+              0.06833333333333333,
+              0.08140625,
+              0.18666666666666665
+            ]
+          },
+          {
+            "kind": "text_candidate",
+            "bbox": [
+              0.47029999999999994,
+              0.4466666666666666,
+              0.4997,
+              0.48333333333333334
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "ocr_word_threshold_55_not_semantic",
+            "word_count": 1,
+            "source_bbox": [
+              0.438125,
+              0.44666666666666666,
+              0.499375,
+              0.48333333333333334
+            ]
+          },
+          {
+            "kind": "text_candidate",
+            "bbox": [
+              0.3268625,
+              0.7916666666666666,
+              0.42376250000000004,
+              0.8766666666666666
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "ocr_word_threshold_55_not_semantic",
+            "word_count": 1,
+            "source_bbox": [
+              0.139296875,
+              0.7916666666666666,
+              0.341171875,
+              0.8766666666666667
+            ]
+          }
+        ],
+        "lost_by_base_fit": [],
+        "decision_key": "14ff2f237a4310a01a7b05a4e9bebf53824fc8e16849a03601686e63c7e53dae",
+        "choice": "focus",
+        "path": {
+          "preset": "custom",
+          "zoom_start": 1.0,
+          "zoom_end": 1.036,
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "center_end": [
+            0.4826254826254826,
+            0.4826254826254826
+          ],
+          "reason": "explicit camera path",
+          "easing": "smooth",
+          "hold_start": 0,
+          "hold_end": 0,
+          "api_cost_usd": 0,
+          "object_animation": false,
+          "timeline": "whole_output_scene",
+          "auto_choice": "focus"
+        },
+        "tested_candidates": [
+          {
+            "choice": "focus",
+            "all_path_contains_protected_regions": true
+          }
+        ],
+        "protected_regions": [
+          [
+            0.3861125,
+            0.13499999999999995,
+            0.6326375000000001,
+            0.5850000000000001
+          ],
+          [
+            0.26,
+            0.06833333333333333,
+            0.29907500000000004,
+            0.18666666666666665
+          ],
+          [
+            0.47029999999999994,
+            0.4466666666666666,
+            0.4997,
+            0.48333333333333334
+          ],
+          [
+            0.3268625,
+            0.7916666666666666,
+            0.42376250000000004,
+            0.8766666666666666
+          ]
+        ],
+        "reason": "Локальные области внимания сохранены на всей траектории; скорость ограничена длительностью сцены. Геометрия не доказывает смысловую полноту."
+      }
+    },
+    {
+      "name": "unknown-stylized",
+      "source_sha256": "437b03c2e1f9d4d15571d791e6660ad24d68576af8ddf55b2e2d9d56cb711594",
+      "source": "/workspace/Felinema-Soft/examples/local_models/sintel-frame-012.jpg",
+      "video_sha256": "461882bd6a4dcf2c7cf73a2d2fc54eac939bb1596090594145a1c8805e80ae43",
+      "output": "unknown-stylized.mp4",
+      "measured": {
+        "type": "video",
+        "duration": 6.0,
+        "width": 640,
+        "height": 360,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": "bt470bg",
+        "sample_rate": 0,
+        "bytes": 23525,
+        "video_start_time": 0.0,
+        "video_duration": 6.0,
+        "audio_start_time": null,
+        "audio_duration": null
+      },
+      "full_decode": true,
+      "red_region_widths": [
+        8,
+        8,
+        8
+      ],
+      "camera": {
+        "enabled": true,
+        "apply_to_animation": false,
+        "preset": "static",
+        "zoom_start": 1.0,
+        "zoom_end": 1.0,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "intensity": 1,
+        "protected_regions": []
+      },
+      "evidence": {
+        "status": "static",
+        "api_requests": 0,
+        "fit_blocked": false,
+        "is_video": false,
+        "scene_seconds": 6,
+        "semantic_quality_verified": false,
+        "analysis": {
+          "width": 384,
+          "height": 164,
+          "exif_orientation": 1,
+          "regions": [],
+          "coverage": {
+            "face": "frontal_haar_only_not_all_faces",
+            "text": "english_ocr_only_other_scripts_unverified",
+            "object_semantics": "unavailable",
+            "geometry": "unknown_complex_background"
+          },
+          "diagnostics": [],
+          "semantic_quality_verified": false,
+          "limitations": [
+            "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+            "English OCR does not cover all scripts or prove text meaning.",
+            "Foreground geometry is not object, chart or scene-semantic recognition."
+          ],
+          "version": "cpu-composition-v1",
+          "source_sha256": "437b03c2e1f9d4d15571d791e6660ad24d68576af8ddf55b2e2d9d56cb711594",
+          "capabilities": {
+            "version": "cpu-composition-v1",
+            "face": {
+              "available": true,
+              "method": "opencv_haar",
+              "semantic_identity": false,
+              "version": "4.14.0",
+              "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+            },
+            "ocr": {
+              "available": true,
+              "method": "tesseract_tsv",
+              "languages": [
+                "eng",
+                "osd"
+              ],
+              "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+              "traineddata": {
+                "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+              }
+            },
+            "geometry": {
+              "available": true,
+              "method": "uniform_border_foreground",
+              "semantic_object_classes": false
+            },
+            "api_requests": 0,
+            "requires_gpu": false
+          },
+          "api_requests": 0,
+          "cache_hit": true,
+          "cache_key": "1f82dd7c703f8a5215ee438fb8572d405d9117290e3bc401291f63632c24f25f"
+        },
+        "regions": [],
+        "lost_by_base_fit": [],
+        "decision_key": "eeb7ee4ac5b598ce01536296b9d58947cb4bdeb732ce7d6782f9b3cdbdf8da95",
+        "reason": "Недостаточно надёжных данных об областях внимания; сохранена полная композиция."
+      }
+    },
+    {
+      "name": "portrait",
+      "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+      "source": "/workspace/Felinema-Soft/docs/demo/v7/camera-composition/local-object.png",
+      "video_sha256": "9567bfc55a3e61ba6408ada22b2f5f471c3c5026d7ebf8050faba5826a80087c",
+      "output": "portrait.mp4",
+      "measured": {
+        "type": "video",
+        "duration": 6.0,
+        "width": 360,
+        "height": 640,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 20337,
+        "video_start_time": 0.0,
+        "video_duration": 6.0,
+        "audio_start_time": null,
+        "audio_duration": null
+      },
+      "full_decode": true,
+      "red_region_widths": [
+        79,
+        80,
+        81
+      ],
+      "camera": {
+        "enabled": true,
+        "apply_to_animation": false,
+        "preset": "custom",
+        "zoom_start": 1.0,
+        "zoom_end": 1.036,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.48515625,
+          0.500439453125
+        ],
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "intensity": 1.0,
+        "protected_regions": []
+      },
+      "evidence": {
+        "status": "motion",
+        "api_requests": 0,
+        "fit_blocked": false,
+        "is_video": false,
+        "scene_seconds": 6,
+        "semantic_quality_verified": false,
+        "analysis": {
+          "width": 640,
+          "height": 360,
+          "exif_orientation": 1,
+          "regions": [
+            {
+              "kind": "foreground_geometry",
+              "bbox": [
+                0.35,
+                0.25277777777777777,
+                0.6203125,
+                0.75
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "uniform_border_contrast_not_object_class",
+              "foreground_fraction": 0.09853
+            }
+          ],
+          "coverage": {
+            "face": "frontal_haar_only_not_all_faces",
+            "text": "english_ocr_only_other_scripts_unverified",
+            "object_semantics": "unavailable",
+            "geometry": "uniform_border_foreground_envelope"
+          },
+          "diagnostics": [],
+          "semantic_quality_verified": false,
+          "limitations": [
+            "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+            "English OCR does not cover all scripts or prove text meaning.",
+            "Foreground geometry is not object, chart or scene-semantic recognition."
+          ],
+          "version": "cpu-composition-v1",
+          "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+          "capabilities": {
+            "version": "cpu-composition-v1",
+            "face": {
+              "available": true,
+              "method": "opencv_haar",
+              "semantic_identity": false,
+              "version": "4.14.0",
+              "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+            },
+            "ocr": {
+              "available": true,
+              "method": "tesseract_tsv",
+              "languages": [
+                "eng",
+                "osd"
+              ],
+              "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+              "traineddata": {
+                "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+              }
+            },
+            "geometry": {
+              "available": true,
+              "method": "uniform_border_foreground",
+              "semantic_object_classes": false
+            },
+            "api_requests": 0,
+            "requires_gpu": false
+          },
+          "api_requests": 0,
+          "cache_hit": true,
+          "cache_key": "532463fa25aa0f079d6c72f7367a25de3edadf6e0f4aeb1b52bbbf4a237848d0"
+        },
+        "regions": [
+          {
+            "kind": "foreground_geometry",
+            "bbox": [
+              0.35,
+              0.42177734375,
+              0.6203125,
+              0.5791015625
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "uniform_border_contrast_not_object_class",
+            "foreground_fraction": 0.09853,
+            "source_bbox": [
+              0.35,
+              0.25277777777777777,
+              0.6203125,
+              0.75
+            ]
+          }
+        ],
+        "lost_by_base_fit": [],
+        "decision_key": "8a65ec5cc220d34e72ccf5dbf5037a14a533c39dcc17f23f7800dec4cae5b8c6",
+        "choice": "focus",
+        "path": {
+          "preset": "custom",
+          "zoom_start": 1.0,
+          "zoom_end": 1.036,
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "center_end": [
+            0.48515625,
+            0.500439453125
+          ],
+          "reason": "explicit camera path",
+          "easing": "smooth",
+          "hold_start": 0,
+          "hold_end": 0,
+          "api_cost_usd": 0,
+          "object_animation": false,
+          "timeline": "whole_output_scene",
+          "auto_choice": "focus"
+        },
+        "tested_candidates": [
+          {
+            "choice": "focus",
+            "all_path_contains_protected_regions": true
+          }
+        ],
+        "protected_regions": [
+          [
+            0.35,
+            0.42177734375,
+            0.6203125,
+            0.5791015625
+          ]
+        ],
+        "reason": "Локальные области внимания сохранены на всей траектории; скорость ограничена длительностью сцены. Геометрия не доказывает смысловую полноту."
+      }
+    },
+    {
+      "name": "square",
+      "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+      "source": "/workspace/Felinema-Soft/docs/demo/v7/camera-composition/local-object.png",
+      "video_sha256": "68231ad4c0aede5ccab4bd9974b771dc102adbe5d6b730565009bc7f1b602937",
+      "output": "square.mp4",
+      "measured": {
+        "type": "video",
+        "duration": 6.0,
+        "width": 480,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 18576,
+        "video_start_time": 0.0,
+        "video_duration": 6.0,
+        "audio_start_time": null,
+        "audio_duration": null
+      },
+      "full_decode": true,
+      "red_region_widths": [
+        105,
+        107,
+        109
+      ],
+      "camera": {
+        "enabled": true,
+        "apply_to_animation": false,
+        "preset": "custom",
+        "zoom_start": 1.0,
+        "zoom_end": 1.036,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.48515625,
+          0.50078125
+        ],
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "intensity": 1.0,
+        "protected_regions": []
+      },
+      "evidence": {
+        "status": "motion",
+        "api_requests": 0,
+        "fit_blocked": false,
+        "is_video": false,
+        "scene_seconds": 6,
+        "semantic_quality_verified": false,
+        "analysis": {
+          "width": 640,
+          "height": 360,
+          "exif_orientation": 1,
+          "regions": [
+            {
+              "kind": "foreground_geometry",
+              "bbox": [
+                0.35,
+                0.25277777777777777,
+                0.6203125,
+                0.75
+              ],
+              "confidence": "supported_geometry",
+              "score_kind": "uniform_border_contrast_not_object_class",
+              "foreground_fraction": 0.09853
+            }
+          ],
+          "coverage": {
+            "face": "frontal_haar_only_not_all_faces",
+            "text": "english_ocr_only_other_scripts_unverified",
+            "object_semantics": "unavailable",
+            "geometry": "uniform_border_foreground_envelope"
+          },
+          "diagnostics": [],
+          "semantic_quality_verified": false,
+          "limitations": [
+            "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+            "English OCR does not cover all scripts or prove text meaning.",
+            "Foreground geometry is not object, chart or scene-semantic recognition."
+          ],
+          "version": "cpu-composition-v1",
+          "source_sha256": "02857c3230e09458dccc88b49f5b80b21e891cae9ef58014c4c604cf495f0d59",
+          "capabilities": {
+            "version": "cpu-composition-v1",
+            "face": {
+              "available": true,
+              "method": "opencv_haar",
+              "semantic_identity": false,
+              "version": "4.14.0",
+              "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+            },
+            "ocr": {
+              "available": true,
+              "method": "tesseract_tsv",
+              "languages": [
+                "eng",
+                "osd"
+              ],
+              "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+              "traineddata": {
+                "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+                "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+              }
+            },
+            "geometry": {
+              "available": true,
+              "method": "uniform_border_foreground",
+              "semantic_object_classes": false
+            },
+            "api_requests": 0,
+            "requires_gpu": false
+          },
+          "api_requests": 0,
+          "cache_hit": true,
+          "cache_key": "532463fa25aa0f079d6c72f7367a25de3edadf6e0f4aeb1b52bbbf4a237848d0"
+        },
+        "regions": [
+          {
+            "kind": "foreground_geometry",
+            "bbox": [
+              0.35,
+              0.3609375,
+              0.6203125,
+              0.640625
+            ],
+            "confidence": "supported_geometry",
+            "score_kind": "uniform_border_contrast_not_object_class",
+            "foreground_fraction": 0.09853,
+            "source_bbox": [
+              0.35,
+              0.25277777777777777,
+              0.6203125,
+              0.75
+            ]
+          }
+        ],
+        "lost_by_base_fit": [],
+        "decision_key": "f225496b33f95dadb526c84e2f665eadf5975cedd15c90ca0e1bb8be47dab364",
+        "choice": "focus",
+        "path": {
+          "preset": "custom",
+          "zoom_start": 1.0,
+          "zoom_end": 1.036,
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "center_end": [
+            0.48515625,
+            0.50078125
+          ],
+          "reason": "explicit camera path",
+          "easing": "smooth",
+          "hold_start": 0,
+          "hold_end": 0,
+          "api_cost_usd": 0,
+          "object_animation": false,
+          "timeline": "whole_output_scene",
+          "auto_choice": "focus"
+        },
+        "tested_candidates": [
+          {
+            "choice": "focus",
+            "all_path_contains_protected_regions": true
+          }
+        ],
+        "protected_regions": [
+          [
+            0.35,
+            0.3609375,
+            0.6203125,
+            0.640625
+          ]
+        ],
+        "reason": "Локальные области внимания сохранены на всей траектории; скорость ограничена длительностью сцены. Геометрия не доказывает смысловую полноту."
+      }
+    }
+  ],
+  "base_crop_rejection": {
+    "status": "static",
+    "api_requests": 0,
+    "fit_blocked": true,
+    "is_video": false,
+    "scene_seconds": 6,
+    "semantic_quality_verified": false,
+    "analysis": {
+      "width": 640,
+      "height": 360,
+      "exif_orientation": 1,
+      "regions": [
+        {
+          "kind": "text_candidate",
+          "bbox": [
+            0.0,
+            0.0,
+            0.37125,
+            0.10944444444444444
+          ],
+          "confidence": "supported_geometry",
+          "score_kind": "ocr_word_threshold_55_not_semantic",
+          "word_count": 3
+        },
+        {
+          "kind": "foreground_geometry",
+          "bbox": [
+            0.0,
+            0.0,
+            0.6203125,
+            0.9722222222222222
+          ],
+          "confidence": "supported_geometry",
+          "score_kind": "uniform_border_contrast_not_object_class",
+          "foreground_fraction": 0.10863
+        }
+      ],
+      "coverage": {
+        "face": "frontal_haar_only_not_all_faces",
+        "text": "english_ocr_only_other_scripts_unverified",
+        "object_semantics": "unavailable",
+        "geometry": "uniform_border_foreground_envelope"
+      },
+      "diagnostics": [],
+      "semantic_quality_verified": false,
+      "limitations": [
+        "Haar can miss stylized/profile/occluded faces; no identity recognition.",
+        "English OCR does not cover all scripts or prove text meaning.",
+        "Foreground geometry is not object, chart or scene-semantic recognition."
+      ],
+      "version": "cpu-composition-v1",
+      "source_sha256": "d37e52d970c51c96065020e117951d196808131a2e04a6ea2da1469babe2058e",
+      "capabilities": {
+        "version": "cpu-composition-v1",
+        "face": {
+          "available": true,
+          "method": "opencv_haar",
+          "semantic_identity": false,
+          "version": "4.14.0",
+          "weights_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0"
+        },
+        "ocr": {
+          "available": true,
+          "method": "tesseract_tsv",
+          "languages": [
+            "eng",
+            "osd"
+          ],
+          "engine_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+          "traineddata": {
+            "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+            "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+          }
+        },
+        "geometry": {
+          "available": true,
+          "method": "uniform_border_foreground",
+          "semantic_object_classes": false
+        },
+        "api_requests": 0,
+        "requires_gpu": false
+      },
+      "api_requests": 0,
+      "cache_hit": true,
+      "cache_key": "ba8934203bf9f0576f3f2e62c4529f851a482284e5fd0454f5ca53b10c7768bc"
+    },
+    "regions": [
+      {
+        "kind": "text_candidate",
+        "bbox": [
+          -1.080246913580247,
+          0.0,
+          0.09308641975308644,
+          0.10944444444444443
+        ],
+        "confidence": "supported_geometry",
+        "score_kind": "ocr_word_threshold_55_not_semantic",
+        "word_count": 3,
+        "source_bbox": [
+          0.0,
+          0.0,
+          0.37125,
+          0.10944444444444444
+        ]
+      },
+      {
+        "kind": "foreground_geometry",
+        "bbox": [
+          -1.080246913580247,
+          0.0,
+          0.8802469135802466,
+          0.9722222222222221
+        ],
+        "confidence": "supported_geometry",
+        "score_kind": "uniform_border_contrast_not_object_class",
+        "foreground_fraction": 0.10863,
+        "source_bbox": [
+          0.0,
+          0.0,
+          0.6203125,
+          0.9722222222222222
+        ]
+      }
+    ],
+    "lost_by_base_fit": [
+      {
+        "kind": "text_candidate",
+        "bbox": [
+          -1.080246913580247,
+          0.0,
+          0.09308641975308644,
+          0.10944444444444443
+        ],
+        "confidence": "supported_geometry",
+        "score_kind": "ocr_word_threshold_55_not_semantic",
+        "word_count": 3,
+        "source_bbox": [
+          0.0,
+          0.0,
+          0.37125,
+          0.10944444444444444
+        ]
+      },
+      {
+        "kind": "foreground_geometry",
+        "bbox": [
+          -1.080246913580247,
+          0.0,
+          0.8802469135802466,
+          0.9722222222222221
+        ],
+        "confidence": "supported_geometry",
+        "score_kind": "uniform_border_contrast_not_object_class",
+        "foreground_fraction": 0.10863,
+        "source_bbox": [
+          0.0,
+          0.0,
+          0.6203125,
+          0.9722222222222222
+        ]
+      }
+    ],
+    "decision_key": "2ffbdd5098f7c393d8cb3500bde80d315149d8e916a8efd1f78ccb82930a7637",
+    "reason": "Базовый crop обрезает обнаруженную важную область либо ориентация EXIF требует нормализации. Выберите pad или подготовьте безопасный исходный кадр; камера не скрывает потерю."
+  }
+}

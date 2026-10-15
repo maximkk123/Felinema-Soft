@@ -12,7 +12,7 @@ import threading
 import time
 
 from .paths import data_root
-from .runtime import Cancelled, JobContext, atomic_json, redact
+from .runtime import Cancelled, Paused, JobContext, atomic_json, redact
 from .store import Store
 from autotube.gemini import GeminiDeferred
 
@@ -87,6 +87,7 @@ class Worker:
             self.active_jobs.add(ident)
             self.active_job = ident
         acquired_gpu = False
+        drained_pause = False
         try:
             # Preparation can fail too (permissions, a conflicting file, full
             # disk). Keep it inside the job boundary so one broken directory
@@ -97,14 +98,15 @@ class Worker:
             context = JobContext(self.directory, ident, self.store.asset,
                                  lambda: self._shutdown_requested() or self.store.is_cancelled(ident),
                                  lambda value, stage, message: self.store.update_progress(ident, value, stage, message),
-                                 execution_context=job.get("execution_context"))
+                                 execution_context=job.get("execution_context"),
+                                 pause_check=lambda: self.store.is_pause_requested(ident))
             uses_gpu = job["config"].get("animation_provider") == "local"
             if uses_gpu:
                 context.log("resource_wait", "Ожидание свободного слота локальной нейросети")
                 while not self.gpu_slot.acquire(timeout=0.2):
-                    context.check_cancel()
+                    context.check_pause()
                 acquired_gpu = True
-            context.check_cancel()
+            context.check_pause()
             if job["mode"] == "story":
                 from autotube.models import StoryConfig
                 from autotube.story import run_story
@@ -118,10 +120,15 @@ class Worker:
             status = "partial" if result.get("partial") else "completed"
             atomic_json(directory / "result.json", result)
             self.store.finish_job(ident, status, result=result)
+        except Paused:
+            drained_pause = True
         except Cancelled as exc:
             self.store.finish_job(ident, "interrupted" if self.stopping.is_set() else "cancelled", error=str(exc))
         except GeminiDeferred as exc:
-            self.store.defer_job(ident, exc.retry_at, str(exc))
+            if self.store.is_pause_requested(ident) and not self.store.is_cancelled(ident):
+                drained_pause = True
+            else:
+                self.store.defer_job(ident, exc.retry_at, str(exc))
         except Exception as exc:
             message = redact(str(exc))
             logging.error("Job %s failed: %s", ident, message)
@@ -132,6 +139,10 @@ class Worker:
             with self.active_lock:
                 self.active_jobs.discard(ident)
                 self.active_job = next(iter(self.active_jobs), None)
+            if drained_pause:
+                # Make the paused config editable only after this worker has
+                # relinquished all resources and will perform no more writes.
+                self.store.acknowledge_pause(ident)
 
     def run(self, *, once: bool = False):
         with WorkerLock(self.directory / "worker.lock"):

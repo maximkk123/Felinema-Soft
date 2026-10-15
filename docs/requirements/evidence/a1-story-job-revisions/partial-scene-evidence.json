@@ -1,0 +1,58 @@
+{
+  "scope": "Actual local procedural clip completed then pause requested before remaining scene; paused clip served HTTP206 before full output; same job revision resumed at720p. No paid live provider call.",
+  "job_id": "3406d58013424103b0b24b92bbb5454e",
+  "revision": 1,
+  "status": "completed",
+  "cache_hits": {
+    "audio": 2,
+    "images": 1,
+    "motion": 1
+  },
+  "verification": {
+    "type": "video",
+    "duration": 1.958333,
+    "width": 1280,
+    "height": 720,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 122650,
+    "video_start_time": 0.0,
+    "video_duration": 1.958333,
+    "audio_start_time": 0.0,
+    "audio_duration": 1.958,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -22.398526,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": -0.000333,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "spoken_caption_words_match": true,
+    "display_subtitle_language": "ru",
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  },
+  "artifacts": [
+    {
+      "file": "partial-scene-revision-0.zip",
+      "sha256": "4d0e1de2bd6c910d2a557ce2b3283fc6ed72d9b13166dd7fc1093cdfbcbab955",
+      "bytes": 272397
+    },
+    {
+      "file": "partial-resumed-output.mp4",
+      "sha256": "7e2508a92de502059087e4d80ece1570c715a417c1a8754105001ca790e4ee80",
+      "bytes": 122650
+    }
+  ]
+}

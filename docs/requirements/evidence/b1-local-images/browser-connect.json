@@ -1,0 +1,25 @@
+{
+  "scope": "Real UI/model hashing/runtime probe against random untrained local snapshot; no generation triggered",
+  "model_fingerprint": "f4de3a6db98cc7e88e9a60806b435dcfc750e984708dbe6bd322301745e6048d",
+  "runtime": {
+    "ready": true,
+    "errors": [],
+    "versions": {
+      "torch": "2.8.0+cpu",
+      "diffusers": "0.35.2",
+      "transformers": "4.57.1",
+      "safetensors": "0.6.2",
+      "numpy": "2.3.3",
+      "Pillow": "11.3.0",
+      "python": "3.12.14",
+      "platform": "linux"
+    },
+    "runtime_fingerprint": "0354c977a0617e16ee1d9c044ed56c3b430cbe572215b9e512a839941503c13a",
+    "device": "cpu",
+    "cuda_available": false,
+    "inference_verified": false,
+    "downloads_automatic": false
+  },
+  "inference_verified": false,
+  "model_downloads": 0
+}

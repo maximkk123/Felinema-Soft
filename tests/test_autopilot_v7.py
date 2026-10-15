@@ -181,12 +181,20 @@ def test_unapproved_candidate_preview_is_frozen_never_publish_and_not_approval(t
     assert json.loads(restarted.episode(result['episode_id'])['config'])['publish_policy']=='never'
 
 
-def test_short_preview_preserves_whole_selected_blocks_and_full_profile(tmp_path,monkeypatch):
+@pytest.mark.parametrize('channel_languages,story_languages,voice,expected_languages',[
+    ({},{},'ru',{'script_language':'ru','voice_locale':'ru','subtitle_language':'ru','packaging_language':'ru'}),
+    ({'script_language':'en','voice_locale':'en-US','subtitle_language':'de','packaging_language':'de'},
+     {'voice_locale':'en-GB','subtitle_language':'fr'},'en-GB',
+     {'script_language':'en','voice_locale':'en-GB','subtitle_language':'fr','packaging_language':'de'}),
+])
+def test_short_preview_preserves_whole_selected_blocks_and_full_profile(tmp_path,monkeypatch,channel_languages,story_languages,voice,expected_languages):
     service,_=service_at(tmp_path)
     blocks=[{'block_id':f'b{n}','text':f'Complete spoken causal story block {n}.'} for n in range(6)]
     text='\n\n'.join(block['text'] for block in blocks)
-    story=demo_config().model_dump()|{'generation_count':6,'story_blocks':blocks,'script_text':text,'target_duration_seconds':720}
-    service.save_channel({'production':Production(format='story',story=story).model_dump()},'main')
+    story=demo_config().model_dump()|{'generation_count':6,'story_blocks':blocks,'script_text':text,'target_duration_seconds':720,
+                                   'language_profile':story_languages,'voice':voice}
+    service.save_channel({'production':Production(format='story',story=story).model_dump(),'language_profile':channel_languages},'main')
+    original=json.loads(json.dumps(service.config().channels[0].production.story))
     monkeypatch.setattr(service,'test_estimate',lambda *a,**kw:{'requires_paid_approval':False,'estimated_usd':0})
     monkeypatch.setattr(service,'_dispatch',lambda episode:{'episode_id':episode['id']})
     result=service.test_episode('main',preview=True)
@@ -194,9 +202,16 @@ def test_short_preview_preserves_whole_selected_blocks_and_full_profile(tmp_path
     assert frozen['generation_count']==result['preview_scene_count']==4
     assert [block['block_id'] for block in frozen['story_blocks']]==['b0','b1','b2','b3']
     assert frozen['script_text']=='\n\n'.join(block['text'] for block in blocks[:4])
+    assert frozen['language_profile']==expected_languages
     actual=service.config().channels[0].production.story
+    assert json.loads(json.dumps(actual))==original
     assert actual['generation_count']==6 and len(actual['story_blocks'])==6
     assert actual['script_text']==text and actual['target_duration_seconds']==720
     full=service.test_episode('main',preview=False)
     frozen_full=json.loads(service.episode(full['episode_id'])['config'])['production']['story']
-    assert frozen_full==json.loads(json.dumps(actual))
+    # Only the nullable language preferences are resolved for the immutable
+    # episode. Compare the entire profile so no unrelated field can disappear.
+    expected=json.loads(json.dumps(actual))
+    expected['language_profile']=expected_languages
+    assert frozen_full==expected
+    assert json.loads(json.dumps(service.config().channels[0].production.story))==original

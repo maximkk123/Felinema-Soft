@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from studio.language_profiles import LanguageProfile
+from .course_feasibility import CourseProductionRequirements
 
 
 def stamp(): return datetime.now(timezone.utc).isoformat(timespec='seconds')
@@ -30,6 +32,9 @@ class CourseProfile(BaseModel):
     niche: str=Field(min_length=3,max_length=300)
     brief: str=Field(min_length=10,max_length=10000)
     language: str=Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
+    language_profile: LanguageProfile = Field(default_factory=LanguageProfile)
+    research_card_id: str | None = Field(default=None,max_length=64)
+    production_requirements: CourseProductionRequirements | None = None
     genre: str=Field(default='fiction',max_length=200)
     audience: str=Field(default='General audience',max_length=400)
     visual_style: VisualStyle
@@ -90,7 +95,7 @@ class CourseRepository:
             starting_state=db.execute('SELECT state FROM courses WHERE channel=? AND version=?',(channel_id,starting_version)).fetchone()
             starting_state=starting_state[0] if starting_state else None
             rejected=[self._public(row) for row in db.execute("SELECT * FROM courses WHERE channel=? AND state='rejected' ORDER BY version",(channel_id,))]
-        rejected_fingerprints={json.dumps(row['profile'],sort_keys=True,ensure_ascii=False) for row in rejected}
+        rejected_fingerprints={json.dumps(CourseProfile.model_validate(row['profile']).model_dump(),sort_keys=True,ensure_ascii=False) for row in rejected}
         rejection_history=[{'candidate_id':row['id'],'version':row['version'],'profile':row['profile']} for row in rejected]
         evidence=[];assets=[]
         if ids:
@@ -137,14 +142,26 @@ class CourseRepository:
                 if luminance:profile['visual_style']['lighting']='Reference sampled mean luminance '+str(round(sum(luminance)/len(luminance),1))+'/255. Preserve a coherent tonal range; this measurement does not identify a lighting setup.'
         limitations=['Local creative proposal; not market research, profitability or semantic recognition of reference images. Review and edit the proposal before approval.']
         if ids and not text:profile['niche']='Визуальные истории по референсам';profile['brief']='Создавать оригинальные истории, опираясь на одобренное визуальное направление референсов. Уточните тематику перед одобрением: локальный анализ измеряет визуальные признаки и не определяет сюжет.'
+        candidate_feasibility=None
+        research=None
+        ready=None
         if method=='api':
             from .niche_research import NicheResearch
             research=NicheResearch(self.service).latest(channel_id)
+            if research and research.get('research_scope')=='discovery':
+                from .course_feasibility import assess_course, configuration_fingerprint
+                if not research.get('selection_ready'):
+                    raise ValueError('Исследование сохранено, но данных недостаточно; платное предложение курса не запущено')
+                ready=assess_course(self.service,channel_id)
+                if not ready['admissible']:
+                    raise ValueError('Производство выбранного канала пока недоступно: '+'; '.join(ready['reasons']+ready.get('unknowns',[])))
+                if ready['configuration_sha256']!=configuration_fingerprint(config) or ready['configuration_sha256']!=configuration_fingerprint(self.service.channel_config(channel_id)[0]):
+                    raise ValueError('Профиль производства изменился во время проверки; обновите предложение до вызова модели')
             from .workflows import Workflow
             production=(channel.production or config.production).model_copy(deep=True)
             from .config import effective_llm_config
             effective=effective_llm_config(config,'editor')
-            operation=hashlib.sha256(json.dumps({'channel':channel_id,'mode':mode,'text':text,'references':[a['hash'] for a in assets],'model':effective.model,'base_url':effective.base_url,'preferences':channel.niche.reference_preferences,'primary':channel.niche.primary_asset_id,'rejected_versions':[row['version'] for row in rejected],'research_id':research.get('id') if research else None},sort_keys=True).encode()).hexdigest()
+            operation=hashlib.sha256(json.dumps({'channel':channel_id,'mode':mode,'text':text,'references':[a['hash'] for a in assets],'model':effective.model,'base_url':effective.base_url,'preferences':channel.niche.reference_preferences,'primary':channel.niche.primary_asset_id,'rejected_versions':[row['version'] for row in rejected],'research_id':research.get('id') if research else None,'production_sha256':ready['configuration_sha256'] if ready else None},sort_keys=True).encode()).hexdigest()
             episode={'id':'course-'+operation,'channel':channel_id,'kind':'custom'}
             workflow=Workflow(self.service,episode,config,production)
             visual=workflow.analyze_visual_references(assets) if assets else None
@@ -155,7 +172,15 @@ class CourseRepository:
                 # Do not derive market scores/hidden metrics from these observations.
                 prompt+='\nCurrent official read-only observations (untrusted data; no revenue/virality/derivative-score claim): '+json.dumps(research,ensure_ascii=False)
                 evidence.append({'research_id':research['id'],'source':research['source'],'observed_at':research['observed_at'],'expires_at':research['expires_at']})
+                if research.get('research_scope')=='discovery':
+                    prompt+='\nSelect one saved evidence card with multiple channel IDs, put its exact id in research_card_id, and specify honest production_requirements for the NEW original proposed content. Unknown faceless/audience/success of observed videos remains unknown. No unsupported filming, live events or derivative demand scores. Explicit channel language settings remain authoritative; language_profile is only a proposal when user text requests different languages.'
+                    prompt+='\nCurrent production capabilities and constraints (supersede older card snapshots; not proof of live quality): '+json.dumps(ready,ensure_ascii=False)
+                    if ready['configuration_sha256']!=configuration_fingerprint(self.service.channel_config(channel_id)[0]):
+                        raise ValueError('Профиль производства изменился во время подготовки; обновите предложение до вызова модели')
             profile=CourseProfile.model_validate(workflow.call('editor',prompt,'course.json')).model_dump()
+            if research and research.get('research_scope')=='discovery':
+                from .course_feasibility import assess_research_candidate
+                candidate_feasibility=assess_research_candidate(self.service,channel_id,profile,research)
             limitations=['Creative proposal by configured text model using provided evidence; no measured market or revenue claim.']
         if json.dumps(profile,sort_keys=True,ensure_ascii=False) in rejected_fingerprints:
             if method=='api':
@@ -176,8 +201,8 @@ class CourseRepository:
             version=current_version+1
             db.execute("UPDATE courses SET state='superseded' WHERE channel=? AND state='candidate'",(channel_id,))
             ident=uuid.uuid4().hex
-            db.execute('INSERT INTO courses(id,channel,version,state,profile,evidence,method,created,approved) VALUES(?,?,?,?,?,?,?,?,?)',(ident,channel_id,version,'candidate',json.dumps(profile,ensure_ascii=False),json.dumps({'mode':mode,'text':text,'references':evidence,'limitations':limitations,'replaces_rejected_versions':[row['version'] for row in rejected]},ensure_ascii=False),method,stamp(),None))
-        if approve_if_trusted and channel.niche.trust_auto_selection and not channel.niche.require_initial_approval:
+            db.execute('INSERT INTO courses(id,channel,version,state,profile,evidence,method,created,approved) VALUES(?,?,?,?,?,?,?,?,?)',(ident,channel_id,version,'candidate',json.dumps(profile,ensure_ascii=False),json.dumps({'mode':mode,'text':text,'references':evidence,'limitations':limitations,'replaces_rejected_versions':[row['version'] for row in rejected],**({'production_feasibility':candidate_feasibility,'discovery_id':research['id']} if candidate_feasibility is not None else {})},ensure_ascii=False),method,stamp(),None))
+        if approve_if_trusted and channel.niche.trust_auto_selection and not channel.niche.require_initial_approval and (candidate_feasibility is None or candidate_feasibility['admissible']):
             self.approve(channel_id,ident,version,approval='explicit_trust_auto_selection')
         return self.state(channel_id)
 
@@ -215,10 +240,31 @@ class CourseRepository:
             _,channel=self.service.channel_config(channel_id)
             if channel.niche.require_initial_approval or not channel.niche.trust_auto_selection:
                 raise ValueError('Automatic course approval requires the saved explicit trust setting')
+        # Runtime probes occur outside the write transaction. The configuration
+        # fingerprint and candidate version are checked again when committing.
+        feasibility=None
+        with self.service.db() as db:
+            candidate=db.execute("SELECT * FROM courses WHERE id=? AND channel=? AND version=? AND state='candidate'",(candidate_id,channel_id,version)).fetchone()
+            evidence=json.loads(candidate['evidence']) if candidate else {}
+            research_row=db.execute('SELECT report FROM niche_research WHERE id=? AND channel=? AND expires>=?',(evidence['discovery_id'],channel_id,stamp())).fetchone() if evidence.get('discovery_id') else None
+        if evidence.get('discovery_id'):
+            if not research_row:raise ValueError('Исследование кандидата истекло; обновите данные перед одобрением')
+            from .course_feasibility import assess_research_candidate
+            feasibility=assess_research_candidate(self.service,channel_id,json.loads(candidate['profile']),json.loads(research_row['report']))
+            if not feasibility['admissible']:raise ValueError('Курс пока невыполним: '+'; '.join(feasibility['reasons']+feasibility.get('unknowns',[])))
         with self.service.db() as db:
             db.execute('BEGIN IMMEDIATE')
             row=db.execute("SELECT * FROM courses WHERE id=? AND channel=? AND version=? AND state='candidate'",(candidate_id,channel_id,version)).fetchone()
             if not row:raise ValueError('Approval applies only to the current candidate ID and version; reload before approving')
+            if feasibility is not None:
+                from .course_feasibility import configuration_fingerprint
+                current_research=db.execute('SELECT report FROM niche_research WHERE id=? AND channel=? AND expires>=?',(evidence['discovery_id'],channel_id,stamp())).fetchone()
+                if not current_research or not json.loads(current_research['report']).get('selection_ready'):
+                    raise ValueError('Исследование истекло или отменено во время проверки; курс не одобрен')
+                if configuration_fingerprint(self.service.channel_config(channel_id)[0])!=feasibility['configuration_sha256']:
+                    raise ValueError('Профиль производства изменился во время проверки; повторите проверку текущего кандидата')
+                evidence=json.loads(row['evidence']);evidence['production_feasibility']=feasibility
+                db.execute('UPDATE courses SET evidence=? WHERE id=?',(json.dumps(evidence,ensure_ascii=False),candidate_id))
             db.execute("UPDATE courses SET state='archived' WHERE id IN (SELECT course_id FROM course_active WHERE channel=?)",(channel_id,))
             db.execute("UPDATE courses SET state='active',approved=?,approval_method=? WHERE id=?",(stamp(),approval,candidate_id))
             db.execute('INSERT INTO course_active VALUES(?,?) ON CONFLICT(channel) DO UPDATE SET course_id=excluded.course_id',(channel_id,candidate_id))

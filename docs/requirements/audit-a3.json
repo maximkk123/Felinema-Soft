@@ -98,14 +98,17 @@
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx"
       ],
-      "validation": "Current niche-research contracts cover exact region/language evidence cache, expiry, persisted cooldown and automatic API-course proposal using approved report provenance. These fixture responses do not establish live YouTube research or market profitability.",
+      "validation": "Current niche-research contracts cover exact region/language evidence cache, expiry, persisted cooldown and automatic API-course proposal using approved report provenance. These fixture responses do not establish live YouTube research or market profitability. Root current discovery stage:44 Python and3 real browser checks passed for bounded official observations, hypothesis cards and production feasibility; live account/market outcome not claimed.",
       "evidence": [
         "Current source inspection only; repository historical demonstrations are not current-run evidence.",
-        "tests/test_niche_research_v7.py"
+        "tests/test_niche_research_v7.py",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml"
       ],
       "missing_work": [
         "Trust-auto-selection flags exist; inspect full scheduler startup so explicit full autopilot can activate initial course without per-topic approval while old manual/approval defaults remain.",
-        "End-to-end authorized live research with the selected account and reviewed niche-specific finished videos remains outstanding."
+        "End-to-end authorized live research with the selected account and reviewed niche-specific finished videos remains outstanding.",
+        "Live account research, useful hypothesis outcomes and completed niche-specific videos remain to be evaluated; local hypothesis generation/feasibility contracts do not establish market profitability."
       ],
       "blockers": []
     },
@@ -1113,14 +1116,29 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "autotube/models.py",
+        "autotube/story.py",
+        "autotube/story_budget.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Saved P1–P8 recipes, finite admissibility comparison, explicit preview→apply and immutable versioned templates are implemented. Live P1–P5 resource/quality acceptance and complete monthly channel forecasts remain separate requirements."
       ],
       "blockers": []
     },
@@ -1136,14 +1154,29 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "autotube/models.py",
+        "autotube/story.py",
+        "autotube/story_budget.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "No Felinema subscription or API permission is granted by selecting a profile. Local API/UI tests verify existing budgets/paid permission survive preview, template application and saved jobs. Third-party account entitlement remains unverified."
       ],
       "blockers": []
     },
@@ -1161,16 +1194,30 @@
         "autotube/service.py",
         "frontend/src/ChannelWorkspace.tsx",
         "autotube/niche_research.py",
-        "frontend/src/NicheResearchPanel.tsx"
+        "frontend/src/NicheResearchPanel.tsx",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "autotube/models.py",
+        "autotube/story.py",
+        "autotube/story_budget.py"
       ],
-      "validation": "Current niche-research contracts cover exact region/language evidence cache, expiry, persisted cooldown and automatic API-course proposal using approved report provenance. These fixture responses do not establish live YouTube research or market profitability.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Existing Current niche-research contracts cover exact region/language evidence cache, expiry, persisted cooldown and automatic API-course proposal using approved report provenance. These fixture responses do not establish live YouTube research or market profitability. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
-        "tests/test_niche_research_v7.py"
+        "tests/test_niche_research_v7.py",
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence.",
-        "End-to-end authorized live research with the selected account and reviewed niche-specific finished videos remains outstanding."
+        "Real P7/P8 local exports and explicit authored block selection verified; full live provider operations, research/facts/reference/variants/translation/commentary/retry billing reconciliation and all channel formats still need combined external acceptance."
       ],
       "blockers": []
     },
@@ -1209,14 +1256,29 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "autotube/models.py",
+        "autotube/story.py",
+        "autotube/story_budget.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Finite optimizer preserves authored duration/content, budgets and explicit permissions; no permissible candidate blocks instead of raising limits. Live invoice reconciliation and resource throughput remain outstanding."
       ],
       "blockers": []
     },
@@ -1281,9 +1343,11 @@
         "autotube/story.py",
         "autotube/models.py",
         "studio/languages.py",
-        "scripts/verify_multilingual_story.py"
+        "scripts/verify_multilingual_story.py",
+        "studio/language_profiles.py",
+        "frontend/src/ContentLanguages.tsx"
       ],
-      "validation": "Four actual local RU/en-US/Arabic/zh-CN Story outputs rendered at720p, full audio/video decode, exact text/block preservation, installed voice validation, PCM energy, actual libass font selection and glyph coverage; contact frames visually inspected.35 language/provider regression tests passed. After automatic Noto metric correction, all four fixtures were genuinely rerendered from media cache, fully decoded and contact frames inspected: Arabic visible heights13/16→27/30px, CJK18/18→23/23px; RU/EN unchanged. Completed videos were not reused. Baseline retained.",
+      "validation": "Four actual local RU/en-US/Arabic/zh-CN Story outputs rendered at720p, full audio/video decode, exact text/block preservation, installed voice validation, PCM energy, actual libass font selection and glyph coverage; contact frames visually inspected.35 language/provider regression tests passed. After automatic Noto metric correction, all four fixtures were genuinely rerendered from media cache, fully decoded and contact frames inspected: Arabic visible heights13/16→27/30px, CJK18/18→23/23px; RU/EN unchanged. Completed videos were not reused. Baseline retained. Independent language profiles:16 Python tests and6 real Chromium tests passed. Actual RU source→provided EN voice→AR captions→DE metadata render fully decoded with non-silent PCM; immutable source hashes and measured phrase timing preserved, translated words=[] rather than copied word timestamps. AR→FR captions and DE-title edits rerender locally with generators poisoned and media cache2/2/2 intact. Channel language-profile persistence and exact locale/voice selection tested.",
       "evidence": [
         "tests/test_multilingual_story_v7.py",
         "docs/demo/v7/multilingual/verification.json",
@@ -1291,10 +1355,15 @@
         "docs/demo/v7/multilingual/README.md",
         "tests/test_subtitle_script_size.py",
         "docs/demo/v7/multilingual/before-font-contact.jpg",
-        "docs/demo/v7/multilingual/before-font-measurements.json"
+        "docs/demo/v7/multilingual/before-font-measurements.json",
+        "tests/test_language_profiles_v7.py",
+        "docs/demo/v7/content-languages/README.md",
+        "docs/demo/v7/content-languages/verification.json",
+        "docs/demo/v7/content-languages/tests.xml",
+        "docs/demo/v7/content-languages/browser-tests.xml"
       ],
       "missing_work": [
-        "Independent script/voice/subtitle/packaging language selection and translation alignment require their own end-to-end proof. Audio was not listened to or reviewed by native speakers. General readability, semantic translation and protected-content overlap still require representative scenes beyond these short fixtures."
+        "Live API translation and native-listener/semantic fidelity review remain outstanding; local provided translations prove source/cache/timing routing, not universal preservation of terminology/facts. Representative protected-face/chart overlap and long-video multilingual readability remain partial."
       ],
       "blockers": []
     },
@@ -1311,14 +1380,20 @@
         "studio/subtitles.py",
         "studio/subtitle_styles.py",
         "autotube/story.py",
-        "autotube/models.py"
+        "autotube/models.py",
+        "studio/language_profiles.py",
+        "frontend/src/ContentLanguages.tsx"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": " Independent language profiles:16 Python tests and6 real Chromium tests passed. Actual RU source→provided EN voice→AR captions→DE metadata render fully decoded with non-silent PCM; immutable source hashes and measured phrase timing preserved, translated words=[] rather than copied word timestamps. AR→FR captions and DE-title edits rerender locally with generators poisoned and media cache2/2/2 intact. Channel language-profile persistence and exact locale/voice selection tested.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "tests/test_language_profiles_v7.py",
+        "docs/demo/v7/content-languages/README.md",
+        "docs/demo/v7/content-languages/verification.json",
+        "docs/demo/v7/content-languages/tests.xml",
+        "docs/demo/v7/content-languages/browser-tests.xml"
       ],
       "missing_work": [
-        "Source supports subtitle presets/rendering; independent translation language, final-voice alignment and per-output profiles require full verification."
+        "Live API translation and native-listener/semantic fidelity review remain outstanding; local provided translations prove source/cache/timing routing, not universal preservation of terminology/facts. Representative protected-face/chart overlap and long-video multilingual readability remain partial."
       ],
       "blockers": []
     },
@@ -1337,9 +1412,11 @@
         "autotube/story.py",
         "autotube/models.py",
         "studio/languages.py",
-        "scripts/verify_multilingual_story.py"
+        "scripts/verify_multilingual_story.py",
+        "studio/language_profiles.py",
+        "frontend/src/ContentLanguages.tsx"
       ],
-      "validation": "Four actual local RU/en-US/Arabic/zh-CN Story outputs rendered at720p, full audio/video decode, exact text/block preservation, installed voice validation, PCM energy, actual libass font selection and glyph coverage; contact frames visually inspected.35 language/provider regression tests passed. After automatic Noto metric correction, all four fixtures were genuinely rerendered from media cache, fully decoded and contact frames inspected: Arabic visible heights13/16→27/30px, CJK18/18→23/23px; RU/EN unchanged. Completed videos were not reused. Baseline retained.",
+      "validation": "Four actual local RU/en-US/Arabic/zh-CN Story outputs rendered at720p, full audio/video decode, exact text/block preservation, installed voice validation, PCM energy, actual libass font selection and glyph coverage; contact frames visually inspected.35 language/provider regression tests passed. After automatic Noto metric correction, all four fixtures were genuinely rerendered from media cache, fully decoded and contact frames inspected: Arabic visible heights13/16→27/30px, CJK18/18→23/23px; RU/EN unchanged. Completed videos were not reused. Baseline retained. Independent language profiles:16 Python tests and6 real Chromium tests passed. Actual RU source→provided EN voice→AR captions→DE metadata render fully decoded with non-silent PCM; immutable source hashes and measured phrase timing preserved, translated words=[] rather than copied word timestamps. AR→FR captions and DE-title edits rerender locally with generators poisoned and media cache2/2/2 intact. Channel language-profile persistence and exact locale/voice selection tested.",
       "evidence": [
         "tests/test_multilingual_story_v7.py",
         "docs/demo/v7/multilingual/verification.json",
@@ -1347,10 +1424,15 @@
         "docs/demo/v7/multilingual/README.md",
         "tests/test_subtitle_script_size.py",
         "docs/demo/v7/multilingual/before-font-contact.jpg",
-        "docs/demo/v7/multilingual/before-font-measurements.json"
+        "docs/demo/v7/multilingual/before-font-measurements.json",
+        "tests/test_language_profiles_v7.py",
+        "docs/demo/v7/content-languages/README.md",
+        "docs/demo/v7/content-languages/verification.json",
+        "docs/demo/v7/content-languages/tests.xml",
+        "docs/demo/v7/content-languages/browser-tests.xml"
       ],
       "missing_work": [
-        "Independent script/voice/subtitle/packaging language selection and translation alignment require their own end-to-end proof. Audio was not listened to or reviewed by native speakers. General readability, semantic translation and protected-content overlap still require representative scenes beyond these short fixtures."
+        "Live API translation and native-listener/semantic fidelity review remain outstanding; local provided translations prove source/cache/timing routing, not universal preservation of terminology/facts. Representative protected-face/chart overlap and long-video multilingual readability remain partial."
       ],
       "blockers": []
     },
@@ -3172,7 +3254,7 @@
         "docs/demo/v7/camera/ui-profiles.png"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3200,7 +3282,7 @@
         "docs/demo/v7/camera/ui-profiles.png"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3228,7 +3310,7 @@
         "docs/demo/v7/camera/ui-profiles.png"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3246,17 +3328,25 @@
         "autotube/story.py",
         "autotube/models.py",
         "frontend/src/StoryCameraControls.tsx",
-        "scripts/verify_camera.py"
+        "scripts/verify_camera.py",
+        "studio/camera_analysis.py",
+        "studio/camera_api.py"
       ],
-      "validation": "Actual FFmpeg frame measurements and real-image local exports; presets, frame boundaries, 1080p/4K dimensions/FPS matrix and Chromium save/reload tested.",
+      "validation": "Actual FFmpeg frame measurements and real-image local exports; presets, frame boundaries, 1080p/4K dimensions/FPS matrix and Chromium save/reload tested. CPU composition:40 camera/API/Story-block tests passed,7 actual6-second FFmpeg outputs fully decoded/contact-inspected, actual two-block Story+Chromium2passed (final focused camera suite17passed). Hash-bound local preview, manual protection persistence, stale-response guard, source/base-fit safety and conservative all-path geometry verified. Frontal face/English OCR/foreground evidence only; no general semantics claim.",
       "evidence": [
         "tests/test_camera.py",
         "docs/demo/v7/camera/verification.json",
         "docs/demo/v7/camera/contact-sheet.jpg",
-        "docs/demo/v7/camera/ui-profiles.png"
+        "docs/demo/v7/camera/ui-profiles.png",
+        "docs/demo/v7/camera-composition/verification.json",
+        "docs/demo/v7/camera-composition/contact-sheet.jpg",
+        "docs/demo/v7/camera-composition/tests.xml",
+        "docs/demo/v7/camera-composition/browser.xml",
+        "docs/demo/v7/camera-composition/browser-story.json",
+        "docs/demo/v7/camera-composition/README.md"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3274,17 +3364,25 @@
         "autotube/story.py",
         "autotube/models.py",
         "frontend/src/StoryCameraControls.tsx",
-        "scripts/verify_camera.py"
+        "scripts/verify_camera.py",
+        "studio/camera_analysis.py",
+        "studio/camera_api.py"
       ],
-      "validation": "Actual FFmpeg frame measurements and real-image local exports; presets, frame boundaries, 1080p/4K dimensions/FPS matrix and Chromium save/reload tested.",
+      "validation": "Actual FFmpeg frame measurements and real-image local exports; presets, frame boundaries, 1080p/4K dimensions/FPS matrix and Chromium save/reload tested. CPU composition:40 camera/API/Story-block tests passed,7 actual6-second FFmpeg outputs fully decoded/contact-inspected, actual two-block Story+Chromium2passed (final focused camera suite17passed). Hash-bound local preview, manual protection persistence, stale-response guard, source/base-fit safety and conservative all-path geometry verified. Frontal face/English OCR/foreground evidence only; no general semantics claim.",
       "evidence": [
         "tests/test_camera.py",
         "docs/demo/v7/camera/verification.json",
         "docs/demo/v7/camera/contact-sheet.jpg",
-        "docs/demo/v7/camera/ui-profiles.png"
+        "docs/demo/v7/camera/ui-profiles.png",
+        "docs/demo/v7/camera-composition/verification.json",
+        "docs/demo/v7/camera-composition/contact-sheet.jpg",
+        "docs/demo/v7/camera-composition/tests.xml",
+        "docs/demo/v7/camera-composition/browser.xml",
+        "docs/demo/v7/camera-composition/browser-story.json",
+        "docs/demo/v7/camera-composition/README.md"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3312,7 +3410,7 @@
         "docs/demo/v7/camera/ui-profiles.png"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3340,7 +3438,7 @@
         "docs/demo/v7/camera/ui-profiles.png"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3368,7 +3466,7 @@
         "docs/demo/v7/camera/ui-profiles.png"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3396,7 +3494,7 @@
         "docs/demo/v7/camera/ui-profiles.png"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -3413,17 +3511,30 @@
         "autotube/story_budget.py",
         "autotube/story.py",
         "autotube/models.py",
-        "studio/camera.py"
+        "studio/camera.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
         "tests/test_camera.py",
         "tests/test_gemini.py",
         "tests/test_story_blocks_v7.py",
-        "docs/demo/v7/camera/verification.json"
+        "docs/demo/v7/camera/verification.json",
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "P7/P8 named production preset selection and full paid/live mixed pipeline require complete end-to-end acceptance; existing image/camera/I2V separation and budget guards implemented."
+        "Named P1–P8 UI/backend implemented. Actual P7 CPU export and P8 imported-clip export verified; separate synthetic HTTP I2V contract is not live AI quality evidence. Installed P1 local models and P2–P5/P8 external model quality/access remain blocked by resources/credentials."
       ],
       "blockers": []
     },
@@ -3440,17 +3551,30 @@
         "autotube/story_budget.py",
         "autotube/story.py",
         "autotube/models.py",
-        "studio/camera.py"
+        "studio/camera.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
         "tests/test_camera.py",
         "tests/test_gemini.py",
         "tests/test_story_blocks_v7.py",
-        "docs/demo/v7/camera/verification.json"
+        "docs/demo/v7/camera/verification.json",
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "P7/P8 named production preset selection and full paid/live mixed pipeline require complete end-to-end acceptance; existing image/camera/I2V separation and budget guards implemented."
+        "Finite candidate constraints enforce stage locks, source/export pixel minimums, allowed motion, I2V count/IDs, content/language/duration and budget. Live account evidence remains unknown; quality minimum currently describes native pixel count, not perceptual score."
       ],
       "blockers": []
     },
@@ -3467,17 +3591,30 @@
         "autotube/story_budget.py",
         "autotube/story.py",
         "autotube/models.py",
-        "studio/camera.py"
+        "studio/camera.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
         "tests/test_camera.py",
         "tests/test_gemini.py",
         "tests/test_story_blocks_v7.py",
-        "docs/demo/v7/camera/verification.json"
+        "docs/demo/v7/camera/verification.json",
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "P7/P8 named production preset selection and full paid/live mixed pipeline require complete end-to-end acceptance; existing image/camera/I2V separation and budget guards implemented."
+        "Stage quotes separate source generation, camera, voice and text; P7/P8 UI preserves unknown costs. Actual local runs show paid_calls=false. Hardware throughput is unknown, not invented USD. External stage invoices remain unverified."
       ],
       "blockers": []
     },
@@ -3494,17 +3631,30 @@
         "autotube/story_budget.py",
         "autotube/story.py",
         "autotube/models.py",
-        "studio/camera.py"
+        "studio/camera.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
         "tests/test_camera.py",
         "tests/test_gemini.py",
         "tests/test_story_blocks_v7.py",
-        "docs/demo/v7/camera/verification.json"
+        "docs/demo/v7/camera/verification.json",
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "P7/P8 named production preset selection and full paid/live mixed pipeline require complete end-to-end acceptance; existing image/camera/I2V separation and budget guards implemented."
+        "Real P7 emits only local_camera provenance; P8 exact authored-middle imported clip retains its hash and user_clip/ai_generated=false. Synthetic HTTP I2V queue contract covers selected ID separately; actual remote I2V and provider billing remain unverified."
       ],
       "blockers": []
     },
@@ -3531,7 +3681,7 @@
         "docs/demo/v7/camera/verification.json"
       ],
       "missing_work": [
-        "P7/P8 named production preset selection and full paid/live mixed pipeline require complete end-to-end acceptance; existing image/camera/I2V separation and budget guards implemented."
+        "Named P1–P8 and per-role Gemini free policy/shared quota queues are implemented; forecast and deferred-job contracts are separate evidence. Multi-channel live throughput for actual long episodes and monthly provider-invoice reconciliation remain outstanding; zero-price text does not prove sufficient capacity."
       ],
       "blockers": []
     },
@@ -3558,7 +3708,7 @@
         "docs/demo/v7/camera/verification.json"
       ],
       "missing_work": [
-        "P7/P8 named production preset selection and full paid/live mixed pipeline require complete end-to-end acceptance; existing image/camera/I2V separation and budget guards implemented."
+        "Named P1–P8 selection is implemented. Independent script/image/voice/I2V cache identity and cache_only rebuild exist, but complete live paid-model removal/restoration and all provider/model switching scenarios still require authorized acceptance. Local rerender evidence is tracked in Story cache/scene-editor requirements."
       ],
       "blockers": []
     },
@@ -3575,17 +3725,30 @@
         "autotube/story_budget.py",
         "autotube/story.py",
         "autotube/models.py",
-        "studio/camera.py"
+        "studio/camera.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
         "tests/test_camera.py",
         "tests/test_gemini.py",
         "tests/test_story_blocks_v7.py",
-        "docs/demo/v7/camera/verification.json"
+        "docs/demo/v7/camera/verification.json",
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "P7/P8 named production preset selection and full paid/live mixed pipeline require complete end-to-end acceptance; existing image/camera/I2V separation and budget guards implemented."
+        "PipelineSelection and exact animation_block_ids are saved alongside independent provider, language, camera and base-material configs. Manual and finite-auto selection snapshots freeze execution choices. Broad cross-channel/live profile acceptance remains outstanding."
       ],
       "blockers": []
     },
@@ -3602,17 +3765,30 @@
         "autotube/story_budget.py",
         "autotube/story.py",
         "autotube/models.py",
-        "studio/camera.py"
+        "studio/camera.py",
+        "studio/pipelines.py",
+        "studio/pipeline_models.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Real Chromium2passed: preview acceptance, stale real-response guard, candidates/constraints, template versions/application, finite cheapest snapshot, exact authored P8 IDs including two-scene switching, 8 duration projections without jobs. Two actual local API/worker outputs fully AV decoded at854x480/24fps (~7.83s), provenance camera/user_clip and paid_calls=false verified. Backend finite-selection/migration and synthetic HTTP I2V contract evidence listed separately. Final backend review152tests passed; final combined camera/pipeline Chromium4passed22s. Backend contracts are scoped fixtures, not live provider acceptance.",
       "evidence": [
         "tests/test_camera.py",
         "tests/test_gemini.py",
         "tests/test_story_blocks_v7.py",
-        "docs/demo/v7/camera/verification.json"
+        "docs/demo/v7/camera/verification.json",
+        "tests/test_pipelines_v7.py",
+        "frontend/tests/story-pipelines-v7.spec.ts",
+        "docs/demo/v7/pipelines-ui/browser.xml",
+        "docs/demo/v7/pipelines-ui/verification.json",
+        "docs/demo/v7/pipelines-ui/README.md",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipeline-review-tests.xml",
+        "docs/demo/v7/pipelines-ui/final-ui-tests.xml"
       ],
       "missing_work": [
-        "P7/P8 named production preset selection and full paid/live mixed pipeline require complete end-to-end acceptance; existing image/camera/I2V separation and budget guards implemented."
+        "Defaults preserve existing providers and motion under P6/manual; named profile selection is explicit. Unit contracts preserve permissions/content, browser save/reload and actual frozen jobs verified. Whole existing edits/AE/autopilot regression is tracked separately, not claimed by this local pipeline check."
       ],
       "blockers": []
     },
@@ -4141,17 +4317,25 @@
         "autotube/story.py",
         "autotube/models.py",
         "frontend/src/StoryCameraControls.tsx",
-        "scripts/verify_camera.py"
+        "scripts/verify_camera.py",
+        "studio/camera_analysis.py",
+        "studio/camera_api.py"
       ],
-      "validation": "Actual FFmpeg frame measurements and real-image local exports; presets, frame boundaries, 1080p/4K dimensions/FPS matrix and Chromium save/reload tested.",
+      "validation": "Actual FFmpeg frame measurements and real-image local exports; presets, frame boundaries, 1080p/4K dimensions/FPS matrix and Chromium save/reload tested. CPU composition:40 camera/API/Story-block tests passed,7 actual6-second FFmpeg outputs fully decoded/contact-inspected, actual two-block Story+Chromium2passed (final focused camera suite17passed). Hash-bound local preview, manual protection persistence, stale-response guard, source/base-fit safety and conservative all-path geometry verified. Frontal face/English OCR/foreground evidence only; no general semantics claim.",
       "evidence": [
         "tests/test_camera.py",
         "docs/demo/v7/camera/verification.json",
         "docs/demo/v7/camera/contact-sheet.jpg",
-        "docs/demo/v7/camera/ui-profiles.png"
+        "docs/demo/v7/camera/ui-profiles.png",
+        "docs/demo/v7/camera-composition/verification.json",
+        "docs/demo/v7/camera-composition/contact-sheet.jpg",
+        "docs/demo/v7/camera-composition/tests.xml",
+        "docs/demo/v7/camera-composition/browser.xml",
+        "docs/demo/v7/camera-composition/browser-story.json",
+        "docs/demo/v7/camera-composition/README.md"
       ],
       "missing_work": [
-        "Full-length 4K throughput and comprehensive temporal/saliency review remain; auto conservatively static without supplied protected regions, no face/text detector claimed."
+        "Full-length4K throughput and broad temporal/semantic review remain. CPU Haar is frontal-only; OCR covers English only; contrast geometry is not object/chart semantics. Auto over moving video preserves full frame or blocks unsafe base crop; no whole-video saliency claim."
       ],
       "blockers": []
     },
@@ -4580,12 +4764,18 @@
         2685
       ],
       "requirement": "Check official current versions/API/prices/rules; listed names/endpoints are not evidence of availability or account access.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
         "docs/requirements/audit-a3.json"
       ],
-      "validation": "Traceability audit and current end-to-end evidence inventory.",
-      "evidence": [],
+      "validation": "Current pinned official SDK/storage schema evidence and tariff guards exist; account/model availability, current Google pricing/quota and all-provider live behavior remain separately unverified.",
+      "evidence": [
+        "docs/provider-schemas/openai-images",
+        "docs/provider-schemas/fal-nano-banana",
+        "docs/provider-schemas/fal-storage.json",
+        "docs/PROVIDERS.md",
+        "docs/GEMINI_RU.md"
+      ],
       "missing_work": [
         "Deliver current concrete artifacts and exact blockers; historical reports are not rerun evidence."
       ],
@@ -4599,12 +4789,18 @@
         3021
       ],
       "requirement": "Deliver code/migrations, real model-operation list, Gemini key/free-only instructions, checked pricing/limits snapshot, test results, real zoom/mixed samples, end-to-end allowed-material verification; identify each unavailable live component.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
         "docs/requirements/audit-a3.json"
       ],
-      "validation": "Traceability audit and current end-to-end evidence inventory.",
-      "evidence": [],
+      "validation": "Implemented migration/queue controls, documented explicit credentials/free-only, actual local zoom/mixed and CPU-composition renders, installation instructions and tests exist. Full live end-to-end/model-quality/target-platform delivery remains incomplete.",
+      "evidence": [
+        "docs/GEMINI_RU.md",
+        "docs/demo/v7/camera/verification.json",
+        "docs/demo/v7/camera-composition/verification.json",
+        "docs/INSTALL_RU.md",
+        "docs/demo/v7/gemini-project-policy-tests.xml"
+      ],
       "missing_work": [
         "Deliver current concrete artifacts and exact blockers; historical reports are not rerun evidence."
       ],
@@ -4618,12 +4814,17 @@
         2962
       ],
       "requirement": "Retain T01–T24, E01–E32, A01–A48, C01–C36 and V5 reference checks; distinguish mocks from real runs.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
         "docs/requirements/audit-a3.json"
       ],
-      "validation": "Traceability audit and current end-to-end evidence inventory.",
-      "evidence": [],
+      "validation": "Retained regression at checkpointfb77a26 records757 passing Python tests and saved browser results. Subsequent CPU-camera scope separately validated. This is not evidence that every T/E/A/C mandatory acceptance scenario or live integration has passed.",
+      "evidence": [
+        "docs/demo/v7/python-regression-round4.xml",
+        "docs/demo/v7/browser-regression-round4.xml",
+        "docs/requirements/evidence/a1-final-tests.xml",
+        "docs/validation/v7/story/final-story-tests.xml"
+      ],
       "missing_work": [
         "Deliver current concrete artifacts and exact blockers; historical reports are not rerun evidence."
       ],

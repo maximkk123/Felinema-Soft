@@ -42,6 +42,8 @@ export interface Job {
   created: string;
   updated: string;
   result?: Config | null;
+  revision?: number;
+  pause_requested?: number;
   events?: { at: string; stage: string; message: string }[];
 }
 export const active = (job: Job) => ["queued", "running"].includes(job.status);
@@ -53,8 +55,13 @@ export const statuses: Record<string, string> = {
   cancelled: "Отменено",
   interrupted: "Прервано",
   partial: "Частично готово",
+  paused: "На паузе",
   ready: "Готово локально",
   blocked: "Заблокировано",
+  waiting_connection: "Ожидание соединения",
+  waiting_quota: "Ожидание квоты",
+  waiting_metadata: "Ожидание оформления",
+  upload_uncertain: "Исход загрузки не подтверждён",
   scheduled: "Запланировано",
   published: "Опубликовано",
 };

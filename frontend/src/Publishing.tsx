@@ -1,9 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Download, Plus, Upload } from "lucide-react";
 import { api, post } from "./api";
 import type { Config, Job } from "./api";
 import { Field, Select, Toggle } from "./StudioTools";
 import { VideoPreview } from "./VideoPreview";
+function jobLanguages(job?: Job) {
+  const c = job?.config.faceless?.story_config || job?.config || {};
+  const profile = c.language_profile || {};
+  const voice = profile.voice_locale || profile.script_language || c.language || "ru";
+  return { language: profile.packaging_language || voice, audio_language: job?.mode === "story" || job?.config.faceless?.story_config ? voice : null };
+}
 export function Publishing({
   jobs,
   onError,
@@ -24,7 +30,7 @@ export function Publishing({
     title: "",
     description: "",
     tags: [],
-    language: eligible[0]?.config.language || "ru",
+    ...jobLanguages(eligible[0]),
     privacy: "private",
     made_for_kids: false,
     contains_synthetic_media: true,
@@ -37,6 +43,8 @@ export function Publishing({
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const job = eligible.find((value) => value.id === selected);
+  const currentJob = useRef(selected);
+  currentJob.current = selected;
   useEffect(() => {
     let alive = true;
     api<Config[]>("/youtube/accounts")
@@ -86,21 +94,24 @@ export function Publishing({
     };
   }, [connection?.id, connection?.status]);
   const generate = async () => {
+    const requestedJob = selected;
     setBusy(true);
     try {
       const value = await post("/publishing/generate", {
         job_id: selected,
         output_index: 0,
       });
+      if (currentJob.current !== requestedJob) return;
       setMetadata((current) => ({
         ...current,
         title: value.title || "",
         description: value.description || "",
         tags: Array.isArray(value.tags) ? value.tags : [],
         language: value.language || "ru",
+        audio_language: value.audio_language || null,
       }));
     } catch (error) {
-      onError((error as Error).message);
+      if (currentJob.current === requestedJob) onError((error as Error).message);
     } finally {
       setBusy(false);
     }
@@ -158,7 +169,7 @@ export function Publishing({
           ]}
           onChange={(v) => {
             setSelected(v);
-            setMetadata((current) => ({ ...current, language: eligible.find((value) => value.id === v)?.config.language || "ru" }));
+            setMetadata((current) => ({ ...current, ...jobLanguages(eligible.find((value) => value.id === v)) }));
             setConfirm(false);
           }}
         />
@@ -298,12 +309,15 @@ export function Publishing({
           ]}
           onChange={setAccount}
         />
-        <Field label="Язык видео (например, ru, en, pt-BR)">
+        <Field label="Язык названия и описания (например, ru, en, pt-BR)">
           <input
             value={metadata.language}
             maxLength={35}
             onChange={(e) => setMetadata({ ...metadata, language: e.target.value })}
           />
+        </Field>
+        <Field label="Язык озвучки (необязательно)">
+          <input value={metadata.audio_language || ""} maxLength={35} onChange={(e) => setMetadata({ ...metadata, audio_language: e.target.value || null })} />
         </Field>
         <Select
           label="Доступ"

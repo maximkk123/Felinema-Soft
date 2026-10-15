@@ -79,7 +79,7 @@ def test_manual_publish_real_transport_contract_no_duplicate(completed_job):
             return httpx.Response(200,json={'id':'test-video'})
         return httpx.Response(200,json={'id':'test-video'})
     service=PublishingService(store.directory,store,publisher=publisher(handle)); add_account(service)
-    request=UploadRequest(account_id='account',job_id=job['id'],title='My film',privacy='public',language='en-GB',confirm=True)
+    request=UploadRequest(account_id='account',job_id=job['id'],title='My film',privacy='public',language='de-DE',audio_language='en-GB',confirm=True)
     first=service.submit(request,background=False)
     assert first['status']=='published'
     second=service.submit(request,background=False)
@@ -88,7 +88,26 @@ def test_manual_publish_real_transport_contract_no_duplicate(completed_job):
     journal=(service.root/'uploads'/first['id']/'upload_state.json').read_text(encoding='utf-8')
     assert 'fake-token' not in journal
     assert json.loads(journal)['manual_privacy']['state']=='verified'
-    assert remote['snippet']['defaultLanguage']=='en-GB'
+    assert remote['snippet']['defaultLanguage']=='de-DE'
+    assert remote['snippet']['defaultAudioLanguage']=='en-GB'
+    mismatched={'id':'test-video','snippet':remote['snippet']|{'defaultAudioLanguage':'de-DE'}}
+    with pytest.raises(ValueError,match='defaultAudioLanguage'):
+        service.publisher._verify_metadata(mismatched,json.loads(journal)['metadata'],'22')
+
+
+def test_story_metadata_retains_saved_packaging_and_separate_voice_language(completed_job):
+    store,job=completed_job
+    config={'title':'Исходное название','language':'ru','language_profile':{'voice_locale':'en-GB','packaging_language':'de-DE'}}
+    with store.connection(write=True) as db:
+        db.execute("UPDATE jobs SET mode='story',config=? WHERE id=?",(json.dumps(config),job['id']))
+    directory=store.directory/'jobs'/job['id']
+    atomic_json(directory/'metadata.json',{'title':'Der Leuchtturm','description':'Eine neue Geschichte.','tags':['Geschichte'],'language':'de-DE','audio_language':'en-GB'})
+    service=PublishingService(store.directory,store,publisher=publisher(lambda _:pytest.fail('No external API')))
+    value=service.metadata(job['id'])
+    assert value['title']=='Der Leuchtturm' and value['description']=='Eine neue Geschichte.'
+    assert value['language']=='de-DE' and value['audio_language']=='en-GB'
+    with pytest.raises(ValidationError):
+        UploadRequest(account_id='account',job_id=job['id'],title='Film',audio_language='../../ru')
 
 
 def test_manual_visibility_readback_retry_never_repeats_accepted_or_uncertain_put(completed_job):

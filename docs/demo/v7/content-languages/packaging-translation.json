@@ -1,0 +1,89 @@
+{
+  "version": "source-bound-translation-v1",
+  "role": "packaging",
+  "source_language": "en-US",
+  "target_language": "de",
+  "mode": "provided",
+  "original_text": "Свет маяка\n\nAt dusk, the lighthouse lit the shore.\n\nThe boat returned home.\n\nFelinema\n\nen-US\n\nНачало\n\nДомой",
+  "translated_text": "Das Licht des Leuchtturms\n\nAm Abend erhellte der Leuchtturm die Küste.\n\nDas Boot kehrte nach Hause zurück.\n\nFelinema\n\nen-US\n\nAm Abend\n\nNach Hause",
+  "segments": [
+    {
+      "source_id": "title",
+      "source_text": "Свет маяка",
+      "source_sha256": "12812f9a44e55440e91b29e458cf54ecce1a2300e2d1dafcd27ca48ebcfcf6ae",
+      "source_language": "ru",
+      "text": "Das Licht des Leuchtturms",
+      "text_sha256": "867df12ab3230256d25fab977328f2934e6170d91917356fb94b171ffda28e0f",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    },
+    {
+      "source_id": "description",
+      "source_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+      "source_sha256": "adf666406f7938e494cd6720667358a8f96d2f9fc3ed0c662a918b39cfd5c0b4",
+      "source_language": "en-US",
+      "text": "Am Abend erhellte der Leuchtturm die Küste.\n\nDas Boot kehrte nach Hause zurück.",
+      "text_sha256": "3798cf8d6f56fb140bd7096e864f2816578e9ae74083f4cba875531d22282d3f",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    },
+    {
+      "source_id": "tag-001",
+      "source_text": "Felinema",
+      "source_sha256": "3e2eaea1669caef6586df8954c6e4c3038c56887550ce4a8670596fd4410747b",
+      "source_language": "en-US",
+      "text": "Felinema",
+      "text_sha256": "3e2eaea1669caef6586df8954c6e4c3038c56887550ce4a8670596fd4410747b",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    },
+    {
+      "source_id": "tag-002",
+      "source_text": "en-US",
+      "source_sha256": "5c49f88dafe66e0ecdca8f682ae0b38c38ccd3ad464e3358e899beca88c18560",
+      "source_language": "en-US",
+      "text": "en-US",
+      "text_sha256": "5c49f88dafe66e0ecdca8f682ae0b38c38ccd3ad464e3358e899beca88c18560",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    },
+    {
+      "source_id": "chapter-001",
+      "source_text": "Начало",
+      "source_sha256": "4af5d2efadd768d1ee927a2d28f645c15c19729615daffb0d354853fb3d8f966",
+      "source_language": "ru",
+      "text": "Am Abend",
+      "text_sha256": "22ca6bc84e7ddf2f6959e692c3c8e9dfd4640b6e9dd0e34789ec240d5896d14e",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    },
+    {
+      "source_id": "chapter-002",
+      "source_text": "Домой",
+      "source_sha256": "f6e01d413ff63c2765a8bef04aacaf340e8f5930812bde65479b2a02397be928",
+      "source_language": "ru",
+      "text": "Nach Hause",
+      "text_sha256": "e1ab4b9b207c56f04205afbf893f850c062a88044398fa81cdae187caa95fa6d",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    }
+  ],
+  "glossary": [],
+  "semantic_fidelity_verified": false,
+  "checks": [
+    "stable source IDs and order",
+    "written numbers unchanged",
+    "explicit glossary preserved"
+  ],
+  "limits": [
+    "Structural checks and model instructions do not prove absence of all added or omitted meaning.",
+    "No translation output changes permissions or provider budgets."
+  ],
+  "effective_languages": {
+    "script_language": "ru",
+    "voice_locale": "en-US",
+    "voice_language": "en",
+    "subtitle_language": "ar",
+    "packaging_language": "de"
+  }
+}

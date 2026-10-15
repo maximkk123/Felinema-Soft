@@ -2059,17 +2059,27 @@
         "frontend/src/Story.tsx",
         "studio/providers.py",
         "studio/cloud.py",
-        "autotube/local_animation.py"
+        "autotube/local_animation.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "No complete P1–P8 named pipeline selector and persisted capability-based candidate optimizer. A procedural 480p source exported at 4K is not native generated 4K, and short samples do not establish long-form quality or cost.",
+      "missing_work": "P1–P8 implementation and finite optimization now exist; live provider access, trained-model artistic quality and full long-form cost remain unverified.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2091,17 +2101,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "Distinct implemented controls are not a full persisted P1–P8 selector. Need explicit pipeline contracts/UI and test config reaches actual provider and renderer.",
+      "missing_work": "Live outputs and quality for cloud P2–P5/P8 and trained local P1/P3 models remain unverified; P8 response is synthetic HTTP fixture. Named profiles themselves are implemented and persisted.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2123,17 +2143,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "Preflight compares configured approved fallbacks; no general cheapest-feasible full-project candidate optimizer with visible compared candidates.",
+      "missing_work": "Finite candidate comparison and hard-constraint checks are implemented/tested; actual account access and unconfirmed profile-specific prices remain unknown. No global optimality or live artistic-quality claim.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2155,17 +2185,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "Requested block count, selected I2V/camera behavior and bounded duration are preserved; validate every fallback preserves pinned style/resolution/providers and exact target.",
+      "missing_work": "Contract tests cover pinned fields, fallback snapshots and mismatch rejection. Verify actual external-provider fallback outputs with authorized accounts without changing constraints.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2187,17 +2227,31 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py",
+        "studio/job_revisions.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json",
+        "docs/validation/v7/story/manual-revision-tests.xml",
+        "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+        "docs/demo/v7/content-languages/tests.xml"
       ],
-      "missing_work": "Measured cache reuse and selective stage keys exist; no guaranteed provider batch discount claimed. Complete manual one-scene rerun without changing other media still needs workflow verification.",
+      "missing_work": "Selective scene regeneration and delivery-only rebuild have actual local hash evidence; provider batch savings are not assumed. Real paid batch support/discount and live selective regeneration remain resource-dependent.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2219,17 +2273,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "Procedural local output works offline; genuine local image/I2V neural production depends on installed compatible models/GPU and has not been fully rerun in this resource-limited checkpoint.",
+      "missing_work": "Local procedural/TTS/camera works without paid requests. Tiny model fixtures prove local inference plumbing, not trained image/I2V quality; real complete P1 needs compatible weights and measured runtime. Search/publication still require internet.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2251,17 +2315,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "Native 4K render dimensions and full narrated blocks verified on technical examples. Low-res generated sources remain low-res; full high-quality 4K I2V narrative is unverified.",
+      "missing_work": "Independent output/image/I2V sizes and motion semantics persist through selected profiles. Native 4K finishing is technical evidence; high-quality full 4K generated narrative remains unverified.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2283,17 +2357,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "No complete 5/10/20/30-minute per-scene comparative evidence with generated versus final seconds and actual API usage; short demos do not prove the target.",
+      "missing_work": "The 64-entry 5/10/20/30-minute comparison is implemented and saved; unresolved provider prices/account access are explicitly unknown. These are forecasts, not actual 30-minute provider invoices.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2519,17 +2603,25 @@
         "frontend/src/NicheResearchPanel.tsx",
         "studio/cloud.py",
         "studio/budget.py",
-        "autotube/story_budget.py"
+        "autotube/story_budget.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "No live OAuth research run or adaptive hypothesis expansion/grouped niche evidence and autonomous completed video. Faceless classification remains unknown; competitor/private analytics and YouTube derived scores are not fabricated.",
+      "missing_work": "Bounded adaptive search and current production feasibility are implemented. Live authorized market evidence, reliable faceless/audience classification, derivative scoring permission and autonomous quality remain unverified.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2549,17 +2641,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Official no-query intake implemented; adaptive hypotheses, refinements and grouping into shared audience/style niches remain incomplete.",
+      "missing_work": "Adaptive bounded search and saved groups are implemented. Live authorized YouTube observations and end-to-end autonomous market-to-production quality remain unverified; title hypotheses do not prove audience/niche truth.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2579,17 +2679,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Raw IDs/URLs/times/counters and missing fields retained; real OAuth requests and authorized own-channel Analytics report ingestion unverified.",
+      "missing_work": "IDs, URLs, observation/publication timestamps and raw counters persist in quota-journaled source cards. Live OAuth/API observation and authorized own-channel Analytics remain unverified.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2609,17 +2717,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Explicit unknown avoids false classification; faceless/host-led/mixed classifier with permitted actual media evidence and confidence is missing.",
+      "missing_work": "Faceless/host-led/mixed classification still lacks permitted actual-media evidence and confidence; cards retain unknown instead of inferring from titles/thumbnails.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2639,17 +2755,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Raw observed language/duration/publication time retained without false Shorts claim; validated format/audience/age-comparable production prioritization remains incomplete.",
+      "missing_work": "Observed language, age and duration remain separate and unconfirmed format/audience fields stay unknown. Validated market/content-type cohorts and real historical comparison are still missing.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2669,17 +2793,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Persisted raw observation reports feed course proposal; grouped niche evidence cards with competition/feasibility/new idea and actual automatic final MP4 still missing.",
+      "missing_work": "Grouped source cards with dates/IDs and >=2 channel IDs, limits and executable capability-checked proposed production now exist. Independent owners, atypical success, competition, demand and resulting real autonomous episode are not established.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2699,17 +2831,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Bounded requests and seven-day expiry implemented; complete quota scheduling/refresh and authorized Analytics reporting remain unverified.",
+      "missing_work": "Durable quota reservation/receipt resume, cancellation, cooldown and seven-day TTL cleanup are implemented/tested. Live quota behavior and authorized Analytics access remain unverified.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2729,17 +2869,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "YouTube derivative metrics disabled; additional policy/permission readiness and accepted applicable terms not established. No scraping bypass implemented.",
+      "missing_work": "YouTube derivative metrics stay disabled and retention remains bounded. No claim that live policy/permission readiness or accepted account terms have been verified; no bypass introduced.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2759,17 +2907,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "One chart call or search+details bounded; adaptive information-gain branch stopping and complete evergreen alternative selection remain incomplete.",
+      "missing_work": "Bounded adaptive hypotheses/refinement, empty-branch stops, durable restart and explicit evergreen/manual alternatives now exist. Candidate confidence/success and market quality require live permitted observations.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2789,16 +2945,25 @@
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
         "autotube/courses.py",
-        "autotube/service.py"
+        "autotube/service.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
       "missing_work": "No policy-authorized live YouTube derivative dataset, channel-size/content-type baseline, configurable composite scoring, historical calibrated false-positive study or automatic capability-grounded niche production.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked. New discovery stores raw cards and gates course feasibility; it does not enable prohibited derivative statistics or claim verified anomaly/success scores.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2817,16 +2982,25 @@
         "autotube/niche_research.py",
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
       "missing_work": "Engineering helper is permission gated and explicitly not a platform score; live dataset authorization remains unavailable.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked. New discovery stores raw cards and gates course feasibility; it does not enable prohibited derivative statistics or claim verified anomaly/success scores.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2845,16 +3019,25 @@
         "autotube/niche_research.py",
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
       "missing_work": "Age/format/language cohorts exclude candidate and require five peers; channel size/content type/market matching and robust calibration incomplete.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked. New discovery stores raw cards and gates course feasibility; it does not enable prohibited derivative statistics or claim verified anomaly/success scores.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2873,16 +3056,25 @@
         "autotube/niche_research.py",
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
       "missing_work": "Log-age buckets and historical cutoff implemented; precision and measured age-matched historical benchmark need real permitted dataset.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked. New discovery stores raw cards and gates course feasibility; it does not enable prohibited derivative statistics or claim verified anomaly/success scores.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2901,16 +3093,25 @@
         "autotube/niche_research.py",
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
       "missing_work": "Two real timestamps needed for velocity; one observation leaves it unknown. Negative corrections are not treated as velocity, but explicit correction/deletion diagnostics incomplete.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked. New discovery stores raw cards and gates course feasibility; it does not enable prohibited derivative statistics or claim verified anomaly/success scores.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2929,16 +3130,25 @@
         "autotube/niche_research.py",
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
       "missing_work": "Current helper supplies baseline ratio only; configurable composite score/version/rights/expense/faceless penalties not implemented.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked. New discovery stores raw cards and gates course feasibility; it does not enable prohibited derivative statistics or claim verified anomaly/success scores.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2957,16 +3167,25 @@
         "autotube/niche_research.py",
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Limitations and sparse-data uncertainty exposed; independent cross-channel success and creative feasibility ranking still incomplete.",
+      "missing_work": "Two-channel source cards and current production feasibility are enforced, but these are not proven independent successes or creative market ranking.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -2985,16 +3204,25 @@
         "autotube/niche_research.py",
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Production preflight exists separately; integrate measured-niche selection with actual capability/rights/hardware/budget feasibility before committing a course.",
+      "missing_work": "Proposal and approval now gate on current assets/hashes, local runtime/models, motion/reference needs, language profile, budget/permissions and optimistic concurrency. Hardware speed, artistic quality and rights require external/user evidence; actual discovered-niche-to-live-produced-episode remains unverified.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -3013,16 +3241,25 @@
         "autotube/niche_research.py",
         "tests/test_niche_research_v7.py",
         "autotube/workflows.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
-        "docs/demo/v7/niche-research-tests.xml"
+        "docs/demo/v7/niche-research-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
       "missing_work": "Future observations filtered in fixtures; no calibrated historical errors/confidence study or actual automatic unique episode from measured selection.",
       "blockers": [],
-      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked.",
+      "current_state": "Authorized-data anomaly helper now filters future observations, excludes candidate from age/format/language peers, needs at least five peers, uses real two-snapshot velocity and keeps sparse results unknown. YouTube derivatives remain blocked. New discovery stores raw cards and gates course feasibility; it does not enable prohibited derivative statistics or claim verified anomaly/success scores.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -3801,18 +4038,28 @@
         "studio/editor_api.py",
         "studio/worker.py",
         "autotube/story.py",
-        "frontend/src/Editor.tsx"
+        "frontend/src/Editor.tsx",
+        "studio/job_revisions.py",
+        "studio/store.py",
+        "studio/runtime.py",
+        "studio/story_editor.py",
+        "frontend/src/StoryJobControls.tsx",
+        "tests/test_story_job_revisions_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py tests/test_story_blocks_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_story_job_revisions_v7.py -q; cd frontend && npx playwright test tests/story-job-revisions-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Shared typed configurations, actual preview/export, block input, caption editing and cache-based rerun exist. Thumbnail asynchronous selection now preserves newer text edits, with real delayed-response browser regression and reload persistence.",
         "docs/verification/captions-v3/tests.xml",
         "docs/demo/v7/subtitles/README.md",
-        "docs/validation/v7/story/README.md"
+        "docs/validation/v7/story/README.md",
+        "docs/requirements/evidence/a1-story-job-revisions/backend-tests.xml",
+        "docs/requirements/evidence/a1-story-job-revisions/browser-evidence.json",
+        "docs/requirements/evidence/a1-story-job-revisions/partial-scene-evidence.json",
+        "docs/requirements/evidence/a1-story-job-revisions/history-config-test.xml"
       ],
-      "missing_work": "Channel/manual modes and cached runs exist; same-job takeover that drains active provider requests and resumes accepted edits without duplication is incomplete.",
+      "missing_work": "Live paid-provider drain/resume and unknown-outcome recovery still need authorized external verification; local CPU execution does not establish every remote provider behavior. Broad creative editing/quality remains separately tracked.",
       "blockers": [],
-      "current_state": "Shared typed configurations, actual preview/export, block input, caption editing and cache-based rerun exist. Thumbnail asynchronous selection now preserves newer text edits, with real delayed-response browser regression and reload persistence.",
+      "current_state": "Same-job pause drains the active operation, blocks dependent work, exposes completed scene media, stores immutable revision/config ZIPs and resumes accepted CAS edits without a second job. Frontend draft undo/redo and history restoration share worker models/locks. Actual local running-TTS pause/resume, partial video range 206 and browser pause→edit→undo→redo→CAS→same-ID resume→decoded MP4 have evidence; 80-test report overlaps earlier suites.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -3867,18 +4114,28 @@
         "studio/editor_api.py",
         "studio/worker.py",
         "autotube/story.py",
-        "frontend/src/Editor.tsx"
+        "frontend/src/Editor.tsx",
+        "studio/job_revisions.py",
+        "studio/store.py",
+        "studio/runtime.py",
+        "studio/story_editor.py",
+        "frontend/src/StoryJobControls.tsx",
+        "tests/test_story_job_revisions_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py tests/test_story_blocks_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_story_job_revisions_v7.py -q; cd frontend && npx playwright test tests/story-job-revisions-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Shared typed configurations, actual preview/export, block input, caption editing and cache-based rerun exist. Thumbnail asynchronous selection now preserves newer text edits, with real delayed-response browser regression and reload persistence.",
         "docs/verification/captions-v3/tests.xml",
         "docs/demo/v7/subtitles/README.md",
-        "docs/validation/v7/story/README.md"
+        "docs/validation/v7/story/README.md",
+        "docs/requirements/evidence/a1-story-job-revisions/backend-tests.xml",
+        "docs/requirements/evidence/a1-story-job-revisions/browser-evidence.json",
+        "docs/requirements/evidence/a1-story-job-revisions/partial-scene-evidence.json",
+        "docs/requirements/evidence/a1-story-job-revisions/history-config-test.xml"
       ],
-      "missing_work": "Shared schemas/caches preserve stage data; scene-specific dependency versioning/CAS plus global scene undo/redo remain incomplete.",
+      "missing_work": "Live paid-provider drain/resume and unknown-outcome recovery still need authorized external verification; local CPU execution does not establish every remote provider behavior. Broad creative editing/quality remains separately tracked.",
       "blockers": [],
-      "current_state": "Shared typed configurations, actual preview/export, block input, caption editing and cache-based rerun exist. Thumbnail asynchronous selection now preserves newer text edits, with real delayed-response browser regression and reload persistence.",
+      "current_state": "Same-job pause drains the active operation, blocks dependent work, exposes completed scene media, stores immutable revision/config ZIPs and resumes accepted CAS edits without a second job. Frontend draft undo/redo and history restoration share worker models/locks. Actual local running-TTS pause/resume, partial video range 206 and browser pause→edit→undo→redo→CAS→same-ID resume→decoded MP4 have evidence; 80-test report overlaps earlier suites.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5100,17 +5357,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "No complete P1–P8 named pipeline selector and persisted capability-based candidate optimizer. A procedural 480p source exported at 4K is not native generated 4K, and short samples do not establish long-form quality or cost.",
+      "missing_work": "Named pipeline contracts and actual P7/P8 execution are demonstrated locally; all-profile live trained-model output/quality still requires external resources.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5132,17 +5399,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "No complete P1–P8 named pipeline selector and persisted capability-based candidate optimizer. A procedural 480p source exported at 4K is not native generated 4K, and short samples do not establish long-form quality or cost.",
+      "missing_work": "Finite full-episode candidate selection and pinned constraints are tested; live provider quotations/account availability and long-form actual expenditure are not inferred.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5164,17 +5441,27 @@
         "studio/camera.py",
         "frontend/src/Story.tsx",
         "autotube/story_budget.py",
-        "studio/budget.py"
+        "studio/budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_blocks_v7.py tests/test_story.py tests/test_story_generation.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
         "docs/validation/v7/story/README.md",
-        "docs/demo/v7/camera/README.md"
+        "docs/demo/v7/camera/README.md",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "No complete P1–P8 named pipeline selector and persisted capability-based candidate optimizer. A procedural 480p source exported at 4K is not native generated 4K, and short samples do not establish long-form quality or cost.",
+      "missing_work": "P1 rejects external editorial roles and checks local prerequisites; genuine trained local image/I2V end-to-end production is not demonstrated by tiny/HTTP fixtures. Search/publication need network.",
       "blockers": [],
-      "current_state": "Local/procedural, cloud, hybrid and camera controls exist; exact blocks, bounded voice duration, reusable stages and I2V-versus-camera distinction are enforced. Native 4K text/render dimensions tested.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5198,17 +5485,27 @@
         "frontend/src/MonthlyBudget.tsx",
         "studio/cloud.py",
         "studio/budget.py",
-        "autotube/story_budget.py"
+        "autotube/story_budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_autotube.py tests/test_gemini.py tests/test_openai_images_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Atomic local reservations and per-channel/day/month caps exist; editorial and metadata reservations reduce remaining Story allowance. Unknown outcomes remain charged/pending; unpriced Veo blocks execution.",
         "docs/demo/v7/python-regression.xml",
-        "docs/verification/autopilot-v7.json"
+        "docs/verification/autopilot-v7.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "Complete first-launch niche/setup/reference/media/retry bill and verified current per-model usage pricing are not reconciled with provider invoices; comparison across 5/10/20/30 minutes and realistic long-form usage remains incomplete.",
+      "missing_work": "AutoTube comparison includes configured editorial roles and episode stages; current provider invoice reconciliation, account-specific setup/batch fees and any unknown tariffs remain unverified.",
       "blockers": [],
-      "current_state": "Atomic local reservations and per-channel/day/month caps exist; editorial and metadata reservations reduce remaining Story allowance. Unknown outcomes remain charged/pending; unpriced Veo blocks execution.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5232,17 +5529,27 @@
         "frontend/src/MonthlyBudget.tsx",
         "studio/cloud.py",
         "studio/budget.py",
-        "autotube/story_budget.py"
+        "autotube/story_budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_autotube.py tests/test_gemini.py tests/test_openai_images_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Atomic local reservations and per-channel/day/month caps exist; editorial and metadata reservations reduce remaining Story allowance. Unknown outcomes remain charged/pending; unpriced Veo blocks execution.",
         "docs/demo/v7/python-regression.xml",
-        "docs/verification/autopilot-v7.json"
+        "docs/verification/autopilot-v7.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "Complete first-launch niche/setup/reference/media/retry bill and verified current per-model usage pricing are not reconciled with provider invoices; comparison across 5/10/20/30 minutes and realistic long-form usage remains incomplete.",
+      "missing_work": "Shared reservation and preflight budget enforcement remain in place; named optimizer preserves permission/limits and excludes unknown prices. A live complete long-form episode under $2 has not been demonstrated.",
       "blockers": [],
-      "current_state": "Atomic local reservations and per-channel/day/month caps exist; editorial and metadata reservations reduce remaining Story allowance. Unknown outcomes remain charged/pending; unpriced Veo blocks execution.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5266,17 +5573,27 @@
         "frontend/src/MonthlyBudget.tsx",
         "studio/cloud.py",
         "studio/budget.py",
-        "autotube/story_budget.py"
+        "autotube/story_budget.py",
+        "studio/pipeline_models.py",
+        "studio/pipelines.py",
+        "studio/pipeline_api.py",
+        "frontend/src/StoryPipelineControls.tsx",
+        "tests/test_pipelines_v7.py",
+        "scripts/verify_pipelines.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_autotube.py tests/test_gemini.py tests/test_openai_images_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_pipelines_v7.py -q; .venv/bin/python scripts/verify_pipelines.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Atomic local reservations and per-channel/day/month caps exist; editorial and metadata reservations reduce remaining Story allowance. Unknown outcomes remain charged/pending; unpriced Veo blocks execution.",
         "docs/demo/v7/python-regression.xml",
-        "docs/verification/autopilot-v7.json"
+        "docs/verification/autopilot-v7.json",
+        "docs/PIPELINES_V7_RU.md",
+        "docs/demo/v7/b2-pipelines-tests.xml",
+        "docs/demo/v7/pipelines/report.json",
+        "docs/demo/v7/pipelines/duration-comparison.json"
       ],
-      "missing_work": "Complete first-launch niche/setup/reference/media/retry bill and verified current per-model usage pricing are not reconciled with provider invoices; comparison across 5/10/20/30 minutes and realistic long-form usage remains incomplete.",
+      "missing_work": "64 duration/scene/profile forecasts and reference/model/size-dependent contract tests exist; actual local runtime and unknown account-specific provider cost remain explicitly unknown.",
       "blockers": [],
-      "current_state": "Atomic local reservations and per-channel/day/month caps exist; editorial and metadata reservations reduce remaining Story allowance. Unknown outcomes remain charged/pending; unpriced Veo blocks execution.",
+      "current_state": "P1–P8 now have distinct persisted stage contracts, preview/apply, finite cheapest-feasible comparison, immutable CAS templates and frozen worker snapshots. Constraints retain scene IDs/count, motion semantics, style, source/output sizes and permissions. API→worker outputs fully decode: P7 uses CPU camera/real TTS with zero I2V; P8 sends exactly the selected lighthouse block through an intercepted HTTP contract. 64 forecasts cover 8 profiles × 5/10/20/30 minutes × 20/30 scenes; forecasts distinguish newly generated motion seconds from final duration.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5296,17 +5613,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "No live OAuth research run or adaptive hypothesis expansion/grouped niche evidence and autonomous completed video. Faceless classification remains unknown; competitor/private analytics and YouTube derived scores are not fabricated.",
+      "missing_work": "Real documented API request contract and durable bounded adaptive search are implemented; observations in tests are HTTP fixtures rather than a live authorized YouTube run.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5442,17 +5767,25 @@
         "autotube/courses.py",
         "autotube/service.py",
         "frontend/src/NicheResearchPanel.tsx",
-        "autotube/workflows.py"
+        "autotube/workflows.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_niche_research_v7.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
         "docs/demo/v7/niche-research-tests.xml",
-        "docs/demo/v7/research-resume-tests.xml"
+        "docs/demo/v7/research-resume-tests.xml",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "No live OAuth research run or adaptive hypothesis expansion/grouped niche evidence and autonomous completed video. Faceless classification remains unknown; competitor/private analytics and YouTube derived scores are not fabricated.",
+      "missing_work": "Selected source card and current executable production requirements now gate proposal/approval. Full autonomous real-market selection through live production remains unverified; two channel IDs do not establish independent success.",
       "blockers": [],
-      "current_state": "Official YouTube Data API research now supports no-query mostPopular or bounded search+details, persists real IDs/URLs/times/raw counters, seven-day expiry, missing values and explicit unknown faceless/format. Current reports can feed course generation.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -5504,17 +5837,28 @@
         "studio/providers.py",
         "studio/render.py",
         "autotube/illustrations.py",
-        "autotube/story.py"
+        "autotube/story.py",
+        "autotube/niche_discovery.py",
+        "autotube/course_feasibility.py",
+        "autotube/niche_research.py",
+        "autotube/courses.py",
+        "frontend/src/NicheResearchPanel.tsx",
+        "tests/test_niche_discovery_v7.py",
+        "tests/test_niche_discovery_review.py",
+        "tests/test_course_feasibility_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_autopilot_v7.py tests/test_autotube.py tests/test_providers.py",
+      "validation_command": ".venv/bin/python -m pytest tests/test_niche_discovery_v7.py tests/test_niche_discovery_review.py tests/test_course_feasibility_v7.py -q; cd frontend && npx playwright test tests/niche-discovery-v7.spec.ts",
       "evidence": [
         "Current source reconciliation 2026-10-15: Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
         "docs/demo/v7/python-regression.xml",
-        "docs/verification/autopilot-v7.json"
+        "docs/verification/autopilot-v7.json",
+        "docs/NICHE_RESEARCH_RU.md",
+        "docs/demo/v7/niche-discovery-tests.xml",
+        "docs/demo/v7/niche-discovery-browser.xml"
       ],
-      "missing_work": "Open capability graph and three substantially different autonomous formats from new measured demand to reviewed MP4 are not established; topic-specific factual/rights/quality decisions remain incomplete.",
+      "missing_work": "Current production capability and requirement gates reject unsupported filming, wrong motion, missing assets/models/references before major costs; broad new-topic artistic competence and live production remain unverified.",
       "blockers": [],
-      "current_state": "Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
+      "current_state": "Bounded fresh-API discovery now proceeds from observed title hypotheses through up to four search/refinement branches, with durable 102–405 quota reservations, receipt reuse, unknown-outcome stop, cancellation and seven-day TTL/opaque tombstones. Saved source cards require at least two channel IDs but do not claim independent owners, faceless status or market success. Course proposal/approval validates current production configuration SHA, selected assets/hashes, local runtimes/models, motion/reference needs, budget/permissions and CAS; unfeasible responses remain editable candidates. HTTP data is fixture evidence; browser persistence/recovery is real local API.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -6190,6 +6534,7 @@
     "date": "2026-10-15",
     "entries": 187,
     "scope": "All 187 entries revisited; corrected stale absent-provider/research/approval claims and section ownership of headings/acceptance. Existing two narrowly verified library clauses preserved; no broad promotion based on fixtures.",
-    "evidence_levels": "Current source inspection plus named current test/artifact reports. Live provider, OAuth publication, AE, Windows and subjective long-film quality are not inferred from contracts."
+    "evidence_levels": "Current source inspection plus named current test/artifact reports. Live provider, OAuth publication, AE, Windows and subjective long-film quality are not inferred from contracts.",
+    "latest_stage": "2026-10-15: refreshed P1–P8/finite optimizer/64 forecasts, bounded niche discovery/current-production approval gates, and same-job pause/CAS/undo/redo evidence. Preserved partial states and live/model-quality limitations."
   }
 }

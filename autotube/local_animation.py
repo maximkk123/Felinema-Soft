@@ -98,7 +98,8 @@ def generate_local_animation(image: Path, prompt: str, output: Path, *, python: 
     request = output.parent / "ltx-request.json"
     atomic_json(request, {"image": str(image), "prompt": prompt, "output": str(output), "model_dir": model_dir,
                           "width": width, "height": height, "seconds": seconds, "seed": seed, "device":device})
-    ctx.run([python, str(Path(__file__).resolve()), "--generate", str(request)], timeout=3600)
+    from studio.local_compute import run_local_compute
+    run_local_compute(ctx, [python, str(Path(__file__).resolve()), "--generate", str(request)], stage="local_ltx", timeout=3600)
     return {"provider": "local_ltx", "model": LTX_ID, "revision": LTX_REVISION, "ai_generated": True, "device":status["device"], "native_width":width//32*32, "native_height":height//32*32, "steps":30, "weight_sources":status.get("weight_sources",[]), "text_encoder_variant":status.get("text_encoder_variant","local_snapshot")}
 
 
