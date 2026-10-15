@@ -18,7 +18,7 @@ from autotube.gemini import GeminiDeferred, GeminiTextConfig
 from autotube.models import StoryConfig
 from autotube.service import AutoTubeService
 from autotube.story import demo_config, run_story
-from autotube.workflows import Workflow, WorkflowError
+from autotube.workflows import Workflow, WorkflowError, Scene
 from autotube.writer_plan import writer_plan, writer_request_count, generated_role_counts
 from studio.cloud import BudgetLedger, ProviderClient, UnknownOutcome
 from studio.runtime import JobContext, ffmpeg
@@ -185,6 +185,46 @@ def test_zero_retries_rejects_without_new_writer_and_invalid_scene_indices_are_n
         workflow._issues([{'message':'Fix it','scene_indices':[999]}],3)
 
 
+@pytest.mark.parametrize('change',['permission','cap'])
+def test_repair_rechecks_current_paid_permission_and_lowered_channel_cap(tmp_path,monkeypatch,change):
+    service,config,episode,workflow=configured(tmp_path)
+    fixture_sources(workflow,monkeypatch);fixture=Replies()
+    original_quote=workflow._repair_quote
+    monkeypatch.setattr(workflow,'_repair_quote',lambda *a,**kw:(_ for _ in ()).throw(GeminiDeferred('Pause before repair',1)))
+    calls=response_transport(monkeypatch,fixture)
+    with pytest.raises(GeminiDeferred):workflow.generated_script()
+    assert len(calls)==4
+    current=service.config()
+    if change=='permission':current.budget.paid_operations_approved=False
+    else:
+        current.channels[0].budget.target_per_video_usd=.05
+        current.channels[0].budget.hard_per_video_usd=.05
+    service.save_config(current.model_dump())
+    monkeypatch.setattr(workflow,'_repair_quote',original_quote)
+    with pytest.raises(WorkflowError,match='permission|remaining episode budget'):
+        workflow.generated_script()
+    assert len(calls)==4 and not (workflow.directory/'direction.json').exists()
+
+
+def test_quality_feedback_is_not_silently_truncated_and_parts_cannot_be_blank():
+    with pytest.raises(WorkflowError,match='more than 20'):
+        Workflow._issues([{'message':f'Known issue {i}','scene_indices':[0]} for i in range(21)],1)
+    with pytest.raises(WorkflowError,match='1500'):
+        Workflow._issues([{'message':'X'*1501,'scene_indices':[0]}],1)
+    with pytest.raises(ValueError,match='nonempty'):
+        Scene(heading='A real scene',narration=' \n\t ')
+
+
+def test_raising_retry_count_cannot_reopen_exhausted_frozen_attempt(tmp_path,monkeypatch):
+    service,config,episode,workflow=configured(tmp_path,retries=0)
+    fixture_sources(workflow,monkeypatch);calls=response_transport(monkeypatch,Replies())
+    with pytest.raises(WorkflowError,match='repair limit exhausted'):workflow.generated_script()
+    revised=config.model_copy(deep=True);revised.editorial_review.max_retries=2
+    resumed=Workflow(service,episode,revised,revised.production)
+    with pytest.raises(WorkflowError,match='Frozen writer inputs changed'):resumed.generated_script()
+    assert len(calls)==4
+
+
 def test_provider_truncation_keeps_unknown_receipt_and_never_auto_repays(tmp_path,monkeypatch):
     _,_,_,workflow=configured(tmp_path,review=False)
     fixture=Replies(reject=False)
@@ -212,6 +252,34 @@ def test_factual_route_cannot_disable_source_review_before_any_request(tmp_path,
     assert not quote['within_budget'] and quote['readiness_errors']
     assert calls==[] and BudgetLedger(tmp_path).summary()['operation_count']==0
     assert not (workflow.directory/'topic.json').exists()
+
+
+def test_direct_review_cannot_stamp_cached_acceptance_onto_changed_script(tmp_path,monkeypatch):
+    _,_,_,workflow=configured(tmp_path)
+    fixture_sources(workflow,monkeypatch)
+    calls=response_transport(monkeypatch,Replies(reject=False))
+    original=workflow.review('The boat returned to shore.')
+    assert original['status']=='automated_review_passed' and len(calls)==2
+    before=(workflow.directory/'quality_report.json').read_bytes()
+    with pytest.raises(WorkflowError,match='review inputs changed'):
+        workflow.review('A completely different and unsupported factual claim.')
+    assert (workflow.directory/'quality_report.json').read_bytes()==before
+    assert len(calls)==2
+
+
+def test_direct_review_rejects_changed_source_bytes_and_unbound_legacy_cache(tmp_path,monkeypatch):
+    _,_,_,workflow=configured(tmp_path)
+    fixture_sources(workflow,monkeypatch);calls=response_transport(monkeypatch,Replies(reject=False))
+    workflow.review('The boat returned to shore.')
+    monkeypatch.setattr(workflow,'search',lambda *args,**kwargs:{'sources':[
+        {'id':'S1','content':'Completely changed text.'},{'id':'S2','content':'Different evidence.'}]})
+    with pytest.raises(WorkflowError,match='review source material changed'):
+        workflow.review('The boat returned to shore.')
+    assert len(calls)==2
+    (workflow.directory/'review-input.json').unlink()
+    with pytest.raises(WorkflowError,match='unbound legacy review'):
+        workflow.review('The boat returned to shore.')
+    assert len(calls)==2
 
 
 def test_estimate_quotes_every_authorized_writer_and_review_attempt(tmp_path):
