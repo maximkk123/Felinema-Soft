@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="2.885516">
+<testsuite name="writer-repair-v7.spec.ts" timestamp="2026-10-15T21:21:52.378Z" hostname="" tests="1" failures="0" skipped="0" time="2.068" errors="0">
+<testcase name="Story AutoTube saves the bounded creative repair limit separately from enabling review" classname="writer-repair-v7.spec.ts" time="2.068">
+</testcase>
+</testsuite>
+</testsuites>

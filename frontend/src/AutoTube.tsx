@@ -62,8 +62,10 @@ export function AutoTube({
       clearInterval(timer);
     };
   }, []);
-  const patch = (key: string, values: Config) =>
+  const patch = (key: string, values: Config) => {
+    setSaved(false);
     change({ [key]: { ...c[key], ...values } });
+  };
   const perform = async (action: string) => {
     setBusy(true);
     setSaved(false);
@@ -293,6 +295,16 @@ export function AutoTube({
                 onChange={(v) => patch("production", { mode: v })}
               />
             </div>
+            <div className="panel form-card">
+              <h3>Проверка сценария</h3>
+              <Toggle label="Проверка фактов и сценария" value={c.editorial_review?.enabled}
+                onChange={(v) => patch("editorial_review", { enabled: v })}
+                hint="По умолчанию выключена. Техническая проверка MP4 выполняется всегда." />
+              <NumberField label="Исправления сценария, максимум" value={c.editorial_review?.max_retries ?? 1}
+                min={0} max={2} step={1} onChange={(v) => patch("editorial_review", { max_retries: v })} />
+              <p className="microcopy">От 0 до 2 попыток по замечаниям включённой проверки или при отклонении похожего сюжета.
+                Они входят в предварительную смету и действующий лимит. Техническое возобновление не создаёт новую творческую попытку.</p>
+            </div>
             {c.production.format === "story" ? (
               <>
               <StorySourcePicker episodes={episodes} job={job} onSelect={setSelectedStoryJob}
@@ -382,12 +394,6 @@ export function AutoTube({
                 </div>
                 <div className="panel form-card">
                   <h3>Правила производства</h3>
-                  <Toggle
-                    label="Проверка фактов и сценария"
-                    value={c.editorial_review?.enabled}
-                    onChange={(v) => patch("editorial_review", { enabled: v })}
-                    hint="По умолчанию выключена. Техническая проверка MP4 выполняется всегда."
-                  />
                   <NumberField
                     label="Месячный бюджет, USD"
                     value={c.budget?.monthly_limit_usd}

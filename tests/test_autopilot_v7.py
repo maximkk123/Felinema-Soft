@@ -39,12 +39,24 @@ def answers(count):
     }
 
 
+def writer_reply(replies,role,prompt):
+    """The long-writer transport fixture follows the actual outline/part schema."""
+    if role!='writer':return replies[role]
+    data=json.loads(prompt.split('\n',1)[1])
+    scenes=replies['writer']['scenes']
+    if 'part_index' in data:
+        return scenes[data['scene_index']]|{'narration':scenes[data['scene_index']]['narration']+f" Part {data['part_index']+1} continues this block."}
+    if 'outline only' in prompt:
+        return {'title':replies['writer']['title'],'scenes':[{'scene_index':i,'heading':scene['heading'],'summary':scene['narration'],'visual_query':scene['visual_query']} for i,scene in enumerate(scenes)]}
+    return replies[role]
+
+
 def test_writer_receives_scene_count_duration_and_speech_rate(tmp_path,monkeypatch):
     _,workflow=workflow_at(tmp_path)
     replies=answers(3);prompts={}
     def call(role,prompt,checkpoint):
         prompts[role]=prompt
-        return replies[role]
+        return writer_reply(replies,role,prompt)
     monkeypatch.setattr(workflow,'call',call)
     script,text=workflow.generated_script()
     writer_context=json.loads(prompts['writer'].split('\n',1)[1])
@@ -62,7 +74,7 @@ def test_writer_receives_scene_count_duration_and_speech_rate(tmp_path,monkeypat
 def test_writer_cannot_silently_reduce_or_increase_selected_images(tmp_path,monkeypatch,returned):
     service,workflow=workflow_at(tmp_path)
     replies=answers(returned);called=[]
-    def call(role,*args):called.append(role);return replies[role]
+    def call(role,prompt,*args):called.append(role);return writer_reply(replies,role,prompt)
     monkeypatch.setattr(workflow,'call',call)
     with pytest.raises(WorkflowError,match='selected image/scene count is 3'):
         workflow.generated_script()
@@ -74,7 +86,7 @@ def test_writer_cannot_silently_reduce_or_increase_selected_images(tmp_path,monk
 def test_director_missing_motion_is_rejected_before_visual_generation(tmp_path,monkeypatch):
     _,workflow=workflow_at(tmp_path)
     replies=answers(3);replies['director']['scenes'][0]['motion']=''
-    monkeypatch.setattr(workflow,'call',lambda role,*args:replies[role])
+    monkeypatch.setattr(workflow,'call',lambda role,prompt,*args:writer_reply(replies,role,prompt))
     with pytest.raises(WorkflowError,match='every story block'):workflow.generated_script()
     assert not (workflow.directory/'directed-script.json').exists()
 
@@ -88,7 +100,7 @@ def test_autotube_payload_preserves_selected_blocks_and_director_data(tmp_path,m
     config,_=service.channel_config('main')
     episode=service._insert_episode('main','test:blocks','custom',config,config.production)
     replies=answers(3)
-    monkeypatch.setattr(Workflow,'call',lambda self,role,*args:replies[role])
+    monkeypatch.setattr(Workflow,'call',lambda self,role,prompt,*args:writer_reply(replies,role,prompt))
     payload=service._payload(episode)
     assert payload['config']['generation_count']==3
     assert payload['config']['target_duration_seconds']==720

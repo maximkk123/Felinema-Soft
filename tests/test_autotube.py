@@ -210,6 +210,7 @@ def test_workflow_roles_review_off_no_search(tmp_path,monkeypatch):
     service,_=fake_service(tmp_path)
     config=service.config(); config.mode='live'; config.budget.paid_operations_approved=True; config.llm.model='configured-model'
     config.production.story['generation_count']=1  # This fixture intentionally supplies one complete story block.
+    config.production.story['target_duration_seconds']=30  # Long multipart writing has its own provider contract tests.
     episode=service._insert_episode('main','slot','custom',config,config.production)
     workflow=Workflow(service,episode,config,config.production)
     roles=[]

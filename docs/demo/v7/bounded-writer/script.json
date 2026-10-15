@@ -1,0 +1,29 @@
+{
+  "title": "The lighthouse repair",
+  "scenes": [
+    {
+      "heading": "The dark tower",
+      "narration": "At dusk, Mara closed the small workshop above the harbor and noticed that the lighthouse had gone dark. The fishing boat carrying her brother was still beyond the outer reef. Without the familiar sweep of light, the narrow entrance looked exactly like the dangerous channel beside it. Mara took a lantern from the wall and crossed the wet square toward the tower. She did not know why its lamp had stopped, but she knew the keeper had gone to help a neighbor. The tower key was waiting under the blue stone where he always left it.\n\nInside the tower, the air smelled of salt and old metal. Mara climbed the stairs carefully, keeping one hand against the cold wall. At the top, she found that the lamp still burned behind its glass. The trouble was in the mechanism that turned the reflector. A broken leather belt lay beside the wheel. She tried to turn the wheel by hand, but it stopped whenever she released it. Through the window she could see a single white light approaching the reef. Her brother was closer now, and the tide was carrying his boat toward the wrong channel.",
+      "on_screen_text": "",
+      "visual_query": "Lighthouse story block 1",
+      "source_ids": [],
+      "motion_prompt": "The painted light and water move."
+    },
+    {
+      "heading": "The repair",
+      "narration": "Mara searched the keeper's cupboard for a spare belt. She found a wooden box of tools, a folded chart, and a coil of thin rope. None of them could replace the worn leather. Then she remembered the sturdy strap on her workshop bag. It was long enough to reach around both wheels, but its buckle would catch on the frame. She removed the buckle with the keeper's pliers and joined the ends with two short pieces of wire. The repair looked awkward. She checked every turn slowly before allowing the heavy reflector to move under its own weight.\n\nThe first bright sweep crossed the water, but the repaired belt slipped on the second turn. Mara tightened the wire and braced the smaller wheel with a wooden wedge. This time the light moved steadily. Far below, the boat changed direction. It was still too close to the reef, and the ordinary light could not show her brother which side of the entrance was safe. Mara opened the narrow window and raised her lantern above the sill. She covered it twice with her coat, using the signal they had practiced together when they were children on this same shore.",
+      "on_screen_text": "",
+      "visual_query": "Lighthouse story block 2",
+      "source_ids": [],
+      "motion_prompt": "The painted light and water move."
+    },
+    {
+      "heading": "The safe return",
+      "narration": "For a moment, nothing changed. Then the white light on the boat blinked twice in answer. Her brother had seen her. Mara kept the lantern high and watched the boat turn slowly toward the deeper water. The engine sounded faint against the wind. She waited until its light passed the red harbor marker and the hull was hidden safely behind the stone wall. Only then did she step back from the window. Her hands were shaking, and a little wax had spilled onto her sleeve. The reflector continued its quiet circuit above her, carrying the repaired beam across the sea.\n\nWhen the keeper returned, Mara showed him the broken belt and the temporary repair. He checked the wire, stopped the mechanism, and fitted the proper spare that he kept in a drawer beneath his desk. At the foot of the tower, her brother was waiting with a basket from the boat. He had brought bread for their supper and a warm coat for her walk home. Neither of them said much. As they crossed the square together, the lighthouse swept over the workshop roof. Mara looked up once, saw the steady light, and finally allowed herself to smile.",
+      "on_screen_text": "",
+      "visual_query": "Lighthouse story block 3",
+      "source_ids": [],
+      "motion_prompt": "The painted light and water move."
+    }
+  ]
+}
