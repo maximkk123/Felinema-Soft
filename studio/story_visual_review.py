@@ -19,6 +19,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from .paths import contained_file
 from .runtime import atomic_json
 
+INTENT_VERSION = 3
+
 
 class VisualReviewBinding(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -91,8 +93,10 @@ def _intents(config, block, index, directory):
     """Sufficient generation inputs: a retained image cannot hide behind timing.
 
     Keep only fields actually controlling the source, not delivery/camera/voice.
-    References are treated conservatively: changing them does not waive a review
-    of a retained explicit prompt, since a reference can be ignored by a provider.
+    Approved profile properties use the exact execution prompt projection. Only
+    selected values for this block participate, never profile titles/revisions.
+    Image-conditioning references remain conservative here; their identity is
+    independently validated before generation and retained bytes after rendering.
     """
     block = _dump(block)
     image_id, clip_id = block.get("image_asset_id"), block.get("clip_asset_id")
@@ -101,6 +105,12 @@ def _intents(config, block, index, directory):
     style = config.visual_style + (". Style profile: " + json.dumps(config.style_profile, ensure_ascii=False) if config.style_profile else "")
     characters = "" if config.character_mode == "none" else config.characters + (" Recurring character bible: " + json.dumps(config.recurring_characters, ensure_ascii=False) if config.character_mode == "recurring" else "")
     prompt = block.get("visual_prompt") or f"{style}. {characters}. {block['text']}"
+    motion_prompt = block.get("motion_prompt") or "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions."
+    if config.reference_profiles:
+        from .story_reference_profiles import compile_story_reference_directives, scene_reference_properties, reference_prompt
+        properties=scene_reference_properties(compile_story_reference_directives(config,directory),block["block_id"])
+        prompt=reference_prompt(prompt,properties["visual"])
+        motion_prompt=reference_prompt(motion_prompt,properties["motion"])
     seed = block.get("image_seed") if block.get("image_seed") is not None else (config.seed + index) % 2147483648
     if image_id:
         image = {"kind": "asset", **_asset_content(directory, image_id)}
@@ -122,7 +132,7 @@ def _intents(config, block, index, directory):
         motion = {"kind": "camera", "image": image}
     else:
         motion = {"kind": "generated", "image": image, "provider": config.animation_provider, "model": config.animation_model,
-                  "prompt": block.get("motion_prompt") or "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+                  "prompt": motion_prompt,
                   "seed": motion_seed, "revision": block.get("motion_revision", 0), "resolution": config.animation_resolution, "seconds": config.clip_seconds}
     return {"image": image, "motion": motion}
 
@@ -150,7 +160,7 @@ def source_binding(directory, job_id, config, index, block, scene):
         _path(Path(directory), Path(directory) / "jobs" / job_id, ref, verify_hash=True)
     refs = {"image": {key: refs["image"][key] for key in ("path", "sha256")},
             "clips": [{key: ref[key] for key in ("path", "sha256")} for ref in refs["clips"]]}
-    key = _hash({"intent_version": 2, "job": job_id, "block": block["block_id"], "text": _text(block["text"]), "refs": refs})
+    key = _hash({"intent_version": INTENT_VERSION, "job": job_id, "block": block["block_id"], "text": _text(block["text"]), "refs": refs})
     root = _root(directory, "visual-review-sources")
     index_path = contained_file(root, key + ".index", required=False)
     root.mkdir(parents=True, exist_ok=True)
@@ -162,7 +172,7 @@ def source_binding(directory, job_id, config, index, block, scene):
             if old["source_job_id"] != job_id or old["block_id"] != block["block_id"]:
                 raise ValueError("Источник проверки не соответствует сцене.")
             return {"source_id": ident, "approved_for": None}
-        payload = {"version": 1, "intent_version": 2, "source_job_id": job_id, "block_id": block["block_id"],
+        payload = {"version": 1, "intent_version": INTENT_VERSION, "source_job_id": job_id, "block_id": block["block_id"],
                    "context_sha256": _hash(_context(config, block)), "text_sha256": _hash(_text(block["text"])),
                    "intents": _intents(config, block, index, directory), "media": refs}
         ident = _hash(payload)
@@ -181,7 +191,7 @@ def _block_report(config, directory, block, index):
         return {**base, "status": "source_unavailable", "error": "Для проверки сохранённой картинки требуется исходное хранилище проекта."}
     try:
         source = _load(directory, "visual-review-sources", binding["source_id"])
-        if source.get("intent_version") != 2:
+        if source.get("intent_version") != INTENT_VERSION:
             raise ValueError("Версия доказательства устарела; заново возьмите сохранённые сцены для проверки.")
         if source["block_id"] != value["block_id"]:
             raise ValueError("Доказательство проверки принадлежит другому блоку.")

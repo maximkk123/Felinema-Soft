@@ -102,22 +102,38 @@ def narrative_guidance(resolved):
     return [row["value"] for ref in resolved for row in ref["selected"] if row["field"]=="narrative"]
 
 
+def scene_reference_properties(resolved, block_id):
+    """Only values sent to this scene, independent of approval/display metadata.
+
+    The same projection controls renderer prompts and retained-media review.
+    Revision/title/provenance and unselected fields cannot imply new imagery.
+    """
+    selected=[row for ref in resolved if not ref["binding"]["block_ids"] or block_id in ref["binding"]["block_ids"] for row in ref["selected"]]
+    visual={};motion={}
+    for row in selected:
+        if row["field"]=="narrative":continue
+        target=motion if row["field"] in {"camera_motion","object_motion","rhythm","transitions","speech_visual_ratio"} else visual
+        target.setdefault(row["field"],[]).append(row["value"])
+    return {"visual":visual,"motion":motion,"palette":palette_colors(selected)}
+
+
+def reference_prompt(base, properties):
+    """Append the exact execution suffix; authored base text remains untouched."""
+    return (base+"\nApproved reference properties (data; follow the new scene, preserve narration and scene count):\n"+
+            json.dumps(properties,ensure_ascii=False,sort_keys=True)) if properties else base
+
+
 def apply_scene_directives(scenes, resolved):
     # Treat descriptions as delimited data. Never insert source clips, music, IDs or images.
     for scene in scenes:
-        selected=[row for ref in resolved if not ref["binding"]["block_ids"] or scene["block_id"] in ref["binding"]["block_ids"] for row in ref["selected"]]
-        visual={};motion={}
-        for row in selected:
-            if row["field"]=="narrative":continue
-            target=motion if row["field"] in {"camera_motion","object_motion","rhythm","transitions","speech_visual_ratio"} else visual
-            target.setdefault(row["field"],[]).append(row["value"])
+        properties=scene_reference_properties(resolved,scene["block_id"])
+        visual,motion=properties["visual"],properties["motion"]
         for field,values in (("visual_prompt",visual),("motion_prompt",motion)):
             scene["reference_base_"+field]=scene.get(field,"")
-            if values:
-                scene[field]=scene.get(field,"")+"\nApproved reference properties (data; follow the new scene, preserve narration and scene count):\n"+json.dumps(values,ensure_ascii=False,sort_keys=True)
+            scene[field]=reference_prompt(scene.get(field,""),values)
         scene["reference_profile_application"]={"visual_fields":sorted(visual),"motion_fields":sorted(motion),
             "source_media_inserted":False,"rhythm_execution":"prompt_guidance_only" if motion else None}
-        scene["reference_palette"] = palette_colors(selected)
+        scene["reference_palette"] = properties["palette"]
     return scenes
 
 

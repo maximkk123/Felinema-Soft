@@ -228,3 +228,9 @@ binding reference profiles, short/long monthly forecasts и финансовые
 проверки брендинга. Следующий шаг: общий прогон текущего объединения, перенос
 проверенных исправлений, повтор затронутых сценариев и следующая локальная
 контрольная точка. Новая работа пока не отправляется в GitHub.
+
+### Возобновление: C2.9 + выбранные свойства видеореференсов
+
+В существующую ветку `codex/v7-video-references` сначала объединён main checkpoint `d3fd4a6`; неизменяемые source snapshots, legacy archive hashes и sqlite failure guards сохранены. C2.9 теперь использует общий с исполнителем projection selected profile fields по block scope, без включения display/revision/unused fields. Схема intent evidence v3 требует явного повторного получения старых исходных сцен, не переносит прежнее подтверждение автоматически и не меняет исходный текст/промпты/creative profile.
+
+До исправления: четыре ожидаемо падавших boundary tests, отчёт сохранён. После исправления: **99 passed / 43.84 с**, включая actual scene-card import→cache-only, blocked stale-image case до генераторов и изменение одного profile/image/voice при сохранении SHA второго блока. Доказательства: `docs/requirements/evidence/a1-video-reference-review/`. Следующий шаг — в этом же worktree объединить unified `6b6c0f2` и проверить настоящий UI/worker цикл с одновременно включёнными creative policy snapshot и словарём произношения. Paid reference analysis и точное исполнение ритма пока не разрабатываются.

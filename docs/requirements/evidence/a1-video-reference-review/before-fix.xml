@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="7" time="1.173" timestamp="2026-10-15T21:34:01.526105+00:00" hostname="9a9201b5c719"><testcase classname="tests.test_story_reference_review_v7" name="test_selected_palette_change_plans_new_image_and_dependent_motion" time="0.162"><failure message="AssertionError: assert 'requires_review' == 'new_material_planned'&#10;  &#10;  - new_material_planned&#10;  + requires_review">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-280/test_selected_palette_change_p0')
+profile_source = ({'cache_hit': False, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.131, 'paid_requests': 0}, 'coverage': {'all_fr...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+
+    def test_selected_palette_change_plans_new_image_and_dependent_motion(tmp_path,profile_source):
+        config=config_for(profile_source[2]);source=source_review(tmp_path,config);draft=changed_text(source)
+        second=next_profile(tmp_path,profile_source,'palette','#111122 #DDEEFF')
+        draft['reference_profiles']=[bind(second)]
+        report=visual_review_report(draft,tmp_path)
+&gt;       assert report['blocks'][0]['status']=='new_material_planned'
+E       AssertionError: assert 'requires_review' == 'new_material_planned'
+E         
+E         - new_material_planned
+E         + requires_review
+
+tests/test_story_reference_review_v7.py:77: AssertionError</failure></testcase><testcase classname="tests.test_story_reference_review_v7" name="test_unselected_field_revision_and_title_do_not_waive_retained_review[lighting]" time="0.094" /><testcase classname="tests.test_story_reference_review_v7" name="test_unselected_field_revision_and_title_do_not_waive_retained_review[None]" time="0.094" /><testcase classname="tests.test_story_reference_review_v7" name="test_selected_change_outside_block_scope_cannot_waive_review" time="0.096" /><testcase classname="tests.test_story_reference_review_v7" name="test_motion_only_change_retains_image_review_without_retaining_motion" time="0.108"><failure message="AssertionError: assert ['image', 'motion'] == ['image']&#10;  &#10;  Left contains one more item: 'motion'&#10;  Use -v to get more diff">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-280/test_motion_only_change_retain0')
+profile_source = ({'cache_hit': False, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.09, 'paid_requests': 0}, 'coverage': {'all_fra...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+
+    def test_motion_only_change_retains_image_review_without_retaining_motion(tmp_path,profile_source):
+        config=config_for(profile_source[2],motion=True);draft=changed_text(source_review(tmp_path,config))
+        second=next_profile(tmp_path,profile_source,'object_motion','The water freezes into still ice')
+        draft['reference_profiles']=[bind(second,['object_motion'])]
+        report=visual_review_report(draft,tmp_path)
+        assert report['blocks'][0]['status']=='requires_review'
+&gt;       assert report['blocks'][0]['retained']==['image']
+E       AssertionError: assert ['image', 'motion'] == ['image']
+E         
+E         Left contains one more item: 'motion'
+E         Use -v to get more diff
+
+tests/test_story_reference_review_v7.py:109: AssertionError</failure></testcase><testcase classname="tests.test_story_reference_review_v7" name="test_materialized_prompts_match_guard_and_do_not_mutate_authored_config" time="0.100"><failure message="assert 'The harbor g...t lighthouse.' == 'The harbor g...50 #D2DCE6&quot;]}'&#10;  &#10;  - The harbor gate under a distant lighthouse.&#10;  ?                                            -&#10;  + The harbor gate under a distant lighthouse.&#10;  - Approved reference properties (data; follow the new scene, preserve narration and scene count):&#10;  - {&quot;palette&quot;: [&quot;#304050 #D2DCE6&quot;]}">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-280/test_materialized_prompts_matc0')
+profile_source = ({'cache_hit': False, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.087, 'paid_requests': 0}, 'coverage': {'all_fr...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+
+    def test_materialized_prompts_match_guard_and_do_not_mutate_authored_config(tmp_path,profile_source):
+        config=config_for(profile_source[2]);before=config.model_dump(mode='json')
+        resolved=compile_story_reference_directives(config,tmp_path)
+        scenes=[{'block_id':block.block_id,'visual_prompt':block.visual_prompt,'motion_prompt':block.motion_prompt,'narration':block.text} for block in config.story_blocks]
+        apply_scene_directives(scenes,resolved)
+        for index,block in enumerate(config.story_blocks):
+            intents=_intents(config,block,index,tmp_path)
+&gt;           assert intents['image']['prompt']==scenes[index]['visual_prompt']
+E           assert 'The harbor g...t lighthouse.' == 'The harbor g...50 #D2DCE6"]}'
+E             
+E             - The harbor gate under a distant lighthouse.
+E             ?                                            -
+E             + The harbor gate under a distant lighthouse.
+E             - Approved reference properties (data; follow the new scene, preserve narration and scene count):
+E             - {"palette": ["#304050 #D2DCE6"]}
+
+tests/test_story_reference_review_v7.py:119: AssertionError</failure></testcase><testcase classname="tests.test_story_reference_review_v7" name="test_pre_profile_intent_evidence_is_not_accepted_as_new_scheme" time="0.103"><failure message="AssertionError: assert ('requires_review' == 'source_unavailable'&#10;  &#10;  - source_unavailable&#10;  + requires_review)">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-280/test_pre_profile_intent_eviden0')
+profile_source = ({'cache_hit': False, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.087, 'paid_requests': 0}, 'coverage': {'all_fr...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+
+    def test_pre_profile_intent_evidence_is_not_accepted_as_new_scheme(tmp_path,profile_source):
+        config=config_for(profile_source[2]);draft=changed_text(source_review(tmp_path,config))
+        source_id=draft['story_blocks'][0]['visual_review']['source_id']
+        root=tmp_path/'cache'/'story'/'visual-review-sources'
+        payload=json.loads((root/(source_id+'.json')).read_text())['payload']
+        payload['intent_version']=2
+        legacy=_hash(payload);atomic_json(root/(legacy+'.json'),{'payload':payload})
+        draft['story_blocks'][0]['visual_review']={'source_id':legacy,'approved_for':None}
+        report=visual_review_report(draft,tmp_path)
+&gt;       assert report['blocks'][0]['status']=='source_unavailable' and report['errors']
+E       AssertionError: assert ('requires_review' == 'source_unavailable'
+E         
+E         - source_unavailable
+E         + requires_review)
+
+tests/test_story_reference_review_v7.py:134: AssertionError</failure></testcase></testsuite></testsuites>
