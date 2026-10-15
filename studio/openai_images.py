@@ -165,7 +165,7 @@ def decode_image_response(value, *, width, height, output_format):
         raise ProviderError('GPT Image response does not contain exactly one valid image of the requested format and size. The paid response remains cached; no new request was sent.') from None
 
 
-def generate_openai_image(settings,prompt,output,ctx,*,width,height,references=None,budget_usd,paid_approved,scene_id=None,transport=None):
+def generate_openai_image(settings,prompt,output,ctx,*,width,height,references=None,budget_usd,paid_approved,scene_id=None,transport=None,operation_stage="image"):
     """Return verified local image metadata; a retry never resubmits unknown work."""
     from .cloud import ProviderClient,_guarded_direct,_hash
     from .runtime import atomic_json
@@ -184,7 +184,7 @@ def generate_openai_image(settings,prompt,output,ctx,*,width,height,references=N
     # moderation is not documented in the editing request schema.
     if files:payload.pop('moderation')
     identity={'payload':payload,'endpoint':ENDPOINT+route,'reference_sha256':[item['hash'] for item in files],'job_id':ctx.job_id,'channel_id':getattr(ctx,'channel_id',None),'scene_id':scene_id,'key_binding':settings.key_env}
-    stage='image:'+str(scene_id or 'single')
+    stage=operation_stage+':'+str(scene_id or 'single')
     digest=_hash({'provider':'openai','model':settings.model,'stage':stage,'version':'1','input':identity})
     client=ProviderClient(ctx.data_dir,ctx.job_id,budget_usd,approved=paid_approved,ctx=ctx,transport=transport)
     try:

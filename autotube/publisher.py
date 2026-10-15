@@ -131,6 +131,27 @@ class YouTubePublisher:
             token.update(response.json()); token['expires_at']=time.time()+int(token.get('expires_in',3600)); self.secrets.set('token:'+channel,token)
         return token['access_token']
 
+    def read_channel_branding(self,channel,youtube_channel_id):
+        """Official read-only channel fields and narrowly documented capability."""
+        token=self._token(channel,youtube_channel_id)
+        response=self.client.get(API+'/channels',params={'part':'snippet,brandingSettings,status','id':youtube_channel_id},headers={'Authorization':'Bearer '+token})
+        if response.status_code!=200:raise PublicationBlocked(f'Cannot read channel settings (HTTP {response.status_code}); no settings were changed')
+        items=response.json().get('items',[])
+        if len(items)!=1 or items[0].get('id')!=youtube_channel_id:raise PublicationBlocked('Channel settings read-back does not match the connected account')
+        item=items[0];snippet=item.get('snippet') or {};branding=item.get('brandingSettings') or {};details=branding.get('channel') or {};status=item.get('status') or {}
+        long_uploads=status.get('longUploadsStatus')
+        if long_uploads not in {'allowed','disallowed','eligible'}:long_uploads='unknown'
+        return {'youtube_channel_id':youtube_channel_id,'name':snippet.get('title') or details.get('title') or '',
+            'desired_handle':snippet.get('customUrl') or '', 'description':details.get('description',snippet.get('description','')),
+            'keywords':details.get('keywords',''),'language':details.get('defaultLanguage',snippet.get('defaultLanguage')),
+            'avatar_urls':snippet.get('thumbnails') or {},'banner_url':(branding.get('image') or {}).get('bannerExternalUrl'),
+            'capabilities':{'long_uploads':{'status':long_uploads,'source':'channels.status.longUploadsStatus'},
+                'custom_thumbnail':{'status':'unknown','source':None,'note':'YouTube Data API does not expose a confirmed eligibility field; inspect Feature eligibility in YouTube Studio.'},
+                'create_channel':{'status':'browser_required','source':'https://developers.google.com/youtube/v3/docs/channels'}},
+            'official_verification_url':'https://www.youtube.com/verify','feature_settings_url':'https://studio.youtube.com/',
+            'read_at':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),
+            'external_changes_applied':False,'live_permissions_tested':['channels.list']}
+
     def apply_channel_branding(self,channel,youtube_channel_id,*,description,keywords,language,banner=None,confirmed=False):
         if confirmed is not True:raise PublicationBlocked('Explicit confirmation is required for channel branding changes')
         encoded_keywords=' '.join('"'+str(k).replace('"','')+'"' for k in keywords)

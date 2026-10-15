@@ -30,6 +30,7 @@ import { MonthlyBudget } from "./MonthlyBudget";
 import { ThumbnailGallery } from "./ThumbnailGallery";
 import { BrandingControls } from "./BrandingControls";
 import { ChannelOnboarding } from "./ChannelOnboarding";
+import { BrandProjects } from "./BrandProjects";
 import { ProviderCatalog } from "./ProviderCatalog";
 import { VisualReferences } from "./VisualReferences";
 import { OpenAIImageControls } from "./OpenAIImageControls";
@@ -80,6 +81,9 @@ export function ChannelWorkspace({
 }) {
   const [selected, setSelected] = useState(c.channels?.[0]?.id || "");
   const [section, setSection] = useState("overview");
+  const [showBrandProjects, setShowBrandProjects] = useState(false);
+  const [connectionQuota, setConnectionQuota] = useState<Config>({});
+  useEffect(() => { void api<Config>("/autotube/connection-quota").then(setConnectionQuota).catch(() => {}); }, [c.channels]);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [busy, setBusy] = useState(false);
@@ -283,6 +287,9 @@ export function ChannelWorkspace({
   const candidate: Config | undefined = course.candidate;
   const activeCourse = course.active;
   const cp = candidate?.profile || candidate?.course || candidate || {};
+  if (showBrandProjects) return <BrandProjects onClose={() => setShowBrandProjects(false)} onOpenChannel={async id => {
+    const value = await api<Config>("/autotube/config"); change(value); setSelected(id); setSection("publishing"); setShowBrandProjects(false);
+  }} />;
   if (!channel)
     return (
       <Empty title="Начните с проекта канала">
@@ -296,10 +303,10 @@ export function ChannelWorkspace({
       <aside className="channel-sidebar" aria-label="Список каналов">
         <div className="channel-count">
           <strong>
-            {channels.length}
-            <small> / 100 профилей</small>
+            {connectionQuota.verified_distinct_connected ?? "?"}
+            <small> / 100 подключённых</small>
           </strong>
-          <span>{activeIds.length} в активной группе</span>
+          <span>{channels.length} локальных профилей · {activeIds.length} в активной группе</span>
         </div>
         <div className="search-field">
           <Search size={15} />
@@ -343,9 +350,11 @@ export function ChannelWorkspace({
             </button>
           ))}
         </div>
+        <button className="button primary full" disabled={busy} onClick={() => setShowBrandProjects(true)}><Plus size={15} />Создать новый канал</button>
+        <button className="button subtle full" disabled={busy} onClick={() => { setSection("publishing"); }}>Подключить существующий канал</button>
         <button
           className="button subtle full"
-          disabled={channels.length >= 100 || busy}
+          disabled={channels.length >= 1000 || busy}
           onClick={add}
         >
           <Plus size={15} />
@@ -1171,7 +1180,14 @@ export function ChannelWorkspace({
                         ] as [string, string],
                     ),
                   ]}
-                  onChange={(v) => patch({ youtube_channel_id: v })}
+                  onChange={(v) => {
+                    if (!v) { patch({ youtube_channel_id: "" }); return; }
+                    const account = accounts.find(a => a.youtube_channel_id === v);
+                    if (account) void action(async () => {
+                      await post(`/autotube/channels/${selectedId}/bind-account`, { account_id: account.id, expected_youtube_channel_id: v });
+                      change(await api<Config>("/autotube/config"));
+                    });
+                  }}
                 />
                 <button
                   className="button subtle"

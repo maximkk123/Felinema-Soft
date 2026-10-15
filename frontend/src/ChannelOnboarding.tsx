@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, post, put } from "./api";
 import type { Asset, Config } from "./api";
-import { BrandingControls } from "./BrandingControls";
+import { BrandArtControls, BrandKitPreview } from "./BrandArtControls";
 import { Field, Select, Toggle } from "./StudioTools";
 
 export function ChannelOnboarding({
@@ -22,7 +22,9 @@ export function ChannelOnboarding({
   const [kit, setKit] = useState<Config | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [palette, setPalette] = useState("sage");
+  const [art, setArt] = useState<Config>({ concept: "botanical" });
+  const [currentBrand, setCurrentBrand] = useState<Config | null>(null);
+  const [readError, setReadError] = useState("");
   const [oauth, setOauth] = useState<Config | null>(null);
   const [images, setImages] = useState<Asset[]>([]);
   const [confirmedAccount, setConfirmedAccount] = useState("");
@@ -49,14 +51,11 @@ export function ChannelOnboarding({
       alive = false;
     };
   }, [channel.id]);
-  const palettes: Record<string, [string, string]> = {
-    sage: ["#14241F", "#E9AE94"],
-    mystery: ["#181326", "#B6A1DD"],
-    technology: ["#10212D", "#63D8DE"],
-    documentary: ["#252923", "#F1CA65"],
-    storybook: ["#F2DFC0", "#865431"],
-    minimal: ["#E8EAE1", "#41533F"],
-  };
+  useEffect(() => {
+    let live = true; setCurrentBrand(null); setReadError("");
+    if (setup.oauth_verified) void api<Config>(`/autotube/channels/${channel.id}/setup/current-youtube`).then(value => { if (live) setCurrentBrand(value); }).catch(error => { if (live) setReadError(error.message); });
+    return () => { live = false; };
+  }, [channel.id, setup.oauth_verified, setup.youtube_channel_id]);
   const perform = async (fn: () => Promise<void>) => {
     setBusy(true);
     try {
@@ -123,36 +122,7 @@ export function ChannelOnboarding({
           onChange={(e) => setDraft({ ...draft, description: e.target.value })}
         />
       </Field>
-      <Select
-        label="Палитра бренд-комплекта"
-        value={palette}
-        onChange={(v) => {
-          setPalette(v);
-          onChange({
-            branding: {
-              ...channel.branding,
-              background_color: palettes[v][0],
-              accent_color: palettes[v][1],
-              text_color: ["storybook", "minimal"].includes(v)
-                ? "#182620"
-                : "#F2F4EE",
-            },
-          });
-        }}
-        options={[
-          ["sage", "Шалфей и коралл"],
-          ["mystery", "Сумеречные истории"],
-          ["technology", "Технологический"],
-          ["documentary", "Документальный"],
-          ["storybook", "Книжный"],
-          ["minimal", "Светлый минимализм"],
-        ]}
-      />
-      <BrandingControls
-        value={channel.branding || {}}
-        kit
-        onChange={(branding) => onChange({ branding })}
-      />
+      <BrandArtControls branding={channel.branding || {}} art={art} onChange={value => { if (value.art) setArt(value.art); if (value.branding) onChange({ branding: value.branding }); }} />
       <div className="inline-actions">
         <button
           className="button subtle"
@@ -171,7 +141,7 @@ export function ChannelOnboarding({
                 ...channel.branding,
                 channel_name: draft.name,
               };
-              const generated = await post("/thumbnail-templates/brand-kit", { config: branding });
+              const generated = await post("/thumbnail-templates/brand-kit", { config: branding, art });
               if (!aliveRef.current) return;
               setKit(generated);
               const next = { ...draft, ...generated.assets };
@@ -186,26 +156,7 @@ export function ChannelOnboarding({
           Подготовить бренд · $0 API
         </button>
       </div>
-      {kit && (
-        <div className="brand-kit">
-          <img
-            src={kit.urls?.["banner-safe-area.png"]}
-            alt="Шапка 2560×1440 с безопасной областью текста"
-          />
-          <div className="inline-actions">
-            {Object.entries(kit.urls || {}).map(([name, url]) => (
-              <a key={name} href={String(url)} download className="text-button">
-                {name}
-              </a>
-            ))}
-          </div>
-          <p className="microcopy">
-            Внутренняя рамка — безопасная область текста для телефона. Полная
-            шапка видна на ТВ. Файлы подготовлены локально; изменения YouTube
-            ещё не применены.
-          </p>
-        </div>
-      )}
+      {kit && <BrandKitPreview kit={kit} />}
       <Select label="Аватар из медиатеки" value={draft.avatar_asset_id || ""}
         options={[["", "Не выбран"], ...images.map(value => [value.id, value.name] as [string, string])]}
         onChange={value => setDraft({ ...draft, avatar_asset_id: value || null })} />
@@ -278,6 +229,11 @@ export function ChannelOnboarding({
         if (value.oauth_verified) onChange({ youtube_channel_id: value.youtube_channel_id });
       })}>Проверить подключённый канал</button>
       {setup.youtube_channel_id && <p>Идентификатор YouTube: <strong>{setup.youtube_channel_id}</strong></p>}
+      {currentBrand && <section className="channel-card"><h4>Текущее оформление YouTube</h4><p>{currentBrand.name} · {currentBrand.youtube_channel_id}</p><p>{currentBrand.description}</p><p>Длинные загрузки: {currentBrand.capabilities?.long_uploads?.status}. Собственное превью: {currentBrand.capabilities?.custom_thumbnail?.status}.</p><a href={currentBrand.feature_settings_url} target="_blank" rel="noreferrer">Возможности аккаунта в YouTube Studio</a><p className="microcopy">Считано через официальный API. Просмотр не меняет оформление. Если право на превью не раскрыто API, оно остаётся неизвестным.</p><button className="button subtle" disabled={busy} onClick={() => perform(async () => {
+        const value = await post(`/autotube/channels/${channel.id}/setup/import-current`, { expected_youtube_channel_id: setup.youtube_channel_id, expected_draft_revision: setup.draft_revision });
+        if (aliveRef.current) { setSetup(value); setDraft(value.draft); }
+      })}>Скопировать текущее описание и имя в локальный черновик</button></section>}
+      {readError && <p className="notice">Чтение текущего оформления недоступно: {readError}. Изменения YouTube не отправлялись.</p>}
       <Toggle label="Я вручную проверил имя, handle и аватар в YouTube Studio" value={!!draft.manual_branding_completed} onChange={value => setDraft({ ...draft, manual_branding_completed: value })} hint="Сохраняется ваша отметка. API не подтверждает эти изменения." />
       {setup.oauth_verified && <>
         <p className="microcopy">Применение изменит описание, ключевые слова, язык и выбранную шапку указанного канала. Имя, handle и аватар применяются в YouTube Studio. Публикация видео не включается.</p>

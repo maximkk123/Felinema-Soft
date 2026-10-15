@@ -185,7 +185,7 @@ class AutoTubeService:
             else:
                 channel=Channel.model_validate(value)
                 if channel.id in ids:raise ValueError('Channel ID already exists')
-                if len(ids)>=100:raise ValueError('A workspace supports at most 100 stored channel profiles')
+                if len(ids)>=1000:raise ValueError('A workspace supports at most 1000 local channel profiles; verified YouTube connections are limited separately to 100')
                 if channel.production is None:channel.production=config.production.model_copy(deep=True)
                 if channel.publishing is None:channel.publishing=config.publishing.model_copy(deep=True)
                 config.channels.append(channel)
@@ -1272,4 +1272,4 @@ class AutoTubeService:
             jobs.append(public)
         running=bool(self.setting('running')); active=self.active_episodes();config=self.config()
         channel_status=[c.model_dump()|{'eligibility':self.channel_eligible(c,config)} for c in config.channels]
-        return {'running':running,'state':'running' if running else 'stopping' if active else 'stopped','action':'finish_current' if active and not running else None,'detail':'Scheduler is local; keep this computer and Felinema open.','heartbeat':self.setting('heartbeat'),'budget':self.budget_summary(),'jobs':jobs,'logs':logs,'niches':niches,'channels':channel_status,'active_channel_ids':[c['id'] for c in channel_status if c['eligibility']['eligible']],'resource_limits':config.scheduler.model_dump(),'stored_channel_limit':100,'last_result':next((j for j in jobs if j['video_url']),None),'demo_videos':[j for j in jobs if j['channel']=='demo' and j['video_url']]}
+        return {'running':running,'state':'running' if running else 'stopping' if active else 'stopped','action':'finish_current' if active and not running else None,'detail':'Scheduler is local; keep this computer and Felinema open.','heartbeat':self.setting('heartbeat'),'budget':self.budget_summary(),'jobs':jobs,'logs':logs,'niches':niches,'channels':channel_status,'active_channel_ids':[c['id'] for c in channel_status if c['eligibility']['eligible']],'resource_limits':config.scheduler.model_dump(),'stored_channel_limit':1000,'connected_channel_limit':100,'last_result':next((j for j in jobs if j['video_url']),None),'demo_videos':[j for j in jobs if j['channel']=='demo' and j['video_url']]}

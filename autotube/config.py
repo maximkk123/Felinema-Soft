@@ -281,7 +281,7 @@ class AutoTubeConfig(ConfigModel):
     language: str = Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
     timezone: str = 'Europe/Minsk'
     production: Production = Field(default_factory=Production)
-    channels: list[Channel] = Field(default_factory=lambda:[Channel()], min_length=1, max_length=100)
+    channels: list[Channel] = Field(default_factory=lambda:[Channel()], min_length=1, max_length=1000)
     scheduler: SchedulerConfig = Field(default_factory=SchedulerConfig)
     publishing: PublishingConfig = Field(default_factory=PublishingConfig)
     budget: BudgetConfig = Field(default_factory=BudgetConfig)

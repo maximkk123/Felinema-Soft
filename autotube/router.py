@@ -23,6 +23,8 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
     research=NicheResearch(service)
     from .creative_presets import create_router as creative_presets_router
     router.include_router(creative_presets_router(service))
+    from .onboarding_projects import create_router as onboarding_projects_router
+    router.include_router(onboarding_projects_router(service))
 
     def error(exc):
         from studio.runtime import redact
@@ -34,7 +36,13 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
     @router.get('/channels')
     def channels():
         config=service.config()
-        return {'channels':[c.model_dump()|{'eligibility':service.channel_eligible(c,config)} for c in config.channels],'limit':100,'active_channel_ids':config.scheduler.active_channel_ids}
+        return {'channels':[c.model_dump()|{'eligibility':service.channel_eligible(c,config)} for c in config.channels],'limit':1000,'connected_limit':100,'active_channel_ids':config.scheduler.active_channel_ids}
+
+    @router.get('/connection-quota')
+    def connection_quota():
+        from studio.channel_quota import quota_status
+        try:return quota_status(service.data_dir,stores={'autotube':service.publisher.secrets})
+        except (ValueError,RuntimeError) as exc:return {'connected_limit':100,'verified_distinct_connected':None,'remaining':None,'error':str(exc),'verification':'unavailable'}
 
     @router.post('/channels')
     def create_channel(body:dict=Body(...)):
@@ -195,6 +203,51 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
         try:return setup.save(channel_id,body)
         except (ValueError,RuntimeError) as exc:raise error(exc) from None
 
+    @router.get('/channels/{channel_id}/setup/current-youtube')
+    def setup_read_current(channel_id:str):
+        try:return setup.read_current(channel_id)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
+    @router.post('/channels/{channel_id}/setup/import-current')
+    def setup_import_current(channel_id:str,body:dict=Body(...)):
+        try:return setup.import_current(channel_id,expected_youtube_channel_id=body['expected_youtube_channel_id'],expected_draft_revision=body['expected_draft_revision'])
+        except (ValueError,RuntimeError,KeyError) as exc:raise error(exc) from None
+
+    @router.post('/channels/{channel_id}/bind-account')
+    def bind_account(channel_id:str,body:dict=Body(...)):
+        # Selecting a label/UC string never supplies OAuth. Bind only credentials
+        # already verified by the official manual publishing connection.
+        import sqlite3
+        from .publisher import SecureStore
+        from studio.channel_quota import accept_connection
+        source_secrets=SecureStore('felinema.youtube')
+        try:
+            _,channel=service.channel_config(channel_id)
+            database=service.data_dir/'youtube/accounts.sqlite3'
+            if not database.is_file():raise ValueError('Подключённый аккаунт не найден.')
+            with sqlite3.connect(database.resolve().as_uri()+'?mode=ro',uri=True) as connection:
+                connection.row_factory=sqlite3.Row
+                found=connection.execute('SELECT * FROM accounts WHERE id=?',(body['account_id'],)).fetchone()
+            if not found:raise ValueError('Подключённый аккаунт не найден.')
+            account=dict(found);real_id=account['youtube_channel_id'];token=source_secrets.get('token:'+account['id']);client=source_secrets.get('client:'+account['id'])
+            if account['status']!='connected' or not token or token.get('youtube_channel_id')!=real_id or not client:raise ValueError('Для этого аккаунта нет подтверждённого OAuth.')
+            if body.get('expected_youtube_channel_id')!=real_id:raise ValueError('Выбранный аккаунт изменился; проверьте channelId.')
+            if any(c.id!=channel_id and c.youtube_channel_id==real_id for c in service.config().channels):raise ValueError('Этот канал уже связан с другим профилем AutoTube.')
+            target=service.publisher_for(channel);previous_token=target.secrets.get('token:'+channel_id);previous_client=target.secrets.get('client:'+channel_id)
+            with accept_connection(service.data_dir,'autotube',channel_id,real_id,stores={'autotube':target.secrets,'manual':source_secrets}):
+                try:
+                    target.secrets.set('client:'+channel_id,client)
+                    target.secrets.set('token:'+channel_id,token)
+                    service.save_channel({'youtube_channel_id':real_id},channel_id)
+                except Exception:
+                    if previous_client:target.secrets.set('client:'+channel_id,previous_client)
+                    else:target.secrets.delete('client:'+channel_id)
+                    if previous_token:target.secrets.set('token:'+channel_id,previous_token)
+                    else:target.secrets.delete('token:'+channel_id)
+                    raise
+            return {'channel':service.channel_config(channel_id)[1].model_dump(),'connected':True,'youtube_channel_id':real_id,'external_changes_applied':False}
+        except (ValueError,RuntimeError,KeyError) as exc:raise error(exc) from None
+
     @router.post('/channels/{channel_id}/setup/apply-branding')
     def setup_apply(channel_id:str,body:dict=Body(...)):
         try:return setup.apply(channel_id,confirm=body.get('confirm',False),expected_youtube_channel_id=body.get('expected_youtube_channel_id'),expected_draft_revision=body.get('expected_draft_revision'))
@@ -340,7 +393,14 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
                 if previous:publisher.secrets.set('token:'+ident,previous)
                 else:publisher.secrets.delete('token:'+ident)
                 raise ValueError('This real YouTube channel is already connected to another profile')
-            service.save_channel({'youtube_channel_id':real_id},ident)
+            from studio.channel_quota import accept_connection
+            try:
+                with accept_connection(service.data_dir,'autotube',ident,real_id,stores={'autotube':publisher.secrets}):
+                    service.save_channel({'youtube_channel_id':real_id},ident)
+            except Exception:
+                if previous:publisher.secrets.set('token:'+ident,previous)
+                else:publisher.secrets.delete('token:'+ident)
+                raise
             return HTMLResponse('<!doctype html><meta charset="utf-8"><title>Felinema</title><h1>YouTube подключён</h1><p>Вернитесь в Felinema. Публикация включается отдельно в настройках.</p>')
         except (ValueError,RuntimeError) as exc: raise error(exc) from None
 
