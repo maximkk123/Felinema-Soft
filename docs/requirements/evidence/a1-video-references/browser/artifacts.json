@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "file": "controls.png",
+      "bytes": 174447,
+      "sha256": "c81b348576b6802189122c07c3733427c077399eb26d5366571e05067f3f0df7"
+    },
+    {
+      "file": "frame-000.png",
+      "bytes": 174509,
+      "sha256": "9f81327bc4e208fc8e451d1e9c2abfaf425fe6a6e0a1903f5a32c7e909fb4edc"
+    },
+    {
+      "file": "frame-001.png",
+      "bytes": 139840,
+      "sha256": "285247662be6691d4006b01dd4aaa9497e8a7e5ce8ae8dcfbf93c669d79d0dd6"
+    },
+    {
+      "file": "frame-002.png",
+      "bytes": 108894,
+      "sha256": "7b5d278b8970d80824794de45ce344bf77de52da9a86ea04efb84523ca79838e"
+    },
+    {
+      "file": "frame-003.png",
+      "bytes": 160140,
+      "sha256": "3e8d352f790152dee282ea53152bc54ba9ad3d35d77eb24c88832f09003fd38e"
+    },
+    {
+      "file": "frame-004.png",
+      "bytes": 167723,
+      "sha256": "348b89111665e6fe3be38ee2c2494faba2763f62880568bf64ea6b7d7fa73ab4"
+    },
+    {
+      "file": "frame-005.png",
+      "bytes": 161989,
+      "sha256": "b3bd28fd6ab0eacf53994e0190acf5d73eefb0f6cbd854df6ce5df98f5cfd20b"
+    },
+    {
+      "file": "new-image-1.png",
+      "bytes": 19428,
+      "sha256": "92de45c6af224f10e6cab4106d98a953437921901dc42d57d77bb52fdc5c0086"
+    },
+    {
+      "file": "new-image-2.png",
+      "bytes": 19790,
+      "sha256": "c9231f5671057b4c60bede1a6eb5a9007dc25001b73877c794bd513c89db35cf"
+    },
+    {
+      "file": "new-story-palette.mp4",
+      "bytes": 539420,
+      "sha256": "9d6f80bf4ecdd022dc7e2f8091feb4cd8e584e8d2c773f9b977eaa4df258abc4"
+    },
+    {
+      "file": "report.json",
+      "bytes": 33082,
+      "sha256": "ef9049565cde575226873c8343c3771ab765f803c5df38ed524f43f794e20c40"
+    }
+  ],
+  "license_of_source_frames": "Sintel (2010), Blender Foundation, durian.blender.org, CC BY 3.0. Frames from previously licensed excerpt; not full-film acceptance.",
+  "generated_output_scope": "New local procedural images with fixed-palette quantization, local eSpeak and camera, not neural style-transfer or object animation."
+}

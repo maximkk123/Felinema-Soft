@@ -233,7 +233,7 @@ def scene_cards(directory, store, ident):
                 matched_operations.add(row_index)
         block = {**authored.get(scene["block_id"], {}), "block_id": scene["block_id"],
                  "text": scene.get("source_narration", scene["narration"]), "heading": scene.get("heading", ""),
-                 "visual_prompt": scene.get("visual_prompt", ""), "motion_prompt": scene.get("motion_prompt", ""),
+                 "visual_prompt": scene.get("reference_base_visual_prompt", scene.get("visual_prompt", "")), "motion_prompt": scene.get("reference_base_motion_prompt", scene.get("motion_prompt", "")),
                  "target_duration_seconds": scene.get("target_duration_seconds"),
                  "image_seed": scene.get("image_seed") if scene.get("image_seed") is not None else (image or {}).get("seed", config.get("seed", 42) + index),
                  "motion_seed": scene.get("motion_seed") if scene.get("motion_seed") is not None else (clips[0] if clips else {}).get("seed", config.get("seed", 42) + index * 1000)}
@@ -245,7 +245,7 @@ def scene_cards(directory, store, ident):
             source_block = {"image_asset_id": None, "clip_asset_id": None, "image_revision": 0, "motion_revision": 0,
                             **source_authored.get(scene["block_id"], {}),
                             "block_id": block["block_id"], "text": scene.get("source_narration", scene["narration"]),
-                            "visual_prompt": scene.get("visual_prompt", ""), "motion_prompt": scene.get("motion_prompt", ""),
+                            "visual_prompt": scene.get("reference_base_visual_prompt", scene.get("visual_prompt", "")), "motion_prompt": scene.get("reference_base_motion_prompt", scene.get("motion_prompt", "")),
                             "image_seed": block["image_seed"], "motion_seed": block["motion_seed"]}
             review = source_binding(directory, ident, source_config, index, source_block, scene)
         except (OSError, ValueError, KeyError) as exc:

@@ -313,6 +313,8 @@ def _generate_variants_locked(directory, store, ident, block_id, request):
                 else:
                     from autotube.illustrations import render_illustration
                     render_illustration(prompt, scene.get("narration", ""), output, config.image_size(), seed)
+                    from .story_reference_profiles import apply_demo_palette
+                    apply_demo_palette(output, scene.get("reference_palette", []))
                     metadata = {"provider": "local_procedural_demo", "accounted_estimate_usd": 0}
                 row["output_sha256"] = _digest(output)
                 atomic_json(manifest_path, manifest)

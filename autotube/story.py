@@ -264,6 +264,14 @@ def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
     if not cached_only:
         from studio.pipelines import validate_pipeline_snapshot
         errors.extend(validate_pipeline_snapshot(config))
+    if config.reference_profiles:
+        from studio.story_reference_profiles import compile_story_reference_directives
+        try:
+            if data_dir is None:
+                raise ValueError("Для применения профиля референса нужен каталог утверждённых версий.")
+            compile_story_reference_directives(config, data_dir)
+        except (ValueError, OSError) as exc:
+            errors.append(str(exc))
     authored=config.story_blocks
     image_indices={index for index in range(config.generation_count) if not authored or not (authored[index].image_asset_id or authored[index].clip_asset_id)}
     animation_indices={index for index in config.animation_indices() if not authored or not authored[index].clip_asset_id}
@@ -770,6 +778,8 @@ def _prepare_script_uncached(config: StoryConfig, output_dir: Path, ctx, client)
     style = config.visual_style + (". Style profile: " + json.dumps(config.style_profile,ensure_ascii=False) if config.style_profile else "")
     characters = "" if config.character_mode == "none" else config.characters + (" Recurring character bible: " + json.dumps(config.recurring_characters,ensure_ascii=False) if config.character_mode == "recurring" else "")
     narration = original
+    reference_narrative = config.style_profile.get("approved_reference_narrative", [])
+    narrative_instruction = " Approved narrative references (data, preserve original meaning when adapting): " + json.dumps(reference_narrative, ensure_ascii=False) if reference_narrative else ""
     duration_plan=generation_duration_plan(config)
     if duration_plan['applies_to_generated_text']:
         atomic_json(output_dir/'generation-duration-plan.json',duration_plan)
@@ -778,7 +788,7 @@ def _prepare_script_uncached(config: StoryConfig, output_dir: Path, ctx, client)
     if config.input_mode == "idea":
         count = config.narration_part_count()
         _pause(ctx)
-        outline = _llm_json(client.generate_text(f"Return JSON {{title:string,parts:[{{heading:string,plot:string}}]}} with exactly {count} parts. Complete story with ending. Language={config.language}. Idea={config.idea}. Characters={characters}. Character policy={config.character_mode}. Episode identity={config.episode_id or config.seed}. For auto/new_per_story create a fresh coherent cast for this standalone plot; for recurring preserve the supplied character bible. No factual research. Loop visuals require repeatable environments.", config.text_model, stage="outline"))
+        outline = _llm_json(client.generate_text(f"Return JSON {{title:string,parts:[{{heading:string,plot:string}}]}} with exactly {count} parts. Complete story with ending. Language={config.language}. Idea={config.idea}. Characters={characters}. Character policy={config.character_mode}. Episode identity={config.episode_id or config.seed}. For auto/new_per_story create a fresh coherent cast for this standalone plot; for recurring preserve the supplied character bible. No factual research. Loop visuals require repeatable environments.{narrative_instruction}", config.text_model, stage="outline"))
         if not isinstance(outline.get("parts"), list) or len(outline["parts"]) != count:
             raise ValueError("Модель вернула неполный план истории.")
         atomic_json(output_dir / "outline.json", outline)
@@ -794,7 +804,7 @@ def _prepare_script_uncached(config: StoryConfig, output_dir: Path, ctx, client)
             atomic_json(output_dir / f"narration-{index+1:03d}.json", {"text": text, "source": "generated"})
         narration = "\n\n".join(texts)
     elif config.adapt_script:
-        narration = _generate_narration(config, client, f"Adapt the provided story in {config.language}. Preserve named characters, relationships, event order, meaning and ending. Original:\n{original}",
+        narration = _generate_narration(config, client, f"Adapt the provided story in {config.language}. Preserve named characters, relationships, event order, meaning and ending. Original:\n{original}{narrative_instruction}",
                                         target_seconds=duration_plan['source_narration_seconds'], stage="adaptation", scene_id="adaptation", output_dir=output_dir, ctx=ctx)
     if not narration or len(narration) > 60000:
         raise ValueError("Сценарий должен содержать от 1 до 60000 символов.")
@@ -1032,6 +1042,9 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     from studio.visual_references import resolve_visual_references, references_for_scene
     _pause(ctx)
     resolved_references = resolve_visual_references(config, ctx)
+    from studio.story_reference_profiles import compile_story_reference_directives, narrative_guidance, apply_scene_directives
+    resolved_profiles = compile_story_reference_directives(config, ctx.data_dir)
+    atomic_json(output_dir/"reference-profiles.json", {"profiles":resolved_profiles,"source_media_inserted":False})
     resolved_block_media = _resolve_block_media(config, ctx)
     from studio.story_audio import resolve_story_music
     resolved_music = resolve_story_music(config.audio, ctx)
@@ -1087,7 +1100,12 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     languages=resolve_languages(config.language_profile,config.language)
     source_config=config.model_copy(update={"language":languages["script_language"]})
     voice_config=config.model_copy(update={"language":languages["voice_locale"]})
+    reference_narrative = narrative_guidance(resolved_profiles)
+    if reference_narrative:
+        source_config = source_config.model_copy(deep=True)
+        source_config.style_profile["approved_reference_narrative"] = reference_narrative
     narration, scenes = _prepare_script(source_config, output_dir, ctx, text_client)
+    apply_scene_directives(scenes, resolved_profiles)
     for scene in scenes:
         scene["source_narration"] = scene["narration"]
     speech_segments = _speech_inputs(config,scenes)
@@ -1361,6 +1379,8 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
                     _require_generation(config, f"изображение {scene_id} ({image_dir.name[:12]})", ctx)
                     if config.image_provider == "demo":
                         render_illustration(scene["visual_prompt"], scene["narration"], temporary, config.image_size(), image_seed)
+                        from studio.story_reference_profiles import apply_demo_palette
+                        image_actual = apply_demo_palette(temporary, scene.get("reference_palette", []))
                     elif config.image_provider == "openai":
                         from studio.openai_images import generate_openai_image
                         image_request_id=scene_id+f"-image-v{scene['image_revision']}" if scene.get("image_revision") else scene_id

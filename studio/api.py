@@ -447,6 +447,8 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     register_pipeline_api(app, directory, store)
     from .camera_api import register_camera_api
     register_camera_api(app, directory, store)
+    from .story_reference_api import register_story_reference_api
+    register_story_reference_api(app, directory, store)
 
     @app.get("/api/connections")
     def connections():

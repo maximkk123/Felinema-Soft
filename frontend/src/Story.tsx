@@ -27,6 +27,7 @@ import { StoryProviderControls } from "./StoryProviderControls";
 import { StoryCameraControls } from "./StoryCameraControls";
 import { StoryBlockControls } from "./StoryBlockControls";
 import { VisualReferences } from "./VisualReferences";
+import { StoryVideoReferences } from "./StoryVideoReferences";
 import { OpenAIImageControls } from "./OpenAIImageControls";
 import { StoryCaptionEditor } from "./StoryCaptionEditor";
 import { isStoryJob } from "./storyJobs";
@@ -438,6 +439,7 @@ export function Story({
               <OutputSettings config={c} change={change} story />
             </Section>
             <StoryPipelineControls config={c} onChange={change} />
+            <StoryVideoReferences value={c} assets={assets} onChange={change} />
             <VisualReferences value={c} assets={assets} onChange={change} />
             <Section title="Локальная камера" open={false}>
               <StoryCameraControls config={c} change={change} assets={assets} job={job} />

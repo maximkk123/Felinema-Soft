@@ -1,0 +1,1104 @@
+{
+  "scope": "Actual licensed Sintel excerpt interval, local pixel palette, newly generated procedural Story/eSpeak/camera, no neural style or live VLM acceptance",
+  "source": "docs/demo/0.8/editor/action-manual-selection/output.mp4",
+  "license": "CC BY 3.0, Blender Foundation, Sintel",
+  "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
+  "analysis": {
+    "id": "6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504",
+    "status": "completed",
+    "version": "story-reference-interval-v1",
+    "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
+    "source": {
+      "bytes": 7962907,
+      "type": "video",
+      "width": 720,
+      "height": 720,
+      "duration_seconds": 36.5,
+      "rotation": [],
+      "sample_aspect_ratio": "1:1"
+    },
+    "settings": {
+      "start_seconds": 3.3,
+      "end_seconds": 9,
+      "roles": [
+        "style"
+      ],
+      "fields": [
+        "palette"
+      ],
+      "include_narrative": false,
+      "max_frames": 6,
+      "proxy_edge": 480,
+      "scene_threshold": 0.3,
+      "max_interval_seconds": 300,
+      "time_budget_seconds": 120,
+      "motion_windows": 3,
+      "audio_mode": "off",
+      "semantic_executor": "none",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "local_model": "",
+      "semantic_max_tokens": 2048
+    },
+    "interval": [
+      3.3,
+      9
+    ],
+    "frames": [
+      {
+        "id": "frame-000",
+        "file": "frame-000.png",
+        "requested_seconds": 3.3,
+        "pts_seconds": 3.333333,
+        "sha256": "9f81327bc4e208fc8e451d1e9c2abfaf425fe6a6e0a1903f5a32c7e909fb4edc",
+        "width": 480,
+        "height": 480,
+        "url": "/api/story/references/analyses/6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504/frames/frame-000"
+      },
+      {
+        "id": "frame-001",
+        "file": "frame-001.png",
+        "requested_seconds": 5.3583335000000005,
+        "pts_seconds": 5.375,
+        "sha256": "285247662be6691d4006b01dd4aaa9497e8a7e5ce8ae8dcfbf93c669d79d0dd6",
+        "width": 480,
+        "height": 480,
+        "url": "/api/story/references/analyses/6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504/frames/frame-001"
+      },
+      {
+        "id": "frame-002",
+        "file": "frame-002.png",
+        "requested_seconds": 8.0625,
+        "pts_seconds": 8.083333,
+        "sha256": "7b5d278b8970d80824794de45ce344bf77de52da9a86ea04efb84523ca79838e",
+        "width": 480,
+        "height": 480,
+        "url": "/api/story/references/analyses/6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504/frames/frame-002"
+      },
+      {
+        "id": "frame-003",
+        "file": "frame-003.png",
+        "requested_seconds": 8.5625,
+        "pts_seconds": 8.583333,
+        "sha256": "3e8d352f790152dee282ea53152bc54ba9ad3d35d77eb24c88832f09003fd38e",
+        "width": 480,
+        "height": 480,
+        "url": "/api/story/references/analyses/6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504/frames/frame-003"
+      },
+      {
+        "id": "frame-004",
+        "file": "frame-004.png",
+        "requested_seconds": 8.9,
+        "pts_seconds": 8.916667,
+        "sha256": "348b89111665e6fe3be38ee2c2494faba2763f62880568bf64ea6b7d7fa73ab4",
+        "width": 480,
+        "height": 480,
+        "url": "/api/story/references/analyses/6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504/frames/frame-004"
+      },
+      {
+        "id": "frame-005",
+        "file": "frame-005.png",
+        "requested_seconds": 8.9583335,
+        "pts_seconds": 8.958333,
+        "sha256": "b3bd28fd6ab0eacf53994e0190acf5d73eefb0f6cbd854df6ce5df98f5cfd20b",
+        "width": 480,
+        "height": 480,
+        "url": "/api/story/references/analyses/6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504/frames/frame-005"
+      }
+    ],
+    "motion_frames": [],
+    "observations": [
+      {
+        "field": "palette",
+        "value": "Palette colours: #E0EBEE, #252525, #EAF6F8, #3A4244, #373C3C, #D4DFE1, #EBF5F6, #26231F",
+        "evidence_frame_ids": [
+          "frame-000",
+          "frame-001",
+          "frame-002",
+          "frame-003",
+          "frame-004",
+          "frame-005"
+        ],
+        "limitations": "Measurements describe the sampled frames only.",
+        "provenance": "measured"
+      }
+    ],
+    "unknown_fields": [],
+    "measurements": {
+      "pixels": [
+        {
+          "mean_rgb": [
+            106.45,
+            113.28,
+            115.39
+          ],
+          "mean_luminance": 111.981,
+          "luminance_stddev": 77.12,
+          "mean_saturation": 0.1384,
+          "dark_pixel_fraction": 0.1016,
+          "bright_pixel_fraction": 0.189,
+          "palette": [
+            {
+              "rgb": [
+                58,
+                66,
+                68
+              ],
+              "fraction": 0.3124
+            },
+            {
+              "rgb": [
+                35,
+                33,
+                32
+              ],
+              "fraction": 0.2394
+            },
+            {
+              "rgb": [
+                236,
+                246,
+                247
+              ],
+              "fraction": 0.1876
+            },
+            {
+              "rgb": [
+                107,
+                118,
+                124
+              ],
+              "fraction": 0.1841
+            },
+            {
+              "rgb": [
+                206,
+                216,
+                220
+              ],
+              "fraction": 0.0764
+            }
+          ]
+        },
+        {
+          "mean_rgb": [
+            149.81,
+            155.99,
+            156.76
+          ],
+          "mean_luminance": 154.734,
+          "luminance_stddev": 91.689,
+          "mean_saturation": 0.0724,
+          "dark_pixel_fraction": 0.0711,
+          "bright_pixel_fraction": 0.4391,
+          "palette": [
+            {
+              "rgb": [
+                37,
+                37,
+                37
+              ],
+              "fraction": 0.3334
+            },
+            {
+              "rgb": [
+                235,
+                245,
+                246
+              ],
+              "fraction": 0.29
+            },
+            {
+              "rgb": [
+                221,
+                233,
+                234
+              ],
+              "fraction": 0.1404
+            },
+            {
+              "rgb": [
+                240,
+                251,
+                251
+              ],
+              "fraction": 0.1246
+            },
+            {
+              "rgb": [
+                100,
+                104,
+                106
+              ],
+              "fraction": 0.1116
+            }
+          ]
+        },
+        {
+          "mean_rgb": [
+            175.96,
+            185.47,
+            186.86
+          ],
+          "mean_luminance": 183.547,
+          "luminance_stddev": 82.371,
+          "mean_saturation": 0.0722,
+          "dark_pixel_fraction": 0.0231,
+          "bright_pixel_fraction": 0.6123,
+          "palette": [
+            {
+              "rgb": [
+                234,
+                246,
+                248
+              ],
+              "fraction": 0.3237
+            },
+            {
+              "rgb": [
+                55,
+                60,
+                60
+              ],
+              "fraction": 0.3121
+            },
+            {
+              "rgb": [
+                238,
+                250,
+                252
+              ],
+              "fraction": 0.1595
+            },
+            {
+              "rgb": [
+                240,
+                252,
+                254
+              ],
+              "fraction": 0.1463
+            },
+            {
+              "rgb": [
+                143,
+                152,
+                153
+              ],
+              "fraction": 0.0583
+            }
+          ]
+        },
+        {
+          "mean_rgb": [
+            64.17,
+            64.1,
+            61.22
+          ],
+          "mean_luminance": 63.906,
+          "luminance_stddev": 58.345,
+          "mean_saturation": 0.2097,
+          "dark_pixel_fraction": 0.3084,
+          "bright_pixel_fraction": 0.0579,
+          "palette": [
+            {
+              "rgb": [
+                38,
+                35,
+                31
+              ],
+              "fraction": 0.2581
+            },
+            {
+              "rgb": [
+                57,
+                56,
+                53
+              ],
+              "fraction": 0.2391
+            },
+            {
+              "rgb": [
+                21,
+                18,
+                13
+              ],
+              "fraction": 0.2288
+            },
+            {
+              "rgb": [
+                82,
+                83,
+                83
+              ],
+              "fraction": 0.1747
+            },
+            {
+              "rgb": [
+                188,
+                198,
+                200
+              ],
+              "fraction": 0.0994
+            }
+          ]
+        },
+        {
+          "mean_rgb": [
+            90.5,
+            92.86,
+            90.31
+          ],
+          "mean_luminance": 92.172,
+          "luminance_stddev": 87.584,
+          "mean_saturation": 0.2438,
+          "dark_pixel_fraction": 0.3697,
+          "bright_pixel_fraction": 0.1117,
+          "palette": [
+            {
+              "rgb": [
+                212,
+                223,
+                225
+              ],
+              "fraction": 0.3118
+            },
+            {
+              "rgb": [
+                43,
+                40,
+                34
+              ],
+              "fraction": 0.2214
+            },
+            {
+              "rgb": [
+                7,
+                6,
+                3
+              ],
+              "fraction": 0.2066
+            },
+            {
+              "rgb": [
+                25,
+                25,
+                18
+              ],
+              "fraction": 0.164
+            },
+            {
+              "rgb": [
+                106,
+                107,
+                105
+              ],
+              "fraction": 0.0962
+            }
+          ]
+        },
+        {
+          "mean_rgb": [
+            107.76,
+            111.22,
+            109.36
+          ],
+          "mean_luminance": 110.351,
+          "luminance_stddev": 94.092,
+          "mean_saturation": 0.2179,
+          "dark_pixel_fraction": 0.3259,
+          "bright_pixel_fraction": 0.1883,
+          "palette": [
+            {
+              "rgb": [
+                224,
+                235,
+                238
+              ],
+              "fraction": 0.359
+            },
+            {
+              "rgb": [
+                10,
+                9,
+                5
+              ],
+              "fraction": 0.2242
+            },
+            {
+              "rgb": [
+                55,
+                51,
+                46
+              ],
+              "fraction": 0.1874
+            },
+            {
+              "rgb": [
+                32,
+                30,
+                25
+              ],
+              "fraction": 0.1595
+            },
+            {
+              "rgb": [
+                153,
+                158,
+                158
+              ],
+              "fraction": 0.0698
+            }
+          ]
+        }
+      ],
+      "cuts_seconds": [
+        7.416667,
+        8.041667,
+        8.083333,
+        8.25,
+        8.875,
+        8.916667
+      ],
+      "shot_lengths_seconds": [
+        4.1166670000000005,
+        0.625,
+        0.041665999999999315,
+        0.16666700000000034,
+        0.625,
+        0.04166700000000034,
+        0.08333299999999966
+      ],
+      "motion": [],
+      "audio": {
+        "mode": "off",
+        "speech_fraction": null,
+        "transcription": null
+      }
+    },
+    "coverage": {
+      "scene_scan_complete": true,
+      "scene_scan_interval": [
+        3.3,
+        9
+      ],
+      "representative_frames": 6,
+      "motion_pair_count": 0,
+      "all_frames_semantically_reviewed": false
+    },
+    "cost": {
+      "api_usd": 0,
+      "paid_requests": 0,
+      "local_compute_seconds": 1.699
+    },
+    "limitations": [
+      "Bounded sample, not exhaustive semantic review.",
+      "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
+      "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
+    ],
+    "digest": "1f6f7f379620ad66f9de413ef45d320ce79aa0c1a90a44c39eeec6fb512cdbaf",
+    "cache_hit": false
+  },
+  "profile": {
+    "id": "6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504",
+    "revision": 1,
+    "title": "Sintel: только палитра",
+    "analysis_id": "6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504",
+    "analysis_digest": "1f6f7f379620ad66f9de413ef45d320ce79aa0c1a90a44c39eeec6fb512cdbaf",
+    "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
+    "interval": [
+      3.3,
+      9
+    ],
+    "roles": [
+      "style"
+    ],
+    "include_narrative": false,
+    "observations": [
+      {
+        "field": "palette",
+        "value": "Palette colours: #E0EBEE, #252525, #EAF6F8, #3A4244, #373C3C, #D4DFE1, #EBF5F6, #26231F",
+        "evidence_frame_ids": [
+          "frame-000",
+          "frame-001",
+          "frame-002",
+          "frame-003",
+          "frame-004",
+          "frame-005"
+        ],
+        "limitations": "Measurements describe the sampled frames only.",
+        "provenance": "measured"
+      }
+    ],
+    "coverage": {
+      "scene_scan_complete": true,
+      "scene_scan_interval": [
+        3.3,
+        9
+      ],
+      "representative_frames": 6,
+      "motion_pair_count": 0,
+      "all_frames_semantically_reviewed": false
+    },
+    "limitations": [
+      "Bounded sample, not exhaustive semantic review.",
+      "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
+      "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
+    ],
+    "cost": {
+      "api_usd": 0,
+      "paid_requests": 0,
+      "local_compute_seconds": 1.699
+    },
+    "digest": "33b01195bcb7085e883b87e313d7a5c4762f7e95c18e785ada87feec911d64f6"
+  },
+  "config": {
+    "mode": "story",
+    "title": "Новая история по палитре референса",
+    "input_mode": "script",
+    "script_source": "user",
+    "generation_policy": "allow",
+    "pipeline": {
+      "profile_id": "P6",
+      "mode": "manual",
+      "allowed_profiles": [
+        "P6"
+      ],
+      "constraints": {
+        "allowed_motion": [],
+        "locked_stages": [
+          "text",
+          "image",
+          "animation",
+          "tts"
+        ],
+        "min_image_pixels": null,
+        "min_animation_pixels": null,
+        "min_export_pixels": null,
+        "preserve_i2v_count": true,
+        "require_live_access_evidence": false
+      },
+      "template_id": null,
+      "template_version": null,
+      "snapshot": null
+    },
+    "script_text": "Мара зажгла фонарь у тихой гавани.\n\nВорота открылись, и путник вернулся домой.",
+    "idea": "",
+    "adapt_script": false,
+    "target_duration_seconds": 12,
+    "duration_mode": "natural",
+    "duration_min_seconds": 1,
+    "duration_max_seconds": 7200,
+    "duration_tolerance_seconds": 0,
+    "min_speech_tempo": 0.8,
+    "max_speech_tempo": 1.2,
+    "story_blocks": [
+      {
+        "block_id": "harbor",
+        "text": "Мара зажгла фонарь у тихой гавани."
+      },
+      {
+        "block_id": "gate",
+        "text": "Ворота открылись, и путник вернулся домой."
+      }
+    ],
+    "generation_count": 2,
+    "animation_mode": "loop",
+    "animation_provider": "camera",
+    "camera": {
+      "enabled": false,
+      "apply_to_animation": false,
+      "preset": "auto",
+      "zoom_start": 1,
+      "zoom_end": 1.12,
+      "center_start": [
+        0.5,
+        0.5
+      ],
+      "center_end": [
+        0.5,
+        0.5
+      ],
+      "easing": "smooth",
+      "hold_start": 0,
+      "hold_end": 0,
+      "intensity": 1,
+      "protected_regions": []
+    },
+    "scene_camera": {},
+    "animated_scene_count": 0,
+    "animation_block_ids": null,
+    "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+    "animation_resolution": "480p",
+    "clip_seconds": 3,
+    "image_provider": "demo",
+    "local_image": {
+      "python": "",
+      "model_dir": "",
+      "model_fingerprint": "",
+      "runtime_fingerprint": "",
+      "device": "cpu",
+      "steps": 20,
+      "guidance_scale": 7.5,
+      "negative_prompt": "",
+      "cpu_threads": 4,
+      "timeout_seconds": 3600
+    },
+    "openai_image": {
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "quality": "high",
+      "background": "opaque",
+      "output_format": "png",
+      "key_env": "OPENAI_API_KEY",
+      "timeout_seconds": 300,
+      "request_cost_usd": null,
+      "full_cost_allowance_confirmed": false,
+      "allowance_scope": null,
+      "price_verified_at": "",
+      "price_source": "https://developers.openai.com/api/docs/pricing"
+    },
+    "image_model": "fal-ai/flux/schnell",
+    "image_size_mode": "custom",
+    "image_width": 320,
+    "image_height": 320,
+    "image_asset_ids": [],
+    "output_resolution": "480p",
+    "orientation": "square",
+    "fps": 24,
+    "fit": "pad",
+    "language": "ru",
+    "language_profile": {
+      "script_language": null,
+      "voice_locale": null,
+      "subtitle_language": null,
+      "packaging_language": null
+    },
+    "translations": {
+      "narration": {
+        "mode": "provided",
+        "segments": []
+      },
+      "subtitles": {
+        "mode": "provided",
+        "segments": []
+      },
+      "packaging": {
+        "mode": "provided",
+        "segments": []
+      },
+      "glossary": []
+    },
+    "voice": "ru",
+    "speech_speed": 160,
+    "speech_chars_per_second": 13,
+    "tts_provider": "local",
+    "tts_model": "fal-ai/inworld-tts",
+    "text_provider": "auto",
+    "gemini": {
+      "profile_id": "default",
+      "key_env": "GEMINI_API_KEY",
+      "project_id": "",
+      "model": "",
+      "spend_policy": "free_only",
+      "billing_tier": "unknown",
+      "tier_confirmed_at": "",
+      "tier_source": "https://aistudio.google.com/",
+      "model_free_tier_confirmed": false,
+      "price_confirmed_at": "",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null,
+      "paid_fallback_approved": false,
+      "data_use_accepted": false,
+      "max_output_tokens": 8192,
+      "requests_per_minute": 5,
+      "max_parallel": 1,
+      "timeout_seconds": 120
+    },
+    "openai_text": {
+      "model": "",
+      "key_env": "OPENAI_API_KEY",
+      "reservation_usd_per_call": 0.2,
+      "max_output_tokens": 8192
+    },
+    "local_text_endpoint": "http://127.0.0.1:11434/v1",
+    "local_text_model": "",
+    "text_model": "openai/gpt-4.1-mini",
+    "visual_style": "cozy cinematic illustration",
+    "characters": "Рыжий кот Феликс",
+    "character_mode": "auto",
+    "recurring_characters": [],
+    "style_profile": {},
+    "reference_profiles": [
+      {
+        "profile_id": "6891e9233fa59b8a310fc17fac423ad4ec7d46db5ff8569e9a738d6ad8f2e504",
+        "revision": 1,
+        "digest": "33b01195bcb7085e883b87e313d7a5c4762f7e95c18e785ada87feec911d64f6",
+        "fields": [
+          "palette"
+        ],
+        "block_ids": []
+      }
+    ],
+    "visual_references": [],
+    "character_lock": false,
+    "channel_id": "",
+    "episode_id": "",
+    "subtitle_style": null,
+    "hook": {
+      "mode": "off",
+      "type": "quote",
+      "duration": 3,
+      "variants": 3,
+      "executor": "rules",
+      "format": "text_overlay",
+      "duration_mode": "within",
+      "text": "",
+      "selected_id": null,
+      "candidates": [],
+      "allow_spoilers": false,
+      "intensity": 1,
+      "voice_provider": "none",
+      "voice_model": "fal-ai/inworld-tts",
+      "voice_id": "",
+      "source_volume": 1,
+      "music_volume": 0.18,
+      "provider": "openai",
+      "model": "",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "approved": false,
+      "budget_usd": 2,
+      "request_estimate": 0,
+      "generation": 0
+    },
+    "audio": {
+      "music_asset_id": null,
+      "music_volume": 0.18,
+      "ducking": true,
+      "commentary": []
+    },
+    "branding": {
+      "enabled": false,
+      "channel_name": "",
+      "template": "watermark",
+      "background_color": "#14241F",
+      "accent_color": "#E9AE94",
+      "text_color": "#F2F4EE",
+      "font": "DejaVu Sans",
+      "opacity": 0.7,
+      "position": "top_right",
+      "scale": 0.23,
+      "margin": 0.045,
+      "frame_width": 4,
+      "start": 0,
+      "end": null,
+      "show_play_symbol": false,
+      "tagline": ""
+    },
+    "thumbnail_style": {
+      "template_id": "cinematic",
+      "template_version": 1,
+      "title": "",
+      "subtitle": "",
+      "channel_name": "",
+      "font": "DejaVu Sans",
+      "title_size": 72,
+      "text_color": "#FFFFFF",
+      "accent_color": "#EAB092",
+      "background_color": "#14241F",
+      "text_position": "auto",
+      "image_focus": 0.5,
+      "source": "scene",
+      "source_asset_id": null,
+      "generation_prompt": "",
+      "opacity": 0.85
+    },
+    "seed": 42,
+    "max_video_budget_usd": 0,
+    "budget_override_approved": false,
+    "llm_reserve_usd": 0.2,
+    "safety_margin": 0.15,
+    "paid_generation_approved": false,
+    "subtitles": true,
+    "subtitle_font_size": 48,
+    "subtitle_color": "#FFFFFF",
+    "subtitle_position": "bottom",
+    "subtitle_cues": null,
+    "thumbnail": false,
+    "local_python": "",
+    "local_model_dir": "",
+    "local_device": "auto"
+  },
+  "source_job": "60219e1594f542e2a5377596833ee83b",
+  "rebuild_job": "f622ba52916c4e47aecfac4ecd3ee8fa",
+  "cache_hits": {
+    "audio": 2,
+    "images": 2,
+    "motion": 0
+  },
+  "scenes": [
+    {
+      "block_id": "harbor",
+      "camera": {
+        "api_cost_usd": 0,
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "easing": "smooth",
+        "hold_end": 0,
+        "hold_start": 0,
+        "object_animation": false,
+        "preset": "zoom_in",
+        "reason": "explicit camera path",
+        "timeline": "whole_output_scene",
+        "zoom_end": 1.12,
+        "zoom_start": 1
+      },
+      "clip_asset_id": null,
+      "clips": [],
+      "duration": 2.0068125,
+      "end": 2.0068125,
+      "heading": "Сцена 1",
+      "id": "scene-001",
+      "image": {
+        "actual_provider": {
+          "ai_generated": false,
+          "method": "Pillow fixed-palette quantization; no reference image/video inserted",
+          "palette": [
+            "#E0EBEE",
+            "#252525",
+            "#EAF6F8",
+            "#3A4244",
+            "#373C3C",
+            "#D4DFE1",
+            "#EBF5F6",
+            "#26231F"
+          ],
+          "path": "/tmp/felinema-video-reference-browser/cache/story/image/44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a/image.png",
+          "provider": "procedural_palette"
+        },
+        "cache_key": "44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a",
+        "duration": 0,
+        "format": "PNG",
+        "has_audio": false,
+        "height": 320,
+        "path": "/tmp/felinema-video-reference-browser/cache/story/image/44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a/image.png",
+        "reference_conditioning_applied": false,
+        "sha256": "92de45c6af224f10e6cab4106d98a953437921901dc42d57d77bb52fdc5c0086",
+        "source_provider": "demo",
+        "source_quality": "original_cached_image",
+        "type": "image",
+        "width": 320
+      },
+      "image_asset_id": null,
+      "image_cache_key": "44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a",
+      "image_generation_seed": 42,
+      "image_revision": 0,
+      "image_seed": 42,
+      "motion_generation_seed": 42,
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "motion_revision": 0,
+      "motion_seed": 42,
+      "motion_validation_status": "explicit_camera",
+      "narration": "Мара зажгла фонарь у тихой гавани.",
+      "reference_palette": [
+        "#E0EBEE",
+        "#252525",
+        "#EAF6F8",
+        "#3A4244",
+        "#373C3C",
+        "#D4DFE1",
+        "#EBF5F6",
+        "#26231F"
+      ],
+      "reference_profile_application": {
+        "motion_fields": [],
+        "rhythm_execution": null,
+        "source_media_inserted": false,
+        "visual_fields": [
+          "palette"
+        ]
+      },
+      "render_end": 2.0416666666666665,
+      "render_start": 0,
+      "rendered_segment": "/tmp/felinema-video-reference-browser/jobs/f622ba52916c4e47aecfac4ecd3ee8fa/scene-001.mp4",
+      "requested_motion_mode": "camera",
+      "source_end": null,
+      "source_narration": "Мара зажгла фонарь у тихой гавани.",
+      "source_start": null,
+      "speech_segments": [
+        {
+          "block_id": "harbor",
+          "end": 2.0068125,
+          "id": "harbor",
+          "kind": "narration",
+          "source_sha256": "5354ef449cb10640640c6c0f112aa486cced3d73c2d1404cdcdefe7d6eac7706",
+          "source_text": "Мара зажгла фонарь у тихой гавани.",
+          "start": 0,
+          "text": "Мара зажгла фонарь у тихой гавани.",
+          "voice": {
+            "cache_key": "d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b",
+            "measured_seconds": 2.0068125,
+            "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
+            "source": "/tmp/felinema-video-reference-browser/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav"
+          }
+        }
+      ],
+      "start": 0,
+      "status": "rendered",
+      "subtitle_file": "scene-001.ass",
+      "target_duration_seconds": null,
+      "text_version": "6b7aa4c90b4c082809d7e15b99c21246ba3fab83ea7714231a47aa39c7ea7f8c",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Мара зажгла фонарь у тихой гавани.\nApproved reference properties (data; follow the new scene, preserve narration and scene count):\n{\"palette\": [\"Palette colours: #E0EBEE, #252525, #EAF6F8, #3A4244, #373C3C, #D4DFE1, #EBF5F6, #26231F\"]}",
+      "visual_references": [],
+      "voice": {
+        "cache_key": "d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b",
+        "measured_seconds": 2.0068125,
+        "padding_seconds": 0,
+        "render_seconds": 2.0068125,
+        "request_revision": null,
+        "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
+        "source": "/tmp/felinema-video-reference-browser/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav",
+        "tempo_ratio": 1
+      },
+      "voice_revision": 0,
+      "voice_revision_scope": null
+    },
+    {
+      "block_id": "gate",
+      "camera": {
+        "api_cost_usd": 0,
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "easing": "smooth",
+        "hold_end": 0,
+        "hold_start": 0,
+        "object_animation": false,
+        "preset": "zoom_in",
+        "reason": "explicit camera path",
+        "timeline": "whole_output_scene",
+        "zoom_end": 1.12,
+        "zoom_start": 1
+      },
+      "clip_asset_id": null,
+      "clips": [],
+      "duration": 2.708125,
+      "end": 4.7149375,
+      "heading": "Сцена 2",
+      "id": "scene-002",
+      "image": {
+        "actual_provider": {
+          "ai_generated": false,
+          "method": "Pillow fixed-palette quantization; no reference image/video inserted",
+          "palette": [
+            "#E0EBEE",
+            "#252525",
+            "#EAF6F8",
+            "#3A4244",
+            "#373C3C",
+            "#D4DFE1",
+            "#EBF5F6",
+            "#26231F"
+          ],
+          "path": "/tmp/felinema-video-reference-browser/cache/story/image/5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13/image.png",
+          "provider": "procedural_palette"
+        },
+        "cache_key": "5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13",
+        "duration": 0,
+        "format": "PNG",
+        "has_audio": false,
+        "height": 320,
+        "path": "/tmp/felinema-video-reference-browser/cache/story/image/5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13/image.png",
+        "reference_conditioning_applied": false,
+        "sha256": "c9231f5671057b4c60bede1a6eb5a9007dc25001b73877c794bd513c89db35cf",
+        "source_provider": "demo",
+        "source_quality": "original_cached_image",
+        "type": "image",
+        "width": 320
+      },
+      "image_asset_id": null,
+      "image_cache_key": "5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13",
+      "image_generation_seed": 43,
+      "image_revision": 0,
+      "image_seed": 43,
+      "motion_generation_seed": 1042,
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "motion_revision": 0,
+      "motion_seed": 1042,
+      "motion_validation_status": "explicit_camera",
+      "narration": "Ворота открылись, и путник вернулся домой.",
+      "reference_palette": [
+        "#E0EBEE",
+        "#252525",
+        "#EAF6F8",
+        "#3A4244",
+        "#373C3C",
+        "#D4DFE1",
+        "#EBF5F6",
+        "#26231F"
+      ],
+      "reference_profile_application": {
+        "motion_fields": [],
+        "rhythm_execution": null,
+        "source_media_inserted": false,
+        "visual_fields": [
+          "palette"
+        ]
+      },
+      "render_end": 4.75,
+      "render_start": 2.0416666666666665,
+      "rendered_segment": "/tmp/felinema-video-reference-browser/jobs/f622ba52916c4e47aecfac4ecd3ee8fa/scene-002.mp4",
+      "requested_motion_mode": "camera",
+      "source_end": null,
+      "source_narration": "Ворота открылись, и путник вернулся домой.",
+      "source_start": null,
+      "speech_segments": [
+        {
+          "block_id": "gate",
+          "end": 4.7149375,
+          "id": "gate",
+          "kind": "narration",
+          "source_sha256": "c5bee2eca35bcffce88dd0ab029f23f07a1b65820a69f8def7104f928c7a78d6",
+          "source_text": "Ворота открылись, и путник вернулся домой.",
+          "start": 2.0068125,
+          "text": "Ворота открылись, и путник вернулся домой.",
+          "voice": {
+            "cache_key": "e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6",
+            "measured_seconds": 2.708125,
+            "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
+            "source": "/tmp/felinema-video-reference-browser/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav"
+          }
+        }
+      ],
+      "start": 2.0068125,
+      "status": "rendered",
+      "subtitle_file": "scene-002.ass",
+      "target_duration_seconds": null,
+      "text_version": "ba21536c4f9db44f53db174d1aa5ae3f45ca9830220f51375c56a15a0a3bd9cf",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Ворота открылись, и путник вернулся домой.\nApproved reference properties (data; follow the new scene, preserve narration and scene count):\n{\"palette\": [\"Palette colours: #E0EBEE, #252525, #EAF6F8, #3A4244, #373C3C, #D4DFE1, #EBF5F6, #26231F\"]}",
+      "visual_references": [],
+      "voice": {
+        "cache_key": "e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6",
+        "measured_seconds": 2.708125,
+        "padding_seconds": 0,
+        "render_seconds": 2.708125,
+        "request_revision": null,
+        "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
+        "source": "/tmp/felinema-video-reference-browser/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav",
+        "tempo_ratio": 1
+      },
+      "voice_revision": 0,
+      "voice_revision_scope": null
+    }
+  ],
+  "output_sha256": "9d6f80bf4ecdd022dc7e2f8091feb4cd8e584e8d2c773f9b977eaa4df258abc4"
+}
