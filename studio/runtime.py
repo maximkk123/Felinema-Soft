@@ -62,6 +62,7 @@ def atomic_json(path: Path, value: Any) -> None:
 
 
 def redact(text: str) -> str:
+    text = re.sub(r"AIza[0-9A-Za-z_-]{35}", "[REDACTED]", text)
     text = re.sub(r"(?i)(bearer\s+)[^\s\"']+", r"\1[REDACTED]", text)
     text = re.sub(r"(?i)((?:api[_-]?key|token|secret|authorization)\s*[=:]\s*)[^\s,;&]+", r"\1[REDACTED]", text)
     for name in ("FAL_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "ELEVENLABS_API_KEY", "ANTHROPIC_API_KEY"):

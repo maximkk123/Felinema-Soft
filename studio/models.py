@@ -59,11 +59,14 @@ class Cue(StrictModel):
     text: str = Field(min_length=1, max_length=10000)
     words: list[Word] = Field(default_factory=list, max_length=1000)
     accent: bool = False
+    speaker: str = Field('', max_length=120)
     @model_validator(mode='after')
     def interval(self):
         if self.end<=self.start: raise ValueError('Cue end must follow start')
         if any(w.start<self.start-.001 or w.end>self.end+.001 for w in self.words):
             raise ValueError('Word interval must lie inside its cue')
+        if any(a.end>b.start+.001 for a,b in zip(self.words,self.words[1:])):
+            raise ValueError('Word intervals must be ordered and non-overlapping')
         return self
 
 class Subtitles(StrictModel):
@@ -84,7 +87,15 @@ class Subtitles(StrictModel):
     estimate_usd: float = Field(0, ge=0)
     template_id: str = Field('clean',max_length=100)
     template_version: int = Field(1,ge=1)
-    preset: Literal['clean','bold_shorts','karaoke','word_pop','phrase_pop','cinematic','documentary','storybook','neon','box','typewriter','minimal_lower_third','yellow','word','kinetic'] = 'clean'
+    selection_mode: Literal['pinned','auto'] = 'pinned'
+    allowed_families: list[Literal['readable','cinematic','story','shorts','animated']] = Field(default_factory=list,max_length=5)
+    auto_keywords: bool = False
+    style_locks: list[Literal['font','colors','position','size']] = Field(default_factory=list,max_length=4)
+    preset: Literal['clean','bold_shorts','karaoke','word_pop','phrase_pop','cinematic','documentary','storybook','neon','box','typewriter','minimal_lower_third','yellow','word','kinetic','cinema_wide','cinema_top','word_highlight','focus_word','keyword_marker','bounce_caption','reveal_phrase','slide_plate','slide_right','dialogue','news_lower_third','comic_burst','minimal_outline','giant_two_line','rise_caption','drop_caption','stretch_caption','soft_focus','tilt_caption','pulse_accent'] = 'clean'
+    word_mode: Literal['phrase','single','karaoke','focus','highlight'] = 'phrase'
+    keywords: list[str] = Field(default_factory=list, max_length=100)
+    show_speaker: bool = False
+    exit_animation: Literal['none','fade','slide','shrink'] = 'none'
     font: str = Field('DejaVu Sans', max_length=100)
     font_asset: str | None = None
     size: int = Field(42, ge=8, le=200)
@@ -92,6 +103,7 @@ class Subtitles(StrictModel):
     italic: bool = False
     uppercase: bool = False
     spacing: float = Field(0, ge=-5, le=20)
+    line_spacing: float = Field(1.15, ge=.7, le=2)
     color: str = '#ffffff'
     accent_color: str = '#e9b19b'
     outline_color: str = '#151716'
@@ -107,7 +119,7 @@ class Subtitles(StrictModel):
     glow: float = Field(0,ge=0,le=10)
     word_timing_fallback: Literal['phrase','error'] = 'phrase'
     font_weight: int = Field(700,ge=100,le=900)
-    animation: Literal['none','fade','pop','letters','burst'] = 'none'
+    animation: Literal['none','fade','pop','letters','burst','bounce','slide_left','slide_right','rise','drop','wipe','stretch','blur_reveal','pulse','tilt'] = 'none'
     position: Literal['bottom','center','top'] = 'bottom'
     max_words: int = Field(10, ge=1, le=50)
     margin: int = Field(55, ge=0, le=500)

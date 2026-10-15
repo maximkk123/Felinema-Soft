@@ -1,0 +1,425 @@
+{
+  "kind": "real_local_multilingual_story_render",
+  "provider_requests": 0,
+  "published": false,
+  "voices_discovered_before_story_preflight": 134,
+  "engine": "/workspace/.system/bin/espeak-ng",
+  "engine_sha256": "79cb9816cd875007e5a10c2dbfc4c8b31a731ffed2a27bf09415e0f1d4230180",
+  "story_source_sha256": "87b610c3f19da792b40d0fe1644c132032b25b8d39d4528c76dbe1e2f67d6bc2",
+  "subtitle_source_sha256": "e169704dab3e6d25e396e7d3b83562e2e6b905db6ae7a007e15b5548602e4b67",
+  "render_revision": "font-fallback-v2",
+  "cases": [
+    {
+      "locale": "ru",
+      "requested_voice": "ru",
+      "selected_voice": {
+        "compatible": true,
+        "voice": "ru",
+        "locale": "ru",
+        "verification": "installed_engine_catalog"
+      },
+      "duration": 5.458333,
+      "audio_seconds": 5.449,
+      "audio_rms_pcm16": 2956.16,
+      "subtitle_fonts": [
+        "DejaVu Sans"
+      ],
+      "font_file": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "font_index": 0,
+      "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+      "missing_glyphs": [],
+      "libass_fontselect": [
+        "[Parsed_ass_0 @ 0x7fa660002580] fontselect: (DejaVu Sans, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold"
+      ],
+      "measured": {
+        "type": "video",
+        "duration": 5.458333,
+        "width": 1280,
+        "height": 720,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 48000,
+        "bytes": 240561,
+        "video_start_time": 0.0,
+        "video_duration": 5.458333,
+        "audio_start_time": 0.0,
+        "audio_duration": 5.458
+      },
+      "elapsed_seconds": 2.487,
+      "decode": "all video and audio streams passed",
+      "subtitle_text_preserved": true,
+      "block_count": 2,
+      "native_speech_quality_verified": false,
+      "cache_hits": {
+        "audio": 2,
+        "images": 2,
+        "motion": 2
+      },
+      "completed_result_reused": false,
+      "renderer_sizes": [
+        {
+          "font": "DejaVu Sans",
+          "font_size": 28.0,
+          "automatic_font_scale": 1.0
+        },
+        {
+          "font": "DejaVu Sans",
+          "font_size": 28.0,
+          "automatic_font_scale": 1.0
+        }
+      ],
+      "caption_pixel_probes": [
+        {
+          "frame": 1,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            360,
+            659,
+            919,
+            682
+          ],
+          "measurement": "Bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee."
+        },
+        {
+          "frame": 2,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            252,
+            660,
+            1028,
+            682
+          ],
+          "measurement": "Bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee."
+        }
+      ],
+      "video_sha256": "83509652e62a5605f8ced3c1962b4cdffde61e7895d952285a238ddd2c877c48",
+      "output": "ru/output.mp4"
+    },
+    {
+      "locale": "en-US",
+      "requested_voice": "en-us",
+      "selected_voice": {
+        "compatible": true,
+        "voice": "en-us",
+        "locale": "en-US",
+        "verification": "installed_engine_catalog"
+      },
+      "duration": 6.958333,
+      "audio_seconds": 6.956979166666667,
+      "audio_rms_pcm16": 2669.52,
+      "subtitle_fonts": [
+        "DejaVu Sans"
+      ],
+      "font_file": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+      "font_index": 0,
+      "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+      "missing_glyphs": [],
+      "libass_fontselect": [
+        "[Parsed_ass_0 @ 0x7f4378002580] fontselect: (DejaVu Sans, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold"
+      ],
+      "measured": {
+        "type": "video",
+        "duration": 6.958333,
+        "width": 1280,
+        "height": 720,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 48000,
+        "bytes": 300395,
+        "video_start_time": 0.0,
+        "video_duration": 6.958333,
+        "audio_start_time": 0.0,
+        "audio_duration": 6.958
+      },
+      "elapsed_seconds": 2.406,
+      "decode": "all video and audio streams passed",
+      "subtitle_text_preserved": true,
+      "block_count": 2,
+      "native_speech_quality_verified": false,
+      "cache_hits": {
+        "audio": 2,
+        "images": 2,
+        "motion": 2
+      },
+      "completed_result_reused": false,
+      "renderer_sizes": [
+        {
+          "font": "DejaVu Sans",
+          "font_size": 28.0,
+          "automatic_font_scale": 1.0
+        },
+        {
+          "font": "DejaVu Sans",
+          "font_size": 28.0,
+          "automatic_font_scale": 1.0
+        }
+      ],
+      "caption_pixel_probes": [
+        {
+          "frame": 1,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            315,
+            659,
+            963,
+            682
+          ],
+          "measurement": "Bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee."
+        },
+        {
+          "frame": 2,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            194,
+            659,
+            1084,
+            682
+          ],
+          "measurement": "Bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee."
+        }
+      ],
+      "video_sha256": "dc035bab9c8f5ade7fda7a9c62854732568d1fdd06823c821ee00b8d6f3fdc28",
+      "output": "en-US/output.mp4"
+    },
+    {
+      "locale": "ar",
+      "requested_voice": "ar",
+      "selected_voice": {
+        "compatible": true,
+        "voice": "ar",
+        "locale": "ar",
+        "verification": "installed_engine_catalog"
+      },
+      "duration": 9.916667,
+      "audio_seconds": 9.893583333333334,
+      "audio_rms_pcm16": 2713.38,
+      "subtitle_fonts": [
+        "Noto Sans Arabic"
+      ],
+      "font_file": "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf",
+      "font_index": 0,
+      "font_sha256": "504d7407d86875acf7d04dfaa0fd7524d0b8797723bc4aa18022f29db25b0b6e",
+      "missing_glyphs": [],
+      "libass_fontselect": [
+        "[Parsed_ass_0 @ 0x7ff2a4002580] fontselect: (DejaVu Sans, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold",
+        "[Parsed_ass_0 @ 0x7ff2a4002580] fontselect: (Noto Sans Arabic, 700, 0) -> /usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf, 0, NotoSansArabic-Bold"
+      ],
+      "measured": {
+        "type": "video",
+        "duration": 9.916667,
+        "width": 1280,
+        "height": 720,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 48000,
+        "bytes": 355085,
+        "video_start_time": 0.0,
+        "video_duration": 9.916667,
+        "audio_start_time": 0.0,
+        "audio_duration": 9.916
+      },
+      "elapsed_seconds": 2.664,
+      "decode": "all video and audio streams passed",
+      "subtitle_text_preserved": true,
+      "block_count": 2,
+      "native_speech_quality_verified": false,
+      "cache_hits": {
+        "audio": 2,
+        "images": 2,
+        "motion": 2
+      },
+      "completed_result_reused": false,
+      "renderer_sizes": [
+        {
+          "font": "Noto Sans Arabic",
+          "font_size": 50.77,
+          "automatic_font_scale": 1.8131
+        },
+        {
+          "font": "Noto Sans Arabic",
+          "font_size": 50.77,
+          "automatic_font_scale": 1.8131
+        }
+      ],
+      "caption_pixel_probes": [
+        {
+          "frame": 1,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            424,
+            644,
+            854,
+            671
+          ],
+          "measurement": "Bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee."
+        },
+        {
+          "frame": 2,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            348,
+            642,
+            932,
+            672
+          ],
+          "measurement": "Bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee."
+        }
+      ],
+      "video_sha256": "55bf0f7e2d679ad867b4f211a4bc886767a369a455307f5c1c9e26de048fda55",
+      "output": "ar/output.mp4"
+    },
+    {
+      "locale": "zh-CN",
+      "requested_voice": "cmn",
+      "selected_voice": {
+        "compatible": true,
+        "voice": "cmn",
+        "locale": "zh-CN",
+        "verification": "installed_engine_catalog"
+      },
+      "duration": 9.958333,
+      "audio_seconds": 9.957395833333333,
+      "audio_rms_pcm16": 3799.0,
+      "subtitle_fonts": [
+        "Noto Sans CJK SC"
+      ],
+      "font_file": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "font_index": 2,
+      "font_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+      "missing_glyphs": [],
+      "libass_fontselect": [
+        "[Parsed_ass_0 @ 0x7f3e24002580] fontselect: (DejaVu Sans, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold",
+        "[Parsed_ass_0 @ 0x7f3e24002580] fontselect: (Noto Sans CJK SC, 700, 0) -> /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc, 2, NotoSansCJKsc-Bold"
+      ],
+      "measured": {
+        "type": "video",
+        "duration": 9.958333,
+        "width": 1280,
+        "height": 720,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 48000,
+        "bytes": 388320,
+        "video_start_time": 0.0,
+        "video_duration": 9.958333,
+        "audio_start_time": 0.0,
+        "audio_duration": 9.958
+      },
+      "elapsed_seconds": 2.798,
+      "decode": "all video and audio streams passed",
+      "subtitle_text_preserved": true,
+      "block_count": 2,
+      "native_speech_quality_verified": false,
+      "cache_hits": {
+        "audio": 2,
+        "images": 2,
+        "motion": 2
+      },
+      "completed_result_reused": false,
+      "renderer_sizes": [
+        {
+          "font": "Noto Sans CJK SC",
+          "font_size": 34.81,
+          "automatic_font_scale": 1.2431
+        },
+        {
+          "font": "Noto Sans CJK SC",
+          "font_size": 34.81,
+          "automatic_font_scale": 1.2431
+        }
+      ],
+      "caption_pixel_probes": [
+        {
+          "frame": 1,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            449,
+            656,
+            817,
+            679
+          ],
+          "measurement": "Bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee."
+        },
+        {
+          "frame": 2,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            401,
+            656,
+            865,
+            679
+          ],
+          "measurement": "Bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee."
+        }
+      ],
+      "video_sha256": "c61d9b33566c27a560a7b4518ef30d930dd86c879f67576933aaa8e2796a5f6f",
+      "output": "zh-CN/output.mp4"
+    }
+  ],
+  "limitations": [
+    "Procedural animation fixtures, not neural I2V or arbitrary-niche generation.",
+    "Speech files were measured and decoded, not evaluated by native speakers or audited for pronunciation.",
+    "Subtitle intervals use measured phrase audio; no word-alignment quality claim.",
+    "Linux execution only; no Windows or external provider verification."
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.01525,
+      "text": "At dusk, the cat noticed a small light across the quiet sea.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 4.01525,
+      "end": 8.246958333333334,
+      "text": "She followed the path slowly, watching the waves and listening to the",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 8.246958333333334,
+      "end": 12.70075,
+      "text": "wind. Her friends waited near the lighthouse and kept the lantern",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 12.70075,
+      "end": 13.590645833333333,
+      "text": "shining.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 13.590645833333333,
+      "end": 16.043395833333335,
+      "text": "The light showed her a safe path home.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 16.043395833333335,
+      "end": 20.478104166666668,
+      "text": "She crossed the wooden bridge, reached the warm house, and told her",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 20.478104166666668,
+      "end": 22.134708333333336,
+      "text": "friends about the journey.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 22.134708333333336,
+      "end": 25.416083333333333,
+      "text": "They shared a meal and watched the stars above the sea.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    }
+  ],
+  "style": {
+    "enabled": false,
+    "export": false,
+    "source": "manual",
+    "cue_timing": "timeline",
+    "cue_asset_id": null,
+    "asset_id": null,
+    "cues": [],
+    "language": "auto",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "audio_channel": "mix",
+    "approved": false,
+    "budget_usd": 0.0,
+    "estimate_usd": 0.0,
+    "template_id": "clean",
+    "template_version": 1,
+    "selection_mode": "pinned",
+    "allowed_families": [],
+    "auto_keywords": false,
+    "style_locks": [],
+    "preset": "clean",
+    "word_mode": "phrase",
+    "keywords": [],
+    "show_speaker": false,
+    "exit_animation": "none",
+    "font": "DejaVu Sans",
+    "font_asset": null,
+    "size": 44,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 0.0,
+    "line_spacing": 1.15,
+    "color": "#80DEEA",
+    "accent_color": "#e9b19b",
+    "outline_color": "#151716",
+    "outline": 2.0,
+    "shadow": 1.0,
+    "background": true,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1.0,
+    "animation_intensity": 1.0,
+    "glow": 0.0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "none",
+    "position": "top",
+    "max_words": 10,
+    "margin": 55
+  },
+  "style_selection": {
+    "policy_version": 1,
+    "mode": "pinned",
+    "template_id": "clean",
+    "reason": "Пользователь закрепил шаблон; оформление сохранено.",
+    "keywords": [],
+    "changed": false
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.0,
+      "end": 3.334699152542373,
+      "text": "At dusk, the cat noticed a small light across\nthe",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 3.334699152542373,
+      "end": 4.01525,
+      "text": "quiet sea.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 4.01525,
+      "end": 7.873572303921569,
+      "text": "She followed the path slowly, watching the\nwaves and listening",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 7.873572303921569,
+      "end": 8.246958333333334,
+      "text": "to the",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 8.246958333333334,
+      "end": 12.213616536458332,
+      "text": "wind. Her friends waited near the\nlighthouse and kept the",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 12.213616536458332,
+      "end": 12.70075,
+      "text": "lantern",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 12.70075,
+      "end": 13.590645833333333,
+      "text": "shining.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 13.590645833333333,
+      "end": 16.043395833333335,
+      "text": "The light showed her a safe path home.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 16.043395833333335,
+      "end": 19.940563762626265,
+      "text": "She crossed the wooden bridge, reached\nthe warm house, and",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 19.940563762626265,
+      "end": 20.478104166666668,
+      "text": "told her",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 20.478104166666668,
+      "end": 22.134708333333336,
+      "text": "friends about the journey.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 22.134708333333336,
+      "end": 25.173018518518518,
+      "text": "They shared a meal and watched the stars\nabove the",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 25.173018518518518,
+      "end": 25.416083333333333,
+      "text": "sea.",
+      "font": "DejaVu Sans"
+    }
+  ],
+  "warnings": [
+    "Длинная реплика разбита на читаемые фразы внутри её известного интервала; внутренние границы оценочные."
+  ],
+  "word_timing_source": "unavailable_phrase_fallback"
+}

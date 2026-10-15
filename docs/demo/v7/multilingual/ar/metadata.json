@@ -1,0 +1,21 @@
+{
+  "title": "ضوء المنارة",
+  "description": "عند الغروب، تبعت القطة ضوءًا قرب البحر.\n\nأرشدتها المنارة إلى البيت، حيث كان أصدقاؤها ينتظرونها.",
+  "tags": [
+    "Felinema",
+    "ar"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "ضوء المنارة"
+    },
+    {
+      "start": 4.083,
+      "title": "ضوء المنارة"
+    }
+  ],
+  "contains_synthetic_media": true,
+  "format": "long",
+  "published": false
+}

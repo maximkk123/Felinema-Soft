@@ -1,0 +1,21 @@
+{
+  "title": "The lighthouse",
+  "description": "At dusk, the cat followed a light beside the sea.\n\nThe lighthouse guided her home, where her friends were waiting.",
+  "tags": [
+    "Felinema",
+    "en-US"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "The lighthouse"
+    },
+    {
+      "start": 3.25,
+      "title": "The lighthouse"
+    }
+  ],
+  "contains_synthetic_media": true,
+  "format": "long",
+  "published": false
+}

@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from .gemini import GeminiTextConfig
 
 ROLES = ('editor', 'researcher', 'writer', 'director', 'quality', 'publisher', 'analyst')
 WINDOWS_RESERVED = {'CON', 'PRN', 'AUX', 'NUL'} | {f'{x}{n}' for x in ('COM', 'LPT') for n in range(1,10)}
@@ -22,7 +23,8 @@ class ReviewConfig(ConfigModel):
 
 
 class LLMConfig(ConfigModel):
-    provider: Literal['openai_compatible', 'fal'] = 'openai_compatible'
+    provider: Literal['openai_compatible', 'fal', 'gemini'] = 'openai_compatible'
+    gemini: GeminiTextConfig = Field(default_factory=GeminiTextConfig)
     base_url: str = 'https://openrouter.ai/api/v1'
     model: str = ''
     api_key_env: str = 'FELINEMA_AUTOTUBE_LLM_KEY'
@@ -52,6 +54,15 @@ class LLMConfig(ConfigModel):
 
     @model_validator(mode='after')
     def remote_reserve(self):
+        if self.provider == 'gemini':
+            # One effective source for model, credential and limits. Gemini's
+            # nested profile is explicit; Story settings never overwrite it.
+            object.__setattr__(self,'model',self.gemini.model)
+            object.__setattr__(self,'api_key_env',self.gemini.key_env)
+            object.__setattr__(self,'max_output_tokens',self.gemini.max_output_tokens)
+            object.__setattr__(self,'timeout_seconds',self.gemini.timeout_seconds)
+            object.__setattr__(self,'base_url','https://generativelanguage.googleapis.com/v1beta')
+            return self
         if urlsplit(self.base_url).hostname not in {'localhost','127.0.0.1','::1'} and self.reservation_usd_per_call <= 0:
             raise ValueError('Remote LLM requires a positive conservative reservation')
         return self
@@ -59,7 +70,8 @@ class LLMConfig(ConfigModel):
 
 class AgentProfile(ConfigModel):
     enabled: bool = False
-    provider: Literal['openai_compatible','fal'] | None = None
+    provider: Literal['openai_compatible','fal','gemini'] | None = None
+    gemini: GeminiTextConfig | None = None
     base_url: str | None = None
     model: str | None = None
     key_ref: Literal['shared','role'] = 'shared'
@@ -145,6 +157,10 @@ class PublishingConfig(ConfigModel):
 
 
 class NicheSettings(ConfigModel):
+    proposal_method: Literal['local','api'] = 'local'
+    research_mode: Literal['off','youtube'] = 'off'
+    research_region: str = Field(default='US',pattern=r'^[A-Z]{2}$')
+    research_refresh_hours: int = Field(default=24,ge=24,le=168)
     mode: Literal['auto','references'] = 'auto'
     text: str = Field(default='',max_length=20000)
     reference_asset_ids: list[str] = Field(default_factory=list,max_length=20)
@@ -327,4 +343,12 @@ def effective_llm_config(config: AutoTubeConfig, role: str) -> LLMConfig:
         for key,value in profile.model_dump().items():
             if key in base and value is not None and value != '': base[key]=value
         if profile.key_ref=='role': base['api_key_env']=f'FELINEMA_AUTOTUBE_{role.upper()}_KEY'
+        if base['provider']=='gemini':
+            # Explicit generic role overrides remain meaningful for Gemini.
+            selected=dict(base['gemini'])
+            for name in ('model','max_output_tokens','timeout_seconds'):
+                value=getattr(profile,name)
+                if value is not None and value!='':selected[name]=value
+            if profile.key_ref=='role':selected['key_env']=base['api_key_env']
+            base['gemini']=selected
     return LLMConfig.model_validate(base)

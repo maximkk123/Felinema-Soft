@@ -24,6 +24,7 @@ export function Publishing({
     title: "",
     description: "",
     tags: [],
+    language: eligible[0]?.config.language || "ru",
     privacy: "private",
     made_for_kids: false,
     contains_synthetic_media: true,
@@ -96,6 +97,7 @@ export function Publishing({
         title: value.title || "",
         description: value.description || "",
         tags: Array.isArray(value.tags) ? value.tags : [],
+        language: value.language || "ru",
       }));
     } catch (error) {
       onError((error as Error).message);
@@ -156,6 +158,7 @@ export function Publishing({
           ]}
           onChange={(v) => {
             setSelected(v);
+            setMetadata((current) => ({ ...current, language: eligible.find((value) => value.id === v)?.config.language || "ru" }));
             setConfirm(false);
           }}
         />
@@ -295,6 +298,13 @@ export function Publishing({
           ]}
           onChange={setAccount}
         />
+        <Field label="Язык видео (например, ru, en, pt-BR)">
+          <input
+            value={metadata.language}
+            maxLength={35}
+            onChange={(e) => setMetadata({ ...metadata, language: e.target.value })}
+          />
+        </Field>
         <Select
           label="Доступ"
           value={metadata.privacy}
@@ -342,6 +352,16 @@ export function Publishing({
                 {upload.error && (
                   <span className="error-text">{upload.error}</span>
                 )}
+                {["metadata_pending", "privacy_pending", "privacy_failed", "thumbnail_pending", "thumbnail_failed", "failed", "unknown", "upload_uncertain"].includes(upload.status) && <button
+                  type="button" className="button subtle" disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    try {
+                      const result = await post(`/youtube/uploads/${upload.id}/retry`, {});
+                      setUploads(all => all.map(item => item.id === result.id ? result : item));
+                    } catch (error) { onError((error as Error).message); }
+                    finally { setBusy(false); }
+                  }}>Продолжить для этого видео</button>}
               </p>
             ))}
           </div>

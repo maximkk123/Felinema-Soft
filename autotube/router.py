@@ -19,6 +19,10 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
     router.service=service
     from .channel_setup import ChannelSetup
     setup=ChannelSetup(service)
+    from .niche_research import NicheResearch
+    research=NicheResearch(service)
+    from .creative_presets import create_router as creative_presets_router
+    router.include_router(creative_presets_router(service))
 
     def error(exc):
         from studio.runtime import redact
@@ -76,6 +80,16 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
     @router.get('/channels/{channel_id}/course')
     def course(channel_id:str):
         try:service.channel_config(channel_id);return service.courses.state(channel_id)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
+    @router.get('/channels/{channel_id}/niche/research')
+    def latest_research(channel_id:str):
+        try:return {'report':research.latest(channel_id)}
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
+    @router.post('/channels/{channel_id}/niche/research')
+    def collect_research(channel_id:str,body:dict=Body(default={})):
+        try:return research.collect(channel_id,query=body.get('query',''),region=body.get('region','US'),language=body.get('language','en'),max_results=body.get('max_results',12))
         except (ValueError,RuntimeError) as exc:raise error(exc) from None
 
     @router.post('/channels/{channel_id}/niche/propose')
@@ -161,7 +175,7 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
 
     @router.post('/channels/{channel_id}/setup/apply-branding')
     def setup_apply(channel_id:str,body:dict=Body(...)):
-        try:return setup.apply(channel_id,confirm=body.get('confirm',False))
+        try:return setup.apply(channel_id,confirm=body.get('confirm',False),expected_youtube_channel_id=body.get('expected_youtube_channel_id'),expected_draft_revision=body.get('expected_draft_revision'))
         except (ValueError,RuntimeError) as exc:raise error(exc) from None
 
     @router.get('/connections')

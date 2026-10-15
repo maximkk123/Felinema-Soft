@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="4.532311">
+<testsuite name="language-preferences-v7.spec.ts" timestamp="2026-10-15T18:11:31.059Z" hostname="" tests="3" failures="0" skipped="0" time="3.568" errors="0">
+<testcase name="favorite and recent languages persist without launching generation" classname="language-preferences-v7.spec.ts" time="2.006">
+</testcase>
+<testcase name="a delayed language lookup cannot overwrite the latest choice" classname="language-preferences-v7.spec.ts" time="0.74">
+</testcase>
+<testcase name="a previous-language voice sample stays hidden after switching" classname="language-preferences-v7.spec.ts" time="0.822">
+</testcase>
+</testsuite>
+</testsuites>

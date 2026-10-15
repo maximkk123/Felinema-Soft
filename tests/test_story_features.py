@@ -18,7 +18,9 @@ def ctx(path): return JobContext(path,'features',lambda _:None,lambda:False,lamb
 def test_shared_style_library_custom_version_and_favorites(tmp_path):
     store=StyleStore(tmp_path)
     catalog=store.catalog()
-    assert len(catalog)==12 and len({json.dumps(i['style'],sort_keys=True) for i in catalog})==12
+    assert len(catalog)>=30 and len({json.dumps(i['style'],sort_keys=True) for i in catalog})==len(catalog)
+    assert {'clean','bold_shorts','karaoke','word_pop','phrase_pop','cinematic','documentary','storybook','neon','box','typewriter','minimal_lower_third'} <= {item['id'] for item in catalog}
+    assert len({item['behavior_family'] for item in catalog})>=12
     changed=store.apply('neon',{'enabled':True,'cues':[{'start':0,'end':1,'text':'Текст'}]})
     assert changed.glow>0 and changed.cues[0].text=='Текст'
     saved=store.save('Мой неон',changed.model_dump())

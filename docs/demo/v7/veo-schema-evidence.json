@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-10-15",
+  "source_url": "https://github.com/fal-ai/fal-js/blob/959d1647dd303a48ff217bf5220d25c0f0d36988/libs/client/src/types/endpoints.ts",
+  "commit": "959d1647dd303a48ff217bf5220d25c0f0d36988",
+  "whole_file_sha256": "dd36546d2170af7a5984e6f312b292572ec19f8d32ae88f624311a78b69c6a56",
+  "excerpts": [
+    {
+      "start": 24212,
+      "end": 24217,
+      "text": "export type I2VOutput = {\n  /**\n   * The generated video\n   */\n  video: File;\n};"
+    },
+    {
+      "start": 64245,
+      "end": 64287,
+      "text": "export type Veo31ImageToVideoInput = {\n  /**\n   * The aspect ratio of the generated video. Only 16:9 and 9:16 are supported. Default value: `\"auto\"`\n   */\n  aspect_ratio?: \"auto\" | \"16:9\" | \"9:16\";\n  /**\n   * Whether to automatically attempt to fix prompts that fail content policy or other validation checks by rewriting them.\n   */\n  auto_fix?: boolean;\n  /**\n   * The duration of the generated video. Default value: `\"8s\"`\n   */\n  duration?: \"4s\" | \"6s\" | \"8s\";\n  /**\n   * Whether to generate audio for the video. Default value: `true`\n   */\n  generate_audio?: boolean;\n  /**\n   * URL of the input image to animate. Should be 720p or higher resolution in 16:9 or 9:16 aspect ratio. If the image is not in 16:9 or 9:16 aspect ratio, it will be cropped to fit.\n   */\n  image_url: string | Blob | File;\n  /**\n   * A negative prompt to guide the video generation.\n   */\n  negative_prompt?: string;\n  /**\n   * The text prompt describing the video you want to generate\n   */\n  prompt: string;\n  /**\n   * The resolution of the generated video. Default value: `\"720p\"`\n   */\n  resolution?: \"720p\" | \"1080p\" | \"4k\";\n  /**\n   * The safety tolerance level for content moderation. 1 is the most strict (blocks most content), 6 is the least strict. Default value: `\"4\"`\n   */\n  safety_tolerance?: \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\";\n  /**\n   * The seed for the random number generator.\n   */\n  seed?: number;\n};\nexport type Veo31Input = {"
+    },
+    {
+      "start": 64371,
+      "end": 64413,
+      "text": "export type Veo31LiteImageToVideoInput = {\n  /**\n   * The aspect ratio of the generated video. Default value: `\"auto\"`\n   */\n  aspect_ratio?: \"auto\" | \"16:9\" | \"9:16\";\n  /**\n   * Whether to automatically attempt to fix prompts that fail content policy or other validation checks by rewriting them.\n   */\n  auto_fix?: boolean;\n  /**\n   * The duration of the generated video. Default value: `\"8s\"`\n   */\n  duration?: \"4s\" | \"6s\" | \"8s\";\n  /**\n   * Whether to generate audio for the video. Default value: `true`\n   */\n  generate_audio?: boolean;\n  /**\n   * URL of the input image to animate. Should be 720p or higher resolution in 16:9 or 9:16 aspect ratio.\n   */\n  image_url: string | Blob | File;\n  /**\n   * A negative prompt to guide the video generation.\n   */\n  negative_prompt?: string;\n  /**\n   * The text prompt describing how the image should be animated\n   */\n  prompt: string;\n  /**\n   * The resolution of the generated video. Default value: `\"720p\"`\n   */\n  resolution?: \"720p\" | \"1080p\";\n  /**\n   * The safety tolerance level for content moderation. 1 is the most strict (blocks most content), 6 is the least strict. Default value: `\"4\"`\n   */\n  safety_tolerance?: \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\";\n  /**\n   * The seed for the random number generator.\n   */\n  seed?: number;\n};\nexport type Veo31LiteInput = {"
+    },
+    {
+      "start": 75662,
+      "end": 75675,
+      "text": "export type Veo31FastImageToVideoInput = Veo31ImageToVideoInput;\nexport type Veo31FastImageToVideoOutput = I2VOutput;\nexport type Veo31FastInput = Veo31Input;\nexport type Veo31FastOutput = I2VOutput;\nexport type Veo31FastReferenceToVideoInput = Veo31ReferenceToVideoInput;\nexport type Veo31FastReferenceToVideoOutput = I2VOutput;\nexport type Veo31FirstLastFrameToVideoOutput = I2VOutput;\nexport type Veo31ImageToVideoOutput = I2VOutput;\nexport type Veo31LiteFirstLastFrameToVideoOutput = I2VOutput;\nexport type Veo31LiteImageToVideoOutput = I2VOutput;\nexport type Veo31LiteOutput = I2VOutput;\nexport type Veo31LiteReferenceToVideoOutput = I2VOutput;\nexport type Veo31LiteTextToVideoInput = Veo31LiteInput;\nexport type Veo31LiteTextToVideoOutput = I2VOutput;"
+    },
+    {
+      "start": 80481,
+      "end": 80532,
+      "text": "  \"fal-ai/veo3.1\": {\n    input: Veo31Input;\n    output: Veo31Output;\n  };\n  \"fal-ai/veo3.1/extend-video\": {\n    input: Veo31ExtendVideoInput;\n    output: Veo31ExtendVideoOutput;\n  };\n  \"fal-ai/veo3.1/fast\": {\n    input: Veo31FastInput;\n    output: Veo31FastOutput;\n  };\n  \"fal-ai/veo3.1/fast/extend-video\": {\n    input: Veo31FastExtendVideoInput;\n    output: Veo31FastExtendVideoOutput;\n  };\n  \"fal-ai/veo3.1/fast/first-last-frame-to-video\": {\n    input: Veo31FastFirstLastFrameToVideoInput;\n    output: Veo31FastFirstLastFrameToVideoOutput;\n  };\n  \"fal-ai/veo3.1/fast/image-to-video\": {\n    input: Veo31FastImageToVideoInput;\n    output: Veo31FastImageToVideoOutput;\n  };\n  \"fal-ai/veo3.1/fast/reference-to-video\": {\n    input: Veo31FastReferenceToVideoInput;\n    output: Veo31FastReferenceToVideoOutput;\n  };\n  \"fal-ai/veo3.1/first-last-frame-to-video\": {\n    input: Veo31FirstLastFrameToVideoInput;\n    output: Veo31FirstLastFrameToVideoOutput;\n  };\n  \"fal-ai/veo3.1/image-to-video\": {\n    input: Veo31ImageToVideoInput;\n    output: Veo31ImageToVideoOutput;\n  };\n  \"fal-ai/veo3.1/lite\": {\n    input: Veo31LiteInput;\n    output: Veo31LiteOutput;\n  };\n  \"fal-ai/veo3.1/lite/first-last-frame-to-video\": {\n    input: Veo31LiteFirstLastFrameToVideoInput;\n    output: Veo31LiteFirstLastFrameToVideoOutput;\n  };\n  \"fal-ai/veo3.1/lite/image-to-video\": {\n    input: Veo31LiteImageToVideoInput;\n    output: Veo31LiteImageToVideoOutput;\n  };\n  \"fal-ai/veo3.1/reference-to-video\": {\n    input: Veo31ReferenceToVideoInput;\n    output: Veo31ReferenceToVideoOutput;\n  };"
+    }
+  ],
+  "live_generation_verified": false,
+  "price_verified": false,
+  "pricing_checks": [
+    {
+      "url": "https://fal.ai/models/fal-ai/veo3.1/image-to-video",
+      "result": "HTTP 403"
+    },
+    {
+      "url": "https://fal.ai/models/fal-ai/veo3.1/fast/image-to-video",
+      "result": "HTTP 403"
+    },
+    {
+      "url": "https://fal.ai/models/fal-ai/veo3.1/lite/image-to-video",
+      "result": "HTTP 403"
+    }
+  ]
+}

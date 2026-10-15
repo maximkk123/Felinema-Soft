@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="2.280315">
+<testsuite name="niche-research-v7.spec.ts" timestamp="2026-10-15T19:24:10.753Z" hostname="" tests="1" failures="0" skipped="0" time="1.569" errors="0">
+<testcase name="niche research opens without a fabricated report and saves an explicit per-channel policy" classname="niche-research-v7.spec.ts" time="1.569">
+</testcase>
+</testsuite>
+</testsuites>

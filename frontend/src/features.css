@@ -758,3 +758,11 @@ fieldset.channel-section-body {
   margin: 0;
   white-space: nowrap;
 }
+
+/* Saved Story scenes: source media and editable block fields share one card. */
+.story-scene-card { border: 1px solid var(--line, #dedbd4); border-radius: 10px; padding: 12px; margin-top: 12px; }
+.story-scene-card > summary { cursor: pointer; font-weight: 600; margin-bottom: 10px; }
+.story-scene-evidence { display: grid; gap: 8px; margin: 10px 0; }
+.story-scene-evidence img, .story-scene-evidence video { display: block; width: 100%; max-height: 240px; object-fit: contain; background: #161616; border-radius: 6px; }
+.story-scene-evidence audio { width: 100%; }
+.story-scene-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }

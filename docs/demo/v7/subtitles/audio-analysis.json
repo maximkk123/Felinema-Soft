@@ -1,0 +1,10 @@
+{
+  "sample_rate_hz": 22050,
+  "seconds": 8.97718820861678,
+  "peak": 0.903717041015625,
+  "rms": 0.0853834107496646,
+  "clipped_fraction": 0.0,
+  "listening_review": false,
+  "transcript_source": "three newly synthesized Russian phrases, exact phrase durations from WAV headers",
+  "word_alignment_verified": false
+}

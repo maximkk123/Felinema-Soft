@@ -626,9 +626,15 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
+        "autotube/service.py",
         "autotube/story.py",
+        "frontend/src/OpenAIImageControls.tsx",
         "frontend/src/Story.tsx",
-        "autotube/service.py"
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story.py tests/test_channel_profiles.py",
       "evidence": {
@@ -637,10 +643,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Story имеет входы script/idea; отдельный рабочий вход reference и ручное редактирование каждой стадии не найдены."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -842,9 +850,15 @@
       "source_text": "Добавь библиотеку референсов проекта и канала. Обязателен импорт локальных изображений и видео, включая MP4. Покажи миниатюры, имя, тип, длительность/размер, назначение и возможность удаления. Для видео дай выбрать анализируемый интервал. Дополнительный импорт по ссылке допускается только для реально поддерживаемых доступных источников; не делай его условием работы с локальными файлами и не обходи ограничения доступа.",
       "status": "partial",
       "implementation_paths": [
-        "studio/reference_profiles.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/StudioTools.tsx",
+        "frontend/src/VisualReferences.tsx",
         "studio/film_index.py",
-        "frontend/src/StudioTools.tsx"
+        "studio/openai_images.py",
+        "studio/reference_profiles.py",
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_reference_profiles.py",
       "evidence": {
@@ -853,10 +867,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Анализ локальных пикселей есть; библиотека ролей/интервалов/утверждения и визуальное conditioning Story не связаны сквозным контрактом."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -872,9 +888,15 @@
       "source_text": "У каждого референса должно быть явно выбранное назначение: стиль; персонаж; локация/предмет; композиция; движение; монтажный ритм. Один файл может иметь несколько назначений. Пользователь должен иметь возможность перенять только палитру и рисовку, не перенимая лица, объекты, композицию и сюжет.",
       "status": "partial",
       "implementation_paths": [
-        "studio/reference_profiles.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/StudioTools.tsx",
+        "frontend/src/VisualReferences.tsx",
         "studio/film_index.py",
-        "frontend/src/StudioTools.tsx"
+        "studio/openai_images.py",
+        "studio/reference_profiles.py",
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_reference_profiles.py",
       "evidence": {
@@ -883,10 +905,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Анализ локальных пикселей есть; библиотека ролей/интервалов/утверждения и визуальное conditioning Story не связаны сквозным контрактом."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -1232,9 +1256,15 @@
       "source_text": "У выбранного адаптера действительно передавай эталонные изображения в поддерживаемый механизм image-to-image/edit/reference conditioning. Не выдавай одинаковый текст или seed за полноценную работу с визуальным референсом. Не придумывай face lock и другие неподдерживаемые параметры.",
       "status": "partial",
       "implementation_paths": [
+        "autotube/courses.py",
         "autotube/models.py",
         "autotube/story.py",
-        "autotube/courses.py"
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_channel_profiles.py",
       "evidence": {
@@ -1243,10 +1273,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Стиль/персонажи передаются текстом. Версионированные визуальные карточки, состояние мира, image conditioning и проверка отклонений не реализованы полностью."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -1494,11 +1526,17 @@
       },
       "requirement": "Сохрани работающий экономный генератор, найденный в проекте, и добавь полноценные адаптеры для GPT Image и подходящей доступной модели семейства Nano Banana",
       "source_text": "Сохрани работающий экономный генератор, найденный в проекте, и добавь полноценные адаптеры для GPT Image и подходящей доступной модели семейства Nano Banana. Выбор конкретных моделей сделай по актуальной официальной документации, реальной доступности и стоимости. Не используй неподтверждённые маркетинговые названия из предыдущих ответов как model ID.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
+        "autotube/story.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
         "studio/providers.py",
-        "autotube/story.py"
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_provider_features.py",
       "evidence": {
@@ -1507,10 +1545,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "В Story отсутствует выбор/контракт GPT Image и Nano Banana со стилевыми/персонажными image inputs."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -1527,8 +1567,14 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
+        "autotube/story.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
         "studio/providers.py",
-        "autotube/story.py"
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_provider_features.py",
       "evidence": {
@@ -1537,10 +1583,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Story-генератор ограничен fal/demo/assets; полноценные GPT Image/Nano Banana с визуальными ролями в данном пути не подключены."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -1557,8 +1605,14 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
+        "autotube/story.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
         "studio/providers.py",
-        "autotube/story.py"
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_provider_features.py",
       "evidence": {
@@ -1567,10 +1621,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Story-генератор ограничен fal/demo/assets; полноценные GPT Image/Nano Banana с визуальными ролями в данном пути не подключены."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -1587,8 +1643,14 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
+        "autotube/story.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
         "studio/providers.py",
-        "autotube/story.py"
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_provider_features.py",
       "evidence": {
@@ -1597,10 +1659,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Story-генератор ограничен fal/demo/assets; полноценные GPT Image/Nano Banana с визуальными ролями в данном пути не подключены."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -1617,8 +1681,14 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
+        "autotube/story.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
         "studio/providers.py",
-        "autotube/story.py"
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_provider_features.py",
       "evidence": {
@@ -1627,10 +1697,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Story-генератор ограничен fal/demo/assets; полноценные GPT Image/Nano Banana с визуальными ролями в данном пути не подключены."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -1644,11 +1716,17 @@
       },
       "requirement": "Удобный пользовательский сценарий: приложить картинку как образец рисовки, выбрать «Только стиль», задать новую сцену и получить новые объекты и композицию в сохранённой стилизации",
       "source_text": "Удобный пользовательский сценарий: приложить картинку как образец рисовки, выбрать «Только стиль», задать новую сцену и получить новые объекты и композицию в сохранённой стилизации. Отдельный сценарий: приложить персонажа и сохранить его узнаваемость в новом окружении. Эти режимы должны быть различимы в UI и в запросе.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
+        "autotube/story.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
         "studio/providers.py",
-        "autotube/story.py"
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_providers.py tests/test_provider_features.py",
       "evidence": {
@@ -1657,10 +1735,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Нужна различимая библиотека roles и реальная передача изображения выбранному adapter."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ]
     },
     {
@@ -2340,11 +2420,19 @@
       },
       "requirement": "Покажи карточки сцен: текст, изображение, клип, референсы, длительность, статус, стоимость/резерв и ошибки",
       "source_text": "Покажи карточки сцен: текст, изображение, клип, референсы, длительность, статус, стоимость/резерв и ошибки. Дай менять порядок, текст, визуальный промпт, движение, привязки референсов, а также заменять изображение собственным. После изменения пересчитай зависимости, смету и тайминг.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
-        "frontend/src/Story.tsx",
         "autotube/story.py",
-        "studio/store.py"
+        "frontend/src/Story.tsx",
+        "frontend/src/StoryBlockControls.tsx",
+        "frontend/src/StoryCaptionEditor.tsx",
+        "frontend/src/StoryImageVariants.tsx",
+        "frontend/tests/story-scene-editor-v7.spec.ts",
+        "studio/store.py",
+        "studio/story_editor.py",
+        "studio/story_variants.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_scene_editor.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story.py tests/test_desktop.py",
       "evidence": {
@@ -2353,10 +2441,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_scene_editor": "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json + browser-run.json: actualbrowser/API/Worker 1passed18.2s; fivejobs coverpointmotion,imagevariantselection,same-textvoice-revision,caption-split,720pcache-only. Actual2PNG+MP4, allremainingmediaSHA stable; voicecachehits1/2/2. 10sceneAPI/hash/budget/timebasetests. Proceduraldemo/localTTS, notliveexternalprovider/AIqualityacceptance."
       },
       "missing_work_or_blockers": [
-        "Встроить Scene card editor + reorder + replace asset + scene state into Story workflow."
+        "Живые платные image/TTS/I2V запросы и художественное качество не проверены; transport-контракты и реальный локальный workflow не подменяют эту приёмку.",
+        "Карточки результатов/пересборка проверены для самостоятельного Story; вложенные задания AutoTube/Faceless требуют отдельного соединения и проверки."
       ]
     },
     {
@@ -2370,11 +2460,19 @@
       },
       "requirement": "Нужны точечные действия: перегенерировать изображение; перегенерировать анимацию; переозвучить сцену; исправить субтитры; пересобрать результат из готовых материалов",
       "source_text": "Нужны точечные действия: перегенерировать изображение; перегенерировать анимацию; переозвучить сцену; исправить субтитры; пересобрать результат из готовых материалов. Перед платным действием видно его цену и что потребуется обновить следом. Изменение картинки инвалидирует соответствующую I2V-анимацию, но не весь проект. Изменение только субтитров не запускает картинки, видео и голос заново.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
-        "frontend/src/Story.tsx",
         "autotube/story.py",
-        "studio/store.py"
+        "frontend/src/Story.tsx",
+        "frontend/src/StoryBlockControls.tsx",
+        "frontend/src/StoryCaptionEditor.tsx",
+        "frontend/src/StoryImageVariants.tsx",
+        "frontend/tests/story-scene-editor-v7.spec.ts",
+        "studio/store.py",
+        "studio/story_editor.py",
+        "studio/story_variants.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_scene_editor.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story.py tests/test_desktop.py",
       "evidence": {
@@ -2383,10 +2481,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_scene_editor": "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json + browser-run.json: actualbrowser/API/Worker 1passed18.2s; fivejobs coverpointmotion,imagevariantselection,same-textvoice-revision,caption-split,720pcache-only. Actual2PNG+MP4, allremainingmediaSHA stable; voicecachehits1/2/2. 10sceneAPI/hash/budget/timebasetests. Proceduraldemo/localTTS, notliveexternalprovider/AIqualityacceptance."
       },
       "missing_work_or_blockers": [
-        "Нужен per-scene dependency graph и операции regenerate image/animation/voice/subtitles/reassemble."
+        "Живые платные image/TTS/I2V запросы и художественное качество не проверены; transport-контракты и реальный локальный workflow не подменяют эту приёмку.",
+        "Карточки результатов/пересборка проверены для самостоятельного Story; вложенные задания AutoTube/Faceless требуют отдельного соединения и проверки."
       ]
     },
     {
@@ -3336,11 +3436,17 @@
       },
       "requirement": "Референс «только стиль» и референс «персонаж» передаются и применяются по-разному; неподдерживаемый режим не игнорируется молча.",
       "source_text": "T05. Референс «только стиль» и референс «персонаж» передаются и применяются по-разному; неподдерживаемый режим не игнорируется молча.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
+        "autotube/story.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/openai_images.py",
         "studio/providers.py",
-        "autotube/story.py"
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_provider_features.py",
       "evidence": {
@@ -3349,10 +3455,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Story-генератор ограничен fal/demo/assets; полноценные GPT Image/Nano Banana с визуальными ролями в данном пути не подключены."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ],
       "acceptance_id": "A1-T05"
     },
@@ -3583,11 +3691,17 @@
       },
       "requirement": "Параметры картинки, нативной анимации и экспорта независимы",
       "source_text": "T13. Параметры картинки, нативной анимации и экспорта независимы. Выходной файл действительно имеет выбранные размеры 1080p/4K; масштабирование помечено.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/models.py",
         "autotube/story.py",
-        "studio/media.py"
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
+        "studio/media.py",
+        "studio/openai_images.py",
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story.py tests/test_editor.py",
       "evidence": {
@@ -3596,10 +3710,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Нужны текущие реальные экспорты 1080p/4K и просмотр; исторические файлы не считаются текущей проверкой."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ],
       "acceptance_id": "A1-T13"
     },
@@ -3711,10 +3827,16 @@
       "source_text": "T17. Смета включает референсы, эталоны, входные расходы, обложки и повторы; неизвестный тариф не становится нулём.",
       "status": "partial",
       "implementation_paths": [
+        "autotube/models.py",
         "autotube/story_budget.py",
+        "frontend/src/OpenAIImageControls.tsx",
+        "frontend/src/VisualReferences.tsx",
         "studio/budget.py",
+        "studio/openai_images.py",
         "studio/providers.py",
-        "autotube/models.py"
+        "studio/visual_references.py",
+        "tests/test_openai_image_story_v7.py",
+        "tests/test_reference_transfer_preflight_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story.py",
       "evidence": {
@@ -3723,10 +3845,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse."
       },
       "missing_work_or_blockers": [
-        "Есть оценки/резервы/месяц; hard cap Story $2 запрещает явно выбранный больший лимит; референсы и эталоны ещё не полностью отражены."
+        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
+        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
       ],
       "acceptance_id": "A1-T17"
     },
@@ -3805,11 +3929,19 @@
       },
       "requirement": "Точечное изменение сцены обновляет только необходимые зависимости и сохраняет остальные результаты.",
       "source_text": "T20. Точечное изменение сцены обновляет только необходимые зависимости и сохраняет остальные результаты.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
-        "frontend/src/Story.tsx",
         "autotube/story.py",
-        "studio/store.py"
+        "frontend/src/Story.tsx",
+        "frontend/src/StoryBlockControls.tsx",
+        "frontend/src/StoryCaptionEditor.tsx",
+        "frontend/src/StoryImageVariants.tsx",
+        "frontend/tests/story-scene-editor-v7.spec.ts",
+        "studio/store.py",
+        "studio/story_editor.py",
+        "studio/story_variants.py",
+        "tests/test_story_blocks_v7.py",
+        "tests/test_story_scene_editor.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story.py",
       "evidence": {
@@ -3818,10 +3950,12 @@
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null
+        "current_verification": null,
+        "current_scene_editor": "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json + browser-run.json: actualbrowser/API/Worker 1passed18.2s; fivejobs coverpointmotion,imagevariantselection,same-textvoice-revision,caption-split,720pcache-only. Actual2PNG+MP4, allremainingmediaSHA stable; voicecachehits1/2/2. 10sceneAPI/hash/budget/timebasetests. Proceduraldemo/localTTS, notliveexternalprovider/AIqualityacceptance."
       },
       "missing_work_or_blockers": [
-        "Нет полного редактора сцен с заменой изображения, порядком, зависимостями и точечной регенерацией."
+        "Живые платные image/TTS/I2V запросы и художественное качество не проверены; transport-контракты и реальный локальный workflow не подменяют эту приёмку.",
+        "Карточки результатов/пересборка проверены для самостоятельного Story; вложенные задания AutoTube/Faceless требуют отдельного соединения и проверки."
       ],
       "acceptance_id": "A1-T20"
     },

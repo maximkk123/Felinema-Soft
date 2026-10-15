@@ -1,0 +1,35 @@
+import { expect, test } from "@playwright/test";
+
+test("image allowance scope resets on dimensions and reference content changes without generation", async ({ page, request }) => {
+  const imported = await request.post("/api/assets", { headers: { "X-Felinema": "1" }, multipart: { file: { name: "allowance-reference.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAY0lEQVR4nO3PQQ3AIADAQMALLtGB3ongcVnSU9DOfe74s6UDXjWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgNaA1oDWgfd87AbdWKqSCAAAAAElFTkSuQmCC", "base64") } } });
+  expect(imported.ok(), await imported.text()).toBeTruthy();
+  const asset = (await imported.json()).assets[0];
+  expect(asset?.hash).toBeTruthy();
+  const requests: string[] = [];
+  page.on("request", req => { if (req.method() === "POST" && /\/(run|start|jobs|uploads)$/.test(req.url())) requests.push(req.url()); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Story", exact: true }).click();
+  await page.getByText("Исходные изображения", { exact: true }).click();
+  await page.getByLabel("Источник изображений", { exact: true }).selectOption("openai");
+  await page.getByLabel("Консервативный резерв полной стоимости изображения, USD", { exact: true }).fill("0.2");
+  await page.getByLabel("Дата проверки тарифа GPT Image", { exact: true }).fill(new Date().toISOString().slice(0, 10));
+  const consent = page.getByLabel("Проверен резерв полной стоимости для текущих настроек", { exact: true });
+  await consent.check();
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem("felinema-workspaces-v070")!).story.config);
+  await expect.poll(async () => (await saved()).openai_image.allowance_scope.width).toBe(1280);
+  await page.getByLabel("Размер изображения", { exact: true }).selectOption("custom");
+  await page.getByLabel("Ширина", { exact: true }).fill("256");
+  await page.getByLabel("Высота", { exact: true }).fill("256");
+  await expect(consent).not.toBeChecked();
+  await expect.poll(async () => (await saved()).openai_image.allowance_scope).toBeNull();
+  await consent.check();
+  await expect.poll(async () => (await saved()).openai_image.allowance_scope.width).toBe(256);
+  await page.getByLabel("Добавить изображение-референс", { exact: true }).selectOption(asset.id);
+  await expect(consent).not.toBeChecked();
+  await consent.check();
+  await expect.poll(async () => (await saved()).openai_image.allowance_scope.reference_sha256).toEqual([asset.hash]);
+  expect((await saved()).openai_image.allowance_scope.max_reference_count).toBe(1);
+  await page.getByLabel("Качество GPT Image", { exact: true }).selectOption("max");
+  await expect(consent).not.toBeChecked();
+  expect(requests).toEqual([]);
+});

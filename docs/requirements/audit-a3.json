@@ -501,14 +501,22 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "scripts/verify_parallel_channels.py",
+        "studio/worker.py",
+        "studio/store.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Actual HTTP API and independent worker processes ran RUlandscape720p and ENportrait1080p concurrently. Profile mutation did not change frozen jobs; cancellation of RU left EN running/completed; API+worker restart and same-ID retry reused2audio/1image/1motion caches. Both MP4s fully decoded; contact sheet reviewed; EN SHA256 unchanged; exactly2jobs; permanent no-publication policy.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/parallel-channels/verification.json",
+        "docs/demo/v7/parallel-channels/events.json",
+        "docs/demo/v7/parallel-channels/contact-sheet.jpg",
+        "docs/demo/v7/parallel-channels/README.md"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence.",
+        "This local two-channel proof does not cover paid budgets, arbitrary-niche quality, translation alignment, OAuth publication or Windows. Other clauses remain partial."
       ],
       "blockers": []
     },
@@ -877,7 +885,9 @@
       ],
       "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/root-integration-tests.xml",
+        "tests/test_publishing.py: selected en-GB metadata/defaultLanguage local HTTP contract; no real upload or all-language metadata-quality claim."
       ],
       "missing_work": [
         "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
@@ -1269,14 +1279,22 @@
         "studio/subtitles.py",
         "studio/subtitle_styles.py",
         "autotube/story.py",
-        "autotube/models.py"
+        "autotube/models.py",
+        "studio/languages.py",
+        "scripts/verify_multilingual_story.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Four actual local RU/en-US/Arabic/zh-CN Story outputs rendered at720p, full audio/video decode, exact text/block preservation, installed voice validation, PCM energy, actual libass font selection and glyph coverage; contact frames visually inspected.35 language/provider regression tests passed. After automatic Noto metric correction, all four fixtures were genuinely rerendered from media cache, fully decoded and contact frames inspected: Arabic visible heights13/16→27/30px, CJK18/18→23/23px; RU/EN unchanged. Completed videos were not reused. Baseline retained.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "tests/test_multilingual_story_v7.py",
+        "docs/demo/v7/multilingual/verification.json",
+        "docs/demo/v7/multilingual/contact-sheet.jpg",
+        "docs/demo/v7/multilingual/README.md",
+        "tests/test_subtitle_script_size.py",
+        "docs/demo/v7/multilingual/before-font-contact.jpg",
+        "docs/demo/v7/multilingual/before-font-measurements.json"
       ],
       "missing_work": [
-        "Source supports subtitle presets/rendering; independent translation language, final-voice alignment and per-output profiles require full verification."
+        "Independent script/voice/subtitle/packaging language selection and translation alignment require their own end-to-end proof. Audio was not listened to or reviewed by native speakers. General readability, semantic translation and protected-content overlap still require representative scenes beyond these short fixtures."
       ],
       "blockers": []
     },
@@ -1317,14 +1335,22 @@
         "studio/subtitles.py",
         "studio/subtitle_styles.py",
         "autotube/story.py",
-        "autotube/models.py"
+        "autotube/models.py",
+        "studio/languages.py",
+        "scripts/verify_multilingual_story.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Four actual local RU/en-US/Arabic/zh-CN Story outputs rendered at720p, full audio/video decode, exact text/block preservation, installed voice validation, PCM energy, actual libass font selection and glyph coverage; contact frames visually inspected.35 language/provider regression tests passed. After automatic Noto metric correction, all four fixtures were genuinely rerendered from media cache, fully decoded and contact frames inspected: Arabic visible heights13/16→27/30px, CJK18/18→23/23px; RU/EN unchanged. Completed videos were not reused. Baseline retained.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "tests/test_multilingual_story_v7.py",
+        "docs/demo/v7/multilingual/verification.json",
+        "docs/demo/v7/multilingual/contact-sheet.jpg",
+        "docs/demo/v7/multilingual/README.md",
+        "tests/test_subtitle_script_size.py",
+        "docs/demo/v7/multilingual/before-font-contact.jpg",
+        "docs/demo/v7/multilingual/before-font-measurements.json"
       ],
       "missing_work": [
-        "Source supports subtitle presets/rendering; independent translation language, final-voice alignment and per-output profiles require full verification."
+        "Independent script/voice/subtitle/packaging language selection and translation alignment require their own end-to-end proof. Audio was not listened to or reviewed by native speakers. General readability, semantic translation and protected-content overlap still require representative scenes beyond these short fixtures."
       ],
       "blockers": []
     },
@@ -1529,14 +1555,22 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "scripts/verify_parallel_channels.py",
+        "studio/worker.py",
+        "studio/store.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Actual HTTP API and independent worker processes ran RUlandscape720p and ENportrait1080p concurrently. Profile mutation did not change frozen jobs; cancellation of RU left EN running/completed; API+worker restart and same-ID retry reused2audio/1image/1motion caches. Both MP4s fully decoded; contact sheet reviewed; EN SHA256 unchanged; exactly2jobs; permanent no-publication policy.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/parallel-channels/verification.json",
+        "docs/demo/v7/parallel-channels/events.json",
+        "docs/demo/v7/parallel-channels/contact-sheet.jpg",
+        "docs/demo/v7/parallel-channels/README.md"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence.",
+        "This local two-channel proof does not cover paid budgets, arbitrary-niche quality, translation alignment, OAuth publication or Windows. Other clauses remain partial."
       ],
       "blockers": []
     },
@@ -1598,14 +1632,22 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "scripts/verify_parallel_channels.py",
+        "studio/worker.py",
+        "studio/store.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Actual HTTP API and independent worker processes ran RUlandscape720p and ENportrait1080p concurrently. Profile mutation did not change frozen jobs; cancellation of RU left EN running/completed; API+worker restart and same-ID retry reused2audio/1image/1motion caches. Both MP4s fully decoded; contact sheet reviewed; EN SHA256 unchanged; exactly2jobs; permanent no-publication policy.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/parallel-channels/verification.json",
+        "docs/demo/v7/parallel-channels/events.json",
+        "docs/demo/v7/parallel-channels/contact-sheet.jpg",
+        "docs/demo/v7/parallel-channels/README.md"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence.",
+        "This local two-channel proof does not cover paid budgets, arbitrary-niche quality, translation alignment, OAuth publication or Windows. Other clauses remain partial."
       ],
       "blockers": []
     },
@@ -1857,14 +1899,22 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "scripts/verify_parallel_channels.py",
+        "studio/worker.py",
+        "studio/store.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Actual HTTP API and independent worker processes ran RUlandscape720p and ENportrait1080p concurrently. Profile mutation did not change frozen jobs; cancellation of RU left EN running/completed; API+worker restart and same-ID retry reused2audio/1image/1motion caches. Both MP4s fully decoded; contact sheet reviewed; EN SHA256 unchanged; exactly2jobs; permanent no-publication policy.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/parallel-channels/verification.json",
+        "docs/demo/v7/parallel-channels/events.json",
+        "docs/demo/v7/parallel-channels/contact-sheet.jpg",
+        "docs/demo/v7/parallel-channels/README.md"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence.",
+        "This local two-channel proof does not cover paid budgets, arbitrary-niche quality, translation alignment, OAuth publication or Windows. Other clauses remain partial."
       ],
       "blockers": []
     },
@@ -1880,14 +1930,22 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "scripts/verify_parallel_channels.py",
+        "studio/worker.py",
+        "studio/store.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Actual HTTP API and independent worker processes ran RUlandscape720p and ENportrait1080p concurrently. Profile mutation did not change frozen jobs; cancellation of RU left EN running/completed; API+worker restart and same-ID retry reused2audio/1image/1motion caches. Both MP4s fully decoded; contact sheet reviewed; EN SHA256 unchanged; exactly2jobs; permanent no-publication policy.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/parallel-channels/verification.json",
+        "docs/demo/v7/parallel-channels/events.json",
+        "docs/demo/v7/parallel-channels/contact-sheet.jpg",
+        "docs/demo/v7/parallel-channels/README.md"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence.",
+        "This local two-channel proof does not cover paid budgets, arbitrary-niche quality, translation alignment, OAuth publication or Windows. Other clauses remain partial."
       ],
       "blockers": []
     },
@@ -2709,19 +2767,22 @@
         "autotube/story_budget.py",
         "studio/store.py",
         "studio/worker.py",
-        "frontend/src/StoryProviderControls.tsx"
+        "frontend/src/StoryProviderControls.tsx",
+        "studio/gemini_policy.py",
+        "frontend/src/GeminiProjectPolicy.tsx"
       ],
-      "validation": "Transport contracts, free-only policy, per-role inheritance, cache restart, shared project quota, Worker deferred resume and real UI persistence tested; no live cloud text API execution.",
+      "validation": "Transport contracts, free-only policy, per-role inheritance, cache restart, shared project quota, Worker deferred resume and real UI persistence tested; no live cloud text API execution. Independent review passed 12 local policy contracts: legacy migration, optimistic revisions, claim/edit concurrency, preserving provider cooldown/history/cache and paid reservations; raising local limits cannot authorize paid calls. Explicit project policy preserves per-request min(profile,project). No live Google quota/account verification.",
       "evidence": [
         "tests/test_gemini.py",
         "tests/test_gemini_roles.py",
         "tests/test_provider_wait.py",
         "frontend/tests/story-providers-camera-v7.spec.ts",
-        "docs/GEMINI_RU.md"
+        "docs/GEMINI_RU.md",
+        "tests/test_gemini_project_policy.py",
+        "tests/test_gemini_policy_review.py"
       ],
       "missing_work": [
-        "Live project/model access, current price/quota verification, complete long Story quality and all-role channel output still require execution with authorized resources.",
-        "The shared project limiter retains a persistent conservative minimum across profiles. Current limits are exposed read-only in Story UI/estimate; safely increasing/resetting an existing project policy is not implemented."
+        "Live project/model access, current price/quota verification, complete long Story quality and all-role channel output still require execution with authorized resources."
       ],
       "blockers": [
         "No configured user Gemini credentials; ai.google.dev and generativelanguage.googleapis.com blocked by current cloud network allowlist."
@@ -3771,9 +3832,11 @@
         "studio/worker.py",
         "frontend/src/StoryProviderControls.tsx",
         "autotube/service.py",
-        "frontend/src/ChannelAgentProviders.tsx"
+        "frontend/src/ChannelAgentProviders.tsx",
+        "studio/gemini_policy.py",
+        "frontend/src/GeminiProjectPolicy.tsx"
       ],
-      "validation": "91 targeted regression tests passed in the current workspace: Gemini policy/client/roles, episode and worker quota resume, long writer checkpoints, AutoTube/channel profiles and niche research. Provider/narration responses are mocked; separate actual Chromium persistence has no provider requests.",
+      "validation": "91 targeted regression tests passed in the current workspace: Gemini policy/client/roles, episode and worker quota resume, long writer checkpoints, AutoTube/channel profiles and niche research. Provider/narration responses are mocked; separate actual Chromium persistence has no provider requests. Independent review passed 12 local policy contracts: legacy migration, optimistic revisions, claim/edit concurrency, preserving provider cooldown/history/cache and paid reservations; raising local limits cannot authorize paid calls. Explicit project policy preserves per-request min(profile,project). No live Google quota/account verification.",
       "evidence": [
         "tests/test_gemini.py",
         "tests/test_gemini_roles.py",
@@ -3781,11 +3844,12 @@
         "frontend/tests/story-providers-camera-v7.spec.ts",
         "docs/GEMINI_RU.md",
         "tests/test_gemini_episode_resume.py",
-        "docs/demo/v7/channel-agents/explicit-role-profile.png"
+        "docs/demo/v7/channel-agents/explicit-role-profile.png",
+        "tests/test_gemini_project_policy.py",
+        "tests/test_gemini_policy_review.py"
       ],
       "missing_work": [
-        "Live project/model access, current tariff/quota verification and a full generated long business Story with measured narration and reviewed content remain unverified. Contract tests do not establish model output quality.",
-        "The shared project limiter retains a persistent conservative minimum across profiles. Current limits are exposed read-only in Story UI/estimate; safely increasing/resetting an existing project policy is not implemented."
+        "Live project/model access, current tariff/quota verification and a full generated long business Story with measured narration and reviewed content remain unverified. Contract tests do not establish model output quality."
       ],
       "blockers": [
         "No configured user Gemini credentials; ai.google.dev and generativelanguage.googleapis.com blocked by current cloud network allowlist."
@@ -3812,9 +3876,11 @@
         "studio/worker.py",
         "frontend/src/StoryProviderControls.tsx",
         "autotube/service.py",
-        "frontend/src/ChannelAgentProviders.tsx"
+        "frontend/src/ChannelAgentProviders.tsx",
+        "studio/gemini_policy.py",
+        "frontend/src/GeminiProjectPolicy.tsx"
       ],
-      "validation": "91 targeted regression tests passed in the current workspace: Gemini policy/client/roles, episode and worker quota resume, long writer checkpoints, AutoTube/channel profiles and niche research. Provider/narration responses are mocked; separate actual Chromium persistence has no provider requests.",
+      "validation": "91 targeted regression tests passed in the current workspace: Gemini policy/client/roles, episode and worker quota resume, long writer checkpoints, AutoTube/channel profiles and niche research. Provider/narration responses are mocked; separate actual Chromium persistence has no provider requests. Independent review passed 12 local policy contracts: legacy migration, optimistic revisions, claim/edit concurrency, preserving provider cooldown/history/cache and paid reservations; raising local limits cannot authorize paid calls. Explicit project policy preserves per-request min(profile,project). No live Google quota/account verification.",
       "evidence": [
         "tests/test_gemini.py",
         "tests/test_gemini_roles.py",
@@ -3822,11 +3888,12 @@
         "frontend/tests/story-providers-camera-v7.spec.ts",
         "docs/GEMINI_RU.md",
         "tests/test_gemini_episode_resume.py",
-        "docs/demo/v7/channel-agents/explicit-role-profile.png"
+        "docs/demo/v7/channel-agents/explicit-role-profile.png",
+        "tests/test_gemini_project_policy.py",
+        "tests/test_gemini_policy_review.py"
       ],
       "missing_work": [
-        "Live project/model access, current tariff/quota verification and a full generated long business Story with measured narration and reviewed content remain unverified. Contract tests do not establish model output quality.",
-        "The shared project limiter retains a persistent conservative minimum across profiles. Current limits are exposed read-only in Story UI/estimate; safely increasing/resetting an existing project policy is not implemented."
+        "Live project/model access, current tariff/quota verification and a full generated long business Story with measured narration and reviewed content remain unverified. Contract tests do not establish model output quality."
       ],
       "blockers": [
         "No configured user Gemini credentials; ai.google.dev and generativelanguage.googleapis.com blocked by current cloud network allowlist."
@@ -4484,14 +4551,24 @@
         2666
       ],
       "requirement": "Working per-channel wizard, versioned contract, inheritance/migration/frozen jobs, editable examples, C01–C36 traceability, complete first/normal/month forecasts, restart/parallel two-channel demo, viewed niche outcomes with exact live/mock/local/Windows labels.",
-      "status": "not_started",
+      "status": "partial",
       "implementation_paths": [
-        "docs/requirements/audit-a3.json"
+        "docs/requirements/audit-a3.json",
+        "scripts/verify_parallel_channels.py",
+        "autotube/service.py",
+        "studio/worker.py",
+        "studio/store.py"
       ],
-      "validation": "Traceability audit and current end-to-end evidence inventory.",
-      "evidence": [],
+      "validation": "Actual HTTP API and independent worker processes ran RUlandscape720p and ENportrait1080p concurrently. Profile mutation did not change frozen jobs; cancellation of RU left EN running/completed; API+worker restart and same-ID retry reused2audio/1image/1motion caches. Both MP4s fully decoded; contact sheet reviewed; EN SHA256 unchanged; exactly2jobs; permanent no-publication policy.",
+      "evidence": [
+        "docs/demo/v7/parallel-channels/verification.json",
+        "docs/demo/v7/parallel-channels/events.json",
+        "docs/demo/v7/parallel-channels/contact-sheet.jpg",
+        "docs/demo/v7/parallel-channels/README.md"
+      ],
       "missing_work": [
-        "Deliver current concrete artifacts and exact blockers; historical reports are not rerun evidence."
+        "Deliver current concrete artifacts and exact blockers; historical reports are not rerun evidence.",
+        "This local two-channel proof does not cover paid budgets, arbitrary-niche quality, translation alignment, OAuth publication or Windows. Other clauses remain partial."
       ],
       "blockers": []
     },

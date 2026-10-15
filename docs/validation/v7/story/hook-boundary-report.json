@@ -1,0 +1,42 @@
+{
+  "before": {
+    "source_samples": 441380,
+    "final_samples": 492544,
+    "expected_shift_samples": 48000,
+    "expected_position_correlation": 0.024278009646052888,
+    "measured_shift_samples": 50176,
+    "offset_error_samples": 2176,
+    "measured_position_correlation": 0.9776495228853459
+  },
+  "after": [
+    {
+      "hook_voice": "none",
+      "declared_prefix_samples": 96000,
+      "full_pcm_samples": 314622,
+      "decoded_samples": 316416,
+      "narration_preserved_after_prefix": true,
+      "beginning_middle_end_correlation": [
+        0.9934259833768108,
+        0.9943929259960717,
+        0.9992062310339658
+      ],
+      "final_video": "/workspace/felinema-validation/story-v7/hook-fixed-tests/test_extended_hook_keeps_full_0/output/output.mp4",
+      "final_video_sha256": "8a5957891801625d13edc5af1ae88883c13c08ed4c7bb76952f1aeef740bcfff"
+    },
+    {
+      "hook_voice": "local",
+      "declared_prefix_samples": 96000,
+      "full_pcm_samples": 314622,
+      "decoded_samples": 316416,
+      "narration_preserved_after_prefix": true,
+      "beginning_middle_end_correlation": [
+        0.9947872135368409,
+        0.9929147319260965,
+        0.9988389230663872
+      ],
+      "final_video": "/workspace/felinema-validation/story-v7/hook-fixed-tests/test_extended_hook_keeps_full_1/output/output.mp4",
+      "final_video_sha256": "53133e9871769612aaf32aa8a694ffc677810fc56b30d4f12827009c8aee29df"
+    }
+  ],
+  "scope": "Actual local eSpeak/FFmpeg Story renders; no paid calls; hook prefix now joined as PCM before one AAC delivery encode."
+}

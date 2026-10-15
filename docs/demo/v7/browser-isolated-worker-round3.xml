@@ -1,0 +1,12 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="21.794961">
+<testsuite name="story-scene-editor-v7.spec.ts" timestamp="2026-10-15T19:54:27.700Z" hostname="" tests="1" failures="0" skipped="0" time="19.917" errors="0">
+<testcase name="Story scene cards edit one clip, reuse other materials and rebuild without generation" classname="story-scene-editor-v7.spec.ts" time="19.917">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-variant-cancel-v7.spec.ts" timestamp="2026-10-15T19:54:27.700Z" hostname="" tests="1" failures="0" skipped="0" time="1.166" errors="0">
+<testcase name="variant UI cancellation reaches real backend before delayed generation and recovery stays local" classname="story-variant-cancel-v7.spec.ts" time="1.166">
+</testcase>
+</testsuite>
+</testsuites>

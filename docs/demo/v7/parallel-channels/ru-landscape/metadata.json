@@ -1,0 +1,21 @@
+{
+  "title": "ru-landscape",
+  "description": "Вечером кот увидел свет у моря. Он осторожно вышел на тропинку и пошёл к старому маяку.\n\nОгонёк показал безопасную дорогу домой. Кот вернулся к друзьям и рассказал им о своей прогулке.",
+  "tags": [
+    "Felinema",
+    "ru"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "ru-landscape 1"
+    },
+    {
+      "start": 5.083,
+      "title": "ru-landscape 2"
+    }
+  ],
+  "contains_synthetic_media": true,
+  "format": "long",
+  "published": false
+}

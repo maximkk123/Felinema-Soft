@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="3.28082">
+<testsuite name="gemini-project-policy-v7.spec.ts" timestamp="2026-10-15T19:41:03.814Z" hostname="" tests="1" failures="0" skipped="0" time="2.332" errors="0">
+<testcase name="an explicit Gemini project policy persists without requests or paid consent" classname="gemini-project-policy-v7.spec.ts" time="2.332">
+</testcase>
+</testsuite>
+</testsuites>

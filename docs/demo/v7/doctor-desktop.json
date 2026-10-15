@@ -1,0 +1,103 @@
+{
+  "mode": "desktop",
+  "ready": true,
+  "checks": [
+    {
+      "name": "python",
+      "ready": true,
+      "required": true,
+      "detail": "3.12.14"
+    },
+    {
+      "name": "fastapi",
+      "ready": true,
+      "required": true,
+      "detail": "0.143.0"
+    },
+    {
+      "name": "Pillow",
+      "ready": true,
+      "required": true,
+      "detail": "12.3.0"
+    },
+    {
+      "name": "numpy",
+      "ready": true,
+      "required": true,
+      "detail": "2.5.4"
+    },
+    {
+      "name": "scipy",
+      "ready": true,
+      "required": true,
+      "detail": "1.18.1"
+    },
+    {
+      "name": "ffmpeg",
+      "ready": true,
+      "required": true,
+      "detail": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    {
+      "name": "ffprobe",
+      "ready": true,
+      "required": true,
+      "detail": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers"
+    },
+    {
+      "name": "subtitles",
+      "ready": true,
+      "required": true,
+      "detail": "FFmpeg -filters"
+    },
+    {
+      "name": "overlay",
+      "ready": true,
+      "required": true,
+      "detail": "FFmpeg -filters"
+    },
+    {
+      "name": "xfade",
+      "ready": true,
+      "required": true,
+      "detail": "FFmpeg -filters"
+    },
+    {
+      "name": "libx264",
+      "ready": true,
+      "required": true,
+      "detail": "FFmpeg -encoders"
+    },
+    {
+      "name": "aac",
+      "ready": true,
+      "required": true,
+      "detail": "FFmpeg -encoders"
+    },
+    {
+      "name": "frontend",
+      "ready": true,
+      "required": true,
+      "detail": "Сборка: cd frontend && npm ci && npm run build"
+    },
+    {
+      "name": "pywebview",
+      "ready": true,
+      "required": true,
+      "detail": "Нужен desktop extra; Linux также требует дисплей и Qt/WebEngine библиотеки"
+    },
+    {
+      "name": "PySide6",
+      "ready": true,
+      "required": true,
+      "detail": "Нужен desktop extra; Linux также требует дисплей и Qt/WebEngine библиотеки"
+    },
+    {
+      "name": "qtpy",
+      "ready": true,
+      "required": true,
+      "detail": "Нужен desktop extra; Linux также требует дисплей и Qt/WebEngine библиотеки"
+    }
+  ],
+  "scope": "Локальные зависимости выбранного режима; не проверяет внешние API, лицензии Adobe, качество модели или публикацию"
+}

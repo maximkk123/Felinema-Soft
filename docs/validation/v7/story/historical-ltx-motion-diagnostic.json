@@ -1,0 +1,299 @@
+{
+  "test_date": "2026-10-15",
+  "reports": [
+    {
+      "source": "docs/demo/0.8/story-ltx/clip-01-motion.mp4",
+      "sha256": "c5b3bbfa5531be5d274c8fbc7f960947b2abeeba3d19e4783313c505874654f7",
+      "historically_generated": true,
+      "fresh_local_motion_diagnostic": {
+        "status": "local_motion_observed",
+        "reason": "Независимое движение обнаружено после компенсации камеры.",
+        "method": "sparse_forward_backward_flow_affine_residual_v1",
+        "sampled_frames": 13,
+        "pairs": [
+          {
+            "tracked_points": 19,
+            "local_points": 2,
+            "local_fraction": 0.10526,
+            "residual_p90_px": 0.8835,
+            "median_global_motion_px": 0.2482
+          },
+          {
+            "tracked_points": 18,
+            "local_points": 1,
+            "local_fraction": 0.05556,
+            "residual_p90_px": 0.2518,
+            "median_global_motion_px": 0.0806
+          },
+          {
+            "tracked_points": 17,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2079,
+            "median_global_motion_px": 0.1298
+          },
+          {
+            "tracked_points": 20,
+            "local_points": 4,
+            "local_fraction": 0.2,
+            "residual_p90_px": 1.5678,
+            "median_global_motion_px": 0.1963
+          },
+          {
+            "tracked_points": 21,
+            "local_points": 3,
+            "local_fraction": 0.14286,
+            "residual_p90_px": 1.6304,
+            "median_global_motion_px": 0.1113
+          },
+          {
+            "tracked_points": 17,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.282,
+            "median_global_motion_px": 0.1054
+          },
+          {
+            "tracked_points": 16,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.0705,
+            "median_global_motion_px": 0.0365
+          },
+          {
+            "tracked_points": 17,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2081,
+            "median_global_motion_px": 0.2035
+          },
+          {
+            "tracked_points": 20,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.5084,
+            "median_global_motion_px": 0.1925
+          },
+          {
+            "tracked_points": 21,
+            "local_points": 4,
+            "local_fraction": 0.19048,
+            "residual_p90_px": 3.5945,
+            "median_global_motion_px": 0.2898
+          },
+          {
+            "tracked_points": 20,
+            "local_points": 3,
+            "local_fraction": 0.15,
+            "residual_p90_px": 6.8592,
+            "median_global_motion_px": 0.0416
+          },
+          {
+            "tracked_points": 17,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.0223,
+            "median_global_motion_px": 0.0171
+          }
+        ],
+        "qualifying_pairs": 4,
+        "visual_reviewed": false,
+        "semantic_motion_verified": false
+      }
+    },
+    {
+      "source": "docs/demo/0.8/story-ltx/clip-02-motion.mp4",
+      "sha256": "82995bdbdc5ec0e41417904e2fcd8e0dbe2065c2df2b6e5c5a03e292ef5b4785",
+      "historically_generated": true,
+      "fresh_local_motion_diagnostic": {
+        "status": "local_motion_observed",
+        "reason": "Независимое движение обнаружено после компенсации камеры.",
+        "method": "sparse_forward_backward_flow_affine_residual_v1",
+        "sampled_frames": 13,
+        "pairs": [
+          {
+            "tracked_points": 19,
+            "local_points": 7,
+            "local_fraction": 0.36842,
+            "residual_p90_px": 3.2435,
+            "median_global_motion_px": 1.1373
+          },
+          {
+            "tracked_points": 24,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.1914,
+            "median_global_motion_px": 0.2069
+          },
+          {
+            "tracked_points": 23,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.5063,
+            "median_global_motion_px": 0.233
+          },
+          {
+            "tracked_points": 9,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.4882,
+            "median_global_motion_px": 0.1083
+          },
+          {
+            "tracked_points": 14,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.3745,
+            "median_global_motion_px": 0.2718
+          },
+          {
+            "tracked_points": 8,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2357,
+            "median_global_motion_px": 0.1966
+          },
+          {
+            "tracked_points": 8,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.0753,
+            "median_global_motion_px": 0.1255
+          },
+          {
+            "tracked_points": 9,
+            "local_points": 1,
+            "local_fraction": 0.11111,
+            "residual_p90_px": 0.8408,
+            "median_global_motion_px": 0.2097
+          },
+          {
+            "tracked_points": 16,
+            "local_points": 6,
+            "local_fraction": 0.375,
+            "residual_p90_px": 1.8489,
+            "median_global_motion_px": 0.3073
+          },
+          {
+            "tracked_points": 19,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.1513,
+            "median_global_motion_px": 0.0976
+          },
+          {
+            "tracked_points": 18,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.1849,
+            "median_global_motion_px": 0.1031
+          }
+        ],
+        "qualifying_pairs": 2,
+        "visual_reviewed": false,
+        "semantic_motion_verified": false
+      }
+    },
+    {
+      "source": "docs/demo/0.8/story-ltx/clip-03-motion.mp4",
+      "sha256": "e861370467c110237e96ac9f9d222bf08112538348823125b922827224454875",
+      "historically_generated": true,
+      "fresh_local_motion_diagnostic": {
+        "status": "camera_or_static",
+        "reason": "Не подтверждено независимое движение предметов; требуется просмотр/новая генерация.",
+        "method": "sparse_forward_backward_flow_affine_residual_v1",
+        "sampled_frames": 13,
+        "pairs": [
+          {
+            "tracked_points": 40,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2388,
+            "median_global_motion_px": 0.0572
+          },
+          {
+            "tracked_points": 41,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.0592,
+            "median_global_motion_px": 0.0113
+          },
+          {
+            "tracked_points": 41,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2449,
+            "median_global_motion_px": 0.1185
+          },
+          {
+            "tracked_points": 42,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2715,
+            "median_global_motion_px": 0.0844
+          },
+          {
+            "tracked_points": 37,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.1249,
+            "median_global_motion_px": 0.0338
+          },
+          {
+            "tracked_points": 42,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2416,
+            "median_global_motion_px": 0.0762
+          },
+          {
+            "tracked_points": 42,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.4098,
+            "median_global_motion_px": 0.1547
+          },
+          {
+            "tracked_points": 47,
+            "local_points": 1,
+            "local_fraction": 0.02128,
+            "residual_p90_px": 0.2891,
+            "median_global_motion_px": 0.2171
+          },
+          {
+            "tracked_points": 46,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.194,
+            "median_global_motion_px": 0.1288
+          },
+          {
+            "tracked_points": 40,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.3216,
+            "median_global_motion_px": 0.1294
+          },
+          {
+            "tracked_points": 40,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2336,
+            "median_global_motion_px": 0.0358
+          },
+          {
+            "tracked_points": 37,
+            "local_points": 0,
+            "local_fraction": 0.0,
+            "residual_p90_px": 0.2078,
+            "median_global_motion_px": 0.0828
+          }
+        ],
+        "qualifying_pairs": 0,
+        "visual_reviewed": false,
+        "semantic_motion_verified": false
+      }
+    }
+  ],
+  "conclusion": "Clips 1/2 show local residual; clip 3 does not satisfy this auxiliary metric. No fresh inference or semantic quality verification. Historical early/later scene3 frames were viewed: blurred low-native-resolution source, minimal visible object movement."
+}

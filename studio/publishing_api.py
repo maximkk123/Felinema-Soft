@@ -14,6 +14,8 @@ import threading
 import uuid
 from typing import Literal
 
+import httpx
+
 from fastapi import APIRouter,Body,HTTPException,Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel,ConfigDict,Field,field_validator
@@ -36,6 +38,7 @@ class UploadRequest(BaseModel):
     title:str=Field(min_length=1,max_length=100)
     description:str=Field(default='',max_length=5000)
     tags:list[str]=Field(default_factory=list,max_length=20)
+    language:str=Field(default='ru',min_length=2,max_length=35)
     privacy:Literal['private','unlisted','public']='private'
     made_for_kids:bool=Field(default=False,strict=True)
     contains_synthetic_media:bool=Field(default=True,strict=True)
@@ -53,6 +56,12 @@ class UploadRequest(BaseModel):
     def tags_limit(cls,value):
         if tag_cost(value)>500: raise ValueError('YouTube tags exceed the 500-character accounting limit')
         return clean_tags(value,20)
+
+    @field_validator('language')
+    @classmethod
+    def language_tag(cls,value):
+        from .languages import normalize_locale
+        return normalize_locale(value)
 
 
 class PublishingService:
@@ -233,6 +242,32 @@ class PublishingService:
     def _update(self,ident,status,error=None,video_id=None):
         with self.db() as db: db.execute('UPDATE uploads SET status=?,error=?,video_id=COALESCE(?,video_id),updated=? WHERE id=?',(status,redact(str(error))[:2000] if error else None,video_id,timestamp(),ident))
 
+    def retry(self, ident, *, background=True):
+        """Continue only an already identified video under its original request."""
+        with self.db() as db:
+            row=db.execute('SELECT * FROM uploads WHERE id=?',(ident,)).fetchone()
+        if not row:raise ValueError('Upload was not found')
+        if row['status'] not in {'metadata_pending','privacy_pending','privacy_failed','thumbnail_pending','thumbnail_failed','failed','unknown','upload_uncertain'}:
+            return self.upload_record(ident)
+        journal=self.root/'uploads'/ident/'upload_state.json'
+        state=json.loads(journal.read_text(encoding='utf-8')) if journal.is_file() else {}
+        if not state.get('video_id'):
+            raise ValueError('No confirmed video ID is available; inspect YouTube Studio before recovery. A second upload will not be created.')
+        request=UploadRequest.model_validate_json(row['request'])
+        account=self.account(request.account_id)
+        if account['youtube_channel_id']!=state.get('youtube_channel_id'):
+            raise ValueError('The connected YouTube channel changed; restore the original account before checking this video')
+        _,path=self.output(request.job_id,request.output_index)
+        thumbnail=str(self.store.asset(request.thumbnail_asset_id)['path']) if request.thumbnail_asset_id else None
+        with self.db() as db:
+            changed=db.execute('UPDATE uploads SET status=?,updated=? WHERE id=? AND status=?',('queued',timestamp(),ident,row['status'])).rowcount
+        if not changed:return self.upload_record(ident)
+        if background:
+            thread=threading.Thread(target=self._run,args=(ident,request,account,path,thumbnail),daemon=True,name='youtube-recheck-'+ident[:8])
+            self._threads.append(thread);thread.start()
+        else:self._run(ident,request,account,path,thumbnail)
+        return self.upload_record(ident)
+
     def _run(self,ident,request,account,path,thumbnail):
         from autotube.publisher import API
         with self._lock:
@@ -241,20 +276,51 @@ class PublishingService:
                 self._update(ident,'running')
                 # Verify again immediately before the first byte may leave this machine.
                 measured=verify_video(path)
-                metadata={'title':request.title,'description':request.description,'tags':request.tags,'language':'ru'}
+                metadata={'title':request.title,'description':request.description,'tags':request.tags,'language':request.language}
                 journal=self.root/'uploads'/ident/'upload_state.json'
-                result=publisher.upload(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video=path,metadata=metadata,journal=journal,publishing_enabled=request.confirm,made_for_kids=request.made_for_kids,contains_synthetic_media=request.contains_synthetic_media)
+                previous=json.loads(journal.read_text(encoding='utf-8')) if journal.is_file() else {}
+                if previous.get('video_id'):
+                    from autotube.publisher import file_hash
+                    if (previous.get('sha256')!=file_hash(path) or previous.get('size')!=path.stat().st_size
+                        or previous.get('metadata')!=metadata or previous.get('channel')!=account['id']
+                        or previous.get('youtube_channel_id')!=account['youtube_channel_id']):
+                        raise PublicationBlocked('Frozen upload files, metadata or account changed; the existing video was not modified')
+                    headers={'Authorization':'Bearer '+publisher._token(account['id'],account['youtube_channel_id'])}
+                    observed=publisher._video_readback(previous['video_id'],account['youtube_channel_id'],headers)
+                    previous['metadata_readback']=publisher._verify_metadata(observed,metadata,'22')
+                    if request.privacy=='private' and observed.get('status',{}).get('privacyStatus')!='private':
+                        raise PublicationBlocked('The existing video visibility differs from the requested private state; inspect YouTube Studio')
+                    atomic_json(journal,previous);result=previous
+                else:
+                    result=publisher.upload(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video=path,metadata=metadata,journal=journal,publishing_enabled=request.confirm,made_for_kids=request.made_for_kids,contains_synthetic_media=request.contains_synthetic_media)
                 video_id=result['video_id']; self._update(ident,'uploaded_private',video_id=video_id)
                 if request.privacy!='private':
                     token=publisher._token(account['id'],account['youtube_channel_id'])
-                    # The upload has a confirmed video_id: privacy failure never repeats MP4 upload.
-                    response=publisher.client.put(API+'/videos',params={'part':'status'},headers={'Authorization':'Bearer '+token},json={'id':video_id,'status':{'privacyStatus':request.privacy,'selfDeclaredMadeForKids':request.made_for_kids,'containsSyntheticMedia':request.contains_synthetic_media}})
-                    if response.status_code!=200:
-                        self._update(ident,'privacy_failed',f'Video uploaded privately; setting privacy failed (HTTP {response.status_code})',video_id); return
+                    headers={'Authorization':'Bearer '+token}
+                    state=json.loads(journal.read_text(encoding='utf-8'))
+                    privacy=state.get('manual_privacy',{})
+                    if privacy.get('state') not in {'submitted','uncertain','verified'}:
+                        state['manual_privacy']={'requested':request.privacy,'state':'uncertain'};atomic_json(journal,state)
+                        try:
+                            response=publisher.client.put(API+'/videos',params={'part':'status'},headers=headers,json={'id':video_id,'status':{'privacyStatus':request.privacy,'selfDeclaredMadeForKids':request.made_for_kids,'containsSyntheticMedia':request.contains_synthetic_media}})
+                            state['manual_privacy']['state']='submitted' if response.status_code==200 else 'failed'
+                            atomic_json(journal,state)
+                            if response.status_code!=200:
+                                self._update(ident,'privacy_failed',f'Existing video privacy update failed (HTTP {response.status_code})',video_id); return
+                        except httpx.HTTPError:
+                            # A lost response does not authorize another mutation.
+                            pass
+                    try:
+                        observed=publisher._video_readback(video_id,account['youtube_channel_id'],headers)
+                        if observed.get('status',{}).get('privacyStatus')!=request.privacy:
+                            raise PublicationBlocked('YouTube has not confirmed the requested visibility for this video')
+                    except (PublicationBlocked,httpx.HTTPError,ValueError):
+                        self._update(ident,'privacy_pending','Visibility read-back is pending; retry checks the existing video without another upload or privacy request.',video_id);return
+                    state['manual_privacy']={'requested':request.privacy,'state':'verified','verified_at':timestamp()};atomic_json(journal,state)
                 if thumbnail:
                     result=publisher.upload_thumbnail(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video_id=video_id,thumbnail=Path(thumbnail),journal=journal,kind='short' if measured.get('height',0)>measured.get('width',0) and measured.get('duration',0)<=180 else 'long')
-                    if result.get('thumbnail_status')=='failed':
-                        self._update(ident,'thumbnail_failed','Video uploaded; thumbnail failed. The MP4 will not be uploaded again.',video_id); return
+                    if result.get('thumbnail_status') not in {'uploaded','skipped_short'}:
+                        self._update(ident,'thumbnail_failed' if result.get('thumbnail_status')=='failed' else 'thumbnail_pending','Video exists; thumbnail read-back is not confirmed. The MP4 will not be uploaded again.',video_id); return
                 self._update(ident,'published' if request.privacy=='public' else 'uploaded_'+request.privacy,video_id=video_id)
             except UploadUncertain as exc: self._update(ident,'upload_uncertain',str(exc))
             except Exception as exc: self._update(ident,'failed',str(exc))
@@ -303,5 +369,10 @@ def create_router(directory:Path,store):
     def upload(body:UploadRequest):
         try: return service.submit(body)
         except (ValueError,LookupError,RuntimeError) as exc: raise failure(exc) from None
+
+    @router.post('/api/youtube/uploads/{ident}/retry')
+    def retry_upload(ident:str):
+        try:return service.retry(ident)
+        except (ValueError,LookupError,RuntimeError) as exc:raise failure(exc) from None
 
     return router

@@ -1,0 +1,210 @@
+{
+  "status": "rendered_and_decoded",
+  "semantic_visual_review": false,
+  "scenes": [
+    {
+      "id": "scene-001",
+      "block_id": "light",
+      "text_version": "1edf31aa12c803a0e901fefdb8048a1719fbc3044c07f8e609c1e15d21e524e6",
+      "source_start": null,
+      "source_end": null,
+      "narration": "A light glows in the harbor.",
+      "heading": "The light",
+      "target_duration_seconds": null,
+      "visual_prompt": "A bright harbor light.",
+      "motion_prompt": "Slow atmospheric movement.",
+      "start": 0.0,
+      "end": 1.7699791666666667,
+      "duration": 1.7699791666666667,
+      "voice": {
+        "cache_key": "d7116f053d56f45a1f0029e9c5c2da04cb2d715b0770ae7731f444248c43d799",
+        "source": "assets/db4afcefa24c-voice.wav",
+        "sha256": "db4afcefa24cfd7a694522692fd22e2bd5b1b23e939714b5b3f53ad43ac48d37",
+        "measured_seconds": 1.7699791666666667,
+        "render_seconds": 1.7699791666666667,
+        "tempo_ratio": 1,
+        "padding_seconds": 0
+      },
+      "visual_references": [
+        {
+          "asset_id": "style",
+          "role": "style",
+          "label": "",
+          "version": 2,
+          "sha256": "2861f45702036cc9fca07349cdd829456364c46042effd16da653981861cae7f",
+          "block_ids": []
+        }
+      ],
+      "image": {
+        "path": "assets/6dcb9faee9e5-image.png",
+        "sha256": "6dcb9faee9e590067f5deb52676343f69f4296074d573555bc8d4f0664c737d0",
+        "type": "image",
+        "width": 256,
+        "height": 256,
+        "duration": 0,
+        "has_audio": false,
+        "format": "PNG",
+        "cache_key": "cf0a454cf3fa794b82ab069d686478bcdba7b9514f5b625441687c9d59e6fe67",
+        "source_provider": "openai",
+        "actual_provider": {
+          "path": "assets/6dcb9faee9e5-image.png",
+          "sha256": "6dcb9faee9e590067f5deb52676343f69f4296074d573555bc8d4f0664c737d0",
+          "width": 256,
+          "height": 256,
+          "provider": "openai",
+          "model": "gpt-image-2.5-sunburst-2026-09-08",
+          "quality": "high",
+          "reference_sha256": [
+            "2861f45702036cc9fca07349cdd829456364c46042effd16da653981861cae7f"
+          ],
+          "scene_id": "scene-001",
+          "operation_id": "a52cadfd27814cd0b7d2baca84ee96e6",
+          "request_id": "fixture-1",
+          "usage": null,
+          "accounted_estimate_usd": 0.1,
+          "billing_confirmed_usd": null,
+          "price_source": "https://developers.openai.com/api/docs/pricing",
+          "price_verified_at": "2026-10-15T19:05:46.479550+00:00",
+          "schema_commit": "e71d781ac5e7b3f365ac130bf338baaf13ae720d",
+          "identity_guaranteed": false
+        },
+        "source_quality": "original_cached_image"
+      },
+      "requested_motion_mode": "camera",
+      "motion_validation_status": "explicit_camera",
+      "clips": [],
+      "camera": {
+        "preset": "zoom_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.12,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "reason": "explicit camera path",
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "api_cost_usd": 0,
+        "object_animation": false,
+        "timeline": "whole_output_scene"
+      },
+      "render_start": 0.0,
+      "render_end": 1.7916666666666667,
+      "image_cache_key": "cf0a454cf3fa794b82ab069d686478bcdba7b9514f5b625441687c9d59e6fe67",
+      "rendered_segment": "assets/17cce0f47874-scene-001.mp4",
+      "subtitle_file": "scene-001.ass",
+      "status": "rendered"
+    },
+    {
+      "id": "scene-002",
+      "block_id": "gate",
+      "text_version": "2016ee4ebb1197dae837e713c9af46b7f030afea9f3034d7da71b1b5175230a5",
+      "source_start": null,
+      "source_end": null,
+      "narration": "Then a gate opens near the water.",
+      "heading": "The gate",
+      "target_duration_seconds": null,
+      "visual_prompt": "An open harbor gate.",
+      "motion_prompt": "Gentle environmental movement.",
+      "start": 1.7699791666666667,
+      "end": 3.9973333333333336,
+      "duration": 2.2273541666666667,
+      "voice": {
+        "cache_key": "5c4460c4a615bed0f53181b0b59919beafafffe10c8f3e19536a506468e74329",
+        "source": "assets/32d3b199bbd4-voice.wav",
+        "sha256": "32d3b199bbd4f9286f5dad2e52da1523a6a9edba4a7c24aa274d89e825bf36e5",
+        "measured_seconds": 2.2273541666666667,
+        "render_seconds": 2.2273541666666667,
+        "tempo_ratio": 1,
+        "padding_seconds": 0
+      },
+      "visual_references": [
+        {
+          "asset_id": "style",
+          "role": "style",
+          "label": "",
+          "version": 2,
+          "sha256": "2861f45702036cc9fca07349cdd829456364c46042effd16da653981861cae7f",
+          "block_ids": []
+        }
+      ],
+      "image": {
+        "path": "assets/d9913242a554-image.png",
+        "sha256": "d9913242a554f82ea6b2195cb2e6a7a94b4f66b8f241e2bccadac33d06e650e0",
+        "type": "image",
+        "width": 256,
+        "height": 256,
+        "duration": 0,
+        "has_audio": false,
+        "format": "PNG",
+        "cache_key": "c0d0109791d7431facc15eaa29a17e331297c0a213ce4311bb1eb35744de918c",
+        "source_provider": "openai",
+        "actual_provider": {
+          "path": "assets/d9913242a554-image.png",
+          "sha256": "d9913242a554f82ea6b2195cb2e6a7a94b4f66b8f241e2bccadac33d06e650e0",
+          "width": 256,
+          "height": 256,
+          "provider": "openai",
+          "model": "gpt-image-2.5-sunburst-2026-09-08",
+          "quality": "high",
+          "reference_sha256": [
+            "2861f45702036cc9fca07349cdd829456364c46042effd16da653981861cae7f"
+          ],
+          "scene_id": "scene-002",
+          "operation_id": "d1c6761805ae4fc39a0594c310689a2d",
+          "request_id": "fixture-2",
+          "usage": null,
+          "accounted_estimate_usd": 0.1,
+          "billing_confirmed_usd": null,
+          "price_source": "https://developers.openai.com/api/docs/pricing",
+          "price_verified_at": "2026-10-15T19:05:46.479550+00:00",
+          "schema_commit": "e71d781ac5e7b3f365ac130bf338baaf13ae720d",
+          "identity_guaranteed": false
+        },
+        "source_quality": "original_cached_image"
+      },
+      "requested_motion_mode": "camera",
+      "motion_validation_status": "explicit_camera",
+      "clips": [],
+      "camera": {
+        "preset": "zoom_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.12,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "reason": "explicit camera path",
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "api_cost_usd": 0,
+        "object_animation": false,
+        "timeline": "whole_output_scene"
+      },
+      "render_start": 1.7916666666666667,
+      "render_end": 4.0,
+      "image_cache_key": "c0d0109791d7431facc15eaa29a17e331297c0a213ce4311bb1eb35744de918c",
+      "rendered_segment": "assets/1bd5316dae80-scene-002.mp4",
+      "subtitle_file": "scene-002.ass",
+      "status": "rendered"
+    }
+  ],
+  "output": {
+    "width": 854,
+    "height": 480,
+    "fps": 24,
+    "codec": "h264",
+    "fit": "pad"
+  },
+  "duration": 4.0
+}

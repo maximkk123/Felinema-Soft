@@ -1,0 +1,1674 @@
+{
+  "scope": "Actual original English narration and full long timeline; explicit local procedural media, not neural I2V/artistic acceptance",
+  "source": "/workspace/Felinema-Soft/docs/validation/v7/story/longform-source.txt",
+  "source_sha256": "ced36d340d41f66047fb647c0a7932ce36dedf248fb216320b6de2c6b647ed3c",
+  "original_story_words": 3964,
+  "blocks": [
+    {
+      "block_id": "harbor-01",
+      "heading": "01 — A mark above the door",
+      "words": 178,
+      "text_sha256": "ccc85e288834d63b496b49a27735f4a59bc25ec44d5a589acbdf06c6e91285d1",
+      "end_anchor": "on the last bus, she took him to the doorway before offering him supper.",
+      "start": 0.0,
+      "end": 68.193375,
+      "measured_voice_seconds": 68.193375,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 68.208333,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 538171,
+        "video_start_time": 0.0,
+        "video_duration": 68.208333,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "ebb0e62beb61dedab2f361c81fb016f6267de86ce7e89e08eff511d6a2bbe1f1",
+      "source_motion_sha256": "d501363c449e35b8e6e1b5aedc43ce0ca14dfe4b554a80278de52de6e2d862ce",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 0.2,
+          "pcm_correlation_with_full_reference": 0.9927073629543995,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-01-beginning.wav",
+          "audio_sha256": "eff085f112ee4b8eeb73115eea96897fba16773b13e8b0094d2cb77dd711c20b",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-01-beginning.jpg",
+          "frame_sha256": "9530fffec41cc22145062375e49ff81f08122731556c204010f15b1d355077e3"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 33.0966875,
+          "pcm_correlation_with_full_reference": 0.9886531329508214,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-01-middle.wav",
+          "audio_sha256": "7426a90c414c4e07549047354c696f39193331e91d8b680827498af48e560e7b",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-01-middle.jpg",
+          "frame_sha256": "40f182d3785230094fad9867b88d4383970cfa27b57c02599ef8a4822d88beea"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 65.993375,
+          "pcm_correlation_with_full_reference": 0.9865378759393506,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-01-end.wav",
+          "audio_sha256": "9773602afed7431cb66aadcf7a0cfc2723d0a5f3007661de1c7be47e7f3f01ae",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-01-end.jpg",
+          "frame_sha256": "ba3e23f73cd78af1565d7e0566fcc3db6bcbcb3bb951ead71b874e3642c98b67"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-02",
+      "heading": "02 — The box under the stairs",
+      "words": 190,
+      "text_sha256": "0add9e9783d3bb084738e4bb8c2b28e0f7909bbed3573ba35155c5e6eac66340",
+      "end_anchor": "moved his suitcase away from the front door and sat down beside the box.",
+      "start": 68.193375,
+      "end": 144.49610416666667,
+      "measured_voice_seconds": 76.30272916666667,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 76.291667,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 614521,
+        "video_start_time": 0.0,
+        "video_duration": 76.291667,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "18527e381ebc91d46a4fbc16e5bee539eb023e654b5aa38591b2e244d440e005",
+      "source_motion_sha256": "e312fa0bc661a8c19fc732639157b19762f53cb3532aa132c0294f0bbedada04",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 68.393375,
+          "pcm_correlation_with_full_reference": 0.9937199030611628,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-02-beginning.wav",
+          "audio_sha256": "94b5256724585ff4e3002ed9803c7dc6244415f72057459db931f30b9f445345",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-02-beginning.jpg",
+          "frame_sha256": "f2efb7b77a7db350a60b0b4dbacf57dd0e5637814e872ea12d7e153792dc133d"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 105.34473958333334,
+          "pcm_correlation_with_full_reference": 0.9850785914212905,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-02-middle.wav",
+          "audio_sha256": "56a27963f53b51b88c9533fe05795dc44862be26c662c55f3010e179e7335b63",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-02-middle.jpg",
+          "frame_sha256": "2fd4810504996d7f5f5a110e07ef2940a3fc64e075773e1684e3cb7b96ae914c"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 142.29610416666668,
+          "pcm_correlation_with_full_reference": 0.9949924179549354,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-02-end.wav",
+          "audio_sha256": "93a28b33e69982096bf2c4d5719c9c7e60bbd963ce28b3660b418981fd7d1185",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-02-end.jpg",
+          "frame_sha256": "a65003234187e34fe7f5422fb307458950efd8ac9cb2ec5ba3f6344769d3e54b"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-03",
+      "heading": "03 — What the numbers meant",
+      "words": 192,
+      "text_sha256": "6362c7fa0e6f8d13df12caec7c92df345db383f8044b60361103ea5cf732664b",
+      "end_anchor": "circled the words and decided that the following day would begin with a walk.",
+      "start": 144.49610416666667,
+      "end": 225.88327083333334,
+      "measured_voice_seconds": 81.38716666666667,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 81.375,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 853139,
+        "video_start_time": 0.0,
+        "video_duration": 81.375,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "f1bfd1d320b2ebc8c396afc6bf0488acadd8f13bb33ac3133ec4ab1e188d8aa0",
+      "source_motion_sha256": "3cdea300f1f7f9434eca11e90c519f00c6c925ca3eee093bed01ca704190646d",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 144.69610416666666,
+          "pcm_correlation_with_full_reference": 0.9904018235183416,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-03-beginning.wav",
+          "audio_sha256": "e7ac0ce4580c9e6d28f17907d637010b2b0bcc9b04402e51df465f87c715abf9",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-03-beginning.jpg",
+          "frame_sha256": "efb050206011817c2838de80abdcc1d465a3e6d168a7bb32cfa2410cec969b3d"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 184.1896875,
+          "pcm_correlation_with_full_reference": 0.995851792389521,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-03-middle.wav",
+          "audio_sha256": "af18517adf0f873ae71b0fa699ed82a6d7961847aa89b64ed66fb23ec5549f68",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-03-middle.jpg",
+          "frame_sha256": "0f20bb7304ea2983026d7c29e1967dc81ebfb81ecc06b402bd4396948a851115"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 223.68327083333335,
+          "pcm_correlation_with_full_reference": 0.9955922760886498,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-03-end.wav",
+          "audio_sha256": "ce684f39f4fcf19b015beee20cea719025139f578bb966dc80dcb042650598f4",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-03-end.jpg",
+          "frame_sha256": "0ea67d7fd9479659e38f5876e3068983360a94fc0605ec9219ec1aa9aaa0bb93"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-04",
+      "heading": "04 — Along the forgotten channel",
+      "words": 196,
+      "text_sha256": "78c4f15e7ea5d9efc385502eca208ab9569bbf42407cca455b794e967ddd755a",
+      "end_anchor": "river. Ask Leena, he said. She has been keeping that gate open for years.",
+      "start": 225.88327083333334,
+      "end": 303.22647916666665,
+      "measured_voice_seconds": 77.34320833333334,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 77.333333,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 617404,
+        "video_start_time": 0.0,
+        "video_duration": 77.333333,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "422aa308d0c981a44adb40fe25d0308b4cb7ccfba5e33fdeee95f06c3bc08353",
+      "source_motion_sha256": "4de7112b3ac4dcccc4dd85a3c658fed8ae4513fcb75f600c3d83dbb89d21026c",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 226.08327083333333,
+          "pcm_correlation_with_full_reference": 0.9955550703375518,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-04-beginning.wav",
+          "audio_sha256": "4a9e34955eaaffccd4ab8abab2645911fd34724ce2b092cb6031618b17c5f8e6",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-04-beginning.jpg",
+          "frame_sha256": "4de4b5f6dc2e3db1327314fef6dc4b9e814dfb2b449cde4941ddacabdf4c9e06"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 263.554875,
+          "pcm_correlation_with_full_reference": 0.9873502077148082,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-04-middle.wav",
+          "audio_sha256": "dbc474e68a48eae713f477e1a081cdc5f6e516f0eafb8b7c417e301816f222a0",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-04-middle.jpg",
+          "frame_sha256": "5a9f189ed24b59d70a54648a70e8c0a3507f3464a817abdaf268688ab98fb1be"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 301.02647916666666,
+          "pcm_correlation_with_full_reference": 0.9863699619822439,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-04-end.wav",
+          "audio_sha256": "fa1dfb583baa9322661a35d5f2c15f8a063f331e633dbce5dd80c85ea97ea240",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-04-end.jpg",
+          "frame_sha256": "d4761d7b79337fa4b4896406da0940e118d26b5187d0f8d6aa9a1aa05fb36a56"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-05",
+      "heading": "05 — Leena's small garden",
+      "words": 198,
+      "text_sha256": "140cd72c9901f921d145531c7209b4fdffe44cf9e212200deb462414c55b7d3c",
+      "end_anchor": "after a promise meant leaving a path open for someone who would arrive later.",
+      "start": 303.22647916666665,
+      "end": 380.67172916666664,
+      "measured_voice_seconds": 77.44525,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 77.458333,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 662442,
+        "video_start_time": 0.0,
+        "video_duration": 77.458333,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "8d8f9346e4f8a037d321886c39a0185f27e41033f87cc3662699f7fa6e64fe22",
+      "source_motion_sha256": "0282de60d0d039dd7d84f8a80ca62bd119be6601acfc9459dd570562c96d91a2",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 303.42647916666664,
+          "pcm_correlation_with_full_reference": 0.9887175810788547,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-05-beginning.wav",
+          "audio_sha256": "f8f07850539acfdc930b0bb4d4b5c28cc129f4871d073d5e57f8485182d8bfd4",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-05-beginning.jpg",
+          "frame_sha256": "d3e42a42ddef1fb77e447a736f79e2274ae55ed5eef75fa868afe3b1536055c3"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 340.94910416666664,
+          "pcm_correlation_with_full_reference": 0.9785703681960946,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-05-middle.wav",
+          "audio_sha256": "48a59fe0af28e178bc7837b71a711907efa664d1b55021fd8369712c9d11286b",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-05-middle.jpg",
+          "frame_sha256": "8027a3bafd0eafe48b38f6a094589ac572e463339258a7d49f311b4b30a951e5"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 378.47172916666665,
+          "pcm_correlation_with_full_reference": 0.9803820187425147,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-05-end.wav",
+          "audio_sha256": "61d5405d656e3d8b465577e24584dcfece6cbb4f09d8172712f3d68954432a93",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-05-end.jpg",
+          "frame_sha256": "20dde0d9136b2f31779b84631e80a34c117aca5d142297de03505e72bc1ec76a"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-06",
+      "heading": "06 — The first comparison",
+      "words": 205,
+      "text_sha256": "90878a988c9a38239635eff97b1d03dd5a580814d1c9e17b89460393399069df",
+      "end_anchor": "rose earlier than the open landing. The old notebooks had described the same behavior.",
+      "start": 380.67172916666664,
+      "end": 461.69724999999994,
+      "measured_voice_seconds": 81.02552083333333,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 81.041667,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 625692,
+        "video_start_time": 0.0,
+        "video_duration": 81.041667,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "7969b452432e41b35dcb32a3b726044be577e8a2e81ecb9f891c2a00e26dc240",
+      "source_motion_sha256": "fa8c18f60124726df9cd75eb0d66215931c81c5b06b1f287a9074b25d6e70e3a",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 380.8717291666666,
+          "pcm_correlation_with_full_reference": 0.9913977886286842,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-06-beginning.wav",
+          "audio_sha256": "d9b35fe1c00e8c9c5e5f9e5bc38f3d9608971870f78af7f33d98d446f867a5fc",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-06-beginning.jpg",
+          "frame_sha256": "ea466e2e7806f4b708c2171f10de100bcadb8ea14d5b9007fd8fc2c98595bcaf"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 420.1844895833333,
+          "pcm_correlation_with_full_reference": 0.99769570852439,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-06-middle.wav",
+          "audio_sha256": "18b992ee4fccc4ae2f85595c20fb6f0c6cc6b81e6e84bd1886ae1b2f547eecc1",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-06-middle.jpg",
+          "frame_sha256": "d184a179f0f3162eb3ee8e66e35864d07949bbb42e316a20a4e8d257ee91fae7"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 459.49724999999995,
+          "pcm_correlation_with_full_reference": 0.9897520010052713,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-06-end.wav",
+          "audio_sha256": "fef97d58a65165a314f50d300b7a5759b3223df4416f90a03cba792b71749edc",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-06-end.jpg",
+          "frame_sha256": "71b8298efe38a9dbc3ab19e579001deeca54ce0a7cdb1fe7215523b3c6b419a1"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-07",
+      "heading": "07 — A notice that worried everyone",
+      "words": 204,
+      "text_sha256": "90cb2c4146284750942f7901b5853e1668590c5d8838bf5857648a1295c0bdc6",
+      "end_anchor": "vulnerable buildings, and rehearse how to contact each other if the roads became unsafe.",
+      "start": 461.69724999999994,
+      "end": 544.5781458333332,
+      "measured_voice_seconds": 82.88089583333333,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 82.875,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 680164,
+        "video_start_time": 0.0,
+        "video_duration": 82.875,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "f2a0b8eea3fa9f53fa2b2c27a6951b75813a4e056549b5241d9f23a06217f1b6",
+      "source_motion_sha256": "3321e8b385ce5cbf9e3633ab62507557157b0f267807ed90921e5ec438407c1b",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 461.89724999999993,
+          "pcm_correlation_with_full_reference": 0.9861042189475772,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-07-beginning.wav",
+          "audio_sha256": "328e6cd6b9c40d83e29c60db826cf869b79e394ca2d0ac4698458bc78bf096ba",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-07-beginning.jpg",
+          "frame_sha256": "f2da381def5059a28a594e22c64f3281ef4ef8a2b4b95eaa310571ee715c3457"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 502.1376979166666,
+          "pcm_correlation_with_full_reference": 0.9910927362189039,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-07-middle.wav",
+          "audio_sha256": "aec6d34860d5b21b3cf0603ece87f6066ec4080e518f032782126151d56870a4",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-07-middle.jpg",
+          "frame_sha256": "3b38701c83d664fdf79f1a5d89dbb9769e62e8e093ec35c4fc83d958d4e6f74a"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 542.3781458333332,
+          "pcm_correlation_with_full_reference": 0.98745966658955,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-07-end.wav",
+          "audio_sha256": "e86a274f61e2e61b2a350fbcc0d7f4effafedba20b18e8029aca1cb9a995a3f3",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-07-end.jpg",
+          "frame_sha256": "5760ccdd74e7f5e672b8766674c1b7cd646737699323cf0911228bd64301c1c6"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-08",
+      "heading": "08 — The school rehearsal",
+      "words": 196,
+      "text_sha256": "6ec14a806b01d812843054f2cc6428db33097e5677f6cce8602a8c276673217b",
+      "end_anchor": "house, but the date of his return journey had quietly disappeared from their conversations.",
+      "start": 544.5781458333332,
+      "end": 625.95175,
+      "measured_voice_seconds": 81.37360416666667,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 81.375,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 844613,
+        "video_start_time": 0.0,
+        "video_duration": 81.375,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "3df339d9b8aeebed84b8ad2936690f6da448d4f26dd166940fe29c582a35c097",
+      "source_motion_sha256": "f5e2de213ee820c473483b4775a8fa1f3ac849a5c10187022385398fabc985dc",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 544.7781458333333,
+          "pcm_correlation_with_full_reference": 0.9942378870871337,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-08-beginning.wav",
+          "audio_sha256": "4ac584ea01ee76af39fefa025dac4d57548229b121f2ec45316a78e39c669989",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-08-beginning.jpg",
+          "frame_sha256": "b1ab6a535401bada40be1f33151be4b9dd63cc2db39e07705b4d5da0249f2dc6"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 584.2649479166666,
+          "pcm_correlation_with_full_reference": 0.9938721440500845,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-08-middle.wav",
+          "audio_sha256": "1d3045deb053e94d75a0ce1ee9b813695f3a0ff21fe06bc29190c740b200fb35",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-08-middle.jpg",
+          "frame_sha256": "45b104e7724265eebbe9cdd5ce836fcf8233909da30a802e1c9b9ff70163edd7"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 623.7517499999999,
+          "pcm_correlation_with_full_reference": 0.9975475128394256,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-08-end.wav",
+          "audio_sha256": "ffbc7e6ab116be2d8c5b1b6aa11e5db9c1c516f0802adf694cffdcb72a61e94a",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-08-end.jpg",
+          "frame_sha256": "24cb99dcab3dc9dfce019ae6187c75fda9d77cc596b405348be021326bd2034c"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-09",
+      "heading": "09 — The storm on the map",
+      "words": 199,
+      "text_sha256": "1f3abdbe4fe7def82b59b1074adbc677d5b47162041d9b9f6bedc9cba6a01987",
+      "end_anchor": "help anyone. She took only the latest record and a copy of the map.",
+      "start": 625.95175,
+      "end": 706.5886875,
+      "measured_voice_seconds": 80.6369375,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 80.625,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 657343,
+        "video_start_time": 0.0,
+        "video_duration": 80.625,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "2ddf03b1a588a1a4fa390a63eea4031a9e631b43b41a75e066067dc3074a51b1",
+      "source_motion_sha256": "34be2ad77eca016e8313c7e680833a44f101917d4815b06bca8ae2523aed2799",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 626.15175,
+          "pcm_correlation_with_full_reference": 0.9838509627047037,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-09-beginning.wav",
+          "audio_sha256": "2619a4b68a1338e8d987ec0847891d86135f1aa2412b0097c147df8b0a5cefcd",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-09-beginning.jpg",
+          "frame_sha256": "feb63c7d2a51eb84e96d36afb41c29117e07fe527b17a0da4a372730378f7ca8"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 665.2702187499999,
+          "pcm_correlation_with_full_reference": 0.9831159687438747,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-09-middle.wav",
+          "audio_sha256": "443182ccf4ec632688fc2765d5b3088056c7c6c52f14909d25a74a6ee0039d2e",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-09-middle.jpg",
+          "frame_sha256": "4c753d23ac88e2727d7b741b78ddd066571762da5005675d4057516ed7b10956"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 704.3886875,
+          "pcm_correlation_with_full_reference": 0.9935369484537012,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-09-end.wav",
+          "audio_sha256": "e056c8a512c671b30a3a6361cc6899704e93cf5d4249b5473d756f55a6214e85",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-09-end.jpg",
+          "frame_sha256": "986e7ab3031124031369ebf0b148b57bbdc7e1786b6d2e247e59686256d67752"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-10",
+      "heading": "10 — A wrong number",
+      "words": 201,
+      "text_sha256": "e3f9746a267206f9ff90e0b0c8fada512a0c3bfd72c5e88d015c224e6ff6d215",
+      "end_anchor": "story. They compared the bridge pole before deciding what the river was actually doing.",
+      "start": 706.5886875,
+      "end": 787.1232708333333,
+      "measured_voice_seconds": 80.53458333333333,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 80.541667,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 618068,
+        "video_start_time": 0.0,
+        "video_duration": 80.541667,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "73f29cbd09582c6e7d0ed512e479b3d3093bcc2d3a301b6fabb0b7e1e18a585b",
+      "source_motion_sha256": "deb188ae40e230fe18e82be0765666200d4518a79a4e64300efc380f30469cd3",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 706.7886875,
+          "pcm_correlation_with_full_reference": 0.9903947397655057,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-10-beginning.wav",
+          "audio_sha256": "fa1263c00947873b549015b07f8c258dc80a1ba2178bd6e74c6a2b628515b118",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-10-beginning.jpg",
+          "frame_sha256": "592e3f98f8d18a1910ee49d1e3fb736fbe735945ed7514526b56725326baca0c"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 745.8559791666667,
+          "pcm_correlation_with_full_reference": 0.9858318355447642,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-10-middle.wav",
+          "audio_sha256": "7d9afd14314d0d2c11c810909b33a27f2c47afc4aa2c42df168eaf842bbcff41",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-10-middle.jpg",
+          "frame_sha256": "53ecfbdb8d639ec28b09f36f3af6d5e1f46b5b6299e6a72a287e49795cc1751f"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 784.9232708333333,
+          "pcm_correlation_with_full_reference": 0.9993759779646211,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-10-end.wav",
+          "audio_sha256": "bdfb1a3c9e67a2e0ab23103fef0048f54a83311ba16892dd98ef9b12734c8504",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-10-end.jpg",
+          "frame_sha256": "7cbfe28fbbce2ce79fa525d8aa481bf626cd133e2ba8cea059940ec905cef61c"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-11",
+      "heading": "11 — Water in the warehouse yard",
+      "words": 198,
+      "text_sha256": "5b35a97475c47960aeed3df1825e81560e3cd15dffc70bf21a1239d437e57f8d",
+      "end_anchor": "obstruction. Good records saved explanations at a moment when everyone was short of time.",
+      "start": 787.1232708333333,
+      "end": 868.3713958333333,
+      "measured_voice_seconds": 81.248125,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 81.25,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 637629,
+        "video_start_time": 0.0,
+        "video_duration": 81.25,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "4c01b65e53010148c8e16bde84af5eced858a5d12099c5cb672c82403d8db0bf",
+      "source_motion_sha256": "02cf202ca38020afc2da41616175a03f1e786daf055e144446692fe03320113d",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 787.3232708333334,
+          "pcm_correlation_with_full_reference": 0.9939817213798137,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-11-beginning.wav",
+          "audio_sha256": "cdfb82eb7e93b15773202ed07f19655534fdf72d4caef7b7d348796cd782a37d",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-11-beginning.jpg",
+          "frame_sha256": "73b18834418711d77236d2ede8f62aa2ad74941d646bb3b275859d9edaec9fb7"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 826.7473333333332,
+          "pcm_correlation_with_full_reference": 0.988751568853114,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-11-middle.wav",
+          "audio_sha256": "fe1e89bb76b48a6843d833d7eb329542e26c9b5e0c11ffb4cdbe3a67bc340a5c",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-11-middle.jpg",
+          "frame_sha256": "95c57687630c832c24ecd6b9e6491cd6bb99c1eee9181aef886cb6b8dd2961ba"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 866.1713958333332,
+          "pcm_correlation_with_full_reference": 0.9837827094297326,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-11-end.wav",
+          "audio_sha256": "a048b0285a5b71bba9ff49279aaf32eb2eb93280d539ee4824b06ebcfb7692cf",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-11-end.jpg",
+          "frame_sha256": "ec4d9daf268240278fec3e3be89baa2bdac810a3905cc29667361601ff0d50a6"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-12",
+      "heading": "12 — The road with no lights",
+      "words": 199,
+      "text_sha256": "13bce5b34576446963abd57020439cd8ee57c871c4d855ff9f6283a4c9f5bf80",
+      "end_anchor": "hall without working phone chargers could not easily tell their families where they were.",
+      "start": 868.3713958333333,
+      "end": 952.1104166666667,
+      "measured_voice_seconds": 83.73902083333333,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 83.75,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 679917,
+        "video_start_time": 0.0,
+        "video_duration": 83.75,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "bbb41e0479724b33745ba8673193e4fe891e3cdcb0264a5ae7b6f0f19580e737",
+      "source_motion_sha256": "d0427de45d7c748eefb10ff0700638d74c40d2eccac51569472728c156972a21",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 868.5713958333333,
+          "pcm_correlation_with_full_reference": 0.9879617813617696,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-12-beginning.wav",
+          "audio_sha256": "950e44d9094b44f3f7de3bc2d91ecc0c54935968b66d32606b6d43c893ec76ef",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-12-beginning.jpg",
+          "frame_sha256": "6988aa0bad50ba71881afe9eaf48e10655c8d261c0536a57b2f75f55841f2c99"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 909.24090625,
+          "pcm_correlation_with_full_reference": 0.9908251184564815,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-12-middle.wav",
+          "audio_sha256": "2cf97f776a01722ea08b616a43f4266ea6f032c2384c74b74301d44ec403c703",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-12-middle.jpg",
+          "frame_sha256": "77e9a61849c199ed5da203ad7a82316f538481f44f60d4e7e6b5f49efc17c0e4"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 949.9104166666666,
+          "pcm_correlation_with_full_reference": 0.992704927710909,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-12-end.wav",
+          "audio_sha256": "76eb914355f3172b94001417a834c92f8ff588af2990c57377456898c80b5033",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-12-end.jpg",
+          "frame_sha256": "49b927e4a19b5ff3e08a9dd2412524fb810f12bcd3488010530361172598e20c"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-13",
+      "heading": "13 — The workshop behind the bend",
+      "words": 204,
+      "text_sha256": "6add737ee52e678c7bff6d473fb3505e71c5d423de3c3d85067a2c3fa98a04c1",
+      "end_anchor": "not become more valuable when somebody was made to feel foolish for supplying it.",
+      "start": 952.1104166666667,
+      "end": 1028.4698541666667,
+      "measured_voice_seconds": 76.3594375,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 76.333333,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 742872,
+        "video_start_time": 0.0,
+        "video_duration": 76.333333,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "bfa8492e1b181a99081e8ee050e9c5494aab0be9ac371c61d638eff958e47fc7",
+      "source_motion_sha256": "a296c0d778fef1d741fc10a0cbf09837af4f60601a7847f089ce237fbd5e4a95",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 952.3104166666667,
+          "pcm_correlation_with_full_reference": 0.996474528278322,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-13-beginning.wav",
+          "audio_sha256": "39ff16611c1ecd1df0a21beb9ab0533b26b7aa53a570cde8c8aa9810f86f7657",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-13-beginning.jpg",
+          "frame_sha256": "5168df341ecfe70fe9087ac267b2c4e3c32da720233bf5e07238a63ceb29f811"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 989.2901354166667,
+          "pcm_correlation_with_full_reference": 0.9969823418880145,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-13-middle.wav",
+          "audio_sha256": "f6931c9e5573fb1d9e644d1c52a3658e6514e17ebad89a4b800c7679d7d77840",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-13-middle.jpg",
+          "frame_sha256": "0131e668d25b18563e5daf874d7e88978690f2ef9dac06bb8d4f236bdc930fba"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 1026.2698541666666,
+          "pcm_correlation_with_full_reference": 0.9947482135691487,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-13-end.wav",
+          "audio_sha256": "a6a1964c92aed92888d0b6282b1101fd67719670de50a4c064dba6f5ec5c702e",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-13-end.jpg",
+          "frame_sha256": "fd2f8610af40b8c4106338310c02d939a312f4a0e9ced3590c8fdc2e7afea82a"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-14",
+      "heading": "14 — The longest hour",
+      "words": 201,
+      "text_sha256": "a29049e94fb185bb2fefadd9e60c5253c4553f809163d8d46c0905c2a7cb517e",
+      "end_anchor": "The sound of its lid lifting felt surprisingly like the end of a song.",
+      "start": 1028.4698541666667,
+      "end": 1109.3363541666668,
+      "measured_voice_seconds": 80.8665,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 80.875,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 793343,
+        "video_start_time": 0.0,
+        "video_duration": 80.875,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "a3f75923c5903f09c75671b4dba97cbc65d3f1207e2243e16c4ff5cfed15ad17",
+      "source_motion_sha256": "cb3d6e55435b8b9c41d1619af3e8aa6fd232f476a73a7386cc604abda6dd38bb",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 1028.6698541666667,
+          "pcm_correlation_with_full_reference": 0.9882889875336618,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-14-beginning.wav",
+          "audio_sha256": "b9fc7db98c9b4c36eae420905ad93bdd4e7676865e64af4ee16e477c5d105bcb",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-14-beginning.jpg",
+          "frame_sha256": "07e215d7df092c772f89e5d682bd298f1db8f8e30324cca84c25cd26da32ddeb"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 1067.9031041666667,
+          "pcm_correlation_with_full_reference": 0.9917394865700025,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-14-middle.wav",
+          "audio_sha256": "3a3df7b49209a6dad2532b713f608e00166af8a4806a7aa519ef4b144d82ed0f",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-14-middle.jpg",
+          "frame_sha256": "d1b6ecb43fbb009236db3192fef28ae9ea151174891314c010bf6dc3c81568c1"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 1107.1363541666667,
+          "pcm_correlation_with_full_reference": 0.989640890176177,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-14-end.wav",
+          "audio_sha256": "4a84b13c17a22dbe61143907325b9fd768db890b420e89d0f4dc0b9ed9ee1828",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-14-end.jpg",
+          "frame_sha256": "b67d03ec24044e90d3cf0cfc4298727d80b3f0204f56efc175d7a1557fcffcca"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-15",
+      "heading": "15 — What the water left",
+      "words": 193,
+      "text_sha256": "fcabe55c55f41ad366b598edb9d2b057dad87611bdd7e4307ccc2cb0682e5b5e",
+      "end_anchor": "returning to work. For a little while, an ordinary morning was more than enough.",
+      "start": 1109.3363541666668,
+      "end": 1183.7187083333333,
+      "measured_voice_seconds": 74.38235416666667,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 74.375,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 787497,
+        "video_start_time": 0.0,
+        "video_duration": 74.375,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "3be0dd40a5622b619b9cd5339bb565936f5aaa51aca576bdbc64343e473b2460",
+      "source_motion_sha256": "bfc1036b88e7f2a64fe269dc621ff50aca1c41cd194f56b1e010622c7a5e3f44",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 1109.5363541666668,
+          "pcm_correlation_with_full_reference": 0.9915762134343821,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-15-beginning.wav",
+          "audio_sha256": "92b49bbe466bee2eecbd6a04e0de1a10e3aae9e359f087b5f49fb4ea07f5696a",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-15-beginning.jpg",
+          "frame_sha256": "1b8c9259e21ea2dce76b41dddf261e9ffdb3ad8855200c63a49a9233f438a82d"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 1145.52753125,
+          "pcm_correlation_with_full_reference": 0.9906244627101586,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-15-middle.wav",
+          "audio_sha256": "be6c8993d127ac1c8298acaf5eef4a31fc3201b3a25e50bc638f67634aa428e6",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-15-middle.jpg",
+          "frame_sha256": "9c76ef35515fa19b409ab45ba802579c500c45ea6304ccb56f234540379d1c37"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 1181.5187083333333,
+          "pcm_correlation_with_full_reference": 0.9854698871072601,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-15-end.wav",
+          "audio_sha256": "2cd4acf03d3cdbf0a19e5eeafe58489325d78fc159155f3ea2d46dad0e62bc63",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-15-end.jpg",
+          "frame_sha256": "9844757dadd286acb18840311cbea10bbd31ae3b4c4b7009d9b5ab3a59222eee"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-16",
+      "heading": "16 — The meeting afterward",
+      "words": 206,
+      "text_sha256": "2422f25e90df2986ad7318f9c8a7f4824fb311bd3cc1c8d11c35c6487a975fcd",
+      "end_anchor": "next person's work clearer, she said, rather than making it seem impossible to equal.",
+      "start": 1183.7187083333333,
+      "end": 1270.6965416666667,
+      "measured_voice_seconds": 86.97783333333334,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 87.0,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 711600,
+        "video_start_time": 0.0,
+        "video_duration": 87.0,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "1f5aa01be4fd7b52e261f131089f91bef2b53bbd04d2dad08744b8d4e10d1b4a",
+      "source_motion_sha256": "89cc7570558d1073b6c3a15ac78f1b4068283772a21a2f31fb5d78cb95fc67f5",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 1183.9187083333334,
+          "pcm_correlation_with_full_reference": 0.995550654990431,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-16-beginning.wav",
+          "audio_sha256": "29d240390aa80e8a265ce2c9412eed104f61ef327f2704de5b1391e46cb3e297",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-16-beginning.jpg",
+          "frame_sha256": "5e1b898a8dfd86aaec82bdda9baa4fede04896fd6a531294605273eb06caf973"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 1226.207625,
+          "pcm_correlation_with_full_reference": 0.9859817889785075,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-16-middle.wav",
+          "audio_sha256": "ccf221d7f4cff8f2548c2f404a7bd151c2b1b2bf7f3476f32a08d6eb5b24bbed",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-16-middle.jpg",
+          "frame_sha256": "a7afa90d2730e522be7a835e203e6e4b60f5e8346479eb5486afa19e07893f1c"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 1268.4965416666666,
+          "pcm_correlation_with_full_reference": 0.9987041773057516,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-16-end.wav",
+          "audio_sha256": "4678ec6eb8bd5ba585bcc68df12151613751040832af22a12c9cee1eac2abdcc",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-16-end.jpg",
+          "frame_sha256": "5622b44c68dedbb1e2e6ff4bc22273484ae8ac1d62d67a2505a2b5207dba2cb0"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-17",
+      "heading": "17 — A machine with a manual beside it",
+      "words": 206,
+      "text_sha256": "3ce43766df5ea0c6291a5b65a4ecd55088651b7a27ed405f58dc76926375cefc",
+      "end_anchor": "explained the difference, and recorded the correction instead of silently changing the older entry.",
+      "start": 1270.6965416666667,
+      "end": 1355.2923541666667,
+      "measured_voice_seconds": 84.5958125,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 84.583333,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 710131,
+        "video_start_time": 0.0,
+        "video_duration": 84.583333,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "12090e6ae1dfe1d6034c479a99d505d13fb682b9b5d0c8317de0b0ca03aae8b3",
+      "source_motion_sha256": "09cf4c217f3f77e5b4d8c9db5de7d9b79de8d236e3e3eac656738e5b9db00d17",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 1270.8965416666667,
+          "pcm_correlation_with_full_reference": 0.9940937082233628,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-17-beginning.wav",
+          "audio_sha256": "56868e483f8be8b70db478848be65c82a818c0e08fee0ef49efded484b75d280",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-17-beginning.jpg",
+          "frame_sha256": "d9a99a53b721753ae5502d1f038f24c6f2ef5ddf3827e0b16d6aae278cfa75ea"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 1311.9944479166666,
+          "pcm_correlation_with_full_reference": 0.9909377642451387,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-17-middle.wav",
+          "audio_sha256": "9449700fccb885d4eea155d724db2e5325a5760d31c7d2b7028812a28c7b22d6",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-17-middle.jpg",
+          "frame_sha256": "bf0491620c7d5a16bf17826475f1aee655272fef44c8637bda945e62f077a9b7"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 1353.0923541666666,
+          "pcm_correlation_with_full_reference": 0.9864386734800373,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-17-end.wav",
+          "audio_sha256": "5b1139d139e0bdfe5456abe1ce2b35748913171ea02a37bb5e81d1cd623df0d3",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-17-end.jpg",
+          "frame_sha256": "e7afecc650e8bdbe6e61983f0c1990b4247dc314f6ddce0f2b0384a2168420f6"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-18",
+      "heading": "18 — The choice about the house",
+      "words": 200,
+      "text_sha256": "51305ed4ae1483da1116adb9dead385dbe8505c9d6410a19ac4916b7e9b2d352",
+      "end_anchor": "cabinet, leaving room beside it for notebooks that neither of them had written yet.",
+      "start": 1355.2923541666667,
+      "end": 1429.4038333333333,
+      "measured_voice_seconds": 74.11147916666667,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 74.125,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 678363,
+        "video_start_time": 0.0,
+        "video_duration": 74.125,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "daf484c7f3d969144962c74d9e3721798e4489511da454c1bd989d3a01a5caf7",
+      "source_motion_sha256": "c955428df723aded8c7c9a8caa0bae8679154d8ed98915d9dc499788c3207e63",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 1355.4923541666667,
+          "pcm_correlation_with_full_reference": 0.99200730546592,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-18-beginning.wav",
+          "audio_sha256": "439238d5fd45b25f0ac2dcbc5e29b1327ff3d03257e4d482447e7a876937f163",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-18-beginning.jpg",
+          "frame_sha256": "f0f7b038cf1f4cae5884b81de1ebef3ebcda79c4ec4103b6e80e96ccf51a0895"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 1391.3480937499999,
+          "pcm_correlation_with_full_reference": 0.9976610271024322,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-18-middle.wav",
+          "audio_sha256": "74eeeef80d3f7072fb7dc1b4f503eca429e8cc2de4abd7d756ebe82b8322663e",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-18-middle.jpg",
+          "frame_sha256": "ac7fda55c1e10f509c76a13af5a10b061299aabadc545558c53eb209f4a3b5d0"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 1427.2038333333333,
+          "pcm_correlation_with_full_reference": 0.9918450783331972,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-18-end.wav",
+          "audio_sha256": "be859bec9ce0906cae8a03d0e30603654fa03a16de1e5b9400bf7967188e5f4a",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-18-end.jpg",
+          "frame_sha256": "51fa50ecdf5afebff4699a7f1e114d9147e490ae7d378296e2afc9890f3f551c"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-19",
+      "heading": "19 — A map for other hands",
+      "words": 198,
+      "text_sha256": "0437e51873db9de1a4f2c57c141c4fa155f2f44b5ef40ab72d35dcdf6fe7e508",
+      "end_anchor": "stood would help that evening. Knowing how the town worked might help much longer.",
+      "start": 1429.4038333333333,
+      "end": 1513.4801666666667,
+      "measured_voice_seconds": 84.07633333333334,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 84.083333,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 687148,
+        "video_start_time": 0.0,
+        "video_duration": 84.083333,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "7f8d6ea5f494c78c2f86c359251ad2254869cb678e16db9ef54769b1f081238c",
+      "source_motion_sha256": "98de74370e1ee7ea7462ba4d1ebfe7efbeb18e5735681c8931387fe33f5542a5",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 1429.6038333333333,
+          "pcm_correlation_with_full_reference": 0.9872006876509751,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-19-beginning.wav",
+          "audio_sha256": "81796b61d63802596ff717cfa5ce013c740cab2f8e08e7222c56958a6277bf1c",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-19-beginning.jpg",
+          "frame_sha256": "6441417824fb474fbb221812e04eaf169a9c6962d33f2690d2d2d6839fc83037"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 1470.442,
+          "pcm_correlation_with_full_reference": 0.9890660536401501,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-19-middle.wav",
+          "audio_sha256": "0d87640afe5614d895def5748e44be8c8e0d022029b2dfce59e4e8d1c976a162",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-19-middle.jpg",
+          "frame_sha256": "c8c46ce6e60d4addf788930789d2f883e793b3546ce47929e6ed817db8468ed8"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 1511.2801666666667,
+          "pcm_correlation_with_full_reference": 0.9890486260800058,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-19-end.wav",
+          "audio_sha256": "c0a587b239f01c09382b1cf9ff387372f5ef2e77f5580ede20a0e1ec8b882570",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-19-end.jpg",
+          "frame_sha256": "d6a1a58cfcc5571051bec324e946fa00281f4ed5af3c33e0de521e89db397026"
+        }
+      ]
+    },
+    {
+      "block_id": "harbor-20",
+      "heading": "20 — The next blank page",
+      "words": 200,
+      "text_sha256": "fdff66f2601210408b71d22a03f89dfb674d65f9ff4f52e5360e6a36f82ba4a7",
+      "end_anchor": "had not finished learning its harbor. It had remembered how to keep learning together.",
+      "start": 1513.4801666666667,
+      "end": 1590.4160625,
+      "measured_voice_seconds": 76.93589583333333,
+      "full_segment_decode": {
+        "type": "video",
+        "duration": 76.916667,
+        "width": 854,
+        "height": 480,
+        "has_audio": false,
+        "video_codec": "h264",
+        "audio_codec": null,
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 0,
+        "bytes": 616648,
+        "video_start_time": 0.0,
+        "video_duration": 76.916667,
+        "audio_start_time": null,
+        "audio_duration": null,
+        "decoded": true,
+        "verified": true,
+        "signal_checks": {
+          "black_intervals": [],
+          "audio_rms_db": null,
+          "audio_silent": false,
+          "av_start_delta_seconds": null,
+          "av_end_delta_seconds": null,
+          "warnings": [],
+          "semantic_lip_sync_verified": false
+        }
+      },
+      "motion_mode": "procedural_demo",
+      "source_image_sha256": "1be08e07b515b3aea9186ecf95114b7179267e8516cc024a01b36a457c71b909",
+      "source_motion_sha256": "d7023a704bc52feca2e0fbfbe03c6d6aa32ee4a3446e5cfe8f575e022a956b79",
+      "samples": [
+        {
+          "position": "beginning",
+          "timestamp_seconds": 1513.6801666666668,
+          "pcm_correlation_with_full_reference": 0.9835448748405039,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-20-beginning.wav",
+          "audio_sha256": "bc7e3b025ac23179270b77dd4fd57fed82bf554fab63c36a90f940137b8eb112",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-20-beginning.jpg",
+          "frame_sha256": "3ce47fb1b7c23d892dd9aced88582930ef59cf0139c027f6ed1277855821d920"
+        },
+        {
+          "position": "middle",
+          "timestamp_seconds": 1550.9481145833333,
+          "pcm_correlation_with_full_reference": 0.9897451152172885,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-20-middle.wav",
+          "audio_sha256": "e7027dacba597804a04f06d947803339387f1f865d31f879556a77b88ff26fd3",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-20-middle.jpg",
+          "frame_sha256": "eed07277b489c2281fbece4161d08558353a7cc9722a90e930807ab73241eaba"
+        },
+        {
+          "position": "end",
+          "timestamp_seconds": 1588.2160625,
+          "pcm_correlation_with_full_reference": 0.995557648132989,
+          "audio": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-20-end.wav",
+          "audio_sha256": "56d2092b8b6118fd8987ed66b5ce32c120edffc0806518c63dff4a6c1e768be3",
+          "frame": "/workspace/felinema-validation/story-v7/longform/samples-rebuilt/harbor-20-end.jpg",
+          "frame_sha256": "372595ac96af2b77d3703b5d7d9ce1f14ce49febd1d4c1cf01cdde62e2886104"
+        }
+      ]
+    }
+  ],
+  "duration_seconds": 1590.4166666666667,
+  "output": "/workspace/felinema-validation/story-v7/longform/rebuilt/output.mp4",
+  "output_sha256": "ce4e9b4d750068e322ba2bc37490cbd4aa9ccb7a1f00fe1e0bf98871536c1128",
+  "output_bytes": 50833764,
+  "full_video_decode": {
+    "type": "video",
+    "duration": 1590.416667,
+    "width": 854,
+    "height": 480,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 50833764,
+    "video_start_time": 0.0,
+    "video_duration": 1590.416667,
+    "audio_start_time": 0.0,
+    "audio_duration": 1590.416,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -17.354647,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": -0.000667,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  },
+  "narration_samples": 76339971,
+  "narration_pcm_sha256": "e90f2a70ba653e4ee3f0ca3c7997e8e2f184b43c31c38b02dc006e96ea8a4669",
+  "all_complete_block_pcm_preserved": true,
+  "all_caption_words_preserved": true,
+  "all_sixty_audio_samples_match_reference": true,
+  "samples_visual_reviewed": true,
+  "paid_api_calls": 0,
+  "published": false,
+  "new_neural_inference": false,
+  "speech_provider": "local eSpeak",
+  "speech_speed": 150,
+  "elapsed_seconds": 112.5830667249993,
+  "code_sha256": "b1cc3e673703b9c6a635fa510ffb97ab2c85a28700af747a4c2218e20b35e357",
+  "cache_hits": {
+    "audio": 20,
+    "images": 20,
+    "motion": 20
+  },
+  "cache_only_rebuild": true,
+  "limits": [
+    "Complete PCM assembly, decoded final sample coverage and whole-block/window waveform comparison verify audio continuity; no ASR transcription or human review of every spoken word is claimed.",
+    "Procedural scenes do not demonstrate semantic illustration, neural object motion, GPU, native 4K or Adobe quality."
+  ],
+  "complete_audio_continuity": {
+    "decoded_final_samples": 76340224,
+    "blocks": [
+      {
+        "block_id": "harbor-01",
+        "samples": 3273282,
+        "whole_block_correlation": 0.9905091288546882,
+        "checked_audio_windows": 14,
+        "minimum_window_correlation": 0.9852612101677508
+      },
+      {
+        "block_id": "harbor-02",
+        "samples": 3662531,
+        "whole_block_correlation": 0.9895554383211784,
+        "checked_audio_windows": 16,
+        "minimum_window_correlation": 0.9849092177055712
+      },
+      {
+        "block_id": "harbor-03",
+        "samples": 3906584,
+        "whole_block_correlation": 0.9893340613622158,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9808287917028193
+      },
+      {
+        "block_id": "harbor-04",
+        "samples": 3712474,
+        "whole_block_correlation": 0.9897687970924435,
+        "checked_audio_windows": 16,
+        "minimum_window_correlation": 0.9811712096012399
+      },
+      {
+        "block_id": "harbor-05",
+        "samples": 3717372,
+        "whole_block_correlation": 0.9878659240418873,
+        "checked_audio_windows": 16,
+        "minimum_window_correlation": 0.9803091592011615
+      },
+      {
+        "block_id": "harbor-06",
+        "samples": 3889225,
+        "whole_block_correlation": 0.9901893817031981,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.986188384781433
+      },
+      {
+        "block_id": "harbor-07",
+        "samples": 3978283,
+        "whole_block_correlation": 0.9906979555886893,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9864557827065346
+      },
+      {
+        "block_id": "harbor-08",
+        "samples": 3905933,
+        "whole_block_correlation": 0.9908523470269648,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9842525697481858
+      },
+      {
+        "block_id": "harbor-09",
+        "samples": 3870573,
+        "whole_block_correlation": 0.9894863706669627,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9837141665950068
+      },
+      {
+        "block_id": "harbor-10",
+        "samples": 3865660,
+        "whole_block_correlation": 0.9905309699998729,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9860852916365992
+      },
+      {
+        "block_id": "harbor-11",
+        "samples": 3899910,
+        "whole_block_correlation": 0.9907924405577158,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9863620323264908
+      },
+      {
+        "block_id": "harbor-12",
+        "samples": 4019473,
+        "whole_block_correlation": 0.9903208326809971,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.984763919190342
+      },
+      {
+        "block_id": "harbor-13",
+        "samples": 3665253,
+        "whole_block_correlation": 0.9901179748834532,
+        "checked_audio_windows": 16,
+        "minimum_window_correlation": 0.9846062337557371
+      },
+      {
+        "block_id": "harbor-14",
+        "samples": 3881592,
+        "whole_block_correlation": 0.9909900726876368,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9881919010927576
+      },
+      {
+        "block_id": "harbor-15",
+        "samples": 3570353,
+        "whole_block_correlation": 0.9897481444653329,
+        "checked_audio_windows": 15,
+        "minimum_window_correlation": 0.9860925865935858
+      },
+      {
+        "block_id": "harbor-16",
+        "samples": 4174936,
+        "whole_block_correlation": 0.9904548983381887,
+        "checked_audio_windows": 18,
+        "minimum_window_correlation": 0.9861142450291236
+      },
+      {
+        "block_id": "harbor-17",
+        "samples": 4060599,
+        "whole_block_correlation": 0.9910915445056815,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9875069755178361
+      },
+      {
+        "block_id": "harbor-18",
+        "samples": 3557351,
+        "whole_block_correlation": 0.9908898846983262,
+        "checked_audio_windows": 15,
+        "minimum_window_correlation": 0.9857811845870886
+      },
+      {
+        "block_id": "harbor-19",
+        "samples": 4035664,
+        "whole_block_correlation": 0.9903024286783904,
+        "checked_audio_windows": 17,
+        "minimum_window_correlation": 0.9828739152478545
+      },
+      {
+        "block_id": "harbor-20",
+        "samples": 3692923,
+        "whole_block_correlation": 0.9903550480681691,
+        "checked_audio_windows": 16,
+        "minimum_window_correlation": 0.9846611898207914
+      }
+    ],
+    "all_samples_compared": true,
+    "minimum_block_correlation": 0.9878659240418873,
+    "minimum_window_correlation": 0.9803091592011615
+  },
+  "visual_review": {
+    "contact_sheet": "all-block-samples-rebuilt.jpg",
+    "contact_samples_reviewed": 60,
+    "full_resolution_samples": [
+      "harbor-01-beginning.jpg",
+      "harbor-10-middle.jpg",
+      "harbor-20-end.jpg"
+    ],
+    "finding": "All 20 rows present with changing scene/caption content, visible bottom captions and no black frames. The three full-resolution excerpts have legible captions inside frame. Visuals are repetitive procedural illustrations and do not establish semantic or neural motion quality."
+  },
+  "validation_script_sha256": "84ccf6945bbddfa441e55eb5d93bf81822c2a17696895a22fc57681b6db80039",
+  "environment": {
+    "os": "Linux-6.18.44-x86_64-with-glibc2.41",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "gpu_used": false,
+    "validation": "CPU eSpeak/FFmpeg, no external providers"
+  }
+}

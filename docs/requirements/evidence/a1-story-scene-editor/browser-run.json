@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-10-15T19:44:00.547976+00:00",
+  "command": "FELINEMA_TEST_URL=http://127.0.0.1:8878 FELINEMA_STORY_EDITOR_DATA=/workspace/felinema-v7-evidence/story-scene-editor npx playwright test tests/story-scene-editor-v7.spec.ts --reporter=list",
+  "cwd": "frontend",
+  "result": "1 passed",
+  "duration_seconds": 18.2,
+  "environment": "Actual local API, browser, worker, eSpeak and FFmpeg; no mocked media/provider responses in this browser test",
+  "api_cost_usd": 0,
+  "paid_provider_invoked": false,
+  "artistic_ai_acceptance": false
+}

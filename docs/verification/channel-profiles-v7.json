@@ -1,0 +1,45 @@
+{
+  "scope": "Per-channel role providers, visual reference roles and setup-brand bindings",
+  "date": "2026-10-15",
+  "checks": [
+    {
+      "command": "npm run build",
+      "cwd": "frontend",
+      "result": "TypeScript/Vite passed,1608 modules"
+    },
+    {
+      "command": "FELINEMA_TEST_URL=http://127.0.0.1:8895 npx playwright test tests/channel-branding-v7.spec.ts tests/channel-agent-providers-v7.spec.ts --reporter=list",
+      "result": "3 passed in6.2s",
+      "tier": "real local HTTP/UI; external branding response explicitly intercepted"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_thumbnail_recovery_v7.py -q",
+      "result": "6 passed in0.47s",
+      "tier": "real SQLite scheduler with publisher fixture"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_visual_references_v7.py tests/test_openai_images_v7.py tests/test_openai_image_story_v7.py tests/test_brand_kit_bindings_v7.py tests/test_thumbnail_recovery_v7.py tests/test_autopilot_v7.py tests/test_channel_profiles.py tests/test_autotube.py -q",
+      "result": "98 passed,1 failed in7.21s; failure was in-flight missing script_source schema, subsequently fixed by root",
+      "tier": "local media and provider contracts"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_autopilot_v7.py::test_autotube_payload_preserves_selected_blocks_and_director_data -q",
+      "result": "1 passed in0.52s after schema fix"
+    }
+  ],
+  "external_actions": {
+    "paid_ai_requests": 0,
+    "youtube_mutations": 0,
+    "video_publications": 0
+  },
+  "limitations": [
+    "Local PNG/reference metadata and HTTP fixtures do not establish AI image quality, identity consistency or neural motion.",
+    "Real OAuth/YouTube field and thumbnail read-back requires authorized account access.",
+    "Later manual variant implementation and checks are documented in openai-references-v7.json; the adapter still requests exactly one image per operation."
+  ],
+  "screenshots": [
+    "docs/demo/v7/channel-agents/explicit-role-profile.png",
+    "docs/demo/v7/channel-branding/local-bound-originals.png"
+  ],
+  "instructions": "docs/CHANNEL_PROFILES_V7_RU.md"
+}

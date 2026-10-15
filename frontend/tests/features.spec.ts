@@ -143,7 +143,7 @@ test("subtitle gallery renders real previews, persists favorites and custom styl
   const dialog = page.getByRole("dialog");
   await expect
     .poll(() => dialog.locator(".template-card").count())
-    .toBeGreaterThanOrEqual(12);
+    .toBeGreaterThanOrEqual(30);
   await dialog
     .getByRole("button", { name: /Karaoke.*Локальный|Karaoke.*libass/ })
     .click();
@@ -155,7 +155,7 @@ test("subtitle gallery renders real previews, persists favorites and custom styl
     )
     .toBeGreaterThan(0);
   await dialog
-    .getByRole("button", { name: "Анимированный образец шаблона" })
+    .getByRole("button", { name: "Видеопредпросмотр текущих настроек" })
     .click();
   const animated = dialog.getByLabel(
     "Реальный анимированный образец субтитров",
@@ -165,11 +165,18 @@ test("subtitle gallery renders real previews, persists favorites and custom styl
       timeout: 30000,
     })
     .toBeGreaterThan(0);
+  await animated.evaluate((v: HTMLVideoElement) => v.play());
+  await expect
+    .poll(() => animated.evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeGreaterThan(0.5);
+  await animated.evaluate((v: HTMLVideoElement) => v.pause());
   const favorite = dialog.getByRole("button", { name: /избранное Karaoke/ });
   if ((await favorite.getAttribute("aria-pressed")) !== "true")
     await favorite.click();
   await dialog.getByLabel("Избранное", { exact: true }).check();
-  await expect(dialog.locator(".template-card")).toHaveCount(1);
+  await expect(dialog.getByRole("button", { name: /Karaoke.*Локальный|Karaoke.*libass/ })).toBeVisible();
+  await expect(favorite).toHaveAttribute("aria-pressed", "true");
+  await expect(dialog.locator('.template-card button[aria-pressed="false"]')).toHaveCount(0);
   await dialog.getByLabel("Размер при 1080p").fill("53");
   await page.screenshot({
     path: "/workspace/felinema-features-evidence/subtitle-gallery.png",
@@ -512,8 +519,22 @@ test("local voice sample and customized thumbnail are real assets", async ({
   await expect
     .poll(() => dialog.locator(".thumbnail-card").count())
     .toBeGreaterThanOrEqual(8);
+  let releaseTemplate!: () => void;
+  const templateGate = new Promise<void>((resolve) => { releaseTemplate = resolve; });
+  await page.route("**/api/thumbnail-templates/apply", async (route) => {
+    const response = await route.fetch();
+    await templateGate;
+    await route.fulfill({ response });
+  });
+  const templateRequested = page.waitForRequest("**/api/thumbnail-templates/apply");
   await dialog.locator(".thumbnail-card").nth(2).click();
+  await templateRequested;
   await dialog.getByLabel("Текст обложки").fill("Тайна северного океана");
+  await dialog.getByLabel("Подпись канала").fill("Морские истории");
+  releaseTemplate();
+  await expect(dialog.locator(".thumbnail-card").nth(2)).toHaveClass(/selected/);
+  await expect(dialog.getByLabel("Текст обложки")).toHaveValue("Тайна северного океана");
+  await expect(dialog.getByLabel("Подпись канала")).toHaveValue("Морские истории");
   const thumbnailResponse = page.waitForResponse(
     (r) =>
       r.url().endsWith("/api/thumbnail-templates/render") &&
@@ -538,13 +559,24 @@ test("local voice sample and customized thumbnail are real assets", async ({
   await dialog
     .getByRole("button", { name: "Применить обложку", exact: true })
     .click();
-  const saved = await page.evaluate(
+  const savedConfig = () => page.evaluate(
     () =>
       JSON.parse(localStorage.getItem("felinema-workspaces-v070")!).story
         .config,
   );
+  await expect.poll(async () => (await savedConfig()).thumbnail_style.title)
+    .toBe("Тайна северного океана");
+  const saved = await savedConfig();
   expect(saved.thumbnail_style.title).toBe("Тайна северного океана");
+  expect(saved.thumbnail_style.channel_name).toBe("Морские истории");
   expect(saved.paid_generation_approved).toBe(false);
+  await page.reload();
+  await page.getByRole("button", { name: "Story", exact: true }).click();
+  await page.getByText("Обложка", { exact: true }).click();
+  await page.getByRole("button", { name: /Галерея обложек/ }).click();
+  await expect(page.getByRole("dialog").getByLabel("Текст обложки"))
+    .toHaveValue("Тайна северного океана");
+  await page.getByRole("dialog").getByRole("button", { name: "Применить обложку", exact: true }).click();
   await page.getByRole("button", { name: "AutoTube", exact: true }).click();
   await page
     .getByRole("tab", { name: "Каналы и календарь", exact: true })

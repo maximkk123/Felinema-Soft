@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/openai/openai-python",
+  "commit": "e71d781ac5e7b3f365ac130bf338baaf13ae720d",
+  "verified_date": "2026-10-15",
+  "verification": "Read-only git ls-remote HEAD plus immutable raw source downloads; API commit lookup returned403. API request schemas confirmed, prices not confirmed.",
+  "files": [
+    {
+      "file": "image_model.py",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/e71d781ac5e7b3f365ac130bf338baaf13ae720d/src/openai/types/image_model.py",
+      "sha256": "235a883f7b13f9f9f4532c9e6485f9e5bf3d594742b8b30d29d308aba4956972"
+    },
+    {
+      "file": "image_generate_params.py",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/e71d781ac5e7b3f365ac130bf338baaf13ae720d/src/openai/types/image_generate_params.py",
+      "sha256": "919da351f49bd9e944334efd6b0d44d014c64649d5afdcaad9eccb407bfe271f"
+    },
+    {
+      "file": "image_edit_params.py",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/e71d781ac5e7b3f365ac130bf338baaf13ae720d/src/openai/types/image_edit_params.py",
+      "sha256": "c790b739d4c387faf43ea11576b33fcc3d382d914115f33fa14ec3077012df66"
+    },
+    {
+      "file": "images_response.py",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/e71d781ac5e7b3f365ac130bf338baaf13ae720d/src/openai/types/images_response.py",
+      "sha256": "45543776df980cb2b4ce5d0dfa1800959af88641a4a915bf19e665fedccbb422"
+    },
+    {
+      "file": "image.py",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/e71d781ac5e7b3f365ac130bf338baaf13ae720d/src/openai/types/image.py",
+      "sha256": "b19fb9dd92bc3348ca987706e5ddfbd8440b7cec66957c6905884cf6bf9479dd"
+    }
+  ]
+}

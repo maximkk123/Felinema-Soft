@@ -64,23 +64,54 @@ def test_manual_upload_requires_confirm_and_rejects_preview(completed_job):
 
 
 def test_manual_publish_real_transport_contract_no_duplicate(completed_job):
-    store,job=completed_job; calls=[]
+    store,job=completed_job; calls=[]; remote={'privacy':'private'}
     def handle(request):
         calls.append(request)
-        if request.method=='POST': return httpx.Response(200,headers={'Location':'https://www.googleapis.com/upload/session/1'})
+        if request.method=='POST':
+            remote['snippet']=json.loads(request.content)['snippet']|{'channelId':'UC'+'x'*22}
+            return httpx.Response(200,headers={'Location':'https://www.googleapis.com/upload/session/1'})
         if request.headers.get('Content-Range','').startswith('bytes */'): return httpx.Response(308)
+        if request.method=='GET':
+            return httpx.Response(200,json={'items':[{'id':'test-video','snippet':remote['snippet'],'status':{'privacyStatus':remote['privacy']}}]})
         if request.url.path=='/youtube/v3/videos':
             assert json.loads(request.content)['status']['privacyStatus']=='public'
+            remote['privacy']='public'
             return httpx.Response(200,json={'id':'test-video'})
         return httpx.Response(200,json={'id':'test-video'})
     service=PublishingService(store.directory,store,publisher=publisher(handle)); add_account(service)
-    request=UploadRequest(account_id='account',job_id=job['id'],title='My film',privacy='public',confirm=True)
+    request=UploadRequest(account_id='account',job_id=job['id'],title='My film',privacy='public',language='en-GB',confirm=True)
     first=service.submit(request,background=False)
     assert first['status']=='published'
     second=service.submit(request,background=False)
     assert second['id']==first['id']
     assert len([r for r in calls if r.method=='POST'])==1
-    assert 'fake-token' not in (service.root/'uploads'/first['id']/'upload_state.json').read_text(encoding='utf-8')
+    journal=(service.root/'uploads'/first['id']/'upload_state.json').read_text(encoding='utf-8')
+    assert 'fake-token' not in journal
+    assert json.loads(journal)['manual_privacy']['state']=='verified'
+    assert remote['snippet']['defaultLanguage']=='en-GB'
+
+
+def test_manual_visibility_readback_retry_never_repeats_accepted_or_uncertain_put(completed_job):
+    store,job=completed_job;calls=[];remote={'privacy':'private'}
+    def handle(request):
+        calls.append(request)
+        if request.method=='POST':
+            remote['snippet']=json.loads(request.content)['snippet']|{'channelId':'UC'+'x'*22}
+            return httpx.Response(200,headers={'Location':'https://www.googleapis.com/upload/session/1'})
+        if request.headers.get('Content-Range','').startswith('bytes */'):return httpx.Response(308)
+        if request.method=='GET':
+            return httpx.Response(200,json={'items':[{'id':'test-video','snippet':remote['snippet'],'status':{'privacyStatus':remote['privacy']}}]})
+        if request.url.path=='/youtube/v3/videos':
+            raise httpx.ReadTimeout('lost response',request=request)
+        return httpx.Response(200,json={'id':'test-video'})
+    service=PublishingService(store.directory,store,publisher=publisher(handle));add_account(service)
+    result=service.submit(UploadRequest(account_id='account',job_id=job['id'],title='Film',privacy='public',confirm=True),background=False)
+    assert result['status']=='privacy_pending' and result['video_id']=='test-video'
+    assert service.retry(result['id'],background=False)['status']=='privacy_pending'
+    remote['privacy']='public'
+    assert service.retry(result['id'],background=False)['status']=='published'
+    assert len([r for r in calls if r.method=='POST'])==1
+    assert len([r for r in calls if r.method=='PUT' and r.url.path=='/youtube/v3/videos'])==1
 
 
 def test_manual_restart_preserves_unknown_and_blocks_duplicate(completed_job):
@@ -91,3 +122,42 @@ def test_manual_restart_preserves_unknown_and_blocks_duplicate(completed_job):
     restarted=PublishingService(store.directory,store,publisher=pub)
     assert restarted.uploads()[0]['status']=='unknown'
     with pytest.raises(ValueError,match='Studio'): restarted.submit(request,background=False)
+    with pytest.raises(ValueError,match='No confirmed video ID'): restarted.retry('upload',background=False)
+
+
+def test_manual_thumbnail_pending_and_restart_recover_only_identified_video(completed_job,monkeypatch):
+    from PIL import Image
+    store,job=completed_job;calls=[];remote={}
+    image=store.directory/'thumbnail.png';Image.new('RGB',(1280,720),'navy').save(image)
+    monkeypatch.setattr(store,'asset',lambda ident:{'path':str(image),'metadata':{'type':'image'},'category':'image'})
+    def handle(request):
+        calls.append(request)
+        if request.method=='POST':
+            remote['snippet']=json.loads(request.content)['snippet']|{'channelId':'UC'+'x'*22}
+            return httpx.Response(200,headers={'Location':'https://www.googleapis.com/upload/session/1'})
+        if request.headers.get('Content-Range','').startswith('bytes */'):return httpx.Response(308)
+        if request.method=='GET':
+            return httpx.Response(200,json={'items':[{'id':'test-video','snippet':remote['snippet'],'status':{'privacyStatus':'private'}}]})
+        return httpx.Response(200,json={'id':'test-video'})
+    pub=publisher(handle);thumbnails=[]
+    def thumbnail(**kwargs):
+        thumbnails.append(kwargs['video_id'])
+        return {'thumbnail_status':'readback_pending' if len(thumbnails)==1 else 'uploaded'}
+    monkeypatch.setattr(pub,'upload_thumbnail',thumbnail)
+    service=PublishingService(store.directory,store,publisher=pub);add_account(service)
+    result=service.submit(UploadRequest(account_id='account',job_id=job['id'],title='Film',confirm=True,thumbnail_asset_id='thumb'),background=False)
+    assert result['status']=='thumbnail_pending'
+    # Model an interruption after the upload was identified, during a readback.
+    service._update(result['id'],'running')
+    restarted=PublishingService(store.directory,store,publisher=pub)
+    assert restarted.upload_record(result['id'])['status']=='unknown'
+    assert restarted.retry(result['id'],background=False)['status']=='uploaded_private'
+    assert thumbnails==['test-video','test-video']
+    assert len([r for r in calls if r.method=='POST'])==1
+    restarted._update(result['id'],'thumbnail_pending')
+    with restarted.db() as db:
+        db.execute('UPDATE accounts SET youtube_channel_id=?',('UC'+'y'*22,))
+    before=len(calls)
+    with pytest.raises(ValueError,match='channel changed'):
+        restarted.retry(result['id'],background=False)
+    assert len(calls)==before

@@ -1,0 +1,21 @@
+{
+  "title": "en-portrait",
+  "description": "At dusk, the cat noticed a small light across the quiet sea. She followed the path slowly, watching the waves and listening to the wind. Her friends waited near the lighthouse and kept the lantern shining.\n\nThe light showed her a safe path home. She crossed the wooden bridge, reached the warm house, and told her friends about the journey. They shared a meal and watched the stars above the sea.",
+  "tags": [
+    "Felinema",
+    "en-US"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "en-portrait 1"
+    },
+    {
+      "start": 13.583,
+      "title": "en-portrait 2"
+    }
+  ],
+  "contains_synthetic_media": true,
+  "format": "short",
+  "published": false
+}

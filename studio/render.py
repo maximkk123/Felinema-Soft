@@ -85,8 +85,9 @@ def preflight(config: ProjectConfig,kind,ctx):
     if config.hook.mode!='off' and config.hook.format=='voice_scene' and config.hook.voice_provider=='none':errors.append('Для голосового хука выберите локальный или API-голос')
     if config.renderer.engine!='native' and kind not in ('plan','film_index','transcribe'):
         try:
-            from .after_effects import preflight_configured
+            from .after_effects import preflight_configured,validate_source_config
             preflight_configured(config.renderer)
+            if not config.renderer.template:validate_source_config(config)
         except ValueError as exc:errors.append(str(exc))
     if config.mode!='faceless' and not config.clips and not (kind=='plan' and config.automation.storyboard): errors.append('Добавьте хотя бы один исходный клип')
     if config.edits.face_tracking:
@@ -175,12 +176,17 @@ def _speed_expr(span):
     return f'({expr})/TB'
 
 
-def _effects(config,ctx,span):
+def _effects(config,ctx,span,width,height):
     e=config.effects.model_copy(deep=True);filters=[]
     if e.dynamic_accents and not span.effect.startswith('accent'):
         e.zoom=e.shake=e.rgb_split=e.blur=e.glow=0;e.motion_blur=False
     if e.flash and span.effect=='accent-flash': filters.append("eq=brightness='0.7*exp(-30*t)':eval=frame")
-    if e.zoom: filters.append(f'crop=trunc(iw/{1+e.zoom}/2)*2:trunc(ih/{1+e.zoom}/2)*2')
+    if e.zoom:
+        # A zoom effect must move during the shot, not apply one fixed crop.
+        # One output frame per input preserves the measured timeline/audio.
+        frames=max(2,round((span.out_out-span.out_in)*config.fps))
+        amount=f'{e.zoom}*pow(sin(PI*on/{frames-1}),2)'
+        filters.append(f"zoompan=z='1+{amount}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={width}x{height}:fps={config.fps}")
     if e.shake: filters.append(f'crop=trunc(iw*.96/2)*2:trunc(ih*.96/2)*2:x=(iw-ow)/2*(1+{e.shake}*sin(t*31)):y=(ih-oh)/2*(1+{e.shake}*sin(t*23))')
     if e.blur: filters.append(f'gblur=sigma={e.blur}')
     if e.rgb_split: filters.append(f'rgbashift=rh={round(e.rgb_split*8)}:bh={-round(e.rgb_split*8)}')
@@ -220,7 +226,7 @@ def _render_span(config,span,output,ctx,width,height,preview=False,motion='none'
         x='iw/2-iw/zoom/2';y='ih/2-ih/zoom/2'
         if motion=='pan': zoom='1.08';x=f'(iw-iw/zoom)*on/{frames}'
         video.append(f"zoompan=z='{zoom}':x='{x}':y='{y}':d=1:s={width}x{main_height}:fps={config.fps}")
-    video+=_effects(config,ctx,span)
+    video+=_effects(config,ctx,span,width,main_height)
     video+=[f'scale={width}:{main_height}','setsar=1','format=yuv420p','settb=AVTB',f'trim=duration={duration}']
     if config.effects.glow and (not config.effects.dynamic_accents or span.effect.startswith('accent')):
         filters.append('[0:v]'+','.join(video)+'[pre_glow]')
@@ -544,13 +550,13 @@ def _render(config,output_dir,ctx,kind,plan=None):
         atomic_json(output_dir/'drop_plan.json',{'bpm':config.edits.drop.bpm,'phase':config.edits.drop.phase,'markers':timeline.drop_plan,'note':'Source order and total duration preserved; accents do not invent new scenes'})
         files.append('drop_plan.json')
     if config.subtitles.enabled or config.subtitles.export:
-        caption_started=time.monotonic();captions=write_subtitles(timeline.cues,config.subtitles,output_dir,width,height);files+=captions;stage_times['subtitles']=time.monotonic()-caption_started
+        caption_started=time.monotonic();captions=write_subtitles(timeline.cues,config.subtitles,output_dir,width,height,selection_context={**ctx.execution_context,'mode':config.mode});files+=captions;stage_times['subtitles']=time.monotonic()-caption_started
     cache_dir=Path(ctx.data_dir)/'cache'/'editor';cache_dir.mkdir(parents=True,exist_ok=True)
     paths=[];cache_hits=0;stages=[]
     for i,span in enumerate(timeline.spans):
         ctx.check_cancel();ctx.progress(i/max(1,len(timeline.spans)), 'segments',f'Клип {i+1}/{len(timeline.spans)}')
         asset=ctx.asset(span.asset_id)
-        key_data={'version':VERSION,'span':span.model_dump(),'asset':asset.get('hash',str(asset['path'])),'width':width,'height':height,'fps':config.fps,'quality':config.quality,'preview':preview,'effects':config.effects.model_dump(),'banners':config.banners.model_dump(),'source_volume':config.source_volume,'fit':config.fit,'face_tracking':config.edits.face_tracking,'face_target_x':config.edits.face_target_x,'motion':motions.get(i),'audio':scene_audio.get(i,{}).get('hash')}
+        key_data={'version':VERSION,'effect_recipe_version':2,'span':span.model_dump(),'asset':asset.get('hash',str(asset['path'])),'width':width,'height':height,'fps':config.fps,'quality':config.quality,'preview':preview,'effects':config.effects.model_dump(),'banners':config.banners.model_dump(),'source_volume':config.source_volume,'fit':config.fit,'face_tracking':config.edits.face_tracking,'face_target_x':config.edits.face_target_x,'motion':motions.get(i),'audio':scene_audio.get(i,{}).get('hash')}
         # Every secondary resource participates in the cache key.
         for key in ('webcam_id','gameplay_id'):
             identifier=getattr(config.banners,key)
@@ -594,7 +600,6 @@ def _render(config,output_dir,ctx,kind,plan=None):
     if config.mode=='autocut' and config.autocut.selection=='continuous': verification['continuous_source_interval']={'asset_id':timeline.spans[0].asset_id,'start':timeline.spans[0].src_in,'end':timeline.spans[0].src_out}
     atomic_json(output_dir/'verification.json',verification)
     atomic_json(output_dir/'execution.json',{'engine':VERSION,'cloud_requests':'see provider ledger' if config.automation.planner=='cloud' or config.subtitles.provider!='local' else 0,'planner':plan.get('method') if plan else None,'asr':('local faster-whisper' if config.subtitles.provider=='local' else config.subtitles.provider+'/'+str(config.subtitles.cloud_model or 'whisper-1')) if config.subtitles.source=='asr' and (config.subtitles.enabled or config.subtitles.export) else None,'elapsed_seconds':time.monotonic()-started,'warnings':warnings})
-    ctx.progress(1,'complete','Видео проверено: ffprobe и полное декодирование')
     files+=['output.mp4','verification.json','execution.json']
     if plan and plan.get('pipeline_report'):
         report=plan['pipeline_report'];report['render_seconds']=time.monotonic()-started;report['technical_verification']=verification
@@ -621,6 +626,7 @@ def _render(config,output_dir,ctx,kind,plan=None):
         result['native_output']='output.mp4';result['output']=relative;result['outputs'][0]['filename']=relative
         result['files']+= [str(Path(p).resolve().relative_to(output_dir.resolve())).replace('\\','/') for p in adobe['files']]
         result['adobe']=adobe;result['verification']=adobe['verification']
+    ctx.progress(1,'complete','Видео проверено: ffprobe и полное декодирование')
     return result
 
 
@@ -669,6 +675,12 @@ def execute(config:ProjectConfig,kind:str,output_dir:Path,ctx,plan:dict|None=Non
             planned,selection=film_plans(config,ctx)
         else:planned=autocut_plans(config,ctx) if config.mode=='autocut' else [make_plan(config,ctx)]
         outputs=[];failures=[];files=[];warnings=[]
+        requested_count=config.edits.count if config.mode=='edits' else config.autocut.count
+        def batch_status():
+            shortfall=max(0,requested_count-len(outputs))
+            return {'requested_count':requested_count,'selected_count':len(planned),
+                    'completed_count':len(outputs),'shortfall':shortfall,
+                    'partial':bool(failures or shortfall)}
         atomic_json(output_dir/'plans.json',{'plans':planned,'index_ids':[i['id'] for i in selection['indexes']]})
         for i,p in enumerate(planned):
             ctx.check_cancel();folder=output_dir/f'clip-{i+1:02}'
@@ -682,11 +694,13 @@ def execute(config:ProjectConfig,kind:str,output_dir:Path,ctx,plan:dict|None=Non
                 outputs += [{**item,'filename':f'clip-{i+1:02}/'+item['filename'],'title':p.get('title',f'Результат {i+1}'),'summary':p.get('summary',''),'storyline':p.get('storyline',''),'completion':p.get('completion'),'selection_used':p.get('candidate',{}).get('selection_used')} for item in result['outputs']]
                 files += [f'clip-{i+1:02}/'+f for f in result['files']];warnings+=result['warnings']
             except Cancelled:
-                atomic_json(output_dir/'outputs.json',{'outputs':outputs,'failures':failures,'cancelled':True});raise
+                atomic_json(output_dir/'outputs.json',{'outputs':outputs,'failures':failures,'cancelled':True,**batch_status()});raise
             except Exception as exc:failures.append({'index':i,'error':str(exc)})
-            atomic_json(output_dir/'outputs.json',{'outputs':outputs,'failures':failures})
+            atomic_json(output_dir/'outputs.json',{'outputs':outputs,'failures':failures,**batch_status()})
         if not outputs:raise ValueError('Экспорт всех выбранных фрагментов завершился ошибкой: '+str(failures))
-        return {'files':files+['outputs.json','plans.json'],'output':outputs[0]['filename'],'outputs':outputs,'plans':planned,'failures':failures,'partial':bool(failures),'warnings':list(dict.fromkeys(warnings))}
+        status=batch_status()
+        if status['shortfall']:warnings.append(f'Готово {len(outputs)} из {requested_count} запрошенных результатов; нехватка {status["shortfall"]}. Пакет выполнен частично, готовые файлы сохранены.')
+        return {'files':files+['outputs.json','plans.json'],'output':outputs[0]['filename'],'outputs':outputs,'plans':planned,'failures':failures,**status,'warnings':list(dict.fromkeys(warnings))}
     if kind=='automatic' and plan is None and config.mode!='faceless': plan=make_plan(config,ctx)
     if plan is not None: atomic_json(output_dir/'plan.json',plan)
     result=_render(config,output_dir,ctx,kind,plan)

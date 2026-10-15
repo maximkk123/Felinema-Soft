@@ -5245,7 +5245,8 @@
         "autotube/models.py",
         "autotube/story.py",
         "studio/subtitles.py",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/publishing_api.py"
       ],
       "validation": "Run relevant behavioral tests and create the requested real local/API artifact where available; inspect frames, audio, subtitles and saved configuration, recording external blockers explicitly.",
       "evidence": [
@@ -5253,6 +5254,12 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/root-integration-tests.xml",
+          "note": "20 tests passed including publishing language en-GB and metadata readback; actual OAuth/publication unavailable, external persistence unverified."
         }
       ],
       "missing_work": [
@@ -6711,14 +6718,16 @@
         "end": 5138
       },
       "requirement": "Добавь отдельную доступную кнопку «Рассчитать бюджет на месяц» в настройках\nкаждого канала AutoTube. Мне нужно заранее понимать примерные траты на один\nканал в месяц в зависимости от числа видео в день, их длительности,\nколичества генерируемых картинок и остальных параметров производства.\nКалькулятор должен помогать составить бюджетный рабочий вариант по всем\nнужным подпискам, API и локальным моделям, с возможностью выбора и сравнения.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "autotube/workflows.py",
+        "tests/test_budget_providers_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -6726,6 +6735,17 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-provider-tests.xml",
+          "note": "123 passed; provider pricing/units, active stages, workflow roles, calendar/account pools, unknown tariffs, caps and Tavily no-HTTP hard-cap regression. No paid provider calls."
+        },
+        {
+          "kind": "scope_and_limitations",
+          "path": "docs/demo/v7/BUDGET_PROVIDER_AUDIT_RU.md",
+          "note": "Exact fixes and external evidence limitations; this report does not verify every subrequirement in section 25."
         }
       ],
       "missing_work": [
@@ -6743,14 +6763,16 @@
         "end": 5144
       },
       "requirement": "Используй реальные настройки канала как начальные значения. Разреши менять\nпараметры в режиме «Что если» без изменения рабочего канала. В общий обзор\nAutoTube выведи итог по выбранной активной группе каналов, с детализацией\nкаждого. Это дополнение к лимитам и учёту фактических трат из раздела 9,\nа не отдельная несвязанная форма с захардкоженными числами.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "autotube/workflows.py",
+        "tests/test_budget_providers_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -6758,6 +6780,17 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "local_contract_and_calculation_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-provider-tests.xml",
+          "note": "123 passed; provider pricing/units, active stages, workflow roles, calendar/account pools, unknown tariffs, caps and Tavily no-HTTP hard-cap regression. No paid provider calls."
+        },
+        {
+          "kind": "scope_and_limitations",
+          "path": "docs/demo/v7/BUDGET_PROVIDER_AUDIT_RU.md",
+          "note": "Exact fixes and external evidence limitations; this report does not verify every subrequirement in section 25."
         }
       ],
       "missing_work": [
@@ -7038,7 +7071,9 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/cloud.py",
+        "tests/test_budget_batch_credit_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -7046,6 +7081,12 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "transactional_concurrency_and_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-batch-tests.xml",
+          "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
         }
       ],
       "missing_work": [
@@ -7134,7 +7175,10 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/cloud.py",
+        "tests/test_budget_batch_credit_v7.py",
+        "tests/test_tts_revision_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -7142,6 +7186,18 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "transactional_concurrency_and_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-batch-tests.xml",
+          "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
+        },
+        {
+          "kind": "local_audio_decode_and_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-tts-revision-tests.xml",
+          "note": "69 passed; explicit same-text TTS revision versus free retry cache, block/scope isolation, unknown outcomes retained; direct cached audio restored with revoked key/approval and unknown tariff, corrupt cache fails without POST. Real WAV decoding, synthetic HTTP only. Details docs/demo/v7/TTS_REVISION_RU.md."
         }
       ],
       "missing_work": [
@@ -7998,7 +8054,9 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/cloud.py",
+        "tests/test_budget_batch_credit_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -8006,6 +8064,12 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "transactional_concurrency_and_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-batch-tests.xml",
+          "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
         }
       ],
       "missing_work": [
@@ -8030,7 +8094,9 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/cloud.py",
+        "tests/test_budget_batch_credit_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -8038,6 +8104,12 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "transactional_concurrency_and_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-batch-tests.xml",
+          "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
         }
       ],
       "missing_work": [
@@ -8126,7 +8198,9 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/cloud.py",
+        "tests/test_budget_batch_credit_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -8134,6 +8208,12 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "transactional_concurrency_and_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-batch-tests.xml",
+          "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
         }
       ],
       "missing_work": [
@@ -8158,7 +8238,9 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/cloud.py",
+        "tests/test_budget_batch_credit_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -8166,6 +8248,12 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "transactional_concurrency_and_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-batch-tests.xml",
+          "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
         }
       ],
       "missing_work": [
@@ -8222,7 +8310,9 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/cloud.py",
+        "tests/test_budget_batch_credit_v7.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -8230,6 +8320,12 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "transactional_concurrency_and_http_contract_tests",
+          "status": "passed",
+          "path": "docs/demo/v7/b2-budget-batch-tests.xml",
+          "note": "160 passed; full batch pre-reserve, atomic credit transfer, all caps, job/channel binding, expiry boundary, replay and unknown-outcome reserve. Local SQLite and synthetic HTTP only; live billing not verified."
         }
       ],
       "missing_work": [

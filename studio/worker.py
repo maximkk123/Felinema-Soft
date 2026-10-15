@@ -14,6 +14,7 @@ import time
 from .paths import data_root
 from .runtime import Cancelled, JobContext, atomic_json, redact
 from .store import Store
+from autotube.gemini import GeminiDeferred
 
 
 class WorkerLock:
@@ -119,6 +120,8 @@ class Worker:
             self.store.finish_job(ident, status, result=result)
         except Cancelled as exc:
             self.store.finish_job(ident, "interrupted" if self.stopping.is_set() else "cancelled", error=str(exc))
+        except GeminiDeferred as exc:
+            self.store.defer_job(ident, exc.retry_at, str(exc))
         except Exception as exc:
             message = redact(str(exc))
             logging.error("Job %s failed: %s", ident, message)

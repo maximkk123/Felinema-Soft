@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="3.042162">
+<testsuite name="creative-presets-v7.spec.ts" timestamp="2026-10-15T19:19:01.827Z" hostname="" tests="1" failures="0" skipped="0" time="2.384" errors="0">
+<testcase name="creative course presets export, import and pin through the existing editor without granting publication" classname="creative-presets-v7.spec.ts" time="2.384">
+</testcase>
+</testsuite>
+</testsuites>

@@ -17,6 +17,7 @@ from .config import AutoTubeConfig, Channel, Production
 from .metadata import canonical_video_path, prepare_metadata
 from .publisher import YouTubePublisher, PublicationBlocked, UploadUncertain
 from .scheduling import future_slots, next_available_slot
+from .gemini import GeminiDeferred
 
 UTC=timezone.utc
 
@@ -59,6 +60,13 @@ class AutoTubeService:
                 CREATE TABLE IF NOT EXISTS niches(channel TEXT PRIMARY KEY,value TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS source_intervals(episode TEXT NOT NULL,channel TEXT NOT NULL,asset_hash TEXT NOT NULL,start REAL NOT NULL,end REAL NOT NULL,UNIQUE(episode,asset_hash,start,end));
             ''')
+            columns={row['name'] for row in db.execute('PRAGMA table_info(episodes)')}
+            if 'next_attempt_at' not in columns:
+                db.execute('ALTER TABLE episodes ADD COLUMN next_attempt_at REAL NOT NULL DEFAULT 0')
+            if 'started_at' not in columns:
+                db.execute('ALTER TABLE episodes ADD COLUMN started_at TEXT')
+                db.execute('UPDATE episodes SET started_at=created WHERE attempts>0 OR job_id IS NOT NULL')
+            db.execute('CREATE INDEX IF NOT EXISTS episodes_due ON episodes(state,next_attempt_at)')
             if not db.execute("SELECT 1 FROM settings WHERE key='config'").fetchone():
                 db.execute('INSERT INTO settings VALUES(?,?)',('config',AutoTubeConfig().model_dump_json()))
             db.execute("INSERT OR IGNORE INTO settings VALUES('running','false')")
@@ -225,38 +233,81 @@ class AutoTubeService:
         config,channel=self.channel_config(channel_id); config.mode='live'; config.publishing.enabled=False
         production=config.production.model_copy(deep=True)
         if production.format not in {'story','faceless'} and not production.source_asset_ids:raise ValueError('This format requires imported source materials')
-        if not self.courses.state(channel_id)['active'] and not production.story.get('script_text') and not production.master_prompt:raise ValueError('Approve a channel course or provide a manual script before testing')
+        course_state=self.courses.state(channel_id)
+        test_course=course_state['active'] or course_state['candidate']
+        if not test_course and not production.story.get('script_text') and not production.master_prompt:
+            if getattr(channel.niche,'proposal_method','local')!='local':
+                raise ValueError('Create and review the API niche proposal before this test; an unpaid test action does not authorize a paid niche request')
+            course_state=self.courses.propose(channel_id,method='local',approve_if_trusted=False)
+            test_course=course_state['active'] or course_state['candidate']
         if preview:
             from .models import StoryConfig
             story=StoryConfig.model_validate(production.story)
-            production.story=story.model_copy(update={'target_duration_seconds':min(30,story.target_duration_seconds),'generation_count':min(4,story.generation_count)}).model_dump()
+            updates={'target_duration_seconds':min(30,story.target_duration_seconds),'generation_count':min(4,story.generation_count)}
+            if story.story_blocks:
+                blocks=story.story_blocks[:updates['generation_count']]
+                updates.update(story_blocks=[block.model_dump() for block in blocks],script_text='\n\n'.join(block.text for block in blocks),duration_mode='natural')
+            production.story=StoryConfig.model_validate(story.model_dump()|updates).model_dump()
         estimate=self.test_estimate(channel_id,production=production)
         if estimate['requires_paid_approval']:
             if approved_cost_usd is None or not math.isfinite(approved_cost_usd) or approved_cost_usd<estimate['estimated_usd']:raise ValueError('Review the test estimate and explicitly approve its expected cost first')
             if approved_cost_usd>channel.budget.hard_per_video_usd:raise ValueError('Approved test amount exceeds the channel per-video hard cap')
-        episode=self._insert_episode(channel_id,'test:'+uuid.uuid4().hex,'custom',config,production)
-        return self._dispatch(episode)|{'test':True,'preview':preview,'publishing':'never','estimate':estimate}
+        episode=self._insert_episode(channel_id,'test:'+uuid.uuid4().hex,'custom',config,production,course_override=test_course)
+        return self._dispatch(episode)|{'test':True,'preview':preview,'publishing':'never','estimate':estimate,'course_id':test_course['id'] if test_course else None,'course_approved':bool(course_state['active']),'preview_scene_count':production.story.get('generation_count') if preview else None}
 
-    def test_estimate(self,channel_id,production=None,config_override=None):
+    def _forecast_production(self,channel_id,production,*,scheduled=False):
+        """Mirror scheduled course regeneration without changing saved user text."""
+        if not scheduled or production.format not in {'story','faceless'} or production.mode=='sources':return production
+        course=self.courses.state(channel_id)['active']
+        if not course:return production
+        result=production.model_copy(deep=True)
+        story=self._story(production)
+        brief=json.dumps({'approved_channel_course':course['profile'],'episode_instruction':production.master_prompt},ensure_ascii=False)
+        result.story=type(story).model_validate(story.model_dump()|{'input_mode':'idea','script_text':'','story_blocks':[],'idea':brief[:8000]}).model_dump()
+        return result
+
+    def test_estimate(self,channel_id,production=None,config_override=None,scheduled=False):
         config,channel=self.channel_config(channel_id,config_override); production=production or config.production
+        production=self._forecast_production(channel_id,production,scheduled=scheduled)
         estimate={'total':0,'within_budget':True,'warnings':[]}
         if production.format in {'story','faceless'}:
             from .story import estimate_story
-            forecast_story=self._story(production).model_copy(update={'channel_id':channel_id,'episode_id':'cost-preview'})
-            estimate=estimate_story(forecast_story,data_dir=self.data_dir)
+            forecast_story=self._story(production).model_copy(update={'channel_id':channel_id})
+            estimate=estimate_story(forecast_story,data_dir=self.data_dir,for_channel=True)
         else:
             from studio.budget import video_estimate
             estimate=video_estimate(production.project_config,production.format,data_dir=self.data_dir)
             estimate['within_budget']=estimate.get('prices_verified',False)
         amount=float(estimate.get('total',estimate.get('total_usd',0)))
         from .config import effective_llm_config
-        roles=['editor','writer','director','editor'] if not production.story.get('script_text') else []
+        roles=[]
+        story_workflow=production.format in {'story','faceless'} and production.mode!='sources'
+        if story_workflow and (not production.story.get('script_text') or production.story.get('input_mode')=='idea') and effective_llm_config(config,'writer').model:
+            from .workflows import writer_request_count
+            from .models import StoryConfig
+            roles=['editor','director','editor']+['writer']*writer_request_count(config,StoryConfig.model_validate(production.story))
+        elif not story_workflow and production.format not in {'edits','autocut'} and effective_llm_config(config,'director').model:
+            roles=['director']
         if config.editorial_review.enabled:roles+=['researcher','quality']
         if effective_llm_config(config,'publisher').model:roles+=['publisher']
         from .agents import role_reservation
-        editorial=sum(role_reservation(config,r,self.data_dir) for r in roles if effective_llm_config(config,r).model)
+        from collections import Counter
+        from urllib.parse import urlsplit
+        editorial_stages=[]
+        for role,count in Counter(roles).items():
+            profile=effective_llm_config(config,role)
+            if not profile.model:continue
+            cost=role_reservation(config,role,self.data_dir)*count
+            provider=profile.provider
+            if provider=='openai_compatible':
+                hostname=urlsplit(profile.base_url).hostname
+                provider='local' if hostname in {'localhost','127.0.0.1','::1'} else 'openai' if hostname=='api.openai.com' else 'openai_compatible'
+            editorial_stages.append({'stage':'autotube_'+role,'provider':provider,'model':profile.model,'units':count,'unit':'reserved_call','estimated_usd':cost,'price_verified':True,'price_status':'conservative_workflow_reservation','source':profile.gemini.price_source if provider=='gemini' else profile.base_url})
+        if config.editorial_review.enabled:
+            editorial_stages.append({'stage':'autotube_research_search','provider':'tavily','model':'search/basic','units':1,'unit':'reserved_call','estimated_usd':max(.05,config.llm.reservation_usd_per_call),'price_verified':True,'price_status':'conservative_workflow_reservation','source':'https://docs.tavily.com/documentation/api-credits'})
+        editorial=sum(stage['estimated_usd'] for stage in editorial_stages)
         amount+=editorial
-        return {'estimated_usd':amount,'editorial_reservation_usd':editorial,'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,'within_budget':estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,'story':estimate,'publishing':'never','scheduler_started':False}
+        return {'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,'within_budget':estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,'story':estimate,'publishing':'never','scheduler_started':False}
 
     def channel_forecast(self,channel_id,month=None):
         from .models import StoryConfig
@@ -264,11 +315,12 @@ class AutoTubeService:
         from zoneinfo import ZoneInfo
         config,channel=self.channel_config(channel_id)
         month=month or datetime.now(ZoneInfo(channel.timezone)).strftime('%Y-%m')
-        production=config.production
+        production=self._forecast_production(channel_id,config.production,scheduled=True)
+        per_video=self.test_estimate(channel_id,production=production,scheduled=True)
         counts={day:sum(rule.weekday==day for rule in channel.schedule) for day in range(7)}
         formats=[]
         for count in sorted(set(counts.values())-{0}):
-            formats.append({'id':'schedule-'+str(count),'format':production.format,'config':self._story(production).model_dump() if production.format in {'story','faceless'} else production.project_config,'schedule':{'videos_per_day':count,'weekdays':[day for day,total in counts.items() if total==count]}})
+            formats.append({'id':'schedule-'+str(count),'format':production.format,'config':self._story(production).model_dump() if production.format in {'story','faceless'} else production.project_config,'planning_context':'autotube','supplementary_stages':per_video['editorial_stages'],'per_video_budget_usd':channel.budget.hard_per_video_usd,'schedule':{'videos_per_day':count,'weekdays':[day for day,total in counts.items() if total==count]}})
         if channel.schedule_execution:
             execution=channel.schedule_execution
             stock_by_day={day:0 for day in range(7)}
@@ -295,10 +347,9 @@ class AutoTubeService:
                 current=scenario['channels'][0]
                 scenario['channels']=[current if item['channel_id']==channel_id else item for item in saved['channels']]
         forecast=calculate_budget(scenario,data_dir=self.data_dir)
-        per_video=self.test_estimate(channel_id)
         own=next(row for row in forecast['channels'] if row['channel_id']==channel_id)
         count=own['new_productions'];extra=per_video['editorial_reservation_usd']*count
-        baseline={'per_video_usd':per_video['estimated_usd'],'monthly_usd':None if own['conservative_api_usd'] is None else round(own['conservative_api_usd']+extra,6),'month':month,'editorial_reservation_monthly_usd':round(extra,6),'prices_known':forecast['prices_known'],'profile_version':channel.profile_version}
+        baseline={'per_video_usd':per_video['estimated_usd'],'monthly_usd':own['conservative_api_usd'],'month':month,'editorial_reservation_monthly_usd':round(extra,6),'prices_known':forecast['prices_known'],'profile_version':channel.profile_version}
         digest=hashlib.sha256(json.dumps({'scenario':scenario,'baseline':baseline},sort_keys=True).encode()).hexdigest()
         return {'forecast':forecast,'baseline':baseline,'scenario':scenario,'forecast_hash':digest,'no_paid_requests':True}
 
@@ -367,7 +418,7 @@ class AutoTubeService:
         return baseline
 
     def _economy_preflight(self,channel,production,*,scheduled=False,config_override=None):
-        estimate=self.test_estimate(channel.id,production=production,config_override=config_override)
+        estimate=self.test_estimate(channel.id,production=production,config_override=config_override,scheduled=scheduled)
         baseline=channel.budget.baseline
         ceiling=channel.budget.hard_per_video_usd
         monthly_ceiling=None
@@ -396,7 +447,7 @@ class AutoTubeService:
                 candidate=production.model_copy(deep=True)
                 try:
                     candidate.story=StoryConfig.model_validate(production.story|changes).model_dump()
-                    price=self.test_estimate(channel.id,production=candidate,config_override=config_override)
+                    price=self.test_estimate(channel.id,production=candidate,config_override=config_override,scheduled=scheduled)
                 except (ValueError,RuntimeError):continue
                 if price['within_budget'] and price['estimated_usd']<=ceiling:options.append((price['estimated_usd'],candidate,price,fallback.get('id','approved')))
             if options:
@@ -440,10 +491,23 @@ class AutoTubeService:
                 if daily+amount>selected.budget.daily_limit_usd+1e-9: raise ValueError('Daily channel budget exhausted')
             db.execute('INSERT INTO budget(month,channel,amount,label,created) VALUES(?,?,?,?,?)',(month,channel,amount,label,now_iso()))
 
-    def _insert_episode(self,channel,slot,kind,config,production,*,payload=None):
+    def _insert_episode(self,channel,slot,kind,config,production,*,payload=None,course_override=None):
+        with self.db() as db:
+            existing=db.execute('SELECT * FROM episodes WHERE channel=? AND slot=?',(channel,slot)).fetchone()
+        if existing and (existing['state'] not in {'queued','superseded'} or existing['job_id'] is not None or existing['attempts']>0 or existing['started_at']):
+            return dict(existing)
         ident=uuid.uuid4().hex
+        if production.format in {'story','faceless'} and production.story.get('visual_references'):
+            from studio.store import Store
+            from studio.visual_references import snapshot_reference_bindings
+            production=production.model_copy(deep=True)
+            production.story['visual_references']=snapshot_reference_bindings(production.story['visual_references'],Store(self.data_dir).asset)
         selected=next((c for c in config.channels if c.id==channel),None)
         course=self.courses.state(channel)['active'] if selected else None
+        if course_override is not None:
+            if not slot.startswith('test:') or course_override.get('channel')!=channel:
+                raise ValueError('An unapproved course snapshot is allowed only in a nonpublishing test for its own channel')
+            course=course_override
         policy='never' if slot.startswith(('demo:','manual:','test:')) else 'scheduled'
         frozen_config=config.model_dump()
         if selected:
@@ -457,7 +521,7 @@ class AutoTubeService:
             db.execute('INSERT OR IGNORE INTO episodes(id,channel,slot,kind,format,state,config,payload,created,updated) VALUES(?,?,?,?,?,?,?,?,?,?)',(ident,channel,slot,kind,production.format,'queued',json.dumps(snapshot,ensure_ascii=False),json.dumps(payload) if payload else None,now_iso(),now_iso()))
             # Future calendar entries have not incurred work yet. Refresh those
             # on the next tick; a started/retried job always retains its snapshot.
-            db.execute("UPDATE episodes SET kind=?,format=?,config=?,payload=?,state='queued',updated=? WHERE channel=? AND slot=? AND state IN ('queued','superseded') AND job_id IS NULL AND attempts=0",(kind,production.format,json.dumps(snapshot,ensure_ascii=False),json.dumps(payload) if payload else None,now_iso(),channel,slot))
+            db.execute("UPDATE episodes SET kind=?,format=?,config=?,payload=?,state='queued',updated=? WHERE channel=? AND slot=? AND state IN ('queued','superseded') AND job_id IS NULL AND attempts=0 AND started_at IS NULL",(kind,production.format,json.dumps(snapshot,ensure_ascii=False),json.dumps(payload) if payload else None,now_iso(),channel,slot))
             row=db.execute('SELECT * FROM episodes WHERE channel=? AND slot=?',(channel,slot)).fetchone()
         return dict(row)
 
@@ -467,7 +531,7 @@ class AutoTubeService:
         return dict(row)
 
     def _update(self,ident,**fields):
-        allowed={'state','job_id','attempts','topic','content_hash','payload','metadata','video_id','error','slot'}
+        allowed={'state','job_id','attempts','topic','content_hash','payload','metadata','video_id','error','slot','next_attempt_at','started_at'}
         if set(fields)-allowed: raise ValueError('Unsupported episode fields')
         fields['updated']=now_iso()
         with self.db() as db: db.execute('UPDATE episodes SET '+','.join(key+'=?' for key in fields)+' WHERE id=?',(*fields.values(),ident))
@@ -515,12 +579,15 @@ class AutoTubeService:
                 story=story.model_copy(update={'visual_style':visual['description'],'style_profile':visual,'character_mode':profile.get('character_policy','auto'),'recurring_characters':profile.get('recurring_characters',[]),'language':selected.language if selected else profile['language'],'channel_id':episode['channel'],'episode_id':episode['id']})
             if course and frozen.get('publish_policy')=='scheduled':
                 if story.image_provider=='demo' or story.animation_provider=='demo':raise ValueError('Automatic production requires real image/animation providers; use Free Demo for procedural fixtures')
-                story=story.model_copy(update={'input_mode':'idea','script_text':'','idea':production.master_prompt})
+                story=story.model_copy(update={'input_mode':'idea','script_text':'','story_blocks':[],'idea':production.master_prompt})
             if config.mode=='live':
                 if (not story.script_text or story.input_mode=='idea') and effective_llm_config(config,'writer').model:
                     if not production.master_prompt: production.master_prompt=story.idea
                     script,narration=workflow.generated_script()
-                    story=story.model_copy(update={'input_mode':'script','script_text':narration,'adapt_script':False,'title':script.title,'generation_count':len(script.scenes)})
+                    if len(script.scenes)!=story.generation_count:
+                        raise ValueError('Generated story does not match the selected scene count; no visual generation was started')
+                    blocks=[{'block_id':f'scene-{index+1:03d}','text':scene.narration,'heading':scene.heading,'visual_prompt':scene.visual_query,'motion_prompt':scene.motion_prompt} for index,scene in enumerate(script.scenes)]
+                    story=type(story).model_validate(story.model_dump()|{'input_mode':'script','script_source':'generated','script_text':narration,'adapt_script':False,'title':script.title,'story_blocks':blocks})
                 elif story.script_text: workflow.review(story.script_text)
                 from studio.cloud import budget_summary
                 editorial_cost=budget_summary(self.data_dir,'autotube:'+episode['id'])['total_accounted_usd']
@@ -668,7 +735,8 @@ class AutoTubeService:
 
     def _dispatch(self,episode):
         try:
-            self._update(episode['id'],state='running',attempts=episode['attempts']+1,error=None)
+            self._update(episode['id'],state='running',attempts=episode['attempts']+1,error=None,
+                         started_at=episode.get('started_at') or now_iso(),next_attempt_at=0)
             payload=self._payload(episode)
             frozen=json.loads(episode['config']); channel=frozen.get('channel_profile')
             if channel:
@@ -679,6 +747,12 @@ class AutoTubeService:
             self._update(episode['id'],state='running',job_id=job['id'])
             self.log('Episode '+episode['id'][:8]+' sent to shared render worker')
             return dict(job,episode_id=episode['id'])
+        except GeminiDeferred as exc:
+            self._update(episode['id'],state='waiting_quota',attempts=episode['attempts'],
+                         next_attempt_at=exc.retry_at,error=str(exc))
+            self.log('Episode '+episode['id'][:8]+' waits for its selected Gemini project quota')
+            return {'id':episode['id'],'episode_id':episode['id'],'job_id':None,
+                    'status':'waiting_quota','next_attempt_at':exc.retry_at,'error':str(exc)}
         except Exception as exc:
             self._update(episode['id'],state='blocked',error=str(exc)); self.log(str(exc),'error'); raise
 
@@ -695,6 +769,8 @@ class AutoTubeService:
         return self._dispatch(episode)
 
     def start_story(self,channel_id=None,story_config=None):
+        if isinstance(story_config,dict) and story_config.get('generation_policy')=='cache_only':
+            raise ValueError('Пересборка только из готовых материалов пока доступна во вкладке Story. AutoTube не запускал редакционные запросы или новое задание.')
         config=self.config(); channel=next((c for c in config.channels if c.id==(channel_id or config.channels[0].id)),None)
         if not channel: raise ValueError('Channel was not found')
         config,channel=self.channel_config(channel.id,config)
@@ -777,8 +853,32 @@ class AutoTubeService:
         warnings.append('Readiness checks do not verify a paid provider request, Windows launch or a live YouTube upload.')
         return {'ok':all(item['ok'] for item in checks),'checks':checks,'warnings':warnings}
 
+    def _prepare_automatic_courses(self,config):
+        """Bootstrap only explicitly trusted automatic direction; never replace an active course."""
+        for channel in config.channels:
+            if not (channel.enabled and channel.operating_mode=='autotube' and channel.scheduler_enabled
+                    and channel.id in config.scheduler.active_channel_ids and not channel.pause_reason):
+                continue
+            if channel.active_course_id or channel.niche.mode!='auto':continue
+            if channel.niche.require_initial_approval or not channel.niche.trust_auto_selection:continue
+            try:
+                state=self.courses.state(channel.id)
+                if state['active']:continue
+                if state['candidate']:
+                    candidate=state['candidate']
+                    self.courses.approve(channel.id,candidate['id'],candidate['version'],approval='explicit_trust_auto_selection')
+                else:
+                    method=getattr(channel.niche,'proposal_method','local')
+                    if method=='api':
+                        from .niche_research import NicheResearch
+                        NicheResearch(self).ensure_automatic(channel.id)
+                    self.courses.propose(channel.id,method=method)
+            except (ValueError,RuntimeError) as exc:
+                self.log('Automatic course preparation for '+channel.id+': '+str(exc),'error')
+        return self.config()
+
     def start(self):
-        config=self.config()
+        config=self._prepare_automatic_courses(self.config())
         eligible=[c for c in config.channels if self.channel_eligible(c,config)['eligible']]
         if not eligible:raise ValueError('Select an active group, approve its channel courses and enable AutoTube scheduling for at least one channel')
         from studio.runtime import ffmpeg,ffprobe
@@ -815,9 +915,12 @@ class AutoTubeService:
         with self._mutex,process_lock(self.directory/'scheduler.lock') as acquired:
             if not acquired:return
             self.reconcile();self._finish_metadata();self.set_setting('heartbeat',now_iso())
-            if not self.setting('running'):return
-            config=self.config();now=now or datetime.now(UTC)
+            now=now or datetime.now(UTC)
+            running=bool(self.setting('running'))
+            config=self._prepare_automatic_courses(self.config()) if running else self.config()
             eligible={c.id:c for c in config.channels if self.channel_eligible(c,config)['eligible']}
+            resumed=self._resume_deferred(now,config,eligible if running else {})
+            if not running:return
             with self.db() as db:
                 from zoneinfo import ZoneInfo
                 for row in db.execute("SELECT id,channel,error,updated FROM episodes WHERE state='blocked' AND (error LIKE 'Daily%budget exhausted%' OR error LIKE 'Monthly%budget exhausted%')").fetchall():
@@ -838,12 +941,15 @@ class AutoTubeService:
                         slots += [{'slot':'test:scenario:'+window.scenario_id+':'+str(index),'kind':'custom'} for index in range(window.test_videos)]
                 valid={item['slot'] for item in slots}
                 with self.db() as db:
-                    pending=db.execute("SELECT id,slot FROM episodes WHERE channel=? AND state='queued' AND attempts=0 AND job_id IS NULL",(channel.id,)).fetchall()
+                    pending=db.execute("SELECT id,slot FROM episodes WHERE channel=? AND state='queued' AND attempts=0 AND job_id IS NULL AND started_at IS NULL",(channel.id,)).fetchall()
                     for row in pending:
                         if row['slot'] not in valid and not row['slot'].startswith(('manual:','demo:')):
                             db.execute("UPDATE episodes SET state='superseded',error='Calendar changed before production started',updated=? WHERE id=?",(now_iso(),row['id']))
                 for slot in slots:
-                    self._insert_episode(channel.id,slot['slot'],slot['kind'],effective,production)
+                    try:self._insert_episode(channel.id,slot['slot'],slot['kind'],effective,production)
+                    except (ValueError,RuntimeError) as exc:
+                        self.log('Channel '+channel.id+' cannot prepare its episode: '+str(exc),'error')
+                        break
             self._recover_thumbnails(config)
             with self.db() as db:
                 ready=[dict(row) for row in db.execute("SELECT * FROM episodes WHERE state='ready' ORDER BY slot")]
@@ -868,7 +974,7 @@ class AutoTubeService:
             ordered=sorted(candidates,key=lambda channel:(last_served.get(channel,''),candidates[channel]['slot'],channel))
             dispatched=0
             for channel in ordered:
-                if dispatched>=min(capacity,config.scheduler.max_jobs_per_tick):break
+                if dispatched>=min(capacity,max(0,config.scheduler.max_jobs_per_tick-resumed)):break
                 episode=candidates[channel]
                 local=json.loads(episode['config'])['production'].get('story',{}).get('animation_provider')=='local'
                 if local and local_active>=config.scheduler.max_local_model_jobs:continue
@@ -881,16 +987,55 @@ class AutoTubeService:
                     self.set_setting('channel_cooldown',cooldown)
                     continue
 
+    def _resume_deferred(self,now,config,eligible):
+        """Resume due work from the immutable episode snapshot without quota busy loops."""
+        with self.db() as db:
+            active=[dict(row) for row in db.execute("SELECT * FROM episodes WHERE state IN ('running','submitting')")]
+            waiting=[dict(row) for row in db.execute("SELECT * FROM episodes WHERE state='waiting_quota' AND next_attempt_at<=? ORDER BY next_attempt_at,created",(now.timestamp(),))]
+        capacity=max(0,min(4,config.scheduler.max_concurrent_renders)-len(active))
+        occupied={item['channel'] for item in active}
+        local_active=sum(json.loads(item['config'])['production'].get('story',{}).get('animation_provider')=='local' for item in active)
+        channels={channel.id for channel in config.channels}
+        attempted=0
+        for episode in waiting:
+            if capacity<=0 or attempted>=config.scheduler.max_jobs_per_tick:break
+            manual=episode['slot'].startswith(('manual:','demo:','test:'))
+            if episode['channel'] in occupied:continue
+            if not (manual and (episode['channel'] in channels or episode['channel']=='demo')) and episode['channel'] not in eligible:continue
+            local=json.loads(episode['config'])['production'].get('story',{}).get('animation_provider')=='local'
+            if local and local_active>=config.scheduler.max_local_model_jobs:continue
+            attempted+=1;occupied.add(episode['channel'])
+            try:
+                result=self._dispatch(episode)
+                if result.get('status')!='waiting_quota':
+                    capacity-=1
+                    if local:local_active+=1
+            except Exception:
+                # A real failure keeps the ordinary blocked state and consumes
+                # an attempt; quota waits were handled by _dispatch above.
+                continue
+        return attempted
+
     def _recover_thumbnails(self,config):
         with self.db() as db: episodes=[dict(row) for row in db.execute("SELECT * FROM episodes WHERE state IN ('scheduled','published') AND video_id IS NOT NULL")]
-        for episode in episodes[:config.scheduler.max_jobs_per_tick]:
+        attempted=0
+        for episode in episodes:
+            if attempted>=config.scheduler.max_jobs_per_tick:break
             journal=self.directory/'episodes'/episode['id']/'upload_state.json'
             if not journal.exists(): continue
             state=json.loads(journal.read_text(encoding='utf-8'))
-            if state.get('thumbnail_status')!='failed' or state.get('thumbnail_attempts',0)>=3: continue
+            status=state.get('thumbnail_status')
+            needs_readback=status in {'readback_pending','upload_uncertain'} or (status=='uploaded' and state.get('thumbnail_readback',{}).get('verified') is not True)
+            if needs_readback:
+                if state.get('thumbnail_readback_attempts',0)>=5:continue
+            elif status!='failed' or state.get('thumbnail_attempts',0)>=3:continue
             channel=next((c for c in config.channels if c.id==episode['channel']),None)
             if not channel or not self.channel_eligible(channel,config)['eligible'] or not (channel.publishing or config.publishing).enabled:continue
-            try: self.publisher_for(channel,json.loads(episode['config']).get('network_profile') or {'id':None,'version':0,'mode':'direct','scope':'publishing'}).upload_thumbnail(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video_id=episode['video_id'],thumbnail=self.thumbnail_file(episode['id']),journal=journal,kind=episode['kind'])
+            frozen=json.loads(episode['config'])
+            if frozen.get('channel_profile',{}).get('youtube_channel_id',channel.youtube_channel_id)!=channel.youtube_channel_id:
+                self.log('Thumbnail: YouTube account changed after this episode was created','error');continue
+            attempted+=1
+            try: self.publisher_for(channel,frozen.get('network_profile') or {'id':None,'version':0,'mode':'direct','scope':'publishing'}).upload_thumbnail(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video_id=episode['video_id'],thumbnail=self.thumbnail_file(episode['id']),journal=journal,kind=episode['kind'])
             except (ValueError,FileNotFoundError) as exc: self.log('Thumbnail: '+str(exc),'error')
 
     def _publish(self,episode,config,now):
@@ -950,7 +1095,7 @@ class AutoTubeService:
 
     def _finish_metadata(self):
         # Called only by the scheduler worker, never by a GET endpoint.
-        with self.db() as db: episodes=[dict(row) for row in db.execute("SELECT * FROM episodes WHERE state='ready' AND channel<>'demo'")]
+        with self.db() as db: episodes=[dict(row) for row in db.execute("SELECT * FROM episodes WHERE state IN ('ready','waiting_metadata') AND channel<>'demo' AND next_attempt_at<=?",(time.time(),))]
         for episode in episodes:
             directory=self.directory/'episodes'/episode['id']; checkpoint=directory/'metadata-finalized.json'
             if checkpoint.exists(): continue
@@ -969,6 +1114,9 @@ class AutoTubeService:
                 workflow._write('metadata.json',metadata)
                 suggestions=workflow.analyst({'status':'ready','issues':[],'errors':[]})
                 workflow._write('metadata-finalized.json',{'ready':True,'recommendations':suggestions})
+                self._update(episode['id'],state='ready',next_attempt_at=0,error=None)
+            except GeminiDeferred as exc:
+                self._update(episode['id'],state='waiting_metadata',next_attempt_at=exc.retry_at,error=str(exc))
             except Exception as exc:
                 self._update(episode['id'],state='blocked',error='Metadata: '+str(exc)); self.log(str(exc),'error')
 
@@ -1007,7 +1155,7 @@ class AutoTubeService:
             niches={row['channel']:json.loads(row['value']) for row in db.execute('SELECT * FROM niches')}
         jobs=[]
         for episode in episodes:
-            public={key:episode[key] for key in ('id','channel','slot','kind','format','state','job_id','attempts','topic','video_id','error','created','updated')}
+            public={key:episode[key] for key in ('id','channel','slot','kind','format','state','job_id','attempts','topic','video_id','error','created','updated','next_attempt_at')}
             frozen=json.loads(episode['config']); public['publish_policy']=frozen.get('publish_policy','never' if episode['slot'].startswith(('test:','demo:','manual:')) else 'scheduled'); public['course_id']=(frozen.get('course') or {}).get('id'); public['profile_version']=(frozen.get('channel_profile') or {}).get('profile_version')
             public['video_url']=None; public['thumbnail_url']=None
             has_video=False

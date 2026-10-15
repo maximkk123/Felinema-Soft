@@ -1,7 +1,7 @@
-"""An explicit After Effects handoff, without pretending native effects are AE plugins.
+"""Source-layer AE compositions and the compatible prepared-template handoff.
 
-The portable JSX imports a verified, flattened native render and retains the
-original timeline as JSON. Rendering a prepared AEP needs installed Adobe tools.
+JSX construction is contract-tested. Adobe execution must be verified separately
+on an installed compatible Windows machine; no Linux test implies live AE use.
 """
 from __future__ import annotations
 
@@ -82,10 +82,12 @@ def diagnose(settings:RendererSettings|dict|None=None):
     return {'platform':platform.system(),'platform_supported':supported,'bridge_export_available':True,
             'render_available':supported and files['aerender']['exists'] and files['template']['exists'] and not errors,
             'automatic_template_available':platform.system()=='Windows' and all(item['exists'] for item in files.values()) and bool(settings.template_comp and settings.placeholder_layer) and not errors,
+            'automatic_source_available':platform.system()=='Windows' and files['afterfx']['exists'] and files['aerender']['exists'] and not errors,
             'files':files,'errors':errors,'plugins_checked':False,'version_checked':False,
             'required_effects':settings.required_effects,'minimum_ae_version':settings.minimum_ae_version,
             'windows_execution_verified':False,
-            'limitations':['Экспорт JSX содержит готовый native-слой и исходный timeline JSON; FFmpeg-эффекты не превращаются в редактируемые Adobe-плагины.',
+            'source_composition_support':source_capabilities(),
+            'limitations':['Ручной экспорт JSX/шаблонный мост содержит готовый native-слой; source-режим без шаблона строит отдельные исходные слои, кривые времени и поддерживаемые свойства Adobe.',
                            'Автоматический мост требует Windows, точного имени композиции и AVLayer-placeholder; версия и matchName эффектов проверяются внутри Adobe перед подготовкой копии AEP.',
                            'В этой среде Adobe не установлен; исполнение JSX и совместимость сторонних plugins требуют проверки на Windows.']}
 
@@ -99,8 +101,9 @@ def _settings(renderer):
 def preflight_configured(renderer):
     settings=_settings(renderer)
     report=diagnose(settings)
-    if not report['automatic_template_available']:
-        raise ValueError('Автоматический After Effects render требует Windows, установленных AfterFX/aerender, AEP-шаблона, имени композиции и placeholder-слоя. '+ ' '.join(report['errors']))
+    available=report['automatic_template_available'] if settings.template else report['automatic_source_available']
+    if not available:
+        raise ValueError('Автоматический After Effects render требует Windows и установленных AfterFX/aerender; для AEP-шаблона также нужны композиция и placeholder-слой. '+ ' '.join(report['errors']))
     if settings.minimum_ae_version and not __import__('re').fullmatch(r'\d+(?:\.\d+){0,3}',settings.minimum_ae_version):
         raise ValueError('Минимальная версия Adobe должна быть числовой, например 24.0.')
     return report
@@ -187,6 +190,283 @@ def build_template_jsx(spec:dict):
 '''
 
 
+def source_capabilities():
+    """Only executable mappings are advertised; all require live Adobe review."""
+    return {'mode':'source_layers','live_adobe_verified':False,
+            'implemented':['source import','per-span precomposition/crop','frame-sampled time remapping',
+                           'fit/fill without stretch','cut/fade transitions','zoom keyframes','damped shake',
+                           'Adobe transform motion blur','Gaussian blur','Glow','static subtitles',
+                           'final mixed audio import'],
+            'effects':[{'match_name':'ADBE Gaussian Blur 2','parameters':['ADBE Gaussian Blur 2-0001'],
+                        'units':['pixels'],'status':'contract_only; runtime checks matchName'},
+                       {'match_name':'ADBE Glo2','parameters':['ADBE Glo2-0003','ADBE Glo2-0004'],
+                        'units':['pixels','intensity'],'status':'contract_only; runtime checks matchName'}],
+            'unsupported':['third-party plugin recipes','object segmentation/tracking','3D/particles',
+                           'LUT/color grading','RGB split','vignette/grain','kinetic subtitle presets',
+                           'advertisements/overlays/brand layouts','DROP accent recipes'],
+            'audio':'Measured Native mix is imported as WAV; source video is rebuilt from original footage.'}
+
+
+def validate_source_config(config):
+    """Fail before rendering when a selected operation lacks an AE mapping."""
+    from .models import ProjectConfig
+    config=config if isinstance(config,ProjectConfig) else ProjectConfig.model_validate(config)
+    missing=[];effects=config.effects
+    if config.transition not in ('cut','fade'):missing.append('переход '+config.transition)
+    for name in ('lut_id','rgb_split','vignette','grain','flash','dynamic_accents'):
+        if getattr(effects,name):missing.append(name)
+    if effects.contrast!=1 or effects.saturation!=1 or effects.brightness:missing.append('цветокоррекция')
+    if config.edits.face_tracking:missing.append('face tracking')
+    if config.edits.drop.enabled:missing.append('DROP')
+    if config.banners.template!='one' or config.banners.ad.enabled:missing.append('баннер/рекламный layout')
+    if config.overlays:missing.append('overlay')
+    if config.hook.mode!='off':missing.append('hook layout')
+    if config.subtitles.enabled:
+        style=config.subtitles
+        if style.animation!='none' or style.exit_animation!='none' or style.preset!='clean' or style.word_mode!='phrase':missing.append('кинетический стиль субтитров')
+        if style.shadow or style.background or style.glow:missing.append('тень/фон/glow субтитров')
+        if style.keywords or any(cue.accent for cue in style.cues):missing.append('выделение слов/фраз цветом')
+    if config.mode=='faceless':missing.append('Faceless camera/scene transformations')
+    if missing:raise ValueError('Source-режим AE не поддерживает выбранные операции: '+', '.join(missing)+'. Используйте совместимый AEP-шаблон или явно измените настройки; операции не будут пропущены молча.')
+    return config
+
+
+def build_source_spec(timeline,ctx,*,audio_path,prepared_path,status_path):
+    """Convert a validated common timeline into data for a trusted JSX recipe."""
+    from .models import TimelineSpec
+    from .timeline import dimensions,output_to_source
+    timeline=TimelineSpec.model_validate(timeline)
+    config=validate_source_config(timeline.config)
+    if not timeline.spans or timeline.final_duration<=0:raise ValueError('Пустой исходный timeline для After Effects')
+    if timeline.ad_duration or timeline.layers:raise ValueError('Неподдерживаемые дополнительные слои AE должны иметь явный adapter')
+    if config.subtitles.enabled and any(cue.accent for cue in timeline.cues):
+        raise ValueError('Source-режим AE пока не имеет adapter для цветового акцента исходной реплики')
+    width,height=dimensions(config.resolution,config.format)
+    sources={};layers=[]
+    for number,span in enumerate(timeline.spans):
+        asset=ctx.asset(span.asset_id);path=Path(asset['path']).absolute();meta=asset['metadata']
+        if not _regular(path):raise ValueError('Исходный материал AE должен быть обычным файлом')
+        if not meta.get('width') or not meta.get('height'):raise ValueError('Исходник AE не содержит изображения')
+        if not 0<=span.src_in<span.src_out or not 0<=span.out_in<span.out_out<=timeline.final_duration+.001:
+            raise ValueError('Некорректные исходные/выходные интервалы Adobe')
+        still=meta.get('type')=='image'
+        if not still and span.src_out>float(meta.get('duration',0))+.065:raise ValueError('AE interval выходит за исходный файл')
+        sources[span.asset_id]={'id':span.asset_id,'path':str(path),'width':int(meta['width']),
+                               'height':int(meta['height']),'duration':meta.get('duration',0),
+                               'still':still,'sha256':asset.get('hash'),
+                               'size':path.stat().st_size,'mtime_ns':path.stat().st_mtime_ns}
+        duration=span.out_out-span.out_in
+        times=[0.,duration]
+        if span.speed_curve:
+            times=[frame/timeline.fps for frame in range(math.ceil(duration*timeline.fps))]+[duration]
+        values=[output_to_source(span,span.out_in+at) for at in times]
+        fade_in=max(0,layers[-1]['end']-span.out_in) if layers else 0
+        zoom_times=[];zoom_multipliers=[]
+        if config.effects.zoom:
+            frames=max(2,round(duration*timeline.fps))
+            zoom_times=[span.out_in+frame/timeline.fps for frame in range(frames)]
+            zoom_multipliers=[1+config.effects.zoom*math.sin(math.pi*frame/(frames-1))**2 for frame in range(frames)]
+        layers.append({'name':f'Felinema shot {number+1}','source_id':span.asset_id,
+                       'start':span.out_in,'end':span.out_out,'duration':duration,
+                       'crop':span.crop.model_dump(),'remap_times':times,'remap_values':values,
+                       'fade_in':fade_in,'seed':number+1,
+                       'zoom_times':zoom_times,'zoom_multipliers':zoom_multipliers})
+    required=[]
+    if config.effects.blur:required.append('ADBE Gaussian Blur 2')
+    if config.effects.glow:required.append('ADBE Glo2')
+    captions=[cue.model_dump() for cue in timeline.cues] if config.subtitles.enabled else []
+    return {'schema':1,'mode':'source_layers','name':config.name,'width':width,'height':height,
+            'fps':timeline.fps,'duration':timeline.final_duration,'sources':list(sources.values()),
+            'layers':layers,'effects':config.effects.model_dump(),'fit':config.fit,'captions':captions,
+            'subtitle_style':config.subtitles.model_dump(exclude={'cues'}),'required_effects':required,
+            'minimum_version':'24.0','audio':str(Path(audio_path).resolve()),
+            'prepared':str(Path(prepared_path).resolve()),'status':str(Path(status_path).resolve()),
+            'comp':'FELINEMA_RENDER','adobe_execution_verified':False}
+
+
+def build_source_jsx(spec):
+    """No source text can become an expression, path command or script fragment."""
+    literal=json.dumps(spec,ensure_ascii=True,allow_nan=False)
+    return '''// Felinema source-layer composition; trusted implementation, data-only input.
+(function () {
+    var spec = '''+literal+r''';
+    var owned = false;
+    function quote(v) { return '"' + String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\r/g,'\\r').replace(/\n/g,'\\n') + '"'; }
+    function report(ok, message) {
+        var f = new File(spec.status); f.encoding = "UTF-8";
+        if (!f.open("w")) { throw new Error("Cannot write Adobe source status"); }
+        f.write('{"ok":'+(ok?'true':'false')+',"message":'+quote(message)+',"ae_version":'+quote(app.version)+'}'); f.close();
+    }
+    function setEffect(layer, matchName, parameters) {
+        var effect = layer.property("ADBE Effect Parade").addProperty(matchName);
+        if (!effect) { throw new Error("Cannot apply effect: " + matchName); }
+        for (var key in parameters) {
+            if (!parameters.hasOwnProperty(key)) { continue; }
+            var property = effect.property(key);
+            if (!property) { throw new Error("Missing effect parameter matchName: " + key); }
+            property.setValue(parameters[key]);
+        }
+    }
+    function versionAtLeast(current, required) {
+        var a=String(current).split('.'), b=String(required).split('.');
+        for(var v=0;v<b.length;v++) {
+            var av=parseInt(a[v]||'0',10), bv=parseInt(b[v],10);
+            if(av>bv) { return true; } if(av<bv) { return false; }
+        }
+        return true;
+    }
+    function resolveFont(name) {
+        if (!app.fonts || !app.fonts.allFonts) { throw new Error("Source captions require the Adobe font inventory API"); }
+        var groups=app.fonts.allFonts;
+        for (var g=0;g<groups.length;g++) {
+            for (var i=0;i<groups[g].length;i++) {
+                var font=groups[g][i];
+                if ((font.postScriptName===name || font.familyName===name) && !font.isSubstitute) { return font.postScriptName; }
+            }
+        }
+        throw new Error("Missing caption font: "+name);
+    }
+    try {
+        if (app.project && (app.project.numItems>0 || app.project.file)) { throw new Error("Separate empty AfterFX instance required; existing project preserved"); }
+        owned=true; app.beginSuppressDialogs();
+        if (!versionAtLeast(app.version,spec.minimum_version)) { throw new Error("Adobe version below source recipe minimum"); }
+        var installed={};
+        for (var e=0;e<app.effects.length;e++) { installed[app.effects[e].matchName]=true; }
+        for (var r=0;r<spec.required_effects.length;r++) {
+            if (!installed[spec.required_effects[r]]) { throw new Error("Missing effect matchName: "+spec.required_effects[r]); }
+        }
+        var project=app.project || app.newProject(), footage={}, sources={};
+        for (var s=0;s<spec.sources.length;s++) {
+            var source=spec.sources[s], file=new File(source.path);
+            if (!file.exists) { throw new Error("Missing source: "+source.id); }
+            footage["source:"+source.id]=project.importFile(new ImportOptions(file)); sources["source:"+source.id]=source;
+            if (footage["source:"+source.id].footageMissing) { throw new Error("Missing imported source: "+source.id); }
+        }
+        var comp=project.items.addComp(spec.comp,spec.width,spec.height,1,spec.duration,spec.fps);
+        comp.motionBlur=!!spec.effects.motion_blur; comp.shutterAngle=180;
+        for (var n=0;n<spec.layers.length;n++) {
+            var item=spec.layers[n], src=sources["source:"+item.source_id], crop=item.crop;
+            var cw=Math.max(2,Math.round(src.width*crop.w)), ch=Math.max(2,Math.round(src.height*crop.h));
+            var shot=project.items.addComp(item.name,cw,ch,1,item.duration,spec.fps);
+            var video=shot.layers.add(footage["source:"+item.source_id]); video.audioEnabled=false;
+            video.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([src.width*crop.x+cw/2,src.height*crop.y+ch/2]);
+            video.property("ADBE Transform Group").property("ADBE Position").setValue([cw/2,ch/2]);
+            if (!src.still) {
+                if (!video.canSetTimeRemapEnabled) { throw new Error("Time remap unsupported for source "+item.source_id); }
+                video.timeRemapEnabled=true;
+                var remap=video.property("ADBE Time Remapping");
+                while(remap.numKeys) { remap.removeKey(remap.numKeys); }
+                remap.setValuesAtTimes(item.remap_times,item.remap_values);
+                for(var k=1;k<=remap.numKeys;k++) { remap.setInterpolationTypeAtKey(k,KeyframeInterpolationType.LINEAR,KeyframeInterpolationType.LINEAR); }
+            }
+            video.inPoint=0;video.outPoint=item.duration;
+            var layer=comp.layers.add(shot); layer.startTime=item.start;layer.inPoint=item.start;layer.outPoint=item.end;
+            layer.motionBlur=!!spec.effects.motion_blur;
+            var scale=(spec.fit==="fill"?Math.max(spec.width/cw,spec.height/ch):Math.min(spec.width/cw,spec.height/ch))*100;
+            var transform=layer.property("ADBE Transform Group"), scaling=transform.property("ADBE Scale");
+            scaling.setValue([scale,scale]);
+            if(item.zoom_times.length) {
+                var zoomValues=[];
+                for(var z=0;z<item.zoom_multipliers.length;z++) { zoomValues.push([scale*item.zoom_multipliers[z],scale*item.zoom_multipliers[z]]); }
+                scaling.setValuesAtTimes(item.zoom_times,zoomValues);
+                for(var zk=1;zk<=scaling.numKeys;zk++) { scaling.setInterpolationTypeAtKey(zk,KeyframeInterpolationType.LINEAR,KeyframeInterpolationType.LINEAR); }
+            }
+            if(spec.effects.shake) {
+                var amount=spec.effects.shake*spec.width*.012;
+                transform.property("ADBE Position").expression="var t=Math.max(0,time-inPoint);var d=Math.max(.001,outPoint-inPoint);var a="+amount+"*Math.exp(-4*t/d);value+[Math.sin(t*47+"+item.seed+")*a,Math.sin(t*61+"+item.seed+")*a];";
+            }
+            if(item.fade_in>0) { transform.property("ADBE Opacity").setValuesAtTimes([item.start,item.start+item.fade_in],[0,100]); }
+            if(spec.effects.blur) { setEffect(layer,"ADBE Gaussian Blur 2",{"ADBE Gaussian Blur 2-0001":spec.effects.blur}); }
+            if(spec.effects.glow) { setEffect(layer,"ADBE Glo2",{"ADBE Glo2-0003":12,"ADBE Glo2-0004":spec.effects.glow}); }
+        }
+        if(spec.captions.length) {
+            var style=spec.subtitle_style, hex=style.color.substring(1), textScale=Math.min(spec.width,spec.height)/1080;
+            var color=[parseInt(hex.substring(0,2),16)/255,parseInt(hex.substring(2,4),16)/255,parseInt(hex.substring(4,6),16)/255];
+            for(var c=0;c<spec.captions.length;c++) {
+                var cue=spec.captions[c], padding=Math.min(spec.width*.20,Math.max(spec.width*.035,style.margin_horizontal*textScale));
+                var caption=comp.layers.addBoxText([spec.width-2*padding,spec.height*.25],style.uppercase?cue.text.toUpperCase():cue.text);
+                var textProperty=caption.property("ADBE Text Properties").property("ADBE Text Document"), document=textProperty.value;
+                document.font=resolveFont(cue.font||style.font);document.fontSize=Math.max(8,style.size*textScale);document.fillColor=color;document.applyFill=true;
+                document.justification=ParagraphJustification.CENTER_JUSTIFY;document.fauxBold=!!style.bold&&style.font_weight>=600;document.fauxItalic=!!style.italic;
+                document.autoLeading=false;document.leading=document.fontSize*style.line_spacing;
+                document.tracking=style.spacing*textScale*1000/Math.max(1,document.fontSize);
+                var outline=style.outline_color.substring(1);
+                document.applyStroke=style.outline>0;document.strokeWidth=style.outline*textScale;
+                document.strokeColor=[parseInt(outline.substring(0,2),16)/255,parseInt(outline.substring(2,4),16)/255,parseInt(outline.substring(4,6),16)/255];
+                textProperty.setValue(document);
+                var margin=Math.min(spec.height*.3,Math.max(spec.height*.05,style.margin*textScale));
+                var y=style.position==="top"?margin:style.position==="center"?spec.height*.375:spec.height*.75-margin;
+                caption.property("ADBE Transform Group").property("ADBE Position").setValue([padding,y]);
+                caption.inPoint=cue.start;caption.outPoint=cue.end;
+            }
+        }
+        var audioFile=new File(spec.audio);
+        if(!audioFile.exists) { throw new Error("Measured final audio is missing"); }
+        var audio=comp.layers.add(project.importFile(new ImportOptions(audioFile)));
+        audio.startTime=0;audio.inPoint=0;audio.outPoint=spec.duration;audio.audioEnabled=true;
+        project.save(new File(spec.prepared));
+        report(true,"Created source-layer composition with checked effects and measured timeline");
+    } catch(error) { report(false,String(error)); }
+    finally { if(owned) { app.endSuppressDialogs(false);app.quit(); } }
+})();
+'''
+
+
+def render_source_configured(settings,native_video,timeline,output_dir,ctx):
+    """Create an AEP from actual source layers, then render its final composition."""
+    work=Path(output_dir)/'after-effects';work.mkdir(parents=True,exist_ok=True)
+    attempt=uuid.uuid4().hex[:12]
+    spec=build_source_spec(timeline,ctx,audio_path=work/'mix.wav',prepared_path=work/f'sources-{attempt}.aep',status_path=work/f'prepare-status-{attempt}.json')
+    if settings.minimum_ae_version:
+        requested=tuple(map(int,settings.minimum_ae_version.split('.')))
+        if requested>(24,0):spec['minimum_version']=settings.minimum_ae_version
+    spec['required_effects']=list(dict.fromkeys(spec['required_effects']+settings.required_effects))
+    if spec['captions']:
+        # Reuse real final phrase pagination/font selection from the shared
+        # subtitle renderer rather than inventing a second timing algorithm.
+        from .models import Cue,Subtitles
+        from .subtitles import write_subtitles
+        caption_dir=work/'source-captions'
+        write_subtitles([Cue.model_validate(cue) for cue in spec['captions']],Subtitles.model_validate(spec['subtitle_style']),caption_dir,spec['width'],spec['height'])
+        caption_report=json.loads((caption_dir/'captions.json').read_text(encoding='utf-8'))
+        spec['captions']=caption_report['renderer_cues'];spec['caption_warnings']=caption_report['warnings']
+    verify_video(Path(native_video),ctx=ctx)
+    ctx.run([ffmpeg(),'-y','-hide_banner','-loglevel','error','-i',str(native_video),'-vn','-c:a','pcm_s16le','-ar','48000',spec['audio']])
+    script=work/'Felinema-sources.jsx';script.write_text(build_source_jsx(spec),encoding='utf-8')
+    atomic_json(work/'source-spec.json',spec)
+    ctx.progress(0,'ae_prepare','Сборка исходных слоёв, precompose и time remap в отдельном After Effects')
+    result=ctx.run([settings.afterfx,'-m','-r',str(script.resolve())],timeout=settings.timeout or 900)
+    (work/'afterfx.log').write_bytes(result.stdout+result.stderr)
+    status=Path(spec['status'])
+    if not status.exists():raise ValueError('AfterFX не подтвердил создание исходной композиции')
+    report=json.loads(status.read_text(encoding='utf-8-sig'))
+    if report.get('ok') is not True or not Path(spec['prepared']).is_file():raise ValueError('Adobe source composition: '+str(report.get('message','AEP отсутствует'))[:1500])
+    intermediate=work/f'adobe-source-{attempt}.partial.mov'
+    command=[settings.aerender,'-project',spec['prepared'],'-comp',spec['comp'],'-output',str(intermediate.resolve())]
+    if settings.output_module:command+=['-OMtemplate',settings.output_module]
+    ctx.progress(0,'ae_render','Рендер исходной композиции Adobe')
+    result=ctx.run(command,timeout=settings.timeout or 3600)
+    (work/'aerender.log').write_bytes(result.stdout+result.stderr)
+    verify_video(intermediate,ctx=ctx)
+    partial=work/'output.partial.mp4';output=work/'output.mp4'
+    ctx.run([ffmpeg(),'-y','-hide_banner','-loglevel','error','-i',str(intermediate),'-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(partial)])
+    verification=verify_video(partial,ctx=ctx)
+    if verification['width']!=spec['width'] or verification['height']!=spec['height'] or abs(float(Fraction(str(verification.get('fps') or 0)))-spec['fps'])>.01:
+        raise ValueError('Adobe source output изменил размер/FPS')
+    if abs(verification['duration']-spec['duration'])>max(.065,1/spec['fps']+.025) or not verification.get('has_audio'):
+        raise ValueError('Adobe source output потерял согласованную длительность/аудио')
+    for source in spec['sources']:
+        path=Path(source['path'])
+        if path.stat().st_size!=source['size'] or path.stat().st_mtime_ns!=source['mtime_ns']:
+            raise ValueError('Исходник изменился во время Adobe render; результат не подтверждён')
+    ctx.check_cancel();os.replace(partial,output)
+    verification.update(engine='after_effects_source_layers',adobe_execution_verified=True,source_layers=len(spec['layers']),human_artistic_review=False)
+    atomic_json(work/'verification.json',verification)
+    return {'output':str(output),'files':[str(f) for f in work.iterdir() if f.is_file()],
+            'verification':verification,'adobe_execution_verified':True,'effects_checked':spec['required_effects'],
+            'ae_version':report.get('ae_version'),'composition_mode':'source_layers','capabilities':source_capabilities()}
+
+
 def render_configured(renderer,native_video,timeline,output_dir,ctx):
     """Replace a configured template layer, then actually invoke aerender.
 
@@ -194,8 +474,11 @@ def render_configured(renderer,native_video,timeline,output_dir,ctx):
     subprocess. The source template/native film are copied and hash-verified.
     """
     settings=_settings(renderer);preflight_configured(settings)
+    if not settings.template:
+        return render_source_configured(settings,native_video,timeline,output_dir,ctx)
     native_video=Path(native_video);metadata=verify_video(native_video,ctx=ctx)
     work=Path(output_dir)/'after-effects';work.mkdir(parents=True,exist_ok=True)
+    attempt=uuid.uuid4().hex[:12]
     template=Path(settings.template);original_hash=_digest(template);native_hash=_digest(native_video)
     copied=work/'template-copy.aep';media=work/'native.mp4'
     shutil.copyfile(template,copied);shutil.copyfile(native_video,media)
@@ -205,7 +488,7 @@ def render_configured(renderer,native_video,timeline,output_dir,ctx):
     except (ValueError,ZeroDivisionError):
         raise ValueError('FFprobe не вернул корректную частоту кадров для Adobe.') from None
     spec={'template':str(copied.resolve()),'media':str(media.resolve()),'prepared':str((work/'prepared.aep').resolve()),
-          'status':str((work/'prepare-status.json').resolve()),'comp':settings.template_comp,'placeholder':settings.placeholder_layer,
+          'status':str((work/f'prepare-status-{attempt}.json').resolve()),'comp':settings.template_comp,'placeholder':settings.placeholder_layer,
           'width':int(metadata['width']),'height':int(metadata['height']),'fps':float(fps),'duration':float(metadata['duration']),
           'minimum_version':settings.minimum_ae_version,'required_effects':settings.required_effects,'allow_resize':settings.allow_template_resize}
     script=work/'Felinema-prepare.jsx';script.write_text(build_template_jsx(spec),encoding='utf-8')
@@ -213,13 +496,13 @@ def render_configured(renderer,native_video,timeline,output_dir,ctx):
     ctx.progress(0,'ae_prepare','Подготовка копии AEP в отдельном экземпляре After Effects')
     result=ctx.run([settings.afterfx,'-m','-r',str(script.resolve())],timeout=settings.timeout or 900)
     (work/'afterfx.log').write_bytes(result.stdout+result.stderr)
-    status=work/'prepare-status.json'
+    status=Path(spec['status'])
     if not status.is_file():raise ValueError('AfterFX не записал результат подготовки; Adobe project не объявлен готовым.')
     report=json.loads(status.read_text(encoding='utf-8-sig'))
     if report.get('ok') is not True or not (work/'prepared.aep').is_file():
         raise ValueError('Adobe отклонил шаблон: '+str(report.get('message','подготовленный AEP отсутствует'))[:1500])
     ctx.progress(0,'ae_render','Рендер подготовленной композиции через aerender')
-    intermediate=work/'adobe.partial.mov'
+    intermediate=work/f'adobe-{attempt}.partial.mov'
     command=[settings.aerender,'-project',str((work/'prepared.aep').resolve()),'-comp',settings.template_comp,'-output',str(intermediate.resolve())]
     if settings.output_module:command+=['-OMtemplate',settings.output_module]
     result=ctx.run(command,timeout=settings.timeout or 3600)
@@ -229,8 +512,8 @@ def render_configured(renderer,native_video,timeline,output_dir,ctx):
     ctx.run([ffmpeg(),'-y','-hide_banner','-loglevel','error','-i',str(intermediate),'-c:v','libx264','-preset','veryfast','-crf','17',
              '-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(temporary)])
     verification=verify_video(temporary,ctx=ctx)
-    if int(verification['width'])!=int(metadata['width']) or int(verification['height'])!=int(metadata['height']) or abs(float(verification['duration'])-float(metadata['duration']))>max(.3,2/float(fps)):
-        raise ValueError('Финальный Adobe render изменил согласованные размеры или длительность.')
+    if int(verification['width'])!=int(metadata['width']) or int(verification['height'])!=int(metadata['height']) or abs(float(verification['duration'])-float(metadata['duration']))>max(.3,2/float(fps)) or abs(float(Fraction(str(verification.get('fps') or 0)))-fps)>.01:
+        raise ValueError('Финальный Adobe render изменил согласованные размеры, FPS или длительность.')
     if metadata.get('has_audio') and not verification.get('has_audio'):raise ValueError('Adobe output module потерял аудиодорожку; выберите шаблон с Audio Output.')
     if _digest(template)!=original_hash or _digest(native_video)!=native_hash:raise ValueError('Исходный шаблон/media изменился во время render; результат требует проверки.')
     ctx.check_cancel();os.replace(temporary,output)

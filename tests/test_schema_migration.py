@@ -26,5 +26,5 @@ def test_simultaneous_api_worker_migration_keeps_one_valid_backup(tmp_path):
         assert db.execute("PRAGMA user_version").fetchone()[0] == 2
         assert "execution_context" not in {r[1] for r in db.execute("PRAGMA table_info(jobs)")}
     with sqlite3.connect(store.path) as db:
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 3
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 4
         assert "execution_context" in {r[1] for r in db.execute("PRAGMA table_info(jobs)")}

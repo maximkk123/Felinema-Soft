@@ -108,6 +108,23 @@ def measure_font(family,size):
     raise ValueError('Не найден шрифт для субтитров. Установите Noto/DejaVu или импортируйте шрифт.')
 
 
+@lru_cache(maxsize=32)
+def fallback_ass_scale(family, preferred):
+    """Keep automatic script fallback legible with ASS's cell-based font size.
+
+    libass sizes an em relative to ascent+descent. Noto Arabic's tall cell
+    otherwise shrinks visible glyphs to almost half the default Latin height.
+    Only automatic bundled script fallbacks are adjusted; explicitly selected
+    and imported fonts retain their authored sizing. Measure at a large size
+    to avoid integer rounding varying between output resolutions.
+    """
+    if family == preferred or family not in {'Noto Sans Arabic', 'Noto Sans CJK SC', 'Noto Sans Hebrew', 'Noto Sans Devanagari'}:
+        return 1.0
+    reference=sum(measure_font('DejaVu Sans',1024).getmetrics())
+    actual=sum(measure_font(family,1024).getmetrics())
+    return min(2.0,max(1.0,actual/reference))
+
+
 def _wrap(text,font,width,spacing=0):
     lines=[]
     line=''
@@ -118,7 +135,9 @@ def _wrap(text,font,width,spacing=0):
             line=candidate
         else:
             lines.append(line.rstrip()); line=token.lstrip()
-        if measure(line.rstrip())>width:
+        # Names and numbers stay intact; the final event scales an unbreakable
+        # token to fit. CJK has no word separators, so grapheme wrapping is valid.
+        if measure(line.rstrip())>width and text_script(line)=='cjk':
             fragment=''
             for char in graphemes(line):
                 if fragment and measure(fragment+char)>width:
@@ -144,7 +163,67 @@ def _resolved(config):
     return config
 
 
-def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width: int, height: int):
+def _entry_tags(animation, config, duration, width, height, vertical, available, scale, target_y=None):
+    """Portable libass animations; all timings are relative to this event."""
+    ms=max(1,round(duration*1000))
+    fade=min(max(20,round(180/config.animation_speed)),max(1,ms//3))
+    x=width/2
+    y=target_y if target_y is not None else {'bottom':height-vertical,'center':height/2,'top':vertical}[config.position]
+    amount=36*scale*config.animation_intensity
+    intensity=config.animation_intensity
+    if animation=='fade':
+        return r'{\fad('+str(fade)+','+str(fade if config.exit_animation=='fade' else 0)+')}'
+    if animation=='pop':
+        initial=max(55,100-18*intensity)
+        return r'{\fscx'+f'{initial:g}'+r'\fscy'+f'{initial:g}'+r'\t(0,'+str(fade)+r',0.65,\fscx100\fscy100)}'
+    if animation=='bounce':
+        initial=max(40,100-35*intensity);peak=100+12*intensity
+        return ('{\\fscx%.2f\\fscy%.2f\\t(0,%d,0.55,\\fscx%.2f\\fscy%.2f)\\t(%d,%d,1.5,\\fscx100\\fscy100)}'
+                %(initial,initial,fade,peak,peak,fade,min(ms,fade*2)))
+    if animation in {'slide_left','slide_right','rise','drop'}:
+        dx={'slide_left':-amount*2,'slide_right':amount*2}.get(animation,0)
+        dy={'rise':amount,'drop':-amount}.get(animation,0)
+        return '{\\move(%.2f,%.2f,%.2f,%.2f,0,%d)\\fad(%d,0)}'%(x+dx,y+dy,x,y,fade,fade)
+    if animation=='wipe':
+        left=max(0,round((width-available)/2));right=round(width-left)
+        return '{\\clip(%d,0,%d,%d)\\t(0,%d,0.8,\\clip(%d,0,%d,%d))}'%(left,left,height,fade*2,left,right,height)
+    if animation=='stretch':
+        initial=max(15,100-60*intensity)
+        return '{\\fscx%.2f\\t(0,%d,0.6,\\fscx100)}'%(initial,fade*2)
+    if animation=='blur_reveal':
+        return '{\\blur%.2f\\alpha&HFF&\\t(0,%d,\\blur%.2f\\alpha&H00&)}'%(max(1,8*scale*intensity),fade*2,config.glow*scale)
+    if animation=='pulse':
+        peak=100+8*intensity
+        return '{\\t(0,%d,0.7,\\fscx%.2f\\fscy%.2f)\\t(%d,%d,1.5,\\fscx100\\fscy100)}'%(fade,peak,peak,fade,min(ms,fade*3))
+    if animation=='tilt':
+        return '{\\frz%.2f\\t(0,%d,0.6,\\frz0)}'%(8*intensity,fade*2)
+    return ''
+
+
+def _word_groups(words, config, measuring, available, spacing):
+    """Partition using supplied words/times without inventing alignments."""
+    groups=[];current=[]
+    for word in words:
+        candidate=current+[word]
+        lines=_wrap(' '.join(w.text for w in candidate),measuring,available,spacing)
+        if current and (len(candidate)>config.max_words or len(lines)>config.max_lines):
+            groups.append(current);current=[]
+        current.append(word)
+    if current:groups.append(current)
+    return groups
+
+
+def _mark_keywords(body, config):
+    keywords={word.casefold() for word in config.keywords if word.strip()}
+    if not keywords:return escape_ass(body)
+    return ''.join(('{\\1c'+_ass_color(config.accent_color)+'}'+escape_ass(token)+'{\\1c'+_ass_color(config.color)+'}')
+                   if token.casefold() in keywords else escape_ass(token)
+                   for token in re.findall(r'\w+(?:[-’\']\w+)*|[^\w]+',body,flags=re.UNICODE))
+
+
+def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width: int, height: int, *, selection_context=None):
+    from .subtitle_policy import select_subtitle_style
+    config,selection=select_subtitle_style(config,cues,width,height,selection_context)
     config=_resolved(config)
     output_dir.mkdir(parents=True,exist_ok=True)
     scale=min(width,height)/1080
@@ -156,8 +235,9 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
     available=width-2*horizontal
     alignment={'bottom':2,'center':5,'top':8}[config.position]
     font=config.font.replace(',',' ').replace('\n',' ').replace('\r',' ')
-    primary='#ffff00' if config.preset=='yellow' else config.accent_color if config.preset=='karaoke' else config.color
-    secondary=config.color if config.preset=='karaoke' else config.accent_color
+    karaoke=config.word_mode=='karaoke'
+    primary='#ffff00' if config.preset=='yellow' else config.accent_color if karaoke else config.color
+    secondary=config.color if karaoke else config.accent_color
     background_alpha=round(255*(1-config.background_opacity))
     back=f'&H{background_alpha:02X}'+config.background_color[5:7]+config.background_color[3:5]+config.background_color[1:3]
     # ASS's background box is carried by its outline color, allowing an alpha
@@ -168,35 +248,64 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
     style=f'Default,{font},{size},{_ass_color(primary)},{_ass_color(secondary)},{outline_color},{back},{bold},{-1 if config.italic else 0},0,0,100,100,{config.spacing*scale},0,{3 if config.background else 1},{outline},{config.shadow*scale},{alignment},{round(horizontal)},{round(horizontal)},{round(vertical)},1'
     header=f'[Script Info]\nScriptType: v4.00+\nPlayResX: {width}\nPlayResY: {height}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: {style}\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n'
     warnings=[]; events=[]; renderer_cues=[]
+
+    def add_event(start,end,prefix,body,animation,target_y=None,line_step=None):
+        duration=end-start
+        if duration<=0:return
+        if target_y is None and (config.line_spacing!=1.15 or line_step is not None) and r'\N' in body:
+            lines=body.split(r'\N');count=len(lines)
+            anchor={'bottom':height-vertical,'center':height/2,'top':vertical}[config.position]
+            for index,line in enumerate(lines):
+                offset={'bottom':index-count+1,'center':index-(count-1)/2,'top':index}[config.position]
+                add_event(start,end,prefix,line,animation,anchor+offset*(line_step or size*config.line_spacing))
+            return
+        entry=_entry_tags(animation,config,duration,width,height,vertical,available,scale,target_y)
+        if target_y is not None and animation not in {'slide_left','slide_right','rise','drop'}:
+            prefix+='{\\pos(%.2f,%.2f)}'%(width/2,target_y)
+        exit_ms=min(max(20,round(150/config.animation_speed)),max(1,round(duration*1000/3)))
+        last=max(0,round(duration*1000)-exit_ms)
+        exit_tags=''
+        if config.exit_animation=='fade' and animation!='fade':exit_tags=r'{\fad(0,'+str(exit_ms)+')}'
+        elif config.exit_animation=='shrink':exit_tags='{\\t(%d,%d,\\fscx65\\fscy65\\alpha&HFF&)}'%(last,round(duration*1000))
+        if config.exit_animation=='slide':
+            # ASS accepts only one move/pos per event. A separate final event
+            # preserves a real outgoing motion even for incoming slide styles.
+            cut=end-exit_ms/1000
+            events.append(f'Dialogue: 0,{_ass_time(start)},{_ass_time(cut)},Default,,0,0,0,,{prefix}{entry}{body}')
+            x=width/2;y=target_y if target_y is not None else {'bottom':height-vertical,'center':height/2,'top':vertical}[config.position]
+            moving='{\\move(%.2f,%.2f,%.2f,%.2f,0,%d)\\fad(0,%d)}'%(x,y,x+60*scale*config.animation_intensity,y,exit_ms,exit_ms)
+            outgoing_prefix=re.sub(r'\{\\pos\([^}]+\)\}','',prefix)
+            events.append(f'Dialogue: 0,{_ass_time(cut)},{_ass_time(end)},Default,,0,0,0,,{outgoing_prefix}{moving}{body}')
+        else:
+            events.append(f'Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{prefix}{entry}{exit_tags}{body}')
+
     for cue in cues:
         original=cue.text.upper() if config.uppercase else cue.text
+        if config.show_speaker and cue.speaker:
+            original=cue.speaker+': '+original
         family=fallback_font(original,font)
         measuring=measure_font(family,size)
+        font_scale=fallback_ass_scale(family,font)
         animation=config.animation
         if animation in {'letters','burst'} and text_script(original) in {'rtl','hebrew','devanagari'}:
             animation='fade'
             warnings.append('Посимвольная анимация заменена фразовым fade для сохранения связного письма.')
         preset=config.preset
-        if preset in {'word','word_pop','karaoke'} and not cue.words:
+        word_mode='single' if preset=='word' else config.word_mode
+        if word_mode!='phrase' and not cue.words:
             if config.word_timing_fallback=='error':
                 raise ValueError('Для пословного стиля нужны реальные word timestamps; выберите фразовый fallback.')
             warnings.append('Нет достоверных word timestamps: вместо пословной подсветки применяется фразовый стиль.')
             preset='phrase_pop' if preset in {'word','word_pop'} else 'clean'
             animation='pop' if preset=='phrase_pop' else 'fade'
+            word_mode='phrase'
         chunks=[]
-        if preset in {'word','word_pop'}:
+        if word_mode=='single':
             chunks=[(w.start,w.end,w.text.upper() if config.uppercase else w.text,False) for w in cue.words]
-        elif preset=='karaoke':
-            pieces=[];cursor=cue.start
-            for word in cue.words:
-                gap=max(0,round((word.start-cursor)*100))
-                if gap: pieces.append(r'{\k'+str(gap)+'} ')
-                pieces.append(r'{\kf'+str(max(1,round((word.end-word.start)*100)))+'}'+escape_ass(word.text.upper() if config.uppercase else word.text)+' ')
-                cursor=word.end
+        elif word_mode=='karaoke':
             # Word-informed phrases preserve true timestamps. Oversized karaoke
             # cues become successive bounded groups instead of clipping.
-            for offset in range(0,len(cue.words),config.max_words):
-                group=cue.words[offset:offset+config.max_words]
+            for group in _word_groups(cue.words,config,measuring,available,config.spacing*scale):
                 body='';cursor=group[0].start
                 for word in group:
                     gap=max(0,round((word.start-cursor)*100))
@@ -204,6 +313,29 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
                     body+=r'{\kf'+str(max(1,round((word.end-word.start)*100)))+'}'+escape_ass(word.text.upper() if config.uppercase else word.text)+' '
                     cursor=word.end
                 chunks.append((group[0].start,group[-1].end,body,True))
+        elif word_mode in {'highlight','focus'}:
+            for group in _word_groups(cue.words,config,measuring,available,config.spacing*scale):
+                boundaries=sorted({group[0].start,group[-1].end,*[w.start for w in group],*[w.end for w in group]})
+                for start,end in zip(boundaries,boundaries[1:]):
+                    pieces=[]
+                    for word in group:
+                        active=word.start<=start<word.end
+                        value=word.text.upper() if config.uppercase else word.text
+                        color=config.accent_color if active else config.color
+                        tag='{\\1c'+_ass_color(color)+'}'
+                        if word_mode=='focus':
+                            tag+='{\\bord'+f'{(config.outline+(1.5 if active else 0))*scale:.2f}'+'}'
+                        pieces.append(tag+escape_ass(value))
+                    chunks.append((start,end,' '.join(pieces),True))
+        elif cue.words and ' '.join(cue.text.split())==' '.join(word.text.strip() for word in cue.words):
+            groups=_word_groups(cue.words,config,measuring,available,config.spacing*scale)
+            for index,group in enumerate(groups):
+                body=' '.join(word.text.upper() if config.uppercase else word.text for word in group)
+                if config.show_speaker and cue.speaker:body=cue.speaker+': '+body
+                body='\n'.join(_wrap(body,measuring,available,config.spacing*scale))
+                start=cue.start if index==0 else group[0].start
+                end=groups[index+1][0].start if index+1<len(groups) else cue.end
+                chunks.append((start,end,body,False))
         else:
             words=original.split()
             max_words=max(3,config.max_words) if config.preset in {'word','word_pop'} and not cue.words else config.max_words
@@ -220,20 +352,20 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
                 warnings.append('Длинная реплика разбита на читаемые фразы внутри её известного интервала; внутренние границы оценочные.')
         for start,end,body,tagged in chunks:
             if end<=start: continue
+            if config.show_speaker and cue.speaker and word_mode!='phrase':
+                body=escape_ass(cue.speaker+': ')+body if tagged else cue.speaker+': '+body
             visible=re.sub(r'\{[^}]*\}','',body) if tagged else body
             prefix='{\\fn'+family+'}' if family!=font else ''
             prefix+='{\\b'+str(config.font_weight if config.bold else 400)+'}'
-            if config.preset=='karaoke' and not cue.words: prefix+='{\\1c'+_ass_color(config.color)+'}'
+            if karaoke and not cue.words: prefix+='{\\1c'+_ass_color(config.color)+'}'
             largest=max(measuring.getlength(line) for line in visible.split('\n')) if visible else 1
-            if largest>available:
-                fitted=max(8,size*available/largest)
-                prefix+='{\\fs'+f'{fitted:.2f}'+'}'
+            fitted=max(8,size*available/largest) if largest>available else size
+            if largest>available or font_scale!=1:
+                prefix+='{\\fs'+f'{fitted*font_scale:.2f}'+'}'
+            # Fallback cell normalization must not also enlarge the gaps
+            # between lines. Preserve the user's baseline spacing in pixels.
+            line_step=fitted*config.line_spacing if font_scale!=1 else None
             if config.glow: prefix+='{\\blur'+f'{config.glow*scale:.2f}'+'}'
-            fade=max(20,round(130/config.animation_speed))
-            if animation=='fade': prefix+=r'{\fad('+str(fade)+','+str(fade)+')}'
-            elif animation=='pop':
-                initial=max(55,100-18*config.animation_intensity)
-                prefix+=r'{\fscx'+f'{initial:g}'+r'\fscy'+f'{initial:g}'+r'\t(0,'+str(fade)+r',\fscx100\fscy100)}'
             if cue.accent or preset=='bold_shorts': prefix+='{\\1c'+_ass_color(config.accent_color)+'}'
             if animation in {'letters','burst'} and not tagged:
                 glyphs=graphemes(body)
@@ -242,15 +374,17 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
                     when=start+reveal*(index-1)/max(1,len(glyphs));until=start+reveal*index/max(1,len(glyphs)) if index<len(glyphs) else end
                     partial=escape_ass(''.join(glyphs[:index]))
                     tag=r'{\fscx115\fscy115\t(0,80,\fscx100\fscy100)}' if animation=='burst' else ''
-                    events.append(f'Dialogue: 0,{_ass_time(when)},{_ass_time(until)},Default,,0,0,0,,{prefix}{tag}{partial}')
+                    add_event(when,until,prefix+tag,partial,'none',line_step=line_step)
             else:
-                rendered=body if tagged else escape_ass(body)
-                events.append(f'Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{prefix}{rendered}')
-            renderer_cues.append({'start':start,'end':end,'text':visible,'font':family})
-    metadata={'cue_timing':'final','cues':[c.model_dump() for c in cues], 'style':config.model_dump(),
+                rendered=body if tagged else _mark_keywords(body,config)
+                add_event(start,end,prefix,rendered,animation,line_step=line_step)
+            renderer_cues.append({'start':start,'end':end,'text':visible,'font':family,
+                                  'font_size':round(fitted*font_scale,2),'automatic_font_scale':round(font_scale,4)})
+    metadata={'cue_timing':'final','cues':[c.model_dump() for c in cues], 'style':config.model_dump(), 'style_selection':selection,
               'renderer':'libass','renderer_cues':renderer_cues,'warnings':sorted(set(warnings)),
               'word_timing_source':'provided' if any(c.words for c in cues) else 'unavailable_phrase_fallback'}
     (output_dir/'captions.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
     (output_dir/'captions.srt').write_text('\n\n'.join(f'{i+1}\n{_srt_time(c.start)} --> {_srt_time(c.end)}\n{c.text}' for i,c in enumerate(cues))+'\n',encoding='utf-8')
+    (output_dir/'captions.vtt').write_text('WEBVTT\n\n'+'\n\n'.join(f'{_srt_time(c.start).replace(",",".")} --> {_srt_time(c.end).replace(",",".")}\n{c.text}' for c in cues)+'\n',encoding='utf-8')
     (output_dir/'captions.ass').write_text(header+'\n'.join(events)+'\n',encoding='utf-8')
-    return ['captions.json','captions.srt','captions.ass']
+    return ['captions.json','captions.srt','captions.vtt','captions.ass']

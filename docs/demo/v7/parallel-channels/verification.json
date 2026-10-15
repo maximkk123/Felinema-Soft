@@ -1,0 +1,98 @@
+{
+  "kind": "real_local_http_api_and_restarted_worker",
+  "data_directory": "/tmp/felinema-parallel-v7-ddyp2m6w",
+  "observed_parallel": true,
+  "cancel_one_did_not_cancel_other": true,
+  "api_restart": true,
+  "worker_restart": true,
+  "resumed_original_job_id": "b6e12c94b7024b4e963be70717cba90f",
+  "frozen_job_configs_preserved": true,
+  "future_profile_edit_persisted": true,
+  "second_channel_unchanged": true,
+  "completed_other_video_unchanged_after_restart": true,
+  "provider_api_calls": 0,
+  "published": false,
+  "artifacts": [
+    {
+      "channel": "ru-landscape",
+      "job_id": "b6e12c94b7024b4e963be70717cba90f",
+      "measured": {
+        "type": "video",
+        "duration": 10.625,
+        "width": 1280,
+        "height": 720,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 48000,
+        "bytes": 445704,
+        "video_start_time": 0.0,
+        "video_duration": 10.625,
+        "audio_start_time": 0.0,
+        "audio_duration": 10.625
+      },
+      "full_decode": true,
+      "language": "ru",
+      "subtitle_color": "#FFD54F",
+      "cache_hits": {
+        "audio": 2,
+        "images": 1,
+        "motion": 1
+      },
+      "sha256": "4c2e5413b38e1053c0912682441b682db61d7cb50568f2e162c25ed88e758776",
+      "video": "ru-landscape/output.mp4"
+    },
+    {
+      "channel": "en-portrait",
+      "job_id": "1f47129a4c5e4ea4ba46e81dec8ad936",
+      "measured": {
+        "type": "video",
+        "duration": 25.416667,
+        "width": 1080,
+        "height": 1920,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": null,
+        "sample_rate": 48000,
+        "bytes": 1376716,
+        "video_start_time": 0.0,
+        "video_duration": 25.416667,
+        "audio_start_time": 0.0,
+        "audio_duration": 25.416
+      },
+      "full_decode": true,
+      "language": "en-US",
+      "subtitle_color": "#80DEEA",
+      "cache_hits": {
+        "audio": 0,
+        "images": 0,
+        "motion": 0
+      },
+      "sha256": "4527d96bf9fbc1b57cd157f21edbac7d69282d0b5ecbf8182fe17f35152418ad",
+      "video": "en-portrait/output.mp4"
+    }
+  ],
+  "limitations": [
+    "Procedural local fixtures, not neural animation or niche selection.",
+    "No external API, upload, OAuth account or Windows execution.",
+    "Audio pronunciation was not audited by native speakers."
+  ],
+  "elapsed_seconds": 14.57,
+  "visual_review": {
+    "contact_sheet": "contact-sheet.jpg",
+    "inspected": true,
+    "observations": [
+      "Landscape RU yellow bottom captions retained the queued profile rather than edited future magenta.",
+      "Portrait English cyan top captions and separate orientation remained intact."
+    ],
+    "speech_listened": false
+  }
+}

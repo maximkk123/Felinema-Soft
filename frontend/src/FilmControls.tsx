@@ -373,7 +373,7 @@ export function FilmControls({
               {[
                 ["afterfx", "Путь AfterFX"],
                 ["aerender", "Путь aerender"],
-                ["template", "Проект / шаблон AEP"],
+                ["template", "Шаблон AEP (необязательно)"],
                 ["template_comp", "Композиция"],
               ].map(([key, label]) => (
                 <Field label={label} key={key}>
@@ -409,9 +409,9 @@ export function FilmControls({
                 </pre>
               )}
               <p className="microcopy">
-                Требуется установленный Adobe и совместимый проект. Native
-                работает отдельно; неподдерживаемые Adobe плагины не
-                имитируются.
+                Требуется установленный Adobe. Оставьте AEP пустым, чтобы собрать
+                композицию из исходных слоёв; указанный шаблон использует готовый
+                Native-слой. Неподдерживаемые операции показываются до запуска.
               </p>
             </>
           )}

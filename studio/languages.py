@@ -60,9 +60,10 @@ def base_language(locale:str)->str:
 
 def espeak_executable():
     configured=os.environ.get('FELINEMA_ESPEAK')
-    if configured and Path(configured).is_file():
-        return configured
-    return shutil.which('espeak-ng') or shutil.which('espeak')
+    from .paths import resource_root
+    candidates=[configured,shutil.which('espeak-ng'),shutil.which('espeak'),
+                '/workspace/.system/bin/espeak-ng',str(resource_root()/'desktop'/'bin'/'espeak-ng.exe')]
+    return next((str(Path(path).resolve()) for path in candidates if path and Path(path).is_file()),None)
 
 
 def local_voices():

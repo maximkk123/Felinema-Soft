@@ -1,0 +1,463 @@
+{
+  "source_url": "https://raw.githubusercontent.com/googleapis/google-api-python-client/main/googleapiclient/discovery_cache/documents/youtube.v3.json",
+  "full_sha256": "b4260c53a3f7dc63e0161552be461de756073249e00861dfac94528702ab58d4",
+  "discovery_revision": "20261001",
+  "live_discovery_blocker": "www.googleapis.com discovery endpoint rejected by environment proxy with CONNECT HTTP403",
+  "schemas": {
+    "ThumbnailSetResponse": {
+      "id": "ThumbnailSetResponse",
+      "properties": {
+        "etag": {
+          "description": "Etag of this resource.",
+          "type": "string"
+        },
+        "eventId": {
+          "deprecated": true,
+          "description": "Serialized EventId of the request which produced this response.",
+          "type": "string"
+        },
+        "items": {
+          "description": "A list of thumbnails.",
+          "items": {
+            "$ref": "ThumbnailDetails"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "default": "youtube#thumbnailSetResponse",
+          "description": "Identifies what kind of resource this is. Value: the fixed string \"youtube#thumbnailSetResponse\".",
+          "type": "string"
+        },
+        "visitorId": {
+          "deprecated": true,
+          "description": "The visitorId identifies the visitor.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ThumbnailDetails": {
+      "description": "Internal representation of thumbnails for a YouTube resource.",
+      "id": "ThumbnailDetails",
+      "properties": {
+        "default": {
+          "$ref": "Thumbnail",
+          "description": "The default image for this resource."
+        },
+        "fhd": {
+          "$ref": "Thumbnail",
+          "description": "The full high definition (1080p) quality image for this resource."
+        },
+        "high": {
+          "$ref": "Thumbnail",
+          "description": "The high quality image for this resource."
+        },
+        "maxres": {
+          "$ref": "Thumbnail",
+          "description": "The maximum resolution quality image for this resource."
+        },
+        "medium": {
+          "$ref": "Thumbnail",
+          "description": "The medium quality image for this resource."
+        },
+        "qhd": {
+          "$ref": "Thumbnail",
+          "description": "The quad high definition (1440p / 2K) quality image for this resource."
+        },
+        "standard": {
+          "$ref": "Thumbnail",
+          "description": "The standard quality image for this resource."
+        },
+        "uhd": {
+          "$ref": "Thumbnail",
+          "description": "The ultra-high resolution (4K) quality image for this resource."
+        }
+      },
+      "type": "object"
+    },
+    "Thumbnail": {
+      "description": "A thumbnail is an image representing a YouTube resource.",
+      "id": "Thumbnail",
+      "properties": {
+        "height": {
+          "description": "(Optional) Height of the thumbnail image.",
+          "format": "uint32",
+          "type": "integer"
+        },
+        "url": {
+          "description": "The thumbnail image's URL.",
+          "type": "string"
+        },
+        "width": {
+          "description": "(Optional) Width of the thumbnail image.",
+          "format": "uint32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "VideoSnippet": {
+      "description": "Basic details about a video, including title, description, uploader, thumbnails and category.",
+      "id": "VideoSnippet",
+      "properties": {
+        "categoryId": {
+          "description": "The YouTube video category associated with the video.",
+          "type": "string"
+        },
+        "channelId": {
+          "description": "The ID that YouTube uses to uniquely identify the channel that the video was uploaded to.",
+          "type": "string"
+        },
+        "channelTitle": {
+          "description": "Channel title for the channel that the video belongs to.",
+          "type": "string"
+        },
+        "defaultAudioLanguage": {
+          "description": "The default_audio_language property specifies the language spoken in the video's default audio track.",
+          "type": "string"
+        },
+        "defaultLanguage": {
+          "description": "The language of the videos's default snippet.",
+          "type": "string"
+        },
+        "description": {
+          "description": "The video's description. @mutable youtube.videos.insert youtube.videos.update",
+          "type": "string"
+        },
+        "liveBroadcastContent": {
+          "description": "Indicates if the video is an upcoming/active live broadcast. Or it's \"none\" if the video is not an upcoming/active live broadcast.",
+          "enum": [
+            "none",
+            "upcoming",
+            "live",
+            "completed"
+          ],
+          "enumDescriptions": [
+            "The resource does not have live broadcast content.",
+            "The live broadcast is upcoming.",
+            "The live broadcast is active.",
+            "The live broadcast has been completed."
+          ],
+          "type": "string"
+        },
+        "localized": {
+          "$ref": "VideoLocalization",
+          "description": "Localized snippet selected with the hl parameter. If no such localization exists, this field is populated with the default snippet. (Read-only)"
+        },
+        "publishedAt": {
+          "description": "The date and time when the video was uploaded.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "tags": {
+          "description": "A list of keyword tags associated with the video. Tags may contain spaces.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "thumbnails": {
+          "$ref": "ThumbnailDetails",
+          "description": "A map of thumbnail images associated with the video. For each object in the map, the key is the name of the thumbnail image, and the value is an object that contains other information about the thumbnail."
+        },
+        "title": {
+          "description": "The video's title. @mutable youtube.videos.insert youtube.videos.update",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "VideoStatus": {
+      "description": "Basic details about a video category, such as its localized title. Next Id: 20",
+      "id": "VideoStatus",
+      "properties": {
+        "containsSyntheticMedia": {
+          "description": "Indicates if the video contains altered or synthetic media.",
+          "type": "boolean"
+        },
+        "embeddable": {
+          "description": "This value indicates if the video can be embedded on another website. @mutable youtube.videos.insert youtube.videos.update",
+          "type": "boolean"
+        },
+        "failureReason": {
+          "description": "This value explains why a video failed to upload. This property is only present if the uploadStatus property indicates that the upload failed.",
+          "enum": [
+            "conversion",
+            "invalidFile",
+            "emptyFile",
+            "tooSmall",
+            "codec",
+            "uploadAborted"
+          ],
+          "enumDescriptions": [
+            "Unable to convert video content.",
+            "Invalid file format.",
+            "Empty file.",
+            "File was too small.",
+            "Unsupported codec.",
+            "Upload wasn't finished."
+          ],
+          "type": "string"
+        },
+        "license": {
+          "description": "The video's license. @mutable youtube.videos.insert youtube.videos.update",
+          "enum": [
+            "youtube",
+            "creativeCommon"
+          ],
+          "enumDescriptions": [
+            "Standard YouTube license.",
+            "Creative Commons license."
+          ],
+          "type": "string"
+        },
+        "madeForKids": {
+          "type": "boolean"
+        },
+        "privacyStatus": {
+          "description": "The video's privacy status.",
+          "enum": [
+            "public",
+            "unlisted",
+            "private"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string"
+        },
+        "publicStatsViewable": {
+          "description": "This value indicates if the extended video statistics on the watch page can be viewed by everyone. Note that the view count, likes, etc will still be visible if this is disabled. @mutable youtube.videos.insert youtube.videos.update",
+          "type": "boolean"
+        },
+        "publishAt": {
+          "description": "The date and time when the video is scheduled to publish. It can be set only if the privacy status of the video is private..",
+          "format": "date-time",
+          "type": "string"
+        },
+        "rejectionReason": {
+          "description": "This value explains why YouTube rejected an uploaded video. This property is only present if the uploadStatus property indicates that the upload was rejected.",
+          "enum": [
+            "copyright",
+            "inappropriate",
+            "duplicate",
+            "termsOfUse",
+            "uploaderAccountSuspended",
+            "length",
+            "claim",
+            "uploaderAccountClosed",
+            "trademark",
+            "legal"
+          ],
+          "enumDescriptions": [
+            "Copyright infringement.",
+            "Inappropriate video content.",
+            "Duplicate upload in the same channel.",
+            "Terms of use violation.",
+            "Uploader account was suspended.",
+            "Video duration was too long.",
+            "Blocked by content owner.",
+            "Uploader closed his/her account.",
+            "Trademark infringement.",
+            "An unspecified legal reason."
+          ],
+          "type": "string"
+        },
+        "selfDeclaredMadeForKids": {
+          "type": "boolean"
+        },
+        "uploadStatus": {
+          "description": "The status of the uploaded video.",
+          "enum": [
+            "uploaded",
+            "processed",
+            "failed",
+            "rejected",
+            "deleted"
+          ],
+          "enumDescriptions": [
+            "Video has been uploaded but not processed yet.",
+            "Video has been successfully processed.",
+            "Processing has failed. See FailureReason.",
+            "Video has been rejected. See RejectionReason.",
+            "Video has been deleted."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "methods": {
+    "thumbnails.set": {
+      "description": "As this is not an insert in a strict sense (it supports uploading/setting of a thumbnail for multiple videos, which doesn't result in creation of a single resource), I use a custom verb here.",
+      "flatPath": "youtube/v3/thumbnails/set",
+      "httpMethod": "POST",
+      "id": "youtube.thumbnails.set",
+      "mediaUpload": {
+        "accept": [
+          "image/jpeg",
+          "image/png",
+          "application/octet-stream"
+        ],
+        "maxSize": "52428800",
+        "protocols": {
+          "resumable": {
+            "multipart": true,
+            "path": "/resumable/upload/youtube/v3/thumbnails/set"
+          },
+          "simple": {
+            "multipart": true,
+            "path": "/upload/youtube/v3/thumbnails/set"
+          }
+        }
+      },
+      "parameterOrder": [
+        "videoId"
+      ],
+      "parameters": {
+        "onBehalfOfContentOwner": {
+          "description": "*Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The actual CMS account that the user authenticates with must be linked to the specified YouTube content owner.",
+          "location": "query",
+          "type": "string"
+        },
+        "videoId": {
+          "description": "Returns the Thumbnail with the given video IDs for Stubby or Apiary.",
+          "location": "query",
+          "required": true,
+          "type": "string"
+        }
+      },
+      "path": "youtube/v3/thumbnails/set",
+      "response": {
+        "$ref": "ThumbnailSetResponse"
+      },
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube",
+        "https://www.googleapis.com/auth/youtube.force-ssl",
+        "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtubepartner"
+      ],
+      "supportsMediaUpload": true
+    },
+    "videos.list": {
+      "description": "Retrieves a list of resources, possibly filtered.",
+      "flatPath": "youtube/v3/videos",
+      "httpMethod": "GET",
+      "id": "youtube.videos.list",
+      "parameterOrder": [
+        "part"
+      ],
+      "parameters": {
+        "chart": {
+          "description": "Return the videos that are in the specified chart.",
+          "enum": [
+            "chartUnspecified",
+            "mostPopular"
+          ],
+          "enumDescriptions": [
+            "",
+            "Return the most popular videos for the specified content region and video category."
+          ],
+          "location": "query",
+          "type": "string"
+        },
+        "hl": {
+          "description": "Stands for \"host language\". Specifies the localization language of the metadata to be filled into snippet.localized. The field is filled with the default metadata if there is no localization in the specified language. The parameter value must be a language code included in the list returned by the i18nLanguages.list method (e.g. en_US, es_MX).",
+          "location": "query",
+          "type": "string"
+        },
+        "id": {
+          "description": "Return videos with the given ids.",
+          "location": "query",
+          "repeated": true,
+          "type": "string"
+        },
+        "locale": {
+          "deprecated": true,
+          "location": "query",
+          "type": "string"
+        },
+        "maxHeight": {
+          "format": "int32",
+          "location": "query",
+          "maximum": "8192",
+          "minimum": "72",
+          "type": "integer"
+        },
+        "maxResults": {
+          "default": "5",
+          "description": "The *maxResults* parameter specifies the maximum number of items that should be returned in the result set. *Note:* This parameter is supported for use in conjunction with the myRating and chart parameters, but it is not supported for use in conjunction with the id parameter.",
+          "format": "uint32",
+          "location": "query",
+          "maximum": "50",
+          "minimum": "1",
+          "type": "integer"
+        },
+        "maxWidth": {
+          "description": "Return the player with maximum height specified in",
+          "format": "int32",
+          "location": "query",
+          "maximum": "8192",
+          "minimum": "72",
+          "type": "integer"
+        },
+        "myRating": {
+          "description": "Return videos liked/disliked by the authenticated user. Does not support RateType.RATED_TYPE_NONE.",
+          "enum": [
+            "none",
+            "like",
+            "dislike"
+          ],
+          "enumDescriptions": [
+            "The entity has not been rated.",
+            "The entity is liked.",
+            "The entity is disliked."
+          ],
+          "location": "query",
+          "type": "string"
+        },
+        "onBehalfOfContentOwner": {
+          "description": "*Note:* This parameter is intended exclusively for YouTube content partners. The *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value. This parameter is intended for YouTube content partners that own and manage many different YouTube channels. It allows content owners to authenticate once and get access to all their video and channel data, without having to provide authentication credentials for each individual channel. The CMS account that the user authenticates with must be linked to the specified YouTube content owner.",
+          "location": "query",
+          "type": "string"
+        },
+        "pageToken": {
+          "description": "The *pageToken* parameter identifies a specific page in the result set that should be returned. In an API response, the nextPageToken and prevPageToken properties identify other pages that could be retrieved. *Note:* This parameter is supported for use in conjunction with the myRating and chart parameters, but it is not supported for use in conjunction with the id parameter.",
+          "location": "query",
+          "type": "string"
+        },
+        "part": {
+          "description": "The *part* parameter specifies a comma-separated list of one or more video resource properties that the API response will include. If the parameter identifies a property that contains child properties, the child properties will be included in the response. For example, in a video resource, the snippet property contains the channelId, title, description, tags, and categoryId properties. As such, if you set *part=snippet*, the API response will contain all of those properties.",
+          "location": "query",
+          "repeated": true,
+          "required": true,
+          "type": "string"
+        },
+        "regionCode": {
+          "description": "Use a chart that is specific to the specified region",
+          "location": "query",
+          "type": "string"
+        },
+        "videoCategoryId": {
+          "default": "0",
+          "description": "Use chart that is specific to the specified video category",
+          "location": "query",
+          "type": "string"
+        }
+      },
+      "path": "youtube/v3/videos",
+      "response": {
+        "$ref": "VideoListResponse"
+      },
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube",
+        "https://www.googleapis.com/auth/youtube.force-ssl",
+        "https://www.googleapis.com/auth/youtube.readonly",
+        "https://www.googleapis.com/auth/youtubepartner"
+      ]
+    }
+  }
+}

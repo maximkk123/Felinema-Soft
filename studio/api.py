@@ -170,7 +170,7 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
             from autotube.story import estimate_story
             cfg = StoryConfig.model_validate(config)
             estimate = estimate_story(cfg, data_dir=directory)
-            if not estimate.get("within_budget", True):
+            if cfg.generation_policy != "cache_only" and not estimate.get("within_budget", True):
                 errors.append("Смета Story превышает лимит или содержит неподтверждённые тарифы.")
             from autotube import story
             checker = getattr(story, "preflight_story", None)
@@ -417,6 +417,11 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     def story_run(payload: dict = Body(...)):
         return enqueue({"mode": "story", "config": payload, "kind": "automatic"})
 
+    from .story_editor import register_story_editor
+    register_story_editor(app, directory, store)
+    from .story_variants import register_story_variants
+    register_story_variants(app, directory, store)
+
     @app.get("/api/connections")
     def connections():
         from .providers import connections
@@ -504,6 +509,8 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     app.include_router(auto_router)
     from .provider_api import create_router as provider_router
     app.include_router(provider_router(directory, store))
+    from .gemini_policy import create_router as gemini_policy_router
+    app.include_router(gemini_policy_router(directory))
     from .publishing_api import create_router as publishing_router
     manual_router = publishing_router(directory, store)
     app.include_router(manual_router)

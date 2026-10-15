@@ -1,0 +1,21 @@
+{
+  "title": "Свет маяка",
+  "description": "Вечером кот пошёл за огоньком у моря.\n\nМаяк указал дорогу домой, где его уже ждали друзья.",
+  "tags": [
+    "Felinema",
+    "ru"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "Свет маяка"
+    },
+    {
+      "start": 2.208,
+      "title": "Свет маяка"
+    }
+  ],
+  "contains_synthetic_media": true,
+  "format": "long",
+  "published": false
+}

@@ -35,9 +35,16 @@ def save_secrets(values):
         else: backend.set_password('felinema/autotube_'+name,'key',value.strip())
 
 
-def role_reservation(config,role,data_dir):
+def role_reservation(config,role,data_dir,*,prompt=None):
     effective=effective_llm_config(config,role)
     amount=effective.reservation_usd_per_call
+    if effective.provider=='gemini':
+        from .gemini import gemini_estimate
+        quote=gemini_estimate(effective.gemini,calls=1,input_characters=len(prompt) if prompt is not None else 120000,
+                              paid_approved=config.budget.paid_operations_approved)
+        if quote['estimated_usd'] is None:
+            raise ValueError('Gemini '+role+': '+' '.join(quote['errors']))
+        return quote['estimated_usd']
     if effective.provider=='fal' and effective.model:
         from studio.cloud import pricing_model,UnverifiedPricing
         model=pricing_model(data_dir,effective.model)
@@ -56,6 +63,22 @@ class RoleRunner:
             raise ValueError('Editorial review is disabled; no research or quality call may be made')
         effective=effective_llm_config(self.config,role)
         if not effective.model: raise ValueError('Choose an exact model ID for '+role)
+        if effective.provider=='gemini':
+            from types import SimpleNamespace
+            from .gemini import GeminiTextClient
+            context=SimpleNamespace(data_dir=self.data_dir,job_id=self.job_id,check_cancel=lambda:None,
+                                    execution_context={'workspace_monthly_limit_usd':self.config.budget.monthly_limit_usd})
+            if self.channel:
+                context.channel_id=self.channel.id
+                context.channel_daily_limit_usd=self.channel.budget.daily_limit_usd
+                context.channel_monthly_limit_usd=self.channel.budget.monthly_limit_usd
+                context.channel_timezone=self.channel.timezone
+            client=GeminiTextClient(effective.gemini,context,budget_usd=self.budget_usd,
+                                    paid_approved=self.config.budget.paid_operations_approved)
+            try:
+                text=client.generate_text(prompt,stage='autotube_'+role,max_output_tokens=effective.max_output_tokens,json_mode=effective.json_mode)
+                return json.loads(text) if effective.json_mode else text
+            finally:client.close()
         from studio.cloud import ProviderClient
         limits={} if not self.channel else {'channel_id':self.channel.id,'channel_daily_limit_usd':self.channel.budget.daily_limit_usd,'channel_monthly_limit_usd':self.channel.budget.monthly_limit_usd,'channel_timezone':self.channel.timezone}
         client=ProviderClient(self.data_dir,self.job_id,self.budget_usd,approved=self.config.budget.paid_operations_approved,monthly_limit_usd=self.config.budget.monthly_limit_usd,**limits)

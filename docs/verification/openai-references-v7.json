@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-10-15",
+  "evidence_tier": "offline transport contract, real local image bytes and TTS/FFmpeg, local browser",
+  "paid_provider_invoked": false,
+  "verification": [
+    {
+      "command": ".venv/bin/python -m pytest tests/test_openai_images_v7.py tests/test_reference_transfer_preflight_v7.py tests/test_visual_references_v7.py -q",
+      "result": "31 passed",
+      "scope": [
+        "Per-scene reference limit permits 20 profile bindings split 10+10; rejects more than 16 on a single OpenAI request",
+        "Invalid later fal input prevents all earlier uploads",
+        "Unknown or stale full-cost request scope rejects without API operation",
+        "Object/composition roles preserve separate instructions and content identities"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_openai_images_v7.py tests/test_openai_image_story_v7.py -q",
+      "result": "16 passed",
+      "scope": [
+        "Actual adapter multipart uses real reference PNG bytes with locally drawn HTTP responses",
+        "Actual local TTS, two full Story blocks and thumbnail",
+        "Completed receipt reuses output after key removal and spending revocation",
+        "Fresh cache-only output directory renders actual 1280x720 with changed subtitle font, two voice and image cache hits, no new generation or ledger changes"
+      ]
+    },
+    {
+      "command": "npm run build",
+      "result": "passed; 1609 modules transformed"
+    },
+    {
+      "command": "npx playwright test tests/openai-image-scope-v7.spec.ts",
+      "result": "1 passed",
+      "scope": [
+        "Local browser confirms request scope and clears confirmation on dimensions, reference or quality change",
+        "No generation request submitted"
+      ]
+    }
+  ],
+  "source_evidence": [
+    "docs/provider-schemas/openai-images/manifest.json",
+    "docs/provider-schemas/fal-nano-banana/manifest.json"
+  ],
+  "existing_media_fixture": "docs/demo/v7/openai-transport-fixture/evidence.json",
+  "limitations": [
+    "No live OpenAI or fal paid call, actual billing, model availability or artistic quality verified",
+    "fal SDK image_urls has no numeric maximum; internal cap 20 is not a provider capability claim",
+    "Camera movement in the physical fixture is not neural object motion",
+    "Explicit manual batches1..4 now supported; live creative comparison remains unverified."
+  ],
+  "later_verification": {
+    "command": ".venv/bin/python -m pytest tests/test_story_variants_v7.py tests/test_openai_images_v7.py tests/test_openai_image_story_v7.py tests/test_visual_references_v7.py tests/test_reference_transfer_preflight_v7.py -q",
+    "result": "45 passed in7.73s",
+    "variant_scope": "13 focused variants cases: actual offline PNG responses, multipart reference bytes and purpose instruction, fal upload/queue/CDN routes, atomic batch allowance before requests, original source/scene/config preservation, keyless no-adapter replay, malformed consent/count rejection, corruption retention, unknown outcome prevents remaining submissions."
+  },
+  "variant_browser_verification": {
+    "command": "FELINEMA_TEST_URL=http://127.0.0.1:8878 FELINEMA_STORY_EDITOR_DATA=<isolated-data> npx playwright test tests/story-scene-editor-v7.spec.ts --reporter=list",
+    "result": "1 passed in18.2s with later voice/subtitle checks",
+    "scope": "Actual local browser generates two procedural PNG variants, selects second asset in scene1, renders real media, verifies only selected image and dependent clip changed while both voices and all second-scene materials keep exact SHA-256; cache-only720p then keeps every source media hash.",
+    "evidence": "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+    "video": "docs/requirements/evidence/a1-story-scene-editor/rebuilt-720p.mp4",
+    "paid_provider_invoked": false
+  },
+  "later_variants_and_cancellation": "docs/verification/story-image-variants-v7.json"
+}

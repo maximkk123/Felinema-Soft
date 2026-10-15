@@ -33,10 +33,31 @@ class Schedule(Strict):
         return self
 
 
+class SupplementaryStage(Strict):
+    """Explicit per-video workflow calls, outside the Story renderer estimate."""
+    stage:str=Field(min_length=1,max_length=100)
+    provider:str=Field(min_length=1,max_length=100)
+    model:str=Field(min_length=1,max_length=200)
+    units:float=Field(default=1,ge=0,le=1000000)
+    unit:str=Field(default='reserved_call',min_length=1,max_length=100)
+    estimated_usd:float|None=Field(default=None,ge=0,le=1000000)
+    price_verified:bool=False
+    price_status:str=Field(default='unknown',max_length=100)
+    source:str|None=Field(default=None,max_length=2000)
+
+    @model_validator(mode='after')
+    def verified_amount(self):
+        if self.price_verified and self.estimated_usd is None:raise ValueError('Проверенный дополнительный этап требует известной суммы.')
+        return self
+
+
 class ProductionPlan(Strict):
     id:str=Field(default='main',min_length=1,max_length=100)
     format:Literal['story','faceless','edits','autocut','general']='story'
     config:dict=Field(default_factory=dict)
+    planning_context:Literal['standalone','autotube']='standalone'
+    supplementary_stages:list[SupplementaryStage]=Field(default_factory=list,max_length=100)
+    per_video_budget_usd:float|None=Field(default=None,ge=0,le=10000000)
     schedule:Schedule=Field(default_factory=Schedule)
     expected_paid_retries:float=Field(default=0,ge=0,le=3)
     production_minutes_per_video:float|None=Field(default=None,ge=0,le=100000)
@@ -111,6 +132,11 @@ class BudgetScenario(Strict):
         date.fromisoformat(self.month+'-01')
         if len({c.channel_id for c in self.channels})!=len(self.channels):raise ValueError('ID каналов должны быть уникальными.')
         if len({a.account_id for a in self.accounts})!=len(self.accounts):raise ValueError('Общий аккаунт подписки задаётся один раз.')
+        account_providers={a.account_id:a.provider for a in self.accounts}
+        for channel in self.channels:
+            for provider,account in channel.billing_accounts.items():
+                if account in account_providers and account_providers[account]!=provider:
+                    raise ValueError('Подписка '+account+' относится к '+account_providers[account]+', а не к '+provider+'.')
         return self
 
 
@@ -143,25 +169,27 @@ def scheduled_dates(month:str,schedule:Schedule):
             'calendar_days':last.day,'active_days':len(set(dates)),'first_date':begin.isoformat(),'last_date':end.isoformat()}
 
 
-def video_estimate(config,format='story',*,data_dir):
+def video_estimate(config,format='story',*,data_dir,for_channel=False):
     if format in ('story','faceless'):
         from autotube.models import StoryConfig
         from autotube.story_budget import estimate_story
         normalized=StoryConfig.model_validate(config)
-        value=estimate_story(normalized,data_dir=data_dir)
+        value=estimate_story(normalized,data_dir=data_dir,for_channel=for_channel)
         stages=[]
         for item in value['stages']:
             item=copy.deepcopy(item)
             model_id=item.get('model')
-            provider='local'
-            if model_id:
+            explicit=item.get('provider') in ('gemini','openai')
+            provider=item.get('provider','local')
+            if model_id and not item.get('provider'):
                 try:provider=get_model(model_id)['provider']
                 except ProviderError:provider='unknown'
             item['provider']=provider
-            item['price_verified']=item.get('price_status') in ('user_reviewed','verified','local_no_api_charge','application_reserve')
-            if model_id:
+            item['price_verified']=item.get('price_status') in ('user_reviewed','verified','local_no_api_charge','application_reserve','user_confirmed_free_tier','user_confirmed_paid_tariff','conservative_user_reservation','user_confirmed_full_request_allowance')
+            if model_id and not explicit and item.get('price_status')!='application_reserve':
                 try:item['price_verified']=pricing_model(data_dir,model_id)['pricing_verified']
                 except ProviderError:item['price_verified']=False
+            if item.get('units')==0 and item.get('estimated_usd')==0:item['price_verified']=True
             stages.append(item)
         return {**value,'stages':stages,'config':normalized.model_dump(),'format':format}
     from .models import ProjectConfig
@@ -209,7 +237,7 @@ def reconcile_forecast(scenario,channel_rows,*,data_dir,as_of=None):
     ledger=BudgetLedger(data_dir)
     with ledger.connect() as db:
         operation_totals={row['job_id']:row['amount']/1e6 for row in db.execute('SELECT job_id,SUM(COALESCE(confirmed_micros,reservation_micros)) AS amount FROM operations GROUP BY job_id')}
-        unassigned=[dict(row) for row in db.execute('SELECT operation_id,job_id,status,reservation_micros,confirmed_micros FROM operations WHERE month=? AND channel_id IS NULL',(scenario.month,))]
+        unassigned=[dict(row) for row in db.execute('SELECT operation_id,job_id,status,reservation_micros,confirmed_micros,batch_total_micros FROM operations WHERE month=? AND channel_id IS NULL',(scenario.month,))]
     done={'ready','scheduled','published','upload_uncertain','completed'}
     results=[];global_consumed=set()
     for channel in scenario.channels:
@@ -309,7 +337,9 @@ def reconcile_forecast(scenario,channel_rows,*,data_dir,as_of=None):
         legacy_linked_total=sum(item['confirmed_micros'] if item['confirmed_micros'] is not None else item['reservation_micros'] for item in legacy_linked)/1e6
         actual['legacy_linked_unassigned_usd']=_round(legacy_linked_total)
         actual['total_accounted_usd']=_round(actual['total_accounted_usd']+legacy_linked_total)
-        actual['operation_count']+=len(legacy_linked)
+        actual['operation_count']+=sum(item['batch_total_micros'] is None for item in legacy_linked)
+        actual['batch_hold_count']+=sum(item['batch_total_micros'] is not None for item in legacy_linked)
+        actual['batch_reserved_usd']=_round(actual['batch_reserved_usd']+sum(item['reservation_micros'] for item in legacy_linked if item['batch_total_micros'] is not None)/1e6)
         for item in legacy_linked:
             key='confirmed_spend_usd' if item['confirmed_micros'] is not None else 'committed_estimates_usd' if item['status'] in ('succeeded','downloaded') else 'reserved_estimate_usd'
             actual[key]=_round(actual[key]+(item['confirmed_micros'] if item['confirmed_micros'] is not None else item['reservation_micros'])/1e6)
@@ -346,6 +376,8 @@ def reconcile_forecast(scenario,channel_rows,*,data_dir,as_of=None):
 
 def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
     scenario=scenario if isinstance(scenario,BudgetScenario) else BudgetScenario.model_validate(scenario)
+    month_start=date.fromisoformat(scenario.month+'-01')
+    month_end=month_start.replace(day=calendar.monthrange(month_start.year,month_start.month)[1])
     accounts={x.account_id:x for x in scenario.accounts}
     contributions=[];channel_rows=[];warnings=[]
     all_known=True;total_production_hours=0.;total_gpu_hours=0.;performance_known=True;gpu_known=True
@@ -355,10 +387,26 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
              'new_productions':0,'publications':0,'output_minutes':0.,'new_images':0,'new_animation_seconds':0.,
              'api_usage_usd':0.,'conservative_api_usd':0.,'electricity_usd':0.,'proxy_variable_usd':0.,
              'fixed_monthly_usd':channel.fixed_monthly_usd,'setup_usd':channel.setup_cost_usd if channel.include_setup else 0,
-             'costs_known':True,'local_resources_known':True,'billing_accounts':channel.billing_accounts}
+             'costs_known':True,'per_video_limits_satisfied':True,'local_resources_known':True,'billing_accounts':channel.billing_accounts}
         for plan in channel.formats:
             schedule=scheduled_dates(scenario.month,plan.schedule);n=schedule['new_productions']
-            estimate=video_estimate(plan.config,plan.format,data_dir=data_dir)
+            estimate=video_estimate(plan.config,plan.format,data_dir=data_dir,for_channel=True) if plan.planning_context=='autotube' else video_estimate(plan.config,plan.format,data_dir=data_dir)
+            if plan.supplementary_stages:
+                estimate=copy.deepcopy(estimate)
+                extra=[stage.model_dump() for stage in plan.supplementary_stages]
+                if len({stage['stage'] for stage in estimate['stages']+extra})!=len(estimate['stages'])+len(extra):
+                    raise ProviderError('Дополнительные этапы должны иметь уникальные ID без повторного учёта Story-этапов.')
+                estimate['stages']+=extra
+                additional=sum(Decimal(str(stage['estimated_usd'] or 0)) for stage in extra)
+                estimate['subtotal']=_round(Decimal(str(estimate['subtotal']))+additional)
+                estimate['total']=_round(Decimal(str(estimate['total']))+additional)
+                estimate['prices_verified']=bool(estimate.get('prices_verified')) and all(stage['price_verified'] and stage['estimated_usd'] is not None for stage in extra)
+                estimate['unknown_components']=estimate.get('unknown_components',[])+[stage['stage'] for stage in extra if not stage['price_verified'] or stage['estimated_usd'] is None]
+            limits=[value for value in (estimate.get('budget'),plan.per_video_budget_usd) if value is not None]
+            if limits:
+                estimate['effective_per_video_budget_usd']=min(limits)
+                estimate['within_budget']=bool(estimate.get('prices_verified')) and estimate['total']<=min(limits)
+                row['per_video_limits_satisfied'] &= estimate['within_budget'] or not n
             verified=bool(estimate.get('prices_verified',False))
             row['costs_known'] &= verified or not n
             all_known &= verified or not n
@@ -406,6 +454,9 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
     for account_id in sorted(set(accounts)|{x['account'] for x in contributions}):
         plan=accounts.get(account_id)
         usage=[x for x in contributions if x['account']==account_id]
+        providers={x['provider'] for x in usage}
+        if len(providers)>1 or plan and providers and providers!={plan.provider}:
+            raise ProviderError('Общий платёжный аккаунт '+account_id+' не может смешивать квоты разных провайдеров.')
         known=all(x['amount'] is not None for x in usage)
         if plan and not plan.api_access and usage:
             known=False;warnings.append('Подписка '+account_id+' не предоставляет API; она не является исполнителем AutoTube.')
@@ -415,15 +466,23 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
         if plan:
             eligible=[x for x in usage if (not plan.eligible_models or x['model'] in plan.eligible_models) and (not plan.included_expires or x['date']<=plan.included_expires)]
             eligible_value=sum((x['amount'] or Decimal(0) for x in eligible),Decimal(0))
+            covered={}
             # Explicit per-model quotas are shared once, across this billing account.
             for model_id,units in plan.included_units.items():
-                items=[x for x in eligible if x['model']==model_id]
+                items=[x for x in eligible if x['model']==model_id and x['units']>0]
                 totalunits=sum(Decimal(str(x['units'] or 0)) for x in items)
                 cost=sum((x['amount'] or Decimal(0) for x in items),Decimal(0))
-                if totalunits:extra_credit+=cost*min(Decimal(str(units)),totalunits)/totalunits
+                if totalunits:
+                    fraction=min(Decimal(str(units)),totalunits)/totalunits
+                    extra_credit+=cost*fraction
+                    for item in items:covered[id(item)]=(item['amount'] or Decimal(0))*fraction
             coverage=min(eligible_value,Decimal(str(plan.included_credit_usd))+extra_credit)
-            prepaid_eligible=sum((x['amount'] or Decimal(0) for x in usage if not plan.prepaid_expires or x['date']<=plan.prepaid_expires),Decimal(0))
-            prepaid=min(max(Decimal(0),prepaid_eligible-coverage),Decimal(str(plan.prepaid_balance_usd)))
+            if plan.included_credit_usd and eligible_value:
+                for item in eligible:covered[id(item)]=(item['amount'] or Decimal(0))*coverage/eligible_value
+            # Only overlapping dated usage can consume both sources. A later
+            # included quota must not erase earlier eligible prepaid usage.
+            prepaid_eligible=sum((max(Decimal(0),(x['amount'] or Decimal(0))-covered.get(id(x),Decimal(0))) for x in usage if not plan.prepaid_expires or x['date']<=plan.prepaid_expires),Decimal(0))
+            prepaid=min(prepaid_eligible,Decimal(str(plan.prepaid_balance_usd)))
         metered=max(Decimal(0),subtotal-coverage)
         missing=max(Decimal(0),metered-prepaid)
         if plan and missing and not plan.overage_allowed:
@@ -447,7 +506,7 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
                         'known':known,'usage_equivalent_usd':_round(subtotal) if known else None,'subscription_monthly_equivalent_usd':_round(subscription),
                         'included_used_usd':_round(coverage) if known else None,'metered_consumption_usd':_round(metered) if known else None,
                         'prepaid_used_usd':_round(prepaid) if known else None,'cash_payment_usd':_round(payment) if known else None,
-                        'remaining_prepaid_usd':_round(max(Decimal(0),Decimal(str(plan.prepaid_balance_usd if plan else 0))-prepaid)+max(Decimal(0),topup-missing)) if known else None,
+                        'remaining_prepaid_usd':_round((max(Decimal(0),Decimal(str(plan.prepaid_balance_usd if plan else 0))-prepaid) if not plan or not plan.prepaid_expires or plan.prepaid_expires>=month_end else Decimal(0))+max(Decimal(0),topup-missing)) if known else None,
                         'allocated_to_channels':breakdown,'source':plan.source if plan else None,'checked_at':plan.checked_at.isoformat() if plan and plan.checked_at else None,
                         'tariff_status':'user_estimate' if plan and plan.user_estimate else 'reviewed' if plan else 'model_catalog'})
         if not known:
@@ -465,17 +524,21 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
         complete=row['costs_known'] and row['electricity_usd'] is not None and row['proxy_variable_usd'] is not None
         row['operational_usd']=_round(operational+(row['electricity_usd'] or 0)+(row['proxy_variable_usd'] or 0)) if complete else None
         row['cash_payment_usd']=_round(allocation['cash_payment_usd']+row['fixed_monthly_usd']+row['setup_usd']) if row['costs_known'] else None
+        if scenario.include_tax:
+            factor=Decimal(1)+Decimal(str(scenario.tax_percent))/100
+            for key in ('operational_usd','cash_payment_usd'):
+                if row[key] is not None:row[key]=_round(Decimal(str(row[key]))*factor)
         own=channel_lookup[row['channel_id']]
         selected={'api':row['conservative_api_usd'],'operational':row['operational_usd'],'cash_payment':row['cash_payment_usd']}[own.budget_scope]
         row['budget_scope']=own.budget_scope;row['monthly_budget_usd']=own.monthly_budget_usd
-        row['within_budget']=selected is not None and selected<=own.monthly_budget_usd
+        row['within_budget']=selected is not None and selected<=own.monthly_budget_usd and row['per_video_limits_satisfied']
     api_total=sum(row['api_usage_usd'] or 0 for row in channel_rows) if all_known else None
     conservative=sum(row['conservative_api_usd'] or 0 for row in channel_rows) if all_known else None
-    operational=sum(row['operational_usd'] or 0 for row in channel_rows)+unallocated if all_known and all(row['operational_usd'] is not None for row in channel_rows) else None
+    tax_factor=1+scenario.tax_percent/100 if scenario.include_tax else 1
+    operational=sum(row['operational_usd'] or 0 for row in channel_rows)+unallocated*tax_factor if all_known and all(row['operational_usd'] is not None for row in channel_rows) else None
     cash=sum(item['cash_payment_usd'] or 0 for item in billing)+sum(row['fixed_monthly_usd']+row['setup_usd'] for row in channel_rows) if all_known else None
     if scenario.include_tax:
         factor=1+scenario.tax_percent/100
-        operational=None if operational is None else operational*factor
         cash=None if cash is None else cash*factor
     reconciliation=reconcile_forecast(scenario,channel_rows,data_dir=data_dir)
     return {'version':1,'month':scenario.month,'currency':'USD','channels':channel_rows,'accounts':billing,'prices_known':all_known,'reconciliation':reconciliation,
@@ -522,7 +585,7 @@ def economical_alternatives(scenario:BudgetScenario|dict,*,data_dir):
             calculation=calculate_budget(value,data_dir=data_dir)
             applicable=name!='local' and not any('не поддерживает' in x for x in limitations) and not (name=='subscription' and not value.accounts)
             variants.append({'id':name,'name':label,'scenario':value.model_dump(mode='json'),'calculation':calculation,'changes':changes,'limitations':limitations,
-                             'requirements_preserved':True,'applicable':applicable,'within_budget':applicable and calculation['prices_known'] and all(c['within_budget'] for c in calculation['channels'])})
+                             'requirements_preserved':True,'applicable':applicable,'within_budget':applicable and calculation['prices_known'] and calculation['workspace_within_limit'] and all(c['within_budget'] for c in calculation['channels'])})
         except (ValueError,ProviderError) as exc:
             variants.append({'id':name,'name':label,'scenario':value.model_dump(mode='json'),'calculation':None,'changes':changes,'limitations':limitations+[str(exc)],'requirements_preserved':True,'applicable':False,'within_budget':False})
     return {'variants':variants,'automatic_apply':False,'any_within_budget':any(v['within_budget'] for v in variants),

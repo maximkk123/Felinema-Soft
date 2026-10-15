@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="3.593301">
+<testsuite name="channel-agent-providers-v7.spec.ts" timestamp="2026-10-15T19:54:42.671Z" hostname="" tests="1" failures="0" skipped="0" time="2.622" errors="0">
+<testcase name="channel Gemini bindings persist, role inheritance resets and other channels remain isolated" classname="channel-agent-providers-v7.spec.ts" time="2.622">
+</testcase>
+</testsuite>
+</testsuites>

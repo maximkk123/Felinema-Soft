@@ -79,10 +79,10 @@ class Store:
         db = sqlite3.connect(self.path, timeout=30)
         try:
             version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version > 3:
+            if version > 4:
                 raise RuntimeError("База создана новой версией Felinema. Понижение версии недопустимо.")
             tables = db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
-            if tables and version < 3:
+            if tables and version < 4:
                 backup = self.directory / "backups" / f"studio-v{version}-{time.time_ns()}.sqlite3"
                 with sqlite3.connect(backup) as target:
                     db.backup(target)
@@ -124,8 +124,11 @@ class Store:
                     db.execute("ALTER TABLE jobs ADD COLUMN external_id TEXT")
                 if table == "jobs" and "execution_context" not in columns:
                     db.execute("ALTER TABLE jobs ADD COLUMN execution_context TEXT NOT NULL DEFAULT '{}'")
+                if table == "jobs" and "next_attempt_at" not in columns:
+                    db.execute("ALTER TABLE jobs ADD COLUMN next_attempt_at REAL NOT NULL DEFAULT 0")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS jobs_external_id ON jobs(external_id) WHERE external_id IS NOT NULL")
-            db.execute("PRAGMA user_version=3")
+            db.execute("CREATE INDEX IF NOT EXISTS jobs_due ON jobs(status,next_attempt_at)")
+            db.execute("PRAGMA user_version=4")
             db.commit()
         finally:
             db.close()
@@ -289,11 +292,29 @@ class Store:
         with self.connection(write=True) as db:
             # A waiting GPU/model job must not consume every CPU render slot.
             resource_filter = "" if allow_local_animation else " AND COALESCE(json_extract(config,'$.animation_provider'),'') != 'local'"
-            row = db.execute("SELECT * FROM jobs WHERE status='queued' AND cancel=0" + resource_filter + " ORDER BY created LIMIT 1").fetchone()
+            row = db.execute("SELECT * FROM jobs WHERE status='queued' AND cancel=0 AND next_attempt_at<=?" + resource_filter + " ORDER BY created LIMIT 1", (time.time(),)).fetchone()
             if row is None:
                 return None
             db.execute("UPDATE jobs SET status='running',stage='prepare',updated=? WHERE id=?", (timestamp(), row["id"]))
         return self.job(row["id"])
+
+    def defer_job(self, ident: str, retry_at: float, message: str):
+        """Persist a provider wait without losing frozen config, progress or cache."""
+        import math
+        if not math.isfinite(retry_at) or retry_at < 0:
+            raise ValueError("Provider retry time must be a finite timestamp.")
+        now = timestamp()
+        with self.connection(write=True) as db:
+            row = db.execute("SELECT cancel,status FROM jobs WHERE id=?", (ident,)).fetchone()
+            if not row:
+                raise NotFound("Задание не найдено.")
+            if row["status"] != "running":
+                raise Conflict("Отложить можно только выполняющееся задание.")
+            status, stage = ("cancelled", "cancelled") if row["cancel"] else ("queued", "waiting_quota")
+            db.execute("UPDATE jobs SET status=?,stage=?,next_attempt_at=?,error=?,updated=? WHERE id=?",
+                       (status, stage, max(time.time() + .1, retry_at), redact(message), now, ident))
+            db.execute("INSERT INTO events(job_id,at,stage,message) VALUES(?,?,?,?)", (ident, now, stage, redact(message[:4000])))
+        return self.job(ident)
 
     def update_progress(self, ident: str, value: float, stage: str, message: str = ""):
         now = timestamp()
@@ -335,7 +356,7 @@ class Store:
                 raise Conflict("Сначала восстановите проект из корзины.")
             if not row[1] and db.execute("SELECT p.id FROM projects p JOIN project_trash t ON t.project_id=p.id WHERE p.config=?", (row[2],)).fetchone():
                 raise Conflict("Сначала восстановите проект из корзины.")
-            db.execute("UPDATE jobs SET status='queued',stage='queued',cancel=0,error=NULL,progress=0,updated=? WHERE id=?", (timestamp(), ident))
+            db.execute("UPDATE jobs SET status='queued',stage='queued',cancel=0,error=NULL,progress=0,next_attempt_at=0,updated=? WHERE id=?", (timestamp(), ident))
             db.execute("INSERT INTO events(job_id,at,stage,message) VALUES(?,?,'queued','Продолжение с сохранёнными материалами')", (ident, timestamp()))
         return self.job(ident)
 

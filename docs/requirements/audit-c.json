@@ -63,10 +63,12 @@
       "requirement": "C.1.2. Для каждого используемого эффекта/плагина укажи название, версию,\nдоступные параметры, зависимости, способ автоматического применения,\nпроверенный движок и готовый пример. Название кнопки и наличие адаптера\nне доказывают, что эффект применяется к итоговому видеоряду.\nПроверь совместимую установку AE, нужные плагины, ресурсы и разрешения.\nНе включай чужие закрытые бинарники или нелицензированные шаблоны в поставку.",
       "status": "external_blocker",
       "implementation_paths": [
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/demo/0.8/editor/README_RU.md",
         "studio/after_effects.py",
         "studio/edits_pipeline.py",
-        "tests/test_provider_ae.py",
-        "docs/demo/0.8/editor/README_RU.md"
+        "tests/test_after_effects_source.py",
+        "tests/test_provider_ae.py"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
@@ -75,7 +77,11 @@
         "historical_artifacts": [
           "docs/demo/0.8/editor/README_RU.md"
         ],
-        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+        "finding": "Current source-layer AE compositor uses originals, exact native time mapping, limited explicit transforms/effects and measured audio; separate existing template bridge uses flattened native video. JSX/architecture contracts pass, with unsupported operations explicitly blocked. Installed Adobe/plugin version and actual render quality remain unverified.",
+        "fresh_evidence": [
+          "docs/AFTER_EFFECTS_RU.md",
+          "docs/requirements/evidence/a1-focused-tests-final.xml"
+        ]
       },
       "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
       "blockers": [
@@ -101,14 +107,20 @@
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
-        "kind": "repository_inspection_only",
-        "fresh_validation": false,
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
         "historical_artifacts": [
           "docs/demo/0.8/editor/README_RU.md"
         ],
-        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+        "finding": "Actual available excerpts processed automatically:36.83s dialogue requested4 edits produced2 and explicit shortfall2;36.5s action excerpt produced3 clips but semantic closure unknown without model. Actual5s native zoom A/B preserves decoded PCM and duration while changing crop. These are complete available excerpts, not a whole feature film or live Adobe comparison.",
+        "fresh_evidence": [
+          "docs/requirements/evidence/a1-excerpt-automatic",
+          "docs/requirements/evidence/a1-focused-tests-final.xml",
+          "docs/requirements/evidence/a1-native-zoom",
+          "docs/requirements/evidence/a1-visual-automatic"
+        ]
       },
-      "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
+      "missing_work": "Full-film semantic selection with model, user-reference artistic comparison and licensed Windows/Adobe render remain unverified; available excerpt shortfall is reported honestly.",
       "blockers": []
     },
     {
@@ -130,14 +142,20 @@
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
-        "kind": "repository_inspection_only",
-        "fresh_validation": false,
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
         "historical_artifacts": [
           "docs/demo/0.8/editor/README_RU.md"
         ],
-        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+        "finding": "Actual available excerpts processed automatically:36.83s dialogue requested4 edits produced2 and explicit shortfall2;36.5s action excerpt produced3 clips but semantic closure unknown without model. Actual5s native zoom A/B preserves decoded PCM and duration while changing crop. These are complete available excerpts, not a whole feature film or live Adobe comparison.",
+        "fresh_evidence": [
+          "docs/requirements/evidence/a1-excerpt-automatic",
+          "docs/requirements/evidence/a1-focused-tests-final.xml",
+          "docs/requirements/evidence/a1-native-zoom",
+          "docs/requirements/evidence/a1-visual-automatic"
+        ]
       },
-      "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
+      "missing_work": "Full-film semantic selection with model, user-reference artistic comparison and licensed Windows/Adobe render remain unverified; available excerpt shortfall is reported honestly.",
       "blockers": []
     },
     {
@@ -152,10 +170,12 @@
       "requirement": "C.1.5. Сохрани локальный режим без обязательных платных API и Adobe и отдельный\nполноценный AE-режим. Автоматизация AE должна пройти от выбранных программой\nисходников и параметров до композиции, рендера и готового видео в Felinema.\nОтсутствующие зависимости показывай точно; не переключайся на примитивную\nзамену молча и не объявляй результат эквивалентным пользовательскому примеру.",
       "status": "partial",
       "implementation_paths": [
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/demo/0.8/editor/README_RU.md",
         "studio/after_effects.py",
         "studio/edits_pipeline.py",
-        "tests/test_provider_ae.py",
-        "docs/demo/0.8/editor/README_RU.md"
+        "tests/test_after_effects_source.py",
+        "tests/test_provider_ae.py"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
@@ -164,7 +184,11 @@
         "historical_artifacts": [
           "docs/demo/0.8/editor/README_RU.md"
         ],
-        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+        "finding": "Current source-layer AE compositor uses originals, exact native time mapping, limited explicit transforms/effects and measured audio; separate existing template bridge uses flattened native video. JSX/architecture contracts pass, with unsupported operations explicitly blocked. Installed Adobe/plugin version and actual render quality remain unverified.",
+        "fresh_evidence": [
+          "docs/AFTER_EFFECTS_RU.md",
+          "docs/requirements/evidence/a1-focused-tests-final.xml"
+        ]
       },
       "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
       "blockers": []
@@ -188,14 +212,20 @@
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
-        "kind": "repository_inspection_only",
-        "fresh_validation": false,
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
         "historical_artifacts": [
           "docs/demo/0.8/editor/README_RU.md"
         ],
-        "finding": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified."
+        "finding": "Actual available excerpts processed automatically:36.83s dialogue requested4 edits produced2 and explicit shortfall2;36.5s action excerpt produced3 clips but semantic closure unknown without model. Actual5s native zoom A/B preserves decoded PCM and duration while changing crop. These are complete available excerpts, not a whole feature film or live Adobe comparison.",
+        "fresh_evidence": [
+          "docs/requirements/evidence/a1-excerpt-automatic",
+          "docs/requirements/evidence/a1-focused-tests-final.xml",
+          "docs/requirements/evidence/a1-native-zoom",
+          "docs/requirements/evidence/a1-visual-automatic"
+        ]
       },
-      "missing_work": "AE bridge code and historical native samples exist; actual Adobe/plugins/effect-quality acceptance remains unverified.",
+      "missing_work": "Full-film semantic selection with model, user-reference artistic comparison and licensed Windows/Adobe render remain unverified; available excerpt shortfall is reported honestly.",
       "blockers": [
         "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
       ]
@@ -224,17 +254,18 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Exact author paragraph preservation, manual semantic block boundaries and model end-quote anchors keep all text; 3964-word original narrative with20 authored blocks actually rendered26m30.417s. Live semantic model/image suitability remains unverified.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Local fallback is paragraph/sentence based; evaluate model semantic partitioning and per-block image suitability with available selected providers. Procedural imagery does not satisfy semantic illustration quality.",
       "blockers": []
     },
     {
@@ -251,7 +282,9 @@
       "implementation_paths": [
         "autotube/motion_validation.py",
         "autotube/story.py",
+        "frontend/src/StoryBlockControls.tsx",
         "scripts/validate_story_blocks.py",
+        "studio/story_editor.py",
         "tests/test_story_blocks_v7.py",
         "tests/test_story_features.py",
         "tests/test_story_generation.py"
@@ -261,17 +294,20 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Per-block ID/text hash, image/clip/voice cache sources and measured timeline persisted. Real manual import/reorder retains stable original seeds and neighboring materials;20-block26m30s pipeline keeps all20 bindings and captions.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/manual-revision-tests.xml",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Broader chosen-provider semantic/visual acceptance remains open; no claim that stable lineage establishes image/story suitability.",
       "blockers": []
     },
     {
@@ -288,7 +324,9 @@
       "implementation_paths": [
         "autotube/motion_validation.py",
         "autotube/story.py",
+        "frontend/src/StoryBlockControls.tsx",
         "scripts/validate_story_blocks.py",
+        "studio/story_editor.py",
         "tests/test_story_blocks_v7.py",
         "tests/test_story_features.py",
         "tests/test_story_generation.py"
@@ -298,17 +336,20 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Per-block ID/text hash, image/clip/voice cache sources and measured timeline persisted. Real manual import/reorder retains stable original seeds and neighboring materials;20-block26m30s pipeline keeps all20 bindings and captions.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/manual-revision-tests.xml",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Broader chosen-provider semantic/visual acceptance remains open; no claim that stable lineage establishes image/story suitability.",
       "blockers": []
     },
     {
@@ -335,17 +376,20 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Real3964-word20-block eSpeak story26m30.417s: every complete PCM block preserved bytewise in narration, full final/20 scene decode, every final audio sample covered by whole-block/5s waveform checks.60 start/middle/end samples inspected; cached rebuild20audio/20image/20motion, no generation. Per-phrase cache and scoped voice revision preserve retry identities.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/voice-revision-tests.xml"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Live selected TTS voices/pronunciation and neural loop visual/seam quality remain unverified; waveform continuity is not ASR/human pronunciation acceptance.",
       "blockers": []
     },
     {
@@ -372,17 +416,20 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Real3964-word20-block eSpeak story26m30.417s: every complete PCM block preserved bytewise in narration, full final/20 scene decode, every final audio sample covered by whole-block/5s waveform checks.60 start/middle/end samples inspected; cached rebuild20audio/20image/20motion, no generation. Per-phrase cache and scoped voice revision preserve retry identities.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/voice-revision-tests.xml"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Live selected TTS voices/pronunciation and neural loop visual/seam quality remain unverified; waveform continuity is not ASR/human pronunciation acceptance.",
       "blockers": []
     },
     {
@@ -409,17 +456,20 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Real3964-word20-block eSpeak story26m30.417s: every complete PCM block preserved bytewise in narration, full final/20 scene decode, every final audio sample covered by whole-block/5s waveform checks.60 start/middle/end samples inspected; cached rebuild20audio/20image/20motion, no generation. Per-phrase cache and scoped voice revision preserve retry identities.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/voice-revision-tests.xml"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Live selected TTS voices/pronunciation and neural loop visual/seam quality remain unverified; waveform continuity is not ASR/human pronunciation acceptance.",
       "blockers": []
     },
     {
@@ -446,17 +496,21 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Full exact narrated words and block-bound cue timing verified over26m30s; caption editing and cache-only720p delivery passed actual browser. Hooks share measured timeline; automatic subtitle style frozen once per episode. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/hook-boundary-report.json",
+          "docs/validation/v7/story/hook-boundary-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Story still lacks background music/commentary mixing controls and separately bound translated subtitle tracks; do not relax exact narration checks to simulate translation.",
       "blockers": []
     },
     {
@@ -483,17 +537,21 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Shared audio sample/cumulative frame clock keeps20-block26m30s story contiguous. Found real80.06ms AAC tail gap hidden by container metadata; explicit48k sample clock before padding fixes it. Real10.416s audible-tail regression and all full-block audio comparisons pass. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/hook-boundary-report.json",
+          "docs/validation/v7/story/hook-boundary-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Configurable overlapping Story transitions and combination with future music/commentary need explicit timeline validation; current cut-based assembly is verified without speech overlap.",
       "blockers": []
     },
     {
@@ -520,17 +578,22 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented exact author-paragraph preservation, explicit block IDs/text versions, semantic model end-quote anchors without rewriting, per-phrase resumable TTS, measured durations/loops, media lineage and failure report. Real 20-block procedural/resume tests passed; no live narrative-model or paid I2V quality claim. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/manual-revision-tests.xml",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/voice-revision-tests.xml"
         ]
       },
-      "missing_work": "Live selected-provider semantic/visual and complete-speech review; text changes cannot automatically prove old image still semantically suitable. Music/commentary and all required quality scenarios require broader acceptance.",
+      "missing_work": "Semantic suitability of retained explicit image/visual prompt after narration edits is not automatically re-evaluated; implement explicit review/invalidation decision without hidden paid regeneration.",
       "blockers": []
     },
     {
@@ -557,14 +620,17 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode. Current manual scene UI and26m30.417s actual local Story verify full timeline; final AAC sample-clock regression prevents tail loss. Generated channel scripts retain provenance and measured duration gate.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
@@ -586,7 +652,9 @@
         "autotube/motion_validation.py",
         "autotube/story.py",
         "frontend/src/Story.tsx",
+        "frontend/src/StoryBlockControls.tsx",
         "scripts/validate_story_blocks.py",
+        "studio/story_editor.py",
         "tests/test_story_blocks_v7.py"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
@@ -594,17 +662,20 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Manual scene cards expose full text, image/clip preview, measured voice, target duration and stable block IDs. Core actual WAV/render tests enforce individual target length and bounded tempo; actual browser edits/rebuild/revoice preserve neighboring media.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/manual-revision-tests.xml",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/voice-revision-tests.xml"
         ]
       },
-      "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
+      "missing_work": "Additional end-to-end manual boundary/target-duration UI combinations and model-adapted timing scenarios remain unverified.",
       "blockers": []
     },
     {
@@ -631,14 +702,19 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode. Current manual scene UI and26m30.417s actual local Story verify full timeline; final AAC sample-clock regression prevents tail loss. Generated channel scripts retain provenance and measured duration gate. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/hook-boundary-report.json",
+          "docs/validation/v7/story/hook-boundary-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
@@ -668,14 +744,17 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode. Current manual scene UI and26m30.417s actual local Story verify full timeline; final AAC sample-clock regression prevents tail loss. Generated channel scripts retain provenance and measured duration gate.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
@@ -705,14 +784,17 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode. Current manual scene UI and26m30.417s actual local Story verify full timeline; final AAC sample-clock regression prevents tail loss. Generated channel scripts retain provenance and measured duration gate.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
@@ -742,14 +824,19 @@
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode.",
+        "finding": "Implemented auto/exact-with-tolerance/range episode timing, fixed block timing, explicit conflict errors, bounded tempo without voice trimming, cumulative sample clock and hook prefix accounting. Real local media test passed. Accepted script/direction now frozen by durable checksum cache; generated channel handoff retains measured duration validation; completed output can resume without credentials/approval only after file checks and full decode. Current manual scene UI and26m30.417s actual local Story verify full timeline; final AAC sample-clock regression prevents tail loss. Generated channel scripts retain provenance and measured duration gate. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
           "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/hook-boundary-report.json",
+          "docs/validation/v7/story/hook-boundary-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resume-tests.xml",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/resume-tests.xml"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "Verify complete UI/channel inheritance and every generated/adapted-script live scenario; do not claim all behavior from local renderer tests.",
@@ -782,13 +869,14 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-ltx/README.md"
         ],
-        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
-          "docs/validation/v7/story/resumed-blocks.json"
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
@@ -821,13 +909,14 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-ltx/README.md"
         ],
-        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
-          "docs/validation/v7/story/resumed-blocks.json"
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
@@ -860,13 +949,14 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-ltx/README.md"
         ],
-        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
-          "docs/validation/v7/story/resumed-blocks.json"
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
@@ -899,13 +989,14 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-ltx/README.md"
         ],
-        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
-          "docs/validation/v7/story/resumed-blocks.json"
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
@@ -938,13 +1029,14 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-ltx/README.md"
         ],
-        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
-          "docs/validation/v7/story/resumed-blocks.json"
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
@@ -977,13 +1069,14 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-ltx/README.md"
         ],
-        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
-          "docs/validation/v7/story/resumed-blocks.json"
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
@@ -1016,13 +1109,14 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-ltx/README.md"
         ],
-        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric.",
+        "finding": "Every source clip fully decoded; requested mode, actual provider, local-motion affine residual diagnostic, measured cycle and per-block report saved. I2V camera-only result rejected; 20 procedural blocks/resume tested. Historical LTX clip3 fails new local-motion metric. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
-          "docs/validation/v7/story/resumed-blocks.json"
+          "docs/validation/v7/story/longform-rebuilt-report.json",
+          "docs/validation/v7/story/resumed-blocks.json",
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "20 genuinely animated semantically suitable neural blocks including later scenes, full visual movement/seam review and resume with real model; requires missing model/hardware or authorized API credentials/budget.",
@@ -1055,15 +1149,16 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-long/README.md"
         ],
-        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/4k-landscape.json",
-          "docs/validation/v7/story/4k-portrait.json"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
@@ -1096,15 +1191,16 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-long/README.md"
         ],
-        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/4k-landscape.json",
-          "docs/validation/v7/story/4k-portrait.json"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
@@ -1219,15 +1315,16 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-long/README.md"
         ],
-        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/4k-landscape.json",
-          "docs/validation/v7/story/4k-portrait.json"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
@@ -1260,15 +1357,16 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-long/README.md"
         ],
-        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/4k-landscape.json",
-          "docs/validation/v7/story/4k-portrait.json"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
@@ -1303,15 +1401,16 @@
         "historical_artifacts": [
           "docs/demo/0.8/story-long/README.md"
         ],
-        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence.",
+        "finding": "Actual 3840x2160 and 2160x3840 MP4 decoded and frames inspected, per-source dimensions/FPS/path reported. These are procedural480p-to4K renderer tests, NOT high-quality neural Story evidence. Additional26m30s20-block procedural run and poisoned-generator cached rebuild verify complete timeline/source tracking; intentionally not new neural inference or artistic motion acceptance.",
         "fresh_local_validation": true,
         "fresh_evidence": [
+          "docs/validation/v7/story/4k-landscape.json",
+          "docs/validation/v7/story/4k-portrait.json",
           "docs/validation/v7/story/README.md",
           "docs/validation/v7/story/block-tests.xml",
-          "docs/validation/v7/story/twenty-blocks.json",
+          "docs/validation/v7/story/longform-rebuilt-report.json",
           "docs/validation/v7/story/resumed-blocks.json",
-          "docs/validation/v7/story/4k-landscape.json",
-          "docs/validation/v7/story/4k-portrait.json"
+          "docs/validation/v7/story/twenty-blocks.json"
         ]
       },
       "missing_work": "High-quality long all-I2V Story with native/source quality improvements, real beginning/middle/end comparisons, suitable model/hardware and authorized live generation.",
@@ -1861,7 +1960,10 @@
       "requirement": "N02. Реестр AE отделяет встроенные эффекты, сторонние плагины, шаблоны и native.",
       "status": "partial",
       "implementation_paths": [
-        "docs/requirements/audit-c.json"
+        "docs/AFTER_EFFECTS_RU.md",
+        "docs/requirements/audit-c.json",
+        "studio/after_effects.py",
+        "tests/test_after_effects_source.py"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
@@ -1870,7 +1972,11 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+        "finding": "Current source-layer AE compositor uses originals, exact native time mapping, limited explicit transforms/effects and measured audio; separate existing template bridge uses flattened native video. JSX/architecture contracts pass, with unsupported operations explicitly blocked. Installed Adobe/plugin version and actual render quality remain unverified.",
+        "fresh_evidence": [
+          "docs/AFTER_EFFECTS_RU.md",
+          "docs/requirements/evidence/a1-focused-tests-final.xml"
+        ]
       },
       "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
       "blockers": []
@@ -1891,14 +1997,20 @@
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
-        "kind": "repository_inspection_only",
-        "fresh_validation": false,
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+        "finding": "Actual available excerpts processed automatically:36.83s dialogue requested4 edits produced2 and explicit shortfall2;36.5s action excerpt produced3 clips but semantic closure unknown without model. Actual5s native zoom A/B preserves decoded PCM and duration while changing crop. These are complete available excerpts, not a whole feature film or live Adobe comparison.",
+        "fresh_evidence": [
+          "docs/requirements/evidence/a1-excerpt-automatic",
+          "docs/requirements/evidence/a1-focused-tests-final.xml",
+          "docs/requirements/evidence/a1-native-zoom",
+          "docs/requirements/evidence/a1-visual-automatic"
+        ]
       },
-      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "missing_work": "Full-film semantic selection with model, user-reference artistic comparison and licensed Windows/Adobe render remain unverified; available excerpt shortfall is reported honestly.",
       "blockers": [
         "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
       ]
@@ -1919,14 +2031,20 @@
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
-        "kind": "repository_inspection_only",
-        "fresh_validation": false,
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+        "finding": "Actual available excerpts processed automatically:36.83s dialogue requested4 edits produced2 and explicit shortfall2;36.5s action excerpt produced3 clips but semantic closure unknown without model. Actual5s native zoom A/B preserves decoded PCM and duration while changing crop. These are complete available excerpts, not a whole feature film or live Adobe comparison.",
+        "fresh_evidence": [
+          "docs/requirements/evidence/a1-excerpt-automatic",
+          "docs/requirements/evidence/a1-focused-tests-final.xml",
+          "docs/requirements/evidence/a1-native-zoom",
+          "docs/requirements/evidence/a1-visual-automatic"
+        ]
       },
-      "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
+      "missing_work": "Full-film semantic selection with model, user-reference artistic comparison and licensed Windows/Adobe render remain unverified; available excerpt shortfall is reported honestly.",
       "blockers": [
         "AE/third-party plugins and/or high-quality live I2V hardware/authorized budget not demonstrated in this environment"
       ]
@@ -1956,9 +2074,13 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -1989,9 +2111,13 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -2022,9 +2148,13 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -2055,9 +2185,13 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -2088,9 +2222,13 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -2121,9 +2259,13 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -2154,9 +2296,15 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/hook-boundary-report.json",
+          "docs/validation/v7/story/hook-boundary-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -2183,7 +2331,10 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance. Long procedural timeline now verified26m30.417s over20blocks. It is explicitly not the required20-block live neural I2V/artistic-quality acceptance.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/longform-rebuilt-report.json"
+        ]
       },
       "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
       "blockers": [
@@ -2211,7 +2362,10 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance. Long procedural timeline now verified26m30.417s over20blocks. It is explicitly not the required20-block live neural I2V/artistic-quality acceptance.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/longform-rebuilt-report.json"
+        ]
       },
       "missing_work": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance.",
       "blockers": [
@@ -2243,9 +2397,13 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -2276,9 +2434,13 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios.",
+        "finding": "Fresh offline media/contract evidence recorded; see scoped report. Broad acceptance remains partial pending all relevant live/quality/UI scenarios. Full3964-word20-block26m30.417s local Story preserved every PCM block and caption word; final AAC covers every source sample, all full-block and5s-window correlations passed. Manual targeted edits and cache-only reassembly validated, not neural quality.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/cache-only-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
@@ -2342,7 +2504,10 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance."
+        "finding": "Acceptance must be linked to A/B/C audit, fresh tests and real user-media results; historical artifacts alone do not prove complete acceptance. Long procedural timeline now verified26m30.417s over20blocks. It is explicitly not the required20-block live neural I2V/artistic-quality acceptance.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/longform-rebuilt-report.json"
+        ]
       },
       "missing_work": "Full semantic/visual acceptance with chosen live neural providers, actual multilingual full narration and required long all-scene I2V remains unverified; see C.2–C.5 scoped evidence.",
       "blockers": [
@@ -2376,7 +2541,10 @@
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open."
+        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open. Long procedural timeline now verified26m30.417s over20blocks. It is explicitly not the required20-block live neural I2V/artistic-quality acceptance.",
+        "fresh_evidence": [
+          "docs/validation/v7/story/longform-rebuilt-report.json"
+        ]
       },
       "missing_work": "Complete all underlying C.1–C.6 live/target-platform/quality scenarios; documentation changes do not prove unavailable inference or Adobe.",
       "blockers": [
@@ -2396,26 +2564,34 @@
       "status": "partial",
       "implementation_paths": [
         "README.md",
+        "autotube/story.py",
         "docs/AFTER_EFFECTS_RU.md",
         "docs/DEPENDENCIES_RU.md",
         "docs/INSTALL_RU.md",
         "docs/LOCAL_MODELS_RU.md",
         "docs/TROUBLESHOOTING_RU.md",
-        "docs/requirements/audit-c.json"
+        "docs/requirements/audit-c.json",
+        "scripts/validate_long_story.py",
+        "tests/test_story_blocks_v7.py"
       ],
       "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
       "evidence": {
-        "kind": "current_repository_documentation_review",
-        "fresh_validation": false,
+        "kind": "scoped_offline_media_and_contract_validation",
+        "fresh_validation": true,
         "historical_artifacts": [
           "docs/requirements/audit-c.json"
         ],
-        "finding": "Current V7 documentation and scoped artifacts added. Runtime inference, Windows/Adobe and complete neural/4K visual acceptance are explicitly separated and remain open.",
+        "finding": "Actual26m30.417s eSpeak story20blocks: complete PCM assembly, complete AAC sample coverage,20 full-block plus329 window correlations and60 audio excerpts pass; full output/20scene decodes and all caption words preserved.60-frame contact sheet and3full-resolution frames viewed; captions legible in inspected480p frames. Actual extend-hook test found2176-sample AAC priming shift; joining exact prefix PCM with full narration before one AAC encode fixes declared alignment. Voiced/unvoiced hook tests and existing branding/timeline regressions pass4 tests.",
         "fresh_evidence": [
-          "docs/validation/v7/story/README.md"
+          "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+          "docs/validation/v7/story/README.md",
+          "docs/validation/v7/story/audio-clock-tests.xml",
+          "docs/validation/v7/story/hook-boundary-report.json",
+          "docs/validation/v7/story/hook-boundary-tests.xml",
+          "docs/validation/v7/story/longform-rebuilt-report.json"
         ]
       },
-      "missing_work": "Complete all underlying C.1–C.6 live/target-platform/quality scenarios; documentation changes do not prove unavailable inference or Adobe.",
+      "missing_work": "No human listening/ASR assessment of every word or full neural-quality visual review; required high-quality/all-provider/4K scenarios still open.",
       "blockers": []
     },
     {

@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:04,015
+At dusk, the cat noticed a small light across the quiet sea.
+
+2
+00:00:04,015 --> 00:00:08,247
+She followed the path slowly, watching the waves and listening to the
+
+3
+00:00:08,247 --> 00:00:12,701
+wind. Her friends waited near the lighthouse and kept the lantern
+
+4
+00:00:12,701 --> 00:00:13,591
+shining.
+
+5
+00:00:13,591 --> 00:00:16,043
+The light showed her a safe path home.
+
+6
+00:00:16,043 --> 00:00:20,478
+She crossed the wooden bridge, reached the warm house, and told her
+
+7
+00:00:20,478 --> 00:00:22,135
+friends about the journey.
+
+8
+00:00:22,135 --> 00:00:25,416
+They shared a meal and watched the stars above the sea.

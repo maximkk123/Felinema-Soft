@@ -6,6 +6,7 @@ is entirely opt-in; structural and technical validation remain unconditional.
 from __future__ import annotations
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -27,12 +28,21 @@ class Scene(BaseModel):
     on_screen_text:str=Field(default='',max_length=300)
     visual_query:str=Field(default='',max_length=2000)
     source_ids:list[str]=Field(default_factory=list,max_length=4)
+    motion_prompt:str=Field(default='',max_length=3000)
 
 
 class Script(BaseModel):
     model_config=ConfigDict(extra='forbid')
     title:str=Field(min_length=1,max_length=100)
     scenes:list[Scene]=Field(min_length=1,max_length=200)
+
+
+def writer_request_count(config,story_settings):
+    """Count bounded Gemini outline/part calls without changing selected scenes."""
+    if effective_llm_config(config,'writer').provider!='gemini':return 1
+    if story_settings.target_duration_seconds<=120 and story_settings.generation_count<=12:return 1
+    per_scene=story_settings.target_duration_seconds/story_settings.generation_count
+    return 1+story_settings.generation_count*max(1,math.ceil(per_scene/120))
 
 
 class Workflow:
@@ -50,10 +60,11 @@ class Workflow:
         path=self.directory/checkpoint
         if path.exists(): return json.loads(path.read_text(encoding='utf-8'))
         effective=effective_llm_config(self.config,role)
-        if not self.config.budget.paid_operations_approved: raise WorkflowError('Paid editorial operations are not approved')
         if not effective.model: raise WorkflowError('Select an exact model ID for '+role)
+        amount=role_reservation(self.config,role,self.service.data_dir,prompt=prompt)
+        if amount and not self.config.budget.paid_operations_approved: raise WorkflowError('Paid editorial operations are not approved')
         # These are conservative reservations, not claims about actual billing.
-        self.service.reserve(role_reservation(self.config,role,self.service.data_dir),'role:'+self.episode['id']+':'+checkpoint,self.episode['channel'])
+        self.service.reserve(amount,'role:'+self.episode['id']+':'+checkpoint,self.episode['channel'])
         value=self.roles.run(role,prompt)
         if not isinstance(value,dict): raise WorkflowError('The '+role+' role must return a JSON object')
         return self._write(checkpoint,value)
@@ -73,7 +84,7 @@ class Workflow:
         ledger=BudgetLedger(self.service.data_dir)
         channel=next((c for c in self.config.channels if c.id==self.episode['channel']),None)
         channel_limits={} if not channel else {'channel_id':channel.id,'channel_daily_limit_usd':channel.budget.daily_limit_usd,'channel_monthly_limit_usd':channel.budget.monthly_limit_usd,'channel_timezone':channel.timezone}
-        operation,_=ledger.reserve(**channel_limits,request_hash='tavily:'+request_hash,job_id='autotube:'+self.episode['id'],scene_id=None,stage='research',provider='tavily',model='search/basic',endpoint='https://api.tavily.com/search',amount_usd=reserve,budget_usd=self.config.budget.monthly_limit_usd,monthly_limit_usd=self.config.budget.monthly_limit_usd)
+        operation,_=ledger.reserve(**channel_limits,request_hash='tavily:'+request_hash,job_id='autotube:'+self.episode['id'],scene_id=None,stage='research',provider='tavily',model='search/basic',endpoint='https://api.tavily.com/search',amount_usd=reserve,budget_usd=self.roles.budget_usd,monthly_limit_usd=self.config.budget.monthly_limit_usd)
         if operation['response_json']: result=json.loads(operation['response_json'])
         else:
             if not ledger.claim_submission(operation['operation_id']): raise UnknownOutcome('The research request has an uncertain outcome; do not pay for an automatic duplicate')
@@ -115,8 +126,16 @@ class Workflow:
         frozen=json.loads(self.episode.get('config','{}')); course=(frozen.get('course') or {}).get('profile',{})
         topic=self.call('editor','Return JSON {title,topic_key,angle}. topic_key must be a canonical English description of the causal event sequence, independent of the title, character names or output language. Choose one original episode that fits this series brief and differs from its history. Do not imply web research.\n'+json.dumps({'brief':brief,'history_across_all_channels':history,'approved_fixed_course':course,'character_policy':course.get('character_policy','auto'),'fiction':self.production.fiction,'language':self.config.language},ensure_ascii=False),'topic.json')
         if not all(isinstance(topic.get(key),str) and topic[key].strip() for key in ('title','topic_key','angle')): raise WorkflowError('Editor topic is incomplete')
-        raw=self.call('writer','Return ONLY JSON {title,scenes:[{heading,narration,on_screen_text,visual_query,source_ids:[]}]}. Write an original finished story, not a plan. The ending must resolve the episode. Preserve language and fiction labeling.\n'+json.dumps({'brief':brief,'topic':topic,'approved_fixed_course':course,'language':self.config.language,'fiction':self.production.fiction,'target_seconds':self.production.story.get('target_duration_seconds',self.production.target_duration_seconds) if self.production.format=='story' else self.production.target_duration_seconds},ensure_ascii=False),'script.json')
+        from .models import StoryConfig
+        story_settings=StoryConfig.model_validate(self.production.story)
+        requested_scenes=story_settings.generation_count
+        if writer_request_count(self.config,story_settings)>1:
+            raw=self._bounded_gemini_script(story_settings,topic,course)
+        else:
+            raw=self.call('writer','Return ONLY JSON {title,scenes:[{heading,narration,on_screen_text,visual_query,source_ids:[]}]}. Write an original finished story, not a plan. The ending must resolve the episode. Preserve language and fiction labeling. Return exactly the requested_scene_count substantial causal story blocks; do not merge or drop blocks. Each narration must be complete spoken prose, not a summary or stage direction. Budget spoken length for target_seconds and speech_words_per_minute; do not fill duration with silence.\n'+json.dumps({'brief':brief,'topic':topic,'approved_fixed_course':course,'language':self.config.language,'fiction':self.production.fiction,'target_seconds':story_settings.target_duration_seconds,'requested_scene_count':requested_scenes,'speech_words_per_minute':story_settings.speech_speed},ensure_ascii=False),'script.json')
         script=Script.model_validate(raw)
+        if len(script.scenes)!=requested_scenes:
+            raise WorkflowError(f'Writer returned {len(script.scenes)} story blocks; the selected image/scene count is {requested_scenes}. The selected count is preserved. Revise the script before visual generation.')
         # Without research the model is forbidden to invent citations.
         if any(scene.source_ids for scene in script.scenes) and not self.config.editorial_review.enabled: raise WorkflowError('The writer fabricated source IDs without enabled research')
         text='\n\n'.join(scene.narration for scene in script.scenes)
@@ -136,8 +155,54 @@ class Workflow:
         direction=self.call('director','Return JSON {scenes:[{scene_index:integer,visual_query:string,motion:string}]}. Give visual direction only for these numbered original scenes. Do not alter narration or invent file paths.\n'+json.dumps({'script':script.model_dump(),'approved_fixed_visual_style':course.get('visual_style',{}),'character_policy':course.get('character_policy','auto'),'recurring_characters':course.get('recurring_characters',[])},ensure_ascii=False),'direction.json')
         directed=direction.get('scenes',[])
         if len(directed)!=len(script.scenes) or {item.get('scene_index') for item in directed}!=set(range(len(script.scenes))): raise WorkflowError('Director scenes must cover each actual script scene exactly once')
+        for item in directed:
+            query=item.get('visual_query')
+            motion=item.get('motion')
+            if not isinstance(query,str) or not query.strip() or not isinstance(motion,str) or not motion.strip():
+                raise WorkflowError('Director must provide a real visual description and motion instruction for every story block')
+            scene=script.scenes[item['scene_index']]
+            scene.visual_query=query.strip();scene.motion_prompt=motion.strip()
+        self._write('directed-script.json',script.model_dump())
         self.service._update(self.episode['id'],topic=script.title)
         return script,text
+
+    def _bounded_gemini_script(self,settings,topic,course):
+        """Keep complete narration blocks durable across per-project quota waits."""
+        path=self.directory/'script.json'
+        if path.exists():return json.loads(path.read_text(encoding='utf-8'))
+        context={'brief':self.production.master_prompt,'topic':topic,'approved_fixed_course':course,
+                 'language':self.config.language,'fiction':self.production.fiction,
+                 'requested_scene_count':settings.generation_count,'target_seconds':settings.target_duration_seconds,
+                 'speech_words_per_minute':settings.speech_speed}
+        outline=self.call('writer','Return ONLY JSON {title,scenes:[{scene_index,heading,summary,visual_query}]}. Plan exactly requested_scene_count connected causal story blocks for a complete episode, with setup, progression and resolved ending. This is an outline only; full spoken narration will be written separately. Preserve the approved course and language. Never invent source IDs.\n'+json.dumps(context,ensure_ascii=False),'writer-outline.json')
+        plans=outline.get('scenes',[])
+        if not isinstance(plans,list) or len(plans)!=settings.generation_count or any(not isinstance(item,dict) for item in plans) or {item.get('scene_index') for item in plans}!=set(range(settings.generation_count)):
+            raise WorkflowError('Writer outline must cover every selected scene exactly once')
+        if not isinstance(outline.get('title'),str) or not outline['title'].strip():raise WorkflowError('Writer outline needs a title')
+        plans=sorted(plans,key=lambda item:item['scene_index'])
+        if any(not isinstance(item.get('summary'),str) or not item['summary'].strip() or not isinstance(item.get('heading'),str) or not item['heading'].strip() for item in plans):
+            raise WorkflowError('Every planned story block needs a heading and causal summary')
+        seconds_per_scene=settings.target_duration_seconds/settings.generation_count
+        parts_per_scene=max(1,math.ceil(seconds_per_scene/120))
+        completed=[]
+        for index,plan in enumerate(plans):
+            parts=[]
+            for part_index in range(parts_per_scene):
+                current=context|{'outline':outline,'scene_index':index,'part_index':part_index,
+                    'parts_in_scene':parts_per_scene,'target_part_seconds':seconds_per_scene/parts_per_scene,
+                    'target_part_words':round(seconds_per_scene/parts_per_scene*settings.speech_speed/60),
+                    'completed_scenes':[scene.model_dump() for scene in completed],
+                    'current_scene_prior_narration':'\n\n'.join(part.narration for part in parts),
+                    'final_episode_part':index==len(plans)-1 and part_index==parts_per_scene-1}
+                raw=self.call('writer','Return ONLY JSON {heading,narration,on_screen_text,visual_query,source_ids:[]}. Write the requested part as complete spoken prose in the selected language, never an outline or summary. Continue from the actual prior narration without repeating or restarting it. Budget spoken words for target_part_seconds and target_part_words. Preserve the outline causal sequence and approved course. The final episode part must finish the story and resolve its central question. Earlier parts must lead naturally into the next. Do not invent sources.\n'+json.dumps(current,ensure_ascii=False),f'writer-scene-{index+1:03d}-part-{part_index+1:03d}.json')
+                parts.append(Scene.model_validate(raw))
+            scene=Scene(heading=plan['heading'],narration='\n\n'.join(part.narration for part in parts),
+                        on_screen_text=parts[0].on_screen_text,visual_query=parts[0].visual_query or plan.get('visual_query',''),
+                        source_ids=list(dict.fromkeys(source for part in parts for source in part.source_ids)))
+            completed.append(scene)
+            self._write(f'writer-scene-{index+1:03d}.json',scene.model_dump())
+        result=Script(title=outline['title'],scenes=completed)
+        return self._write('script.json',result.model_dump())
 
     def source_plan(self,project):
         from studio.models import ProjectConfig,Clip

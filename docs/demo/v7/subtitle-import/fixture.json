@@ -1,0 +1,33 @@
+{
+  "audio_duration": 2.581360544217687,
+  "sample_rate": 22050,
+  "audio_sha256": "c9460235df209ec44941aa960afbb93cd1977df988d3850bcacb42d63521cd5f",
+  "video": "/workspace/felinema-v7-evidence/subtitles/import/speech.mp4",
+  "video_sha256": "c8942153223cf45ceb4278fd5006aca1073839637e52e3a078e465c0c1d72c26",
+  "source_words": [
+    {
+      "file": "/workspace/felinema-v7-evidence/subtitles/import/word-1.wav",
+      "sha256": "82d1dc35f0ddb8e1bb354ab8f622d3fd8770de07ca43fceb9c819bef3a67b5d9",
+      "kept_samples": 9275
+    },
+    {
+      "file": "/workspace/felinema-v7-evidence/subtitles/import/word-2.wav",
+      "sha256": "7baa6cfa3861667993a87f6ed58218945af2a1df7de1ab99caf588831eb5a7e2",
+      "kept_samples": 11109
+    },
+    {
+      "file": "/workspace/felinema-v7-evidence/subtitles/import/word-3.wav",
+      "sha256": "1614f696aaa086673472e16f13f7f9ac1df9f5f534d991d1493d345bce8892f2",
+      "kept_samples": 5654
+    },
+    {
+      "file": "/workspace/felinema-v7-evidence/subtitles/import/word-4.wav",
+      "sha256": "5321031aff3bea60ea1f597405a32b66d75e8d1447432a0171a4bc62154b9499",
+      "kept_samples": 8390
+    }
+  ],
+  "method": "Each word is a separately generated real eSpeak source clip. Exact assembled clip sample bounds, not natural continuous-speech forced alignment.",
+  "speech_listened": false,
+  "native_speech_quality_verified": false,
+  "provider_requests": 0
+}

@@ -1,0 +1,1389 @@
+{
+  "scope": "Actual local UI + Story worker; procedural illustration/motion, local Russian voice, not neural or external API acceptance",
+  "api_cost_usd": 0,
+  "jobs": [
+    "c8c0c5a88f4b4d2d94f6404eb388ac2e",
+    "649ad682c9fe4d119a2e17f437a4a246",
+    "29c6e22d255140f286a75fad865fb592",
+    "636bfa4bb7794cd2962efc385b32118a",
+    "beb572ef375041c9bbc0ef7bb1ea3ddc"
+  ],
+  "before": {
+    "job_id": "c8c0c5a88f4b4d2d94f6404eb388ac2e",
+    "job_status": "completed",
+    "status": "rendered_and_decoded",
+    "scenes": [
+      {
+        "id": "scene-001",
+        "block_id": "harbor",
+        "heading": "Тихая гавань",
+        "narration": "Кот увидел маяк у тихой гавани.",
+        "start": 0,
+        "end": 1.9788333333333334,
+        "duration": 1.9788333333333334,
+        "render_start": 0,
+        "render_end": 2,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "bf15df476adad4b24d740a9eaf57245e2454d2d263944a5531f5a18420f542bc",
+          "cache_key": "93bd0f0e994f48df693b364ee5afdbb42efac803b7f59c23caddef8b1c04231c",
+          "source_provider": "demo",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "demo",
+          "ai_generated": null,
+          "url": "/api/story/jobs/c8c0c5a88f4b4d2d94f6404eb388ac2e/scenes/harbor/media/image/0",
+          "seed": 923
+        },
+        "voice": {
+          "sha256": "d9a58b7bd4112d81c48aee7e4521150268f0dadbca1c1a9419d6b7be9264aeb4",
+          "cache_key": "ca07ab4651bdfb9c4835507aa002070f6a2d4c43d99583e79989522af477af95",
+          "measured_seconds": 1.9788333333333334,
+          "render_seconds": 1.9788333333333334,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/c8c0c5a88f4b4d2d94f6404eb388ac2e/scenes/harbor/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "5e08fd10eca202377aa7fb596fbefdfb143f8549aae14a7114c5423a48a4907b",
+            "cache_key": "8031031757d48f94b9d84e2beb85607fc7f33e1d8dd0512bb8249a222596e502",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 27648,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": false,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/c8c0c5a88f4b4d2d94f6404eb388ac2e/scenes/harbor/media/clip/0",
+            "seed": 923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      },
+      {
+        "id": "scene-002",
+        "block_id": "home",
+        "heading": "Возвращение домой",
+        "narration": "Вечером он вернулся домой и уснул.",
+        "start": 1.9788333333333334,
+        "end": 3.9507708333333333,
+        "duration": 1.9719375,
+        "render_start": 2,
+        "render_end": 3.9583333333333335,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "e9d5f6d0abe518b4b0c7138af56020597a4bd98748dac580412cddab393c70c5",
+          "cache_key": "eee62b47da9f9a534c9a9efa8b1f75111a71fbc19381c3a4ecd234994554daac",
+          "source_provider": "demo",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "demo",
+          "ai_generated": null,
+          "url": "/api/story/jobs/c8c0c5a88f4b4d2d94f6404eb388ac2e/scenes/home/media/image/0",
+          "seed": 924
+        },
+        "voice": {
+          "sha256": "1688b2aa50f7316ad77ead86cab8b36cbba399c065623c63e6bb2b354b60e58d",
+          "cache_key": "54c7eaf0b4ba31809c1d4e65a2543239939551c532e928ef4eb64043932a9511",
+          "measured_seconds": 1.9719375,
+          "render_seconds": 1.9719375,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/c8c0c5a88f4b4d2d94f6404eb388ac2e/scenes/home/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "13f2f6011face0040d3963a8534c06171457c0c43fee0065f236a9239bcf9582",
+            "cache_key": "ed607902d96a0d65904be69401dbd81fcc39e12e18678b3262dc55cb10c6f451",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 29837,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": false,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/c8c0c5a88f4b4d2d94f6404eb388ac2e/scenes/home/media/clip/0",
+            "seed": 1923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      }
+    ],
+    "authored_blocks": [
+      {
+        "block_id": "harbor",
+        "clip_asset_id": null,
+        "heading": "Тихая гавань",
+        "image_asset_id": null,
+        "image_revision": 0,
+        "image_seed": 923,
+        "motion_prompt": "Soft wind and blinking light",
+        "motion_revision": 0,
+        "motion_seed": 923,
+        "target_duration_seconds": null,
+        "text": "Кот увидел маяк у тихой гавани.",
+        "visual_prompt": "A cat near a quiet lighthouse",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      },
+      {
+        "block_id": "home",
+        "clip_asset_id": null,
+        "heading": "Возвращение домой",
+        "image_asset_id": null,
+        "image_revision": 0,
+        "image_seed": 924,
+        "motion_prompt": "Gentle breathing and drifting leaves",
+        "motion_revision": 0,
+        "motion_seed": 1923,
+        "target_duration_seconds": null,
+        "text": "Вечером он вернулся домой и уснул.",
+        "visual_prompt": "A cat peacefully returns home",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      }
+    ],
+    "cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "error": null,
+    "unallocated_cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
+  },
+  "after": {
+    "job_id": "649ad682c9fe4d119a2e17f437a4a246",
+    "job_status": "completed",
+    "status": "rendered_and_decoded",
+    "scenes": [
+      {
+        "id": "scene-001",
+        "block_id": "harbor",
+        "heading": "Тихая гавань",
+        "narration": "Кот увидел маяк у тихой гавани.",
+        "start": 0,
+        "end": 1.9788333333333334,
+        "duration": 1.9788333333333334,
+        "render_start": 0,
+        "render_end": 2,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "bf15df476adad4b24d740a9eaf57245e2454d2d263944a5531f5a18420f542bc",
+          "cache_key": "93bd0f0e994f48df693b364ee5afdbb42efac803b7f59c23caddef8b1c04231c",
+          "source_provider": "demo",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "demo",
+          "ai_generated": null,
+          "url": "/api/story/jobs/649ad682c9fe4d119a2e17f437a4a246/scenes/harbor/media/image/0",
+          "seed": 923
+        },
+        "voice": {
+          "sha256": "d9a58b7bd4112d81c48aee7e4521150268f0dadbca1c1a9419d6b7be9264aeb4",
+          "cache_key": "ca07ab4651bdfb9c4835507aa002070f6a2d4c43d99583e79989522af477af95",
+          "measured_seconds": 1.9788333333333334,
+          "render_seconds": 1.9788333333333334,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/649ad682c9fe4d119a2e17f437a4a246/scenes/harbor/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "5e08fd10eca202377aa7fb596fbefdfb143f8549aae14a7114c5423a48a4907b",
+            "cache_key": "8031031757d48f94b9d84e2beb85607fc7f33e1d8dd0512bb8249a222596e502",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 27648,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": true,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/649ad682c9fe4d119a2e17f437a4a246/scenes/harbor/media/clip/0",
+            "seed": 923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      },
+      {
+        "id": "scene-002",
+        "block_id": "home",
+        "heading": "Возвращение домой",
+        "narration": "Вечером он вернулся домой и уснул.",
+        "start": 1.9788333333333334,
+        "end": 3.9507708333333333,
+        "duration": 1.9719375,
+        "render_start": 2,
+        "render_end": 3.9583333333333335,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "e9d5f6d0abe518b4b0c7138af56020597a4bd98748dac580412cddab393c70c5",
+          "cache_key": "eee62b47da9f9a534c9a9efa8b1f75111a71fbc19381c3a4ecd234994554daac",
+          "source_provider": "demo",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "demo",
+          "ai_generated": null,
+          "url": "/api/story/jobs/649ad682c9fe4d119a2e17f437a4a246/scenes/home/media/image/0",
+          "seed": 924
+        },
+        "voice": {
+          "sha256": "1688b2aa50f7316ad77ead86cab8b36cbba399c065623c63e6bb2b354b60e58d",
+          "cache_key": "54c7eaf0b4ba31809c1d4e65a2543239939551c532e928ef4eb64043932a9511",
+          "measured_seconds": 1.9719375,
+          "render_seconds": 1.9719375,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/649ad682c9fe4d119a2e17f437a4a246/scenes/home/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "f8701ab481635b025ad5bea5412270fdaf91fa2c37ac3ef9b227e9ce1edb3e44",
+            "cache_key": "3738b58c9ac927d5d9b89df1298ad25929bd3951c4e6d2381aee9595f7e0c25c",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 29534,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": false,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/649ad682c9fe4d119a2e17f437a4a246/scenes/home/media/clip/0",
+            "seed": 1923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      }
+    ],
+    "authored_blocks": [
+      {
+        "block_id": "harbor",
+        "clip_asset_id": null,
+        "heading": "Тихая гавань",
+        "image_asset_id": null,
+        "image_revision": 0,
+        "image_seed": 923,
+        "motion_prompt": "Soft wind and blinking light",
+        "motion_revision": 0,
+        "motion_seed": 923,
+        "target_duration_seconds": null,
+        "text": "Кот увидел маяк у тихой гавани.",
+        "visual_prompt": "A cat near a quiet lighthouse",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      },
+      {
+        "block_id": "home",
+        "clip_asset_id": null,
+        "heading": "Возвращение домой",
+        "image_asset_id": null,
+        "image_revision": 0,
+        "image_seed": 924,
+        "motion_prompt": "Gentle breathing and drifting leaves",
+        "motion_revision": 1,
+        "motion_seed": 1923,
+        "target_duration_seconds": null,
+        "text": "Вечером он вернулся домой и уснул.",
+        "visual_prompt": "A cat peacefully returns home",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      }
+    ],
+    "cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "error": null,
+    "unallocated_cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
+  },
+  "variants": {
+    "batch_id": "699a81ec-d3b0-416d-a7d6-b91d0255b51a",
+    "block_id": "harbor",
+    "count": 2,
+    "status": "ready",
+    "source_image_identity": "93bd0f0e994f48df693b364ee5afdbb42efac803b7f59c23caddef8b1c04231c",
+    "quote": {
+      "provider": "demo",
+      "model": "local_procedural_demo",
+      "width": 320,
+      "height": 320,
+      "count": 2,
+      "images_per_request": 1,
+      "reference_count": 0,
+      "request_allowance_usd": 0,
+      "batch_allowance_usd": 0,
+      "job_budget_usd": 0,
+      "errors": [],
+      "billing_confirmed_usd": null,
+      "allowance_scope": null
+    },
+    "variants": [
+      {
+        "index": 0,
+        "status": "ready",
+        "provider": "local_procedural_demo",
+        "accounted_estimate_usd": 0,
+        "billing_confirmed_usd": null,
+        "asset": {
+          "id": "variant-78dbd943bab804be772f5b156da0a4a3",
+          "name": "harbor · вариант 1.png",
+          "category": "image",
+          "hash": "867a5b128c2810ad805bb04904712969be85a3cc4832203eac895c87073b54c7",
+          "metadata": {
+            "accounted_estimate_usd": 0,
+            "billing_confirmed_usd": null,
+            "height": 320,
+            "provider": "local_procedural_demo",
+            "source_block_id": "harbor",
+            "source_job_id": "649ad682c9fe4d119a2e17f437a4a246",
+            "type": "image",
+            "variant_batch_id": "699a81ec-d3b0-416d-a7d6-b91d0255b51a",
+            "width": 320
+          },
+          "created": "2026-10-15T19:54:36.711482+00:00",
+          "url": "/api/assets/variant-78dbd943bab804be772f5b156da0a4a3/file"
+        }
+      },
+      {
+        "index": 1,
+        "status": "ready",
+        "provider": "local_procedural_demo",
+        "accounted_estimate_usd": 0,
+        "billing_confirmed_usd": null,
+        "asset": {
+          "id": "variant-5e25a037a889811d257be68082021f7b",
+          "name": "harbor · вариант 2.png",
+          "category": "image",
+          "hash": "05a8acfda0866c4c9541fab6d60ac7fb4634bb36de6fe1a4f4a4a13a7afabe3d",
+          "metadata": {
+            "accounted_estimate_usd": 0,
+            "billing_confirmed_usd": null,
+            "height": 320,
+            "provider": "local_procedural_demo",
+            "source_block_id": "harbor",
+            "source_job_id": "649ad682c9fe4d119a2e17f437a4a246",
+            "type": "image",
+            "variant_batch_id": "699a81ec-d3b0-416d-a7d6-b91d0255b51a",
+            "width": 320
+          },
+          "created": "2026-10-15T19:54:36.773168+00:00",
+          "url": "/api/assets/variant-5e25a037a889811d257be68082021f7b/file"
+        }
+      }
+    ],
+    "billing_reconciled": false
+  },
+  "variant_artifacts": [
+    {
+      "filename": "variant-1.png",
+      "sha256": "867a5b128c2810ad805bb04904712969be85a3cc4832203eac895c87073b54c7",
+      "asset_id": "variant-78dbd943bab804be772f5b156da0a4a3"
+    },
+    {
+      "filename": "variant-2.png",
+      "sha256": "05a8acfda0866c4c9541fab6d60ac7fb4634bb36de6fe1a4f4a4a13a7afabe3d",
+      "asset_id": "variant-5e25a037a889811d257be68082021f7b"
+    }
+  ],
+  "selected": {
+    "job_id": "29c6e22d255140f286a75fad865fb592",
+    "job_status": "completed",
+    "status": "rendered_and_decoded",
+    "scenes": [
+      {
+        "id": "scene-001",
+        "block_id": "harbor",
+        "heading": "Тихая гавань",
+        "narration": "Кот увидел маяк у тихой гавани.",
+        "start": 0,
+        "end": 1.9788333333333334,
+        "duration": 1.9788333333333334,
+        "render_start": 0,
+        "render_end": 2,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "05a8acfda0866c4c9541fab6d60ac7fb4634bb36de6fe1a4f4a4a13a7afabe3d",
+          "cache_key": "355006995dbdeaa3e52ad6ed7b9b5c1649df0f57d3c1b93b517a16aa292afbd1",
+          "source_provider": "asset",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "user_image",
+          "ai_generated": false,
+          "url": "/api/story/jobs/29c6e22d255140f286a75fad865fb592/scenes/harbor/media/image/0"
+        },
+        "voice": {
+          "sha256": "d9a58b7bd4112d81c48aee7e4521150268f0dadbca1c1a9419d6b7be9264aeb4",
+          "cache_key": "ca07ab4651bdfb9c4835507aa002070f6a2d4c43d99583e79989522af477af95",
+          "measured_seconds": 1.9788333333333334,
+          "render_seconds": 1.9788333333333334,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/29c6e22d255140f286a75fad865fb592/scenes/harbor/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "921a2e0ac1ed85a47da837e5574613411cf72b27dd0b0d17ea1564c966c11e8c",
+            "cache_key": "cf6645872cf8a97ae6654c5aa27d9e22aac19fa5ff38b0f66a23a184ff69c4f9",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 26932,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": false,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/29c6e22d255140f286a75fad865fb592/scenes/harbor/media/clip/0",
+            "seed": 923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      },
+      {
+        "id": "scene-002",
+        "block_id": "home",
+        "heading": "Возвращение домой",
+        "narration": "Вечером он вернулся домой и уснул.",
+        "start": 1.9788333333333334,
+        "end": 3.9507708333333333,
+        "duration": 1.9719375,
+        "render_start": 2,
+        "render_end": 3.9583333333333335,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "e9d5f6d0abe518b4b0c7138af56020597a4bd98748dac580412cddab393c70c5",
+          "cache_key": "eee62b47da9f9a534c9a9efa8b1f75111a71fbc19381c3a4ecd234994554daac",
+          "source_provider": "demo",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "demo",
+          "ai_generated": null,
+          "url": "/api/story/jobs/29c6e22d255140f286a75fad865fb592/scenes/home/media/image/0",
+          "seed": 924
+        },
+        "voice": {
+          "sha256": "1688b2aa50f7316ad77ead86cab8b36cbba399c065623c63e6bb2b354b60e58d",
+          "cache_key": "54c7eaf0b4ba31809c1d4e65a2543239939551c532e928ef4eb64043932a9511",
+          "measured_seconds": 1.9719375,
+          "render_seconds": 1.9719375,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/29c6e22d255140f286a75fad865fb592/scenes/home/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "f8701ab481635b025ad5bea5412270fdaf91fa2c37ac3ef9b227e9ce1edb3e44",
+            "cache_key": "3738b58c9ac927d5d9b89df1298ad25929bd3951c4e6d2381aee9595f7e0c25c",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 29534,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": true,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/29c6e22d255140f286a75fad865fb592/scenes/home/media/clip/0",
+            "seed": 1923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      }
+    ],
+    "authored_blocks": [
+      {
+        "block_id": "harbor",
+        "clip_asset_id": null,
+        "heading": "Тихая гавань",
+        "image_asset_id": "variant-5e25a037a889811d257be68082021f7b",
+        "image_revision": 0,
+        "image_seed": 923,
+        "motion_prompt": "Soft wind and blinking light",
+        "motion_revision": 0,
+        "motion_seed": 923,
+        "target_duration_seconds": null,
+        "text": "Кот увидел маяк у тихой гавани.",
+        "visual_prompt": "A cat near a quiet lighthouse",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      },
+      {
+        "block_id": "home",
+        "clip_asset_id": null,
+        "heading": "Возвращение домой",
+        "image_asset_id": null,
+        "image_revision": 0,
+        "image_seed": 924,
+        "motion_prompt": "Gentle breathing and drifting leaves",
+        "motion_revision": 1,
+        "motion_seed": 1923,
+        "target_duration_seconds": null,
+        "text": "Вечером он вернулся домой и уснул.",
+        "visual_prompt": "A cat peacefully returns home",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      }
+    ],
+    "cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "error": null,
+    "unallocated_cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
+  },
+  "voiced": {
+    "job_id": "636bfa4bb7794cd2962efc385b32118a",
+    "job_status": "completed",
+    "status": "rendered_and_decoded",
+    "scenes": [
+      {
+        "id": "scene-001",
+        "block_id": "harbor",
+        "heading": "Тихая гавань",
+        "narration": "Кот увидел маяк у тихой гавани.",
+        "start": 0,
+        "end": 1.9788333333333334,
+        "duration": 1.9788333333333334,
+        "render_start": 0,
+        "render_end": 2,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "05a8acfda0866c4c9541fab6d60ac7fb4634bb36de6fe1a4f4a4a13a7afabe3d",
+          "cache_key": "355006995dbdeaa3e52ad6ed7b9b5c1649df0f57d3c1b93b517a16aa292afbd1",
+          "source_provider": "asset",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "user_image",
+          "ai_generated": false,
+          "url": "/api/story/jobs/636bfa4bb7794cd2962efc385b32118a/scenes/harbor/media/image/0"
+        },
+        "voice": {
+          "sha256": "d9a58b7bd4112d81c48aee7e4521150268f0dadbca1c1a9419d6b7be9264aeb4",
+          "cache_key": "ca07ab4651bdfb9c4835507aa002070f6a2d4c43d99583e79989522af477af95",
+          "measured_seconds": 1.9788333333333334,
+          "render_seconds": 1.9788333333333334,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/636bfa4bb7794cd2962efc385b32118a/scenes/harbor/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "921a2e0ac1ed85a47da837e5574613411cf72b27dd0b0d17ea1564c966c11e8c",
+            "cache_key": "cf6645872cf8a97ae6654c5aa27d9e22aac19fa5ff38b0f66a23a184ff69c4f9",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 26932,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": true,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/636bfa4bb7794cd2962efc385b32118a/scenes/harbor/media/clip/0",
+            "seed": 923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      },
+      {
+        "id": "scene-002",
+        "block_id": "home",
+        "heading": "Возвращение домой",
+        "narration": "Вечером он вернулся домой и уснул.",
+        "start": 1.9788333333333334,
+        "end": 3.9507708333333333,
+        "duration": 1.9719375,
+        "render_start": 2,
+        "render_end": 3.9583333333333335,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "e9d5f6d0abe518b4b0c7138af56020597a4bd98748dac580412cddab393c70c5",
+          "cache_key": "eee62b47da9f9a534c9a9efa8b1f75111a71fbc19381c3a4ecd234994554daac",
+          "source_provider": "demo",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "demo",
+          "ai_generated": null,
+          "url": "/api/story/jobs/636bfa4bb7794cd2962efc385b32118a/scenes/home/media/image/0",
+          "seed": 924
+        },
+        "voice": {
+          "sha256": "1688b2aa50f7316ad77ead86cab8b36cbba399c065623c63e6bb2b354b60e58d",
+          "cache_key": "31a61982d9925b60afe1f697de86264af3f82d38ed34f2bd12b8b5888755a6a6",
+          "measured_seconds": 1.9719375,
+          "render_seconds": 1.9719375,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/636bfa4bb7794cd2962efc385b32118a/scenes/home/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "f8701ab481635b025ad5bea5412270fdaf91fa2c37ac3ef9b227e9ce1edb3e44",
+            "cache_key": "3738b58c9ac927d5d9b89df1298ad25929bd3951c4e6d2381aee9595f7e0c25c",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 29534,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": true,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/636bfa4bb7794cd2962efc385b32118a/scenes/home/media/clip/0",
+            "seed": 1923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      }
+    ],
+    "authored_blocks": [
+      {
+        "block_id": "harbor",
+        "clip_asset_id": null,
+        "heading": "Тихая гавань",
+        "image_asset_id": "variant-5e25a037a889811d257be68082021f7b",
+        "image_revision": 0,
+        "image_seed": 923,
+        "motion_prompt": "Soft wind and blinking light",
+        "motion_revision": 0,
+        "motion_seed": 923,
+        "target_duration_seconds": null,
+        "text": "Кот увидел маяк у тихой гавани.",
+        "visual_prompt": "A cat near a quiet lighthouse",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      },
+      {
+        "block_id": "home",
+        "clip_asset_id": null,
+        "heading": "Возвращение домой",
+        "image_asset_id": null,
+        "image_revision": 0,
+        "image_seed": 924,
+        "motion_prompt": "Gentle breathing and drifting leaves",
+        "motion_revision": 1,
+        "motion_seed": 1923,
+        "target_duration_seconds": null,
+        "text": "Вечером он вернулся домой и уснул.",
+        "visual_prompt": "A cat peacefully returns home",
+        "voice_revision": 1,
+        "voice_revision_scope": "dc243d9e-0674-4384-972b-dec96c734048"
+      }
+    ],
+    "cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "error": null,
+    "unallocated_cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
+  },
+  "finalCaptions": {
+    "cues": [
+      {
+        "block_id": "harbor",
+        "end": 0.9894166666666667,
+        "start": 0,
+        "text": "Кот увидел маяк",
+        "words": []
+      },
+      {
+        "block_id": "harbor",
+        "end": 1.9788333333333334,
+        "start": 0.9894166666666667,
+        "text": "у тихой гавани.",
+        "words": []
+      },
+      {
+        "block_id": "home",
+        "end": 3.9507708333333333,
+        "start": 1.9788333333333334,
+        "text": "Вечером он вернулся домой и уснул.",
+        "words": []
+      }
+    ],
+    "time_basis": "narration",
+    "hook_prefix_removed_seconds": 0,
+    "audio_url": "/api/jobs/beb572ef375041c9bbc0ef7bb1ea3ddc/files/narration.wav"
+  },
+  "rebuilt": {
+    "job_id": "beb572ef375041c9bbc0ef7bb1ea3ddc",
+    "job_status": "completed",
+    "status": "rendered_and_decoded",
+    "scenes": [
+      {
+        "id": "scene-001",
+        "block_id": "harbor",
+        "heading": "Тихая гавань",
+        "narration": "Кот увидел маяк у тихой гавани.",
+        "start": 0,
+        "end": 1.9788333333333334,
+        "duration": 1.9788333333333334,
+        "render_start": 0,
+        "render_end": 2,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "05a8acfda0866c4c9541fab6d60ac7fb4634bb36de6fe1a4f4a4a13a7afabe3d",
+          "cache_key": "355006995dbdeaa3e52ad6ed7b9b5c1649df0f57d3c1b93b517a16aa292afbd1",
+          "source_provider": "asset",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "user_image",
+          "ai_generated": false,
+          "url": "/api/story/jobs/beb572ef375041c9bbc0ef7bb1ea3ddc/scenes/harbor/media/image/0"
+        },
+        "voice": {
+          "sha256": "d9a58b7bd4112d81c48aee7e4521150268f0dadbca1c1a9419d6b7be9264aeb4",
+          "cache_key": "ca07ab4651bdfb9c4835507aa002070f6a2d4c43d99583e79989522af477af95",
+          "measured_seconds": 1.9788333333333334,
+          "render_seconds": 1.9788333333333334,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/beb572ef375041c9bbc0ef7bb1ea3ddc/scenes/harbor/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "921a2e0ac1ed85a47da837e5574613411cf72b27dd0b0d17ea1564c966c11e8c",
+            "cache_key": "cf6645872cf8a97ae6654c5aa27d9e22aac19fa5ff38b0f66a23a184ff69c4f9",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 26932,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": true,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/beb572ef375041c9bbc0ef7bb1ea3ddc/scenes/harbor/media/clip/0",
+            "seed": 923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      },
+      {
+        "id": "scene-002",
+        "block_id": "home",
+        "heading": "Возвращение домой",
+        "narration": "Вечером он вернулся домой и уснул.",
+        "start": 1.9788333333333334,
+        "end": 3.9507708333333333,
+        "duration": 1.9719375,
+        "render_start": 2,
+        "render_end": 3.9583333333333335,
+        "status": "rendered",
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "image": {
+          "sha256": "e9d5f6d0abe518b4b0c7138af56020597a4bd98748dac580412cddab393c70c5",
+          "cache_key": "eee62b47da9f9a534c9a9efa8b1f75111a71fbc19381c3a4ecd234994554daac",
+          "source_provider": "demo",
+          "source_quality": "original_cached_image",
+          "width": 320,
+          "height": 320,
+          "duration": 0,
+          "provider": "demo",
+          "ai_generated": null,
+          "url": "/api/story/jobs/beb572ef375041c9bbc0ef7bb1ea3ddc/scenes/home/media/image/0",
+          "seed": 924
+        },
+        "voice": {
+          "sha256": "1688b2aa50f7316ad77ead86cab8b36cbba399c065623c63e6bb2b354b60e58d",
+          "cache_key": "31a61982d9925b60afe1f697de86264af3f82d38ed34f2bd12b8b5888755a6a6",
+          "measured_seconds": 1.9719375,
+          "render_seconds": 1.9719375,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "provider": null,
+          "ai_generated": null,
+          "url": "/api/story/jobs/beb572ef375041c9bbc0ef7bb1ea3ddc/scenes/home/media/voice/0"
+        },
+        "clips": [
+          {
+            "sha256": "f8701ab481635b025ad5bea5412270fdaf91fa2c37ac3ef9b227e9ce1edb3e44",
+            "cache_key": "3738b58c9ac927d5d9b89df1298ad25929bd3951c4e6d2381aee9595f7e0c25c",
+            "metadata": {
+              "type": "video",
+              "duration": 3,
+              "width": 480,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 29534,
+              "video_start_time": 0,
+              "video_duration": 3,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "cached": true,
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "requested_motion_mode": "demo",
+            "provider": "local_procedural_demo",
+            "ai_generated": false,
+            "url": "/api/story/jobs/beb572ef375041c9bbc0ef7bb1ea3ddc/scenes/home/media/clip/0",
+            "seed": 1923
+          }
+        ],
+        "cost": {
+          "confirmed_usd": 0,
+          "unconfirmed_reserved_usd": 0,
+          "operation_count": 0,
+          "batch_hold_count": 0,
+          "batch_reserved_usd": 0,
+          "billing_reconciled": false
+        },
+        "visual_references": []
+      }
+    ],
+    "authored_blocks": [
+      {
+        "block_id": "harbor",
+        "clip_asset_id": null,
+        "heading": "Тихая гавань",
+        "image_asset_id": "variant-5e25a037a889811d257be68082021f7b",
+        "image_revision": 0,
+        "image_seed": 923,
+        "motion_prompt": "Soft wind and blinking light",
+        "motion_revision": 0,
+        "motion_seed": 923,
+        "target_duration_seconds": null,
+        "text": "Кот увидел маяк у тихой гавани.",
+        "visual_prompt": "A cat near a quiet lighthouse",
+        "voice_revision": 0,
+        "voice_revision_scope": null
+      },
+      {
+        "block_id": "home",
+        "clip_asset_id": null,
+        "heading": "Возвращение домой",
+        "image_asset_id": null,
+        "image_revision": 0,
+        "image_seed": 924,
+        "motion_prompt": "Gentle breathing and drifting leaves",
+        "motion_revision": 1,
+        "motion_seed": 1923,
+        "target_duration_seconds": null,
+        "text": "Вечером он вернулся домой и уснул.",
+        "visual_prompt": "A cat peacefully returns home",
+        "voice_revision": 1,
+        "voice_revision_scope": "dc243d9e-0674-4384-972b-dec96c734048"
+      }
+    ],
+    "cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "error": null,
+    "unallocated_cost": {
+      "confirmed_usd": 0,
+      "unconfirmed_reserved_usd": 0,
+      "operation_count": 0,
+      "batch_hold_count": 0,
+      "batch_reserved_usd": 0,
+      "billing_reconciled": false
+    },
+    "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
+  },
+  "output_sha256": "b718b4f40fc9344b52b4bcb0672095437d1a14dedce331069a9d04f59462c8cf",
+  "verification": {
+    "type": "video",
+    "duration": 3.958333,
+    "width": 720,
+    "height": 720,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 172897,
+    "video_start_time": 0,
+    "video_duration": 3.958333,
+    "audio_start_time": 0,
+    "audio_duration": 3.958,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -18.054479,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0,
+      "av_end_delta_seconds": -0.000333,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "caption_timing": "manual",
+    "windows_tested": false
+  },
+  "voice_revision_cache_hits": {
+    "audio": 1,
+    "images": 2,
+    "motion": 2
+  }
+}

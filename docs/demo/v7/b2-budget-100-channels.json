@@ -1,0 +1,1059 @@
+{
+  "kind": "offline_actual_calculator_result",
+  "date": "2026-10-15",
+  "not_live_provider_prices": true,
+  "assumptions": "50 Gemini user-confirmed free profiles; 50 OpenAI text reserve $0.2/call plus image complete-request allowance $0.3; one synthetic $5 subscription and $10 credit; one production per channel on October 16. No external requests.",
+  "channel_count": 100,
+  "total": {
+    "new_productions": 100,
+    "output_minutes": 20.0,
+    "new_images": 200,
+    "new_animation_seconds": 600.0,
+    "api_usage_usd": 50.0,
+    "conservative_api_usd": 57.5,
+    "operational_usd": 45.0,
+    "cash_payment_usd": 45.0,
+    "unallocated_subscription_usd": 0.0
+  },
+  "accounts": [
+    {
+      "account_id": "one-google-project",
+      "provider": "gemini",
+      "name": "Пользовательский тариф",
+      "known": true,
+      "usage_equivalent_usd": 0.0,
+      "subscription_monthly_equivalent_usd": 0.0,
+      "included_used_usd": 0.0,
+      "metered_consumption_usd": 0.0,
+      "prepaid_used_usd": 0.0,
+      "cash_payment_usd": 0.0,
+      "remaining_prepaid_usd": 0.0,
+      "allocated_to_channels": {
+        "0": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "1": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "2": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "3": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "4": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "5": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "6": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "7": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "8": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "9": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "10": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "11": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "12": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "13": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "14": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "15": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "16": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "17": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "18": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "19": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "20": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "21": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "22": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "23": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "24": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "25": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "26": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "27": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "28": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "29": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "30": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "31": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "32": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "33": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "34": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "35": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "36": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "37": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "38": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "39": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "40": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "41": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "42": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "43": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "44": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "45": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "46": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "47": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "48": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "49": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "50": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "51": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "52": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "53": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "54": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "55": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "56": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "57": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "58": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "59": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "60": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "61": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "62": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "63": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "64": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "65": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "66": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "67": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "68": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "69": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "70": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "71": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "72": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "73": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "74": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "75": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "76": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "77": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "78": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "79": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "80": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "81": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "82": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "83": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "84": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "85": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "86": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "87": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "88": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "89": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "90": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "91": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "92": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "93": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "94": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "95": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "96": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "97": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "98": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "99": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        }
+      },
+      "source": "",
+      "checked_at": null,
+      "tariff_status": "user_estimate"
+    },
+    {
+      "account_id": "one-openai-account",
+      "provider": "openai",
+      "name": "Пользовательский тариф",
+      "known": true,
+      "usage_equivalent_usd": 50.0,
+      "subscription_monthly_equivalent_usd": 5.0,
+      "included_used_usd": 10.0,
+      "metered_consumption_usd": 40.0,
+      "prepaid_used_usd": 0.0,
+      "cash_payment_usd": 45.0,
+      "remaining_prepaid_usd": 0.0,
+      "allocated_to_channels": {
+        "0": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "1": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "2": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "3": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "4": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "5": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "6": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "7": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "8": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "9": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "10": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "11": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "12": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "13": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "14": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "15": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "16": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "17": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "18": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "19": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "20": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "21": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "22": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "23": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "24": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "25": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "26": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "27": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "28": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "29": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "30": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "31": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "32": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "33": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "34": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "35": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "36": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "37": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "38": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "39": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "40": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "41": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "42": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "43": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "44": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "45": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "46": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "47": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "48": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "49": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "50": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "51": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "52": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "53": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "54": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "55": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "56": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "57": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "58": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "59": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "60": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "61": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "62": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "63": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "64": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "65": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "66": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "67": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "68": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "69": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "70": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "71": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "72": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "73": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "74": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "75": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "76": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "77": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "78": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "79": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "80": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "81": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "82": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "83": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "84": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "85": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "86": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "87": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "88": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "89": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "90": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "91": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "92": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "93": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "94": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "95": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "96": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "97": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        },
+        "98": {
+          "subscription_usd": 0.1,
+          "metered_usd": 0.8,
+          "cash_payment_usd": 0.9
+        },
+        "99": {
+          "subscription_usd": 0.0,
+          "metered_usd": 0.0,
+          "cash_payment_usd": 0.0
+        }
+      },
+      "source": "",
+      "checked_at": null,
+      "tariff_status": "user_estimate"
+    }
+  ],
+  "prices_known": true,
+  "workspace_within_limit": false,
+  "provider_operation_count": 0
+}

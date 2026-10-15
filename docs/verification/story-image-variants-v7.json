@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-10-15",
+  "implementation": [
+    "studio/story_variants.py",
+    "studio/openai_images.py",
+    "studio/cloud.py",
+    "frontend/src/StoryImageVariants.tsx",
+    "frontend/src/StoryBlockControls.tsx"
+  ],
+  "verification": [
+    {
+      "command": ".venv/bin/python -m pytest tests/test_story_variants_v7.py -q",
+      "result": "20 passed in3.39s",
+      "scope": [
+        "Real decoded PNG fixtures through actual OpenAI generation/edit multipart adapter and fal upload/queue/CDN adapter",
+        "Whole batch1..4 reserved before first request and source upload; one image per actual request",
+        "Known cached unused variants selectable/replayed without key, approval or new adapter entry",
+        "Original scene JSON, config and images are unchanged; count and full narration preserved",
+        "Unknown first request stops remaining requests and blocks new batch until reconciliation",
+        "Nonblocking cancellation while provider HTTP is held; accepted operation reserve retained; unused hold released",
+        "Cancellation before first request, between images, after accepted OpenAI response and accepted fal queue request",
+        "No new fal poll or provider-cancel PUT after local batch cancellation",
+        "Read-only recovery decodes stored OpenAI bytes or copies SHA-verified local provider cache; no adapters or external calls",
+        "Corrupted assets remain unavailable and are not overwritten; consent/count/path validation rejects malformed input",
+        "Hard process exit immediately after whole-batch reserve retains previously saved hold identity; local recovery releases orphaned unused credit without provider operation."
+      ]
+    },
+    {
+      "command": "FELINEMA_TEST_URL=http://127.0.0.1:8896 FELINEMA_VARIANT_TEST_DATA=/workspace/felinema-v7-evidence/variant-cancel npx playwright test tests/story-variant-cancel-v7.spec.ts --reporter=list",
+      "result": "1 passed in1.7s",
+      "scope": "Actual saved PNG scene and real local API. Browser delays forwarding generation until separate real cancel endpoint writes its marker, then forwards original request; backend cancels before first variant. Local recovery returns no generated files. No response is mocked."
+    },
+    {
+      "command": "FELINEMA_TEST_URL=http://127.0.0.1:8878 FELINEMA_STORY_EDITOR_DATA=<isolated-data> npx playwright test tests/story-scene-editor-v7.spec.ts --reporter=list",
+      "result": "1 passed in18.2s; executed by scene-editor owner",
+      "scope": "Two real procedural PNG variants; selecting second changes only selected image/dependent clip on normal render, both voices and other scene stay identical; voice revision and subtitle edit also verified, then actual cache-only720p rebuild.",
+      "evidence": "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+      "artifacts": [
+        "docs/requirements/evidence/a1-story-scene-editor/variant-1.png",
+        "docs/requirements/evidence/a1-story-scene-editor/variant-2.png",
+        "docs/requirements/evidence/a1-story-scene-editor/rebuilt-720p.mp4"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/test_story_variants_v7.py tests/test_openai_images_v7.py tests/test_openai_image_story_v7.py tests/test_fal_upload_v7.py tests/test_provider_wait.py -q --junitxml=docs/requirements/evidence/b1-image-variants-final-regression.xml",
+      "result": "42 passed in8.59s after final crash-window fix",
+      "evidence": "docs/requirements/evidence/b1-image-variants-final-regression.xml"
+    },
+    {
+      "command": "npm run build",
+      "result": "passed;1612 modules transformed"
+    }
+  ],
+  "external_actions": {
+    "paid_ai_requests": 0,
+    "video_publications": 0,
+    "external_provider_cancel_requests": 0
+  },
+  "limitations": [
+    "Transport fixtures establish adapter behavior and bytes, not live provider availability, model artistic quality or actual billing.",
+    "Procedural local variants and video are explicitly demo evidence; they do not establish neural object motion or character identity.",
+    "A queued fal result not downloaded locally and an unknown provider outcome require external reconciliation; local recovery deliberately performs no new provider requests."
+  ]
+}

@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="14.067096000000001">
+<testsuite name="subtitle-policy-v7.spec.ts" timestamp="2026-10-15T19:31:09.165Z" hostname="" tests="1" failures="0" skipped="0" time="13.314" errors="0">
+<testcase name="automatic caption family and actual keyword accents reach a complete local Story export" classname="subtitle-policy-v7.spec.ts" time="13.314">
+</testcase>
+</testsuite>
+</testsuites>

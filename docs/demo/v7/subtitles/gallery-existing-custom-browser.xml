@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="9.96955">
+<testsuite name="subtitles-v3.spec.ts" timestamp="2026-10-15T19:54:34.389Z" hostname="" tests="1" failures="0" skipped="0" time="8.909" errors="0">
+<testcase name="real subtitle video, cue history and saved project survive reopening without regeneration" classname="subtitles-v3.spec.ts" time="8.909">
+</testcase>
+</testsuite>
+</testsuites>

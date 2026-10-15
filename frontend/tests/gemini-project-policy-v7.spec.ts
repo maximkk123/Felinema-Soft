@@ -1,0 +1,65 @@
+import { test, expect } from "@playwright/test";
+
+test("an explicit Gemini project policy persists without requests or paid consent", async ({ page, request }) => {
+  const project = `queue-ui-${Date.now()}`;
+  const generated: string[] = [];
+  page.on("request", r => { if (r.method() === "POST" && /\/api\/(jobs$|story\/run$|.*\/start$|.*\/uploads$)/.test(r.url())) generated.push(r.url()); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Story", exact: true }).click();
+  await page.getByRole("button", { name: "По идее", exact: true }).click();
+  await page.getByLabel("Исполнитель сценария", { exact: true }).selectOption("gemini");
+  await page.getByLabel("Google project ID", { exact: true }).fill(project);
+  await page.getByLabel("Локальный предел запросов/мин", { exact: true }).fill("12");
+  await page.getByLabel("Одновременные запросы Gemini", { exact: true }).fill("2");
+  const panel=page.getByTestId("gemini-project-policy");
+  await panel.locator("summary").click();
+  await expect(panel.getByText("Общая политика ещё не сохранена.", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Применить общую политику проекта", exact: true })).toBeDisabled();
+  await panel.getByLabel("Подтверждаю общий предел всех каналов этого Google-проекта").check();
+  await panel.getByRole("button", { name: "Применить общую политику проекта", exact: true }).click();
+  await expect(panel.getByRole("status")).toHaveText("Общая локальная политика сохранена. Квота Google и платные разрешения не изменены.");
+  await expect(panel.getByText(`Проект ${project}: 12 запросов/мин, одновременно 2. Версия 1.`, { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Оплата текста", { exact: true })).toHaveValue("free_only");
+  await expect(page.getByLabel("Тариф выбранного Google-проекта", { exact: true })).toHaveValue("unknown");
+  await page.getByLabel("Локальный предел запросов/мин", { exact: true }).fill("6");
+  await expect(panel.getByLabel("Подтверждаю общий предел всех каналов этого Google-проекта")).not.toBeChecked();
+  await panel.getByLabel("Подтверждаю общий предел всех каналов этого Google-проекта").check();
+  await panel.getByRole("button", { name: "Применить общую политику проекта", exact: true }).click();
+  await expect(panel.getByText(`Проект ${project}: 6 запросов/мин, одновременно 2. Версия 2.`, { exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Story", exact: true }).click();
+  await panel.locator("summary").click();
+  await expect(panel.getByText(`Проект ${project}: 6 запросов/мин, одновременно 2. Версия 2.`, { exact: true })).toBeVisible();
+  const result = await (await request.get(`/api/gemini/project-policy?project_id=${project}`)).json();
+  expect(result.effective_requests_per_minute).toBe(6);
+  expect(result.policy).toBe("explicit_project_policy");
+  expect(result.provider_quota_remaining).toBeNull();
+  // Delay a real local response, then switch projects while it is in flight.
+  // The completed old request must not relabel the new project or revert it.
+  let release!: () => void;
+  let started!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const began = new Promise<void>(resolve => { started = resolve; });
+  await page.route("**/api/gemini/project-policy", async route => {
+    if (route.request().method() !== "POST") return route.continue();
+    const response = await route.fetch();
+    started();
+    await gate;
+    await route.fulfill({ response });
+  });
+  await page.getByLabel("Локальный предел запросов/мин", { exact: true }).fill("8");
+  await panel.getByLabel("Подтверждаю общий предел всех каналов этого Google-проекта").check();
+  await panel.getByRole("button", { name: "Применить общую политику проекта", exact: true }).click();
+  await began;
+  const nextProject = project + "-next";
+  await page.getByLabel("Google project ID", { exact: true }).fill(nextProject);
+  const completed = page.waitForResponse(r => r.url().endsWith("/api/gemini/project-policy") && r.request().method() === "POST");
+  release();
+  await completed;
+  await panel.locator("summary").click();
+  await expect(panel.getByText("Общая политика ещё не сохранена.", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("Google project ID", { exact: true })).toHaveValue(nextProject);
+  await expect(panel.getByRole("status")).toHaveCount(0);
+  expect((await (await request.get(`/api/gemini/project-policy?project_id=${project}`)).json()).effective_requests_per_minute).toBe(8);
+  expect(generated).toEqual([]);
+});

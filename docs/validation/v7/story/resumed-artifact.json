@@ -1,0 +1,39 @@
+{
+  "path": "/workspace/felinema-validation/story-v7/final-tests/test_twenty_blocks_keep_all_la0/resumed/output.mp4",
+  "sha256": "0ea0d7f1e79e4ba829735a7597082a6b2771b655ef37ad8d682c9e5c61fefd45",
+  "bytes": 1517441,
+  "kind": "real procedural local video; not AI generation",
+  "full_decode": {
+    "type": "video",
+    "duration": 37.583333,
+    "width": 854,
+    "height": 480,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 1517441,
+    "video_start_time": 0.0,
+    "video_duration": 37.583333,
+    "audio_start_time": 0.0,
+    "audio_duration": 37.583,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -19.325228,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": -0.000333,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  }
+}

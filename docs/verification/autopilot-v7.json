@@ -1,0 +1,36 @@
+{
+  "scope": "Part B: channel autonomy, immutable nonpublishing previews, requested story block count and director handoff",
+  "verification_tier": "Contract fixtures plus real SQLite/service persistence; no paid API requests, no publication",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest tests/test_visual_references_v7.py tests/test_autopilot_v7.py tests/test_channel_profiles.py tests/test_autotube.py -q",
+      "result": "77 passed",
+      "seconds": 4.11,
+      "warning": "Upstream Starlette httpx TestClient deprecation"
+    },
+    {
+      "command": "npm run build",
+      "cwd": "frontend",
+      "result": "TypeScript and Vite build passed"
+    }
+  ],
+  "fixed": [
+    "Writer receives exact requested block/image count, target duration and speech rate; count mismatch stops before director and visual generation.",
+    "Director visual descriptions and motion prompts become ordered StoryConfig.story_blocks with stable IDs, rather than unused checkpoint data.",
+    "New scheduled scripts clear previous episode blocks without silently replacing generation_count.",
+    "Explicitly trusted automatic niche selection initializes one durable course per channel; approval-required profiles wait and per-channel failures remain isolated.",
+    "API niche proposal is selectable per channel and unapproved paid proposals cannot call a provider.",
+    "Test previews can use an unapproved candidate snapshot without approving it, starting the scheduler or changing never-publish policy.",
+    "Explicit short samples preserve complete text of up to four blocks; full tests preserve all selected blocks and duration. UI discloses the preview scope.",
+    "Per-channel visual reference bindings store roles style/character/location, scope and version; episode snapshots pin real file hashes and preserve started jobs.",
+    "Missing, modified, malformed or unsupported reference inputs fail before provider execution; character lock needs applicable character references in each scene.",
+    "UI offers persistent per-channel image references and model compatibility guidance."
+  ],
+  "limitations": [
+    "Writer/director answers are fixture contracts, not evidence of live provider quality or long-form narration quality.",
+    "Local niche proposals are creative rules plus measured reference colors; they do not semantically recognize image/video subjects.",
+    "Paid API, licensed After Effects, native Windows and authorized YouTube publication require separate actual resource-backed verification.",
+    "All three real per-channel videos and exact long-form user scenarios remain separately tracked in TASKS.md.",
+    "Reference identity tests decode and hash actual PNG files; they do not establish live Nano Banana visual similarity. Actual provider conditioning is a separate Story integration check."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "灯塔的光",
+  "description": "傍晚，小猫沿着海边追寻一束灯光。\n\n灯塔照亮了回家的路，朋友们正在门口等它。",
+  "tags": [
+    "Felinema",
+    "zh-CN"
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "灯塔的光"
+    },
+    {
+      "start": 4.75,
+      "title": "灯塔的光"
+    }
+  ],
+  "contains_synthetic_media": true,
+  "format": "long",
+  "published": false
+}

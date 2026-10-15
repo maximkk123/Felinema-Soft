@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Image } from "lucide-react";
 import { api, post } from "./api";
 import type { Asset, Config } from "./api";
@@ -23,14 +23,23 @@ export function ThumbnailGallery({
   const [name, setName] = useState("");
   const [titles, setTitles] = useState<string[]>([]);
   const [error, setError] = useState("");
+  const [selecting, setSelecting] = useState(false);
+  const draftRef = useRef(draft);
+  const selectionRequest = useRef(0);
+  const previewRequest = useRef(0);
   useEffect(() => {
     if (open)
       api<Config[]>("/thumbnail-templates")
         .then(setTemplates)
         .catch((e) => setError(e.message));
   }, [open]);
-  const patch = (v: Config) => setDraft((d) => ({ ...d, ...v }));
+  const updateDraft = (next: Config) => {
+    draftRef.current = next;
+    setDraft(next);
+  };
+  const patch = (v: Config) => updateDraft({ ...draftRef.current, ...v });
   const render = async (config = draft) => {
+    const request = ++previewRequest.current;
     try {
       const r = await post<Config>("/thumbnail-templates/render", {
         config,
@@ -38,10 +47,12 @@ export function ThumbnailGallery({
         title: config.title || "История одного путешествия",
         orientation: "landscape",
       });
-      setPreview(r.url);
-      setError("");
+      if (request === previewRequest.current) {
+        setPreview(r.url);
+        setError("");
+      }
     } catch (e) {
-      setError((e as Error).message);
+      if (request === previewRequest.current) setError((e as Error).message);
     }
   };
   return (
@@ -49,7 +60,11 @@ export function ThumbnailGallery({
       <button
         className="button subtle full"
         onClick={() => {
-          setDraft(value || {});
+          selectionRequest.current++;
+          previewRequest.current++;
+          updateDraft(value || {});
+          setPreview("");
+          setSelecting(false);
           setOpen(true);
         }}
       >
@@ -71,20 +86,36 @@ export function ThumbnailGallery({
                   className={`thumbnail-card ${draft.template_id === t.id ? "selected" : ""}`}
                   key={t.id}
                   onClick={async () => {
+                    const request = ++selectionRequest.current;
+                    const previous = draftRef.current;
+                    setSelecting(true);
                     try {
                       const r = await post<Config>(
                         "/thumbnail-templates/apply",
-                        { template_id: t.id, current: draft },
+                        { template_id: t.id, current: previous },
+                      );
+                      if (request !== selectionRequest.current) return;
+                      // Typing remains available while the template loads. A late
+                      // response must preserve every field edited since the click.
+                      const edited = Object.fromEntries(
+                        Object.entries(draftRef.current).filter(
+                          ([key, value]) =>
+                            JSON.stringify(value) !== JSON.stringify(previous[key]),
+                        ),
                       );
                       const next = {
                         ...r,
-                        title: draft.title || r.title,
-                        channel_name: draft.channel_name || r.channel_name,
+                        title: previous.title || r.title,
+                        channel_name: previous.channel_name || r.channel_name,
+                        ...edited,
                       };
-                      setDraft(next);
+                      updateDraft(next);
                       await render(next);
                     } catch (e) {
-                      setError((e as Error).message);
+                      if (request === selectionRequest.current)
+                        setError((e as Error).message);
+                    } finally {
+                      if (request === selectionRequest.current) setSelecting(false);
                     }
                   }}
                 >
@@ -225,6 +256,7 @@ export function ThumbnailGallery({
               </button>
               <button
                 className="button primary full"
+                disabled={selecting}
                 onClick={() => {
                   onChange(draft);
                   setOpen(false);

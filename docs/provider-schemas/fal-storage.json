@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-10-15",
+  "sdk_commit": "959d1647dd303a48ff217bf5220d25c0f0d36988",
+  "official_sources": [
+    {
+      "url": "https://github.com/fal-ai/fal-js/blob/959d1647dd303a48ff217bf5220d25c0f0d36988/libs/client/src/storage.ts",
+      "sha256": "789bc247006fe3093c5c5f7127e77f1c94199ca7a80e1f0c0861640301c66ccc",
+      "excerpts": [
+        {
+          "start": 318,
+          "end": 339,
+          "text": "  const lifecycleConfig = buildUploadLifecycleConfig(lifecycle);\n  if (lifecycleConfig) {\n    headers[\"X-Fal-Object-Lifecycle\"] = JSON.stringify(lifecycleConfig);\n  }\n\n  return await dispatchRequest<InitiateUploadData, InitiateUploadResult>({\n    method: \"POST\",\n    // NOTE: We want to test V3 without making it the default at the API level\n    targetUrl: `${getRestApiUrl()}/storage/upload/initiate?storage_type=fal-cdn-v3`,\n    input: {\n      content_type: contentType,\n      file_name: filename,\n    },\n    config,\n    headers,\n  });\n}\n\n/**\n * Initiate the multipart upload of a file to the server. This returns the URL to upload\n * the file to and the URL of the file once it is uploaded.\n */"
+        },
+        {
+          "start": 523,
+          "end": 550,
+          "text": "  const ref: StorageClient = {\n    upload: async (file: Blob, options?: UploadOptions) => {\n      if (file.size > MULTIPART_THRESHOLD) {\n        return await multipartUpload(file, config, options);\n      }\n\n      const contentType = file.type || \"application/octet-stream\";\n\n      const { fetch, responseHandler } = config;\n      const { upload_url: uploadUrl, file_url: url } = await initiateUpload(\n        file,\n        config,\n        contentType,\n        options?.lifecycle,\n      );\n      const response = await fetch(uploadUrl, {\n        method: \"PUT\",\n        body: file,\n        headers: {\n          \"Content-Type\": file.type || \"application/octet-stream\",\n        },\n      });\n      await responseHandler(response);\n      // `fetch` exposes no send-side progress, so a single-shot upload can only\n      // be reported once the server has acknowledged the whole body.\n      reportProgress(options?.onUploadProgress, {\n        loaded: file.size,\n        total: file.size,"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/fal-ai/fal-js/blob/959d1647dd303a48ff217bf5220d25c0f0d36988/libs/client/src/config.ts",
+      "sha256": "fe2567578f5baf7f950366ece89468740cba5bb16836a91ec3f6a912336d266e",
+      "excerpts": [
+        {
+          "start": 195,
+          "end": 207,
+          "text": "        \"That's not recommended for production use cases.\",\n    );\n  }\n  return configuration;\n}\n\n/**\n * @returns the URL of the fal REST api endpoint.\n */\nexport function getRestApiUrl(): string {\n  return \"https://rest.fal.ai\";\n}"
+        }
+      ]
+    }
+  ],
+  "implementation": "studio/fal_upload.py",
+  "contract_tests": "tests/test_fal_upload_v7.py",
+  "live_upload_verified": false,
+  "limitations": [
+    "No FAL_KEY or approved live API budget was available. Tests use HTTP fixture responses and real local PNG bytes."
+  ]
+}

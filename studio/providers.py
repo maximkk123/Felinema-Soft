@@ -190,6 +190,9 @@ _MODELS.extend([
  _model('openai/tts-1-hd','OpenAI TTS-1 HD','tts',.030,'1000_characters',provider='openai',source='https://openai.com/api/pricing/',schema_verified=False,timestamps='measured_phrase_audio'),
 ])
 
+from .veo import veo_models
+_MODELS.extend(veo_models())
+
 # Read-only HTTPS retrieval of the visible billing paragraph, 2026-10-14.
 # Exact quotes and full HTML SHA256 are preserved in docs/PROVIDER_PRICE_EVIDENCE.json.
 _PUBLIC_QUOTES={

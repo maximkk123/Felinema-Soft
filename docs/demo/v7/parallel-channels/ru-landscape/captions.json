@@ -1,0 +1,129 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 2.0351666666666666,
+      "text": "Вечером кот увидел свет у моря.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 2.0351666666666666,
+      "end": 5.059208333333333,
+      "text": "Он осторожно вышел на тропинку и пошёл к старому маяку.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 5.059208333333333,
+      "end": 7.428020833333333,
+      "text": "Огонёк показал безопасную дорогу домой.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 7.428020833333333,
+      "end": 10.599270833333334,
+      "text": "Кот вернулся к друзьям и рассказал им о своей прогулке.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    }
+  ],
+  "style": {
+    "enabled": false,
+    "export": false,
+    "source": "manual",
+    "cue_timing": "timeline",
+    "cue_asset_id": null,
+    "asset_id": null,
+    "cues": [],
+    "language": "auto",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "audio_channel": "mix",
+    "approved": false,
+    "budget_usd": 0.0,
+    "estimate_usd": 0.0,
+    "template_id": "clean",
+    "template_version": 1,
+    "selection_mode": "pinned",
+    "allowed_families": [],
+    "auto_keywords": false,
+    "style_locks": [],
+    "preset": "clean",
+    "word_mode": "phrase",
+    "keywords": [],
+    "show_speaker": false,
+    "exit_animation": "none",
+    "font": "DejaVu Sans",
+    "font_asset": null,
+    "size": 44,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 0.0,
+    "line_spacing": 1.15,
+    "color": "#FFD54F",
+    "accent_color": "#e9b19b",
+    "outline_color": "#151716",
+    "outline": 2.0,
+    "shadow": 1.0,
+    "background": true,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1.0,
+    "animation_intensity": 1.0,
+    "glow": 0.0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "none",
+    "position": "bottom",
+    "max_words": 10,
+    "margin": 55
+  },
+  "style_selection": {
+    "policy_version": 1,
+    "mode": "pinned",
+    "template_id": "clean",
+    "reason": "Пользователь закрепил шаблон; оформление сохранено.",
+    "keywords": [],
+    "changed": false
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.0,
+      "end": 2.0351666666666666,
+      "text": "Вечером кот увидел свет у моря.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 2.0351666666666666,
+      "end": 5.059208333333333,
+      "text": "Он осторожно вышел на тропинку и пошёл к старому маяку.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 5.059208333333333,
+      "end": 7.428020833333333,
+      "text": "Огонёк показал безопасную дорогу домой.",
+      "font": "DejaVu Sans"
+    },
+    {
+      "start": 7.428020833333333,
+      "end": 10.599270833333334,
+      "text": "Кот вернулся к друзьям и рассказал им о своей прогулке.",
+      "font": "DejaVu Sans"
+    }
+  ],
+  "warnings": [],
+  "word_timing_source": "unavailable_phrase_fallback"
+}

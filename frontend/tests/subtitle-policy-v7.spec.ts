@@ -1,0 +1,60 @@
+import { test, expect } from "@playwright/test";
+
+test("automatic caption family and actual keyword accents reach a complete local Story export", async ({ page, request }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Story", exact: true }).click();
+  await page.getByRole("button", { name: "Загрузить бесплатный пример", exact: true }).click();
+  await page.getByLabel("Качество экспорта", { exact: true }).selectOption("480p");
+  await page.getByText("Озвучка и субтитры", { exact: true }).click();
+  await page.getByRole("button", { name: /Галерея субтитров/ }).click();
+  let dialog=page.getByRole("dialog");
+  await dialog.getByLabel("Акцент", { exact: true }).fill("#00ff00");
+  await dialog.getByLabel("Выбор шаблона субтитров").selectOption("auto");
+  await dialog.getByLabel("Разрешённое семейство субтитров").selectOption("readable");
+  await dialog.getByLabel("Автоматически выделять ключевые слова").check();
+  await dialog.getByLabel("Сохранить свои цвета").check();
+  await dialog.getByLabel("Текст для проверки", { exact: true }).fill("Исследователь Александра изучает вулканы.");
+  await expect(dialog.getByLabel("Решение выбора субтитров")).toContainText("Акценты:");
+  await dialog.getByRole("button", { name: "Видеопредпросмотр текущих настроек", exact: true }).click();
+  const preview=dialog.getByLabel("Реальный анимированный образец субтитров");
+  await expect(preview).toBeVisible({timeout:30000});
+  await preview.evaluate((video:HTMLVideoElement)=>video.play());
+  await expect.poll(()=>preview.evaluate((video:HTMLVideoElement)=>video.currentTime)).toBeGreaterThan(.3);
+  await dialog.getByRole("button",{name:"Применить стиль",exact:true}).click();
+  await page.getByRole("button",{name:/Галерея субтитров · Авто/}).click();
+  dialog=page.getByRole("dialog");
+  await expect(dialog.getByLabel("Выбор шаблона субтитров")).toHaveValue("auto");
+  await expect(dialog.getByLabel("Разрешённое семейство субтитров")).toHaveValue("readable");
+  await expect(dialog.getByLabel("Сохранить свои цвета")).toBeChecked();
+  await dialog.getByRole("button",{name:"Применить стиль",exact:true}).click();
+  const created=page.waitForResponse((r)=>r.url().endsWith("/api/story/run")&&r.request().method()==="POST");
+  await page.getByRole("button",{name:"Создать Story бесплатно",exact:true}).click();
+  const job=await (await created).json();
+  expect(job.config.subtitle_style.selection_mode).toBe("auto");
+  await expect.poll(async()=>{
+    const state=await (await request.get(`/api/jobs/${job.id}`)).json();
+    if(state.status==="failed")throw new Error(state.error);
+    return state.status;
+  },{timeout:110000}).toBe("completed");
+  const decision=await (await request.get(`/api/jobs/${job.id}/files/subtitle-selection.json`)).json();
+  expect(decision.mode).toBe("auto");
+  expect(decision.family).toBe("readable");
+  expect(decision.scope).toBe("one_template_for_complete_video");
+  expect(decision.keywords.length).toBeGreaterThan(0);
+  const captions=await (await request.get(`/api/jobs/${job.id}/files/captions.json`)).json();
+  expect(captions.style.template_id).toBe(decision.template_id);
+  expect(captions.style.accent_color).toBe("#00ff00");
+  expect(captions.style.keywords).toEqual(decision.keywords);
+  expect(captions.cues.every((cue:any)=>cue.words.length===0)).toBeTruthy();
+  const ass=await (await request.get(`/api/jobs/${job.id}/files/captions.ass`)).text();
+  expect(ass).toContain("\\1c&H0000ff00");
+  const blocks=await (await request.get(`/api/jobs/${job.id}/files/blocks.json`)).json();
+  for (const scene of blocks.scenes) {
+    const sceneCaptions=await (await request.get(`/api/jobs/${job.id}/files/subtitle-scenes/${scene.id}/captions.json`)).json();
+    expect(sceneCaptions.style.template_id).toBe(decision.template_id);
+  }
+  const output=page.locator(".story-monitor video");
+  await expect.poll(()=>output.evaluate((video:HTMLVideoElement)=>video.videoWidth)).toBe(854);
+  await output.evaluate((video:HTMLVideoElement)=>video.play());
+  await expect.poll(()=>output.evaluate((video:HTMLVideoElement)=>video.currentTime)).toBeGreaterThan(1);
+});

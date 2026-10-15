@@ -1,0 +1,178 @@
+<testsuites id="" name="" tests="26" failures="1" skipped="0" errors="1" time="127.39971399999999">
+<testsuite name="advanced-settings.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="2" failures="0" skipped="0" time="6.61" errors="0">
+<testcase name="shared subscription and model quotas save, reload and bill once across two channels" classname="advanced-settings.spec.ts" time="3.941">
+</testcase>
+<testcase name="hook voice parameters and Story branding persist in validated projects without generation" classname="advanced-settings.spec.ts" time="2.669">
+</testcase>
+</testsuite>
+<testsuite name="channel-agent-providers-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="0" skipped="0" time="1.483" errors="1">
+<testcase name="channel Gemini bindings persist, role inheritance resets and other channels remain isolated" classname="channel-agent-providers-v7.spec.ts" time="1.483">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../frontend/test-results/channel-agent-providers-v7-1dde0-er-channels-remain-isolated/test-failed-1.png]]
+
+[[ATTACHMENT|../../../frontend/test-results/channel-agent-providers-v7-1dde0-er-channels-remain-isolated/error-context.md]]
+
+[[ATTACHMENT|../../../frontend/test-results/channel-agent-providers-v7-1dde0-er-channels-remain-isolated/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Error: strict mode violation: getByTestId(&apos;channel-agent-providers&apos;).getByTestId(&apos;agent-writer&apos;).locator(&apos;summary&apos;) resolved to 2 elements:" type="Error">
+<![CDATA[  channel-agent-providers-v7.spec.ts:4:1 › channel Gemini bindings persist, role inheritance resets and other channels remain isolated 
+
+    Error: locator.click: Error: strict mode violation: getByTestId('channel-agent-providers').getByTestId('agent-writer').locator('summary') resolved to 2 elements:
+        1) <summary>Сценарист · gemini</summary> aka getByText('Сценарист · gemini')
+        2) <summary>Общая локальная очередь Google-проекта</summary> aka getByText('Общая локальная очередь')
+
+    Call log:
+      - waiting for getByTestId('channel-agent-providers').getByTestId('agent-writer').locator('summary')
+
+
+      49 |     await expect(panel.getByLabel("Собственное текстовое подключение канала", { exact: true })).not.toBeChecked();
+      50 |     await page.locator(".channel-nav-item").filter({ hasText: "Агенты А" }).last().click();
+    > 51 |     await writer.locator("summary").click();
+         |                                     ^
+      52 |     await expect(writer.getByLabel("Точная модель Gemini", { exact: true })).toHaveValue("gemini-writer-fixture");
+      53 |     mkdirSync("../docs/demo/v7/channel-agents", { recursive: true });
+      54 |     await page.screenshot({ path: "../docs/demo/v7/channel-agents/explicit-role-profile.png", fullPage: true });
+        at /workspace/Felinema-Soft/frontend/tests/channel-agent-providers-v7.spec.ts:51:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/channel-agent-providers-v7-1dde0-er-channels-remain-isolated/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/channel-agent-providers-v7-1dde0-er-channels-remain-isolated/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/channel-agent-providers-v7-1dde0-er-channels-remain-isolated/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/channel-agent-providers-v7-1dde0-er-channels-remain-isolated/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="channel-branding-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="2" failures="0" skipped="0" time="3.765" errors="0">
+<testcase name="local brand originals bind to saved draft and reload without changing YouTube" classname="channel-branding-v7.spec.ts" time="2.538">
+</testcase>
+<testcase name="branding apply needs reviewed account and draft; external mutation is a browser fixture" classname="channel-branding-v7.spec.ts" time="1.227">
+</testcase>
+</testsuite>
+<testsuite name="creative-presets-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="0" skipped="0" time="2.78" errors="0">
+<testcase name="creative course presets export, import and pin through the existing editor without granting publication" classname="creative-presets-v7.spec.ts" time="2.78">
+</testcase>
+</testsuite>
+<testsuite name="desktop.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="6" failures="0" skipped="0" time="29.53" errors="0">
+<testcase name="six workspaces retain edits, 4K settings, bounded viewport and keyboard dialogs" classname="desktop.spec.ts" time="2.262">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="project save, reopen and reversible trash preserve source-independent settings" classname="desktop.spec.ts" time="1.271">
+</testcase>
+<testcase name="Unicode media import keeps valid file beside corrupt one; actual export and player seek work" classname="desktop.spec.ts" time="3.508">
+</testcase>
+<testcase name="Story free demo produces real narrated MP4 and keeps output quality independent" classname="desktop.spec.ts" time="11.145">
+</testcase>
+<testcase name="AutoTube free demo creates a real episode with working video endpoint" classname="desktop.spec.ts" time="9.227">
+</testcase>
+<testcase name="cloud selectors serialize matching models without paid calls; local publishing metadata and model diagnostics work" classname="desktop.spec.ts" time="2.117">
+</testcase>
+</testsuite>
+<testsuite name="features.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="4" failures="0" skipped="0" time="45.361" errors="0">
+<testcase name="Edits and AutoCut retain batch, semantic, hook and renderer settings independently" classname="features.spec.ts" time="11.357">
+</testcase>
+<testcase name="subtitle gallery renders real previews, persists favorites and custom styles; free hooks enter actual Story export" classname="features.spec.ts" time="14.739">
+</testcase>
+<testcase name="100 channel profiles stay isolated, course approval is versioned, calendar budget and profile test work without publication" classname="features.spec.ts" time="15.685">
+</testcase>
+<testcase name="local voice sample and customized thumbnail are real assets" classname="features.spec.ts" time="3.58">
+</testcase>
+</testsuite>
+<testsuite name="gemini-project-policy-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="0" skipped="0" time="2.136" errors="0">
+<testcase name="an explicit Gemini project policy persists without requests or paid consent" classname="gemini-project-policy-v7.spec.ts" time="2.136">
+</testcase>
+</testsuite>
+<testsuite name="language-preferences-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="3" failures="0" skipped="0" time="4.217" errors="0">
+<testcase name="favorite and recent languages persist without launching generation" classname="language-preferences-v7.spec.ts" time="2.107">
+</testcase>
+<testcase name="a delayed language lookup cannot overwrite the latest choice" classname="language-preferences-v7.spec.ts" time="1.057">
+</testcase>
+<testcase name="a previous-language voice sample stays hidden after switching" classname="language-preferences-v7.spec.ts" time="1.053">
+</testcase>
+</testsuite>
+<testsuite name="niche-research-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="0" skipped="0" time="1.409" errors="0">
+<testcase name="niche research opens without a fabricated report and saves an explicit per-channel policy" classname="niche-research-v7.spec.ts" time="1.409">
+</testcase>
+</testsuite>
+<testsuite name="openai-image-scope-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="0" skipped="0" time="1.65" errors="0">
+<testcase name="image allowance scope resets on dimensions and reference content changes without generation" classname="openai-image-scope-v7.spec.ts" time="1.65">
+</testcase>
+</testsuite>
+<testsuite name="story-providers-camera-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="0" skipped="0" time="2.025" errors="0">
+<testcase name="Gemini policy and camera trajectory persist without generation or publication" classname="story-providers-camera-v7.spec.ts" time="2.025">
+</testcase>
+</testsuite>
+<testsuite name="subtitle-import-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="0" skipped="0" time="5.966" errors="0">
+<testcase name="measured word timestamps validate, preview, undo and reach an actual General export" classname="subtitle-import-v7.spec.ts" time="5.966">
+</testcase>
+</testsuite>
+<testsuite name="subtitle-policy-v7.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="0" skipped="0" time="11.899" errors="0">
+<testcase name="automatic caption family and actual keyword accents reach a complete local Story export" classname="subtitle-policy-v7.spec.ts" time="11.899">
+</testcase>
+</testsuite>
+<testsuite name="subtitles-v3.spec.ts" timestamp="2026-10-15T19:51:11.621Z" hostname="" tests="1" failures="1" skipped="0" time="6.119" errors="0">
+<testcase name="real subtitle video, cue history and saved project survive reopening without regeneration" classname="subtitles-v3.spec.ts" time="6.119">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../frontend/test-results/subtitles-v3-real-subtitle-bf2ca-pening-without-regeneration/test-failed-1.png]]
+
+[[ATTACHMENT|../../../frontend/test-results/subtitles-v3-real-subtitle-bf2ca-pening-without-regeneration/error-context.md]]
+
+[[ATTACHMENT|../../../frontend/test-results/subtitles-v3-real-subtitle-bf2ca-pening-without-regeneration/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toHaveCount(expected) failed" type="expect.toHaveCount">
+<![CDATA[  subtitles-v3.spec.ts:4:1 › real subtitle video, cue history and saved project survive reopening without regeneration 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('dialog').locator('.template-card')
+    Expected: 32
+    Received: 33
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('dialog').locator('.template-card') with timeout 5000ms
+      - waiting for getByRole('dialog').locator('.template-card')
+        14 × locator resolved to 33 elements
+           - unexpected value "33"
+
+
+      32 |   await page.getByRole("button", { name: /Галерея субтитров/ }).click();
+      33 |   let dialog = page.getByRole("dialog");
+    > 34 |   await expect(dialog.locator(".template-card")).toHaveCount(32);
+         |                                                  ^
+      35 |   await dialog.getByRole("button", { name: "Воспроизвести образец Bounce Caption", exact: true }).click();
+      36 |   await expect.poll(() => dialog.getByLabel("Видеопредпросмотр Bounce Caption", { exact: true }).evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(.1);
+      37 |   await dialog.getByRole("button", { name: /^Bounce Caption/ }).click();
+        at /workspace/Felinema-Soft/frontend/tests/subtitles-v3.spec.ts:34:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/subtitles-v3-real-subtitle-bf2ca-pening-without-regeneration/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/subtitles-v3-real-subtitle-bf2ca-pening-without-regeneration/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/subtitles-v3-real-subtitle-bf2ca-pening-without-regeneration/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/subtitles-v3-real-subtitle-bf2ca-pening-without-regeneration/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

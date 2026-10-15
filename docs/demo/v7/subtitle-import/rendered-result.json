@@ -1,0 +1,17 @@
+{
+  "job_id": "00d08cef9daf4ea99b89042ef64032c5",
+  "output": "/workspace/felinema-v7-evidence/subtitle-ui/jobs/00d08cef9daf4ea99b89042ef64032c5/output.mp4",
+  "sha256": "158cda335d6e3a979cc09e6b8508b7bdb38a99290f7186e0a078676677bf3aa8",
+  "source_fixture": "fixture.json",
+  "imported_word_times_preserved": true,
+  "full_av_decode": "passed",
+  "browser_playback": "passed",
+  "hearing_review": false,
+  "word_alignment_method": "measured individual source clip sample bounds; no forced alignment",
+  "frame_times": [
+    0.3903174603174603,
+    1.0325396825396826,
+    1.5926530612244898,
+    2.091111111111111
+  ]
+}

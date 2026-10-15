@@ -23,6 +23,12 @@ import { HookControls } from "./HookControls";
 import { BrandingControls } from "./BrandingControls";
 import { LanguageVoice } from "./LanguageVoice";
 import { ThumbnailGallery } from "./ThumbnailGallery";
+import { StoryProviderControls } from "./StoryProviderControls";
+import { StoryCameraControls } from "./StoryCameraControls";
+import { StoryBlockControls } from "./StoryBlockControls";
+import { VisualReferences } from "./VisualReferences";
+import { OpenAIImageControls } from "./OpenAIImageControls";
+import { StoryCaptionEditor } from "./StoryCaptionEditor";
 export interface StoryProps {
   config: Config;
   onChange: (patch: Config) => void;
@@ -49,11 +55,7 @@ export function Story({
     api<Config[]>("/provider-capabilities")
       .then((value) => {
         if (alive)
-          setCatalog(
-            value.filter(
-              (model) => model.role === "image" && !model.id.endsWith("/edit"),
-            ),
-          );
+          setCatalog(value);
       })
       .catch(() => {});
     return () => {
@@ -92,7 +94,7 @@ export function Story({
       controller.abort();
     };
   }, [c]);
-  const run = async () => {
+  const run = async (policy: "allow" | "cache_only" = "allow") => {
     if (onRun) {
       onRun();
       return;
@@ -101,7 +103,7 @@ export function Story({
     try {
       const job = await post<Job>(
         nested ? "/autotube/story/start" : "/story/run",
-        nested ? { config: c } : c,
+        nested ? { config: { ...c, generation_policy: policy } } : { ...c, generation_policy: policy },
       );
       onJob(job);
     } catch (error) {
@@ -127,15 +129,9 @@ export function Story({
     .filter(Boolean).length;
   const seconds = Math.round(words / 2.4);
   const isDemo = c.animation_provider === "demo";
-  const isFree =
-    c.animation_provider !== "fal" &&
-    c.image_provider !== "fal" &&
-    c.tts_provider === "local" &&
-    ((c.input_mode === "script" && !c.adapt_script) ||
-      ["local_rules", "local_model"].includes(c.text_provider)) &&
-    !(c.hook?.mode !== "off" && ["api", "hybrid"].includes(c.hook?.executor)) &&
-    c.hook?.voice_provider !== "api" &&
-    c.thumbnail_style?.source !== "generate";
+  const isFree = !!estimate?.prices_verified && estimate?.total === 0;
+  const remoteText = ["gemini", "openai", "fal"].includes(c.text_provider);
+  const needsPaidApproval = (estimate?.stages || []).some((stage: Config) => Number(stage.estimated_usd || 0) > 0);
   const aspect = (
     { landscape: "16:9", portrait: "9:16", square: "1:1" } as Record<
       string,
@@ -155,7 +151,7 @@ export function Story({
           </h1>
         </div>
         <span className={`badge ${isDemo ? "sage" : "coral"}`}>
-          {isFree ? "● Локальное демо · $0 API" : "● Генеративная история"}
+          {isFree ? (remoteText ? "● Подтверждённый бесплатный текст · $0 API" : "● Локальный рендер · $0 API") : "● Генеративная история"}
         </span>
       </div>
       <div className="compact-tabs">
@@ -211,7 +207,7 @@ export function Story({
                   className="story-text"
                   value={c.script_text || ""}
                   placeholder="У каждой истории есть начало. Напишите своё…"
-                  onChange={(e) => change({ script_text: e.target.value })}
+                  onChange={(e) => change({ script_text: e.target.value, script_source: "user" })}
                 />
               </Field>
             ) : (
@@ -234,6 +230,8 @@ export function Story({
                     ["local_rules", "Готовый сценарий · без генерации идей"],
                     ["local_model", "Установленная локальная модель"],
                     ["fal", "fal.ai · LLM API"],
+                    ["openai", "OpenAI · прямой текстовый API"],
+                    ["gemini", "Gemini · свой проект и тариф"],
                   ]}
                   onChange={(v) =>
                     change({
@@ -242,6 +240,7 @@ export function Story({
                     })
                   }
                 />
+                <StoryProviderControls config={c} change={change} projectLimits={estimate?.text_project_limits} />
                 {c.text_provider === "local_model" && (
                   <>
                     <Field label="Адрес локальной LLM">
@@ -266,6 +265,7 @@ export function Story({
                 )}
               </>
             )}
+            <StoryBlockControls config={c} change={change} assets={assets} job={job} onError={onError} />
             <Toggle
               label="Подогнать текст под длительность"
               value={c.adapt_script}
@@ -286,10 +286,16 @@ export function Story({
                 options={[
                   ["natural", "По озвучке"],
                   ["exact", "Точная"],
+                  ["range", "Средняя цель в диапазоне"],
                 ]}
                 onChange={(v) => change({ duration_mode: v })}
               />
             </div>
+            {c.duration_mode === "range" && <div className="fields-row">
+              <NumberField label="Минимальная длительность, сек." value={c.duration_min_seconds ?? 1} min={1} max={7200} onChange={v => change({ duration_min_seconds: v })} />
+              <NumberField label="Максимальная длительность, сек." value={c.duration_max_seconds ?? 7200} min={1} max={7200} onChange={v => change({ duration_max_seconds: v })} />
+            </div>}
+            {c.duration_mode === "exact" && <NumberField label="Допуск точной длительности, сек." value={c.duration_tolerance_seconds ?? 0} min={0} max={600} step={.1} onChange={v => change({ duration_tolerance_seconds: v })} />}
             <Field label="Визуальный стиль">
               <textarea
                 rows={2}
@@ -423,6 +429,10 @@ export function Story({
             <Section title="Финальный экспорт">
               <OutputSettings config={c} change={change} story />
             </Section>
+            <VisualReferences value={c} assets={assets} onChange={change} />
+            <Section title="Локальная камера" open={false}>
+              <StoryCameraControls config={c} change={change} assets={assets} />
+            </Section>
             <Section title="Сцены и анимация">
               <Select
                 label="Способ анимации"
@@ -467,6 +477,15 @@ export function Story({
                   })
                 }
               />
+              {c.animation_provider === "fal" && <Select
+                label="Модель оживления"
+                value={c.animation_model}
+                options={catalog.some(model => model.role === "animation") ? catalog.filter(model => model.role === "animation" && (!model.provider || model.provider === "fal")).map(model => [model.id, model.name]) : [[c.animation_model, c.animation_model]]}
+                onChange={v => {
+                  const selected = catalog.find(model => model.id === v);
+                  change({ animation_model: v, animation_resolution: selected?.native_resolution || (v.endsWith("720p") ? "720p" : "480p"), ...(selected?.model_family === "veo3.1" ? { clip_seconds: 8 } : {}) });
+                }}
+              />}
               <div className="fields-row">
                 <NumberField
                   label="Количество сцен"
@@ -515,13 +534,13 @@ export function Story({
                         ["480p", "480p · нативно"],
                       ]
                     : c.animation_provider === "fal"
-                      ? ["480p", "720p"]
+                      ? c.animation_model?.includes("veo3.1") ? [c.animation_resolution] : ["480p", "720p"]
                       : ["480p", "720p", "1080p"]
                 }
                 onChange={(v) =>
                   change({
                     animation_resolution: v,
-                    ...(c.animation_provider === "fal"
+                    ...(c.animation_provider === "fal" && c.animation_model?.includes("longcat-video")
                       ? {
                           animation_model: `fal-ai/longcat-video/distilled/image-to-video/${v}`,
                         }
@@ -575,18 +594,20 @@ export function Story({
                 options={[
                   ["demo", "Процедурные иллюстрации"],
                   ["fal", "fal.ai"],
+                  ["openai", "OpenAI · GPT Image"],
                   ["assets", "Мои изображения"],
                 ]}
                 onChange={(v) => change({ image_provider: v })}
               />
+              {c.image_provider === "openai" && <OpenAIImageControls value={c.openai_image || {}} story={c} onChange={patch => change({ openai_image: { ...(c.openai_image || {}), ...patch } })} />}
               {c.image_provider === "fal" && (
                 <>
                   <Select
                     label="Модель изображения"
                     value={c.image_model}
                     options={
-                      catalog.length
-                        ? catalog.map((model) => [model.id, model.name])
+                      catalog.some(model => model.role === "image" && !model.id.endsWith("/edit"))
+                        ? catalog.filter(model => model.role === "image" && !model.id.endsWith("/edit")).map((model) => [model.id, model.name])
                         : [[c.image_model, c.image_model]]
                     }
                     onChange={(v) => change({ image_model: v })}
@@ -674,6 +695,7 @@ export function Story({
                 onChange={(v) => change({ subtitle_font_size: v })}
               />
               <SubtitleGallery
+                showCueEditor={false}
                 assets={assets}
                 value={
                   c.subtitle_style || {
@@ -686,6 +708,7 @@ export function Story({
                 videoUrl={job?.result?.output_url}
                 format={aspect}
               />
+              <StoryCaptionEditor config={c} change={change} job={job} onError={onError} />
               <Toggle
                 label="Создать обложку из сцены"
                 value={c.thumbnail}
@@ -710,11 +733,12 @@ export function Story({
               onChange={(v) => change({ branding: v })}
             />
             <Section title="Бюджет выпуска">
+              <Toggle label="Разрешить собственный лимит выше стандартных $2" value={!!c.budget_override_approved} onChange={v => change({ budget_override_approved: v, ...(!v && c.max_video_budget_usd > 2 ? { max_video_budget_usd: 2 } : {}) })} hint="Изменяет только предел; разрешение платной генерации задаётся отдельно." />
               <NumberField
                 label="Лимит API, USD"
                 value={c.max_video_budget_usd}
                 min={0}
-                max={2}
+                max={c.budget_override_approved ? 10000 : 2}
                 step={0.1}
                 onChange={(v) => change({ max_video_budget_usd: v })}
               />
@@ -728,7 +752,7 @@ export function Story({
                     <div>
                       <span>Оценка с резервом</span>
                       <strong>
-                        {estimate.total == null
+                        {estimate.total == null || estimate.prices_verified === false
                           ? "Не определена"
                           : `$${Number(estimate.total).toFixed(3)}`}
                       </strong>
@@ -749,7 +773,7 @@ export function Story({
                   </div>
                 )
               )}
-              {!isFree && (
+              {needsPaidApproval && (
                 <Toggle
                   label="Разрешить платную генерацию"
                   value={c.paid_generation_approved}
@@ -765,7 +789,7 @@ export function Story({
         <div>
           <span className="status-light" />
           <strong>
-            {isFree ? "Без ключей и подписки" : "Story · полный конвейер"}
+            {isFree && !remoteText ? "Без ключей и подписки" : "Story · полный конвейер"}
           </strong>
           <small>
             {w} × {h} · {c.fps} fps ·{" "}
@@ -774,10 +798,16 @@ export function Story({
               : `анимация ${c.animation_resolution}`}
           </small>
         </div>
+        {!onRun && !nested && <button
+          className="button subtle"
+          onClick={() => run("cache_only")}
+          disabled={busy}
+          title="Использовать только сохранённые сценарий, голос, изображения и клипы. При отсутствии материала задание остановится без генерации и оплаты."
+        >Пересобрать из готовых материалов</button>}
         <button
           className="button primary"
-          onClick={run}
-          disabled={busy || (!isFree && !c.paid_generation_approved)}
+          onClick={() => run("allow")}
+          disabled={busy || !estimate?.within_budget || (needsPaidApproval && !c.paid_generation_approved)}
         >
           <Sparkles size={16} />
           {busy

@@ -7,7 +7,9 @@ import ipaddress
 import json
 from pathlib import Path
 import re
+import socket
 import sqlite3
+import ssl
 import time
 from typing import Literal
 import uuid
@@ -19,6 +21,75 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .paths import data_root
 from .providers import _secure_keyring, ProviderError
 from .store import Conflict, NotFound
+
+
+IP_DIAGNOSTIC_ENDPOINT = "https://api.ipify.org?format=json"
+
+
+class NetworkProfileError(ProviderError):
+    """Safe local prerequisite failures, distinct from transport failures."""
+
+    def __init__(self, category, message):
+        super().__init__(message)
+        self.category = category
+
+
+def diagnostic_failure(exc):
+    """Classify errors without returning exception URLs, headers or credentials.
+
+    httpcore/httpx wrap the original socket/TLS errors. Inspect those causes
+    instead of treating every failed connection as an unavailable proxy.
+    An IP diagnostic's HTTP denial is not evidence of a YouTube sanction.
+    """
+    chain = []
+    current = exc
+    while current is not None and all(current is not item for item in chain):
+        chain.append(current)
+        current = current.__cause__ or current.__context__
+    if isinstance(exc, NetworkProfileError):
+        return exc.category, None
+    for item in chain:
+        if isinstance(item, (ssl.SSLError, ssl.CertificateError)):
+            return "tls", None
+        if isinstance(item, socket.gaierror):
+            return "dns", None
+    if any(isinstance(item, (httpx.TimeoutException, TimeoutError)) for item in chain):
+        return "timeout", None
+    if isinstance(exc, httpx.HTTPStatusError):
+        status = exc.response.status_code
+        category = {401: "endpoint_auth", 403: "endpoint_forbidden", 407: "proxy_auth", 429: "rate_limited"}.get(status, "endpoint_server_error" if status >= 500 else "http_error")
+        return category, status
+    if isinstance(exc, httpx.ProxyError):
+        # CONNECT rejection has no Response object. The text is used only for
+        # classification, never included in the report or exception URL.
+        if re.search(r"\b407\b", str(exc)):
+            return "proxy_auth", 407
+        return "proxy_connection", None
+    if any(isinstance(item, ConnectionRefusedError) for item in chain):
+        return "connection_refused", None
+    if isinstance(exc, (ValueError, KeyError, TypeError)):
+        return "invalid_response", None
+    return "connection_failed", None
+
+
+_DIAGNOSTIC_MESSAGES = {
+    "tls": "Проверка TLS не пройдена. Проверьте сертификат и доверенные центры сертификации; проверка сертификатов остаётся включённой.",
+    "dns": "Не удалось разрешить имя сервера. Проверьте DNS и настройки выбранного сетевого профиля.",
+    "timeout": "Соединение превысило время ожидания.",
+    "proxy_auth": "Прокси отклонил авторизацию. Замените логин/пароль и повторите проверку.",
+    "proxy_connection": "Прокси отклонил или не смог установить туннель к диагностическому серверу.",
+    "connection_refused": "Сервер отказал в соединении. Проверьте адрес, порт и доступность прокси.",
+    "endpoint_auth": "Диагностический сервер требует авторизацию. Токены канала ему не отправлялись.",
+    "endpoint_forbidden": "Диагностический сервер вернул HTTP 403. Это не ответ YouTube и не подтверждение ограничения канала.",
+    "rate_limited": "Диагностический сервер ограничил частоту запросов. Повторите проверку позже.",
+    "endpoint_server_error": "Диагностический сервер сообщил об ошибке.",
+    "http_error": "Диагностический сервер вернул неожиданный HTTP-статус.",
+    "invalid_response": "Диагностический сервер не вернул корректный внешний IP.",
+    "credential_store": "Защищённое хранилище учётных данных недоступно.",
+    "credentials_missing": "Пароль выбранной версии прокси недоступен. Сохраните новый секрет и повторите проверку.",
+    "profile_expired": "Срок действия сетевого профиля истёк.",
+    "connection_failed": "Соединение не установлено. Проверьте настройки и доступность выбранного маршрута.",
+}
 
 
 class NetworkProfile(BaseModel):
@@ -84,7 +155,7 @@ class NetworkProfileService:
     def _secrets(self):
         backend = self._secret_store if self._secret_store is not None else _secure_keyring()
         if backend is None:
-            raise ProviderError("Защищённое хранилище паролей ОС недоступно. Сетевой пароль не сохранён; настройте keyring или используйте прокси без авторизации.")
+            raise NetworkProfileError("credential_store", "Защищённое хранилище паролей ОС недоступно. Сетевой пароль не сохранён; настройте keyring или используйте прокси без авторизации.")
         return backend
 
     def _row(self, ident: str, version: int | None = None, *, include_deleted=False):
@@ -163,9 +234,9 @@ class NetworkProfileService:
             if expiry.tzinfo is None:
                 expiry = expiry.replace(tzinfo=timezone.utc)
             if expiry <= datetime.now(timezone.utc):
-                raise ProviderError("Срок действия сетевого профиля истёк. Прямой доступ вместо прокси запрещён.")
+                raise NetworkProfileError("profile_expired", "Срок действия сетевого профиля истёк. Прямой доступ вместо прокси запрещён.")
         if secret_ref and not self._secrets().get_password("Felinema.Network", secret_ref):
-            raise ProviderError("Пароль выбранной версии прокси недоступен. Прямой доступ вместо прокси запрещён.")
+            raise NetworkProfileError("credentials_missing", "Пароль выбранной версии прокси недоступен. Прямой доступ вместо прокси запрещён.")
         return True
 
     def client_for(self, snapshot: dict | None, channel_id: str = "", oauth_binding: str = "", **options):
@@ -185,17 +256,21 @@ class NetworkProfileService:
             raise ValueError("Неизвестная сетевая проверка.")
         snap = self.snapshot(ident)
         start = time.monotonic()
-        report = {"ok": False, "kind": kind, "at": datetime.now(timezone.utc).isoformat(), "ip": None, "oauth_browser_covered": False}
+        report = {"ok": False, "kind": kind, "at": datetime.now(timezone.utc).isoformat(), "ip": None, "oauth_browser_covered": False,
+                  "endpoint": IP_DIAGNOSTIC_ENDPOINT, "profile_id": snap['id'], "profile_version": snap['version'],
+                  "scope": snap.get('scope','publishing'), "route": snap['mode'], "dns": snap.get('dns'),
+                  "observation_only": True, "direct_fallback": False}
         try:
             with self.client_for(snap) as client:
-                response = client.get("https://api.ipify.org?format=json")
+                response = client.get(IP_DIAGNOSTIC_ENDPOINT)
                 response.raise_for_status()
                 report["ip"] = str(ipaddress.ip_address(response.json()["ip"]))
             report["ok"] = True
         except Exception as exc:
-            # No exception text: proxy libraries can embed the endpoint's credentials.
-            report["error"] = "timeout" if isinstance(exc, httpx.TimeoutException) else "proxy_auth" if isinstance(exc, httpx.ProxyError) and "407" in str(exc) else "connection_failed"
-            report["message"] = "Проверка не прошла. Проверьте адрес, авторизацию, DNS и доступность прокси. Прямого повтора не было."
+            report['error'], status = diagnostic_failure(exc)
+            if status is not None:
+                report['http_status'] = status
+            report['message'] = _DIAGNOSTIC_MESSAGES[report['error']] + " Прямого повтора не было."
         report["latency_ms"] = round((time.monotonic() - start) * 1000)
         with self.connection(write=True) as db:
             db.execute("INSERT OR REPLACE INTO diagnostics VALUES(?,?,?)", (ident, snap["version"], json.dumps(report)))

@@ -153,17 +153,42 @@ def _verify_download(path:Path,sibling):
 
 
 def _install(data_dir:Path,size:str):
+    from filelock import FileLock, Timeout
+    root=_root(data_dir)
+    _safe_dir(root)
+    root.mkdir(parents=True,exist_ok=True)
+    # A second API process must not mutate another installer's staging files.
+    lock=FileLock(str(_safe_dir(root/(size+'.install.lock'))))
+    try:
+        with lock.acquire(timeout=0):
+            _install_locked(data_dir,size)
+    except Timeout:
+        return
+
+
+def _install_locked(data_dir:Path,size:str):
     from huggingface_hub import HfApi, hf_hub_download
     root=_root(data_dir)
     status=root/(size+'.status.json')
-    staging=root/('.'+size+'-staging-'+uuid.uuid4().hex)
-    staging.mkdir()
+    staging=_safe_dir(root/('.'+size+'-staging'))
+    staging.mkdir(exist_ok=True)
+    manifest=_safe_dir(staging/'felinema-install.json')
     completed=0
     try:
-        info=HfApi().model_info(_MODELS[size]['repo_id'],files_metadata=True)
+        # Resume the same immutable snapshot, even if upstream main changes.
+        previous=json.loads(manifest.read_text(encoding='utf-8')) if manifest.is_file() else {}
+        if previous and previous.get('repo_id') != _MODELS[size]['repo_id']:
+            raise ProviderError('Каталог незавершённой установки относится к другой модели.')
+        arguments={'files_metadata':True}
+        if previous.get('revision'):
+            arguments['revision']=previous['revision']
+        info=HfApi().model_info(_MODELS[size]['repo_id'],**arguments)
         revision=info.sha
         if not revision:
             raise ProviderError('Не удалось зафиксировать revision весов.')
+        if previous.get('revision') and revision!=previous['revision']:
+            raise ProviderError('Revision возобновлённой загрузки изменилась.')
+        _write(manifest,{'repo_id':_MODELS[size]['repo_id'],'revision':revision})
         siblings={item.rfilename:item for item in info.siblings}
         names=[name for name in (*_REQUIRED,'vocabulary.txt','vocabulary.json','preprocessor_config.json') if name in siblings]
         if not set(_REQUIRED).issubset(names):
@@ -173,9 +198,19 @@ def _install(data_dir:Path,size:str):
         for name in names:
             # HF verifies TLS. Pinned revision plus independently verified artifact
             # hashes prevent treating an incomplete/modified download as installed.
-            downloaded=Path(hf_hub_download(repo_id=_MODELS[size]['repo_id'],filename=name,revision=revision,local_dir=staging))
-            _safe_dir(downloaded)
-            _verify_download(downloaded,siblings[name])
+            downloaded=_safe_dir(staging/name)
+            valid=False
+            if downloaded.is_file():
+                try:
+                    _verify_download(downloaded,siblings[name])
+                    valid=True
+                except ProviderError:
+                    # Remove only our corrupted staging artifact, never a user's model.
+                    downloaded.unlink()
+            if not valid:
+                downloaded=Path(hf_hub_download(repo_id=_MODELS[size]['repo_id'],filename=name,revision=revision,local_dir=staging))
+                _safe_dir(downloaded)
+                _verify_download(downloaded,siblings[name])
             completed+=downloaded.stat().st_size
             _write(status,{'state':'downloading','downloaded_bytes':completed,'total_bytes':total,'revision':revision,
                            'progress':min(.95,completed/total*.95) if total else 0})
@@ -192,10 +227,10 @@ def _install(data_dir:Path,size:str):
     except Exception as exc:
         # Never persist arbitrary HTTP exception strings that could contain tokens.
         error=str(exc) if isinstance(exc,ProviderError) else 'Установка не завершена ('+type(exc).__name__+'). Проверьте подключение и повторите установку.'
-        _write(status,{'state':'failed','downloaded_bytes':completed,'error':error,'progress':0})
-    finally:
-        if staging.exists():
-            shutil.rmtree(staging)
+        _write(status,{'state':'failed','downloaded_bytes':completed,'error':error,'progress':0,
+                       'resumable':True,'revision':locals().get('revision')})
+        # Keep verified files and HF partial downloads for an explicit retry.
+        # Export still requires a fully verified, atomically promoted target.
 
 
 def transcribe(audio:Path,model_path:Path,*,language='ru'):

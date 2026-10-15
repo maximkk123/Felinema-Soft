@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-15",
+  "command": "FELINEMA_TEST_URL=http://127.0.0.1:8874 npx playwright test tests/features.spec.ts --grep 'subtitle gallery renders|local voice sample' --output=/workspace/felinema-v7-evidence/subtitle-ui/browser-regression --reporter=line",
+  "cwd": "frontend",
+  "result": "2 passed",
+  "duration_seconds": 16.3,
+  "scope": [
+    "Real native caption preview playback and offline Story export with chosen custom style",
+    "Real eSpeak voice sample",
+    "Real delayed thumbnail template response preserving newer title/channel edits",
+    "1280px JPEG thumbnail, localStorage/reload persistence and 2560px brand banner",
+    "No paid generation or publication"
+  ],
+  "implementation": [
+    "frontend/src/ThumbnailGallery.tsx",
+    "frontend/tests/features.spec.ts"
+  ],
+  "prior_run": {
+    "result": "1 passed, 1 failed",
+    "cause": "API process used older in-memory schema than current worker; own API8874 restarted against current code and same data before successful rerun"
+  },
+  "limits": [
+    "Not full browser suite",
+    "No live provider/YouTube/AE validation"
+  ]
+}

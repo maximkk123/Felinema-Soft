@@ -1,0 +1,57 @@
+[
+  {
+    "elapsed_seconds": 0.67,
+    "event": "two_real_jobs_enqueued",
+    "job_ids": [
+      "b6e12c94b7024b4e963be70717cba90f",
+      "1f47129a4c5e4ea4ba46e81dec8ad936"
+    ],
+    "episode_ids": [
+      "188aa435497c4488ab78e3d30e8af17d",
+      "13054f5224a342e4a56ca9ac70f8d3f3"
+    ]
+  },
+  {
+    "elapsed_seconds": 0.9,
+    "event": "both_running",
+    "states": [
+      {
+        "id": "b6e12c94b7024b4e963be70717cba90f",
+        "status": "running",
+        "stage": "prepare"
+      },
+      {
+        "id": "1f47129a4c5e4ea4ba46e81dec8ad936",
+        "status": "running",
+        "stage": "prepare"
+      }
+    ]
+  },
+  {
+    "elapsed_seconds": 0.925,
+    "event": "future_profile_changed_only",
+    "new_profile_version": 2
+  },
+  {
+    "elapsed_seconds": 2.887,
+    "event": "cancel_ru_only",
+    "other_status": "running",
+    "cancelled_stage": "render"
+  },
+  {
+    "elapsed_seconds": 8.904,
+    "event": "en_completed_ru_cancelled",
+    "en_sha256": "4527d96bf9fbc1b57cd157f21edbac7d69282d0b5ecbf8182fe17f35152418ad"
+  },
+  {
+    "elapsed_seconds": 9.867,
+    "event": "api_and_worker_restarted_same_job",
+    "job_id": "b6e12c94b7024b4e963be70717cba90f"
+  },
+  {
+    "elapsed_seconds": 14.571,
+    "event": "verified",
+    "outputs": 2,
+    "data_dir": "/tmp/felinema-parallel-v7-ddyp2m6w"
+  }
+]

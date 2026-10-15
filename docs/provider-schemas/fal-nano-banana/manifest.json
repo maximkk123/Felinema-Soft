@@ -1,0 +1,23 @@
+{
+  "provider": "fal",
+  "commit": "959d1647dd303a48ff217bf5220d25c0f0d36988",
+  "checked_at": "2026-10-15",
+  "source": "https://raw.githubusercontent.com/fal-ai/fal-js/959d1647dd303a48ff217bf5220d25c0f0d36988/libs/client/src/types/endpoints.ts",
+  "source_sha256": "dd36546d2170af7a5984e6f312b292572ec19f8d32ae88f624311a78b69c6a56",
+  "extracts": [
+    {
+      "file": "NanoBananaProEditInput.ts",
+      "source_line_start": 43530,
+      "source_line_end": 43590,
+      "sha256": "037fb39b4317bf10632a466fa24a8ce75b3574e22510eabaf3e4729f574deeb2"
+    },
+    {
+      "file": "NanoBananaProInput.ts",
+      "source_line_start": 43591,
+      "source_line_end": 43647,
+      "sha256": "2162184043e6261447dcb3cc4fd3d206d00c235e7d8edd7949eacda07755dced"
+    }
+  ],
+  "reference_limit_evidence": "Official TypeScript declares image_urls:Array<string> without maximum. Felinema cap20 is an internal bound, not a verified provider limit. Live availability remains unverified.",
+  "request_count": "Adapter requests one image per call; explicit manual batches of1..4 are implemented by studio/story_variants.py without unsupported provider num_images values. Live model access and artistic quality remain unverified."
+}

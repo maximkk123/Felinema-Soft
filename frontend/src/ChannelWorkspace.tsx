@@ -19,6 +19,7 @@ import {
   Toggle,
 } from "./StudioTools";
 import { LanguageVoice } from "./LanguageVoice";
+import { NicheResearchPanel } from "./NicheResearchPanel";
 import { SubtitleGallery } from "./SubtitleGallery";
 import { HookControls } from "./HookControls";
 import { FilmControls } from "./FilmControls";
@@ -29,6 +30,10 @@ import { ThumbnailGallery } from "./ThumbnailGallery";
 import { BrandingControls } from "./BrandingControls";
 import { ChannelOnboarding } from "./ChannelOnboarding";
 import { ProviderCatalog } from "./ProviderCatalog";
+import { VisualReferences } from "./VisualReferences";
+import { OpenAIImageControls } from "./OpenAIImageControls";
+import { ChannelAgentProviders } from "./ChannelAgentProviders";
+import { CreativePresetTools } from "./CreativePresetTools";
 
 const sections = [
   ["overview", "Обзор"],
@@ -182,7 +187,7 @@ export function ChannelWorkspace({
         mode: channel.niche?.mode || "auto",
         text: channel.niche?.text || "",
         reference_asset_ids: channel.niche?.reference_asset_ids || [],
-        method: "local",
+        method: channel.niche?.proposal_method || "local",
       });
       await refreshCourse();
       setSection("niche");
@@ -495,6 +500,7 @@ export function ChannelWorkspace({
           )}
           {section === "niche" && (
             <div className="channel-two-columns">
+              <NicheResearchPanel key={channel.id} channelId={channel.id} language={channel.language || "ru"} niche={channel.niche || {}} onChange={nicheChange} />
               <section className="channel-card">
                 <h3>Задать нишу</h3>
                 <Select
@@ -553,6 +559,15 @@ export function ChannelWorkspace({
                     </Field>
                   </>
                 )}
+                <Select
+                  label="Исполнитель предложения ниши"
+                  value={channel.niche?.proposal_method || "local"}
+                  options={[
+                    ["local", "Бесплатные локальные правила и измеренная палитра"],
+                    ["api", "Настроенный API: смысловой анализ и предложение"],
+                  ]}
+                  onChange={(v) => nicheChange({ proposal_method: v })}
+                />
                 <Toggle
                   label="Сначала одобрить нишу"
                   value={channel.niche?.require_initial_approval ?? true}
@@ -571,9 +586,10 @@ export function ChannelWorkspace({
                   Предложить нишу и стиль
                 </button>
                 <p className="microcopy">
-                  Локальное предложение не запускает производство и публикацию.
-                  Для анализа референсов необходим подходящий установленный
-                  исполнитель; ошибка анализа будет показана отдельно.
+                  Локальные правила измеряют палитру и технические признаки;
+                  содержание картинки или видео они не распознают. API использует
+                  настроенную модель редактора и разрешённый бюджет. Выбор ниши
+                  сохраняется для этого канала и сам не включает публикацию.
                 </p>
               </section>
               <section className="channel-card">
@@ -597,6 +613,7 @@ export function ChannelWorkspace({
                         ].map(([key, label]) => (
                           <Field key={key} label={label}>
                             <textarea
+                              aria-label={label}
                               rows={2}
                               value={courseDraft[key] || ""}
                               onChange={(e) =>
@@ -610,6 +627,7 @@ export function ChannelWorkspace({
                         ))}
                         <Field label="Название визуального стиля">
                           <input
+                            aria-label="Название визуального стиля"
                             value={courseDraft.visual_style?.name || ""}
                             onChange={(e) =>
                               setCourseDraft({
@@ -624,6 +642,7 @@ export function ChannelWorkspace({
                         </Field>
                         <Field label="Описание визуального стиля">
                           <textarea
+                            aria-label="Описание визуального стиля"
                             rows={3}
                             value={courseDraft.visual_style?.description || ""}
                             onChange={(e) =>
@@ -710,7 +729,7 @@ export function ChannelWorkspace({
                                     text: channel.niche?.text || "",
                                     reference_asset_ids:
                                       channel.niche?.reference_asset_ids || [],
-                                    method: "local",
+                                    method: channel.niche?.proposal_method || "local",
                                   },
                                 );
                                 await refreshCourse();
@@ -745,6 +764,7 @@ export function ChannelWorkspace({
                     />
                   </details>
                 )}
+                <CreativePresetTools key={selectedId} channelId={selectedId} course={course} beforeWrite={save} onChange={setCourse} />
               </section>
             </div>
           )}
@@ -931,6 +951,7 @@ export function ChannelWorkspace({
               <section className="channel-card">
                 <h3>Язык, голос и визуальный стиль</h3>
                 <LanguageVoice
+                  key={channel.id}
                   config={{ ...story, language: channel.language }}
                   onChange={(p) =>
                     patch({
@@ -948,12 +969,14 @@ export function ChannelWorkspace({
                     }
                   />
                 </Field>
+                {isStory && <VisualReferences value={story} assets={assets} onChange={storyChange} />}
                 <Select
                   label="Изображения канала"
                   value={story.image_provider || "demo"}
                   options={[
                     ["demo", "Процедурный образец"],
                     ["fal", "fal.ai · изображения"],
+                    ["openai", "OpenAI · GPT Image Sunburst / Flare"],
                     ["assets", "Собственные изображения"],
                   ]}
                   onChange={(v) =>
@@ -963,7 +986,8 @@ export function ChannelWorkspace({
                     })
                   }
                 />
-                <Field label="Модель изображений">
+                {story.image_provider === "openai" && <OpenAIImageControls value={story.openai_image || {}} story={story} onChange={(p) => storyChange({ openai_image: { ...story.openai_image, ...p } })} />}
+                <Field label="Модель изображений fal.ai">
                   <input
                     value={story.image_model || ""}
                     onChange={(e) =>
@@ -1062,6 +1086,7 @@ export function ChannelWorkspace({
               <section className="channel-card">
                 <h3>Хук и субтитры канала</h3>
                 <SubtitleGallery
+                  selectionContext={{ course_snapshot: course.active || course.candidate }}
                   value={
                     isStory
                       ? story.subtitle_style || {}
@@ -1244,6 +1269,7 @@ export function ChannelWorkspace({
           )}
           {section === "budget" && (
             <div className="channel-two-columns">
+              <ChannelAgentProviders key={channel.id} channel={channel} globalConfig={c} onChange={patch} />
               <section className="channel-card">
                 <h3>API и пределы расходов</h3>
                 <button className="button subtle" onClick={openSettings}>
@@ -1622,7 +1648,7 @@ export function ChannelWorkspace({
                 />
                 <p className="microcopy">
                   {testPreview
-                    ? "Проверка на сокращённой длительности. Выбранный рабочий профиль канала сохранится."
+                    ? "Образец до 4 сцен с целью 30 секунд. Готовые сюжетные блоки озвучиваются целиком; их измеренная длительность может быть больше. Рабочий профиль сохраняется."
                     : "Полная выбранная длительность и параметры канала."}{" "}
                   Выбранные API могут быть платными. Тест имеет отдельную
                   запрещающую публикацию политику.

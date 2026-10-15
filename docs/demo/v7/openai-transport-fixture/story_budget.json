@@ -1,0 +1,153 @@
+{
+  "stages": [
+    {
+      "stage": "script",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "storyboard",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "metadata",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "novelty",
+      "units": 0,
+      "unit": "request",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "local_camera",
+      "units": 2,
+      "unit": "local_scene",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "images",
+      "units": 2,
+      "unit": "complete_image_request",
+      "estimated_usd": 0.2,
+      "price_status": "user_confirmed_full_request_allowance",
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "checked_at": "2026-10-15T19:05:46.479550+00:00",
+      "quality": "high",
+      "billing_confirmed_usd": null
+    },
+    {
+      "stage": "animation",
+      "units": 0.0,
+      "unit": "second",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "tts",
+      "units": 0.063,
+      "unit": "1000_characters",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "thumbnail_image",
+      "units": 1,
+      "unit": "complete_image_request",
+      "estimated_usd": 0.1,
+      "price_status": "user_confirmed_full_request_allowance",
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "provider": "openai",
+      "checked_at": "2026-10-15T19:05:46.479550+00:00",
+      "quality": "high",
+      "billing_confirmed_usd": null
+    },
+    {
+      "stage": "alignment",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "thumbnail",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    },
+    {
+      "stage": "render",
+      "units": 1,
+      "unit": "local_operation",
+      "estimated_usd": 0.0,
+      "price_status": "local_no_api_charge",
+      "model": null,
+      "source": null
+    }
+  ],
+  "subtotal": 0.3,
+  "reserve": 0.045,
+  "total": 0.345,
+  "budget": 2,
+  "within_budget": true,
+  "historical_within_budget": true,
+  "prices_verified": true,
+  "requires_keys": [],
+  "unknown_components": [],
+  "warnings": [
+    "Длина определяется вашим озвученным текстом; целевая длительность без адаптации не гарантируется."
+  ],
+  "scene_count": 2,
+  "animated_scene_count": 0,
+  "image_count": 2,
+  "generated_animation_seconds": 0.0,
+  "estimated_duration_seconds": 3.997,
+  "target_duration_seconds": 10.0,
+  "output_width": 854,
+  "output_height": 480,
+  "image_width": 256,
+  "image_height": 256,
+  "native_animation_resolution": "480p",
+  "billing_confirmed_usd": null,
+  "local_api_cost_usd": 0,
+  "currency": "USD",
+  "text_provider": "local_rules",
+  "text_credential_profile": null,
+  "text_requires_key": null,
+  "image_requires_key": "openai",
+  "reserved_usd": null,
+  "confirmed_spent_usd": null,
+  "note": "Zero paid API calls only when all selected stages are local/free. Otherwise see durable provider journals; estimate is not a bill."
+}

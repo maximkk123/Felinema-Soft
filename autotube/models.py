@@ -6,9 +6,48 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from studio.models import Subtitles, HookConfig
 from studio.branding import BrandingConfig
 from studio.thumbnail import ThumbnailConfig
+from studio.camera import CameraTransform
+from studio.openai_images import OpenAIImageConfig
+from .gemini import GeminiTextConfig
+from .openai_text import OpenAITextConfig
 
 RESOLUTIONS = {"480p": (854, 480), "720p": (1280, 720), "1080p": (1920, 1080),
                "1440p": (2560, 1440), "2160p": (3840, 2160)}
+
+
+class VisualReference(BaseModel):
+    model_config = ConfigDict(extra="forbid", validate_assignment=True, allow_inf_nan=False)
+    asset_id: str = Field(min_length=1, max_length=200)
+    role: Literal["style", "character", "location", "object", "composition"] = "style"
+    label: str = Field(default="", max_length=200)
+    version: int = Field(default=1, ge=1)
+    sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+    block_ids: list[str] = Field(default_factory=list, max_length=200)
+
+
+class StoryBlock(BaseModel):
+    """An authored semantic block; transport chunks never create new blocks."""
+    model_config = ConfigDict(extra="forbid", validate_assignment=True, allow_inf_nan=False)
+    block_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$")
+    text: str = Field(min_length=1, max_length=60000)
+    heading: str = Field(default="", max_length=500)
+    visual_prompt: str = Field(default="", max_length=10000)
+    motion_prompt: str = Field(default="", max_length=10000)
+    target_duration_seconds: float | None = Field(default=None, ge=.1, le=7200)
+    image_revision: int = Field(default=0, ge=0, le=1000000, strict=True)
+    motion_revision: int = Field(default=0, ge=0, le=1000000, strict=True)
+    voice_revision: int = Field(default=0, ge=0, le=1000000, strict=True)
+    voice_revision_scope: str | None = Field(default=None, pattern=r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+    image_asset_id: str | None = Field(default=None, min_length=1, max_length=200)
+    clip_asset_id: str | None = Field(default=None, min_length=1, max_length=200)
+    image_seed: int | None = Field(default=None, ge=0, le=2147483647, strict=True)
+    motion_seed: int | None = Field(default=None, ge=0, le=2147483647, strict=True)
+
+    @model_validator(mode="after")
+    def explicit_voice_version(self):
+        if self.voice_revision and not self.voice_revision_scope:
+            raise ValueError("Новая озвучка требует сохранённого UUID версии; создайте её явной командой, чтобы повтор не оплатил другой запрос.")
+        return self
 
 
 class StoryConfig(BaseModel):
@@ -16,19 +55,30 @@ class StoryConfig(BaseModel):
     mode: Literal["story", "faceless"] = "story"
     title: str = Field(default="Новая история", max_length=160)
     input_mode: Literal["script", "idea"] = "script"
+    script_source: Literal["user", "generated"] = "user"
+    generation_policy: Literal["allow", "cache_only"] = "allow"
     script_text: str = Field(default="", max_length=60000)
     idea: str = Field(default="", max_length=8000)
     adapt_script: bool = Field(default=False, strict=True)
     target_duration_seconds: float = Field(default=1800, ge=1, le=7200)
-    duration_mode: Literal["natural", "exact"] = "natural"
+    duration_mode: Literal["natural", "exact", "range"] = "natural"
+    duration_min_seconds: float = Field(default=1, ge=1, le=7200)
+    duration_max_seconds: float = Field(default=7200, ge=1, le=7200)
+    duration_tolerance_seconds: float = Field(default=0, ge=0, le=600)
+    min_speech_tempo: float = Field(default=.8, ge=.8, le=1)
+    max_speech_tempo: float = Field(default=1.2, ge=1, le=1.2)
+    story_blocks: list[StoryBlock] = Field(default_factory=list, max_length=200)
     generation_count: int = Field(default=24, ge=1, le=200, strict=True)
     animation_mode: Literal["loop", "continuous"] = "loop"
     animation_provider: Literal["demo", "fal", "local", "camera"] = "demo"
+    camera: CameraTransform = Field(default_factory=CameraTransform)
+    scene_camera: dict[str, CameraTransform] = Field(default_factory=dict)
     animated_scene_count: int | None = Field(default=None, ge=0, le=200)
     animation_model: str = "fal-ai/longcat-video/distilled/image-to-video/480p"
-    animation_resolution: Literal["160p", "480p", "720p", "1080p"] = "480p"
+    animation_resolution: Literal["160p", "480p", "720p", "1080p", "2160p"] = "480p"
     clip_seconds: float = Field(default=5, ge=3, le=10, strict=True)
-    image_provider: Literal["demo", "fal", "assets"] = "demo"
+    image_provider: Literal["demo", "fal", "assets", "openai"] = "demo"
+    openai_image: OpenAIImageConfig = Field(default_factory=OpenAIImageConfig)
     image_model: str = "fal-ai/flux/schnell"
     image_size_mode: Literal["auto", "preset", "custom"] = "auto"
     image_width: int = Field(default=1280, ge=256, le=4096, strict=True)
@@ -44,7 +94,9 @@ class StoryConfig(BaseModel):
     speech_chars_per_second: float = Field(default=13, ge=5, le=30)
     tts_provider: Literal["local", "fal", "elevenlabs", "openai"] = "local"
     tts_model: str = "fal-ai/inworld-tts"
-    text_provider: Literal["auto", "fal", "local_rules", "local_model"] = "auto"
+    text_provider: Literal["auto", "fal", "local_rules", "local_model", "gemini", "openai"] = "auto"
+    gemini: GeminiTextConfig = Field(default_factory=GeminiTextConfig)
+    openai_text: OpenAITextConfig = Field(default_factory=OpenAITextConfig)
     local_text_endpoint: str = "http://127.0.0.1:11434/v1"
     local_text_model: str = ""
     text_model: str = "openai/gpt-4.1-mini"
@@ -53,6 +105,8 @@ class StoryConfig(BaseModel):
     character_mode: Literal["auto", "new_per_story", "recurring", "none"] = "auto"
     recurring_characters: list[dict] = Field(default_factory=list, max_length=30)
     style_profile: dict = Field(default_factory=dict)
+    visual_references: list[VisualReference] = Field(default_factory=list, max_length=20)
+    character_lock: bool = False
     channel_id: str = ""
     episode_id: str = ""
     subtitle_style: Subtitles | None = None
@@ -60,7 +114,8 @@ class StoryConfig(BaseModel):
     branding: BrandingConfig = Field(default_factory=BrandingConfig)
     thumbnail_style: ThumbnailConfig = Field(default_factory=ThumbnailConfig)
     seed: int = Field(default=42, ge=0, le=2147483647, strict=True)
-    max_video_budget_usd: float = Field(default=2, ge=0, le=2)
+    max_video_budget_usd: float = Field(default=2, ge=0, le=10000)
+    budget_override_approved: bool = Field(default=False, strict=True)
     llm_reserve_usd: float = Field(default=.20, ge=0, le=100)
     safety_margin: float = Field(default=.15, ge=0, le=1)
     paid_generation_approved: bool = Field(default=False, strict=True)
@@ -109,6 +164,18 @@ class StoryConfig(BaseModel):
 
     @model_validator(mode="after")
     def coherent(self):
+        if self.duration_min_seconds > self.duration_max_seconds:
+            raise ValueError("Минимальная длительность Story превышает максимальную.")
+        if self.story_blocks:
+            if self.input_mode != "script" or self.adapt_script:
+                raise ValueError("Ручные сюжетные блоки требуют готового сценария без автоматической переписи.")
+            if len(self.story_blocks) != self.generation_count:
+                raise ValueError("Число сюжетных блоков должно совпадать с выбранным числом сцен.")
+            if len({block.block_id for block in self.story_blocks}) != len(self.story_blocks):
+                raise ValueError("Идентификаторы сюжетных блоков должны быть уникальны.")
+            normalize = lambda text: " ".join(text.split())
+            if normalize(" ".join(block.text for block in self.story_blocks)) != normalize(self.script_text):
+                raise ValueError("Сюжетные блоки должны сохранять весь сценарий в исходном порядке.")
         prefix = "fal-ai/longcat-video/distilled/image-to-video/"
         if self.animation_model.startswith(prefix) and self.animation_resolution in {"480p", "720p"}:
             object.__setattr__(self, "animation_model", prefix + self.animation_resolution)
@@ -120,8 +187,8 @@ class StoryConfig(BaseModel):
             raise ValueError("Локальный голос должен соответствовать языку сценария.")
         if self.tts_provider != "local":
             validate_voice(self.tts_provider, self.tts_model, self.language, self.voice, require_installed=False)
-        if self.max_video_budget_usd > 2:
-            raise ValueError("Полный бюджет Story ограничен $2, включая голос, хук и обложку.")
+        if self.max_video_budget_usd > 2 and not self.budget_override_approved:
+            raise ValueError("Бюджет Story выше $2 требует явного подтверждения нового лимита; разрешение платных запросов задаётся отдельно.")
         return self
 
     def resolved_text_provider(self) -> str:

@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="6.462717">
+<testsuite name="subtitle-import-v7.spec.ts" timestamp="2026-10-15T19:46:23.910Z" hostname="" tests="1" failures="0" skipped="0" time="5.737" errors="0">
+<testcase name="measured word timestamps validate, preview, undo and reach an actual General export" classname="subtitle-import-v7.spec.ts" time="5.737">
+</testcase>
+</testsuite>
+</testsuites>

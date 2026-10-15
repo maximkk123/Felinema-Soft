@@ -1,0 +1,32 @@
+{
+  "cues": [
+    {
+      "start": 0.18,
+      "end": 2.281360544217687,
+      "text": "Маяк покажет путь домой.",
+      "words": [
+        {
+          "start": 0.18,
+          "end": 0.6006349206349206,
+          "text": "Маяк"
+        },
+        {
+          "start": 0.7806349206349207,
+          "end": 1.2844444444444445,
+          "text": "покажет"
+        },
+        {
+          "start": 1.4644444444444444,
+          "end": 1.7208616780045352,
+          "text": "путь"
+        },
+        {
+          "start": 1.900861678004535,
+          "end": 2.281360544217687,
+          "text": "домой."
+        }
+      ]
+    }
+  ],
+  "provenance": "Each word is a separately generated real eSpeak source clip. Exact assembled clip sample bounds, not natural continuous-speech forced alignment."
+}

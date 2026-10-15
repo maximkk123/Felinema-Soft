@@ -7715,21 +7715,39 @@
       3590
     ],
     "requirement": "Nano Banana сохрани как требование предыдущего задания: реальный проверенный вариант для изображений, если он помещается в общую смету выбранного выпуска.",
-    "status": "implemented_unverified",
+    "status": "partial",
     "implementation_paths": [
       "studio/providers.py",
       "studio/provider_api.py",
-      "frontend/src/ProviderCatalog.tsx"
+      "frontend/src/ProviderCatalog.tsx",
+      "studio/cloud.py",
+      "studio/fal_upload.py",
+      "studio/visual_references.py",
+      "studio/story_variants.py",
+      "frontend/src/StoryImageVariants.tsx"
     ],
-    "validation": "Validate exact models/official tariff sources and configured prerequisites, then authorized live requests for each selected provider; compare estimates with accounted usage.",
+    "validation": "Run real decoded-image transport contracts and local UI/render flow; compare actual output from a separately authorized live Nano Banana request against prompt/references and invoice.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "offline_transport_and_media",
+        "path": "docs/verification/openai-references-v7.json",
+        "description": "45 focused tests passed including exact Nano edit endpoint, real reference PUT bytes, n=1 queue requests, real PNG downloads and full atomic batch reserve; no live provider call."
+      },
+      {
+        "type": "local_media_browser_and_transport",
+        "path": "docs/verification/story-image-variants-v7.json",
+        "description": "20 variant tests; final42-test transport/media/cache/cancellation regression with JUnit XML; real local UI variant selection/render and cancellation/recovery controls; no live paid provider used."
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Validate exact models/official tariff sources and configured prerequisites, then authorized live requests for each selected provider; compare estimates with accounted usage.",
-    "blockers": []
+    "missing_work": "Live Nano Banana access, artistic quality, reference/character consistency and billed cost remain unverified. Queued external results that are not downloaded and unknown provider outcomes still require external reconciliation; local batch recovery makes no provider request.",
+    "blockers": [
+      "No configured/authorized live fal image key and spending for external acceptance."
+    ],
+    "current_state": "Nano Banana generation/edit adapters, actual byte upload, role-scoped conditioning and manual batches1..4 exist. Selected edit endpoint pricing is used; the whole variant batch is reserved atomically before upload. Each adapter request contains one image."
   },
   {
     "id": "B-S08-L3585-3",
@@ -19786,7 +19804,11 @@
       "frontend/src/ChannelWorkspace.tsx",
       "autotube/service.py",
       "autotube/courses.py",
-      "autotube/niche_research.py"
+      "autotube/niche_research.py",
+      "studio/visual_references.py",
+      "studio/openai_images.py",
+      "studio/story_variants.py",
+      "frontend/src/VisualReferences.tsx"
     ],
     "validation": "Browser/backend two-channel workflow with unsaved edits, manual/autotube mode changes, preview and scheduler eligibility; preserve remote schedule status.",
     "evidence": [
@@ -19798,6 +19820,11 @@
         "type": "current_contract_tests",
         "description": "77 passed: tests/test_visual_references_v7.py tests/test_autopilot_v7.py tests/test_channel_profiles.py tests/test_autotube.py. SQLite, role-response fixtures and decoded local PNGs; no paid provider or publication.",
         "path": "docs/verification/autopilot-v7.json"
+      },
+      {
+        "type": "offline_transport_and_media",
+        "path": "docs/verification/openai-references-v7.json",
+        "description": "Style/character/location/object/composition roles and per-block scopes send actual image bytes through supported adapters; distinct role instructions and actual hashes are checked. This does not establish holistic automatic analysis or live artistic reference matching."
       }
     ],
     "missing_work": "Validate this complete user scenario with real input/provider output. Local palette analysis is not semantic video understanding; authorized YouTube OAuth/generation/publication remain external. Market discovery route is bounded/read-only; scheduler research and derived scoring remain incomplete.",
@@ -19858,7 +19885,11 @@
       "frontend/src/ChannelWorkspace.tsx",
       "autotube/service.py",
       "autotube/courses.py",
-      "autotube/niche_research.py"
+      "autotube/niche_research.py",
+      "studio/visual_references.py",
+      "studio/openai_images.py",
+      "studio/story_variants.py",
+      "frontend/src/VisualReferences.tsx"
     ],
     "validation": "Browser/backend two-channel workflow with unsaved edits, manual/autotube mode changes, preview and scheduler eligibility; preserve remote schedule status.",
     "evidence": [
@@ -19870,6 +19901,11 @@
         "type": "current_contract_tests",
         "description": "77 passed: tests/test_visual_references_v7.py tests/test_autopilot_v7.py tests/test_channel_profiles.py tests/test_autotube.py. SQLite, role-response fixtures and decoded local PNGs; no paid provider or publication.",
         "path": "docs/verification/autopilot-v7.json"
+      },
+      {
+        "type": "offline_transport_and_media",
+        "path": "docs/verification/openai-references-v7.json",
+        "description": "Style/character/location/object/composition roles and per-block scopes send actual image bytes through supported adapters; distinct role instructions and actual hashes are checked. This does not establish holistic automatic analysis or live artistic reference matching."
       }
     ],
     "missing_work": "Validate this complete user scenario with real input/provider output. Local palette analysis is not semantic video understanding; authorized YouTube OAuth/generation/publication remain external. Market discovery route is bounded/read-only; scheduler research and derived scoring remain incomplete.",

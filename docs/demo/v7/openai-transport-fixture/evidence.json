@@ -1,0 +1,36 @@
+{
+  "evidence_tier": "offline HTTP contract fixtures plus real local TTS/FFmpeg render",
+  "paid_provider_invoked": false,
+  "images": "Locally drawn transport fixtures, not AI generation",
+  "animation": "Camera movement on static fixtures; not neural object animation",
+  "requirements_checked": [
+    "Actual OpenAI edit multipart body carries reference image bytes",
+    "Adapter decodes image into Story output",
+    "Two full spoken blocks remain ordered",
+    "Separate generated-thumbnail route uses same adapter",
+    "Image stage accounting retains three fixture reservations, not actual billing"
+  ],
+  "command": ".venv/bin/python -m pytest tests/test_openai_image_story_v7.py tests/test_openai_images_v7.py -q",
+  "result": "14 OpenAI tests passed within 98/99 integrated checks; unrelated temporary schema gap then repaired and affected payload test passed.",
+  "limitations": [
+    "No live OpenAI image generation or provider billing verified",
+    "This short fixture is not proof of long-form AI image quality or neural object motion"
+  ],
+  "portable_paths": "Artifact paths in exported JSON are relative to this directory; original hashes unchanged.",
+  "run_directory": "/tmp/pytest-of-agent/pytest-73/test_real_story_uses_gpt_image0",
+  "artifacts": {
+    "story_budget.json": "2c746be907a204e8c027215d3338cc4f4fac9a185e197faf1bffca0fb7067bcf",
+    "blocks.json": "90176f9b4e4fac8fd961c958d1dfa30c4dad737aa08ed8bff675798518c2bd4b",
+    "output.mp4": "b68a7057a3f4ab1a88909dd8f1afaf4489f5923634132d9183ac857d746cdccb",
+    "thumbnail.jpg": "9c57c6a9747a2afd6a9724d087241506d6d445ea436b4e379873ff1b7fd02832",
+    "captions.srt": "08e92a2adb54b23a75249b682444d655b1a170167465137c30fa558e74d8d910",
+    "verification.json": "b519e0e5e60d5a8d66133b80e73e3d30140b45bae5324150912f17df09300fcd",
+    "assets/d9913242a554-image.png": "d9913242a554f82ea6b2195cb2e6a7a94b4f66b8f241e2bccadac33d06e650e0",
+    "assets/6dcb9faee9e5-image.png": "6dcb9faee9e590067f5deb52676343f69f4296074d573555bc8d4f0664c737d0",
+    "assets/reference-style.png": "2861f45702036cc9fca07349cdd829456364c46042effd16da653981861cae7f",
+    "assets/db4afcefa24c-voice.wav": "db4afcefa24cfd7a694522692fd22e2bd5b1b23e939714b5b3f53ad43ac48d37",
+    "assets/17cce0f47874-scene-001.mp4": "17cce0f478748bff6c8a3b2c328c6d9bedcfb33e4803858a9ea897ea0ab62da3",
+    "assets/32d3b199bbd4-voice.wav": "32d3b199bbd4f9286f5dad2e52da1523a6a9edba4a7c24aa274d89e825bf36e5",
+    "assets/1bd5316dae80-scene-002.mp4": "1bd5316dae80575f96f198ed05d572bba629ddaec5d47c7b536214d67c2080f3"
+  }
+}

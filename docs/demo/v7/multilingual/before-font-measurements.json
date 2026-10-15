@@ -1,0 +1,167 @@
+{
+  "kind": "baseline_before_any_arabic_size_normalization",
+  "cases": [
+    {
+      "locale": "ru",
+      "caption_pixel_probes": [
+        {
+          "frame": 1,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            360,
+            659,
+            919,
+            682
+          ],
+          "measurement": "bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee"
+        },
+        {
+          "frame": 2,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            252,
+            660,
+            1028,
+            682
+          ],
+          "measurement": "bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee"
+        }
+      ],
+      "libass_fontselect": [
+        "[Parsed_ass_0 @ 0x7fe478002480] fontselect: (DejaVu Sans, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold"
+      ]
+    },
+    {
+      "locale": "en-US",
+      "caption_pixel_probes": [
+        {
+          "frame": 1,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            315,
+            659,
+            963,
+            682
+          ],
+          "measurement": "bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee"
+        },
+        {
+          "frame": 2,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            194,
+            659,
+            1084,
+            682
+          ],
+          "measurement": "bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee"
+        }
+      ],
+      "libass_fontselect": [
+        "[Parsed_ass_0 @ 0x7f0ffc002480] fontselect: (DejaVu Sans, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold"
+      ]
+    },
+    {
+      "locale": "ar",
+      "caption_pixel_probes": [
+        {
+          "frame": 1,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            521,
+            663,
+            758,
+            676
+          ],
+          "measurement": "bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee"
+        },
+        {
+          "frame": 2,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            479,
+            661,
+            801,
+            677
+          ],
+          "measurement": "bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee"
+        }
+      ],
+      "libass_fontselect": [
+        "[Parsed_ass_0 @ 0x7f2370002480] fontselect: (DejaVu Sans, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold",
+        "[Parsed_ass_0 @ 0x7f2370002480] fontselect: (Noto Sans Arabic, 700, 0) -> /usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf, 0, NotoSansArabic-Bold"
+      ]
+    },
+    {
+      "locale": "zh-CN",
+      "caption_pixel_probes": [
+        {
+          "frame": 1,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            486,
+            661,
+            782,
+            679
+          ],
+          "measurement": "bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee"
+        },
+        {
+          "frame": 2,
+          "roi": [
+            0,
+            640,
+            1280,
+            710
+          ],
+          "bright_text_bbox": [
+            448,
+            661,
+            821,
+            679
+          ],
+          "measurement": "bright-pixel bbox in bottom caption band; JPEG threshold, not a font-size equivalence guarantee"
+        }
+      ],
+      "libass_fontselect": [
+        "[Parsed_ass_0 @ 0x7f8bb0002480] fontselect: (DejaVu Sans, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold",
+        "[Parsed_ass_0 @ 0x7f8bb0002480] fontselect: (Noto Sans CJK SC, 700, 0) -> /usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc, 2, NotoSansCJKsc-Bold"
+      ]
+    }
+  ]
+}

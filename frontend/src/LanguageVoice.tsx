@@ -1,7 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, post } from "./api";
 import type { Config } from "./api";
 import { Field, Select } from "./StudioTools";
+
+const PREFERENCES_KEY = "felinema.video-language-preferences.v1";
+const PREFERENCES_EVENT = "felinema:video-language-preferences";
+type LanguagePreferences = { favorites: string[]; recent: string[] };
+
+function languagePreferences(): LanguagePreferences {
+  try {
+    const value = JSON.parse(localStorage.getItem(PREFERENCES_KEY) || "{}");
+    const codes = (items: unknown, limit: number): string[] =>
+      Array.isArray(items)
+        ? [...new Set(items.filter((item): item is string =>
+            typeof item === "string" && /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$/.test(item),
+          ))].slice(0, limit)
+        : [];
+    return { favorites: codes(value.favorites, 100), recent: codes(value.recent, 12) };
+  } catch {
+    return { favorites: [], recent: [] };
+  }
+}
 
 export function LanguageVoice({
   config: c,
@@ -17,6 +36,40 @@ export function LanguageVoice({
   const [sampleText, setSampleText] = useState("");
   const [sample, setSample] = useState<Config | null>(null);
   const [sampling, setSampling] = useState(false);
+  const [preferences, setPreferences] = useState(languagePreferences);
+  const selectionRequest = useRef(0);
+  const selectionController = useRef<AbortController | null>(null);
+  const sampleRequest = useRef(0);
+  const identity = `${c.language || "ru"}|${c.tts_provider || "local"}|${c.voice || ""}`;
+  const currentIdentity = useRef(identity);
+  currentIdentity.current = identity;
+  const persistPreferences = (change: (value: LanguagePreferences) => LanguagePreferences) => {
+    const value = change(languagePreferences());
+    setPreferences(value);
+    try {
+      localStorage.setItem(PREFERENCES_KEY, JSON.stringify(value));
+      window.dispatchEvent(new Event(PREFERENCES_EVENT));
+    } catch {
+      setError("Предпочтения языков доступны до закрытия окна: сохранение настроек браузером недоступно.");
+    }
+  };
+  useEffect(() => {
+    const update = () => setPreferences(languagePreferences());
+    window.addEventListener(PREFERENCES_EVENT, update);
+    window.addEventListener("storage", update);
+    return () => {
+      window.removeEventListener(PREFERENCES_EVENT, update);
+      window.removeEventListener("storage", update);
+      selectionRequest.current++;
+      sampleRequest.current++;
+      selectionController.current?.abort();
+    };
+  }, []);
+  useEffect(() => {
+    sampleRequest.current++;
+    setSample(null);
+    setSampling(false);
+  }, [identity]);
   useEffect(() => {
     let alive = true;
     api<Config[]>("/languages")
@@ -49,10 +102,17 @@ export function LanguageVoice({
   );
   const selected = languages.find((l) => (l.id || l.code) === c.language);
   const selectLanguage = async (language: string) => {
+    const request = ++selectionRequest.current;
+    const originalIdentity = currentIdentity.current;
+    selectionController.current?.abort();
+    const controller = new AbortController();
+    selectionController.current = controller;
     try {
       const available = await api<Config[]>(
         `/voices?provider=${encodeURIComponent(c.tts_provider || "local")}&language=${encodeURIComponent(language)}`,
+        { signal: controller.signal },
       );
+      if (request !== selectionRequest.current || originalIdentity !== currentIdentity.current) return;
       const voice =
         available[0]?.id ||
         (c.tts_provider === "local"
@@ -63,10 +123,20 @@ export function LanguageVoice({
               ? c.voice
               : "");
       onChange({ language, voice, paid_generation_approved: false });
+      persistPreferences((value) => ({
+        ...value,
+        recent: [language, ...value.recent.filter((code) => code !== language)].slice(0, 12),
+      }));
+      setError("");
     } catch (e) {
-      setError((e as Error).message);
+      if ((e as Error).name !== "AbortError" && request === selectionRequest.current)
+        setError((e as Error).message);
     }
   };
+  const languageName = (code: string) => languages.find((l) => (l.id || l.code) === code)?.name || code;
+  const currentLanguage = c.language || "ru";
+  const visibleLanguages = rows.some((l) => (l.id || l.code) === currentLanguage)
+    ? rows : selected ? [selected, ...rows] : rows;
   const voiceOptions = voices.map(
     (v) =>
       [
@@ -89,8 +159,8 @@ export function LanguageVoice({
         label="Язык видео"
         value={c.language || "ru"}
         options={
-          rows.length
-            ? rows.map((l) => [
+          visibleLanguages.length
+            ? visibleLanguages.map((l) => [
                 l.id || l.code,
                 `${l.name} · ${l.native_name} (${l.id || l.code})`,
               ])
@@ -98,6 +168,40 @@ export function LanguageVoice({
         }
         onChange={selectLanguage}
       />
+      <div className="inline-actions">
+        <button
+          className="button subtle"
+          aria-pressed={preferences.favorites.includes(currentLanguage)}
+          onClick={() => persistPreferences((value) => ({
+            ...value,
+            favorites: value.favorites.includes(currentLanguage)
+              ? value.favorites.filter((code) => code !== currentLanguage)
+              : [...value.favorites, currentLanguage].slice(-100),
+          }))}
+        >
+          {preferences.favorites.includes(currentLanguage) ? "Убрать язык из избранного" : "Добавить язык в избранное"}
+        </button>
+      </div>
+      {preferences.favorites.length > 0 && (
+        <div role="group" aria-label="Избранные языки" className="inline-actions">
+          <span className="microcopy">Избранные:</span>
+          {preferences.favorites.map((code) => (
+            <button key={code} className="text-button" aria-pressed={code === currentLanguage} onClick={() => void selectLanguage(code)}>
+              {languageName(code)} ({code})
+            </button>
+          ))}
+        </div>
+      )}
+      {preferences.recent.length > 0 && (
+        <div role="group" aria-label="Недавние языки" className="inline-actions">
+          <span className="microcopy">Недавние:</span>
+          {preferences.recent.map((code) => (
+            <button key={code} className="text-button" aria-pressed={code === currentLanguage} onClick={() => void selectLanguage(code)}>
+              {languageName(code)} ({code})
+            </button>
+          ))}
+        </div>
+      )}
       <Select
         label="Озвучка"
         value={c.tts_provider || "local"}
@@ -108,9 +212,23 @@ export function LanguageVoice({
           ["openai", "OpenAI TTS"],
         ]}
         onChange={async (v) => {
-          const available = await api<Config[]>(
-            `/voices?provider=${v}&language=${encodeURIComponent(c.language || "ru")}`,
-          ).catch(() => []);
+          const request = ++selectionRequest.current;
+          const originalIdentity = currentIdentity.current;
+          selectionController.current?.abort();
+          const controller = new AbortController();
+          selectionController.current = controller;
+          let available: Config[];
+          try {
+            available = await api<Config[]>(
+              `/voices?provider=${v}&language=${encodeURIComponent(c.language || "ru")}`,
+              { signal: controller.signal },
+            );
+          } catch (e) {
+            if ((e as Error).name === "AbortError") return;
+            if (request === selectionRequest.current) setError((e as Error).message);
+            return;
+          }
+          if (request !== selectionRequest.current || originalIdentity !== currentIdentity.current) return;
           onChange({
             tts_provider: v,
             tts_model:
@@ -177,21 +295,23 @@ export function LanguageVoice({
             className="button subtle"
             disabled={sampling || !sampleText.trim()}
             onClick={async () => {
+              const request = ++sampleRequest.current;
+              const originalIdentity = currentIdentity.current;
               setSampling(true);
               try {
-                setSample(
-                  await post("/voices/preview", {
+                const result = await post<Config>("/voices/preview", {
                     provider: "local",
                     language: c.language,
                     voice: c.voice,
                     text: sampleText,
-                  }),
-                );
+                  });
+                if (request !== sampleRequest.current || originalIdentity !== currentIdentity.current) return;
+                setSample(result);
                 setError("");
               } catch (e) {
-                setError((e as Error).message);
+                if (request === sampleRequest.current) setError((e as Error).message);
               } finally {
-                setSampling(false);
+                if (request === sampleRequest.current) setSampling(false);
               }
             }}
           >

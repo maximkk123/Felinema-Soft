@@ -26,6 +26,17 @@ from .story_budget import estimate_story
 ENGINE_VERSION = "story-0.8.0-1"
 
 
+def _narration_export_filter(duration: float) -> str:
+    """Keep loudnorm's resampled tail on the delivery sample clock.
+
+    Its internal 192 kHz clock can otherwise leave a tail timestamp gap even
+    when the AAC/container duration appears correct. Pad after resetting the
+    actual 48 kHz sample clock; never trim source speech to repair that gap.
+    """
+    return ("loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,asetpts=N/SR/TB,"
+            f"apad=whole_len={math.ceil(duration*48000)}")
+
+
 def demo_config() -> StoryConfig:
     return StoryConfig(title="Кот и свет маяка", script_text=(
         "Вечером кот Феликс вышел из уютного дома. "
@@ -53,34 +64,121 @@ def _read_json(path: Path):
 
 
 def split_script(text: str, count: int) -> list[str]:
-    """Prefer sentence boundaries while preserving the exact word sequence."""
-    words = text.split()
-    if len(words) < count and re.search(r'[\u3400-\u9fff\u3040-\u30ff]', text):
-        # Script systems without whitespace retain their exact characters.
-        units = list(text.strip())
-        if len(units) < count: raise ValueError("Число сцен превышает число символов сценария.")
-        return [''.join(units[round(i*len(units)/count):round((i+1)*len(units)/count)]) for i in range(count)]
-    if not words:
+    """Keep author paragraphs/events before balancing, preserving every character.
+
+    Paragraphs are author-supplied semantic boundaries. Sentence punctuation is
+    the deterministic fallback, not a claim that local rules understand plot.
+    Explicit story_blocks allow exact manual or model-directed boundaries.
+    """
+    tokens = list(re.finditer(r"\S+", text))
+    if len(tokens) < count and re.search(r"[\u3400-\u9fff\u3040-\u30ff]", text):
+        tokens = list(re.finditer(r"\S", text))
+    if not tokens:
         raise ValueError("Введите непустой сценарий.")
-    if count > len(words):
-        raise ValueError(f"Нельзя создать {count} сцен из {len(words)} слов: уменьшите число сцен.")
-    result = []
-    offset = 0
-    for index in range(count - 1):
-        remaining = count - index
-        ideal = offset + (len(words) - offset) / remaining
-        minimum, maximum = offset + 1, len(words) - remaining + 1
-        window = max(2, (len(words) - offset) / remaining * .35)
-        candidates = [p for p in range(max(minimum, math.floor(ideal-window)), min(maximum, math.ceil(ideal+window))+1)
-                      if re.search(r'[.!?…][»”\"\)]?$', words[p-1])]
-        if not candidates:
-            candidates = [p for p in range(max(minimum, math.floor(ideal-window)), min(maximum, math.ceil(ideal+window))+1)
-                          if re.search(r'[,;:][»”\"\)]?$', words[p-1])]
-        boundary = min(candidates, key=lambda p: abs(p-ideal)) if candidates else max(minimum, min(maximum, round(ideal)))
-        result.append(" ".join(words[offset:boundary]))
-        offset = boundary
-    result.append(" ".join(words[offset:]))
-    assert " ".join(result).split() == words
+    if count > len(tokens):
+        raise ValueError(f"Нельзя создать {count} сцен из {len(tokens)} слов: уменьшите число сцен.")
+    # Keep separators with the preceding scene: concatenation reproduces input.
+    boundaries = [0] + [token.start() for token in tokens[1:]] + [len(text)]
+    paragraph = {i for i in range(1, len(tokens)) if "\n" in text[tokens[i-1].end():tokens[i].start()]}
+    sentence = {i for i in range(1, len(tokens)) if re.search(r'[.!?…。！？][»”"\)]?$', tokens[i-1].group())}
+    clause = {i for i in range(1, len(tokens)) if re.search(r'[,;:，；：][»”"\)]?$', tokens[i-1].group())}
+    cuts = [0, *sorted(paragraph), len(tokens)]
+    if len(cuts)-1 > count:
+        cuts = [0, len(tokens)]
+    while len(cuts)-1 < count:
+        candidates = [(right-left, left, right) for left, right in zip(cuts, cuts[1:]) if right-left > 1]
+        _, left, right = max(candidates)
+        middle = (left+right)/2
+        options = next((values for group in (paragraph, sentence, clause) if (values := [i for i in group if left < i < right])), None)
+        cut = min(options, key=lambda i: abs(i-middle)) if options else round(middle)
+        cuts.append(cut); cuts.sort()
+    result = [text[boundaries[left]:boundaries[right]] for left, right in zip(cuts, cuts[1:])]
+    assert "".join(result) == text and len(result) == count
+    return result
+
+
+def _semantic_storyboard_blocks(batch: list[dict], storyboard: list[dict]) -> None:
+    """Use model-selected exact quote anchors; never let the model rewrite text.
+
+    Each quote must identify exactly one successive end boundary. Ambiguous,
+    missing, reordered or invented anchors fail before images/TTS are bought.
+    """
+    text = "".join(scene["narration"] for scene in batch)
+    tokens = list(re.finditer(r"\S+", text))
+    if not tokens:
+        raise ValueError("Пустой смысловой блок раскадровки.")
+    normalized = " ".join(token.group() for token in tokens)
+    ends = {}; offset = 0
+    cjk = bool(re.search(r"[\u3400-\u9fff\u3040-\u30ff]",text))
+    for index, token in enumerate(tokens):
+        if cjk:
+            for char_index in range(len(token.group())):
+                ends[offset+char_index+1] = token.start()+char_index+1
+        offset += len(token.group())
+        ends[offset] = tokens[index+1].start() if index+1<len(tokens) else len(text)
+        offset += 1
+    cuts = []; previous = 0
+    for index, directed in enumerate(storyboard):
+        quote = directed.get("end_quote")
+        if not isinstance(quote, str) or not quote.strip() or len(quote)>1000:
+            raise ValueError("Смысловая раскадровка не содержит точную цитату конца каждого блока (end_quote).")
+        quote = " ".join(quote.split())
+        candidates = [match.end() for match in re.finditer(re.escape(quote), normalized)
+                      if match.end() in ends and match.end()>previous and (cjk or match.start()==0 or normalized[match.start()-1].isspace())]
+        if len(candidates)!=1:
+            raise ValueError("Цитата границы блока отсутствует или неоднозначна в исходном сценарии; текст не переписан.")
+        boundary=candidates[0]
+        if index==len(storyboard)-1 and boundary!=len(normalized):
+            raise ValueError("Смысловая раскадровка потеряла конец монолога.")
+        if index<len(storyboard)-1 and boundary==len(normalized):
+            raise ValueError("Смысловая раскадровка оставила следующие блоки пустыми.")
+        cuts.append(ends[boundary]); previous=boundary
+    cursor=0; global_start=batch[0].get("source_start") or 0
+    for scene,end in zip(batch,cuts):
+        narration=text[cursor:end]
+        scene.update(narration=narration,text_version=_hash(narration),source_start=global_start+cursor,source_end=global_start+end,
+                     boundary_source="model_exact_quote")
+        cursor=end
+    assert cursor==len(text) and "".join(scene["narration"] for scene in batch)==text
+
+
+def _block_durations(config, scenes: list[dict], voices: list[dict]) -> list[float]:
+    """Resolve measured narration and independent fixed block/episode limits.
+
+    Fixed blocks never get silently shortened by an episode constraint. Only
+    automatic blocks share the remaining time, with bounded speech tempo.
+    """
+    measured = [float(voice["duration"]) for voice in voices]
+    requested = [scene.get("target_duration_seconds") for scene in scenes]
+    durations = [float(target) if target is not None else raw for target, raw in zip(requested, measured)]
+    current = sum(durations)
+    prefix = round(config.hook.duration*config.fps)/config.fps if config.hook.mode != "off" and config.hook.duration_mode == "extend" else 0
+    if config.duration_mode == "exact":
+        tolerance = config.duration_tolerance_seconds
+        target = min(max(current+prefix, config.target_duration_seconds-tolerance), config.target_duration_seconds+tolerance)-prefix
+    elif config.duration_mode == "range":
+        target = min(max(current+prefix, config.duration_min_seconds), config.duration_max_seconds)-prefix
+    else:
+        target = current
+    automatic = [i for i, value in enumerate(requested) if value is None]
+    fixed = sum(durations[i] for i, value in enumerate(requested) if value is not None)
+    if abs(target-current) > 1/48000:
+        if not automatic or target <= fixed:
+            raise ValueError("Ручная длительность блоков несовместима с длиной выпуска. Озвучка сохранена; текст и границы не изменены.")
+        available = target-fixed
+        denominator = sum(measured[i] for i in automatic)
+        for i in automatic:
+            durations[i] = available*measured[i]/denominator
+    for index, (raw, duration) in enumerate(zip(measured, durations)):
+        ratio = raw/duration
+        if not config.min_speech_tempo-1e-8 <= ratio <= config.max_speech_tempo+1e-8:
+            raise ValueError(f"Блок {scenes[index]['id']}: голос {raw:.3f} с не помещается в {duration:.3f} с при допустимых границах темпа {config.min_speech_tempo:g}–{config.max_speech_tempo:g}. Озвучка сохранена; слова не обрезаны.")
+    # Cumulative rounding gives one shared sample clock, without long-run drift.
+    cursor = 0; cumulative = 0.0; result = []
+    for duration in durations:
+        cumulative += duration
+        end = round(cumulative*48000)
+        result.append((end-cursor)/48000); cursor = end
     return result
 
 
@@ -109,8 +207,21 @@ def _voice_executable():
     return next((str(Path(p).resolve()) for p in candidates if p and Path(p).is_file()), None)
 
 
+def _default_heading(language, index):
+    label={"ru":"Сцена","en":"Scene","es":"Escena","de":"Szene","fr":"Scène","pt":"Cena","it":"Scena",
+           "zh":"场景","ja":"シーン","ko":"장면","ar":"مشهد","hi":"दृश्य","tr":"Sahne","uk":"Сцена"}.get(language.lower().split("-")[0],"")
+    return f"{label} {index+1}".strip()
+
+
 def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
     errors, warnings = [], []
+    cached_only = config.generation_policy == "cache_only"
+    authored=config.story_blocks
+    image_indices={index for index in range(config.generation_count) if not authored or not (authored[index].image_asset_id or authored[index].clip_asset_id)}
+    animation_indices={index for index in config.animation_indices() if not authored or not authored[index].clip_asset_id}
+    image_generation=bool(image_indices) or (config.thumbnail and config.thumbnail_style.source=="generate")
+    from studio.visual_references import visual_reference_preflight, max_visual_references_per_scene
+    errors.extend(visual_reference_preflight(config))
     estimate = estimate_story(config, data_dir=data_dir)
     warnings.extend(estimate["warnings"])
     if config.input_mode == "script" and not config.script_text.strip():
@@ -121,52 +232,79 @@ def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
         errors.append("Введите идею истории.")
     if config.resolved_text_provider() == "local_rules" and (config.input_mode == "idea" or config.adapt_script):
         errors.append("Локальные правила сохраняют готовый сценарий. Для генерации или адаптации текста выберите установленную локальную LLM либо разрешённый AI API.")
-    if config.image_provider == "assets" and len(config.image_asset_ids) != config.generation_count:
+    if config.image_provider == "assets" and any(index>=len(config.image_asset_ids) for index in image_indices):
         errors.append("Для каждой сцены выберите отдельное изображение из медиатеки.")
-    if config.tts_provider == "local" and not _voice_executable() and platform.system() not in {"Windows", "Darwin"}:
+    if not cached_only and config.tts_provider == "local" and not _voice_executable() and platform.system() not in {"Windows", "Darwin"}:
         errors.append("Не найден eSpeak NG для бесплатной озвучки. Установите системный пакет espeak-ng.")
-    if config.animation_provider == "local" and config.animation_indices():
+    if not cached_only and config.animation_provider == "local" and animation_indices:
         from .local_animation import local_status
         status = local_status(config.local_python, config.local_model_dir, device=config.local_device)
         errors.extend(status.get("errors", []))
-    if estimate["requires_keys"]:
+    if not cached_only and estimate["requires_keys"]:
         from studio.providers import get_key
         for provider in estimate["requires_keys"]:
+            # Direct image/text profiles validate their explicitly selected
+            # credential below. OpenAI TTS still uses the default credential.
+            if provider == "openai" and config.tts_provider != "openai" and (config.image_provider == "openai" or config.resolved_text_provider() == "openai"):
+                continue
             if not get_key(provider):
                 errors.append("Подключите " + provider + " в разделе API и подключения.")
         if not config.paid_generation_approved:
             errors.append("Платная генерация не разрешена в настройках этого проекта.")
         if not estimate["prices_verified"]:
             errors.append("Текущие тарифы AI не подтверждены: платный запуск в строгом бюджете заблокирован.")
-    if estimate["total"] > min(2,config.max_video_budget_usd):
-        errors.append(f"Оценка ${estimate['total']:.4f} превышает лимит ${min(2,config.max_video_budget_usd):.2f}.")
+    if not cached_only and estimate["total"] > config.max_video_budget_usd:
+        errors.append(f"Оценка ${estimate['total']:.4f} превышает лимит ${config.max_video_budget_usd:.2f}.")
     if config.animation_resolution=="160p":
         warnings.append("160p — низкое нативное разрешение для CPU-проверки LTX. Экспорт 1080p/4K увеличивает размер, но не восстанавливает исходную детализацию.")
-    if config.animation_provider == "fal" and config.animation_resolution not in {"480p", "720p"}:
+    if config.animation_provider == "fal" and animation_indices:
+        from studio.veo import veo_preflight
+        errors.extend(veo_preflight(config))
+    if config.animation_provider == "fal" and animation_indices and config.animation_model.startswith("fal-ai/longcat-") and config.animation_resolution not in {"480p", "720p"}:
         errors.append("Настроенный LongCat-адаптер поддерживает нативную анимацию 480p или 720p. Экспорт 4K доступен отдельно.")
-    if config.animation_provider == "fal" and config.image_provider != "fal":
-        errors.append("Облачная анимация требует изображения fal с подтверждённым CDN-адресом; загрузка локальной картинки не настроена.")
-    if config.image_provider == "fal" and config.image_model == "fal-ai/flux/schnell" and math.prod(config.image_size()) > 2097152:
+    if config.image_provider == "openai" and image_generation:
+        from studio.openai_images import openai_image_preflight
+        image_errors = openai_image_preflight(config.openai_image, paid_approved=config.paid_generation_approved, reference_count=max_visual_references_per_scene(config), reference_sha256=[ref.sha256 for ref in config.visual_references], width=config.image_size()[0], height=config.image_size()[1])
+        errors.extend([error for error in image_errors if error.startswith(("GPT Image: размеры", "GPT Image: допустимо"))] if cached_only else image_errors)
+    if config.image_provider == "fal" and image_generation and config.image_model == "fal-ai/flux/schnell" and math.prod(config.image_size()) > 2097152:
         errors.append("FLUX Schnell ограничен 2 мегапикселями исходного изображения; экспорт 4K выбирается отдельно.")
-    if config.tts_provider == "local" and _voice_executable():
+    if not cached_only and config.tts_provider == "local" and _voice_executable():
         from studio.languages import validate_voice
         try:
             # Discovery uses the same executable as synthesis.
             os.environ.setdefault("FELINEMA_ESPEAK", _voice_executable())
             validate_voice("local", "espeak-ng", config.language, config.voice)
         except ValueError as exc: errors.append(str(exc))
-    if config.resolved_text_provider() == "local_model":
+    if config.resolved_text_provider() == "openai":
+        from studio.providers import get_key
+        if not config.openai_text.model:
+            errors.append("OpenAI: укажите точный ID текстовой модели.")
+        if not cached_only and not (os.environ.get(config.openai_text.key_env) or get_key("openai")):
+            errors.append("OpenAI: подключите выбранный API-ключ текста.")
+        if not cached_only and not config.paid_generation_approved:
+            errors.append("OpenAI: платная генерация текста не разрешена.")
+    if config.resolved_text_provider() == "gemini":
+        from .gemini import gemini_preflight
+        if not cached_only:
+            errors.extend(gemini_preflight(config.gemini, paid_approved=config.paid_generation_approved))
+        elif not config.gemini.model:
+            errors.append("Gemini: укажите точный ID модели сохранённого текста.")
+    if not cached_only and config.resolved_text_provider() == "local_model":
         from studio.cloud import local_llm_status
         status = local_llm_status(config.local_text_endpoint, config.local_text_model)
         if not status.get("ready"): errors.append("Локальная языковая модель не готова: " + str(status.get("errors") or status.get("error") or status))
+    if config.hook.mode != "off" and config.hook.voice_provider != "none" and config.hook.duration_mode == "within":
+        errors.append("Голос хука перекрывает монолог Story. Выберите добавление хука перед историей (extend) либо текстовый хук без голоса.")
     if config.hook.mode != "off" and config.hook.format=="montage":
         errors.append("Story montage-хук требует временных видеоисточников: выберите текстовый/голосовой хук или используйте редактор.")
     if config.hook.mode != "off" and config.hook.format=="voice_scene" and config.hook.voice_provider=="none":
         errors.append("Для голосового хука выберите локальный голос или разрешённый API.")
     if config.hook.mode != "off" and config.hook.voice_provider=="api" and config.tts_provider=="local":
         errors.append("Для API-голоса хука выберите платный TTS-провайдер Story; его цена включается в общий лимит.")
-    if config.thumbnail and config.thumbnail_style.source == "generate" and config.image_provider != "fal":
+    if config.thumbnail and config.thumbnail_style.source == "generate" and config.image_provider not in {"fal", "openai"}:
         errors.append("Генерация отдельной обложки требует выбранного image API; выберите готовую сцену для бесплатной обложки.")
+    if cached_only:
+        warnings.append("Сборка только из готовых материалов: любой отсутствующий артефакт останавливает задачу без API, загрузок и инференса. Смета генерации не является расходом этой сборки.")
     return {"ok": not errors, "errors": errors, "warnings": warnings, "estimate": estimate}
 
 
@@ -183,6 +321,67 @@ def _cached(directory: Path, filenames: list[str]) -> dict | None:
     except (OSError, ValueError, KeyError):
         pass
     return None
+
+
+def _require_generation(config, stage):
+    if config.generation_policy == "cache_only":
+        raise ValueError(f"Сборка только из готовых материалов: отсутствует {stage}. Новая генерация, API и инференс запрещены; восстановите материал или явно выберите обычный запуск.")
+
+
+def _cached_stage(config, ctx, stage, identity, generate):
+    """Persist non-media model stages so offline assembly never calls a model."""
+    from studio.runtime import atomic_json
+    directory = Path(ctx.data_dir)/"cache"/"story"/"stages"/stage/_hash(identity)
+    directory.mkdir(parents=True, exist_ok=True)
+    with _artifact_lock(directory/".lock", ctx):
+        cached = _cached(directory, ["result.json"])
+        if cached:
+            return _read_json(directory/"result.json")
+        if (directory/"manifest.json").exists():
+            raise ValueError(f"Сохранённый этап {stage} повреждён; новая генерация не выполняется.")
+        _require_generation(config, stage)
+        value = generate()
+        atomic_json(directory/"result.json", value)
+        _cache_manifest(directory, ["result.json"], {"identity":identity})
+        return value
+
+
+def _resolve_block_media(config, ctx):
+    """Validate explicit imported media before any paid preparation stage."""
+    from studio.media import probe, verify_video
+    resolved={}
+    for index in range(config.generation_count):
+        block=config.story_blocks[index] if config.story_blocks else None
+        block_id=block.block_id if block else f"scene-{index+1:03d}"
+        image_id=block.image_asset_id if block else None
+        clip_id=block.clip_asset_id if block else None
+        if not image_id and not clip_id and config.image_provider=="assets" and index<len(config.image_asset_ids):
+            image_id=config.image_asset_ids[index]
+        media={}
+        for kind,ident,category in (("image",image_id,"image"),("clip",clip_id,"video")):
+            if not ident:
+                continue
+            asset=ctx.asset(ident)
+            if not asset or asset.get("category")!=category:
+                raise ValueError(f"Блок {block_id}: выбранный {kind} не является материалом типа {category}.")
+            path=Path(asset["path"])
+            if not path.is_file():
+                raise ValueError(f"Блок {block_id}: отсутствует импортированный материал {ident}.")
+            digest=_file_hash(path)
+            if asset.get("hash") and asset["hash"]!=digest:
+                raise ValueError(f"Блок {block_id}: импортированный материал изменён; выберите новую проверенную версию.")
+            if kind=="image":
+                with Image.open(path) as source:
+                    source.verify()
+                metadata=probe(path)
+            else:
+                metadata=verify_video(path,ctx=ctx)
+                if metadata["duration"]<=0:
+                    raise ValueError(f"Блок {block_id}: импортированный клип пуст.")
+            media[kind]={"path":path,"sha256":digest,"asset_id":ident,"metadata":metadata}
+        if media:
+            resolved[block_id]=media
+    return resolved
 
 
 def _local_speech(text: str, output: Path, config: StoryConfig, ctx):
@@ -224,7 +423,34 @@ def _local_speech(text: str, output: Path, config: StoryConfig, ctx):
         raise RuntimeError("Бесплатный локальный голос не найден; платный fallback отключён.")
 
 
-def _voice(text: str, config: StoryConfig, directory: Path, ctx, client=None) -> dict:
+from contextlib import contextmanager
+
+
+@contextmanager
+def _artifact_lock(path: Path, ctx):
+    """Serialize identical cache artifacts across worker processes; cancellable."""
+    from filelock import FileLock, Timeout
+    lock = FileLock(str(path))
+    while True:
+        ctx.check_cancel()
+        try:
+            lock.acquire(timeout=.25)
+            break
+        except Timeout:
+            continue
+    try:
+        yield
+    finally:
+        lock.release()
+
+
+def _voice(text: str, config: StoryConfig, directory: Path, ctx, client=None, *, request_revision=None) -> dict:
+    directory.mkdir(parents=True, exist_ok=True)
+    with _artifact_lock(directory/".voice.lock", ctx):
+        return _voice_unlocked(text, config, directory, ctx, client, request_revision=request_revision)
+
+
+def _voice_unlocked(text: str, config: StoryConfig, directory: Path, ctx, client=None, *, request_revision=None) -> dict:
     from studio.runtime import atomic_json, ffmpeg
     directory.mkdir(parents=True, exist_ok=True)
     existing = _cached(directory, ["voice.wav", "cues.json"])
@@ -234,18 +460,38 @@ def _voice(text: str, config: StoryConfig, directory: Path, ctx, client=None) ->
     cues, pcm_parts, offset = [], [], 0
     for index, phrase in enumerate(phrases):
         ctx.check_cancel()
-        raw = directory / f"phrase-{index:03d}.wav"
-        converted = directory / f"phrase-{index:03d}-48k.wav"
-        if config.tts_provider == "local":
-            _local_speech(phrase, raw, config, ctx)
-        else:
-            synthesis = client.synthesize_voice(phrase, config.voice, raw, provider=config.tts_provider, model=config.tts_model, language=config.language, scene_id=directory.name)
-        ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-i", str(raw), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(converted)], timeout=120)
-        with wave.open(str(converted), "rb") as wav:
-            frames = wav.getnframes()
-            if frames <= 0:
-                raise RuntimeError("Голос создал пустой фрагмент.")
-            pcm_parts.append(wav.readframes(frames))
+        phrase_identity={"v":ENGINE_VERSION,"text":phrase,"voice":config.voice,"provider":config.tts_provider,
+                            "model":config.tts_model,"speed":config.speech_speed,"language":config.language}
+        if request_revision:
+            phrase_identity["request_revision"]=request_revision
+        phrase_key = _hash(phrase_identity)
+        phrase_dir = directory.parent/"phrase-cache"/phrase_key
+        phrase_dir.mkdir(parents=True,exist_ok=True)
+        raw = phrase_dir/"raw.wav"; converted = phrase_dir/"voice.wav"
+        with _artifact_lock(phrase_dir/".lock", ctx):
+            saved = _cached(phrase_dir, ["voice.wav", "alignment.json"])
+            if saved:
+                synthesis = _read_json(phrase_dir/"alignment.json")
+            else:
+                if config.tts_provider != "local" and (phrase_dir/"manifest.json").is_file():
+                    raise ValueError("Оплаченный фрагмент голоса повреждён. Он не оплачивается повторно автоматически; восстановите файл или создайте новую версию.")
+                _require_generation(config, "озвучка фрагмента " + phrase_key[:12])
+                synthesis = {}
+                if config.tts_provider == "local":
+                    _local_speech(phrase, raw, config, ctx)
+                else:
+                    revision_args={"request_revision":request_revision} if request_revision else {}
+                    synthesis = client.synthesize_voice(phrase, config.voice, raw, provider=config.tts_provider, model=config.tts_model, language=config.language, scene_id=directory.name, **revision_args)
+                ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-i", str(raw), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(converted)], timeout=120)
+                # Persist each successful request before starting the next one.
+                # A later failure cannot charge these completed phrases again.
+                atomic_json(phrase_dir/"alignment.json", {"character_alignment":synthesis.get("character_alignment")})
+                _cache_manifest(phrase_dir, ["voice.wav", "alignment.json"], {"text_hash":_hash(phrase),"provider":config.tts_provider,"request_revision":request_revision})
+            with wave.open(str(converted), "rb") as wav:
+                frames = wav.getnframes()
+                if frames <= 0:
+                    raise RuntimeError("Голос создал пустой фрагмент.")
+                pcm_parts.append(wav.readframes(frames))
         cue = {"start": offset / 48000, "end": (offset + frames) / 48000, "text": phrase}
         if config.tts_provider != "local" and synthesis.get("character_alignment"):
             # Only provider-measured character spans produce word timing.
@@ -266,7 +512,7 @@ def _voice(text: str, config: StoryConfig, directory: Path, ctx, client=None) ->
     os.replace(temporary, directory / "voice.wav")
     atomic_json(directory / "cues.json", cues)
     metadata = {"duration": offset / 48000, "timing_source": "measured_phrase_audio", "text": text,
-                "provider": "system_voice" if config.tts_provider == "local" else config.tts_provider, "voice": config.voice}
+                "provider": "system_voice" if config.tts_provider == "local" else config.tts_provider, "voice": config.voice,"request_revision":request_revision}
     _cache_manifest(directory, ["voice.wav", "cues.json"], metadata)
     return {**metadata, "cached": False, "path": directory / "voice.wav", "cues": cues}
 
@@ -287,6 +533,7 @@ class _LocalTextClient:
         key=_hash({"prompt":prompt,"model":self.config.local_text_model,"endpoint":self.config.local_text_endpoint,"stage":stage,"json_mode":json_mode})
         cached=Path(self.ctx.data_dir)/"cache"/"story"/"local-text"/(key+".json")
         if cached.is_file(): return _read_json(cached)["text"]
+        _require_generation(self.config, "текст " + stage)
         request=prompt if json_mode else prompt+' Return JSON {"text": "complete requested narration"}.'
         result=semantic_json(request,executor="local_model",model=self.config.local_text_model,local_endpoint=self.config.local_text_endpoint,ctx=self.ctx,stage=stage,timeout_seconds=900)
         text=json.dumps(result,ensure_ascii=False) if json_mode else result.get("text","")
@@ -345,18 +592,83 @@ def _generate_narration(config, client, prompt, *, target_seconds, stage, scene_
 
 
 def _validate_generated_duration(config, actual_seconds):
-    if (config.input_mode == "idea" or config.adapt_script) and not .9 <= actual_seconds / config.target_duration_seconds <= 1.2:
-        raise ValueError(f"Сгенерированная озвучка длится {actual_seconds:.1f} с при цели {config.target_duration_seconds:.1f} с "
-                         "(допуск 90–120%). Сценарий и голос сохранены. Изображения ещё не создавались; "
+    if not (config.input_mode == "idea" or config.adapt_script or config.script_source == "generated"):
+        return
+    prefix = round(config.hook.duration*config.fps)/config.fps if config.hook.mode != "off" and config.hook.duration_mode == "extend" else 0
+    if config.duration_mode == "range":
+        minimum, maximum = config.duration_min_seconds-prefix, config.duration_max_seconds-prefix
+    elif config.duration_mode == "exact":
+        minimum = config.target_duration_seconds-config.duration_tolerance_seconds-prefix
+        maximum = config.target_duration_seconds+config.duration_tolerance_seconds-prefix
+    else:
+        minimum, maximum = .9*(config.target_duration_seconds-prefix), 1.2*(config.target_duration_seconds-prefix)
+    # Exact/range timing subsequently uses measured, bounded atempo. Test the
+    # reachable interval here; do not reject a valid configured range merely
+    # because it differs from the natural-mode target.
+    if config.duration_mode != "natural":
+        minimum, maximum = max(0, minimum)*config.min_speech_tempo, maximum*config.max_speech_tempo
+    if not minimum <= actual_seconds <= maximum:
+        raise ValueError(f"Сгенерированная озвучка длится {actual_seconds:.1f} с; допустимый измеренный диапазон {minimum:.1f}–{maximum:.1f} с. "
+                         "Сценарий и голос сохранены. Изображения ещё не создавались; "
                          "измените текст, модель или целевую длительность. Повторы и тишина для заполнения не добавлены.")
 
 
+def _prepared_script_identity(config):
+    fields = {"input_mode", "script_source", "script_text", "idea", "adapt_script", "generation_count", "language",
+              "visual_style", "characters", "character_mode", "recurring_characters", "style_profile", "channel_id", "episode_id", "seed"}
+    identity = config.model_dump(include=fields)
+    identity["text_provider"] = config.resolved_text_provider()
+    provider = identity["text_provider"]
+    identity["model"] = config.gemini.model if provider == "gemini" else config.openai_text.model if provider == "openai" else config.local_text_model if provider == "local_model" else config.text_model
+    if provider == "local_model":
+        identity["endpoint"] = config.local_text_endpoint
+    if config.input_mode == "idea" or config.adapt_script:
+        identity.update(target_duration_seconds=config.target_duration_seconds, speech_speed=config.speech_speed,
+                        speech_chars_per_second=config.speech_chars_per_second)
+    # Manual timing and delivery settings do not change narration or direction.
+    identity["blocks"] = [block.model_dump(exclude={"target_duration_seconds"}) for block in config.story_blocks]
+    return {"preparation_version": "semantic-blocks-v7-1", **identity}
+
+
 def _prepare_script(config: StoryConfig, output_dir: Path, ctx, client) -> tuple[str, list[dict]]:
+    """Freeze accepted narration/direction before any downstream media spend."""
+    from studio.runtime import atomic_json
+    identity = _prepared_script_identity(config)
+    directory = Path(ctx.data_dir)/"cache"/"story"/"prepared-script"/_hash(identity)
+    directory.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with _artifact_lock(directory/".lock", ctx):
+        cached = _cached(directory, ["script.json"])
+        if not cached and (directory/"manifest.json").exists():
+            raise ValueError("Сохранённый сценарий повреждён. Автоматическая повторная генерация и новая оплата запрещены; восстановите сохранённую версию.")
+        if not cached:
+            # Explicit authored cards/rules are already supplied material; this
+            # path only validates/splits it and cannot invoke a text model.
+            deterministic = config.input_mode == "script" and not config.adapt_script and (config.story_blocks or config.resolved_text_provider() == "local_rules")
+            if not deterministic:
+                _require_generation(config, "подготовленный сценарий " + directory.name[:12])
+            _prepare_script_uncached(config, output_dir, ctx, client)
+            atomic_json(directory/"script.json", _read_json(output_dir/"script.json"))
+            _cache_manifest(directory, ["script.json"], {"identity":identity})
+        payload = _read_json(directory/"script.json")
+        scenes = payload["scenes"]
+        if config.story_blocks:
+            for scene, block in zip(scenes, config.story_blocks):
+                scene["target_duration_seconds"] = block.target_duration_seconds
+        payload["prepared_script_cache_key"] = directory.name
+        payload["prepared_script_cached"] = bool(cached)
+        atomic_json(output_dir/"script.json", payload)
+        if config.adapt_script:
+            (output_dir/"script-changes.diff").write_text("\n".join(difflib.unified_diff(config.script_text.splitlines(), payload["narration_script"].splitlines(), fromfile="original", tofile="narration")), encoding="utf-8")
+        return payload["narration_script"], scenes
+
+
+def _prepare_script_uncached(config: StoryConfig, output_dir: Path, ctx, client) -> tuple[str, list[dict]]:
     from studio.runtime import atomic_json
     original = config.script_text
     style = config.visual_style + (". Style profile: " + json.dumps(config.style_profile,ensure_ascii=False) if config.style_profile else "")
     characters = "" if config.character_mode == "none" else config.characters + (" Recurring character bible: " + json.dumps(config.recurring_characters,ensure_ascii=False) if config.character_mode == "recurring" else "")
-    narration = " ".join(original.split())
+    narration = original
     if config.input_mode == "idea":
         count = config.narration_part_count()
         outline = _llm_json(client.generate_text(f"Return JSON {{title:string,parts:[{{heading:string,plot:string}}]}} with exactly {count} parts. Complete story with ending. Language={config.language}. Idea={config.idea}. Characters={characters}. Character policy={config.character_mode}. Episode identity={config.episode_id or config.seed}. For auto/new_per_story create a fresh coherent cast for this standalone plot; for recurring preserve the supplied character bible. No factual research. Loop visuals require repeatable environments.", config.text_model, stage="outline"))
@@ -373,24 +685,40 @@ def _prepare_script(config: StoryConfig, output_dir: Path, ctx, client) -> tuple
                                        stage="script", scene_id=f"part-{index+1:03d}", output_dir=output_dir, ctx=ctx)
             texts.append(text)
             atomic_json(output_dir / f"narration-{index+1:03d}.json", {"text": text, "source": "generated"})
-        narration = " ".join(" ".join(texts).split())
+        narration = "\n\n".join(texts)
     elif config.adapt_script:
         narration = _generate_narration(config, client, f"Adapt the provided story in {config.language}. Preserve named characters, relationships, event order, meaning and ending. Original:\n{original}",
                                         target_seconds=config.target_duration_seconds, stage="adaptation", scene_id="adaptation", output_dir=output_dir, ctx=ctx)
     if not narration or len(narration) > 60000:
         raise ValueError("Сценарий должен содержать от 1 до 60000 символов.")
-    chunks = split_script(narration, config.generation_count)
-    scenes = [{"id": f"scene-{index+1:03d}", "narration": text, "heading": f"Сцена {index+1}",
-               "visual_prompt": f"{style}. {characters}. {text}",
-               "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions."}
-              for index, text in enumerate(chunks)]
-    if config.resolved_text_provider() != "local_rules":
+    provided = config.story_blocks
+    chunks = [block.text for block in provided] if provided else split_script(narration, config.generation_count)
+    scenes = []
+    cursor = 0
+    for index, text in enumerate(chunks):
+        supplied = provided[index] if provided else None
+        scene_id = f"scene-{index+1:03d}"
+        scenes.append({"id": scene_id, "block_id": supplied.block_id if supplied else scene_id,
+                       "text_version": _hash(text), "source_start": cursor if not provided else None,
+                       "source_end": cursor+len(text) if not provided else None,
+                       "narration": text, "heading": supplied.heading if supplied and supplied.heading else _default_heading(config.language,index),
+                       "target_duration_seconds": supplied.target_duration_seconds if supplied else None,
+                       "image_revision":supplied.image_revision if supplied else 0, "motion_revision":supplied.motion_revision if supplied else 0,
+                       "voice_revision":supplied.voice_revision if supplied else 0, "voice_revision_scope":supplied.voice_revision_scope if supplied else None,
+                       "image_asset_id":supplied.image_asset_id if supplied else None, "clip_asset_id":supplied.clip_asset_id if supplied else None,
+                       "image_seed":supplied.image_seed if supplied else None, "motion_seed":supplied.motion_seed if supplied else None,
+                       "visual_prompt": supplied.visual_prompt if supplied and supplied.visual_prompt else f"{style}. {characters}. {text}",
+                       "motion_prompt": supplied.motion_prompt if supplied and supplied.motion_prompt else "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions."})
+        cursor += len(text)
+    if config.resolved_text_provider() != "local_rules" and not provided:
         for start in range(0, len(scenes), 12):
             batch = scenes[start:start+12]
-            prompt = "Return JSON {scenes:[{id,heading,visual_prompt,motion_prompt}]}. Keep EXACT ids and order. Headings in " + config.language + "; visual and motion prompts in English. One static composition per scene; character and environment movement, repeatable action, no written text in images. Style=" + style + ". Characters=" + characters + ". Narration=" + json.dumps(batch, ensure_ascii=False)
+            prompt = "Return JSON {scenes:[{id,end_quote,heading,visual_prompt,motion_prompt}]}. Keep EXACT ids, count and order. Repartition the FULL narration in this batch into coherent consecutive plot/event blocks, preserving every word exactly once. For each block end_quote must copy its last 5-12 words verbatim (8-24 characters for Chinese/Japanese; or all words if shorter), identifying a UNIQUE boundary in the complete batch text. The final end_quote MUST end at the final word of the batch. Do not write or paraphrase narration. Design heading/image/motion for the NEW semantic block ending at that quote. Headings in " + config.language + "; visual and motion prompts in English. One static composition per scene; character and environment movement, repeatable action, no written text in images. Style=" + style + ". Characters=" + characters + ". Narration=" + json.dumps(batch, ensure_ascii=False)
             storyboard = _llm_json(client.generate_text(prompt, config.text_model, stage="storyboard", scene_id=f"batch-{start}")).get("scenes")
+            atomic_json(output_dir/f"storyboard-{start//12+1:03d}-response.json", {"response":storyboard})
             if not isinstance(storyboard, list) or [v.get("id") for v in storyboard if isinstance(v, dict)] != [v["id"] for v in batch]:
                 raise ValueError("Раскадровка изменила идентификаторы или количество сцен.")
+            _semantic_storyboard_blocks(batch, storyboard)
             for scene, directed in zip(batch, storyboard):
                 if any(not isinstance(directed.get(k), str) or not directed[k].strip() for k in ("heading", "visual_prompt", "motion_prompt")):
                     raise ValueError("Раскадровка содержит пустые поля.")
@@ -436,7 +764,7 @@ def write_captions(cues: list[dict], directory: Path, config: StoryConfig, stem=
     from studio.subtitles import write_subtitles
     style=config.subtitle_style or Subtitles(enabled=config.subtitles,size=config.subtitle_font_size,color=config.subtitle_color,position=config.subtitle_position)
     folder=directory if stem=="captions" else directory/"subtitle-scenes"/stem
-    write_subtitles([Cue.model_validate(cue) for cue in cues],style,folder,*config.output_size())
+    write_subtitles([Cue.model_validate({key:value for key,value in cue.items() if key != "block_id"}) for cue in cues],style,folder,*config.output_size())
     if stem!="captions":
         for suffix in ("ass","srt"):
             shutil.copy2(folder/("captions."+suffix),directory/(stem+"."+suffix))
@@ -498,23 +826,85 @@ def _fit_filter(width, height, method):
 
 
 def _cycle(clip: Path, output: Path, ctx):
+    from fractions import Fraction
     from studio.runtime import ffmpeg
     from studio.media import probe
-    duration = probe(clip)["duration"]
+    metadata = probe(clip)
+    duration = metadata["duration"]
+    try:
+        fps = Fraction(metadata["fps"])
+        if not 1 <= fps <= 120:
+            raise ValueError
+    except (ValueError, ZeroDivisionError, TypeError):
+        raise ValueError("Не удалось определить исходную частоту кадров для подготовки цикла.") from None
     fade = min(.25, duration / 5)
-    graph = (f"[0:v]fps=30,split=3[a][b][c];[a]trim=start={fade}:end={duration-fade},setpts=PTS-STARTPTS,fps=30[mid];"
-             f"[b]trim=start={duration-fade},setpts=PTS-STARTPTS,fps=30[tail];[c]trim=end={fade},setpts=PTS-STARTPTS,fps=30[head];"
+    graph = (f"[0:v]fps={fps},split=3[a][b][c];[a]trim=start={fade}:end={duration-fade},setpts=PTS-STARTPTS,fps={fps}[mid];"
+             f"[b]trim=start={duration-fade},setpts=PTS-STARTPTS,fps={fps}[tail];[c]trim=end={fade},setpts=PTS-STARTPTS,fps={fps}[head];"
              f"[tail][head]xfade=transition=fade:duration={fade}:offset=0[seam];[mid][seam]concat=n=2:v=1:a=0,format=yuv420p[v]")
     temporary = output.with_name(output.stem + ".partial.mp4")
+    # An intermediate cycle is lossless and retains source FPS; only the final
+    # output scene receives the delivery encode. No extra paid generation.
     ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-filter_complex_threads", "1", "-i", str(clip),
-             "-filter_complex", graph, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-threads", "2", str(temporary)], timeout=600)
+             "-filter_complex", graph, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "0", "-threads", "2", str(temporary)], timeout=600)
     os.replace(temporary, output)
+
+
+def _completed_story_identity(config):
+    """Execution permission/billing cannot invalidate an already saved video."""
+    value = config.model_dump(exclude={"generation_policy", "paid_generation_approved", "budget_override_approved", "max_video_budget_usd", "llm_reserve_usd", "safety_margin"})
+    value["gemini"] = {key:value["gemini"][key] for key in ("model", "max_output_tokens")}
+    value["openai_text"] = {key:value["openai_text"][key] for key in ("model", "max_output_tokens")}
+    value["openai_image"] = {key:value["openai_image"][key] for key in ("model", "quality", "background", "output_format")}
+    for key in ("approved", "budget_usd", "request_estimate"):
+        value["hook"].pop(key, None)
+    return _hash({"completion_version":"verified-story-v7-3-hook-sample-clock", "config":value})
+
+
+def _restore_completed_story(config, output_dir, ctx):
+    from studio.media import verify_video
+    path = output_dir/"completion.json"
+    if not path.is_file():
+        return None
+    try:
+        completed = _read_json(path)
+        if completed["identity"] != _completed_story_identity(config):
+            return None
+        for filename, digest in completed["files"].items():
+            ctx.check_cancel()
+            if Path(filename).name != filename or _file_hash(output_dir/filename) != digest:
+                raise ValueError("checksum")
+        if "output.mp4" not in completed["files"]:
+            raise ValueError("missing output")
+        verify_video(output_dir/"output.mp4", ctx=ctx)
+    except (OSError, KeyError, ValueError) as exc:
+        raise ValueError("Готовый результат не прошёл проверку сохранённых файлов. Повторная генерация и новая оплата не запускаются; восстановите файлы или создайте новую версию проекта.") from exc
+    ctx.progress(1, "done", "Готовый результат восстановлен и декодирован без новых запросов")
+    return {**completed["result"], "completed_result_reused":True, "paid_api_calls":0,
+            "warnings":[*completed["result"].get("warnings",[]), "Восстановлен проверенный готовый результат; новая генерация не выполнялась, смета относится к исходному запуску."]}
 
 
 def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
     try:
-        return _run_story_impl(config, output_dir, ctx)
+        output_dir = Path(output_dir)
+        ctx.check_cancel()
+        restored = _restore_completed_story(config, output_dir, ctx)
+        if restored is not None:
+            return restored
+        result = _run_story_impl(config, output_dir, ctx)
+        from studio.runtime import atomic_json
+        files = {name:_file_hash(output_dir/name) for name in result["files"] if name not in {"completion.json", "failure.json"}}
+        atomic_json(output_dir/"completion.json", {"identity":_completed_story_identity(config), "files":files, "result":result})
+        return result
+    except Exception as exc:
+        from studio.runtime import atomic_json, redact
+        Path(output_dir).mkdir(parents=True, exist_ok=True)
+        atomic_json(Path(output_dir)/"failure.json", {"status":"incomplete", "error":redact(str(exc)), "cache_preserved":True, "paid_retry_automatic":False})
+        raise
     finally:
+        text_client = getattr(ctx, "_story_text_client", None)
+        if text_client is not None:
+            text_client.close()
+            delattr(ctx, "_story_text_client")
         client = getattr(ctx, "_story_provider_client", None)
         if client is not None:
             client.close()
@@ -527,9 +917,14 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     from .illustrations import render_illustration
     from .local_animation import procedural_animation, generate_local_animation
 
+    config = config.model_copy(deep=True)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     ctx.check_cancel()
+    from studio.visual_references import resolve_visual_references, references_for_scene
+    resolved_references = resolve_visual_references(config, ctx)
+    resolved_block_media = _resolve_block_media(config, ctx)
+    atomic_json(output_dir/"visual-references.json", {"bindings":[{key:value for key,value in ref.items() if key != "path"} for ref in resolved_references], "conditioning_only":True,"character_identity_verified":False})
     custom_font_dir=None
     if config.subtitle_style and config.subtitle_style.font_asset:
         from studio.paths import resource_root
@@ -549,82 +944,109 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     atomic_json(output_dir / "production.json", config.model_dump())
     cache = Path(ctx.data_dir) / "cache" / "story"
     cache.mkdir(parents=True, exist_ok=True)
+    cached_only = config.generation_policy == "cache_only"
     client = None
-    if preflight["estimate"]["requires_keys"]:
+    if not cached_only and preflight["estimate"]["requires_keys"]:
         from studio.providers import ProviderClient
-        client = ProviderClient(Path(ctx.data_dir), ctx.job_id, min(2,config.max_video_budget_usd), approved=config.paid_generation_approved, ctx=ctx)
+        client = ProviderClient(Path(ctx.data_dir), ctx.job_id, config.max_video_budget_usd, approved=config.paid_generation_approved, ctx=ctx)
         ctx._story_provider_client = client
     ctx.progress(.02, "script", "Подготовка сценария без изменения исходных слов")
-    text_client = _LocalTextClient(config,ctx) if config.resolved_text_provider()=="local_model" else client
+    text_client = _LocalTextClient(config,ctx) if not cached_only and config.resolved_text_provider()=="local_model" else client
+    if not cached_only and config.resolved_text_provider() == "gemini":
+        from .gemini import GeminiTextClient
+        text_client = GeminiTextClient(config.gemini, ctx, budget_usd=config.max_video_budget_usd, paid_approved=config.paid_generation_approved)
+        ctx._story_text_client = text_client
+    if not cached_only and config.resolved_text_provider() == "openai":
+        from .openai_text import OpenAITextClient
+        text_client = OpenAITextClient(config.openai_text,ctx,budget_usd=config.max_video_budget_usd,paid_approved=config.paid_generation_approved,provider_client=client)
+        ctx._story_text_client = text_client
+    paid_client_active = not cached_only and (bool(client) or config.image_provider == "openai" or config.resolved_text_provider() == "openai" or (config.resolved_text_provider() == "gemini" and config.gemini.billing_tier == "paid"))
     narration, scenes = _prepare_script(config, output_dir, ctx, text_client)
+    text_identity = {"provider":config.resolved_text_provider(), "model":_prepared_script_identity(config)["model"],
+                     "endpoint":config.local_text_endpoint if config.resolved_text_provider()=="local_model" else None}
     originality=None
     if config.channel_id and config.episode_id:
         from .courses import reserve_story_plot
-        originality=reserve_story_plot(ctx.data_dir,config.episode_id,config.channel_id,config.title,narration,ctx=ctx,config=config)
+        originality=_cached_stage(config,ctx,"originality",{**text_identity,"episode":config.episode_id,"channel":config.channel_id,"title":config.title,"narration":narration},
+            lambda:reserve_story_plot(ctx.data_dir,config.episode_id,config.channel_id,config.title,narration,ctx=ctx,config=config))
         atomic_json(output_dir/"originality.json",originality)
     voices, audio_hits, image_hits, motion_hits = [], 0, 0, 0
     for index, scene in enumerate(scenes):
         ctx.check_cancel()
-        key = _hash({"v": ENGINE_VERSION, "text": scene["narration"], "voice": config.voice,
-                     "tts": config.tts_provider, "tts_model":config.tts_model, "speed": config.speech_speed, "language": config.language})
-        audio = _voice(scene["narration"], config, cache / "voice" / key, ctx, client)
+        identity={"v": ENGINE_VERSION, "text": scene["narration"], "voice": config.voice,
+                     "tts": config.tts_provider, "tts_model":config.tts_model, "speed": config.speech_speed, "language": config.language}
+        revision=None
+        if scene.get("voice_revision"):
+            revision={"block_id":scene["block_id"],"version":scene["voice_revision"],"scope":scene["voice_revision_scope"]}
+            if config.channel_id:revision["channel_id"]=config.channel_id
+            if config.episode_id:revision["episode_id"]=config.episode_id
+            identity["request_revision"]=revision
+        key = _hash(identity)
+        audio = _voice(scene["narration"], config, cache / "voice" / key, ctx, client,request_revision=revision)
         audio_hits += int(audio["cached"])
+        audio["cache_key"] = key
+        audio["original_duration"] = audio["duration"]
         voices.append(audio)
         ctx.progress(.04 + .20 * (index+1) / len(scenes), "voice", f"Озвучено сцен: {index+1}/{len(scenes)}")
     raw_duration = sum(audio["duration"] for audio in voices)
     _validate_generated_duration(config, raw_duration)
-    speed_ratio = raw_duration / config.target_duration_seconds if config.duration_mode == "exact" else 1
-    if not .8 <= speed_ratio <= 1.2:
-        raise ValueError(f"Голос длится {raw_duration:.1f} с, цель {config.target_duration_seconds:.1f} с. Допустимая коррекция темпа 0.8–1.2; измените текст, длительность или включите адаптацию. Голос сохранён в кэше.")
-    if config.duration_mode == "exact":
-        desired_total_samples = round(config.target_duration_seconds * 48000)
-        desired_cursor = 0
-        raw_cursor = 0.0
-        for index, audio in enumerate(voices):
-            ctx.check_cancel()
-            adjusted = output_dir / f"voice-{index+1:03d}.wav"
-            raw_cursor += audio["duration"]
-            desired_end = desired_total_samples if index == len(voices)-1 else round(raw_cursor / raw_duration * desired_total_samples)
-            desired_samples = desired_end - desired_cursor
-            desired_cursor = desired_end
-            desired_seconds = desired_samples / 48000
-            # atempo processes blocks and does not promise an exact sample count.
-            # Calibrate its actual output before allowing only a tiny final pad.
-            ratio = speed_ratio
-            for attempt in range(4):
-                ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-i", str(audio["path"]), "-af", f"atempo={ratio:.12f}",
-                         "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(adjusted)], timeout=600)
-                with wave.open(str(adjusted), "rb") as wav:
-                    actual_samples = wav.getnframes()
-                difference = actual_samples - desired_samples
-                if abs(difference) <= max(1, round(48000 / config.fps)):
-                    break
-                ratio *= actual_samples / desired_samples
-            if abs(difference) > max(1, round(48000 / config.fps)):
-                raise ValueError("Не удалось выровнять голос с кадровой точностью. Озвучка сохранена; выберите естественную длительность.")
-            final_audio = adjusted.with_name(adjusted.stem + "-exact.wav")
-            ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-i", str(adjusted),
-                     "-af", f"apad,atrim=end_sample={desired_samples}", "-c:a", "pcm_s16le", str(final_audio)], timeout=600)
-            os.replace(final_audio, adjusted)
-            timing_scale = desired_seconds / audio["duration"]
-            audio["cues"] = [{**cue, "start": cue["start"]*timing_scale, "end": cue["end"]*timing_scale, "words":[{**w,"start":w["start"]*timing_scale,"end":w["end"]*timing_scale} for w in cue.get("words",[])]} for cue in audio["cues"]]
-            audio.update(path=adjusted, duration=desired_seconds)
+    desired_durations = _block_durations(config, scenes, voices)
+    for index, (audio, desired_seconds) in enumerate(zip(voices, desired_durations)):
+        if abs(audio["duration"]-desired_seconds) < .5/48000:
+            continue
+        ctx.check_cancel()
+        adjusted = output_dir / f"voice-{index+1:03d}.wav"
+        desired_samples = round(desired_seconds*48000)
+        ratio = audio["duration"]/desired_seconds
+        # Never trim speech to force a target. Find a complete atempo output at
+        # or just below the target, then pad less than one video frame.
+        for attempt in range(8):
+            if not config.min_speech_tempo-1e-8 <= ratio <= config.max_speech_tempo+1e-8:
+                raise ValueError("Выравнивание потребовало превышения разрешённых границ темпа. Полная озвучка сохранена; увеличьте допуск длительности.")
+            ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-i", str(audio["path"]), "-af", f"atempo={ratio:.12f}",
+                     "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(adjusted)], timeout=600)
+            with wave.open(str(adjusted), "rb") as wav:
+                actual_samples = wav.getnframes()
+                params = wav.getparams(); pcm = wav.readframes(actual_samples)
+            difference = actual_samples-desired_samples
+            if -max(1, round(48000/config.fps)) <= difference <= 0:
+                break
+            ratio *= actual_samples/max(1, desired_samples-round(48000/config.fps/4))
+        if not -max(1, round(48000/config.fps)) <= difference <= 0:
+            raise ValueError("Не удалось выровнять полный голос с кадровой точностью. Озвучка сохранена; выберите автоматическую длительность.")
+        with wave.open(str(adjusted), "wb") as wav:
+            wav.setparams(params); wav.writeframes(pcm)
+            wav.writeframes(b"\0"*((desired_samples-actual_samples)*params.nchannels*params.sampwidth))
+        timing_scale = (actual_samples/48000)/audio["duration"]
+        audio["cues"] = [{**cue, "start": cue["start"]*timing_scale, "end": cue["end"]*timing_scale, "words":[{**w,"start":w["start"]*timing_scale,"end":w["end"]*timing_scale} for w in cue.get("words",[])]} for cue in audio["cues"]]
+        # The final caption may cover the tiny explicit padding; measured word
+        # anchors keep their actual speech endpoint.
+        if audio["cues"]:
+            audio["cues"][-1]["end"] = desired_seconds
+        audio.update(path=adjusted, duration=desired_seconds, tempo_ratio=ratio, padding_seconds=(desired_samples-actual_samples)/48000)
     _concat_wav([audio["path"] for audio in voices], output_dir / "narration.wav")
     total_duration = sum(audio["duration"] for audio in voices)
     actual_estimate = estimate_story(config, data_dir=ctx.data_dir, actual_seconds=total_duration, actual_characters=len(narration), actual_scenes=len(scenes),
                                      actual_scene_durations=[audio["duration"] for audio in voices])
-    atomic_json(output_dir / "story_budget.json", {**actual_estimate, "reserved_usd": 0 if not client else None,
-                "confirmed_spent_usd": 0 if not client else None, "note": "API cost zero for procedural demo. Historical estimates are not a reconciled bill."})
-    if actual_estimate["total"] > min(2,config.max_video_budget_usd):
+    atomic_json(output_dir / "story_budget.json", {**actual_estimate, "reserved_usd": 0 if not paid_client_active else None,
+                "confirmed_spent_usd": 0 if not paid_client_active else None, "note": "Zero paid API calls only when all selected stages are local/free. Otherwise see durable provider journals; estimate is not a bill."})
+    if not cached_only and actual_estimate["total"] > config.max_video_budget_usd:
         raise ValueError("После измерения голоса оценка превышает бюджет. Озвучка сохранена.")
     cues, offset, plan_scenes = [], 0.0, []
     for scene, audio in zip(scenes, voices):
-        cues.extend([{**cue, "start": cue["start"]+offset, "end": cue["end"]+offset, "words":[{**w,"start":w["start"]+offset,"end":w["end"]+offset} for w in cue.get("words",[])]} for cue in audio["cues"]])
-        plan_scenes.append({**scene, "start": offset, "end": offset+audio["duration"], "duration": audio["duration"]})
+        cues.extend([{**cue, "start": cue["start"]+offset, "end": cue["end"]+offset, "block_id":scene["block_id"], "words":[{**w,"start":w["start"]+offset,"end":w["end"]+offset} for w in cue.get("words",[])]} for cue in audio["cues"]])
+        plan_scenes.append({**scene, "start": offset, "end": offset+audio["duration"], "duration": audio["duration"], "voice": {"cache_key":audio["cache_key"], "source":str(audio["path"]), "sha256":_file_hash(audio["path"]), "measured_seconds":audio["original_duration"], "render_seconds":audio["duration"], "tempo_ratio":audio.get("tempo_ratio",1), "padding_seconds":audio.get("padding_seconds",0),"request_revision":audio.get("request_revision")}})
         offset += audio["duration"]
     if config.subtitle_cues is not None:
         cues = config.subtitle_cues
     validate_cues(cues, narration, total_duration)
+    if config.subtitle_style and config.subtitle_style.selection_mode == "auto":
+        from studio.models import Cue
+        from studio.subtitle_policy import select_subtitle_style
+        selected,decision=select_subtitle_style(config.subtitle_style,[Cue.model_validate({key:value for key,value in cue.items() if key!="block_id"}) for cue in cues],
+            *config.output_size(),context=getattr(ctx,"execution_context",None))
+        config.subtitle_style=selected
+        atomic_json(output_dir/"subtitle-selection.json",decision)
     write_captions(cues, output_dir, config)
     atomic_json(output_dir / "subtitle_cues.json", {"text_source": "narration_script", "timing_source": "manual" if config.subtitle_cues is not None else "measured_phrase_audio",
                 "word_alignment": all(bool(cue.get("words")) for cue in cues), "cues": cues})
@@ -632,16 +1054,21 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     if config.hook.mode!="off":
         from studio.hooks import generate_hook_events
         evidence=[{"id":scene["id"],"text":scene["narration"],"start":scene["start"],"end":scene["end"],"scene_id":scene["id"],"source":"script","is_spoiler":i==len(plan_scenes)-1} for i,scene in enumerate(plan_scenes)]
-        hook_manifest=generate_hook_events(config.hook,evidence,ctx)
+        if config.hook.executor in {"local_model","api","hybrid"} and config.hook.mode != "manual" and not (config.hook.candidates and config.hook.selected_id):
+            hook_manifest=_cached_stage(config,ctx,"hook",{"hook":config.hook.model_dump(exclude={"approved","budget_usd","request_estimate"}),"evidence":evidence},lambda:generate_hook_events(config.hook,evidence,ctx))
+        else:
+            hook_manifest=generate_hook_events(config.hook,evidence,ctx)
         if config.hook.voice_provider!="none" and hook_manifest["selected"]["text"]:
             voice_config=config.model_copy(deep=True)
             if config.hook.voice_provider=="local": voice_config.tts_provider="local";voice_config.voice=config.hook.voice_id or config.language
             elif config.hook.voice_id: voice_config.voice=config.hook.voice_id
             hook_key=_hash({"hook_text":hook_manifest["selected"]["text"],"provider":voice_config.tts_provider,"voice":voice_config.voice,"model":voice_config.tts_model,"speed":voice_config.speech_speed})
             hook_voice=_voice(hook_manifest["selected"]["text"],voice_config,cache/"hook-voice"/hook_key,ctx,client)
-            if hook_voice["duration"]>config.hook.duration+.05:
-                raise ValueError(f"Голос хука длится {hook_voice['duration']:.1f} с, больше выбранных {config.hook.duration:g} с. Увеличьте длительность хука; текст не обрезается.")
+            hook_available = round(config.hook.duration*config.fps)/config.fps if config.hook.duration_mode=="extend" else config.hook.duration
+            if hook_voice["duration"]>hook_available+.5/48000:
+                raise ValueError(f"Голос хука длится {hook_voice['duration']:.3f} с, больше доступных {hook_available:g} с. Увеличьте длительность хука; текст не обрезается.")
         atomic_json(output_dir/"hook.json",hook_manifest)
+    atomic_json(output_dir/"blocks.json", {"status":"in_progress", "scenes":plan_scenes})
     width, height = config.output_size()
     from studio.paths import resource_root
     fonts_dir=str(custom_font_dir or resource_root()/"assets"/"fonts").replace("\\","/").replace(":","\\:").replace("'","\\'")
@@ -651,93 +1078,189 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         brand_path=output_dir/"brand-overlay.png"
         render_brand_overlay((width,height),config.branding,brand_path)
     native_width, native_height = config.native_size()
-    target_frames = round((config.target_duration_seconds if config.duration_mode == "exact" else total_duration) * config.fps)
+    target_frames = math.ceil(total_duration * config.fps-1e-9)
     rendered, image_paths, provenance = [], [], []
     local_identity=None
-    if config.animation_provider=="local":
+    if config.animation_provider=="local" and any(index in config.animation_indices() and not resolved_block_media.get(scene["block_id"],{}).get("clip") for index,scene in enumerate(scenes)):
         directory=Path(config.local_model_dir)
-        local_identity=_hash([(str(path.relative_to(directory)),path.stat().st_size,path.stat().st_mtime_ns) for path in sorted(directory.rglob("*.safetensors"))])
+        weights=[(str(path.relative_to(directory)),path.stat().st_size,path.stat().st_mtime_ns) for path in sorted(directory.rglob("*.safetensors"))]
+        identity_path=cache/"local-model-identities"/(_hash(str(directory.resolve()))+".json")
+        if weights or not cached_only:
+            local_identity=_hash(weights)
+            atomic_json(identity_path,{"identity":local_identity,"directory":str(directory.resolve()),"files":len(weights)})
+        else:
+            try:
+                saved_identity=_read_json(identity_path)
+                local_identity=saved_identity["identity"]
+                if saved_identity["directory"]!=str(directory.resolve()) or not re.fullmatch(r"[0-9a-f]{64}",local_identity):
+                    raise ValueError("identity")
+            except (OSError,KeyError,ValueError):
+                raise ValueError("Сборка только из готовых материалов: отсутствует сохранённая версия локальной I2V-модели для этого пути. Веса и инференс не запускаются.") from None
     previous_frame = 0
     for index, (scene, audio, timed) in enumerate(zip(scenes, voices, plan_scenes)):
         ctx.check_cancel()
         scene_id = scene["id"]
+        imported=resolved_block_media.get(scene["block_id"],{})
+        imported_clip=imported.get("clip")
+        base_image_seed=scene.get("image_seed") if scene.get("image_seed") is not None else (config.seed+index)%2147483648
+        base_motion_seed=scene.get("motion_seed") if scene.get("motion_seed") is not None else (config.seed+index*1000)%2147483648
+        image_seed=(base_image_seed+int(scene.get("image_revision",0))*1000003)%2147483648
+        motion_seed=(base_motion_seed+int(scene.get("motion_revision",0))*1000033)%2147483648
+        timed["image_seed"],timed["motion_seed"]=base_image_seed,base_motion_seed
+        timed["image_generation_seed"],timed["motion_generation_seed"]=image_seed,motion_seed
+        scene_refs = references_for_scene(resolved_references, scene["block_id"], config.character_lock)
+        visual_prompt = scene["visual_prompt"] + scene_refs["prompt"]
         image_params = {"v": ENGINE_VERSION, "provider": config.image_provider, "model": config.image_model,
-                        "prompt": scene["visual_prompt"], "seed": config.seed+index, "size": config.image_size()}
+                        "prompt": visual_prompt, "seed": image_seed, "size": config.image_size()}
+        if scene.get("image_revision"):
+            image_params["revision"]=scene["image_revision"]
+            image_params["base_seed"]=base_image_seed
+        if config.image_provider == "openai":
+            image_params["model"] = config.openai_image.model
+            image_params["openai_image"] = {key:getattr(config.openai_image,key) for key in ("model","quality","background","output_format")}
+        if scene_refs["identity"]:
+            image_params["visual_references"] = scene_refs["identity"]
+        timed["visual_references"] = scene_refs["identity"]
         asset_path = None
-        if config.image_provider == "assets":
-            asset = ctx.asset(config.image_asset_ids[index])
-            asset_path = Path(asset["path"])
+        if imported.get("image"):
+            asset_path=imported["image"]["path"]
             image_params["asset_hash"] = _file_hash(asset_path)
+            if scene.get("image_asset_id"):
+                image_params={"v":ENGINE_VERSION,"provider":"assets","asset_hash":imported["image"]["sha256"]}
+        elif imported_clip:
+            image_params={"v":ENGINE_VERSION,"provider":"clip_first_frame","clip_hash":imported_clip["sha256"]}
         image_dir = cache / "image" / _hash(image_params)
         image_dir.mkdir(parents=True, exist_ok=True)
-        image_path = image_dir / "image.png"
-        image_cached = _cached(image_dir, ["image.png"])
-        image_hits += int(bool(image_cached))
-        if not image_cached:
-            temporary = image_dir / "image.partial.png"
-            if config.image_provider == "demo":
-                render_illustration(scene["visual_prompt"], scene["narration"], temporary, config.image_size(), config.seed+index)
-            elif config.image_provider == "assets":
-                with Image.open(asset_path) as supplied:
-                    supplied.convert("RGB").save(temporary)
-            else:
-                client.generate_image(scene["visual_prompt"], config.image_model, *config.image_size(), temporary, seed=config.seed+index, scene_id=scene_id)
-            with Image.open(temporary) as checked:
-                checked.verify()
-            ctx.check_cancel()
-            os.replace(temporary, image_path)
-            _cache_manifest(image_dir, ["image.png"], image_params)
+        image_name = "image." + (config.openai_image.output_format if config.image_provider == "openai" and not asset_path and not imported_clip else "png")
+        image_path = image_dir / image_name
+        with _artifact_lock(image_dir/".lock", ctx):
+            image_cached = _cached(image_dir, [image_name])
+            image_hits += int(bool(image_cached))
+            image_actual = (image_cached or {}).get("actual_provider")
+            if not image_cached:
+                if config.image_provider in {"fal","openai"} and not (asset_path or imported_clip) and (image_dir/"manifest.json").is_file():
+                    raise ValueError(f"{scene_id}: оплаченная картинка повреждена; автоматическая повторная оплата запрещена.")
+                temporary = image_dir / ("image.partial."+image_path.suffix.lstrip("."))
+                if asset_path:
+                    with Image.open(asset_path) as supplied:
+                        supplied.convert("RGB").save(temporary)
+                    image_actual={"provider":"user_image","ai_generated":False,"asset_id":imported["image"]["asset_id"]}
+                elif imported_clip:
+                    ctx.run([ffmpeg(),"-nostdin","-v","error","-y","-i",str(imported_clip["path"]),"-frames:v","1",str(temporary)],timeout=120)
+                    image_actual={"provider":"user_clip_frame","ai_generated":False,"asset_id":imported_clip["asset_id"]}
+                else:
+                    _require_generation(config, f"изображение {scene_id} ({image_dir.name[:12]})")
+                    if config.image_provider == "demo":
+                        render_illustration(scene["visual_prompt"], scene["narration"], temporary, config.image_size(), image_seed)
+                    elif config.image_provider == "openai":
+                        from studio.openai_images import generate_openai_image
+                        image_request_id=scene_id+f"-image-v{scene['image_revision']}" if scene.get("image_revision") else scene_id
+                        image_actual = generate_openai_image(config.openai_image,visual_prompt,temporary,ctx,width=config.image_size()[0],height=config.image_size()[1],references=scene_refs["paths"],budget_usd=config.max_video_budget_usd,paid_approved=config.paid_generation_approved,scene_id=image_request_id)
+                    else:
+                        image_actual = client.generate_image(visual_prompt, config.image_model, *config.image_size(), temporary, seed=image_seed, scene_id=scene_id, references=scene_refs["paths"] or None)
+                with Image.open(temporary) as checked:
+                    checked.verify()
+                ctx.check_cancel()
+                os.replace(temporary, image_path)
+                if image_actual:
+                    image_actual = {**image_actual,"path":str(image_path)}
+                _cache_manifest(image_dir, [image_name], {**image_params,"actual_provider":image_actual})
         image_paths.append(image_path)
+        timed["image"] = {"path":str(image_path), "sha256":_file_hash(image_path), **probe(image_path), "cache_key":image_dir.name, "source_provider":"asset" if asset_path or imported_clip else config.image_provider, "actual_provider":image_actual,"source_quality":"original_cached_image","reference_conditioning_applied":bool(scene_refs["identity"]) and not bool(asset_path or imported_clip)}
+        timed["requested_motion_mode"] = "asset" if imported_clip else config.animation_provider if index in config.animation_indices() else "camera"
+        timed["motion_validation_status"] = "pending"
+        timed["clips"] = []
+        atomic_json(output_dir/"blocks.json", {"status":"in_progress", "scenes":plan_scenes})
         ctx.progress(.25 + .50 * index/len(scenes), "images", f"Сцена {index+1}/{len(scenes)}: изображение готово")
-        scene_provider = config.animation_provider if index in config.animation_indices() else "camera"
+        scene_provider = timed["requested_motion_mode"]
         shot_width,shot_height = config.image_size() if scene_provider=="camera" else (native_width,native_height)
-        shot_count = 1 if config.animation_mode == "loop" else math.ceil(audio["duration"] / config.clip_seconds)
+        shot_count = 0 if scene_provider == "camera" else 1 if imported_clip or config.animation_mode == "loop" else math.ceil(audio["duration"] / config.clip_seconds)
         clips = []
         for shot in range(shot_count):
             ctx.check_cancel()
             motion_params = {"v": ENGINE_VERSION, "image": _file_hash(image_path), "prompt": scene["motion_prompt"],
                              "provider": scene_provider, "model": config.animation_model, "device":config.local_device, "local_model_identity":local_identity,
                              "resolution": f"{shot_width}x{shot_height}" if scene_provider=="camera" else config.animation_resolution, "size": (shot_width,shot_height),
-                             "seconds": config.clip_seconds, "seed": config.seed+index*1000+shot}
+                             "seconds": config.clip_seconds, "seed": (motion_seed+shot)%2147483648}
+            if scene.get("motion_revision"):
+                motion_params["revision"]=scene["motion_revision"]
+                motion_params["base_seed"]=base_motion_seed
+            if imported_clip:
+                motion_params={"v":ENGINE_VERSION,"provider":"asset","asset_hash":imported_clip["sha256"],"seed":motion_seed}
             motion_dir = cache / "motion" / _hash(motion_params)
             motion_dir.mkdir(parents=True, exist_ok=True)
             motion_path = motion_dir / "motion.mp4"
-            motion_cached = _cached(motion_dir, ["motion.mp4"])
-            motion_hits += int(bool(motion_cached))
-            if not motion_cached:
-                if scene_provider == "camera":
-                    from .local_animation import camera_animation
-                    actual_provider = camera_animation(image_path,motion_path,width=shot_width,height=shot_height,seconds=config.clip_seconds,seed=motion_params["seed"],ctx=ctx)
-                elif scene_provider == "demo":
-                    actual_provider = procedural_animation(image_path, motion_path, width=native_width, height=native_height,
-                                            seconds=config.clip_seconds, seed=motion_params["seed"], ctx=ctx)
-                elif scene_provider == "local":
-                    actual_provider = generate_local_animation(image_path, scene["motion_prompt"], motion_path, python=config.local_python,
-                        model_dir=config.local_model_dir, device=config.local_device, width=native_width, height=native_height,
-                        seconds=config.clip_seconds, seed=motion_params["seed"], ctx=ctx)
+            with _artifact_lock(motion_dir/".lock", ctx):
+                motion_cached = _cached(motion_dir, ["motion.mp4"])
+                motion_hits += int(bool(motion_cached))
+                if not motion_cached and scene_provider == "fal" and (motion_dir/"manifest.json").is_file():
+                    raise ValueError(f"{scene_id}: сохранённый оплаченный клип повреждён; автоматическая повторная оплата запрещена. Восстановите исходник или явно создайте новую версию.")
+                if not motion_cached:
+                    if not imported_clip:
+                        _require_generation(config, f"анимация {scene_id}, клип {shot+1} ({motion_dir.name[:12]})")
+                    if imported_clip:
+                        shutil.copy2(imported_clip["path"],motion_path)
+                        actual_provider={"provider":"user_clip","ai_generated":False,"asset_id":imported_clip["asset_id"],"source_sha256":imported_clip["sha256"]}
+                    elif scene_provider == "camera":
+                        from .local_animation import camera_animation
+                        actual_provider = camera_animation(image_path,motion_path,width=shot_width,height=shot_height,seconds=config.clip_seconds,seed=motion_params["seed"],ctx=ctx)
+                    elif scene_provider == "demo":
+                        actual_provider = procedural_animation(image_path, motion_path, width=native_width, height=native_height,
+                                                seconds=config.clip_seconds, seed=motion_params["seed"], ctx=ctx)
+                    elif scene_provider == "local":
+                        actual_provider = generate_local_animation(image_path, scene["motion_prompt"], motion_path, python=config.local_python,
+                            model_dir=config.local_model_dir, device=config.local_device, width=native_width, height=native_height,
+                            seconds=config.clip_seconds, seed=motion_params["seed"], ctx=ctx)
+                    else:
+                        actual_provider = client.generate_animation(image_path, scene["motion_prompt"], config.animation_model,
+                            config.animation_resolution, config.clip_seconds, motion_path, seed=motion_params["seed"], scene_id=f"{scene_id}-{shot}")
+                    _cache_manifest(motion_dir, ["motion.mp4"], {**motion_params, "actual_provider": actual_provider})
                 else:
-                    actual_provider = client.generate_animation(image_path, scene["motion_prompt"], config.animation_model,
-                        config.animation_resolution, config.clip_seconds, motion_path, seed=motion_params["seed"], scene_id=f"{scene_id}-{shot}")
-                metadata = probe(motion_path)
-                if metadata.get("width", 0) < 1 or metadata["duration"] < config.clip_seconds - .1:
-                    raise ValueError("Анимация не покрывает запрошенную длительность. Статичные кадры не подставляются.")
-                _cache_manifest(motion_dir, ["motion.mp4"], {**motion_params, "actual_provider": actual_provider})
-            else:
-                actual_provider = motion_cached["actual_provider"]
-            if config.animation_mode == "loop":
-                # The procedural trajectories are already periodic. AI clips get
-                # an explicit short end-to-start crossfade, always forward.
+                    actual_provider = motion_cached["actual_provider"]
+                # Cached provider success is insufficient: decode every selected
+                # scene again and ensure it still satisfies requested I2V mode.
+                metadata = verify_video(motion_path, ctx=ctx)
+                if scene_provider != "asset" and metadata["duration"] < config.clip_seconds-.1:
+                    raise ValueError(f"{scene_id}: анимация короче запроса; статичные кадры не подставляются.")
+                motion_check = {"status":"user_clip_unreviewed" if scene_provider == "asset" else "explicit_camera" if scene_provider == "camera" else "procedural_demo", "visual_reviewed":False}
                 if scene_provider in {"local", "fal"}:
-                    cycle_path = motion_dir / "motion_cycle.mp4"
-                    if not cycle_path.is_file():
-                        _cycle(motion_path, cycle_path, ctx)
-                    clips.append(cycle_path)
+                    from .motion_validation import inspect_local_motion
+                    motion_check = inspect_local_motion(motion_path)
+                    actual_ai = actual_provider.get("ai_generated") or actual_provider.get("provider") in {"fal", "local_ltx"}
+                    if not actual_ai:
+                        motion_check = {"status":"rejected", "reason":"Исполнитель не подтверждает запрошенный I2V; подмена камерой запрещена.", "visual_reviewed":False}
+                timed["motion_validation_status"] = motion_check["status"]
+                clip_report = {"path":str(motion_path), "sha256":_file_hash(motion_path), "metadata":metadata,
+                               "actual_provider":actual_provider, "requested_motion_mode":scene_provider,
+                               "motion_check":motion_check, "cache_key":motion_dir.name, "cached":bool(motion_cached)}
+                timed["clips"].append(clip_report)
+                atomic_json(output_dir/"blocks.json", {"status":"in_progress", "scenes":plan_scenes})
+                if scene_provider in {"local", "fal"} and motion_check["status"] != "local_motion_observed":
+                    raise ValueError(f"{scene_id}: {motion_check.get('reason', 'Движение объектов не подтверждено')}. Клип сохранён; новая платная генерация не выполнялась.")
+                if config.animation_mode == "loop" or imported_clip:
+                    # The procedural trajectories are already periodic. AI clips get
+                    # an explicit short end-to-start crossfade, always forward.
+                    if scene_provider in {"local", "fal", "asset"}:
+                        cycle_path = motion_dir / "motion_cycle.mp4"
+                        cycle_manifest = motion_dir/"cycle.json"
+                        try:
+                            cycle_data = _read_json(cycle_manifest)
+                            cycle_valid = cycle_data.get("preparation_version") == "source-fps-lossless-v1" and cycle_data["source_sha256"] == _file_hash(motion_path) and cycle_data["sha256"] == _file_hash(cycle_path)
+                        except (OSError, ValueError, KeyError):
+                            cycle_valid = False
+                        if not cycle_valid:
+                            _cycle(motion_path, cycle_path, ctx)
+                        cycle_metadata = verify_video(cycle_path, ctx=ctx)
+                        atomic_json(cycle_manifest, {"preparation_version":"source-fps-lossless-v1", "source_sha256":_file_hash(motion_path), "sha256":_file_hash(cycle_path), "metadata":cycle_metadata})
+                        clips.append(cycle_path)
+                    else:
+                        clips.append(motion_path)
                 else:
                     clips.append(motion_path)
-            else:
-                clips.append(motion_path)
-            provenance.append({"scene_id": scene_id, "shot": shot, "image_key": image_dir.name, "motion_key": motion_dir.name,
-                               "seed": motion_params["seed"], "actual_provider": actual_provider, "cached": bool(motion_cached)})
+                period = probe(clips[-1])["duration"]
+                clip_report.update(cycle_path=str(clips[-1]), cycle_sha256=_file_hash(clips[-1]), measured_cycle_seconds=period, repeats=math.ceil(audio["duration"]/period))
+                provenance.append({"scene_id": scene_id, "block_id":scene["block_id"], "requested_motion_mode":scene_provider, "validation":motion_check, "source_clip":str(motion_path), "source_metadata":metadata, "cycle_period_seconds":period, "shot": shot, "image_key": image_dir.name, "motion_key": motion_dir.name,
+                                   "seed": motion_params["seed"], "actual_provider": actual_provider, "cached": bool(motion_cached)})
         end_frame = target_frames if index == len(scenes)-1 else round(timed["end"] / total_duration * target_frames)
         frames = max(1, end_frame - previous_frame)
         segment_start = previous_frame / config.fps
@@ -746,14 +1269,29 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         scene_cues = [{**cue, "start": max(0, cue["start"]-segment_start), "end": min(segment_end-segment_start, cue["end"]-segment_start), "words":[{**w,"start":max(0,w["start"]-segment_start),"end":min(segment_end-segment_start,w["end"]-segment_start)} for w in cue.get("words",[]) if w["end"]>segment_start and w["start"]<segment_end]}
                       for cue in cues if cue["end"] > segment_start and cue["start"] < segment_end]
         write_captions(scene_cues, output_dir, config, stem=scene_id)
-        source_args = ["-stream_loop", "-1", "-i", str(clips[0])]
-        if config.animation_mode == "continuous":
+        if scene_provider == "camera":
+            source_args = ["-loop", "1", "-framerate", str(config.fps), "-i", str(image_path)]
+            timed["motion_validation_status"] = "explicit_camera"
+            provenance.append({"scene_id":scene_id,"block_id":scene["block_id"],"requested_motion_mode":"camera",
+                               "actual_provider":{"provider":"local_camera","ai_generated":False},"source_image":str(image_path),
+                               "image_key":image_dir.name,"motion_key":None,"cached":False,"generated_seconds":0})
+        else:
+            source_args = ["-stream_loop", "-1", "-i", str(clips[0])]
+        if config.animation_mode == "continuous" and scene_provider not in {"camera","asset"}:
             listing = output_dir / f"{scene_id}-shots.ffconcat"
             _write_concat(listing, clips)
             source_args = ["-f", "concat", "-safe", "0", "-i", str(listing)]
         segment = output_dir / f"{scene_id}.mp4"
         temporary = output_dir / f"{scene_id}.partial.mp4"
         filters = _fit_filter(width, height, config.fit) + f",fps={config.fps}"
+        from studio.camera import CameraTransform, effective_camera, camera_filter, camera_path
+        selected_camera = effective_camera(config, scene["block_id"], index)
+        if scene_provider == "camera" and not selected_camera.enabled:
+            # Preserve the existing explicit zoom mode for legacy projects.
+            selected_camera = CameraTransform(enabled=True, preset="zoom_in")
+        if selected_camera.enabled and (scene_provider == "camera" or selected_camera.apply_to_animation):
+            filters += "," + camera_filter(selected_camera, width, height, config.fps, frames, index)
+            timed["camera"] = camera_path(selected_camera, index)
         if config.subtitles:
             # cwd keeps paths fixed ASCII; user text is only ever in a data file.
             filters += f",ass={scene_id}.ass:fontsdir='{fonts_dir}'"
@@ -781,7 +1319,8 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         ctx.check_cancel()
         os.replace(temporary, segment)
         rendered.append(segment)
-        timed.update(render_start=segment_start, render_end=segment_end, image_cache_key=image_dir.name)
+        timed.update(render_start=segment_start, render_end=segment_end, image_cache_key=image_dir.name, rendered_segment=str(segment), subtitle_file=scene_id+".ass", status="rendered")
+        atomic_json(output_dir/"blocks.json", {"status":"in_progress", "scenes":plan_scenes})
     listing = output_dir / "scenes.ffconcat"
     _write_concat(listing, rendered)
     ctx.progress(.83, "export", "Сборка MP4 и единой звуковой дорожки")
@@ -789,7 +1328,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     final_duration = target_frames / config.fps
     ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing),
              "-i", str(output_dir / "narration.wav"), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
-             "-b:a", "192k", "-ar", "48000", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,apad", "-t", str(final_duration),
+             "-b:a", "192k", "-ar", "48000", "-af", _narration_export_filter(final_duration), "-t", str(final_duration),
              "-movflags", "+faststart", str(temporary)], timeout=7200)
     if hook_manifest:
         # The narration remains complete. Extend adds an explicit prefix and
@@ -801,11 +1340,28 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             prefix_frames=round(config.hook.duration*config.fps);shift=prefix_frames/config.fps
             folder=output_dir/"hook-prefix";folder.mkdir(exist_ok=True)
             write_subtitles([Cue(start=0,end=shift,text=selected_text)] if selected_text else [],Subtitles(position="center",size=70,background=True,animation="pop"),folder,width,height)
-            audioargs=["-i",str(hook_voice["path"])] if hook_voice else ["-f","lavfi","-i","anullsrc=r=48000:cl=mono"]
             prefix=folder/"prefix.mp4"
-            ctx.run([ffmpeg(),"-nostdin","-v","error","-y","-loop","1","-framerate",str(config.fps),"-i",str(image_paths[0]),*audioargs,"-vf",_fit_filter(width,height,config.fit)+f",ass=captions.ass:fontsdir='{fonts_dir}'","-frames:v",str(prefix_frames),"-af","apad","-t",str(shift),"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-threads","2","-c:a","aac","-ar","48000","-ac","1",str(prefix)],cwd=folder,timeout=7200)
-            concat=folder/"extend.ffconcat";_write_concat(concat,[prefix,temporary]);extended=output_dir/"hook-extended.mp4"
-            ctx.run([ffmpeg(),"-nostdin","-v","error","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy","-movflags","+faststart",str(extended)],timeout=7200)
+            ctx.run([ffmpeg(),"-nostdin","-v","error","-y","-loop","1","-framerate",str(config.fps),"-i",str(image_paths[0]),"-vf",_fit_filter(width,height,config.fit)+f",ass=captions.ass:fontsdir='{fonts_dir}'","-frames:v",str(prefix_frames),"-an","-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-threads","2",str(prefix)],cwd=folder,timeout=7200)
+            # Join PCM before its one delivery encode. Concatenating separate
+            # AAC MP4s accumulates encoder priming and moves the narrated block
+            # away from its declared caption/scene boundary.
+            prefix_audio=folder/"prefix.wav"
+            prefix_samples=round(shift*48000);spoken_samples=0
+            with wave.open(str(prefix_audio),"wb") as padded:
+                padded.setnchannels(1);padded.setsampwidth(2);padded.setframerate(48000)
+                if hook_voice:
+                    with wave.open(str(hook_voice["path"]),"rb") as spoken:
+                        if spoken.getparams()[:3]!=(1,2,48000) or spoken.getnframes()>prefix_samples:
+                            raise ValueError("Полная озвучка хука не помещается в его интервал; увеличьте длительность.")
+                        spoken_samples=spoken.getnframes()
+                        while pcm:=spoken.readframes(240000):padded.writeframes(pcm)
+                padded.writeframes(b"\0"*((prefix_samples-spoken_samples)*2))
+            extended_audio=output_dir/"narration-with-hook.wav"
+            _concat_wav([prefix_audio,output_dir/"narration.wav"],extended_audio)
+            concat=folder/"extend.ffconcat";_write_concat(concat,[prefix,*rendered]);extended=output_dir/"hook-extended.mp4"
+            ctx.run([ffmpeg(),"-nostdin","-v","error","-y","-f","concat","-safe","0","-i",str(concat),"-i",str(extended_audio),
+                     "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","192k","-ar","48000",
+                     "-af",_narration_export_filter(final_duration+shift),"-t",str(final_duration+shift),"-movflags","+faststart",str(extended)],timeout=7200)
             os.replace(extended,temporary);final_duration+=shift
             for scene in plan_scenes:
                 for k in ("start","end","render_start","render_end"): scene[k]+=shift
@@ -813,7 +1369,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             if selected_text: cues.insert(0,{"start":0,"end":shift,"text":selected_text})
             write_captions(cues,output_dir,config)
             atomic_json(output_dir/"subtitle_cues.json",{"text_source":"narration_script_plus_explicit_hook","timing_source":"measured_phrase_audio","cues":cues})
-            hook_manifest["time_map"]={"prefix_seconds":shift,"content_to_final":"t + prefix_seconds","reversible":True}
+            hook_manifest["time_map"]={"prefix_seconds":shift,"prefix_samples":prefix_samples,"sample_rate":48000,"content_to_final":"t + prefix_seconds","reversible":True,"audio_source":"narration-with-hook.wav"}
         elif hook_voice:
             mixed=output_dir/"hook-voice-mixed.mp4"
             graph=f"[0:a]volume='{config.hook.source_volume}':enable='between(t,0,{config.hook.duration})'[base];[base][1:a]amix=inputs=2:duration=first:normalize=0[a]"
@@ -836,20 +1392,42 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             if not config.thumbnail_style.source_asset_id: raise ValueError("Выберите изображение обложки.")
             source=Path(ctx.asset(config.thumbnail_style.source_asset_id)["path"])
         elif config.thumbnail_style.source=="generate":
-            source=output_dir/"thumbnail-source.png"
-            client.generate_image(config.thumbnail_style.generation_prompt or config.visual_style+". "+config.title,config.image_model,*config.image_size(),source,seed=config.seed,scene_id="thumbnail")
+            source=output_dir/("thumbnail-source."+(config.openai_image.output_format if config.image_provider == "openai" else "png"))
+            thumb_refs=references_for_scene(resolved_references,scenes[0]["block_id"],config.character_lock)
+            thumb_prompt=(config.thumbnail_style.generation_prompt or config.visual_style+". "+config.title)+thumb_refs["prompt"]
+            thumb_identity={"v":ENGINE_VERSION,"provider":config.image_provider,"model":config.image_model,"prompt":thumb_prompt,"size":config.image_size(),"seed":config.seed,"references":thumb_refs["identity"]}
+            if config.image_provider == "openai":
+                thumb_identity["model"]=config.openai_image.model
+                thumb_identity["openai_image"]={key:getattr(config.openai_image,key) for key in ("model","quality","background","output_format")}
+            thumb_dir=cache/"thumbnail-source"/_hash(thumb_identity)
+            thumb_dir.mkdir(parents=True,exist_ok=True)
+            saved_source=thumb_dir/source.name
+            with _artifact_lock(thumb_dir/".lock",ctx):
+                if not _cached(thumb_dir,[saved_source.name]):
+                    if (thumb_dir/"manifest.json").exists():
+                        raise ValueError("Оплаченный исходник обложки повреждён; автоматическая повторная оплата запрещена.")
+                    _require_generation(config,"изображение обложки")
+                    if config.image_provider == "openai":
+                        from studio.openai_images import generate_openai_image
+                        generate_openai_image(config.openai_image,thumb_prompt,saved_source,ctx,width=config.image_size()[0],height=config.image_size()[1],references=thumb_refs["paths"],budget_usd=config.max_video_budget_usd,paid_approved=config.paid_generation_approved,scene_id="thumbnail")
+                    else:
+                        client.generate_image(thumb_prompt,config.image_model,*config.image_size(),saved_source,seed=config.seed,scene_id="thumbnail",references=thumb_refs["paths"] or None)
+                    with Image.open(saved_source) as checked:
+                        checked.verify()
+                    _cache_manifest(thumb_dir,[saved_source.name],thumb_identity)
+                shutil.copy2(saved_source,source)
         thumbmeta=render_thumbnail(source,output_dir/"thumbnail.jpg",config.thumbnail_style,title=config.title,orientation=config.orientation)
         thumbmeta.update(source=config.thumbnail_style.source, image_generation_paid=config.thumbnail_style.source=="generate", api_cost_usd=None if config.thumbnail_style.source=="generate" else 0, composition_api_cost_usd=0)
         atomic_json(output_dir/"thumbnail.json",thumbmeta)
-    metadata = {"title": config.title, "description": narration[:4500], "tags": ["история", "Felinema"],
+    metadata = {"title": config.title, "description": narration[:4500], "tags": ["Felinema", config.language],
                 "chapters": [{"start": round(s["render_start"], 3), "title": s["heading"]} for s in plan_scenes],
                 "contains_synthetic_media": True, "format": "short" if config.orientation != "landscape" and final_duration <=180 else "long",
                 "published": False}
-    if text_client and config.resolved_text_provider() != "local_rules":
-        written = _llm_json(text_client.generate_text(
+    if config.resolved_text_provider() != "local_rules":
+        written = _cached_stage(config,ctx,"metadata",{**text_identity,"language":config.language,"narration":narration},lambda:_llm_json(text_client.generate_text(
             "Return JSON {title:string,description:string,tags:[string]} grounded ONLY in the provided narrated story. "
             "Do not add facts or events. Do not call it verified news. Language=" + config.language + ". Story=" + narration,
-            config.text_model, stage="metadata"))
+            config.text_model, stage="metadata")))
         if any(not isinstance(written.get(key), str) or not written[key].strip() for key in ("title", "description")):
             raise ValueError("Модель вернула неполные метаданные.")
         if not isinstance(written.get("tags"), list) or any(not isinstance(tag, str) for tag in written["tags"]):
@@ -857,15 +1435,18 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         metadata.update(title=written["title"][:100], description=written["description"][:4500], tags=written["tags"][:20])
     atomic_json(output_dir / "metadata.json", metadata)
     plan = {"mode": config.mode, "original_script": config.script_text, "narration_script": narration, "scenes": plan_scenes,
-            "target_duration_seconds": config.target_duration_seconds, "measured_narration_seconds": raw_duration,
+            "target_duration_seconds": config.target_duration_seconds, "duration_mode":config.duration_mode, "duration_range":[config.duration_min_seconds,config.duration_max_seconds], "duration_tolerance_seconds":config.duration_tolerance_seconds, "measured_narration_seconds": raw_duration,
             "duration": final_duration, "output": {"width": width, "height": height, "fps": config.fps, "codec": "h264", "fit": config.fit},
             "native_animation_resolution": config.animation_resolution, "animation_provider": config.animation_provider,
-            "unique_ai_animation_seconds": sum(config.clip_seconds for p in provenance if p["actual_provider"].get("ai_generated") or p["actual_provider"].get("provider")=="fal"), "unique_animation_seconds":len(provenance)*config.clip_seconds, "coverage_mode": config.animation_mode,
-            "caption_timing": "manual" if config.subtitle_cues else "provider_word_alignment" if all(bool(cue.get("words")) for cue in cues) else "measured_phrase_audio", "is_ai_i2v": config.animation_provider in {"fal","local"} and bool(config.animation_indices()), "animated_scene_count":len(config.animation_indices()),
+            "unique_ai_animation_seconds": sum(p.get("source_metadata",{}).get("duration",0) for p in provenance if p["actual_provider"].get("ai_generated") or p["actual_provider"].get("provider")=="fal"), "unique_animation_seconds":sum(p.get("source_metadata",{}).get("duration",0) for p in provenance), "coverage_mode": config.animation_mode,
+            "caption_timing": "manual" if config.subtitle_cues else "provider_word_alignment" if all(bool(cue.get("words")) for cue in cues) else "measured_phrase_audio", "is_ai_i2v": any(p["actual_provider"].get("ai_generated") or p["actual_provider"].get("provider")=="fal" for p in provenance), "animated_scene_count":sum(bool(scene["clips"]) for scene in plan_scenes),
+            "imported_clip_scene_count":sum(scene["requested_motion_mode"]=="asset" for scene in plan_scenes),
+            "all_scenes_ai_i2v":all(scene["requested_motion_mode"] in {"local","fal"} and scene["motion_validation_status"]=="local_motion_observed" for scene in plan_scenes),
             "originality":originality, "hook":hook_manifest, "branding":config.branding.model_dump(), "cache_hits": {"audio": audio_hits, "images": image_hits, "motion": motion_hits}}
     atomic_json(output_dir / "plan.json", plan)
     atomic_json(output_dir / "timeline.json", plan)
-    atomic_json(output_dir / "provenance.json", {"engine": ENGINE_VERSION, "scenes": provenance, "paid_calls": False if not client else "see durable provider journal"})
+    atomic_json(output_dir/"blocks.json", {"status":"rendered_and_decoded", "semantic_visual_review":False, "scenes":plan_scenes, "output":plan["output"], "duration":final_duration})
+    atomic_json(output_dir / "provenance.json", {"engine": ENGINE_VERSION, "scenes": provenance, "paid_calls": False if not paid_client_active else "see durable provider journal"})
     atomic_json(output_dir / "verification.json", {**verification, "width": actual["width"], "height": actual["height"],
                 "duration": actual["duration"], "has_audio": actual["has_audio"], "caption_words_match": True,
                 "caption_timing": plan["caption_timing"], "windows_tested": False})
@@ -873,7 +1454,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     files = [p.name for p in output_dir.iterdir() if p.is_file() and ".partial." not in p.name and p.suffix in {".json", ".mp4", ".wav", ".jpg", ".srt", ".ass", ".diff"}]
     return {"files": sorted(files), "output": "output.mp4", "outputs": [{"filename": "output.mp4", **actual}],
             "plan": plan, "warnings": preflight["warnings"], "estimate": actual_estimate, "cache_hits": plan["cache_hits"],
-            "duration": final_duration, "demo": config.animation_provider == "demo", "paid_api_calls": 0 if not client else None}
+            "duration": final_duration, "demo": config.animation_provider == "demo", "paid_api_calls": 0 if not paid_client_active else None}
 
 
 def _write_concat(path: Path, items: list[Path]):

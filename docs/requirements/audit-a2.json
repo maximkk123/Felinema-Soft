@@ -1001,7 +1001,9 @@
         "frontend/src/SubtitleGallery.tsx",
         "frontend/src/SubtitleCueEditor.tsx",
         "tests/test_subtitle_v3.py",
-        "frontend/tests/subtitles-v3.spec.ts"
+        "frontend/tests/subtitles-v3.spec.ts",
+        "tests/test_subtitle_script_size.py",
+        "scripts/verify_multilingual_story.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_subtitle_v3.py tests/test_story_features.py tests/test_story_layout_paths.py tests/test_editor.py",
       "evidence": [
@@ -1013,11 +1015,14 @@
         "docs/demo/v7/subtitles/manifest.json",
         "docs/verification/captions-v3/tests.xml",
         "docs/demo/v7/subtitles/footage-manifest.json",
-        "docs/demo/v7/subtitles/footage-contact-sheet.jpg"
+        "docs/demo/v7/subtitles/footage-contact-sheet.jpg",
+        "docs/demo/v7/subtitle-script-size-tests.xml",
+        "Seven real libass pixel tests passed; combined policy/multilingual/Story focused run: 34 passed, 5 unrelated expensive render cases deselected.",
+        "docs/demo/v7/multilingual/verification.json"
       ],
-      "missing_work": "Native Russian long name/numbers and 1080p/4K aspect samples reviewed selectively; face/important-object avoidance and all supported writing systems still need coverage.",
+      "missing_work": "All supported scripts, selected custom fonts, face/important-object avoidance and native-language reading quality remain incompletely reviewed. Current glyph-size checks establish selected technical fixtures, not semantic/native language acceptance.",
       "blockers": [],
-      "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence. Three additional 8.98s captions over attributed existing Sintel 720x720 excerpt were fully decoded; 18 sampled frames and full-size bounce frame visually inspected. New Russian test narration replaces film audio; no dialogue translation or exact word alignment claimed.",
+      "current_state": "Russian long-name/number and selected 1080p/4K layouts rendered; automatic Noto fallback now compensates actual libass font-cell metrics for Arabic/CJK/Hebrew/Devanagari while preserving explicitly selected/imported font sizing. Real pixel tests cover readable glyph heights, Arabic two-line baseline spacing, original cue preservation and bounds.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -1039,7 +1044,11 @@
         "frontend/src/SubtitleGallery.tsx",
         "frontend/src/SubtitleCueEditor.tsx",
         "tests/test_subtitle_v3.py",
-        "frontend/tests/subtitles-v3.spec.ts"
+        "frontend/tests/subtitles-v3.spec.ts",
+        "studio/subtitle_import.py",
+        "tests/test_subtitle_import_v7.py",
+        "frontend/tests/subtitle-import-v7.spec.ts",
+        "scripts/verify_subtitle_import.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_subtitle_v3.py tests/test_story_features.py tests/test_story_layout_paths.py tests/test_editor.py",
       "evidence": [
@@ -1049,11 +1058,15 @@
         "Current source reconciliation 2026-10-15: 32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
         "docs/demo/v7/subtitles/README.md",
         "docs/demo/v7/subtitles/manifest.json",
-        "docs/verification/captions-v3/tests.xml"
+        "docs/verification/captions-v3/tests.xml",
+        "docs/demo/v7/subtitle-import/README.md",
+        "docs/demo/v7/subtitle-import/tests.xml",
+        "docs/demo/v7/subtitle-import/browser.xml",
+        "docs/demo/v7/subtitle-import/rendered-result.json"
       ],
       "missing_work": "Actual provided word intervals are honored and validated; Story phrase timing is measured from final speech, but real natural word alignment and film retiming through every edit/speed/repeat remain unverified.",
       "blockers": [],
-      "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
+      "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence. Explicit external cue/word JSON import now validates against loaded audio duration and exact cue text, previews before applying, retains undo/redo and emits no generated timings. Real browser workflow imported measured individual speech-clip bounds and preserved all four intervals through a General MP4 export and playback.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -1075,7 +1088,11 @@
         "frontend/src/SubtitleGallery.tsx",
         "frontend/src/SubtitleCueEditor.tsx",
         "tests/test_subtitle_v3.py",
-        "frontend/tests/subtitles-v3.spec.ts"
+        "frontend/tests/subtitles-v3.spec.ts",
+        "studio/subtitle_import.py",
+        "tests/test_subtitle_import_v7.py",
+        "frontend/tests/subtitle-import-v7.spec.ts",
+        "scripts/verify_subtitle_import.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_subtitle_v3.py tests/test_story_features.py tests/test_story_layout_paths.py tests/test_editor.py",
       "evidence": [
@@ -1085,11 +1102,20 @@
         "Current source reconciliation 2026-10-15: 32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
         "docs/demo/v7/subtitles/README.md",
         "docs/demo/v7/subtitles/manifest.json",
-        "docs/verification/captions-v3/tests.xml"
+        "docs/verification/captions-v3/tests.xml",
+        "docs/demo/v7/subtitle-import/README.md",
+        "docs/demo/v7/subtitle-import/tests.xml",
+        "docs/demo/v7/subtitle-import/browser.xml",
+        "docs/demo/v7/subtitle-import/rendered-result.json",
+        "docs/validation/v7/story/cache-only-tests.xml",
+        "docs/validation/v7/story/manual-cache-tests.xml",
+        "docs/validation/v7/story/manual-revision-tests.xml",
+        "docs/validation/v7/story/voice-revision-tests.xml",
+        "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json"
       ],
-      "missing_work": "Cue text/word/time/speaker edits, split/merge/undo/redo/audio preview and SRT/VTT/ASS/JSON implemented. Completed Story separate revoice/synchronization action still missing.",
+      "missing_work": "Imported word timestamps and cue editing are tested, including completed Story binding and explicit per-block voice revision. Natural speech alignment and the complete language-translation/versioning workflow remain unverified; no native listening quality claim.",
       "blockers": [],
-      "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
+      "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence. Explicit external cue/word JSON import now validates against loaded audio duration and exact cue text, previews before applying, retains undo/redo and emits no generated timings. Real browser workflow imported measured individual speech-clip bounds and preserved all four intervals through a General MP4 export and playback. Story now loads finalized narration cues into the actual subtitle_cues field; browser evidence covers split+new720p cache-only export with unchanged media hashes. A separate per-block voice revision was exercised through three real renders.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -1121,11 +1147,16 @@
         "Current source reconciliation 2026-10-15: 32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
         "docs/demo/v7/subtitles/README.md",
         "docs/demo/v7/subtitles/manifest.json",
-        "docs/verification/captions-v3/tests.xml"
+        "docs/verification/captions-v3/tests.xml",
+        "docs/validation/v7/story/cache-only-tests.xml",
+        "docs/validation/v7/story/manual-cache-tests.xml",
+        "docs/validation/v7/story/manual-revision-tests.xml",
+        "docs/validation/v7/story/voice-revision-tests.xml",
+        "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json"
       ],
-      "missing_work": "Native preview/export share ASS renderer; local editor preview does not generate paid media. Full completed-Story compositing-only rerender and actual AE parity remain unverified.",
+      "missing_work": "Native cache-only compositing behavior is tested on local/adapter fixtures. Actual After Effects parity, advanced reference parity and live-provider asset reuse remain unverified.",
       "blockers": [],
-      "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
+      "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence. Completed Story cache-only compositing can reuse measured speech/images/motion when subtitle styling or output resolution changes; missing cache stages stop instead of invoking generation. Agent C supplied real poisoned-generator regression evidence.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -1147,21 +1178,24 @@
         "frontend/src/SubtitleGallery.tsx",
         "frontend/src/SubtitleCueEditor.tsx",
         "tests/test_subtitle_v3.py",
-        "frontend/tests/subtitles-v3.spec.ts"
+        "frontend/tests/subtitles-v3.spec.ts",
+        "studio/subtitle_policy.py",
+        "studio/render.py",
+        "autotube/story.py",
+        "frontend/src/ChannelWorkspace.tsx",
+        "tests/test_subtitle_policy_v7.py",
+        "frontend/tests/subtitle-policy-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_subtitle_v3.py tests/test_story_features.py tests/test_story_layout_paths.py tests/test_editor.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_subtitle_policy_v7.py tests/test_subtitle_v3.py; cd frontend && FELINEMA_TEST_URL=http://127.0.0.1:8874 npx playwright test tests/subtitle-policy-v7.spec.ts",
       "evidence": [
-        "Fresh local subtitle regression suite and real browser test logged in docs/verification/captions-v3/.",
-        "32 gallery videos and six new Russian phrase-aligned speech videos in /workspace/felinema-v7-evidence/subtitles; 1080 landscape/portrait/square and 4K landscape/portrait.",
-        "Visual frame review performed; waveform RMS/peak measured, but no listening review or real word alignment is claimed.",
-        "Current source reconciliation 2026-10-15: 32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
-        "docs/demo/v7/subtitles/README.md",
-        "docs/demo/v7/subtitles/manifest.json",
-        "docs/verification/captions-v3/tests.xml"
+        "docs/demo/v7/SUBTITLE_POLICY_RU.md",
+        "docs/demo/v7/subtitle-policy-tests.xml",
+        "docs/demo/v7/subtitle-policy-browser.xml",
+        "Fresh 58 Python tests passed; actual FFmpeg/libass frame contains keyword accent pixels. Real Chromium workflow passed (14.1s), including local Story export, same preset per scene and output playback."
       ],
-      "missing_work": "Automatic niche/tempo/readability based preset choice, pinned family policy and semantic keyword emphasis are not implemented as a complete autonomous decision path.",
+      "missing_work": "Semantic appropriateness across varied niches and real production speech remains unverified; implemented keyword selection uses disclosed local lexical heuristics, not an evaluated semantic model. No full-film/reference quality claim.",
       "blockers": [],
-      "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
+      "current_state": "Implemented deterministic per-video auto/pinned subtitle policy: course niche/style lexical signals, actual cue tempo/readability, family constraints, font/color/position/size locks, real rendered keyword accents. Story freezes one selection for all scenes; preview explains its sample-only scope. Source text and provided times remain unchanged.",
       "last_reconciled": "2026-10-15"
     },
     {

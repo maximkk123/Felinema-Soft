@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,44.0,&H00EADE80,&H009bb1e9,&H66161715,&H66161715,-1,0,0,0,100,100,0.0,0,3,4.0,1.0,8,55,55,96,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.33,Default,,0,0,0,,{\b700}At dusk, the cat noticed a small light across\Nthe
+Dialogue: 0,0:00:03.33,0:00:04.02,Default,,0,0,0,,{\b700}quiet sea.
+Dialogue: 0,0:00:04.02,0:00:07.87,Default,,0,0,0,,{\b700}She followed the path slowly, watching the\Nwaves and listening
+Dialogue: 0,0:00:07.87,0:00:08.25,Default,,0,0,0,,{\b700}to the
+Dialogue: 0,0:00:08.25,0:00:12.21,Default,,0,0,0,,{\b700}wind. Her friends waited near the\Nlighthouse and kept the
+Dialogue: 0,0:00:12.21,0:00:12.70,Default,,0,0,0,,{\b700}lantern
+Dialogue: 0,0:00:12.70,0:00:13.59,Default,,0,0,0,,{\b700}shining.
+Dialogue: 0,0:00:13.59,0:00:16.04,Default,,0,0,0,,{\b700}The light showed her a safe path home.
+Dialogue: 0,0:00:16.04,0:00:19.94,Default,,0,0,0,,{\b700}She crossed the wooden bridge, reached\Nthe warm house, and
+Dialogue: 0,0:00:19.94,0:00:20.48,Default,,0,0,0,,{\b700}told her
+Dialogue: 0,0:00:20.48,0:00:22.13,Default,,0,0,0,,{\b700}friends about the journey.
+Dialogue: 0,0:00:22.13,0:00:25.17,Default,,0,0,0,,{\b700}They shared a meal and watched the stars\Nabove the
+Dialogue: 0,0:00:25.17,0:00:25.42,Default,,0,0,0,,{\b700}sea.

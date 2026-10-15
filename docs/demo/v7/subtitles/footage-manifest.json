@@ -1,0 +1,93 @@
+{
+  "source": "docs/demo/0.8/editor/action-manual-selection/output.mp4",
+  "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
+  "copyright": "Sintel © Blender Foundation | durian.blender.org",
+  "license": "CC BY 3.0",
+  "source_scope": "Previously rendered 36.5s action excerpt; first measured narration-duration seconds reused. Existing attribution stays visible.",
+  "narration": "New Russian eSpeak test phrases for typography; replaces original soundtrack, not translation of dialogue.",
+  "word_alignment": false,
+  "audio_source_sha256": "2adb3f840a43c07e3f40eec4c48951df76ab99281d7ac93b979924da7042bccf",
+  "api_spend_usd": 0,
+  "outputs": [
+    {
+      "preset": "bounce_caption",
+      "video": "footage/bounce_caption/output.mp4",
+      "sha256": "89eaae92b2f0ea7723e04c4625d1ad2e9077e777ffa0004862b59e6d1d83781d",
+      "probe": {
+        "type": "video",
+        "duration": 9.0,
+        "width": 720,
+        "height": 720,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": "bt709",
+        "sample_rate": 22050,
+        "bytes": 1866619,
+        "video_start_time": 0.0,
+        "video_duration": 9.0,
+        "audio_start_time": 0.0,
+        "audio_duration": 8.977007
+      },
+      "full_decode": true
+    },
+    {
+      "preset": "reveal_phrase",
+      "video": "footage/reveal_phrase/output.mp4",
+      "sha256": "66d728a4ae89694fcd497fcc743cc5e34f31f8ea717e331ddd840bcd42838ffb",
+      "probe": {
+        "type": "video",
+        "duration": 9.0,
+        "width": 720,
+        "height": 720,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": "bt709",
+        "sample_rate": 22050,
+        "bytes": 1745942,
+        "video_start_time": 0.0,
+        "video_duration": 9.0,
+        "audio_start_time": 0.0,
+        "audio_duration": 8.977007
+      },
+      "full_decode": true
+    },
+    {
+      "preset": "box",
+      "video": "footage/box/output.mp4",
+      "sha256": "0d72ec8fcb669c8947d5e79bee01a0fe1dfdaeb108e5965c9e80dd85efbf3f82",
+      "probe": {
+        "type": "video",
+        "duration": 9.0,
+        "width": 720,
+        "height": 720,
+        "has_audio": true,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "fps": "24/1",
+        "color_transfer": null,
+        "color_primaries": null,
+        "color_space": "bt709",
+        "sample_rate": 22050,
+        "bytes": 1711120,
+        "video_start_time": 0.0,
+        "video_duration": 9.0,
+        "audio_start_time": 0.0,
+        "audio_duration": 8.977007
+      },
+      "full_decode": true
+    }
+  ],
+  "limits": [
+    "720x720 inherited excerpt, not native 4K.",
+    "Phrase boundaries measured; internal splits approximate.",
+    "Selected frames inspected, no full film/reference/AE acceptance or listening review."
+  ]
+}

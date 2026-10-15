@@ -148,6 +148,8 @@ def test_resumable_upload_and_no_duplicate_after_thumbnail_failure(tmp_path):
         if request.method=='PUT' and '/session/' in request.url.path:
             if request.headers.get('content-range')=='bytes */6': return httpx.Response(308)
             return httpx.Response(200,json={'id':'youtube-video'})
+        if request.method=='GET' and request.url.path.endswith('/videos'):
+            return httpx.Response(200,json={'items':[{'id':'youtube-video','snippet':{'channelId':'UC'+'x'*22,'title':'Story','description':'','tags':[],'categoryId':'22','defaultLanguage':'ru'},'status':{'privacyStatus':'private'}}]})
         if request.url.path.endswith('/thumbnails/set'): return httpx.Response(503)
         raise AssertionError(str(request.url))
     publisher,store=publisher_fixture(handler)
@@ -159,7 +161,8 @@ def test_resumable_upload_and_no_duplicate_after_thumbnail_failure(tmp_path):
     assert len([r for r in requests if r.method=='POST' and r.url.path.endswith('/videos')])==1
     assert 'test-token' not in journal.read_text(encoding='utf-8')
     assert 'session/123' not in journal.read_text(encoding='utf-8')
-    thumbnail=tmp_path/'thumb.jpg'; thumbnail.write_bytes(b'image')
+    from PIL import Image
+    thumbnail=tmp_path/'thumb.jpg';Image.new('RGB',(1280,720),'#123456').save(thumbnail)
     for _ in range(3): publisher.upload_thumbnail(channel='main',youtube_channel_id='UC'+'x'*22,video_id='youtube-video',thumbnail=thumbnail,journal=journal)
     with pytest.raises(PublicationBlocked): publisher.upload_thumbnail(channel='main',youtube_channel_id='UC'+'x'*22,video_id='youtube-video',thumbnail=thumbnail,journal=journal)
     assert len([r for r in requests if r.method=='POST' and r.url.path.endswith('/videos')])==1
@@ -206,6 +209,7 @@ def test_workflow_roles_review_off_no_search(tmp_path,monkeypatch):
     from autotube.workflows import Workflow
     service,_=fake_service(tmp_path)
     config=service.config(); config.mode='live'; config.budget.paid_operations_approved=True; config.llm.model='configured-model'
+    config.production.story['generation_count']=1  # This fixture intentionally supplies one complete story block.
     episode=service._insert_episode('main','slot','custom',config,config.production)
     workflow=Workflow(service,episode,config,config.production)
     roles=[]

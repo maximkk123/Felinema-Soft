@@ -77,6 +77,30 @@ def _filehash(path):
     return digest.hexdigest()
 
 
+def _voice_request_identity(payload, request_revision):
+    """Version a deliberate voice regeneration without changing API fields.
+
+    Revision zero keeps the original content hash. A persisted block/version/
+    scope token distinguishes an explicit regeneration from a technical retry.
+    """
+    if request_revision is None or type(request_revision) is int and request_revision==0:
+        return payload
+    if type(request_revision) is int:
+        valid=1<=request_revision<=2147483647
+    elif isinstance(request_revision,dict):
+        valid=(set(request_revision)<= {'block_id','version','scope','channel_id','episode_id'}
+               and {'block_id','version'}<=set(request_revision)
+               and type(request_revision['version']) is int and 1<=request_revision['version']<=2147483647
+               and all(isinstance(value,str) and value.strip() and len(value)<=200
+                       for key,value in request_revision.items() if key!='version'))
+        request_revision=dict(request_revision)
+    else:
+        valid=False
+    if not valid:
+        raise ProviderError('Версия озвучки должна быть положительным целым или сохранённой идентичностью блока/версии.')
+    return {**payload,'_felinema_voice_revision':request_revision}
+
+
 class BudgetLedger:
     def __init__(self, data_dir: Path):
         self.root = Path(data_dir)
@@ -107,6 +131,9 @@ class BudgetLedger:
             for name in ('channel_id','channel_day','channel_month'):
                 if name not in columns:
                     db.execute('ALTER TABLE operations ADD COLUMN '+name+' TEXT')
+            for name,kind in (('batch_credit_hash','TEXT'),('batch_total_micros','INTEGER')):
+                if name not in columns:
+                    db.execute('ALTER TABLE operations ADD COLUMN '+name+' '+kind)
             db.execute('CREATE INDEX IF NOT EXISTS operations_channel ON operations(channel_id,channel_month,channel_day)')
             db.execute('CREATE INDEX IF NOT EXISTS operations_channel_created ON operations(channel_id,created)')
 
@@ -122,14 +149,38 @@ class BudgetLedger:
             row = db.execute('SELECT * FROM operations WHERE request_hash=?', (request_hash,)).fetchone()
             return dict(row) if row else None
 
-    def reserve(self, *, request_hash, job_id, scene_id, stage, provider, model, endpoint, amount_usd, budget_usd, monthly_limit_usd=None, channel_id=None,channel_daily_limit_usd=None,channel_monthly_limit_usd=None,channel_timezone='UTC'):
+    def reserve(self, *, request_hash, job_id, scene_id, stage, provider, model, endpoint, amount_usd, budget_usd, monthly_limit_usd=None, channel_id=None,channel_daily_limit_usd=None,channel_monthly_limit_usd=None,channel_timezone='UTC',batch_credit_hash=None,_batch_hold=False):
         amount = _money(amount_usd)
         limit = _money(budget_usd)
+        if _batch_hold and batch_credit_hash:
+            raise ProviderError('Нельзя создавать резерв партии за счёт другой партии.')
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM operations WHERE request_hash=?', (request_hash,)).fetchone()
             if row:
+                if _batch_hold:
+                    if (row['batch_total_micros'] is None or row['job_id']!=job_id or row['channel_id']!=channel_id
+                            or row['batch_total_micros']!=amount or row['stage']!=stage or row['model']!=model or row['scene_id']!=scene_id):
+                        raise ProviderError('Резерв партии уже связан с другими параметрами.')
+                elif row['batch_total_micros'] is not None:
+                    raise ProviderError('ID резерва партии нельзя использовать для запроса провайдеру.')
+                # A duplicate operation never consumes a second credit, even
+                # after the unused part of its batch has been released.
                 return dict(row), False
+            if batch_credit_hash:
+                hold=db.execute('SELECT * FROM operations WHERE request_hash=?',(batch_credit_hash,)).fetchone()
+                if (not hold or hold['batch_total_micros'] is None or hold['status']!='batch_reserved'
+                        or hold['confirmed_micros'] is not None):
+                    raise ProviderError('Активный резерв партии не найден; новый запрос не отправлен.')
+                if hold['job_id']!=job_id or hold['channel_id']!=channel_id:
+                    raise ProviderError('Резерв партии относится к другому заданию или каналу.')
+                if amount>hold['reservation_micros']:
+                    raise BudgetExceeded('Запрос превышает оставшийся резерв партии; доплата автоматически не разрешается.')
+                # Transfer credit inside the same write transaction as the
+                # actual reservation. Competing jobs never observe freed funds.
+                # Any subsequent cap failure rolls this deduction back.
+                db.execute('UPDATE operations SET reservation_micros=reservation_micros-?,updated=? WHERE operation_id=?',
+                           (amount,_now(),hold['operation_id']))
             monthly = db.execute("SELECT value FROM settings WHERE key='monthly_limit_micros'").fetchone()[0]
             if monthly_limit_usd is not None:
                 monthly = min(monthly, _money(monthly_limit_usd))
@@ -160,11 +211,40 @@ class BudgetLedger:
             ident = uuid.uuid4().hex
             now = _now()
             db.execute('''INSERT INTO operations(operation_id,request_hash,job_id,scene_id,stage,provider,model,status,reservation_micros,month,endpoint,created,updated)
-                          VALUES(?,?,?,?,?,?,?,'reserved',?,?,?,?,?)''',
-                       (ident, request_hash, job_id, scene_id, stage, provider, model, amount, _month(), endpoint, now, now))
-            db.execute('UPDATE operations SET channel_id=?,channel_day=?,channel_month=? WHERE operation_id=?',(channel_id,channel_day,channel_month,ident))
+                          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                       (ident, request_hash, job_id, scene_id, stage, provider, model, 'batch_reserved' if _batch_hold else 'reserved', amount, _month(), endpoint, now, now))
+            db.execute('UPDATE operations SET channel_id=?,channel_day=?,channel_month=?,batch_credit_hash=?,batch_total_micros=? WHERE operation_id=?',
+                       (channel_id,channel_day,channel_month,batch_credit_hash,amount if _batch_hold else None,ident))
             row = db.execute('SELECT * FROM operations WHERE operation_id=?', (ident,)).fetchone()
             return dict(row), True
+
+    def reserve_batch(self, *, request_hash,job_id,amount_usd,budget_usd,scene_id=None,stage='batch_hold',model='budget_hold',
+                      monthly_limit_usd=None,channel_id=None,channel_daily_limit_usd=None,channel_monthly_limit_usd=None,channel_timezone='UTC'):
+        """Atomically hold the full approved batch before its first paid POST.
+
+        This local journal entry cannot be submitted to a provider. Each actual
+        operation claims its own portion with ``reserve(batch_credit_hash=...)``.
+        A closed hold is returned on replay and is never implicitly reopened.
+        """
+        return self.reserve(request_hash=request_hash,job_id=job_id,scene_id=scene_id,stage=stage,provider='local',model=model,endpoint='local',
+                amount_usd=amount_usd,budget_usd=budget_usd,monthly_limit_usd=monthly_limit_usd,channel_id=channel_id,
+                channel_daily_limit_usd=channel_daily_limit_usd,channel_monthly_limit_usd=channel_monthly_limit_usd,
+                channel_timezone=channel_timezone,_batch_hold=True)
+
+    def release_batch_credit(self, request_hash, *, job_id=None,channel_id=None):
+        """Release only unused credit; submitted/unknown child costs survive."""
+        with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            hold=db.execute('SELECT * FROM operations WHERE request_hash=?',(request_hash,)).fetchone()
+            if not hold or hold['batch_total_micros'] is None or hold['status'] not in ('batch_reserved','batch_released'):
+                raise ProviderError('Резерв партии не найден.')
+            if ((job_id is not None and (hold['job_id']!=job_id or hold['channel_id']!=channel_id))
+                    or (channel_id is not None and hold['channel_id']!=channel_id)):
+                raise ProviderError('Резерв партии относится к другому заданию или каналу.')
+            if hold['status']=='batch_reserved':
+                db.execute("UPDATE operations SET reservation_micros=0,status='batch_released',updated=? WHERE operation_id=?",
+                           (_now(),hold['operation_id']))
+            return dict(db.execute('SELECT * FROM operations WHERE operation_id=?',(hold['operation_id'],)).fetchone())
 
     def update(self, ident, **fields):
         allowed = {'status','request_id','status_url','result_url','cancel_url','response_json','output_path','output_hash','diagnostic','confirmed_micros'}
@@ -173,6 +253,9 @@ class BudgetLedger:
         fields['updated'] = _now()
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
+            row=db.execute('SELECT batch_total_micros FROM operations WHERE operation_id=?',(ident,)).fetchone()
+            if row and row['batch_total_micros'] is not None:
+                raise ProviderError('Резерв партии изменяется только атомарным получением или освобождением остатка.')
             db.execute('UPDATE operations SET ' + ','.join(k+'=?' for k in fields) + ' WHERE operation_id=?', (*fields.values(), ident))
 
     def claim_submission(self, ident):
@@ -194,10 +277,12 @@ class BudgetLedger:
         committed = sum(x['reservation_micros'] for x in rows if x['confirmed_micros'] is None and x['status'] in ('succeeded','downloaded'))
         inflight = sum(x['reservation_micros'] for x in rows if x['confirmed_micros'] is None and x['status'] not in ('succeeded','downloaded'))
         confirmed = sum(x['confirmed_micros'] or 0 for x in rows)
+        holds=[x for x in rows if x['batch_total_micros'] is not None]
         return {'currency':'USD', 'month':month, 'monthly_limit_usd':monthly/1e6,'channel_id':channel_id,
                 'committed_estimates_usd':committed/1e6, 'reserved_estimate_usd':inflight/1e6,
                 'confirmed_spend_usd':confirmed/1e6, 'total_accounted_usd':(committed+inflight+confirmed)/1e6,
-                'billing_reconciled':False,'operation_count':len(rows),
+                'billing_reconciled':False,'operation_count':len(rows)-len(holds),
+                'batch_hold_count':len(holds),'batch_reserved_usd':sum(x['reservation_micros'] for x in holds)/1e6,
                 'unknown_operations':[x['operation_id'] for x in rows if x['status'] in ('submitting','outcome_unknown')]}
 
 
@@ -287,7 +372,10 @@ class ProviderClient:
         self._sources: dict[str,str] = {}
 
     def _channel_limits(self):
-        return {'channel_id':self.channel_id,'channel_daily_limit_usd':self.channel_daily_limit_usd,'channel_monthly_limit_usd':self.channel_monthly_limit_usd,'channel_timezone':self.channel_timezone}
+        limits={'channel_id':self.channel_id,'channel_daily_limit_usd':self.channel_daily_limit_usd,'channel_monthly_limit_usd':self.channel_monthly_limit_usd,'channel_timezone':self.channel_timezone}
+        credit=(getattr(self.ctx,'execution_context',{}) or {}).get('budget_batch_credit_hash')
+        if credit:limits['batch_credit_hash']=credit
+        return limits
 
     def _post(self,*args,**kwargs):
         """Bound simultaneous paid HTTP submissions per local workspace.
@@ -340,6 +428,35 @@ class ProviderClient:
             headers['X-Fal-No-Retry']='1'
         return headers
 
+    def _operation_for_identity(self,model,stage,identity):
+        return self.ledger.get(_hash({'provider':'fal','model':model,'version':'1','stage':stage,'request':identity}))
+
+    def _prepare_image_payload(self,payload,model,stage,sources):
+        """Hash bytes first; saved operations need neither reupload nor consent.
+
+        Hash placeholders only reach _queue's saved-operation branch. For a
+        new/reserved operation resolve real media URLs after preflight succeeds.
+        """
+        identity=dict(payload)
+        for field,paths in sources.items():
+            identity[field]=[_filehash(path) for path in paths] if isinstance(paths,list) else _filehash(paths)
+        prior=self._operation_for_identity(model,stage,identity)
+        prepared=dict(identity)
+        if not prior or prior['status']=='reserved':
+            self._preflight(model)
+            # Validate the complete batch before transferring its first image.
+            # An invalid later reference must not leak earlier private inputs.
+            from .fal_upload import validate_upload_image
+            for paths in sources.values():
+                for path in paths if isinstance(paths,list) else [paths]:
+                    validate_upload_image(path)
+            for field,paths in sources.items():
+                prepared[field]=[self._image_source(Path(path)) for path in paths] if isinstance(paths,list) else self._image_source(Path(paths))
+                current=[_filehash(path) for path in paths] if isinstance(paths,list) else _filehash(paths)
+                if current!=identity[field]:
+                    raise ProviderError('Исходное изображение изменилось во время подготовки; генерация не отправлена.')
+        return prepared,identity,prior
+
     def _queue(self, payload, model, *, stage, cost, scene_id=None, identity=None):
         info = get_model(model)
         endpoint = info.get('endpoint', model)
@@ -360,6 +477,12 @@ class ProviderClient:
             raise ProviderError('Эта операция уже остановлена; автоматическая повторная оплата запрещена. operation_id='+ident)
         self._check()
         if operation['status'] == 'reserved':
+            # Never submit content-hash placeholders if another process changed
+            # operation state after source preparation. A retry resolves URLs.
+            if 'image_url' in payload:
+                _media_url(payload['image_url'])
+            for url in payload.get('image_urls',[]):
+                _media_url(url)
             if not self.ledger.claim_submission(ident):
                 raise UnknownOutcome('Этот запрос уже отправляется другим процессом; новый POST запрещён.')
             try:
@@ -400,7 +523,8 @@ class ProviderClient:
             try:
                 self._check()
             except Exception:
-                self.cancel(operation)
+                if not (getattr(self.ctx, 'execution_context', {}) or {}).get('local_batch_cancel_only'):
+                    self.cancel(operation)
                 raise
             if time.monotonic()>deadline:
                 raise ProviderError('Ожидание облачной операции истекло. request_id сохранён; повтор продолжит опрос без новой оплаты.')
@@ -463,7 +587,9 @@ class ProviderClient:
             metadata=_validate_file(cached,kind)
         else:
             cached=self.cache_dir/(operation['request_hash'] + {'image':'.png','animation':'.mp4','tts':'.wav'}[kind])
-            temporary=cached.with_suffix(cached.suffix+'.part-'+uuid.uuid4().hex)
+            # Decoders validate the media suffix before ffprobe. Keep it while
+            # retaining a unique incomplete path and atomic final replacement.
+            temporary=cached.with_name(cached.stem+'.part-'+uuid.uuid4().hex+cached.suffix)
             size=0
             try:
                 with self.download_client.stream('GET',url) as response:
@@ -519,6 +645,11 @@ class ProviderClient:
         return text
 
     def generate_image(self,prompt,model,width,height,output:Path,*,seed=None,references=None,scene_id=None):
+        if isinstance(references,(str,Path)):
+            raise ProviderError('Референсы передаются списком изображений, а не одной строкой пути.')
+        references=list(references or [])
+        if len(references)>20:
+            raise ProviderError('Локальный предел Felinema — 20 референсов на запрос; это не подтверждение лимита провайдера.')
         info=pricing_model(self.data_dir,model)
         if info['role']!='image':
             raise UnsupportedModel('Выбранная модель не генерирует изображения.')
@@ -546,12 +677,13 @@ class ProviderClient:
             payload={'prompt':prompt,'num_images':1,'aspect_ratio':ratio,'resolution':resolution,'output_format':'png','limit_generations':True,'enable_web_search':False,'sync_mode':False}
             if seed is not None:
                 payload['seed']=int(seed)
-            if references:
-                payload['image_urls']=[self._image_source(Path(path)) for path in references]
             cost=info['price_4k_usd'] if resolution=='4K' else info['price']['usd']
         else:
             raise UnsupportedModel('Для модели нет адаптера изображения.')
-        identity={**payload,'image_urls':[_filehash(path) for path in references]} if references else payload
+        if references:
+            payload,identity,_=self._prepare_image_payload(payload,model,'image',{'image_urls':list(references)})
+        else:
+            identity=payload
         value,operation,cached=self._queue(payload,model,stage='image',cost=cost*1.15,scene_id=scene_id,identity=identity)
         images=value.get('images')
         if not isinstance(images,list) or not images or not isinstance(images[0],dict):
@@ -569,9 +701,13 @@ class ProviderClient:
             data=json.loads(row[0])
             if data.get('images'):
                 return _media_url(data['images'][0]['url'])
-        raise ProviderError('Для облачной I2V нужно изображение с подтверждённым CDN URL fal. Локальная картинка не загружается без явного адаптера загрузки.')
+        from .fal_upload import upload_image
+        return upload_image(self,image)
 
     def generate_animation(self,image:Path,prompt,model,resolution,seconds,output:Path,*,seed=None,scene_id=None):
+        from .veo import VEO_PROFILES,generate_veo
+        if model in VEO_PROFILES:
+            return generate_veo(self,image,prompt,model,resolution,seconds,output,seed=seed,scene_id=scene_id)
         info=pricing_model(self.data_dir,model)
         if info['role']!='animation' or resolution not in ('480p','720p') or not model.endswith('/'+resolution):
             raise UnsupportedModel('Модель LongCat должна соответствовать нативному разрешению 480p/720p.')
@@ -579,15 +715,14 @@ class ProviderClient:
             raise ProviderError('Длительность генерируемого клипа вне допустимого диапазона 1..30 секунд.')
         fps=info['fps']
         frames=max(17,int(math.ceil(seconds*fps)))
-        image_hash=_filehash(image)
-        payload={'image_url':self._image_source(image),'prompt':prompt,'num_frames':frames,'fps':fps,
+        payload={'prompt':prompt,'num_frames':frames,'fps':fps,
                  'num_inference_steps':12,'enable_prompt_expansion':False,'enable_safety_checker':True,
                  'video_output_type':'X264 (.mp4)','video_quality':'high','video_write_mode':'balanced','sync_mode':False}
         if resolution=='720p':
             payload['num_refine_inference_steps']=12
         if seed is not None:
             payload['seed']=int(seed)
-        identity={**payload,'image_url':image_hash}
+        payload,identity,_=self._prepare_image_payload(payload,model,'animation',{'image_url':image})
         value,operation,cached=self._queue(payload,model,stage='animation',cost=(frames/fps)*info['price']['usd']*1.15,scene_id=scene_id,identity=identity)
         video=value.get('video')
         if not isinstance(video,dict):
@@ -597,7 +732,7 @@ class ProviderClient:
             raise ProviderError('Сгенерированное видео короче запроса; стоп-кадр не подставляется.')
         return {**result,'cached':cached,'native_resolution':resolution}
 
-    def synthesize(self,text,voice,output:Path,*,scene_id=None):
+    def synthesize(self,text,voice,output:Path,*,scene_id=None,request_revision=None):
         from .runtime import ffmpeg
         import tempfile
         info=pricing_model(self.data_dir,'fal-ai/inworld-tts')
@@ -614,7 +749,8 @@ class ProviderClient:
         with tempfile.TemporaryDirectory(prefix='felinema-tts-',dir=self.cache_dir) as temporary:
             for index,chunk in enumerate(chunks):
                 payload={'text':chunk,'voice':voice,'sample_rate_hertz':48000}
-                value,operation,cached=self._queue(payload,info['id'],stage='tts',cost=len(chunk)/1000*info['price']['usd']*1.15,scene_id=scene_id)
+                identity=_voice_request_identity(payload,request_revision)
+                value,operation,cached=self._queue(payload,info['id'],stage='tts',cost=len(chunk)/1000*info['price']['usd']*1.15,scene_id=scene_id,identity=identity)
                 audio=value.get('audio')
                 if not isinstance(audio,dict):
                     raise ProviderError('В ответе TTS нет аудиофайла.')
@@ -638,8 +774,8 @@ class ProviderClient:
                 tempout.unlink(missing_ok=True)
         return {'path':str(output),'model':info['id'],'provider':'fal','operations':[x['operation_id'] for x in results],**metadata}
 
-    def synthesize_voice(self,text,voice,output,*,provider='fal',model='fal-ai/inworld-tts',language='ru',scene_id=None):
-        return synthesize_voice(self,text,voice,output,provider=provider,model=model,language=language,scene_id=scene_id)
+    def synthesize_voice(self,text,voice,output,*,provider='fal',model='fal-ai/inworld-tts',language='ru',scene_id=None,request_revision=None):
+        return synthesize_voice(self,text,voice,output,provider=provider,model=model,language=language,scene_id=scene_id,request_revision=request_revision)
 
     def generate_compatible_text(self,prompt,model,*,base_url,api_key_env,reservation_usd_per_call,
                                  stage='metadata',max_output_tokens=14000,timeout_seconds=180,json_mode=True,credential_provider=None):
@@ -1251,7 +1387,7 @@ def set_channel_limits(data_dir,channel_id,*,daily_limit_usd,monthly_limit_usd,t
     return {'channel_id':channel_id,'daily_limit_usd':_money(daily_limit_usd)/1e6,'monthly_limit_usd':_money(monthly_limit_usd)/1e6,'timezone':timezone_name}
 
 
-def synthesize_voice(client:ProviderClient,text,voice,output,*,provider='fal',model='fal-ai/inworld-tts',language='ru',scene_id=None):
+def synthesize_voice(client:ProviderClient,text,voice,output,*,provider='fal',model='fal-ai/inworld-tts',language='ru',scene_id=None,request_revision=None):
     import base64,tempfile,subprocess
     from .languages import validate_voice,base_language
     from .runtime import ffmpeg,atomic_json
@@ -1259,27 +1395,41 @@ def synthesize_voice(client:ProviderClient,text,voice,output,*,provider='fal',mo
     model_name=model.split('/',1)[1] if model.startswith(('elevenlabs/','openai/')) else model
     compatibility=validate_voice(provider,model_name,language,voice)
     if provider in ('fal','fal_inworld'):
-        result=client.synthesize(text,voice,output,scene_id=scene_id)
+        result=client.synthesize(text,voice,output,scene_id=scene_id,request_revision=request_revision)
         return {**result,'language':language,'timing_source':'measured_phrase_audio'}
     if provider not in ('elevenlabs','openai'):
         raise UnsupportedModel('Для локальной озвучки используйте системный движок; облачный адаптер поддерживает fal, ElevenLabs, OpenAI.')
     registry_id=provider+'/'+model_name
-    info=pricing_model(client.data_dir,registry_id)
-    if not info['pricing_verified']:
-        raise UnverifiedPricing('Цена выбранного TTS не проверена. Сохраните актуальный тариф вашего API-плана перед платным образцом или выпуском.')
-    if not client.approved:
-        raise ProviderError('Облачная озвучка не разрешена настройками задания.')
-    key=get_key(provider)
-    if not key:
-        raise MissingKey('Ключ выбранного TTS-провайдера не настроен.')
     if not isinstance(text,str) or not text.strip():
         raise ProviderError('Текст озвучки пуст.')
+    info=None
     output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
     all_chars=[];offset=0.;parts=[]
     with tempfile.TemporaryDirectory(prefix='multilingual-tts-',dir=client.cache_dir) as temporary:
         for index,chunk in enumerate(split_text(text,4000)):
             client._check()
             identity={'text':chunk,'voice':voice,'language':language,'model':model_name,'format':'mp3_44100_128' if provider=='elevenlabs' else 'wav'}
+            identity=_voice_request_identity(identity,request_revision)
+            digest=_hash({'provider':provider,'model':registry_id,'stage':'tts','version':'1','input':identity})
+            saved=client.ledger.get(digest)
+            key=None
+            if saved and saved['response_json']:
+                # This exact text/voice/language/revision already has a durable
+                # response. Decode and validate it without any new API consent,
+                # credential or current tariff. Cached billing is not changed.
+                request_cost=saved['reservation_micros']/1e6
+            elif saved and saved['status']!='reserved':
+                raise UnknownOutcome('Платная озвучка уже отправлялась без сохранённого результата. Повторный POST без сверки запрещён. operation_id='+saved['operation_id'])
+            else:
+                info=info or pricing_model(client.data_dir,registry_id)
+                if not info['pricing_verified']:
+                    raise UnverifiedPricing('Цена выбранного TTS не проверена. Сохраните актуальный тариф вашего API-плана перед платным образцом или выпуском.')
+                if not client.approved:
+                    raise ProviderError('Облачная озвучка не разрешена настройками задания.')
+                key=get_key(provider)
+                if not key:
+                    raise MissingKey('Ключ выбранного TTS-провайдера не настроен.')
+                request_cost=len(chunk)/1000*info['price']['usd']*1.15
             def submit():
                 if provider=='elevenlabs':
                     response=client._post('https://api.elevenlabs.io/v1/text-to-speech/'+voice+'/with-timestamps',
@@ -1294,7 +1444,7 @@ def synthesize_voice(client:ProviderClient,text,voice,output,*,provider='fal',mo
                 if len(raw.content)>64*1024*1024:raise ProviderError('Аудио TTS превышает 64 MiB.')
                 return httpx.Response(200,json={'audio_base64':base64.b64encode(raw.content).decode('ascii')})
             value=_guarded_direct(client,provider=provider,model=registry_id,stage='tts',identity=identity,
-                                  cost=len(chunk)/1000*info['price']['usd']*1.15,submit=submit)
+                                  cost=request_cost,submit=submit)
             try:
                 encoded=value['audio_base64']
                 if not isinstance(encoded,str) or len(encoded)>90*1024*1024:raise ValueError

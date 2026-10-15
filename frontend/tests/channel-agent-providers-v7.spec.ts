@@ -1,0 +1,66 @@
+import { expect, test } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+
+test("channel Gemini bindings persist, role inheritance resets and other channels remain isolated", async ({ page, request }) => {
+  const headers = { "X-Felinema": "1" };
+  const original = await (await request.get("/api/autotube/config")).json();
+  test.skip(original.channels.length > 98, "Two unused channel slots are needed; existing IDs remain preserved.");
+  const first = { ...structuredClone(original.channels[0]), id: `agent-bindings-a-${Date.now()}`, name: "Агенты А", llm: null, agent_profiles: null, operating_mode: "manual", scheduler_enabled: false, active_course_id: null };
+  const second = { ...structuredClone(first), id: `agent-bindings-b-${Date.now()}`, name: "Агенты Б" };
+  const configured = { ...original, channels: [...original.channels, first, second], scheduler: { ...original.scheduler, active_channel_ids: [] } };
+  const saved = await request.put("/api/autotube/config", { headers, data: { config: configured } });
+  expect(saved.ok(), await saved.text()).toBeTruthy();
+  const actions: string[] = [];
+  page.on("request", r => { if (r.method() === "POST" && /\/api\/(jobs$|story\/run$|.*\/(test|start|uploads)$)/.test(r.url())) actions.push(r.url()); });
+  try {
+    await page.goto("/");
+    await page.getByRole("button", { name: "AutoTube", exact: true }).click();
+    await page.getByRole("tab", { name: "Каналы и календарь", exact: true }).click();
+    await page.locator(".channel-nav-item").filter({ hasText: "Агенты А" }).last().click();
+    await page.getByRole("button", { name: "API и бюджет", exact: true }).click();
+    const panel = page.getByTestId("channel-agent-providers");
+    await panel.getByLabel("Собственное текстовое подключение канала", { exact: true }).check();
+    await panel.getByLabel("Провайдер текста канала", { exact: true }).selectOption("fal");
+    await panel.getByLabel("Модель текста канала", { exact: true }).fill("fal-channel-fixture");
+    const writer = panel.getByTestId("agent-writer");
+    await writer.locator(":scope > summary").click();
+    await writer.getByLabel("Подключение: Сценарист", { exact: true }).selectOption("custom");
+    await writer.getByLabel("Провайдер: Сценарист", { exact: true }).selectOption("gemini");
+    await writer.getByLabel("Google project ID", { exact: true }).fill("writer-profile-fixture");
+    await writer.getByLabel("Точная модель Gemini", { exact: true }).fill("gemini-writer-fixture");
+    await writer.getByLabel("Ключ: Сценарист", { exact: true }).selectOption("role");
+    await expect(writer.getByText("Используется переменная FELINEMA_AUTOTUBE_WRITER_KEY.", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Сохранить канал", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Сохранить канал", exact: true })).toHaveText("Сохранено");
+    const persisted = await (await request.get("/api/autotube/config")).json();
+    const savedFirst = persisted.channels.find((value: any) => value.id === first.id);
+    const savedSecond = persisted.channels.find((value: any) => value.id === second.id);
+    expect(persisted.llm).toEqual(original.llm);
+    expect(persisted.agent_profiles).toEqual(original.agent_profiles);
+    expect(savedFirst.llm.provider).toBe("fal");
+    expect(savedFirst.agent_profiles.writer.provider).toBe("gemini");
+    expect(savedFirst.agent_profiles.writer.gemini.model).toBe("gemini-writer-fixture");
+    expect(savedFirst.agent_profiles.writer.gemini.billing_tier).toBe("unknown");
+    expect(savedFirst.agent_profiles.writer.key_ref).toBe("role");
+    expect(savedFirst.agent_profiles.writer.model).toBeNull();
+    expect(savedSecond.llm).toBeNull();
+    expect(savedSecond.agent_profiles).toBeNull();
+    await page.locator(".channel-nav-item").filter({ hasText: "Агенты Б" }).last().click();
+    await expect(panel.getByLabel("Собственное текстовое подключение канала", { exact: true })).not.toBeChecked();
+    await page.locator(".channel-nav-item").filter({ hasText: "Агенты А" }).last().click();
+    await writer.locator(":scope > summary").click();
+    await expect(writer.getByLabel("Точная модель Gemini", { exact: true })).toHaveValue("gemini-writer-fixture");
+    mkdirSync("../docs/demo/v7/channel-agents", { recursive: true });
+    await page.screenshot({ path: "../docs/demo/v7/channel-agents/explicit-role-profile.png", fullPage: true });
+    await writer.getByLabel("Подключение: Сценарист", { exact: true }).selectOption("channel");
+    await page.getByRole("button", { name: "Сохранить канал", exact: true }).click();
+    await expect.poll(async () => (await (await request.get("/api/autotube/config")).json()).channels.find((value: any) => value.id === first.id).agent_profiles.writer.enabled).toBe(false);
+    await writer.getByLabel("Подключение: Сценарист", { exact: true }).selectOption("inherit");
+    await page.getByRole("button", { name: "Сохранить канал", exact: true }).click();
+    await expect.poll(async () => (await (await request.get("/api/autotube/config")).json()).channels.find((value: any) => value.id === first.id).agent_profiles).toBeNull();
+    expect(actions).toEqual([]);
+  } finally {
+    const restored = await request.put("/api/autotube/config", { headers, data: { config: original } });
+    expect(restored.ok(), await restored.text()).toBeTruthy();
+  }
+});

@@ -215,9 +215,39 @@ def create_router(data_dir:Path,asset_lookup=None):
         return FileResponse(Path(data_dir)/'thumbnail-previews'/ident/filename)
     @router.post('/brand-kit')
     def brand(payload:dict=Body(...)):
-        config=BrandingConfig.model_validate(payload.get('config',payload));key=uuid.uuid4().hex
+        from filelock import FileLock
+        from .store import Store,new_id
+        import shutil
+        config=BrandingConfig.model_validate(payload.get('config',payload))
+        key=hashlib.sha256(json.dumps(['local-brand-kit-v2',config.model_dump()],sort_keys=True).encode()).hexdigest()[:32]
         folder=Path(data_dir)/'thumbnail-previews'/key
-        result=render_brand_kit(folder,config)
+        folder.parent.mkdir(parents=True,exist_ok=True)
+        with FileLock(str(folder)+'.lock'):
+            metadata=folder/'branding.json'
+            valid=metadata.is_file()
+            if valid:
+                try:
+                    for name in ('avatar.png','banner.png','banner-safe-area.png'):
+                        with Image.open(folder/name) as image:image.verify()
+                    result=json.loads(metadata.read_text())
+                except (OSError,ValueError):valid=False
+            if not valid:result=render_brand_kit(folder,config)
+            library=Store(data_dir);assets={}
+            # Register durable originals, never the safe-area guide. Content
+            # identities prevent duplicate assets on button retry/restart.
+            for kind in ('avatar','banner'):
+                source=folder/(kind+'.png');digest=hashlib.sha256(source.read_bytes()).hexdigest()
+                existing=next((a for a in library.assets() if a['hash']==digest and Path(a['path']).is_file() and hashlib.sha256(Path(a['path']).read_bytes()).hexdigest()==digest),None)
+                if existing is None:
+                    ident=new_id();target=Path(data_dir)/'assets'/(ident+'.png')
+                    shutil.copyfile(source,target)
+                    with Image.open(target) as image:width,height=image.size
+                    try:
+                        existing=library.add_asset({'id':ident,'name':f'{config.channel_name or "Felinema"} {kind}.png','path':str(target),'category':'image','hash':digest,'metadata':{'type':'image','width':width,'height':height,'bytes':target.stat().st_size,'role':'brand_'+kind,'provider':'local_pillow'}})
+                    except BaseException:
+                        target.unlink(missing_ok=True);raise
+                assets[kind+'_asset_id']=existing['id']
+            result['assets']=assets
         result['urls']={name:f'/api/thumbnail-templates/files/{key}/{name}' for name in result['files']}
         return result
     return router
