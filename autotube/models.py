@@ -14,6 +14,7 @@ from studio.pipeline_models import PipelineSelection
 from studio.language_profiles import LanguageProfile, TranslationSettings, resolve_languages
 from studio.local_images import LocalImageConfig
 from studio.pronunciation import PronunciationDictionary
+from studio.story_reference_models import StoryReferenceBinding
 from .gemini import GeminiTextConfig
 from .openai_text import OpenAITextConfig
 
@@ -118,6 +119,7 @@ class StoryConfig(BaseModel):
     character_mode: Literal["auto", "new_per_story", "recurring", "none"] = "auto"
     recurring_characters: list[dict] = Field(default_factory=list, max_length=30)
     style_profile: dict = Field(default_factory=dict)
+    reference_profiles: list[StoryReferenceBinding] = Field(default_factory=list, max_length=20)
     visual_references: list[VisualReference] = Field(default_factory=list, max_length=20)
     character_lock: bool = False
     channel_id: str = ""

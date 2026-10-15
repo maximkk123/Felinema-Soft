@@ -197,3 +197,12 @@ browser UI/API/save/apply/reload и production build прошли. Исходн�
 `docs/CONTINUE_V7_RU.md`, истории Git и текущих TASKS/PLANS, объединить сохранённые
 изменения с учётом указанных конфликтов, выполнить общий прогон и продолжить
 оставшиеся требования. Остановка по лимитам не является завершением проекта.
+### Остановка по указанию пользователя: отдельная ветка video references
+
+2026-10-15, worktree `/workspace/felinema-next-video`, branch `codex/v7-video-references`, base `ba0d1f0`. Пользователь попросил прекратить дальнейшую разработку и сохранить всё для GitHub. Main этой веткой не изменён.
+
+Сохранены interval-aware Story video/image reference analyzer, строгие роли/fields, actual PNG/PTS/cut/motion evidence, immutable CAS approval, bindings id/revision/digest, selected visual/I2V/narrative directives, локальное palette-only применение новым procedural images, API и UI Story/канала. Не выполнялись платные запросы, публикация, загрузки моделей. Production build прошёл; actual browser **1 passed / 11.6 с**, локальный Story и cache-only подтверждены. Итог scoped Python: **65 passed / 22.98 с**, `docs/requirements/evidence/a1-video-references/backend-tests.xml`; включает реальные rotation/audio/unknown-state и существующие editor/variants tests. TypeScript проверен после последних изменений.
+
+Handoff и точные ограничения: `docs/STORY_VIDEO_REFERENCES_RU.md`; переносимые MP4/PNG/контрольные суммы: `docs/requirements/evidence/a1-video-references/browser/artifacts.json`. Исходные требования не изменялись; полная приёмка A-L0332–0346/T03–T06 остаётся partial.
+
+Первый следующий шаг: перенести scoped commit поверх исправленного main, соединить selected profile fields с C2.9 canonical image/motion intents и повторить импорт scene cards→cache-only/variants/channel isolation. Затем полный regression. Другие программные gaps: общий бюджет paid reference analysis+render, точный rhythm/transition executor, frame→conditioning import, stage resume и portable profile archive. Внешняя приёмка: установленная trained VLM и actual neural artistic quality; offline fixture и palette remap её не заменяют. Остановка — контрольная точка, не завершение Felinema.

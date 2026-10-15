@@ -33,6 +33,7 @@ import { BrandingControls } from "./BrandingControls";
 import { ChannelOnboarding } from "./ChannelOnboarding";
 import { ProviderCatalog } from "./ProviderCatalog";
 import { VisualReferences } from "./VisualReferences";
+import { StoryVideoReferences } from "./StoryVideoReferences";
 import { OpenAIImageControls } from "./OpenAIImageControls";
 import { LocalImageControls } from "./LocalImageControls";
 import { ChannelAgentProviders } from "./ChannelAgentProviders";
@@ -986,6 +987,7 @@ export function ChannelWorkspace({
                     }
                   />
                 </Field>
+                {isStory && <StoryVideoReferences value={story} assets={assets} onChange={storyChange} />}
                 {isStory && <VisualReferences value={story} assets={assets} onChange={storyChange} />}
                 <Select
                   label="Изображения канала"
