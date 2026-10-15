@@ -16,6 +16,7 @@ import { Story } from "./Story";
 import { ChannelWorkspace } from "./ChannelWorkspace";
 import { VideoPreview } from "./VideoPreview";
 import { StorySourcePicker } from "./StorySourcePicker";
+import { LocalRoleControls, localRoleSelection } from "./LocalRoleControls";
 const tabs = [
   ["overview", "Обзор"],
   ["production", "Производство"],
@@ -426,15 +427,16 @@ export function AutoTube({
                 options={[
                   ["fal", "fal.ai"],
                   ["openai_compatible", "Совместимый Chat Completions API"],
+                  ["local_model", "Локальная модель · без внешнего API"],
                 ]}
-                onChange={(v) => patch("llm", { provider: v })}
+                onChange={(v) => patch("llm", localRoleSelection(v, c.llm || {}))}
               />
-              <Field label="Точный ID модели">
+              {c.llm?.provider === "local_model" ? <LocalRoleControls value={c.llm} onChange={value => patch("llm", value)} label="Общий исполнитель" /> : <Field label="Точный ID модели">
                 <input
                   value={c.llm?.model || ""}
                   onChange={(e) => patch("llm", { model: e.target.value })}
                 />
-              </Field>
+              </Field>}
               {c.llm?.provider === "openai_compatible" && (
                 <Field label="Base URL">
                   <input

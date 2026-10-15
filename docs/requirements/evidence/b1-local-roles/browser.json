@@ -1,0 +1,13 @@
+{
+  "fixture": "real loopback catalogue, no model inference",
+  "requests": [
+    "GET /v1/models"
+  ],
+  "channel": {
+    "provider": "local_model",
+    "reserve": 0,
+    "writer": "writer-fixture",
+    "tokens": 4096
+  },
+  "other_channel_preserved": true
+}

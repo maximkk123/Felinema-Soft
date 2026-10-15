@@ -332,15 +332,18 @@ class AutoTubeService:
             if not profile.model:continue
             cost=role_reservation(config,role,self.data_dir)*count
             provider=profile.provider
-            if provider=='openai_compatible':
+            if provider=='local_model':provider='local'
+            elif provider=='openai_compatible':
                 hostname=urlsplit(profile.base_url).hostname
                 provider='local' if hostname in {'localhost','127.0.0.1','::1'} else 'openai' if hostname=='api.openai.com' else 'openai_compatible'
-            editorial_stages.append({'stage':'autotube_'+role,'provider':provider,'model':profile.model,'units':count,'unit':'reserved_call','estimated_usd':cost,'price_verified':True,'price_status':'conservative_workflow_reservation','source':profile.gemini.price_source if provider=='gemini' else profile.base_url})
+            editorial_stages.append({'stage':'autotube_'+role,'provider':provider,'model':profile.model,'units':count,'unit':'reserved_call','estimated_usd':cost,'price_verified':True,'price_status':'local_no_external_api_cost' if profile.provider=='local_model' else 'conservative_workflow_reservation','source':profile.gemini.price_source if provider=='gemini' else profile.base_url})
         if config.editorial_review.enabled:
             editorial_stages.append({'stage':'autotube_research_search','provider':'tavily','model':'search/basic','units':1,'unit':'reserved_call','estimated_usd':max(.05,config.llm.reservation_usd_per_call),'price_verified':True,'price_status':'conservative_workflow_reservation','source':'https://docs.tavily.com/documentation/api-credits'})
         editorial=sum(stage['estimated_usd'] for stage in editorial_stages)
         amount+=editorial
-        return {'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,'within_budget':estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,'story':estimate,'publishing':'never','scheduler_started':False}
+        return {'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,
+                'editorial_profiles':{role:effective_llm_config(config,role).model_dump() for role in set(roles) if effective_llm_config(config,role).model},
+                'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,'within_budget':estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,'story':estimate,'publishing':'never','scheduler_started':False}
 
     def channel_forecast(self,channel_id,month=None):
         from .models import StoryConfig
@@ -704,10 +707,10 @@ class AutoTubeService:
             if production.subtitles and not base.get('subtitles',{}).get('enabled'):
                 if production.transcript_asset_ids: base['subtitles']={'enabled':True,'source':'file','asset_id':production.transcript_asset_ids[0],'cue_timing':'source','cue_asset_id':production.source_asset_ids[0]}
                 elif production.transcription.enabled:
-                    from studio.local_models import model_status
-                    installed=model_status(self.data_dir,production.transcription.model)
-                    if not installed['installed'] or not installed['runtime_ready']: raise ValueError('Install the selected offline ASR model in Settings before production; export never downloads weights')
-                    base['subtitles']={'enabled':True,'source':'asr','language':production.transcription.language,'cue_timing':'source','model_path':installed['path']}
+                    # The ASR adapter checks verified transcript cache before
+                    # requiring weights/runtime; exports never download models.
+                    model_path=self.data_dir/'models'/'asr'/production.transcription.model
+                    base['subtitles']={'enabled':True,'source':'asr','language':production.transcription.language,'cue_timing':'source','model_path':str(model_path)}
                 else: raise ValueError('Captions need an imported SRT/ASS or local ASR. Configure transcription or disable subtitles.')
             if production.kind=='reaction':
                 if len(production.source_asset_ids)!=1 or not production.reaction_asset_id: raise ValueError('Reaction requires one main video and an authentic reaction recording')
@@ -921,10 +924,20 @@ class AutoTubeService:
                 try:
                     from .story import preflight_story
                     story=self._story(production,global_config=effective).model_copy(update={'mode':production.format,'language':channel.language})
-                    key=story.model_dump_json()
-                    if key not in preflights:preflights[key]=preflight_story(story,data_dir=self.data_dir)
-                    flight=preflights[key];estimate=flight['estimate']
-                    checks.append({'name':channel.id+':'+production.format,'ok':flight['ok'],'detail':json.dumps(flight['errors'],ensure_ascii=False) if flight['errors'] else 'Configured Story stages are ready; no generation performed','text_provider':story.resolved_text_provider(),'requires_keys':estimate.get('requires_keys',[])})
+                    from .config import effective_llm_config
+                    writer=effective_llm_config(effective,'writer')
+                    use_local_writer=writer.provider=='local_model' and writer.model and (story.input_mode=='idea' or story.adapt_script)
+                    if use_local_writer:
+                        from studio.pipelines import assess_pipeline
+                        quote=self.test_estimate(channel.id,production=production,config_override=effective,_pipeline_resolved=True)
+                        facts=assess_pipeline(story,self.data_dir,quote=quote,prepared_text_profile=writer,probe_runtime=True,prepared_text_paid_approved=effective.budget.paid_operations_approved)
+                        estimate=quote['story']
+                        flight={'ok':facts['admissible'],'errors':facts['reasons']+facts['unknowns'],'warnings':[],'estimate':estimate}
+                    else:
+                        key=story.model_dump_json()
+                        if key not in preflights:preflights[key]=preflight_story(story,data_dir=self.data_dir)
+                        flight=preflights[key];estimate=flight['estimate']
+                    checks.append({'name':channel.id+':'+production.format,'ok':flight['ok'],'detail':json.dumps(flight['errors'],ensure_ascii=False) if flight['errors'] else 'Configured Story stages are ready; no generation performed','text_provider':writer.provider if use_local_writer else story.resolved_text_provider(),'requires_keys':estimate.get('requires_keys',[])})
                     checks.append({'name':channel.id+':story_budget','ok':bool(estimate.get('within_budget',False)) and float(estimate.get('total',0))<=channel.budget.hard_per_video_usd,'detail':json.dumps(estimate.get('warnings',[]),ensure_ascii=False)})
                     warnings.extend(channel.id+': '+value for value in flight['warnings'])
                     if estimate.get('requires_keys'):

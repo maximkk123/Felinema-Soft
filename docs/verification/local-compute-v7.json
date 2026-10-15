@@ -48,9 +48,9 @@
   "limits": [
     "Windows child lock inheritance after parent crash is not implemented; explicit adapter log and documentation",
     "Local OpenAI-compatible HTTP server cancellation is not acknowledged; limit controls active client requests, server compute may outlive a disconnected client",
-    "Scope is one data directory and the three integrated inference adapters, not all unmanaged host processes or external apps",
+    "Scope is one data directory and the integrated inference adapters, not all unmanaged host processes or external apps",
     "RAM/VRAM sizing, GPU scheduling, trained-model quality and complete stage-DAG fairness remain separate obligations",
-    "Existing worker/AutoTube conservative guards remain; maximum is not a promised degree of parallelism",
-    "Whisper ASR in studio/analysis.py and studio/local_models.py is not yet governed; separate follow-up, not claimed covered"
-  ]
+    "Existing worker/AutoTube conservative guards remain; maximum is not a promised degree of parallelism"
+  ],
+  "follow_up": "Both ASR production paths now use the shared slot through an isolated child. See docs/verification/local-roles-asr-v7.json for fresh scope and evidence; historical verification entries above are unchanged."
 }

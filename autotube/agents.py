@@ -37,6 +37,7 @@ def save_secrets(values):
 
 def role_reservation(config,role,data_dir,*,prompt=None):
     effective=effective_llm_config(config,role)
+    if effective.provider=='local_model':return 0.0
     amount=effective.reservation_usd_per_call
     if effective.provider=='gemini':
         from .gemini import gemini_estimate
@@ -54,15 +55,25 @@ def role_reservation(config,role,data_dir,*,prompt=None):
 
 
 class RoleRunner:
-    def __init__(self,data_dir:Path,config:AutoTubeConfig,job_id:str,*,budget_usd=None,channel_id=None):
+    def __init__(self,data_dir:Path,config:AutoTubeConfig,job_id:str,*,budget_usd=None,channel_id=None,ctx=None):
         self.channel=next((c for c in config.channels if c.id==channel_id),None)
         self.data_dir=Path(data_dir); self.config=config; self.job_id=job_id; self.budget_usd=budget_usd if budget_usd is not None else config.budget.monthly_limit_usd
+        self.ctx=ctx
 
     def run(self,role:str,prompt:str):
         if role in {'researcher','quality'} and not self.config.editorial_review.enabled:
             raise ValueError('Editorial review is disabled; no research or quality call may be made')
         effective=effective_llm_config(self.config,role)
         if not effective.model: raise ValueError('Choose an exact model ID for '+role)
+        if effective.provider=='local_model':
+            from studio.cloud import semantic_json
+            from studio.runtime import JobContext
+            # No provider credential or paid approval is consulted. The shared
+            # semantic adapter checks its exact cache before opening loopback.
+            context=self.ctx or JobContext(self.data_dir,self.job_id,lambda _:None,lambda:False,lambda *_:None)
+            return semantic_json(prompt,executor='local_model',model=effective.model,local_endpoint=effective.base_url,
+                                 ctx=context,stage='autotube_'+role,timeout_seconds=effective.timeout_seconds,
+                                 max_output_tokens=effective.max_output_tokens)
         if effective.provider=='gemini':
             from types import SimpleNamespace
             from .gemini import GeminiTextClient

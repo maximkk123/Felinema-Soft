@@ -37,35 +37,12 @@ def transcribe_asset(config, ctx, asset_id):
         from .cloud import transcribe_cloud
         return transcribe_cloud(config,ctx,asset_id)
     if not config.model_path: raise ValueError('Local ASR model is not selected. Install a model in Settings, import SRT/ASS, or disable recognition')
-    model_path=Path(config.model_path).expanduser()
-    from .local_models import validate_model_path
-    validate_model_path(model_path)
-    if model_path.is_symlink() or not model_path.is_dir() or not all((model_path/p).is_file() for p in ('model.bin','config.json','tokenizer.json')):
-        raise ValueError('Local ASR model directory must contain model.bin, config.json and tokenizer.json')
-    try: from faster_whisper import WhisperModel
-    except ImportError as exc: raise ValueError('Local ASR runtime missing: install Felinema with the asr extra') from exc
     asset=ctx.asset(asset_id)
     if not asset['metadata'].get('has_audio'): raise ValueError('Selected speech source has no audio track')
-    cache_dir=Path(ctx.data_dir)/'cache'/'asr';cache_dir.mkdir(parents=True,exist_ok=True)
-    ident={'asset':asset.get('hash',str(asset['path'])),'model':str(model_path.resolve()),'mtime':(model_path/'model.bin').stat().st_mtime_ns,'language':config.language,'audio_channel':config.audio_channel,'condition_on_previous_text':False,'version':2}
-    cache=cache_dir/(hashlib.sha256(json.dumps(ident,sort_keys=True).encode()).hexdigest()+'.json')
-    if cache.is_file():
-        try:
-            result=[Cue.model_validate(c) for c in json.loads(cache.read_text(encoding='utf-8'))]
-            ctx.log('asr','Повторно использована проверенная локальная расшифровка');return result
-        except (ValueError,TypeError):pass
-    ctx.progress(0,'asr','Распознавание речи локальной моделью')
-    model=WhisperModel(str(model_path),device='cpu',compute_type='int8',local_files_only=True,cpu_threads=2,num_workers=1)
+    from .local_models import transcribe
     source=_asr_input_audio(config,ctx,asset)
-    segments,_=model.transcribe(str(source),language=None if config.language=='auto' else config.language,word_timestamps=True,vad_filter=True,condition_on_previous_text=False)
-    result=[]
-    for segment in segments:
-        ctx.check_cancel()
-        words=[Word(start=max(0,w.start),end=w.end,text=w.word.strip()) for w in (segment.words or []) if w.word.strip() and w.end>w.start]
-        if segment.text.strip() and segment.end>segment.start:
-            result.append(Cue(start=max(0,segment.start),end=segment.end,text=segment.text.strip(),words=words))
-    atomic_json(cache,[c.model_dump() for c in result])
-    return result
+    rows=transcribe(source,Path(config.model_path).expanduser(),language=config.language,ctx=ctx)
+    return [Cue.model_validate(row) for row in rows]
 
 
 def analyse_asset(asset: dict, ctx, start=0., end=None,scene_threshold=.30,minimum_scene_seconds=.1):

@@ -159,21 +159,30 @@ def _workspace_remaining(data_dir):
         return max(0,((limit[0] if limit else 20000000)-used)/1e6)
 
 
-def _prepared_text_stage(profile,quote,paid_approved,probe_runtime):
+def _prepared_text_stage(profile,quote,paid_approved,probe_runtime,*,role='writer'):
     from autotube.config import LLMConfig
     from urllib.parse import urlsplit
     profile=profile if isinstance(profile,LLMConfig) else LLMConfig.model_validate(profile)
-    row={'stage':'text','provider':profile.provider,'model':profile.model,'active':True,'adapter_supported':True,
+    row={'stage':'text' if role=='writer' else 'autotube_'+role,'provider':profile.provider,'model':profile.model,'active':True,'adapter_supported':True,
          'runtime_ready':None,'credential_configured':None,'account_access_verified':False,'live_quality_verified':False,
-         'errors':[],'source':'autotube_writer','content_state':'not_yet_generated'}
+         'errors':[],'source':'autotube_'+role,'content_state':'not_yet_generated'}
     host=urlsplit(profile.base_url).hostname
-    expected_provider=profile.provider if profile.provider!='openai_compatible' else 'local' if host in ('localhost','127.0.0.1','::1') else 'openai' if host=='api.openai.com' else 'openai_compatible'
-    coverage=next((stage for stage in quote.get('editorial_stages',[]) if stage.get('stage')=='autotube_writer'
+    expected_provider='local' if profile.provider=='local_model' else profile.provider if profile.provider!='openai_compatible' else 'local' if host in ('localhost','127.0.0.1','::1') else 'openai' if host=='api.openai.com' else 'openai_compatible'
+    coverage=next((stage for stage in quote.get('editorial_stages',[]) if stage.get('stage')=='autotube_'+role
                    and stage.get('provider')==expected_provider and stage.get('model')==profile.model and (stage.get('units') or 0)>0
                    and stage.get('estimated_usd') is not None and stage.get('price_verified')),None)
-    if not coverage:row['errors'].append('Полная смета не содержит выбранного AutoTube writer.');return row
-    if not profile.model:row['errors'].append('Не выбрана модель AutoTube writer.');return row
-    if profile.provider=='gemini':
+    if not coverage:row['errors'].append('Полная смета не содержит выбранного AutoTube '+role+'.');return row
+    if not profile.model:row['errors'].append('Не выбрана модель AutoTube '+role+'.');return row
+    if profile.provider=='local_model':
+        row['credential_required']=False
+        row['external_api_cost_usd']=0
+        if probe_runtime:
+            from .cloud import local_llm_status
+            status=local_llm_status(profile.base_url,profile.model)
+            row['runtime_ready']=bool(status.get('ready'));row['runtime_evidence']=status
+            if not row['runtime_ready']:row['errors'].append('Локальная роль '+role+' не готова: '+str(status.get('reason') or 'модель недоступна'))
+        return row
+    elif profile.provider=='gemini':
         from autotube.gemini import gemini_preflight,selected_key
         row['credential_configured']=bool(selected_key(profile.gemini))
         row['errors'].extend(gemini_preflight(profile.gemini,paid_approved=paid_approved))
@@ -188,7 +197,7 @@ def _prepared_text_stage(profile,quote,paid_approved,probe_runtime):
         host=urlsplit(profile.base_url).hostname
         if host in ('localhost','127.0.0.1','::1'):
             row['adapter_supported']=False
-            row['errors'].append('AutoTube compatible role executor требует внешний HTTPS API; для локального сценария используйте Story local_model.')
+            row['errors'].append('AutoTube compatible role executor требует внешний HTTPS API; для локальной роли явно выберите local_model.')
         elif probe_runtime:
             from .cloud import validate_public_api_url
             try:validate_public_api_url(profile.base_url)
@@ -232,6 +241,7 @@ def assess_pipeline(config,data_dir,*,constraints=None,probe_runtime=False,quote
     ]:
         if role=='text' and prepared_text_profile is not None and (config.input_mode=='idea' or config.adapt_script):
             row=_prepared_text_stage(prepared_text_profile,quote,prepared_text_paid_approved,probe_runtime)
+            if row['runtime_ready'] is None and not row['errors']:unknown.append('Не проверена готовность локальной роли writer.')
             reasons.extend(row['errors']);stages.append(row);continue
         row={'stage':role,'provider':provider,'model':model,'active':active,'adapter_supported':True,'runtime_ready':None,
              'credential_configured':None,'account_access_verified':False,'live_quality_verified':False,'errors':[]}
@@ -288,6 +298,13 @@ def assess_pipeline(config,data_dir,*,constraints=None,probe_runtime=False,quote
             row.update(runtime_ready=True,ai_generated=False if provider in ('demo','camera') else None)
         else:row['adapter_supported']=False;row['errors'].append('Для стадии нет поддержанного адаптера.')
         if row['runtime_ready'] is None and not row['errors']:unknown.append('Не проверена готовность стадии '+role+'.')
+        reasons.extend(row['errors']);stages.append(row)
+    # Every selected local editorial role can use a different loopback/model.
+    # A ready writer does not prove that editor/director/metadata are available.
+    for role,profile in quote.get('editorial_profiles',{}).items():
+        if profile.get('provider')!='local_model' or (role=='writer' and prepared_text_profile is not None and (config.input_mode=='idea' or config.adapt_script)):continue
+        row=_prepared_text_stage(profile,quote,prepared_text_paid_approved,probe_runtime,role=role)
+        if row['runtime_ready'] is None and not row['errors']:unknown.append('Не проверена готовность локальной роли '+role+'.')
         reasons.extend(row['errors']);stages.append(row)
     from .language_profiles import needs_translation
     for name,translation in details.get('translation',{}).get('roles',{}).items():

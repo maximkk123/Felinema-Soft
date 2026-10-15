@@ -24,7 +24,7 @@ class ReviewConfig(ConfigModel):
 
 
 class LLMConfig(ConfigModel):
-    provider: Literal['openai_compatible', 'fal', 'gemini'] = 'openai_compatible'
+    provider: Literal['openai_compatible', 'fal', 'gemini', 'local_model'] = 'openai_compatible'
     gemini: GeminiTextConfig = Field(default_factory=GeminiTextConfig)
     base_url: str = 'https://openrouter.ai/api/v1'
     model: str = ''
@@ -55,6 +55,15 @@ class LLMConfig(ConfigModel):
 
     @model_validator(mode='after')
     def remote_reserve(self):
+        if self.provider == 'local_model':
+            from studio.cloud import local_llm_endpoint
+            object.__setattr__(self,'base_url',local_llm_endpoint(self.base_url))
+            if not self.json_mode:
+                raise ValueError('Local AutoTube roles require JSON output')
+            if self.max_output_tokens > 8192:
+                raise ValueError('Local AutoTube roles support at most 8192 output tokens per bounded request')
+            object.__setattr__(self,'reservation_usd_per_call',0.0)
+            return self
         if self.provider == 'gemini':
             # One effective source for model, credential and limits. Gemini's
             # nested profile is explicit; Story settings never overwrite it.
@@ -71,7 +80,7 @@ class LLMConfig(ConfigModel):
 
 class AgentProfile(ConfigModel):
     enabled: bool = False
-    provider: Literal['openai_compatible','fal','gemini'] | None = None
+    provider: Literal['openai_compatible','fal','gemini','local_model'] | None = None
     gemini: GeminiTextConfig | None = None
     base_url: str | None = None
     model: str | None = None
@@ -331,6 +340,10 @@ class AutoTubeConfig(ConfigModel):
         if len(selected)>self.scheduler.active_group_limit: raise ValueError('Selected active group exceeds its limit; choose which channels to keep')
         for channel in self.channels:
             if channel.agent_profiles and set(channel.agent_profiles)-set(ROLES):raise ValueError('Unknown channel agent role')
+            if channel.llm is not None or channel.agent_profiles is not None:
+                from types import SimpleNamespace
+                selected_profiles=SimpleNamespace(llm=channel.llm or self.llm,agent_profiles={**self.agent_profiles,**(channel.agent_profiles or {})})
+                for role in ROLES:effective_llm_config(selected_profiles,role)
         if set(self.agent_profiles)-set(ROLES):
             raise ValueError('Unknown agent role')
         for role in ROLES:
