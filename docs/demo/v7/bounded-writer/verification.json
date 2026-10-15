@@ -1,0 +1,22 @@
+{
+  "writer_source": "authored role fixture; no trained model or external HTTP",
+  "output": "/workspace/felinema-v7-evidence/bounded-writer/result/output.mp4",
+  "output_sha256": "bd474ce71544e4c97cf8cc472ff271f126f7235f8b916b30e052326ff657389a",
+  "script_sha256": "58636d336f9a8705dcdbf9bc4994988b2bf99e346f376f28b788e64c15d295c9",
+  "source_parts": 6,
+  "scenes": 3,
+  "all_parts_preserved": true,
+  "ending_preserved": true,
+  "captions_complete": true,
+  "duration_seconds": 204.875,
+  "configured_duration_range": [
+    120,
+    240
+  ],
+  "audio_rms_pcm16": 2796.94,
+  "full_av_decode": true,
+  "replay_new_role_calls": 0,
+  "paid_api_calls": 0,
+  "published": false,
+  "artistic_or_live_quality_verified": false
+}

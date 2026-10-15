@@ -316,12 +316,13 @@ class AutoTubeService:
         roles=[]
         story_workflow=production.format in {'story','faceless'} and production.mode!='sources'
         if story_workflow and (not production.story.get('script_text') or production.story.get('input_mode')=='idea') and effective_llm_config(config,'writer').model:
-            from .workflows import writer_request_count
+            from .writer_plan import generated_role_counts
             from .models import StoryConfig
-            roles=['editor','director','editor']+['writer']*writer_request_count(config,StoryConfig.model_validate(production.story))
+            counts=generated_role_counts(config,StoryConfig.model_validate(production.story))
+            roles=[role for role,count in counts.items() for _ in range(count)]
         elif not story_workflow and production.format not in {'edits','autocut'} and effective_llm_config(config,'director').model:
             roles=['director']
-        if config.editorial_review.enabled:roles+=['researcher','quality']
+        if config.editorial_review.enabled and 'quality' not in roles:roles+=['researcher','quality']
         if effective_llm_config(config,'publisher').model:roles+=['publisher']
         from .agents import role_reservation
         from collections import Counter
@@ -340,7 +341,10 @@ class AutoTubeService:
             editorial_stages.append({'stage':'autotube_research_search','provider':'tavily','model':'search/basic','units':1,'unit':'reserved_call','estimated_usd':max(.05,config.llm.reservation_usd_per_call),'price_verified':True,'price_status':'conservative_workflow_reservation','source':'https://docs.tavily.com/documentation/api-credits'})
         editorial=sum(stage['estimated_usd'] for stage in editorial_stages)
         amount+=editorial
-        return {'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,'within_budget':estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,'story':estimate,'publishing':'never','scheduler_started':False}
+        readiness_errors=[]
+        if not production.fiction and not config.editorial_review.enabled:
+            readiness_errors.append('Factual AutoTube requires enabled source and script review before generation')
+        return {'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,'within_budget':not readiness_errors and estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,'readiness_errors':readiness_errors,'story':estimate,'publishing':'never','scheduler_started':False}
 
     def channel_forecast(self,channel_id,month=None):
         from .models import StoryConfig

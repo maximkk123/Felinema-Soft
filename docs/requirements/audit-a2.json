@@ -169,17 +169,22 @@
         "autotube/workflows.py",
         "frontend/src/AutoTube.tsx",
         "frontend/src/ChannelWorkspace.tsx",
-        "autotube/config.py"
+        "autotube/config.py",
+        "autotube/writer_plan.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_autopilot_v7.py tests/test_channel_profiles.py tests/test_autotube.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" XDG_CACHE_HOME=/workspace/.cache .venv/bin/python -m pytest -q tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autopilot_v7.py tests/test_autotube.py tests/test_budget_providers_v7.py tests/test_pipelines_v7.py tests/test_pipeline_review_v7.py tests/test_budget_alternatives_review_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Trusted auto-selection now initializes one persistent course without mandatory creative approval; approval-required mode remains separate. Worker, immutable production snapshots and per-channel scheduling are implemented.",
         "docs/verification/autopilot-v7.json",
-        "docs/demo/v7/B2_COURSES_NETWORK_RU.md"
+        "docs/demo/v7/B2_COURSES_NETWORK_RU.md",
+        "docs/demo/v7/bounded-writer/README.md",
+        "docs/demo/v7/bounded-writer/python-tests.xml",
+        "docs/demo/v7/bounded-writer/browser-tests.xml",
+        "docs/demo/v7/bounded-writer/verification.json"
       ],
-      "missing_work": "Approved fallback preflight and bounded retries exist; independently validate quality-driven scene repair and automatic alternative-niche selection without changing pinned constraints.",
+      "missing_work": "Live provider creative quality and real paid failure/repair outcomes remain unverified. Automatic weak-niche replacement, all-stage audiovisual quality repair and native Windows/long-running resource scenarios remain separate incomplete requirements; text self-review is not a quality guarantee.",
       "blockers": [],
-      "current_state": "Trusted auto-selection now initializes one persistent course without mandatory creative approval; approval-required mode remains separate. Worker, immutable production snapshots and per-channel scheduling are implemented.",
+      "current_state": "Bounded creative attempts now honor max_retries (0..2), persist rejected candidates/reports/hashes, quote only unfinished repair checkpoints before calls, retain technical retries separately, repair specific rejected scenes or revise an overall rejected plot, and publish canonical accepted artifacts. Real adapter/ledger fixtures, restart/budget/unknown-outcome checks and an actual accepted local MP4 pass.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -1438,19 +1443,26 @@
         "frontend/src/Story.tsx",
         "studio/providers.py",
         "studio/cloud.py",
-        "studio/provider_api.py"
+        "studio/provider_api.py",
+        "autotube/writer_plan.py",
+        "autotube/service.py",
+        "frontend/src/AutoTube.tsx"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_gemini_roles.py tests/test_gemini.py tests/test_providers.py tests/test_autopilot_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" XDG_CACHE_HOME=/workspace/.cache .venv/bin/python -m pytest -q tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autopilot_v7.py tests/test_autotube.py tests/test_budget_providers_v7.py tests/test_pipelines_v7.py tests/test_pipeline_review_v7.py tests/test_budget_alternatives_review_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Direct official OpenAI text and Gemini providers now flow through selected roles/channel settings; exact manual model IDs, explicit secrets, output limits and conservative request reservations are preserved.",
         "docs/demo/v7/python-regression.xml",
-        "docs/demo/v7/openai-transport-fixture/evidence.json"
+        "docs/demo/v7/openai-transport-fixture/evidence.json",
+        "docs/demo/v7/bounded-writer/README.md",
+        "docs/demo/v7/bounded-writer/python-tests.xml",
+        "docs/demo/v7/bounded-writer/browser-tests.xml",
+        "docs/demo/v7/bounded-writer/verification.json"
       ],
-      "missing_work": "Typed blocks, full-text preservation, Gemini bounded output and schema validation exist; long connected story memory and quality through actual model output limits still need real validation.",
+      "missing_work": "Actual trained/live-model long-form creative continuity, complete structured character/world state, endpoint-specific capabilities and 30-minute external generation quality remain unverified. Authored/HTTP fixtures prove orchestration and local delivery, not inference quality.",
       "blockers": [
         "No authorized live provider API key/test budget demonstrated for this acceptance."
       ],
-      "current_state": "Direct official OpenAI text and Gemini providers now flow through selected roles/channel settings; exact manual model IDs, explicit secrets, output limits and conservative request reservations are preserved.",
+      "current_state": "AutoTube writer now uses a provider-independent output-limit/duration plan with paged outlines and durable parts, selected scene-count validation and actual prior narration/context. Two compatible model-ID fixtures and unchanged Gemini partition/resume pass. Real authored multipart fixture renders 204.875 seconds with all six parts, ending, speech and captions preserved.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -3465,17 +3477,23 @@
         "studio/providers.py",
         "studio/render.py",
         "autotube/illustrations.py",
-        "autotube/story.py"
+        "autotube/story.py",
+        "autotube/writer_plan.py",
+        "frontend/src/AutoTube.tsx"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_autopilot_v7.py tests/test_autotube.py tests/test_providers.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" XDG_CACHE_HOME=/workspace/.cache .venv/bin/python -m pytest -q tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autopilot_v7.py tests/test_autotube.py tests/test_budget_providers_v7.py tests/test_pipelines_v7.py tests/test_pipeline_review_v7.py tests/test_budget_alternatives_review_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
         "docs/demo/v7/python-regression.xml",
-        "docs/verification/autopilot-v7.json"
+        "docs/verification/autopilot-v7.json",
+        "docs/demo/v7/bounded-writer/README.md",
+        "docs/demo/v7/bounded-writer/python-tests.xml",
+        "docs/demo/v7/bounded-writer/browser-tests.xml",
+        "docs/demo/v7/bounded-writer/verification.json"
       ],
-      "missing_work": "Open capability graph and three substantially different autonomous formats from new measured demand to reviewed MP4 are not established; topic-specific factual/rights/quality decisions remain incomplete.",
+      "missing_work": "Need explicit sensitive-content category/capability gating and dated/hash-bound claim-level fact/estimate/hypothesis provenance. The new guard does not detect sensitive content labeled fiction and does not verify factual truth or experts.",
       "blockers": [],
-      "current_state": "Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
+      "current_state": "Production.fiction=False cannot bypass source/script review by disabling it: generated/direct review paths fail before requests, and the quote records a readiness blocker. Existing supported-source review remains an automated judgment, not a truth guarantee.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -3672,17 +3690,24 @@
         "autotube/originality.py",
         "autotube/workflows.py",
         "autotube/courses.py",
-        "autotube/story.py"
+        "autotube/story.py",
+        "autotube/writer_plan.py",
+        "autotube/service.py",
+        "frontend/src/AutoTube.tsx"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py tests/test_channel_profiles.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" XDG_CACHE_HOME=/workspace/.cache .venv/bin/python -m pytest -q tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autopilot_v7.py tests/test_autotube.py tests/test_budget_providers_v7.py tests/test_pipelines_v7.py tests/test_pipeline_review_v7.py tests/test_budget_alternatives_review_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
-        "docs/verification/autopilot-v7.json"
+        "docs/verification/autopilot-v7.json",
+        "docs/demo/v7/bounded-writer/README.md",
+        "docs/demo/v7/bounded-writer/python-tests.xml",
+        "docs/demo/v7/bounded-writer/browser-tests.xml",
+        "docs/demo/v7/bounded-writer/verification.json"
       ],
-      "missing_work": "Genre-specific creative quality, factual claim provenance and semantic novelty on real long-form produced episodes remain unverified; finite prior-history comparison is not a universal originality guarantee.",
+      "missing_work": "Live provider creative quality and real paid failure/repair outcomes remain unverified. Automatic weak-niche replacement, all-stage audiovisual quality repair and native Windows/long-running resource scenarios remain separate incomplete requirements; text self-review is not a quality guarantee.",
       "blockers": [],
-      "current_state": "Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
+      "current_state": "Bounded creative attempts now honor max_retries (0..2), persist rejected candidates/reports/hashes, quote only unfinished repair checkpoints before calls, retain technical retries separately, repair specific rejected scenes or revise an overall rejected plot, and publish canonical accepted artifacts. Real adapter/ledger fixtures, restart/budget/unknown-outcome checks and an actual accepted local MP4 pass.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -3701,17 +3726,24 @@
         "autotube/originality.py",
         "autotube/workflows.py",
         "autotube/courses.py",
-        "autotube/story.py"
+        "autotube/story.py",
+        "autotube/writer_plan.py",
+        "autotube/service.py",
+        "frontend/src/AutoTube.tsx"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py tests/test_channel_profiles.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" XDG_CACHE_HOME=/workspace/.cache .venv/bin/python -m pytest -q tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autopilot_v7.py tests/test_autotube.py tests/test_budget_providers_v7.py tests/test_pipelines_v7.py tests/test_pipeline_review_v7.py tests/test_budget_alternatives_review_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
-        "docs/verification/autopilot-v7.json"
+        "docs/verification/autopilot-v7.json",
+        "docs/demo/v7/bounded-writer/README.md",
+        "docs/demo/v7/bounded-writer/python-tests.xml",
+        "docs/demo/v7/bounded-writer/browser-tests.xml",
+        "docs/demo/v7/bounded-writer/verification.json"
       ],
-      "missing_work": "Genre-specific creative quality, factual claim provenance and semantic novelty on real long-form produced episodes remain unverified; finite prior-history comparison is not a universal originality guarantee.",
+      "missing_work": "Need explicit sensitive-content category/capability gating and dated/hash-bound claim-level fact/estimate/hypothesis provenance. The new guard does not detect sensitive content labeled fiction and does not verify factual truth or experts.",
       "blockers": [],
-      "current_state": "Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
+      "current_state": "Production.fiction=False cannot bypass source/script review by disabling it: generated/direct review paths fail before requests, and the quote records a readiness blocker. Existing supported-source review remains an automated judgment, not a truth guarantee.",
       "last_reconciled": "2026-10-15"
     },
     {
@@ -4260,18 +4292,25 @@
         "autotube/service.py",
         "autotube/publisher.py",
         "studio/network_profiles.py",
-        "studio/cloud.py"
+        "studio/cloud.py",
+        "autotube/writer_plan.py",
+        "autotube/workflows.py",
+        "frontend/src/AutoTube.tsx"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py tests/test_providers.py tests/test_network_profiles.py tests/test_editor_features.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" XDG_CACHE_HOME=/workspace/.cache .venv/bin/python -m pytest -q tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autopilot_v7.py tests/test_autotube.py tests/test_budget_providers_v7.py tests/test_pipelines_v7.py tests/test_pipeline_review_v7.py tests/test_budget_alternatives_review_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Durable stage/request journals, conservative unknown-outcome handling, immutable channel/provider/network snapshots, secret redaction and explicit publication states remain implemented; local worker/cache recovery exercised.",
         "docs/demo/v7/python-regression.xml",
         "docs/validation/v7/story/resumed-verification.json",
-        "docs/demo/v7/B2_COURSES_NETWORK_RU.md"
+        "docs/demo/v7/B2_COURSES_NETWORK_RU.md",
+        "docs/demo/v7/bounded-writer/README.md",
+        "docs/demo/v7/bounded-writer/python-tests.xml",
+        "docs/demo/v7/bounded-writer/browser-tests.xml",
+        "docs/demo/v7/bounded-writer/verification.json"
       ],
-      "missing_work": "No live upload/restart proof, full graph quality loop or native Windows sleep/network/disk soak run. Long-term full multi-channel resource fairness and every provider edge case remain unverified.",
+      "missing_work": "Live provider creative quality and real paid failure/repair outcomes remain unverified. Automatic weak-niche replacement, all-stage audiovisual quality repair and native Windows/long-running resource scenarios remain separate incomplete requirements; text self-review is not a quality guarantee.",
       "blockers": [],
-      "current_state": "Durable stage/request journals, conservative unknown-outcome handling, immutable channel/provider/network snapshots, secret redaction and explicit publication states remain implemented; local worker/cache recovery exercised.",
+      "current_state": "Bounded creative attempts now honor max_retries (0..2), persist rejected candidates/reports/hashes, quote only unfinished repair checkpoints before calls, retain technical retries separately, repair specific rejected scenes or revise an overall rejected plot, and publish canonical accepted artifacts. Real adapter/ledger fixtures, restart/budget/unknown-outcome checks and an actual accepted local MP4 pass.",
       "last_reconciled": "2026-10-15"
     },
     {
