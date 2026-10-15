@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { CreativePolicyControls } from "./CreativePolicyControls";
+import { CreativeOutputProfiles } from "./CreativeOutputProfiles";
 import {
   Check,
   Heart,
@@ -988,6 +990,8 @@ export function ChannelWorkspace({
                   />
                 </Field>
                 {isStory && <StoryVideoReferences value={story} assets={assets} onChange={storyChange} />}
+                {isStory && <CreativePolicyControls key={channel.id} config={story} onChange={storyChange} course={activeCourse || undefined} />}
+                {isStory && <CreativeOutputProfiles key={channel.id + "-output"} config={story} profiles={production.story_output_profiles || {}} onChange={value => prod({ story_output_profiles: value })} />}
                 {isStory && <VisualReferences value={story} assets={assets} onChange={storyChange} />}
                 <Select
                   label="Изображения канала"

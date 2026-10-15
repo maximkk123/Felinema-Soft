@@ -166,7 +166,11 @@ class AutoTubeService:
         config.mode='live'
         channel=next((c for c in config.channels if c.id==channel_id),None)
         if not channel: raise ValueError('Channel not found')
+        base_production=config.production
         config.production=(channel.production or config.production).model_copy(deep=True)
+        if channel.production and base_production.format in {'story','faceless'} and config.production.format in {'story','faceless'} and base_production.story.get('creative_selection',{}).get('policies'):
+            from studio.creative_policies import inherit_profile
+            config.production.story=inherit_profile(base_production.story,config.production.story,source='channel_profile:'+channel.id).model_dump()
         config.publishing=(channel.publishing or config.publishing).model_copy(deep=True)
         config.language=channel.language; config.timezone=channel.timezone
         if channel.llm:config.llm=channel.llm.model_copy(deep=True)
@@ -267,8 +271,8 @@ class AutoTubeService:
         if not course:return production
         result=production.model_copy(deep=True)
         story=self._story(production)
-        brief=json.dumps({'approved_channel_course':course['profile'],'episode_instruction':production.master_prompt},ensure_ascii=False)
-        result.story=type(story).model_validate(story.model_dump()|{'input_mode':'idea','script_text':'','story_blocks':[],'idea':brief[:8000]}).model_dump()
+        from studio.creative_policies import apply_approved_course
+        result.story=apply_approved_course(story,course,scheduled=True,instruction=production.master_prompt).model_dump()
         return result
 
     def _language_production(self,channel,production):
@@ -278,9 +282,13 @@ class AutoTubeService:
         result=production.model_copy(deep=True)
         story=self._story(result)
         merged=merge_language_profiles(channel.language_profile,story.language_profile)
-        languages=resolve_languages(merged,channel.language)
-        result.story=story.model_dump()|{'language_profile':{name:languages[name] for name in LanguageProfile.model_fields},
-            'pronunciation':(story.pronunciation if story.pronunciation is not None else channel.pronunciation).model_dump() if (story.pronunciation is not None or channel.pronunciation is not None) else None}
+        pronunciation=story.pronunciation if story.pronunciation is not None else channel.pronunciation
+        story=story.model_copy(update={'pronunciation':pronunciation})
+        base_rule=story.creative_selection.policies.get('language')
+        languages=resolve_languages(merged,story.language if base_rule and base_rule.mode=='pinned' else channel.language)
+        from studio.creative_policies import resolve_creative
+        result.story=resolve_creative(story,{'language_profile.'+name:languages[name] for name in LanguageProfile.model_fields},
+            source='channel_language:'+channel.id).model_dump()
         return result
 
     def test_estimate(self,channel_id,production=None,config_override=None,scheduled=False,_pipeline_resolved=False):
@@ -584,6 +592,10 @@ class AutoTubeService:
         if existing and (existing['state'] not in {'queued','superseded'} or existing['job_id'] is not None or existing['attempts']>0 or existing['started_at']):
             return dict(existing)
         ident=uuid.uuid4().hex
+        if production.format in {'story','faceless'} and production.mode!='sources' and kind in production.story_output_profiles:
+            from studio.creative_policies import resolve_layer
+            production=production.model_copy(deep=True)
+            production.story=resolve_layer(self._story(production),production.story_output_profiles[kind],source='output_profile:'+kind).model_dump()
         if production.format in {'story','faceless'} and production.story.get('visual_references'):
             from studio.store import Store
             from studio.visual_references import snapshot_reference_bindings
@@ -645,12 +657,18 @@ class AutoTubeService:
         from .workflows import Workflow
         from .config import effective_llm_config
         course=frozen.get('course')
+        original_instruction=production.master_prompt
         if course:
             profile=course['profile']
             production=production.model_copy(update={'master_prompt':json.dumps({'approved_channel_course':profile,'episode_instruction':production.master_prompt},ensure_ascii=False)})
         elif production.mode=='niche':
             raise ValueError('Approve a channel course before automatic niche production')
         selected=next((c for c in config.channels if c.id==episode['channel']),None)
+        if course and production.format in {'story','faceless'} and production.mode!='sources' and config.mode=='live':
+            from studio.creative_policies import apply_approved_course
+            production=production.model_copy(deep=True)
+            production.story=apply_approved_course(self._story(production),course,language=selected.language if selected else None,
+                scheduled=frozen.get('publish_policy')=='scheduled',instruction=original_instruction).model_dump()
         if config.mode=='live' and selected:
             production,preflight,fallback=self._economy_preflight(selected,production,scheduled=frozen.get('publish_policy')=='scheduled',config_override=config)
             if preflight['requires_paid_approval'] and (not config.budget.paid_operations_approved or not self.config().budget.paid_operations_approved):raise ValueError('Paid operations are not approved; no request sent')
@@ -667,11 +685,13 @@ class AutoTubeService:
             selected=next((c for c in config.channels if c.id==episode['channel']),None)
             if selected: story=story.model_copy(update={'max_video_budget_usd':min(story.max_video_budget_usd,selected.budget.hard_per_video_usd)})
             if course:
-                profile=course['profile'];visual=profile['visual_style']
-                story=story.model_copy(update={'visual_style':visual['description'],'style_profile':visual,'character_mode':profile.get('character_policy','auto'),'recurring_characters':profile.get('recurring_characters',[]),'language':selected.language if selected else profile['language'],'channel_id':episode['channel'],'episode_id':episode['id']})
+                from studio.creative_policies import apply_approved_course
+                story=apply_approved_course(story,course,language=selected.language if selected else None)
+                story=story.model_copy(update={'channel_id':episode['channel'],'episode_id':episode['id']})
             if course and frozen.get('publish_policy')=='scheduled':
                 if story.image_provider=='demo' or story.animation_provider=='demo':raise ValueError('Automatic production requires real image/animation providers; use Free Demo for procedural fixtures')
-                story=story.model_copy(update={'input_mode':'idea','script_text':'','story_blocks':[],'idea':production.master_prompt})
+                from studio.creative_policies import apply_approved_course
+                story=apply_approved_course(story,course,language=selected.language if selected else None,scheduled=True,instruction=original_instruction)
             if config.mode=='live':
                 if (not story.script_text or story.input_mode=='idea') and effective_llm_config(config,'writer').model:
                     if not production.master_prompt: production.master_prompt=story.idea
@@ -708,6 +728,8 @@ class AutoTubeService:
                 from studio.pipelines import validate_pipeline_snapshot
                 issues=validate_pipeline_snapshot(story)
                 if issues:raise ValueError(' '.join(issues))
+            from studio.creative_policies import resolve_creative
+            story=resolve_creative(story)
             return {'mode':'story','kind':'automatic','config':story.model_dump(),'execution_context':{'pipeline_frozen':bool(story.pipeline.snapshot)}}
         from studio.models import ProjectConfig
         if production.format in {'edits','autocut','general'} or production.mode=='sources':
@@ -873,7 +895,9 @@ class AutoTubeService:
         production=config.production.model_copy(deep=True)
         if story_config is not None:
             from .models import StoryConfig
-            story=StoryConfig.model_validate(story_config); production.story=story.model_dump(); production.resolution=story.output_resolution; production.aspect_ratio={'landscape':'horizontal','portrait':'vertical','square':'square'}[story.orientation]
+            from studio.creative_policies import inherit_profile
+            story=inherit_profile(self._story(production),StoryConfig.model_validate(story_config),source='episode_override')
+            production.story=story.model_dump(); production.resolution=story.output_resolution; production.aspect_ratio={'landscape':'horizontal','portrait':'vertical','square':'square'}[story.orientation]
         production.format='story'
         # One-off Story is local output, irrespective of the channel publishing setting.
         config=config.model_copy(deep=True); config.publishing.enabled=False

@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from .gemini import GeminiTextConfig
 from studio.language_profiles import LanguageProfile
 from studio.pronunciation import PronunciationDictionary
+from studio.creative_policies import CreativeLayer
 
 ROLES = ('editor', 'researcher', 'writer', 'director', 'quality', 'publisher', 'analyst')
 WINDOWS_RESERVED = {'CON', 'PRN', 'AUX', 'NUL'} | {f'{x}{n}' for x in ('COM', 'LPT') for n in range(1,10)}
@@ -118,7 +119,27 @@ class Production(ConfigModel):
     fiction: bool = True
     transcript_asset_ids: list[str] = Field(default_factory=list, max_length=100)
     story: dict = Field(default_factory=dict)
+    story_output_profiles: dict[Literal['short','long'], CreativeLayer] = Field(default_factory=dict)
     project_config: dict = Field(default_factory=dict)
+
+    @field_validator('story')
+    @classmethod
+    def valid_creative_policy(cls, value):
+        # Legacy partial presets stay partial. New delegation metadata is
+        # validated when saving, before any editorial/provider request.
+        if value.get('creative_selection'):
+            from .models import StoryConfig
+            StoryConfig.model_validate(value)
+        return value
+
+    @model_validator(mode='after')
+    def valid_output_profiles(self):
+        if self.story_output_profiles:
+            from .models import StoryConfig
+            from studio.creative_policies import resolve_layer
+            for kind, layer in self.story_output_profiles.items():
+                resolve_layer(StoryConfig.model_validate(self.story),layer,source='output_profile:'+kind)
+        return self
 
     @field_validator('source_asset_ids')
     @classmethod

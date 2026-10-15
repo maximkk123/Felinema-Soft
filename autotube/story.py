@@ -260,6 +260,9 @@ def _known_speech_inputs(config):
 
 def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
     errors, warnings = [], []
+    from studio.creative_policies import assert_effective_snapshot
+    try: assert_effective_snapshot(config)
+    except ValueError as exc: errors.append(str(exc))
     cached_only = config.generation_policy == "cache_only"
     if not cached_only:
         from studio.pipelines import validate_pipeline_snapshot
@@ -1020,10 +1023,17 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
     try:
         output_dir = Path(output_dir)
         ctx.check_cancel()
+        from studio.creative_policies import assert_effective_snapshot, resolve_creative
+        from studio.runtime import atomic_json
+        assert_effective_snapshot(config)
+        effective = config if config.creative_selection.snapshot else resolve_creative(config)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        atomic_json(output_dir/'creative-profile.json', effective.creative_selection.snapshot.model_dump(mode='json'))
         restored = _restore_completed_story(config, output_dir, ctx)
         if restored is not None:
             return restored
         result = _run_story_impl(config, output_dir, ctx)
+        if 'creative-profile.json' not in result['files']: result['files'].append('creative-profile.json')
         from studio.runtime import atomic_json
         files = {name:_file_hash(output_dir/name) for name in result["files"] if name not in {"completion.json", "failure.json"}}
         atomic_json(output_dir/"completion.json", {"identity":_completed_story_identity(config), "files":files, "result":result})
