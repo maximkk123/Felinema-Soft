@@ -164,6 +164,8 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
             from .pipelines import resolve_pipeline
             source=config["faceless"]["story_config"] if nested_story else config
             effective, selection = resolve_pipeline(source, directory, reuse_snapshot=bool(payload.execution_context.get("pipeline_frozen")))
+            from .creative_policies import resolve_creative
+            effective = resolve_creative(effective)
             if nested_story:config["faceless"]["story_config"]=effective.model_dump(mode="json")
             else:config = effective.model_dump(mode="json")
         errors, warnings = [], []
@@ -413,6 +415,9 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     def story_defaults():
         from autotube.models import StoryConfig
         return StoryConfig().model_dump(mode="json")
+
+    from .creative_policies import register_creative_policy_api
+    register_creative_policy_api(app)
 
     @app.get("/api/story/demo")
     def story_demo():

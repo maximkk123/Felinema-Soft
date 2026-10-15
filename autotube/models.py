@@ -11,6 +11,7 @@ from studio.openai_images import OpenAIImageConfig
 from studio.story_audio import StoryAudioConfig
 from studio.story_visual_review import VisualReviewBinding
 from studio.pipeline_models import PipelineSelection
+from studio.creative_policies import CreativeSelection
 from studio.language_profiles import LanguageProfile, TranslationSettings, resolve_languages
 from studio.local_images import LocalImageConfig
 from .gemini import GeminiTextConfig
@@ -64,6 +65,7 @@ class StoryConfig(BaseModel):
     script_source: Literal["user", "generated"] = "user"
     generation_policy: Literal["allow", "cache_only"] = "allow"
     pipeline: PipelineSelection = Field(default_factory=PipelineSelection)
+    creative_selection: CreativeSelection = Field(default_factory=CreativeSelection)
     script_text: str = Field(default="", max_length=60000)
     idea: str = Field(default="", max_length=8000)
     adapt_script: bool = Field(default=False, strict=True)
@@ -215,6 +217,8 @@ class StoryConfig(BaseModel):
             validate_voice(self.tts_provider, self.tts_model, voice_language, self.voice, require_installed=False)
         if self.max_video_budget_usd > 2 and not self.budget_override_approved:
             raise ValueError("Бюджет Story выше $2 требует явного подтверждения нового лимита; разрешение платных запросов задаётся отдельно.")
+        from studio.creative_policies import validate_creative_selection
+        validate_creative_selection(self)
         return self
 
     def resolved_text_provider(self) -> str:

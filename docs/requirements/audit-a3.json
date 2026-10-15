@@ -1591,16 +1591,21 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "studio/creative_policies.py",
+        "frontend/src/CreativePolicyControls.tsx",
+        "frontend/src/CreativeOutputProfiles.tsx"
       ],
       "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/CREATIVE_POLICIES_V7_RU.md",
+        "docs/demo/v7/creative-policies/python-tests.xml",
+        "docs/demo/v7/creative-policies/browser-tests.xml"
       ],
-      "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
-      ],
-      "blockers": []
+      "missing_work": "Complete monthly forecast use of short/long overrides; merge newer main C2.9/reference/pronunciation changes; broad scheduler/retry regression; remaining non-Story creative properties. Check actual browser report; no paid/live model quality claim.",
+      "blockers": [],
+      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified."
     },
     {
       "id": "A-56.3",
@@ -1614,16 +1619,21 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "studio/creative_policies.py",
+        "frontend/src/CreativePolicyControls.tsx",
+        "frontend/src/CreativeOutputProfiles.tsx"
       ],
       "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/CREATIVE_POLICIES_V7_RU.md",
+        "docs/demo/v7/creative-policies/python-tests.xml",
+        "docs/demo/v7/creative-policies/browser-tests.xml"
       ],
-      "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
-      ],
-      "blockers": []
+      "missing_work": "Complete monthly forecast use of short/long overrides; merge newer main C2.9/reference/pronunciation changes; broad scheduler/retry regression; remaining non-Story creative properties. Check actual browser report; no paid/live model quality claim.",
+      "blockers": [],
+      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified."
     },
     {
       "id": "A-56.4",
@@ -1640,7 +1650,10 @@
         "frontend/src/ChannelWorkspace.tsx",
         "scripts/verify_parallel_channels.py",
         "studio/worker.py",
-        "studio/store.py"
+        "studio/store.py",
+        "studio/creative_policies.py",
+        "frontend/src/CreativePolicyControls.tsx",
+        "frontend/src/CreativeOutputProfiles.tsx"
       ],
       "validation": "Actual HTTP API and independent worker processes ran RUlandscape720p and ENportrait1080p concurrently. Profile mutation did not change frozen jobs; cancellation of RU left EN running/completed; API+worker restart and same-ID retry reused2audio/1image/1motion caches. Both MP4s fully decoded; contact sheet reviewed; EN SHA256 unchanged; exactly2jobs; permanent no-publication policy.",
       "evidence": [
@@ -1648,13 +1661,14 @@
         "docs/demo/v7/parallel-channels/verification.json",
         "docs/demo/v7/parallel-channels/events.json",
         "docs/demo/v7/parallel-channels/contact-sheet.jpg",
-        "docs/demo/v7/parallel-channels/README.md"
+        "docs/demo/v7/parallel-channels/README.md",
+        "docs/CREATIVE_POLICIES_V7_RU.md",
+        "docs/demo/v7/creative-policies/python-tests.xml",
+        "docs/demo/v7/creative-policies/browser-tests.xml"
       ],
-      "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence.",
-        "This local two-channel proof does not cover paid budgets, arbitrary-niche quality, translation alignment, OAuth publication or Windows. Other clauses remain partial."
-      ],
-      "blockers": []
+      "missing_work": "Complete monthly forecast use of short/long overrides; merge newer main C2.9/reference/pronunciation changes; broad scheduler/retry regression; remaining non-Story creative properties. Check actual browser report; no paid/live model quality claim.",
+      "blockers": [],
+      "current_state": "Isolated creative-policies checkpoint: finite typed Auto/Pinned/Range policies, active-course style precedence, intersected base/channel/output/episode constraints and hash-bound effective decisions. 104 scoped Python tests and frontend build passed. Browser acceptance is recorded separately; not merged or general-regression verified."
     },
     {
       "id": "A-56.5",

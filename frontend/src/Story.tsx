@@ -35,6 +35,7 @@ import { LocalImageControls } from "./LocalImageControls";
 import { StoryAudioControls } from "./StoryAudioControls";
 import { StoryJobControls } from "./StoryJobControls";
 import { StoryPipelineControls } from "./StoryPipelineControls";
+import { CreativePolicyControls } from "./CreativePolicyControls";
 export interface StoryProps {
   config: Config;
   onChange: (patch: Config) => void;
@@ -438,6 +439,7 @@ export function Story({
               <OutputSettings config={c} change={change} story />
             </Section>
             <StoryPipelineControls config={c} onChange={change} />
+            <CreativePolicyControls config={c} onChange={change} />
             <VisualReferences value={c} assets={assets} onChange={change} />
             <Section title="Локальная камера" open={false}>
               <StoryCameraControls config={c} change={change} assets={assets} job={job} />
