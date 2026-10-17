@@ -176,6 +176,9 @@ def run_extraction(config,narration,scenes,output_dir,ctx,text_client):
     prepared=json.loads(prepared_path.read_text()) if prepared_path.exists() else {}
     source=source_snapshot(narration,scenes,prepared_script_cache_key=prepared.get('prepared_script_cache_key'));binding=_binding(config,source);identity=digest(binding)
     root=Path(output_dir);path=root/'world-extraction.json'
+    from .story_world_lineage import KEY,reuse_parent_world
+    if (getattr(ctx,'execution_context',{}) or {}).get(KEY):
+        return reuse_parent_world(config,source,root,ctx)
     store=Store(ctx.data_dir);job=store.job(ctx.job_id)
     with FileLock(str(root/'.world-extraction.lock'),timeout=0):
         saved=read_extraction(ctx.data_dir,ctx.job_id)
@@ -266,6 +269,8 @@ def apply_decision(directory,ident,body,*,candidate_edit=False):
         with store.connection(write=True) as db:
             job=store.job(ident)
             if job['status']!='paused' or job['revision']!=body.expected_revision:raise Conflict('Нужна подтверждённая пауза и текущая версия задания.')
+            from .story_world_lineage import KEY
+            if job.get('execution_context',{}).get(KEY):raise Conflict('Мир cache-only пересборки закреплён исходным решением; смысловые правки требуют новой явной проверки исходного задания.')
             saved=read_extraction(directory,ident);config=_job_config(job)
             if saved.get('identity')!=body.expected_identity or saved.get('candidate_sha256')!=body.expected_candidate_sha256:raise Conflict('Кандидат уже изменился; повторно проверьте его.')
             source=saved['source']

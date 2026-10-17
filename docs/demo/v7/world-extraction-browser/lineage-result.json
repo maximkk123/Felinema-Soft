@@ -1,0 +1,29 @@
+{
+  "source_job_id": "56c5fda0a8c84b0da4b7acfd4adb6d91",
+  "child_job_id": "f26f6cc1cb07497a8d74d554b6d69027",
+  "receipt": {
+    "baseline_world_sha256": "daee238e4a9f22c288a8a539adc2bc11ec95a426c80c004c58346901783dc48a",
+    "candidate_sha256": "03ba6da761b41be7c10dd0e8cd83ae3b771421d43fc2e6fcfbbd60c78901c299",
+    "child_preparation_identity_sha256": "90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
+    "decision_sha256": "d790fc830c6d1d0de97bd405bf632ced9c81515d5ed44f527acf603b2700c0b4",
+    "external_id": "story-rebuild:56c5fda0a8c84b0da4b7acfd4adb6d91:e21ebe80-5aa9-468e-abb9-a2ab3e8a27c5",
+    "source_config_sha256": "50482ffd338c17c63e8d49dbe8a4971d18e0c563b1965c1f5d25dbe7659c2650",
+    "source_execution_context_sha256": "311c67395802a1d5a9442a53115427362f786c24b272e23f7686c4ce07e92287",
+    "source_identity_sha256": "90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
+    "source_job_id": "56c5fda0a8c84b0da4b7acfd4adb6d91",
+    "source_record_sha256": "993a6260027e8f6a1afb2d7c53b7b0f90e8da638a9af305c754ed3d5b99b9f29",
+    "source_revision": 0,
+    "source_sha256": "2811303dca285d460518e401bb6d50d0d093d8977394353a313573118f3d9dc2",
+    "token": "87a5635d40db47918069fe983daf5f1c",
+    "version": 2,
+    "world_sha256": "1da66546491e7d1ca90213b09817f9154b346f69eae9096ea371d56c66d7c27f"
+  },
+  "cache_hits": {
+    "audio": 3,
+    "images": 3,
+    "motion": 0
+  },
+  "paid_api_calls": 0,
+  "actual_worker": true,
+  "model_transport": "Synthetic HTTP fixture"
+}

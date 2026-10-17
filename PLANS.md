@@ -1257,3 +1257,12 @@ oversized text и occupied user project fail closed. Сохранены42passed,
 Следующий шаг: интеграционный regression root; отдельные mappings LUT/color,
 RGB/grain/vignette/overlays/другие caption presets и настоящая Windows/AE
 проверка. Ни JSX fixture, ни наличие source MP4 не заменяют Adobe render.
+## B2 world extraction — pinned cache-only lineage (2026-10-17)
+
+Добавлен server-issued durable receipt для обычной пересборки: nonce+unique external_id, точные SHA полного frozen config/context, source preparation, полного текста, candidate/world и explicit decision исходного задания. Public execution_context не заменяет серверную запись. Проверка выполняется до восстановления завершённого результата, до source/media и перед завершением. Изменённые source/config/context/revision, отсутствующая immutable approval history, повреждённый raw response, отзыв или истёкший явно записанный срок блокируют работу. Без нового анализа и без новых разрешений расходов.
+
+Дочернее и следующее дочернее задания реально пересобираются с cache_only/paidfalse, без API-ключа и с бюджетом0: все3 голоса/изображения переиспользованы, ledger child пуст, MP4 декодирован. Текущая подготовленная narrative recipe должна совпасть с parent proof; смысловые правки требуют новой явной проверки. История родительского решения не переписывается. Перенос extraction в автономный ZIP пока не реализован; это согласовано с world_finish. Цепочки ограничены8 уровнями и проверяют исходный root.
+
+Проверено:17 Python/34.00s existing rebuild+newlineage, затем8 Python/18.70s pinned config/context + parent/child/grandchild (частичное перекрытие); финальный actual Chromium1/14.1s теперь включает настоящую кнопку cache-only, серверный receipt, все cache hits и0 новых paid calls. TypeScript/Vite build прошёл. Evidence в world-extraction-lineage*-tests.xml и world-extraction-browser/lineage-result.json. Обновлены только6 точных audit строк A-L0360/0364/0372/0376/01280/01286, прежние proofs сохранены, partial не повышен до полной готовности. TASKS/index оставлены root-интегратору.
+
+Следующий обязательный доступный этап: deterministic complete-block chunk plan с overlap, bounded quotes всех extraction/reconcile passes до HTTP, устойчивое объединение entity IDs и явная обработка неоднозначностей. Сохранить single-request/approved cache compatibility. Потом отдельно auto-apply policy и сериализованная межсерийная память. Live trained semantics и художественная приёмка остаются внешней проверкой.

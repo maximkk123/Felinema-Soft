@@ -347,9 +347,15 @@ def register_story_editor(app, directory, store, enqueue, preflight):
         config = controlled_config(source,payload.config,cache_only=True)
         context = {**source.get("execution_context", {}), "publish_policy": "never",
                    "story_rebuild_source_job_id": ident}
+        from .story_world_lineage import KEY,issue_receipt
+        from .story_world_extraction import _job_config
+        context.pop(KEY,None)
+        external_id=f"story-rebuild:{ident}:{payload.request_id}"
+        receipt=issue_receipt(directory,source,_job_config({"mode":source["mode"],"config":config}),external_id)
+        if receipt:context[KEY]=receipt
         return enqueue({"mode": source["mode"], "config": config, "kind": "automatic",
                         "project_id": source.get("project_id"), "execution_context": context,
-                        "external_id": f"story-rebuild:{ident}:{payload.request_id}"})
+                        "external_id": external_id})
 
     @app.get("/api/story/jobs/{ident}/scenes")
     def scenes(ident: str):

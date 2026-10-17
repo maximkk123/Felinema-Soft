@@ -27,7 +27,8 @@
     "lost response one POST; crash restores cached response; invalid candidate manual repair",
     "immutable candidate/decision/raw-response provenance; corrupt data refusal",
     "actual eSpeak/FFmpeg and decode, synthetic model responses",
-    "actual Chromium UI edit/review/resume with persisted source and exact same job"
+    "actual Chromium UI edit/review/resume with persisted source and exact same job",
+    "server-issued pinned receipt; parent config/context/revision/approval integrity rechecked; cache-only parent-child-grandchild real renders with no key/generator/ledger operations"
   ],
   "evidence": [
     "docs/demo/v7/world-extraction-tests.xml",
@@ -37,7 +38,10 @@
     "docs/demo/v7/world-extraction-browser-tests.xml",
     "docs/demo/v7/world-extraction/result.json",
     "docs/demo/v7/world-extraction-browser/result.json",
-    "docs/demo/v7/world-extraction-render-tests.xml"
+    "docs/demo/v7/world-extraction-render-tests.xml",
+    "docs/demo/v7/world-extraction-lineage-tests.xml",
+    "docs/demo/v7/world-extraction-lineage-context-tests.xml",
+    "docs/demo/v7/world-extraction-browser/lineage-result.json"
   ],
   "not_verified": [
     "live trained-model semantics",
@@ -45,7 +49,6 @@
     "4K quality of depicted entity identity"
   ],
   "remaining_implementation": [
-    "safe source-parent approval lineage for cache-only child job",
     "multi-chunk extraction/reconcile beyond bounded single request",
     "saved bounded auto-approval policy",
     "portable extraction approval/history archive resolver",

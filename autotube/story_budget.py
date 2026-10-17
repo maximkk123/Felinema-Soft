@@ -186,7 +186,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     world_quote=extraction_quote(config,data_dir=data_dir)
     if world_quote['units']:
         stages.append(world_quote)
-        configuration_errors.extend(world_quote['errors'])
+        if config.generation_policy!='cache_only':configuration_errors.extend(world_quote['errors'])
         if world_quote['estimated_usd'] is None:unknown.append('world_extract')
     add("local_camera", scene_count, 0, "local_scene", False)
     from studio.visual_references import reference_counts_by_scene,visual_reference_preflight

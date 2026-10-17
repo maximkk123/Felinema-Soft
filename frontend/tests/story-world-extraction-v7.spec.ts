@@ -50,7 +50,17 @@ test('full source → explicit edited world review → same-job real local video
   const completed=await(await request.get(`/api/jobs/${job.id}`)).json();expect(completed.status,completed.error).toBe('completed');
   expect(completed.result.plan.scenes.map((row:any)=>row.source_narration)).toEqual(blocks.map(row=>row.text));
   expect(completed.result.plan.scenes[2].world_state.rendered.mara.clothing).toBe('красный плащ');
+  const rebuildReply=page.waitForResponse(r=>r.url().endsWith(`/api/story/jobs/${job.id}/rebuild`)&&r.request().method()==='POST');
+  await expect(page.getByRole('button',{name:'Пересобрать из готовых материалов',exact:true})).toBeEnabled();
+  await page.getByRole('button',{name:'Пересобрать из готовых материалов',exact:true}).click();
+  const rebuildResponse=await rebuildReply;expect(rebuildResponse.ok(),await rebuildResponse.text()).toBeTruthy();const child=await rebuildResponse.json();
+  expect(child.config.generation_policy).toBe('cache_only');expect(child.config.paid_generation_approved).toBe(false);
+  expect(child.execution_context.world_extraction_lineage.source_job_id).toBe(job.id);
+  work();const rebuilt=await(await request.get(`/api/jobs/${child.id}`)).json();expect(rebuilt.status,rebuilt.error).toBe('completed');
+  await expect(panel).toContainText('Мир уже проверен в исходном задании');
+  expect(rebuilt.result.cache_hits).toEqual({audio:3,images:3,motion:0});expect(rebuilt.result.paid_api_calls).toBe(0);
   const out=resolve(root,'docs/demo/v7/world-extraction-browser');mkdirSync(out,{recursive:true});
+  writeFileSync(resolve(out,'lineage-result.json'),JSON.stringify({source_job_id:job.id,child_job_id:child.id,receipt:child.execution_context.world_extraction_lineage,cache_hits:rebuilt.result.cache_hits,paid_api_calls:0,actual_worker:true,model_transport:'Synthetic HTTP fixture'},null,2)+'\n');
   const video=resolve(data!,'jobs',job.id,'output.mp4');copyFileSync(video,resolve(out,'output.mp4'));
   const verification=JSON.parse(execFileSync(resolve(root,'.venv/bin/python'),['-c','import json,sys;from studio.media import verify_video;print(json.dumps(verify_video(sys.argv[1])))',video],{cwd:root,encoding:'utf8'}));
   expect(verification.decoded).toBe(true);expect(verification.verified).toBe(true);

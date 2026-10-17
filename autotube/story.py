@@ -1066,10 +1066,13 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         atomic_json(output_dir/'creative-profile.json', effective.creative_selection.snapshot.model_dump(mode='json'))
         from .factual_spoken import check_preparation_binding
         check_preparation_binding(config,ctx)
+        from studio.story_world_lineage import KEY,validate_job_lineage
+        if (getattr(ctx,"execution_context",{}) or {}).get(KEY):validate_job_lineage(config,ctx)
         restored = _restore_completed_story(config, output_dir, ctx)
         if restored is not None:
             return restored
         result = _run_story_impl(config, output_dir, ctx)
+        if (getattr(ctx,"execution_context",{}) or {}).get(KEY):validate_job_lineage(config,ctx)
         if 'creative-profile.json' not in result['files']: result['files'].append('creative-profile.json')
         from studio.runtime import atomic_json
         atomic_json(output_dir/'cache-inputs.json',capture.document())
