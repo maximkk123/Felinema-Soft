@@ -26,12 +26,13 @@ and that exact `approved_manifest_sha256` can resume publication. Inspection
 and every original evidence check run again before that retry. Existing assets
 must match byte-for-byte; they are never overwritten. No tag is created or moved.
 
-Actual inspection run `39078877519` succeeded (see the adjacent actual artifact
-receipt). After independent root review and the user's Release instruction, the
-current tracked selection authorizes only its manifest
-`f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1` for retry.
-This selection is not evidence of successful publication; an actual receipt is
-still required. Root owns activation of the recovery branch.
+Actual inspection run `39078877519` succeeded. After independent root review and
+the user's Release instruction, the exact manifest
+`f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1` was selected
+in a separate commit. Actual recovery run `39079205146` confirmed successful
+publication with final same-ID/visible/asset/tag readback. Both actual receipts
+are preserved beside this document. The tracked request is reset to `inspect`
+so later pushes cannot repeat publication incidentally. Root owns activation.
 
 After upload, the publisher confirms the same release ID is visible as a
 prerelease, rereads all expected assets with exact size/digest/state, and checks
@@ -41,5 +42,5 @@ recovery workflow and retain their separate runtime acceptance requirements.
 
 Local evidence: `retry-tests.xml` (59 passing), `independent-review.xml`
 (43 passing, overlapping subset). Tests use real local Git and artifact bytes
-with a recording GitHub transport; they do not prove actual GitHub publication.
-An actual source recovery receipt remains required.
+with a recording GitHub transport. Actual source publication is instead evidenced
+by `actual-publication-39079205146.json` and the linked GitHub Actions run.

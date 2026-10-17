@@ -1740,3 +1740,12 @@ f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1.62 checks
 passed /1.30s, including binding this selection to the recorded successful
 inspection. Root owns push; this agent performed no publication, retag, rebuild
 or overwrite. Actual publication remains unconfirmed pending the new receipt.
+
+Actual39079205146 recovery succeeded: GitHub source prerelease v0.9.2 is visible,
+original exact manifest/ZIP/JUnit verified after upload, same release ID and tag
+confirmed. Saved actual-publication-39079205146.json; root independently checked
+the receipt and informed the user. The tracked recovery request is now reset to
+inspect/null to prevent incidental repeat mutation on future branch pushes.
+17 selection/diagnostic checks passed /0.08s. Original publication error remains
+unknown because the old log is unavailable. Windows is not claimed ready;
+next read-only diagnostic will retain its finite job/step outcomes.
