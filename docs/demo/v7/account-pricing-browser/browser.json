@@ -1316,6 +1316,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -1344,6 +1349,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -1728,7 +1737,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
+          "fal": "025b50ac-aa28-442c-bbed-6f1e4c976b75"
         },
         "actual": {
           "currency": "USD",
@@ -1839,7 +1848,7 @@
     ],
     "accounts": [
       {
-        "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
+        "account_id": "025b50ac-aa28-442c-bbed-6f1e4c976b75",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": true,
@@ -1875,7 +1884,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
+              "id": "072452d1-f7f5-432b-9f47-1c2dce196ff5",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -1950,6 +1959,25 @@
             }
           ],
           "unit_quota_flow": [],
+          "unit_credit_flow": [],
+          "monthly_credit_flow": {
+            "opening_usd": "0.0",
+            "used_usd": "0",
+            "expired_usd": "0.0",
+            "remaining_usd": "0",
+            "cap_forfeited_usd": "0",
+            "available_on": "2026-10-01",
+            "expires_on": "2026-10-31",
+            "eligible_models": [],
+            "source": "Synthetic test plan; not provider confirmed",
+            "rollover_declared": false,
+            "rollover_eligible": false,
+            "entitlement_effective_from": null,
+            "entitlement_effective_through": null,
+            "entitlement_ongoing": false,
+            "basis": "monthly_plan_forecast_not_provider_settlement",
+            "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
+          },
           "allocation_order": [
             {
               "date": "2026-10-05",
@@ -1962,7 +1990,7 @@
               "catalog_usd": "0.20",
               "uncredited_plan_usd": "0.100",
               "reservation_floor_usd": "0.100",
-              "covered_units": "0",
+              "covered_units": "0.00",
               "priced_usd": "0.100",
               "metered_usd": "0.000",
               "cash_before_topup_usd": "0.000"
@@ -1978,7 +2006,7 @@
               "catalog_usd": "0.20",
               "uncredited_plan_usd": "0.100",
               "reservation_floor_usd": "0.100",
-              "covered_units": "0",
+              "covered_units": "0.00",
               "priced_usd": "0.100",
               "metered_usd": "0.000",
               "cash_before_topup_usd": "0.000"
@@ -1994,7 +2022,7 @@
               "catalog_usd": "0.20",
               "uncredited_plan_usd": "0.0500",
               "reservation_floor_usd": "0.0500",
-              "covered_units": "0",
+              "covered_units": "0.00",
               "priced_usd": "0.0500",
               "metered_usd": "0.0000",
               "cash_before_topup_usd": "0.0000"
@@ -2010,7 +2038,7 @@
               "catalog_usd": "0.20",
               "uncredited_plan_usd": "0.0500",
               "reservation_floor_usd": "0.0500",
-              "covered_units": "0",
+              "covered_units": "0.00",
               "priced_usd": "0.0500",
               "metered_usd": "0.0000",
               "cash_before_topup_usd": "0.0000"
@@ -2029,7 +2057,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-10",
-      "as_of": "2026-10-17T22:58:02.514448+00:00",
+      "as_of": "2026-10-17T23:43:12.416704+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -3532,6 +3560,11 @@
                       "paid_fallback_approved": false,
                       "data_use_accepted": false,
                       "max_output_tokens": 8192,
+                      "input_token_limit": null,
+                      "thinking_budget": null,
+                      "count_tokens_reservation_usd": null,
+                      "count_tokens_price_confirmed_at": "",
+                      "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                       "requests_per_minute": 5,
                       "max_parallel": 1,
                       "timeout_seconds": 120
@@ -3560,6 +3593,10 @@
                     "world_extraction": {
                       "mode": "off",
                       "max_source_characters": 30000,
+                      "chunk_source_characters": 6000,
+                      "max_chunks": 20,
+                      "overlap_blocks": 1,
+                      "analysis_revision": 0,
                       "max_output_tokens": 8192,
                       "max_cost_usd": 0.5
                     },
@@ -3944,7 +3981,7 @@
             "per_video_limits_satisfied": false,
             "local_resources_known": true,
             "billing_accounts": {
-              "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
+              "fal": "025b50ac-aa28-442c-bbed-6f1e4c976b75"
             },
             "actual": {
               "currency": "USD",
@@ -4055,7 +4092,7 @@
         ],
         "accounts": [
           {
-            "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
+            "account_id": "025b50ac-aa28-442c-bbed-6f1e4c976b75",
             "provider": "fal",
             "name": "Синтетические ступени",
             "known": true,
@@ -4091,7 +4128,7 @@
               "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
               "credit_flow": [
                 {
-                  "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
+                  "id": "072452d1-f7f5-432b-9f47-1c2dce196ff5",
                   "origin": "included",
                   "basis": "user_opening_balance",
                   "opening_usd": "0.4",
@@ -4166,6 +4203,25 @@
                 }
               ],
               "unit_quota_flow": [],
+              "unit_credit_flow": [],
+              "monthly_credit_flow": {
+                "opening_usd": "0.0",
+                "used_usd": "0",
+                "expired_usd": "0.0",
+                "remaining_usd": "0",
+                "cap_forfeited_usd": "0",
+                "available_on": "2026-10-01",
+                "expires_on": "2026-10-31",
+                "eligible_models": [],
+                "source": "Synthetic test plan; not provider confirmed",
+                "rollover_declared": false,
+                "rollover_eligible": false,
+                "entitlement_effective_from": null,
+                "entitlement_effective_through": null,
+                "entitlement_ongoing": false,
+                "basis": "monthly_plan_forecast_not_provider_settlement",
+                "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
+              },
               "allocation_order": [
                 {
                   "date": "2026-10-05",
@@ -4178,7 +4234,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.100",
                   "reservation_floor_usd": "0.100",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.100",
                   "metered_usd": "0.000",
                   "cash_before_topup_usd": "0.000"
@@ -4194,7 +4250,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.100",
                   "reservation_floor_usd": "0.100",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.100",
                   "metered_usd": "0.000",
                   "cash_before_topup_usd": "0.000"
@@ -4210,7 +4266,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.0500",
                   "reservation_floor_usd": "0.0500",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.0500",
                   "metered_usd": "0.0000",
                   "cash_before_topup_usd": "0.0000"
@@ -4226,7 +4282,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.0500",
                   "reservation_floor_usd": "0.0500",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.0500",
                   "metered_usd": "0.0000",
                   "cash_before_topup_usd": "0.0000"
@@ -4245,7 +4301,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-10",
-          "as_of": "2026-10-17T22:58:04.698702+00:00",
+          "as_of": "2026-10-17T23:43:13.429293+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -5741,6 +5797,11 @@
                       "paid_fallback_approved": false,
                       "data_use_accepted": false,
                       "max_output_tokens": 8192,
+                      "input_token_limit": null,
+                      "thinking_budget": null,
+                      "count_tokens_reservation_usd": null,
+                      "count_tokens_price_confirmed_at": "",
+                      "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                       "requests_per_minute": 5,
                       "max_parallel": 1,
                       "timeout_seconds": 120
@@ -5769,6 +5830,10 @@
                     "world_extraction": {
                       "mode": "off",
                       "max_source_characters": 30000,
+                      "chunk_source_characters": 6000,
+                      "max_chunks": 20,
+                      "overlap_blocks": 1,
+                      "analysis_revision": 0,
                       "max_output_tokens": 8192,
                       "max_cost_usd": 0.5
                     },
@@ -6153,7 +6218,7 @@
             "per_video_limits_satisfied": false,
             "local_resources_known": true,
             "billing_accounts": {
-              "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
+              "fal": "025b50ac-aa28-442c-bbed-6f1e4c976b75"
             },
             "actual": {
               "currency": "USD",
@@ -6264,7 +6329,7 @@
         ],
         "accounts": [
           {
-            "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
+            "account_id": "025b50ac-aa28-442c-bbed-6f1e4c976b75",
             "provider": "fal",
             "name": "Синтетические ступени",
             "known": true,
@@ -6300,7 +6365,7 @@
               "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
               "credit_flow": [
                 {
-                  "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
+                  "id": "072452d1-f7f5-432b-9f47-1c2dce196ff5",
                   "origin": "included",
                   "basis": "forecast_projection",
                   "opening_usd": "0.1000",
@@ -6390,6 +6455,25 @@
                 }
               ],
               "unit_quota_flow": [],
+              "unit_credit_flow": [],
+              "monthly_credit_flow": {
+                "opening_usd": "0.0",
+                "used_usd": "0",
+                "expired_usd": "0.0",
+                "remaining_usd": "0",
+                "cap_forfeited_usd": "0",
+                "available_on": "2026-11-01",
+                "expires_on": "2026-11-30",
+                "eligible_models": [],
+                "source": "Synthetic test plan; not provider confirmed",
+                "rollover_declared": false,
+                "rollover_eligible": false,
+                "entitlement_effective_from": null,
+                "entitlement_effective_through": null,
+                "entitlement_ongoing": false,
+                "basis": "monthly_plan_forecast_not_provider_settlement",
+                "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
+              },
               "allocation_order": [
                 {
                   "date": "2026-11-02",
@@ -6402,7 +6486,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.100",
                   "reservation_floor_usd": "0.100",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.100",
                   "metered_usd": "0.000",
                   "cash_before_topup_usd": "0.000"
@@ -6418,7 +6502,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.100",
                   "reservation_floor_usd": "0.100",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.100",
                   "metered_usd": "0.100",
                   "cash_before_topup_usd": "0.100"
@@ -6434,7 +6518,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.0500",
                   "reservation_floor_usd": "0.0500",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.0500",
                   "metered_usd": "0.0500",
                   "cash_before_topup_usd": "0.0500"
@@ -6450,7 +6534,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.0500",
                   "reservation_floor_usd": "0.0500",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.0500",
                   "metered_usd": "0.0500",
                   "cash_before_topup_usd": "0.0500"
@@ -6466,7 +6550,7 @@
                   "catalog_usd": "0.20",
                   "uncredited_plan_usd": "0.0500",
                   "reservation_floor_usd": "0.0500",
-                  "covered_units": "0",
+                  "covered_units": "0.00",
                   "priced_usd": "0.0500",
                   "metered_usd": "0.0500",
                   "cash_before_topup_usd": "0.0500"
@@ -6485,7 +6569,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-11",
-          "as_of": "2026-10-17T22:58:04.746079+00:00",
+          "as_of": "2026-10-17T23:43:13.445985+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -7728,6 +7812,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -7756,6 +7845,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -7939,7 +8032,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
+            "fal": "025b50ac-aa28-442c-bbed-6f1e4c976b75"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -7952,7 +8045,7 @@
       ],
       "accounts": [
         {
-          "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
+          "account_id": "025b50ac-aa28-442c-bbed-6f1e4c976b75",
           "provider": "fal",
           "name": "Синтетические ступени",
           "api_access": true,
@@ -7980,7 +8073,7 @@
           ],
           "carryover_credits": [
             {
-              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
+              "id": "072452d1-f7f5-432b-9f47-1c2dce196ff5",
               "amount_usd": "0",
               "opening_month": "2026-12",
               "available_on": "2026-09-01",
@@ -7992,6 +8085,8 @@
               "basis": "forecast_projection"
             }
           ],
+          "carryover_unit_credits": [],
+          "monthly_credit_rollover": null,
           "monthly_fee_usd": 0,
           "annual_upfront_usd": null,
           "annual_payment_due": false,
@@ -8023,7 +8118,7 @@
     "limitations": [
       "Открывающий остаток введён пользователем; последующие остатки рассчитаны по календарю, а не подтверждены провайдером.",
       "Прогнозные пополнения не покупаются. Неизвестный тариф или срок останавливает цепочку; денежный reserve исполнения не уменьшается.",
-      "Включённая месячная квота обновляется по плану; в следующие месяцы переносятся только явно заданные датированные остатки и прогнозная предоплата.",
+      "Месячная квота обновляется по плану. Её остаток переносится только по явно заданному USD либо точному model+unit entitlement; старые сроки/модели/единицы не продлеваются и не меняются. Датированные остатки и прогнозная предоплата учитываются отдельно.",
       "Годовая предоплата, разовая настройка и тестовые выпуски не повторяются; готовый запас последовательно расходуется."
     ]
   },
@@ -9344,6 +9439,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -9372,6 +9472,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -9756,7 +9860,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
+          "fal": "025b50ac-aa28-442c-bbed-6f1e4c976b75"
         },
         "actual": {
           "currency": "USD",
@@ -9867,7 +9971,7 @@
     ],
     "accounts": [
       {
-        "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
+        "account_id": "025b50ac-aa28-442c-bbed-6f1e4c976b75",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": false,
@@ -9903,7 +10007,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
+              "id": "072452d1-f7f5-432b-9f47-1c2dce196ff5",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -9993,6 +10097,25 @@
             }
           ],
           "unit_quota_flow": [],
+          "unit_credit_flow": [],
+          "monthly_credit_flow": {
+            "opening_usd": "0.0",
+            "used_usd": null,
+            "expired_usd": null,
+            "remaining_usd": null,
+            "cap_forfeited_usd": null,
+            "available_on": "2026-11-01",
+            "expires_on": "2026-11-30",
+            "eligible_models": [],
+            "source": "Synthetic test plan; not provider confirmed",
+            "rollover_declared": false,
+            "rollover_eligible": null,
+            "entitlement_effective_from": null,
+            "entitlement_effective_through": null,
+            "entitlement_ongoing": false,
+            "basis": "monthly_plan_forecast_not_provider_settlement",
+            "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
+          },
           "allocation_order": null,
           "opening_month": "2026-11",
           "legacy_prepaid_remaining_usd": null,
@@ -10007,7 +10130,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-11",
-      "as_of": "2026-10-17T22:58:13.611467+00:00",
+      "as_of": "2026-10-17T23:43:16.672426+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -10176,7 +10299,7 @@
       "unknown_operations": []
     },
     "warnings": [
-      "Остаток 5496b8a6-76e1-4c65-b4a4-597594ed165d требует последовательной проекции от 2026-10; его нельзя повторно начислить в другом месяце."
+      "Остаток 072452d1-f7f5-432b-9f47-1c2dce196ff5 требует последовательной проекции от 2026-10; его нельзя повторно начислить в другом месяце."
     ],
     "assumptions": {
       "tax_included": false,
@@ -11505,6 +11628,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -11533,6 +11661,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -11918,7 +12050,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
+          "fal": "025b50ac-aa28-442c-bbed-6f1e4c976b75"
         },
         "actual": {
           "currency": "USD",
@@ -12029,7 +12161,7 @@
     ],
     "accounts": [
       {
-        "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
+        "account_id": "025b50ac-aa28-442c-bbed-6f1e4c976b75",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": true,
@@ -12065,7 +12197,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
+              "id": "072452d1-f7f5-432b-9f47-1c2dce196ff5",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -12140,6 +12272,25 @@
             }
           ],
           "unit_quota_flow": [],
+          "unit_credit_flow": [],
+          "monthly_credit_flow": {
+            "opening_usd": "0.0",
+            "used_usd": "0",
+            "expired_usd": "0.0",
+            "remaining_usd": "0",
+            "cap_forfeited_usd": "0",
+            "available_on": "2026-10-01",
+            "expires_on": "2026-10-31",
+            "eligible_models": [],
+            "source": "Synthetic test plan; not provider confirmed",
+            "rollover_declared": false,
+            "rollover_eligible": false,
+            "entitlement_effective_from": null,
+            "entitlement_effective_through": null,
+            "entitlement_ongoing": false,
+            "basis": "monthly_plan_forecast_not_provider_settlement",
+            "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
+          },
           "allocation_order": [
             {
               "date": "2026-10-05",
@@ -12152,7 +12303,7 @@
               "catalog_usd": "0.20",
               "uncredited_plan_usd": "2.00",
               "reservation_floor_usd": "2.00",
-              "covered_units": "0",
+              "covered_units": "0.00",
               "priced_usd": "2.00",
               "metered_usd": "1.60",
               "cash_before_topup_usd": "1.60"
@@ -12168,7 +12319,7 @@
               "catalog_usd": "0.20",
               "uncredited_plan_usd": "2.00",
               "reservation_floor_usd": "2.00",
-              "covered_units": "0",
+              "covered_units": "0.00",
               "priced_usd": "2.00",
               "metered_usd": "2.00",
               "cash_before_topup_usd": "2.00"
@@ -12184,7 +12335,7 @@
               "catalog_usd": "0.20",
               "uncredited_plan_usd": "2.00",
               "reservation_floor_usd": "2.00",
-              "covered_units": "0",
+              "covered_units": "0.00",
               "priced_usd": "2.00",
               "metered_usd": "2.00",
               "cash_before_topup_usd": "2.00"
@@ -12200,7 +12351,7 @@
               "catalog_usd": "0.20",
               "uncredited_plan_usd": "2.00",
               "reservation_floor_usd": "2.00",
-              "covered_units": "0",
+              "covered_units": "0.00",
               "priced_usd": "2.00",
               "metered_usd": "2.00",
               "cash_before_topup_usd": "2.00"
@@ -12219,7 +12370,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-10",
-      "as_of": "2026-10-17T22:58:16.036543+00:00",
+      "as_of": "2026-10-17T23:43:17.875908+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -12399,9 +12550,9 @@
     }
   },
   "saved": {
-    "id": "2ac431ac298e412a943ab040cd1e8bf3",
+    "id": "9cf81b0ca8e44a27af62eb0281f660c2",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T22:58:03.771963+00:00",
+    "created": "2026-10-17T23:43:12.899698+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -13465,6 +13616,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -13493,6 +13649,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -13676,7 +13836,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
+            "fal": "025b50ac-aa28-442c-bbed-6f1e4c976b75"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -13689,7 +13849,7 @@
       ],
       "accounts": [
         {
-          "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
+          "account_id": "025b50ac-aa28-442c-bbed-6f1e4c976b75",
           "provider": "fal",
           "name": "Синтетические ступени",
           "api_access": true,
@@ -13717,7 +13877,7 @@
           ],
           "carryover_credits": [
             {
-              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
+              "id": "072452d1-f7f5-432b-9f47-1c2dce196ff5",
               "amount_usd": "0.4",
               "opening_month": "2026-10",
               "available_on": "2026-09-01",
@@ -13729,6 +13889,8 @@
               "basis": "user_opening_balance"
             }
           ],
+          "carryover_unit_credits": [],
+          "monthly_credit_rollover": null,
           "monthly_fee_usd": 0,
           "annual_upfront_usd": null,
           "annual_payment_due": false,
@@ -15072,6 +15234,11 @@
                     "paid_fallback_approved": false,
                     "data_use_accepted": false,
                     "max_output_tokens": 8192,
+                    "input_token_limit": null,
+                    "thinking_budget": null,
+                    "count_tokens_reservation_usd": null,
+                    "count_tokens_price_confirmed_at": "",
+                    "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                     "requests_per_minute": 5,
                     "max_parallel": 1,
                     "timeout_seconds": 120
@@ -15100,6 +15267,10 @@
                   "world_extraction": {
                     "mode": "off",
                     "max_source_characters": 30000,
+                    "chunk_source_characters": 6000,
+                    "max_chunks": 20,
+                    "overlap_blocks": 1,
+                    "analysis_revision": 0,
                     "max_output_tokens": 8192,
                     "max_cost_usd": 0.5
                   },
@@ -15484,7 +15655,7 @@
           "per_video_limits_satisfied": false,
           "local_resources_known": true,
           "billing_accounts": {
-            "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
+            "fal": "025b50ac-aa28-442c-bbed-6f1e4c976b75"
           },
           "actual": {
             "currency": "USD",
@@ -15595,7 +15766,7 @@
       ],
       "accounts": [
         {
-          "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
+          "account_id": "025b50ac-aa28-442c-bbed-6f1e4c976b75",
           "provider": "fal",
           "name": "Синтетические ступени",
           "known": true,
@@ -15631,7 +15802,7 @@
             "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
             "credit_flow": [
               {
-                "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
+                "id": "072452d1-f7f5-432b-9f47-1c2dce196ff5",
                 "origin": "included",
                 "basis": "user_opening_balance",
                 "opening_usd": "0.4",
@@ -15706,6 +15877,25 @@
               }
             ],
             "unit_quota_flow": [],
+            "unit_credit_flow": [],
+            "monthly_credit_flow": {
+              "opening_usd": "0.0",
+              "used_usd": "0",
+              "expired_usd": "0.0",
+              "remaining_usd": "0",
+              "cap_forfeited_usd": "0",
+              "available_on": "2026-10-01",
+              "expires_on": "2026-10-31",
+              "eligible_models": [],
+              "source": "Synthetic test plan; not provider confirmed",
+              "rollover_declared": false,
+              "rollover_eligible": false,
+              "entitlement_effective_from": null,
+              "entitlement_effective_through": null,
+              "entitlement_ongoing": false,
+              "basis": "monthly_plan_forecast_not_provider_settlement",
+              "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
+            },
             "allocation_order": [
               {
                 "date": "2026-10-05",
@@ -15718,7 +15908,7 @@
                 "catalog_usd": "0.20",
                 "uncredited_plan_usd": "0.100",
                 "reservation_floor_usd": "0.100",
-                "covered_units": "0",
+                "covered_units": "0.00",
                 "priced_usd": "0.100",
                 "metered_usd": "0.000",
                 "cash_before_topup_usd": "0.000"
@@ -15734,7 +15924,7 @@
                 "catalog_usd": "0.20",
                 "uncredited_plan_usd": "0.100",
                 "reservation_floor_usd": "0.100",
-                "covered_units": "0",
+                "covered_units": "0.00",
                 "priced_usd": "0.100",
                 "metered_usd": "0.000",
                 "cash_before_topup_usd": "0.000"
@@ -15750,7 +15940,7 @@
                 "catalog_usd": "0.20",
                 "uncredited_plan_usd": "0.0500",
                 "reservation_floor_usd": "0.0500",
-                "covered_units": "0",
+                "covered_units": "0.00",
                 "priced_usd": "0.0500",
                 "metered_usd": "0.0000",
                 "cash_before_topup_usd": "0.0000"
@@ -15766,7 +15956,7 @@
                 "catalog_usd": "0.20",
                 "uncredited_plan_usd": "0.0500",
                 "reservation_floor_usd": "0.0500",
-                "covered_units": "0",
+                "covered_units": "0.00",
                 "priced_usd": "0.0500",
                 "metered_usd": "0.0000",
                 "cash_before_topup_usd": "0.0000"
@@ -15785,7 +15975,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T22:58:03.769348+00:00",
+        "as_of": "2026-10-17T23:43:12.897250+00:00",
         "channels": [
           {
             "channel_id": "main",

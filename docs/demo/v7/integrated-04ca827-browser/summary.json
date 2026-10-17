@@ -1,0 +1,117 @@
+{
+  "commit": "04ca827",
+  "scope": "Actual Linux Chromium/API/native worker; controlled fixtures where specified, not live provider or Windows acceptance",
+  "groups": [
+    {
+      "group": "course-card-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "course-costs-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "course-revision-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "factual-spoken-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "factual-story-archives-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "factual-story-reexport-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "film-observations-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "general",
+      "cases": 46,
+      "failed": 1,
+      "skipped": 0
+    },
+    {
+      "group": "imported-subtitle-fonts",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "isolated",
+      "cases": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "native-cutout-layers-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "native-mask-transitions-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "story-font-archives-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "story-job-archives-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "story-reference-archives-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "story-world-chunks-v7",
+      "cases": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "story-world-extraction-v7",
+      "cases": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": "subtitle-delivery-v7",
+      "cases": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "cases": 84,
+  "failed": 1,
+  "remaining_failure": "features.spec.ts: 100 channels: still busy proposing local niche at 5s UI assertion; investigate actual response before claiming fix"
+}

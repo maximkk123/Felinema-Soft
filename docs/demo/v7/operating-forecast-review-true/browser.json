@@ -9,12 +9,12 @@
     "dns": "remote",
     "scope": "publishing",
     "monthly_cost_usd": 12,
-    "billing_account_id": "account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+    "billing_account_id": "account-8013fb6b-2023-46b9-bff8-e03768dc6689",
     "traffic_gb_per_video": 0.5,
     "traffic_usd_per_gb": 2,
     "traffic_limit_gb": 0,
     "expires_at": "",
-    "id": "f7ddf436fc9c47878243001c09620635",
+    "id": "c2721331648c494ab4d785355bd5e4b6",
     "version": 1,
     "credentials_configured": false,
     "last_check": null
@@ -25,7 +25,7 @@
     "currency": "USD",
     "channels": [
       {
-        "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+        "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
         "name": "Проверка полной сметы",
         "timezone": "Europe/Minsk",
         "formats": [
@@ -324,7 +324,7 @@
                     "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
                     "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
-                    "snapshot_sha256": "36c473ddc84f92c1fef095415581130713dfa0211003fbde7c98e0eadfac4333",
+                    "snapshot_sha256": "ea301e3fa2c2185fae0e662045f7e158a9b8c6c4576e83d890e510d53dc408c7",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -844,34 +844,34 @@
                       {
                         "path": "language_profile.script_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "ru",
                         "proposed": "ru",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.voice_locale",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "en-US",
                         "proposed": "en-US",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.subtitle_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "ar",
                         "proposed": "ar",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.packaging_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "de",
                         "proposed": "de",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "audio.music_asset_id",
@@ -1113,7 +1113,7 @@
                     ],
                     "layers": [
                       "saved_user_settings",
-                      "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                      "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                     ]
                   }
                 },
@@ -1336,6 +1336,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -1364,13 +1369,17 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
-                "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                 "episode_id": "",
                 "subtitle_style": {
                   "enabled": false,
@@ -1748,13 +1757,13 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "network": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350"
+          "network": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689"
         },
         "actual": {
           "currency": "USD",
           "month": "2026-10",
           "monthly_limit_usd": 20,
-          "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+          "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
           "committed_estimates_usd": 0,
           "reserved_estimate_usd": 0,
           "confirmed_spend_usd": 0,
@@ -1790,9 +1799,9 @@
           "operational_usd": 12.2
         },
         "network": {
-          "profile_id": "f7ddf436fc9c47878243001c09620635",
+          "profile_id": "c2721331648c494ab4d785355bd5e4b6",
           "profile_version": 1,
-          "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+          "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
           "monthly_subscription_usd": 12,
           "traffic_limit_gb": 0,
           "costs_known": true,
@@ -1805,7 +1814,7 @@
         "monthly_budget_usd": 60,
         "within_budget": false,
         "reconciliation": {
-          "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+          "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
           "original_planned_productions": 4,
           "matched_completed_productions": 0,
           "matched_inflight_productions": 0,
@@ -1817,7 +1826,7 @@
             "currency": "USD",
             "month": "2026-10",
             "monthly_limit_usd": 20,
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "committed_estimates_usd": 0,
             "reserved_estimate_usd": 0,
             "confirmed_spend_usd": 0,
@@ -1868,7 +1877,7 @@
     ],
     "accounts": [
       {
-        "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+        "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
         "provider": "network",
         "name": "Сеть · Прогноз сети без подключения",
         "known": true,
@@ -1880,14 +1889,14 @@
         "cash_payment_usd": 12,
         "remaining_prepaid_usd": 0,
         "allocated_to_channels": {
-          "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
+          "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
             "subscription_usd": 12,
             "metered_usd": 0,
             "cash_payment_usd": 12,
             "operational_usd": 12
           }
         },
-        "source": "felinema-network:network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+        "source": "felinema-network:network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
         "checked_at": null,
         "request_limits": {
           "requests_per_minute": null,
@@ -1909,7 +1918,7 @@
         "cash_payment_usd": 0.2,
         "remaining_prepaid_usd": 0,
         "allocated_to_channels": {
-          "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
+          "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
             "subscription_usd": 0,
             "metered_usd": 0.2,
             "cash_payment_usd": 0.2,
@@ -1931,10 +1940,10 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-10",
-      "as_of": "2026-10-17T23:04:59.073478+00:00",
+      "as_of": "2026-10-17T23:50:10.948108+00:00",
       "channels": [
         {
-          "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+          "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
           "original_planned_productions": 4,
           "matched_completed_productions": 0,
           "matched_inflight_productions": 0,
@@ -1946,7 +1955,7 @@
             "currency": "USD",
             "month": "2026-10",
             "monthly_limit_usd": 20,
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "committed_estimates_usd": 0,
             "reserved_estimate_usd": 0,
             "confirmed_spend_usd": 0,
@@ -2043,10 +2052,10 @@
     },
     "network": {
       "channels": {
-        "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
-          "profile_id": "f7ddf436fc9c47878243001c09620635",
+        "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
+          "profile_id": "c2721331648c494ab4d785355bd5e4b6",
           "profile_version": 1,
-          "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+          "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
           "monthly_subscription_usd": 12,
           "traffic_limit_gb": 0,
           "costs_known": true,
@@ -2126,7 +2135,7 @@
     }
   },
   "marginal": {
-    "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+    "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
     "month": "2026-10",
     "before": {
       "version": 1,
@@ -2139,7 +2148,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T23:04:59.454402+00:00",
+        "as_of": "2026-10-17T23:50:11.394350+00:00",
         "channels": [],
         "actual": {
           "currency": "USD",
@@ -2263,7 +2272,7 @@
       "currency": "USD",
       "channels": [
         {
-          "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+          "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
           "name": "Проверка полной сметы",
           "timezone": "Europe/Minsk",
           "formats": [
@@ -2562,7 +2571,7 @@
                       "version": 2,
                       "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
                       "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
-                      "snapshot_sha256": "36c473ddc84f92c1fef095415581130713dfa0211003fbde7c98e0eadfac4333",
+                      "snapshot_sha256": "ea301e3fa2c2185fae0e662045f7e158a9b8c6c4576e83d890e510d53dc408c7",
                       "values": {
                         "visual_style": "cinematic animation",
                         "style_profile": {},
@@ -3082,34 +3091,34 @@
                         {
                           "path": "language_profile.script_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "ru",
                           "proposed": "ru",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.voice_locale",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "en-US",
                           "proposed": "en-US",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.subtitle_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "ar",
                           "proposed": "ar",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.packaging_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "de",
                           "proposed": "de",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "audio.music_asset_id",
@@ -3351,7 +3360,7 @@
                       ],
                       "layers": [
                         "saved_user_settings",
-                        "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       ]
                     }
                   },
@@ -3574,6 +3583,11 @@
                     "paid_fallback_approved": false,
                     "data_use_accepted": false,
                     "max_output_tokens": 8192,
+                    "input_token_limit": null,
+                    "thinking_budget": null,
+                    "count_tokens_reservation_usd": null,
+                    "count_tokens_price_confirmed_at": "",
+                    "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                     "requests_per_minute": 5,
                     "max_parallel": 1,
                     "timeout_seconds": 120
@@ -3602,13 +3616,17 @@
                   "world_extraction": {
                     "mode": "off",
                     "max_source_characters": 30000,
+                    "chunk_source_characters": 6000,
+                    "max_chunks": 20,
+                    "overlap_blocks": 1,
+                    "analysis_revision": 0,
                     "max_output_tokens": 8192,
                     "max_cost_usd": 0.5
                   },
                   "reference_profiles": [],
                   "visual_references": [],
                   "character_lock": false,
-                  "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                  "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                   "episode_id": "",
                   "subtitle_style": {
                     "enabled": false,
@@ -3986,13 +4004,13 @@
           "per_video_limits_satisfied": false,
           "local_resources_known": true,
           "billing_accounts": {
-            "network": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350"
+            "network": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689"
           },
           "actual": {
             "currency": "USD",
             "month": "2026-10",
             "monthly_limit_usd": 20,
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "committed_estimates_usd": 0,
             "reserved_estimate_usd": 0,
             "confirmed_spend_usd": 0,
@@ -4028,9 +4046,9 @@
             "operational_usd": 12.2
           },
           "network": {
-            "profile_id": "f7ddf436fc9c47878243001c09620635",
+            "profile_id": "c2721331648c494ab4d785355bd5e4b6",
             "profile_version": 1,
-            "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+            "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
             "monthly_subscription_usd": 12,
             "traffic_limit_gb": 0,
             "costs_known": true,
@@ -4043,7 +4061,7 @@
           "monthly_budget_usd": 60,
           "within_budget": false,
           "reconciliation": {
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "original_planned_productions": 4,
             "matched_completed_productions": 0,
             "matched_inflight_productions": 0,
@@ -4055,7 +4073,7 @@
               "currency": "USD",
               "month": "2026-10",
               "monthly_limit_usd": 20,
-              "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+              "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
               "committed_estimates_usd": 0,
               "reserved_estimate_usd": 0,
               "confirmed_spend_usd": 0,
@@ -4106,7 +4124,7 @@
       ],
       "accounts": [
         {
-          "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+          "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
           "provider": "network",
           "name": "Сеть · Прогноз сети без подключения",
           "known": true,
@@ -4118,14 +4136,14 @@
           "cash_payment_usd": 12,
           "remaining_prepaid_usd": 0,
           "allocated_to_channels": {
-            "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
+            "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
               "subscription_usd": 12,
               "metered_usd": 0,
               "cash_payment_usd": 12,
               "operational_usd": 12
             }
           },
-          "source": "felinema-network:network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+          "source": "felinema-network:network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
           "checked_at": null,
           "request_limits": {
             "requests_per_minute": null,
@@ -4147,7 +4165,7 @@
           "cash_payment_usd": 0.2,
           "remaining_prepaid_usd": 0,
           "allocated_to_channels": {
-            "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
+            "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
               "subscription_usd": 0,
               "metered_usd": 0.2,
               "cash_payment_usd": 0.2,
@@ -4169,10 +4187,10 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T23:04:59.471378+00:00",
+        "as_of": "2026-10-17T23:50:11.421008+00:00",
         "channels": [
           {
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "original_planned_productions": 4,
             "matched_completed_productions": 0,
             "matched_inflight_productions": 0,
@@ -4184,7 +4202,7 @@
               "currency": "USD",
               "month": "2026-10",
               "monthly_limit_usd": 20,
-              "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+              "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
               "committed_estimates_usd": 0,
               "reserved_estimate_usd": 0,
               "confirmed_spend_usd": 0,
@@ -4281,10 +4299,10 @@
       },
       "network": {
         "channels": {
-          "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
-            "profile_id": "f7ddf436fc9c47878243001c09620635",
+          "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
+            "profile_id": "c2721331648c494ab4d785355bd5e4b6",
             "profile_version": 1,
-            "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+            "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
             "monthly_subscription_usd": 12,
             "traffic_limit_gb": 0,
             "costs_known": true,
@@ -4383,7 +4401,7 @@
       "currency": "USD",
       "channels": [
         {
-          "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+          "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
           "name": "Проверка полной сметы",
           "timezone": "Europe/Minsk",
           "formats": [
@@ -4682,7 +4700,7 @@
                       "version": 2,
                       "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
                       "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
-                      "snapshot_sha256": "36c473ddc84f92c1fef095415581130713dfa0211003fbde7c98e0eadfac4333",
+                      "snapshot_sha256": "ea301e3fa2c2185fae0e662045f7e158a9b8c6c4576e83d890e510d53dc408c7",
                       "values": {
                         "visual_style": "cinematic animation",
                         "style_profile": {},
@@ -5202,34 +5220,34 @@
                         {
                           "path": "language_profile.script_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "ru",
                           "proposed": "ru",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.voice_locale",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "en-US",
                           "proposed": "en-US",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.subtitle_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "ar",
                           "proposed": "ar",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.packaging_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "de",
                           "proposed": "de",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "audio.music_asset_id",
@@ -5471,7 +5489,7 @@
                       ],
                       "layers": [
                         "saved_user_settings",
-                        "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       ]
                     }
                   },
@@ -5694,6 +5712,11 @@
                     "paid_fallback_approved": false,
                     "data_use_accepted": false,
                     "max_output_tokens": 8192,
+                    "input_token_limit": null,
+                    "thinking_budget": null,
+                    "count_tokens_reservation_usd": null,
+                    "count_tokens_price_confirmed_at": "",
+                    "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                     "requests_per_minute": 5,
                     "max_parallel": 1,
                     "timeout_seconds": 120
@@ -5722,13 +5745,17 @@
                   "world_extraction": {
                     "mode": "off",
                     "max_source_characters": 30000,
+                    "chunk_source_characters": 6000,
+                    "max_chunks": 20,
+                    "overlap_blocks": 1,
+                    "analysis_revision": 0,
                     "max_output_tokens": 8192,
                     "max_cost_usd": 0.5
                   },
                   "reference_profiles": [],
                   "visual_references": [],
                   "character_lock": false,
-                  "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                  "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                   "episode_id": "",
                   "subtitle_style": {
                     "enabled": false,
@@ -6106,13 +6133,13 @@
           "per_video_limits_satisfied": false,
           "local_resources_known": true,
           "billing_accounts": {
-            "network": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350"
+            "network": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689"
           },
           "actual": {
             "currency": "USD",
             "month": "2026-10",
             "monthly_limit_usd": 20,
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "committed_estimates_usd": 0,
             "reserved_estimate_usd": 0,
             "confirmed_spend_usd": 0,
@@ -6148,9 +6175,9 @@
             "operational_usd": 12.2
           },
           "network": {
-            "profile_id": "f7ddf436fc9c47878243001c09620635",
+            "profile_id": "c2721331648c494ab4d785355bd5e4b6",
             "profile_version": 1,
-            "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+            "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
             "monthly_subscription_usd": 12,
             "traffic_limit_gb": 0,
             "costs_known": true,
@@ -6163,7 +6190,7 @@
           "monthly_budget_usd": 60,
           "within_budget": false,
           "reconciliation": {
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "original_planned_productions": 4,
             "matched_completed_productions": 0,
             "matched_inflight_productions": 0,
@@ -6175,7 +6202,7 @@
               "currency": "USD",
               "month": "2026-10",
               "monthly_limit_usd": 20,
-              "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+              "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
               "committed_estimates_usd": 0,
               "reserved_estimate_usd": 0,
               "confirmed_spend_usd": 0,
@@ -6226,7 +6253,7 @@
       ],
       "accounts": [
         {
-          "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+          "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
           "provider": "network",
           "name": "Сеть · Прогноз сети без подключения",
           "known": true,
@@ -6238,14 +6265,14 @@
           "cash_payment_usd": 12,
           "remaining_prepaid_usd": 0,
           "allocated_to_channels": {
-            "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
+            "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
               "subscription_usd": 12,
               "metered_usd": 0,
               "cash_payment_usd": 12,
               "operational_usd": 12
             }
           },
-          "source": "felinema-network:network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+          "source": "felinema-network:network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
           "checked_at": null,
           "request_limits": {
             "requests_per_minute": null,
@@ -6267,7 +6294,7 @@
           "cash_payment_usd": 0.2,
           "remaining_prepaid_usd": 0,
           "allocated_to_channels": {
-            "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
+            "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
               "subscription_usd": 0,
               "metered_usd": 0.2,
               "cash_payment_usd": 0.2,
@@ -6289,10 +6316,10 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T23:05:00.378739+00:00",
+        "as_of": "2026-10-17T23:50:12.281350+00:00",
         "channels": [
           {
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "original_planned_productions": 4,
             "matched_completed_productions": 0,
             "matched_inflight_productions": 0,
@@ -6304,7 +6331,7 @@
               "currency": "USD",
               "month": "2026-10",
               "monthly_limit_usd": 20,
-              "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+              "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
               "committed_estimates_usd": 0,
               "reserved_estimate_usd": 0,
               "confirmed_spend_usd": 0,
@@ -6401,10 +6428,10 @@
       },
       "network": {
         "channels": {
-          "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
-            "profile_id": "f7ddf436fc9c47878243001c09620635",
+          "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
+            "profile_id": "c2721331648c494ab4d785355bd5e4b6",
             "profile_version": 1,
-            "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+            "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
             "monthly_subscription_usd": 12,
             "traffic_limit_gb": 0,
             "costs_known": true,
@@ -6504,7 +6531,7 @@
       "month": "2026-10",
       "channels": [
         {
-          "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+          "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
           "name": "Проверка полной сметы",
           "timezone": "Europe/Minsk",
           "formats": [
@@ -6548,7 +6575,7 @@
                     "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
                     "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
-                    "snapshot_sha256": "36c473ddc84f92c1fef095415581130713dfa0211003fbde7c98e0eadfac4333",
+                    "snapshot_sha256": "ea301e3fa2c2185fae0e662045f7e158a9b8c6c4576e83d890e510d53dc408c7",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -7068,34 +7095,34 @@
                       {
                         "path": "language_profile.script_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "ru",
                         "proposed": "ru",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.voice_locale",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "en-US",
                         "proposed": "en-US",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.subtitle_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "ar",
                         "proposed": "ar",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.packaging_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "de",
                         "proposed": "de",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "audio.music_asset_id",
@@ -7337,7 +7364,7 @@
                     ],
                     "layers": [
                       "saved_user_settings",
-                      "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                      "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                     ]
                   }
                 },
@@ -7560,6 +7587,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -7588,13 +7620,17 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
-                "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                 "episode_id": "",
                 "subtitle_style": {
                   "enabled": false,
@@ -7772,9 +7808,9 @@
           ],
           "monthly_budget_usd": 60,
           "budget_scope": "api",
-          "network_profile_id": "f7ddf436fc9c47878243001c09620635",
+          "network_profile_id": "c2721331648c494ab4d785355bd5e4b6",
           "network_profile_version": 1,
-          "scenario_id": "d4dd92eb9bce41e2838f958b93d91714",
+          "scenario_id": "47c25ce56dbf499b80735d5bbf1c1e6c",
           "ready_episode_ids": [],
           "billing_accounts": {},
           "fixed_monthly_usd": 3,
@@ -7789,7 +7825,7 @@
       "available_production_hours": null,
       "available_gpu_hours": null
     },
-    "forecast_hash": "a2d1e274fe14648b5e369e7d87aad55cb2a991c8361ba21ea8c001cec4de4d5b",
+    "forecast_hash": "31ac04de73e9c37d960614997ae0f4f3736b4cc0291f19784fa33987a7ffeca3",
     "no_paid_requests": true
   },
   "next": {
@@ -7799,7 +7835,7 @@
       "currency": "USD",
       "channels": [
         {
-          "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+          "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
           "name": "Проверка полной сметы",
           "timezone": "Europe/Minsk",
           "formats": [
@@ -8098,7 +8134,7 @@
                       "version": 2,
                       "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
                       "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
-                      "snapshot_sha256": "36c473ddc84f92c1fef095415581130713dfa0211003fbde7c98e0eadfac4333",
+                      "snapshot_sha256": "ea301e3fa2c2185fae0e662045f7e158a9b8c6c4576e83d890e510d53dc408c7",
                       "values": {
                         "visual_style": "cinematic animation",
                         "style_profile": {},
@@ -8618,34 +8654,34 @@
                         {
                           "path": "language_profile.script_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "ru",
                           "proposed": "ru",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.voice_locale",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "en-US",
                           "proposed": "en-US",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.subtitle_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "ar",
                           "proposed": "ar",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "language_profile.packaging_language",
                           "mode": "auto",
-                          "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                          "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                           "effective": "de",
                           "proposed": "de",
-                          "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                          "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                         },
                         {
                           "path": "audio.music_asset_id",
@@ -8887,7 +8923,7 @@
                       ],
                       "layers": [
                         "saved_user_settings",
-                        "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       ]
                     }
                   },
@@ -9110,6 +9146,11 @@
                     "paid_fallback_approved": false,
                     "data_use_accepted": false,
                     "max_output_tokens": 8192,
+                    "input_token_limit": null,
+                    "thinking_budget": null,
+                    "count_tokens_reservation_usd": null,
+                    "count_tokens_price_confirmed_at": "",
+                    "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                     "requests_per_minute": 5,
                     "max_parallel": 1,
                     "timeout_seconds": 120
@@ -9138,13 +9179,17 @@
                   "world_extraction": {
                     "mode": "off",
                     "max_source_characters": 30000,
+                    "chunk_source_characters": 6000,
+                    "max_chunks": 20,
+                    "overlap_blocks": 1,
+                    "analysis_revision": 0,
                     "max_output_tokens": 8192,
                     "max_cost_usd": 0.5
                   },
                   "reference_profiles": [],
                   "visual_references": [],
                   "character_lock": false,
-                  "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                  "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                   "episode_id": "",
                   "subtitle_style": {
                     "enabled": false,
@@ -9522,13 +9567,13 @@
           "per_video_limits_satisfied": false,
           "local_resources_known": true,
           "billing_accounts": {
-            "network": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350"
+            "network": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689"
           },
           "actual": {
             "currency": "USD",
             "month": "2026-11",
             "monthly_limit_usd": 20,
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "committed_estimates_usd": 0,
             "reserved_estimate_usd": 0,
             "confirmed_spend_usd": 0,
@@ -9564,9 +9609,9 @@
             "operational_usd": 12.25
           },
           "network": {
-            "profile_id": "f7ddf436fc9c47878243001c09620635",
+            "profile_id": "c2721331648c494ab4d785355bd5e4b6",
             "profile_version": 1,
-            "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+            "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
             "monthly_subscription_usd": 12,
             "traffic_limit_gb": 0,
             "costs_known": true,
@@ -9579,7 +9624,7 @@
           "monthly_budget_usd": 60,
           "within_budget": false,
           "reconciliation": {
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "original_planned_productions": 5,
             "matched_completed_productions": 0,
             "matched_inflight_productions": 0,
@@ -9591,7 +9636,7 @@
               "currency": "USD",
               "month": "2026-11",
               "monthly_limit_usd": 20,
-              "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+              "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
               "committed_estimates_usd": 0,
               "reserved_estimate_usd": 0,
               "confirmed_spend_usd": 0,
@@ -9642,7 +9687,7 @@
       ],
       "accounts": [
         {
-          "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+          "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
           "provider": "network",
           "name": "Сеть · Прогноз сети без подключения",
           "known": true,
@@ -9654,14 +9699,14 @@
           "cash_payment_usd": 12,
           "remaining_prepaid_usd": 0,
           "allocated_to_channels": {
-            "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
+            "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
               "subscription_usd": 12,
               "metered_usd": 0,
               "cash_payment_usd": 12,
               "operational_usd": 12
             }
           },
-          "source": "felinema-network:network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+          "source": "felinema-network:network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
           "checked_at": null,
           "request_limits": {
             "requests_per_minute": null,
@@ -9683,7 +9728,7 @@
           "cash_payment_usd": 0.25,
           "remaining_prepaid_usd": 0,
           "allocated_to_channels": {
-            "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
+            "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
               "subscription_usd": 0,
               "metered_usd": 0.25,
               "cash_payment_usd": 0.25,
@@ -9705,10 +9750,10 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-11",
-        "as_of": "2026-10-17T23:05:00.596095+00:00",
+        "as_of": "2026-10-17T23:50:12.486579+00:00",
         "channels": [
           {
-            "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+            "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
             "original_planned_productions": 5,
             "matched_completed_productions": 0,
             "matched_inflight_productions": 0,
@@ -9720,7 +9765,7 @@
               "currency": "USD",
               "month": "2026-11",
               "monthly_limit_usd": 20,
-              "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+              "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
               "committed_estimates_usd": 0,
               "reserved_estimate_usd": 0,
               "confirmed_spend_usd": 0,
@@ -9817,10 +9862,10 @@
       },
       "network": {
         "channels": {
-          "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522": {
-            "profile_id": "f7ddf436fc9c47878243001c09620635",
+          "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9": {
+            "profile_id": "c2721331648c494ab4d785355bd5e4b6",
             "profile_version": 1,
-            "account_id": "network:account-eb2c6fc7-98c6-4625-b155-dd0e59982350",
+            "account_id": "network:account-8013fb6b-2023-46b9-bff8-e03768dc6689",
             "monthly_subscription_usd": 12,
             "traffic_limit_gb": 0,
             "costs_known": true,
@@ -9920,7 +9965,7 @@
       "month": "2026-11",
       "channels": [
         {
-          "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+          "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
           "name": "Проверка полной сметы",
           "timezone": "Europe/Minsk",
           "formats": [
@@ -9964,7 +10009,7 @@
                     "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
                     "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
-                    "snapshot_sha256": "36c473ddc84f92c1fef095415581130713dfa0211003fbde7c98e0eadfac4333",
+                    "snapshot_sha256": "ea301e3fa2c2185fae0e662045f7e158a9b8c6c4576e83d890e510d53dc408c7",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -10484,34 +10529,34 @@
                       {
                         "path": "language_profile.script_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "ru",
                         "proposed": "ru",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.voice_locale",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "en-US",
                         "proposed": "en-US",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.subtitle_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "ar",
                         "proposed": "ar",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "language_profile.packaging_language",
                         "mode": "auto",
-                        "source": "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                        "source": "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                         "effective": "de",
                         "proposed": "de",
-                        "reason": "Разрешённое автоматическое решение: channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                        "reason": "Разрешённое автоматическое решение: channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                       },
                       {
                         "path": "audio.music_asset_id",
@@ -10753,7 +10798,7 @@
                     ],
                     "layers": [
                       "saved_user_settings",
-                      "channel_language:cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522"
+                      "channel_language:cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9"
                     ]
                   }
                 },
@@ -10976,6 +11021,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -11004,13 +11054,17 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
-                "channel_id": "cost-f1cd4eb7-88e7-474c-bfc0-1da0516ff522",
+                "channel_id": "cost-a0855f7f-f5c9-4858-a5a7-0897c8a44ef9",
                 "episode_id": "",
                 "subtitle_style": {
                   "enabled": false,
@@ -11188,9 +11242,9 @@
           ],
           "monthly_budget_usd": 60,
           "budget_scope": "api",
-          "network_profile_id": "f7ddf436fc9c47878243001c09620635",
+          "network_profile_id": "c2721331648c494ab4d785355bd5e4b6",
           "network_profile_version": 1,
-          "scenario_id": "d4dd92eb9bce41e2838f958b93d91714",
+          "scenario_id": "47c25ce56dbf499b80735d5bbf1c1e6c",
           "ready_episode_ids": [],
           "billing_accounts": {},
           "fixed_monthly_usd": 3,
@@ -11205,7 +11259,7 @@
       "available_production_hours": null,
       "available_gpu_hours": null
     },
-    "forecast_hash": "5d1e734150ca1fabd0012af2525a06adc5529820ab7f8e0a3d523fc3a8c69af0",
+    "forecast_hash": "168f9187f9436dc0ae70e9ff1c6d00c09b0133d5535270d965bfa90d66342e17",
     "no_paid_requests": true
   },
   "paid_requests": 0,

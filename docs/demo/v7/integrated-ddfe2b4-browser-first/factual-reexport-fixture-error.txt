@@ -1,0 +1,11 @@
+/workspace/Felinema-Soft/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+ERROR:root:request 8591b90169cb4333: name 'StoryConfig' is not defined
+Traceback (most recent call last):
+  File "/workspace/Felinema-Soft/tests/support/factual_story_archive_fixture.py", line 56, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/workspace/Felinema-Soft/tests/support/factual_story_archive_fixture.py", line 43, in main
+    if response.status_code!=200:raise ValueError(response.text)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: {"detail":"name 'StoryConfig' is not defined","error_id":"8591b90169cb4333"}

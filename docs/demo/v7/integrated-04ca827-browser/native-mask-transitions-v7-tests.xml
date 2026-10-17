@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="20.402193999999998">
+<testsuite name="native-mask-transitions-v7.spec.ts" timestamp="2026-10-17T23:48:33.074Z" hostname="" tests="1" failures="0" skipped="0" time="17.892" errors="0">
+<testcase name="authored mask saves and renders only after explicit source audio choice" classname="native-mask-transitions-v7.spec.ts" time="17.892">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

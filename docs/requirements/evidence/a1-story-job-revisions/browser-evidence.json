@@ -1,6 +1,6 @@
 {
   "scope": "Actual browser queued pause, CAS scene edit and same-ID resume; real local procedural media/TTS/FFmpeg. Active-stage drain proved separately in Python integration; no paid live acceptance.",
-  "job_id": "fbf7a234d92c471f9dff9c42d1fa44a1",
+  "job_id": "1055105d1092424db380126beb3fd771",
   "revision": 1,
   "saved_config": {
     "adapt_script": false,
@@ -756,7 +756,11 @@
     "fps": 24,
     "gemini": {
       "billing_tier": "unknown",
+      "count_tokens_price_confirmed_at": "",
+      "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "count_tokens_reservation_usd": null,
       "data_use_accepted": false,
+      "input_token_limit": null,
       "input_usd_per_million": null,
       "key_env": "GEMINI_API_KEY",
       "max_output_tokens": 8192,
@@ -771,6 +775,7 @@
       "project_id": "",
       "requests_per_minute": 5,
       "spend_policy": "free_only",
+      "thinking_budget": null,
       "tier_confirmed_at": "",
       "tier_source": "https://aistudio.google.com/",
       "timeout_seconds": 120
@@ -886,11 +891,11 @@
         "candidate_ids": [
           "P6"
         ],
-        "checked_at": "2026-10-17T23:00:53.115631+00:00",
+        "checked_at": "2026-10-17T23:45:05.603426+00:00",
         "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
         "selected_id": "P6",
         "selection_mode": "manual",
-        "settings_sha256": "e32a9fd602a7cba8bce00b45217529d922c5ce02e3b7a5565aec915a3e9b45d4",
+        "settings_sha256": "d607015883a7c49d580b27ff6fdc279b72e3011edf7e85c55d60d187d7ae878a",
         "version": 1
       },
       "template_id": null,
@@ -994,10 +999,14 @@
     "visual_style": "cozy cinematic illustration",
     "voice": "ru",
     "world_extraction": {
+      "analysis_revision": 0,
+      "chunk_source_characters": 6000,
+      "max_chunks": 20,
       "max_cost_usd": 0.5,
       "max_output_tokens": 8192,
       "max_source_characters": 30000,
-      "mode": "off"
+      "mode": "off",
+      "overlap_blocks": 1
     },
     "world_state": {
       "entities": [],
@@ -1008,7 +1017,7 @@
     }
   },
   "history": {
-    "job_id": "fbf7a234d92c471f9dff9c42d1fa44a1",
+    "job_id": "1055105d1092424db380126beb3fd771",
     "revision": 1,
     "status": "completed",
     "entries": [
@@ -1768,7 +1777,11 @@
           "fps": 24,
           "gemini": {
             "billing_tier": "unknown",
+            "count_tokens_price_confirmed_at": "",
+            "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+            "count_tokens_reservation_usd": null,
             "data_use_accepted": false,
+            "input_token_limit": null,
             "input_usd_per_million": null,
             "key_env": "GEMINI_API_KEY",
             "max_output_tokens": 8192,
@@ -1783,6 +1796,7 @@
             "project_id": "",
             "requests_per_minute": 5,
             "spend_policy": "free_only",
+            "thinking_budget": null,
             "tier_confirmed_at": "",
             "tier_source": "https://aistudio.google.com/",
             "timeout_seconds": 120
@@ -1898,11 +1912,11 @@
               "candidate_ids": [
                 "P6"
               ],
-              "checked_at": "2026-10-17T23:00:53.115631+00:00",
+              "checked_at": "2026-10-17T23:45:05.603426+00:00",
               "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
               "selected_id": "P6",
               "selection_mode": "manual",
-              "settings_sha256": "e32a9fd602a7cba8bce00b45217529d922c5ce02e3b7a5565aec915a3e9b45d4",
+              "settings_sha256": "d607015883a7c49d580b27ff6fdc279b72e3011edf7e85c55d60d187d7ae878a",
               "version": 1
             },
             "template_id": null,
@@ -2006,10 +2020,14 @@
           "visual_style": "cozy cinematic illustration",
           "voice": "ru",
           "world_extraction": {
+            "analysis_revision": 0,
+            "chunk_source_characters": 6000,
+            "max_chunks": 20,
             "max_cost_usd": 0.5,
             "max_output_tokens": 8192,
             "max_source_characters": 30000,
-            "mode": "off"
+            "mode": "off",
+            "overlap_blocks": 1
           },
           "world_state": {
             "entities": [],
@@ -2019,7 +2037,7 @@
             "version": 1
           }
         },
-        "created": "2026-10-17T23:00:57.880626+00:00",
+        "created": "2026-10-17T23:45:10.942443+00:00",
         "snapshot": null
       },
       {
@@ -2778,7 +2796,11 @@
           "fps": 24,
           "gemini": {
             "billing_tier": "unknown",
+            "count_tokens_price_confirmed_at": "",
+            "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+            "count_tokens_reservation_usd": null,
             "data_use_accepted": false,
+            "input_token_limit": null,
             "input_usd_per_million": null,
             "key_env": "GEMINI_API_KEY",
             "max_output_tokens": 8192,
@@ -2793,6 +2815,7 @@
             "project_id": "",
             "requests_per_minute": 5,
             "spend_policy": "free_only",
+            "thinking_budget": null,
             "tier_confirmed_at": "",
             "tier_source": "https://aistudio.google.com/",
             "timeout_seconds": 120
@@ -2908,11 +2931,11 @@
               "candidate_ids": [
                 "P6"
               ],
-              "checked_at": "2026-10-17T23:00:53.115631+00:00",
+              "checked_at": "2026-10-17T23:45:05.603426+00:00",
               "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
               "selected_id": "P6",
               "selection_mode": "manual",
-              "settings_sha256": "e32a9fd602a7cba8bce00b45217529d922c5ce02e3b7a5565aec915a3e9b45d4",
+              "settings_sha256": "d607015883a7c49d580b27ff6fdc279b72e3011edf7e85c55d60d187d7ae878a",
               "version": 1
             },
             "template_id": null,
@@ -3016,10 +3039,14 @@
           "visual_style": "cozy cinematic illustration",
           "voice": "ru",
           "world_extraction": {
+            "analysis_revision": 0,
+            "chunk_source_characters": 6000,
+            "max_chunks": 20,
             "max_cost_usd": 0.5,
             "max_output_tokens": 8192,
             "max_source_characters": 30000,
-            "mode": "off"
+            "mode": "off",
+            "overlap_blocks": 1
           },
           "world_state": {
             "entities": [],
@@ -3029,17 +3056,17 @@
             "version": 1
           }
         },
-        "created": "2026-10-17T23:00:53.285540+00:00",
+        "created": "2026-10-17T23:45:05.690819+00:00",
         "snapshot": {
-          "bytes": 26237,
-          "file": "history/revision-000000-ab2d1fb54b9c4e5d8ef74826ccd86fcf.zip",
-          "sha256": "cc105e0bc0095d84d6876d09cc1ebae95c6bda62b8407cfaa509c6422c16ae04"
+          "bytes": 26522,
+          "file": "history/revision-000000-2b461db6eb41498bbd6b0d9f245fb92a.zip",
+          "sha256": "1e2588a995a38b3d9259d4715823c28c4d75b3a925d05a8ed7bf183fe6b2fd2e"
         }
       }
     ]
   },
   "cards": {
-    "job_id": "fbf7a234d92c471f9dff9c42d1fa44a1",
+    "job_id": "1055105d1092424db380126beb3fd771",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -3066,7 +3093,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/home/media/image/0",
+          "url": "/api/story/jobs/1055105d1092424db380126beb3fd771/scenes/home/media/image/0",
           "seed": 42
         },
         "voice": {
@@ -3078,7 +3105,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/home/media/voice/0"
+          "url": "/api/story/jobs/1055105d1092424db380126beb3fd771/scenes/home/media/voice/0"
         },
         "clips": [
           {
@@ -3098,6 +3125,7 @@
               "color_space": null,
               "sample_rate": 0,
               "bytes": 27237,
+              "format_start_time": 0,
               "video_start_time": 0,
               "video_duration": 3,
               "audio_start_time": null,
@@ -3122,7 +3150,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/home/media/clip/0",
+            "url": "/api/story/jobs/1055105d1092424db380126beb3fd771/scenes/home/media/clip/0",
             "seed": 42
           }
         ],
@@ -3177,7 +3205,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/sea/media/image/0",
+          "url": "/api/story/jobs/1055105d1092424db380126beb3fd771/scenes/sea/media/image/0",
           "seed": 43
         },
         "voice": {
@@ -3189,7 +3217,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/sea/media/voice/0"
+          "url": "/api/story/jobs/1055105d1092424db380126beb3fd771/scenes/sea/media/voice/0"
         },
         "clips": [
           {
@@ -3209,6 +3237,7 @@
               "color_space": null,
               "sample_rate": 0,
               "bytes": 26960,
+              "format_start_time": 0,
               "video_start_time": 0,
               "video_duration": 3,
               "audio_start_time": null,
@@ -3233,7 +3262,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/sea/media/clip/0",
+            "url": "/api/story/jobs/1055105d1092424db380126beb3fd771/scenes/sea/media/clip/0",
             "seed": 1042
           }
         ],
@@ -3281,7 +3310,7 @@
         "text": "Кот уснул у окна.",
         "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Кот уснул у окна.",
         "visual_review": {
-          "source_id": "93d7ba47b938d883599b50c8b6d687b07f7f0a356ee95b168444ff4f83e88d4b",
+          "source_id": "eb398162fd6e298badd99d412b0f02d6a1ef88de9432b57968532d4baf6c1cb5",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -3301,7 +3330,7 @@
         "text": "Море шумит у далёкого маяка.",
         "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Море шумит у далёкого маяка.",
         "visual_review": {
-          "source_id": "9612d2eaccd33762defe03b3e843c4c10857318a0f51a24340e8665e5da25326",
+          "source_id": "774fff88e25f1404a7811e17049912722f204ca0e91bd8dce277f4fe64bca9d8",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -3341,6 +3370,7 @@
     "color_space": null,
     "sample_rate": 48000,
     "bytes": 104241,
+    "format_start_time": 0,
     "video_start_time": 0,
     "video_duration": 2.958333,
     "audio_start_time": 0,

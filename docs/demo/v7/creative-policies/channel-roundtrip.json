@@ -191,6 +191,11 @@
         "paid_fallback_approved": false,
         "data_use_accepted": false,
         "max_output_tokens": 8192,
+        "input_token_limit": null,
+        "thinking_budget": null,
+        "count_tokens_reservation_usd": null,
+        "count_tokens_price_confirmed_at": "",
+        "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
         "requests_per_minute": 5,
         "max_parallel": 1,
         "timeout_seconds": 120
@@ -219,6 +224,10 @@
       "world_extraction": {
         "mode": "off",
         "max_source_characters": 30000,
+        "chunk_source_characters": 6000,
+        "max_chunks": 20,
+        "overlap_blocks": 1,
+        "analysis_revision": 0,
         "max_output_tokens": 8192,
         "max_cost_usd": 0.5
       },
@@ -572,6 +581,11 @@
             "paid_fallback_approved": false,
             "data_use_accepted": false,
             "max_output_tokens": 8192,
+            "input_token_limit": null,
+            "thinking_budget": null,
+            "count_tokens_reservation_usd": null,
+            "count_tokens_price_confirmed_at": "",
+            "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
             "requests_per_minute": 5,
             "max_parallel": 1,
             "timeout_seconds": 120
@@ -600,6 +614,10 @@
           "world_extraction": {
             "mode": "off",
             "max_source_characters": 30000,
+            "chunk_source_characters": 6000,
+            "max_chunks": 20,
+            "overlap_blocks": 1,
+            "analysis_revision": 0,
             "max_output_tokens": 8192,
             "max_cost_usd": 0.5
           },
@@ -980,6 +998,11 @@
             "paid_fallback_approved": false,
             "data_use_accepted": false,
             "max_output_tokens": 8192,
+            "input_token_limit": null,
+            "thinking_budget": null,
+            "count_tokens_reservation_usd": null,
+            "count_tokens_price_confirmed_at": "",
+            "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
             "requests_per_minute": 5,
             "max_parallel": 1,
             "timeout_seconds": 120
@@ -1008,6 +1031,10 @@
           "world_extraction": {
             "mode": "off",
             "max_source_characters": 30000,
+            "chunk_source_characters": 6000,
+            "max_chunks": 20,
+            "overlap_blocks": 1,
+            "analysis_revision": 0,
             "max_output_tokens": 8192,
             "max_cost_usd": 0.5
           },
@@ -1165,6 +1192,11 @@
       "paid_fallback_approved": false,
       "data_use_accepted": false,
       "max_output_tokens": 8192,
+      "input_token_limit": null,
+      "thinking_budget": null,
+      "count_tokens_reservation_usd": null,
+      "count_tokens_price_confirmed_at": "",
+      "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
       "requests_per_minute": 5,
       "max_parallel": 1,
       "timeout_seconds": 120

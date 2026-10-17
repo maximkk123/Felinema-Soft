@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="38.908398">
+<testsuite name="factual-spoken-v7.spec.ts" timestamp="2026-10-17T23:43:42.397Z" hostname="" tests="1" failures="0" skipped="0" time="4.581" errors="0">
+<testcase name="original and actual final words remain visibly distinct in the channel report" classname="factual-spoken-v7.spec.ts" time="4.581">
+</testcase>
+</testsuite>
+</testsuites>

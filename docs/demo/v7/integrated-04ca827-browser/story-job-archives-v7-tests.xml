@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="32.667387">
+<testsuite name="story-job-archives-v7.spec.ts" timestamp="2026-10-17T23:50:08.228Z" hostname="" tests="1" failures="0" skipped="0" time="30.737" errors="0">
+<testcase name="Native completed Story ZIP immediately rebuilds in a fresh store with the original media" classname="story-job-archives-v7.spec.ts" time="30.737">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

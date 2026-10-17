@@ -1,6 +1,6 @@
 {
   "scope": "Actual local API/worker/Chromium; delayed real response for race test; no cloud",
-  "job": "a3209c1f5cb24fc294bdbf0d9c42497c",
+  "job": "11ec1751fa0948dab0f973eaf88114d5",
   "verified": {
     "type": "video",
     "duration": 5.416667,
@@ -15,6 +15,7 @@
     "color_space": null,
     "sample_rate": 48000,
     "bytes": 139286,
+    "format_start_time": 0,
     "video_start_time": 0,
     "video_duration": 5.416667,
     "audio_start_time": 0,
@@ -37,7 +38,7 @@
     "windows_tested": false
   },
   "cards": {
-    "job_id": "a3209c1f5cb24fc294bdbf0d9c42497c",
+    "job_id": "11ec1751fa0948dab0f973eaf88114d5",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -219,7 +220,7 @@
           "duration": 0,
           "provider": "user_image",
           "ai_generated": false,
-          "url": "/api/story/jobs/a3209c1f5cb24fc294bdbf0d9c42497c/scenes/object/media/image/0"
+          "url": "/api/story/jobs/11ec1751fa0948dab0f973eaf88114d5/scenes/object/media/image/0"
         },
         "voice": {
           "sha256": "9371d6f3499c87415e467726ca3a62f0a8381085b1e63322204ad51310ff04af",
@@ -230,7 +231,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/a3209c1f5cb24fc294bdbf0d9c42497c/scenes/object/media/voice/0"
+          "url": "/api/story/jobs/11ec1751fa0948dab0f973eaf88114d5/scenes/object/media/voice/0"
         },
         "clips": [],
         "cost": {
@@ -464,7 +465,7 @@
           "duration": 0,
           "provider": "user_image",
           "ai_generated": false,
-          "url": "/api/story/jobs/a3209c1f5cb24fc294bdbf0d9c42497c/scenes/chart/media/image/0"
+          "url": "/api/story/jobs/11ec1751fa0948dab0f973eaf88114d5/scenes/chart/media/image/0"
         },
         "voice": {
           "sha256": "c16243b34636eb6f57e9f6d8d8ab8dd69259f47de9d8400f578f6c5c02d61d9b",
@@ -475,7 +476,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/a3209c1f5cb24fc294bdbf0d9c42497c/scenes/chart/media/voice/0"
+          "url": "/api/story/jobs/11ec1751fa0948dab0f973eaf88114d5/scenes/chart/media/voice/0"
         },
         "clips": [],
         "cost": {
@@ -512,7 +513,7 @@
         "block_id": "object",
         "clip_asset_id": null,
         "heading": "Scene 1",
-        "image_asset_id": "df107192700d4eb49a4bf336b68dc456",
+        "image_asset_id": "fd8f141693e646beaee5a2125c0ccd92",
         "image_revision": 0,
         "image_seed": 42,
         "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -522,7 +523,7 @@
         "text": "A bright shape remains fully visible.",
         "visual_prompt": "cinematic animation. . A bright shape remains fully visible.",
         "visual_review": {
-          "source_id": "e479ca2f8aed9ba6c9ac1e68b2e1bfb339dfac07892f8861e24014d60e20f2c9",
+          "source_id": "40572736f14a9b9e9a26966b4b2dd6f893051e8f35e1877263f121af80dcd2be",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -532,7 +533,7 @@
         "block_id": "chart",
         "clip_asset_id": null,
         "heading": "Scene 2",
-        "image_asset_id": "adf22006204e4b75adc36095fe07bd23",
+        "image_asset_id": "ff207b1c5eee4bdbb8ef95fc85b87427",
         "image_revision": 0,
         "image_seed": 43,
         "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -542,7 +543,7 @@
         "text": "The important label stays beside the chart.",
         "visual_prompt": "cinematic animation. . The important label stays beside the chart.",
         "visual_review": {
-          "source_id": "c63f7a3d41d09f19f1242e15059c7f356a62be83fc763d1d01f87ee81e622262",
+          "source_id": "566b345cc774e3885c22a0c363a07b80a33d2c1b10de9038a282aeca4c8f1ea3",
           "approved_for": null
         },
         "voice_revision": 0,

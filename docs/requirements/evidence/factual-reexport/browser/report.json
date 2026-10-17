@@ -1,52 +1,53 @@
 {
   "scope": "Synthetic editorial fixtures; real eSpeak/FFmpeg/browser. No live truth or visual-quality claim.",
   "exported": {
-    "archive_id": "83219b83c75243bda8694df3afcef2b5",
-    "sha256": "e0a1d6e0cd2450c2e6aba0beef0cfafa8c0bd95cc613f2775491fe532aedbdc0",
-    "bytes": 5540894,
-    "manifest_digest": "59397b522d06a5f515a409881fa30d6f6541868157a40eeb2624a706c01ba2b1",
+    "archive_id": "b2174f9de8124ed58e9f653e109ec92b",
+    "sha256": "8b0f6c195dd5e36b836621990375f6493dac850d191821685aea63d7c43d1ca2",
+    "bytes": 5541146,
+    "manifest_digest": "75e591ec0e03f8453017062b878d6ba385073f26e7943e48029a55f6b0ece9b5",
     "cache_entries": 7,
     "paid_calls": 0,
-    "url": "/api/story/archives/exports/83219b83c75243bda8694df3afcef2b5"
+    "url": "/api/story/archives/exports/b2174f9de8124ed58e9f653e109ec92b"
   },
   "inspected": {
-    "archive_sha256": "e0a1d6e0cd2450c2e6aba0beef0cfafa8c0bd95cc613f2775491fe532aedbdc0",
-    "manifest_digest": "59397b522d06a5f515a409881fa30d6f6541868157a40eeb2624a706c01ba2b1",
-    "source_job_id": "d2aff36f10864e478fe9c6b85cdc0a21",
+    "archive_sha256": "8b0f6c195dd5e36b836621990375f6493dac850d191821685aea63d7c43d1ca2",
+    "manifest_digest": "75e591ec0e03f8453017062b878d6ba385073f26e7943e48029a55f6b0ece9b5",
+    "source_job_id": "7d5e522c8b464de996736feb675be85c",
     "title": "Unterricht",
     "cache_entries": 7,
     "profiles_included": false,
     "factual_proof_included": true,
     "prior_external_origins": 1,
     "authentication": "external_history_not_authenticated",
+    "font": null,
     "requires_explicit_acceptance": true,
     "paid_calls": 0,
     "source_files_preserved": true,
     "ready_to_generate": false,
-    "upload_id": "7d4affda9abd4c38bd2d793b515e5de7"
+    "upload_id": "b207345f36a546a798644cb7da8e848b"
   },
   "external_history": [
     {
-      "archive_sha256": "74ea05f7280ac66e53bb3d3a915338bdda881814d92fc210bd272be86847797d",
-      "manifest_digest": "d495ae9b4fbb993db270c4a8e68073f09d00ea903875bcff85c8595b8d8dcdea",
-      "factual_digest": "cbaac589744e0a6d908737e88f4d5f6375dcf9317f5e2d5502318ba30d53742c",
-      "source_job_id": "a5810590b7b646dc9f19a9a6d7215c3a",
-      "local_job_id": "2a17e0f4551b4c2f9d294ce14e538f49",
-      "accepted_at": "2026-10-17T23:16:52.232401+00:00",
+      "archive_sha256": "7539dd6f97fde8480083cc22dcfaad8d46cfa8a8786aaaac238f28faf50ca227",
+      "manifest_digest": "235925a4477351624c2c17b5a5bb6b2ad2191e59fe2faa3782b3f5afc7f0a2d9",
+      "factual_digest": "20bff05544c01a68437de657e22f354c529187143fd25566d5198a6f5f5221a0",
+      "source_job_id": "ff1fc6cb30fa40a39fb616279c4c0a3a",
+      "local_job_id": "cf5e239b6fa54b72ab187a869b95efbc",
+      "accepted_at": "2026-10-17T23:45:46.518040+00:00",
       "authentication": "external_history_not_authenticated"
     },
     {
-      "archive_sha256": "e0a1d6e0cd2450c2e6aba0beef0cfafa8c0bd95cc613f2775491fe532aedbdc0",
-      "manifest_digest": "59397b522d06a5f515a409881fa30d6f6541868157a40eeb2624a706c01ba2b1",
-      "factual_digest": "cbaac589744e0a6d908737e88f4d5f6375dcf9317f5e2d5502318ba30d53742c",
-      "source_job_id": "d2aff36f10864e478fe9c6b85cdc0a21",
-      "local_job_id": "d102fccfa8254d73ac7e26cde46c4993",
-      "accepted_at": "2026-10-17T23:17:16.136446+00:00",
+      "archive_sha256": "8b0f6c195dd5e36b836621990375f6493dac850d191821685aea63d7c43d1ca2",
+      "manifest_digest": "75e591ec0e03f8453017062b878d6ba385073f26e7943e48029a55f6b0ece9b5",
+      "factual_digest": "20bff05544c01a68437de657e22f354c529187143fd25566d5198a6f5f5221a0",
+      "source_job_id": "7d5e522c8b464de996736feb675be85c",
+      "local_job_id": "668930667f71488d809f4f625975799a",
+      "accepted_at": "2026-10-17T23:46:25.748688+00:00",
       "authentication": "external_history_not_authenticated"
     }
   ],
-  "imported_job_id": "d102fccfa8254d73ac7e26cde46c4993",
-  "rebuilt_job_id": "733501dd7b2c438ca024051ed0956735",
+  "imported_job_id": "668930667f71488d809f4f625975799a",
+  "rebuilt_job_id": "3966d7346b614da69c4dd335d495bc26",
   "cache_hits": {
     "audio": 1,
     "images": 1,

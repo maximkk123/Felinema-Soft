@@ -1,35 +1,37 @@
 {
   "scope": "Standalone Story revision ZIP, fresh immediate cache_only. Procedural motion is not AI object motion or paid visual quality evidence.",
   "exported": {
-    "archive_id": "7ecdeec83b29439a8ca5bf106b9d3041",
-    "sha256": "77a8f1ea1e84b36e8526fe495f61cb4038e737010bb0694e933f646e460a92f2",
-    "bytes": 2108157,
-    "manifest_digest": "30a7041db59bc231ba0bd6ae4d4573df01faa4ee12da7b834c7ca9b00ae8638e",
+    "archive_id": "e51a3db7b2d94ebdbccbeeb5d019e6c7",
+    "sha256": "06eff4b02ea27ef26549398124f67dda61c4f2890e4a619eb75fff7ead2bbc8e",
+    "bytes": 2147508,
+    "manifest_digest": "2b595a94ed53ab686f125e0a09d8c0e331fd2eccc75611db528bc68117c808f6",
     "cache_entries": 9,
     "paid_calls": 0,
-    "url": "/api/story/archives/exports/7ecdeec83b29439a8ca5bf106b9d3041"
+    "url": "/api/story/archives/exports/e51a3db7b2d94ebdbccbeeb5d019e6c7"
   },
   "inspected": {
-    "archive_sha256": "77a8f1ea1e84b36e8526fe495f61cb4038e737010bb0694e933f646e460a92f2",
-    "manifest_digest": "30a7041db59bc231ba0bd6ae4d4573df01faa4ee12da7b834c7ca9b00ae8638e",
-    "source_job_id": "fded636d87c14450903eff1a839a9255",
+    "archive_sha256": "06eff4b02ea27ef26549398124f67dda61c4f2890e4a619eb75fff7ead2bbc8e",
+    "manifest_digest": "2b595a94ed53ab686f125e0a09d8c0e331fd2eccc75611db528bc68117c808f6",
+    "source_job_id": "95f7b8cfdb574bcabc49acf2aa9f5c98",
     "title": "Перенос готового Story",
     "cache_entries": 9,
     "profiles_included": true,
     "factual_proof_included": false,
+    "prior_external_origins": 0,
     "authentication": "external_history_not_authenticated",
+    "font": null,
     "requires_explicit_acceptance": true,
     "paid_calls": 0,
     "source_files_preserved": true,
     "ready_to_generate": false,
-    "upload_id": "cf5de496f31f43e18aa97bcf2c0908c5"
+    "upload_id": "f603cf9c40984684a5afd57c8fd9ad0a"
   },
-  "imported_job_id": "363bfbaf09344d1d8f74ae23873468d2",
-  "rebuilt_job_id": "0504eb5a3d63448c8166448b87cee7a8",
+  "imported_job_id": "51e679116c394c51b45daee8d5024f59",
+  "rebuilt_job_id": "a31a9c738e2e43e6a21925a80a497812",
   "reference_profile": {
     "id": "9cbed17ba5b3ded303542cb6af2dc7c2f7ecde1be30b2596778ea44dda1221d1",
     "revision": 1,
-    "digest": "b68706a3e410ef44acb6ea8e047a889ebfb314c81ef7de554d239df7628ce913"
+    "digest": "96872be9b389857d31c8eb89a47b28d25249a4dcf7da47d20a13c7772b285ec3"
   },
   "cache_hits": {
     "audio": 2,

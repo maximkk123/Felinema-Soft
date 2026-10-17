@@ -1,5 +1,5 @@
 {
-  "job_id": "3b333d5f16a742d78f072d042448ad01",
+  "job_id": "b6267d098c1449d782a3d212d7214f2c",
   "identity": "90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
   "binding": {
     "preparation_sha256": "896d3edd3ac12c5b02c3a354743c31c9c58b197ad38d389e042586026626307a",
@@ -45,7 +45,35 @@
   "quote": {
     "stage": "world_extract",
     "units": 1,
-    "unit": "full_script_request",
+    "unit": "bounded_model_request",
+    "unit_estimated_usd": 0.1,
+    "components": [],
+    "plan": {
+      "version": "world-chunks-v1",
+      "source_sha256": "2811303dca285d460518e401bb6d50d0d093d8977394353a313573118f3d9dc2",
+      "settings": {
+        "chunk_source_characters": 6000,
+        "max_chunks": 20,
+        "overlap_blocks": 1
+      },
+      "parts": [
+        {
+          "index": 0,
+          "owned_block_ids": [
+            "arrival",
+            "change",
+            "last"
+          ],
+          "owned_sha256": "92999e604964c13e2916227116f7523580b16a690e22500ac73876106ae14806",
+          "overlap_block_ids": [],
+          "overlap_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "reconcile_calls": 0,
+      "calls": 1,
+      "sha256": "42dbd347a423bc672b0b4e0a178fcae72521547146e9b3e30e243bd035e04a9a"
+    },
+    "plan_status": "exact",
     "estimated_usd": 0.1,
     "price_status": "conservative_user_reservation",
     "provider": "openai",
@@ -158,7 +186,7 @@
   "decision": {
     "kind": "explicit_user_review",
     "job_revision": 0,
-    "at": "2026-10-17T22:59:16.819440+00:00",
+    "at": "2026-10-17T23:51:59.434588+00:00",
     "candidate_sha256": "03ba6da761b41be7c10dd0e8cd83ae3b771421d43fc2e6fcfbbd60c78901c299",
     "source_sha256": "2811303dca285d460518e401bb6d50d0d093d8977394353a313573118f3d9dc2",
     "baseline_world_sha256": "daee238e4a9f22c288a8a539adc2bc11ec95a426c80c004c58346901783dc48a"
@@ -168,14 +196,18 @@
   "candidate_sha256": "03ba6da761b41be7c10dd0e8cd83ae3b771421d43fc2e6fcfbbd60c78901c299",
   "provider_operations": [
     {
-      "operation_id": "e7764eca4c174811ba8025fbb2833104",
+      "operation_id": "477586c9053d418da80ac113d53afda5",
       "request_hash": "0669547dfe413dff215b0f1cb4602a431c7b7aff38181b728fcd324510b89c52",
+      "job_id": "b6267d098c1449d782a3d212d7214f2c",
+      "stage": "world_extract:90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
       "provider": "openai_compatible",
       "model": "fixture-world-model",
       "status": "succeeded",
-      "stage": "world_extract:90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
       "reservation_micros": 100000,
-      "confirmed_micros": null
+      "confirmed_micros": null,
+      "world_scope_stages": [
+        "world_extract:90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8"
+      ]
     }
   ],
   "response_file": "world-response-90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8.json",

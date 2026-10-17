@@ -167,6 +167,11 @@
       "paid_fallback_approved": false,
       "data_use_accepted": false,
       "max_output_tokens": 8192,
+      "input_token_limit": null,
+      "thinking_budget": null,
+      "count_tokens_reservation_usd": null,
+      "count_tokens_price_confirmed_at": "",
+      "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
       "requests_per_minute": 5,
       "max_parallel": 1,
       "timeout_seconds": 120
@@ -191,7 +196,7 @@
       "version": 8,
       "entities": [
         {
-          "entity_id": "character-dc53bbb3",
+          "entity_id": "character-35ecb56a",
           "kind": "character",
           "name": "Мара",
           "version": 4,
@@ -208,19 +213,19 @@
         {
           "block_id": "arrival",
           "visible_entity_ids": [
-            "character-dc53bbb3"
+            "character-35ecb56a"
           ],
           "transitions": []
         },
         {
           "block_id": "storm",
           "visible_entity_ids": [
-            "character-dc53bbb3"
+            "character-35ecb56a"
           ],
           "transitions": [
             {
-              "id": "change-a3e0bdd9",
-              "entity_id": "character-dc53bbb3",
+              "id": "change-8d1ad86c",
+              "entity_id": "character-35ecb56a",
               "moment": "before_scene",
               "patch": {
                 "clothing": "red cloak"
@@ -240,6 +245,10 @@
     "world_extraction": {
       "mode": "off",
       "max_source_characters": 30000,
+      "chunk_source_characters": 6000,
+      "max_chunks": 20,
+      "overlap_blocks": 1,
+      "analysis_revision": 0,
       "max_output_tokens": 8192,
       "max_cost_usd": 0.5
     },
@@ -340,7 +349,7 @@
     "world_version": 8,
     "entities": [
       {
-        "entity_id": "character-dc53bbb3",
+        "entity_id": "character-35ecb56a",
         "name": "Мара",
         "version": 4,
         "references": [],
@@ -359,17 +368,17 @@
       {
         "block_id": "arrival",
         "entry": {
-          "character-dc53bbb3": {
+          "character-35ecb56a": {
             "clothing": "blue coat"
           }
         },
         "rendered": {
-          "character-dc53bbb3": {
+          "character-35ecb56a": {
             "clothing": "blue coat"
           }
         },
         "exit": {
-          "character-dc53bbb3": {
+          "character-35ecb56a": {
             "clothing": "blue coat"
           }
         },
@@ -377,7 +386,7 @@
         "properties": {
           "entities": [
             {
-              "entity_id": "character-dc53bbb3",
+              "entity_id": "character-35ecb56a",
               "kind": "character",
               "name": "Мара",
               "traits": {
@@ -394,31 +403,31 @@
           ]
         },
         "references": [],
-        "properties_sha256": "a6fd6c7d329b15062f0116ca689292e3917aa4a184bb238925ab810708eadcec",
+        "properties_sha256": "09e5e309529589f7aa587807de0bab810b5782333387934b77160e933ae39937",
         "visual_identity_verified": false
       },
       {
         "block_id": "storm",
         "entry": {
-          "character-dc53bbb3": {
+          "character-35ecb56a": {
             "clothing": "blue coat"
           }
         },
         "rendered": {
-          "character-dc53bbb3": {
+          "character-35ecb56a": {
             "clothing": "red cloak"
           }
         },
         "exit": {
-          "character-dc53bbb3": {
+          "character-35ecb56a": {
             "clothing": "red cloak"
           }
         },
         "events": [
           {
             "transition": {
-              "id": "change-a3e0bdd9",
-              "entity_id": "character-dc53bbb3",
+              "id": "change-8d1ad86c",
+              "entity_id": "character-35ecb56a",
               "moment": "before_scene",
               "patch": {
                 "clothing": "red cloak"
@@ -442,7 +451,7 @@
         "properties": {
           "entities": [
             {
-              "entity_id": "character-dc53bbb3",
+              "entity_id": "character-35ecb56a",
               "kind": "character",
               "name": "Мара",
               "traits": {
@@ -459,7 +468,7 @@
           ]
         },
         "references": [],
-        "properties_sha256": "2265c2ea8017abb42297f6ff7632ebe2eab2cc2253420e0d22959a316e6b3481",
+        "properties_sha256": "b5407c657510b2e270df4986a6913b1ec223c89980a698deacf5c622dde0877d",
         "visual_identity_verified": false
       }
     ],
@@ -475,5 +484,5 @@
     "images": 2,
     "motion": 0
   },
-  "output_sha256": "cdc30a35a6eebe864094d809f171a856f0f1a909662ee5e91a815ca4cc0612ed"
+  "output_sha256": "301ebf808ad3f5368731aff1293e452a47b49656137c7dd6b0d30ba235685e5e"
 }

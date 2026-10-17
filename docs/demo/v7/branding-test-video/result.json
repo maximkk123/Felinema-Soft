@@ -1,7 +1,7 @@
 {
-  "project_id": "brand-3477d9479072464d9be87539",
-  "episode_id": "2b55da48104443d8b8cad6afcd55f331",
-  "job_id": "83b67b0dfa274a2283b73c8df79ba2d9",
+  "project_id": "brand-6d84df4715df4faba713c1e9",
+  "episode_id": "7970ce699ee7499085b161ad0febf272",
+  "job_id": "61daa8bf15e54d66bbfd32dd6c9aeb6b",
   "source_text": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
   "original_script": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
   "narration_script": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
@@ -43,7 +43,7 @@
           "version": 2,
           "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
           "effective_sha256": "a393c73c32c962cdeea28b4bec4db375d01a13562a8b359e3ce110c129487f29",
-          "snapshot_sha256": "bcc1ed56c23ad0c841d78d425bba1f2e738683e0e339fd94fcfa3e033d0e0431",
+          "snapshot_sha256": "7e5514595c1f7c1f8cf8ae961585674a0be44de09b86f150042f461c45e82833",
           "values": {
             "visual_style": "Слои ландшафта, органические листья и спокойная композиция.",
             "style_profile": {},
@@ -439,34 +439,34 @@
             {
               "path": "language_profile.script_language",
               "mode": "auto",
-              "source": "channel_language:brand-3477d9479072464d9be87539",
+              "source": "channel_language:brand-6d84df4715df4faba713c1e9",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: channel_language:brand-3477d9479072464d9be87539"
+              "reason": "Разрешённое автоматическое решение: channel_language:brand-6d84df4715df4faba713c1e9"
             },
             {
               "path": "language_profile.voice_locale",
               "mode": "auto",
-              "source": "channel_language:brand-3477d9479072464d9be87539",
+              "source": "channel_language:brand-6d84df4715df4faba713c1e9",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: channel_language:brand-3477d9479072464d9be87539"
+              "reason": "Разрешённое автоматическое решение: channel_language:brand-6d84df4715df4faba713c1e9"
             },
             {
               "path": "language_profile.subtitle_language",
               "mode": "auto",
-              "source": "channel_language:brand-3477d9479072464d9be87539",
+              "source": "channel_language:brand-6d84df4715df4faba713c1e9",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: channel_language:brand-3477d9479072464d9be87539"
+              "reason": "Разрешённое автоматическое решение: channel_language:brand-6d84df4715df4faba713c1e9"
             },
             {
               "path": "language_profile.packaging_language",
               "mode": "auto",
-              "source": "channel_language:brand-3477d9479072464d9be87539",
+              "source": "channel_language:brand-6d84df4715df4faba713c1e9",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: channel_language:brand-3477d9479072464d9be87539"
+              "reason": "Разрешённое автоматическое решение: channel_language:brand-6d84df4715df4faba713c1e9"
             },
             {
               "path": "audio.music_asset_id",
@@ -654,7 +654,7 @@
           ],
           "layers": [
             "saved_user_settings",
-            "channel_language:brand-3477d9479072464d9be87539"
+            "channel_language:brand-6d84df4715df4faba713c1e9"
           ]
         }
       },
@@ -822,7 +822,7 @@
       "reference_profiles": [],
       "visual_references": [],
       "character_lock": false,
-      "channel_id": "brand-3477d9479072464d9be87539",
+      "channel_id": "brand-6d84df4715df4faba713c1e9",
       "episode_id": "",
       "subtitle_style": null,
       "hook": {

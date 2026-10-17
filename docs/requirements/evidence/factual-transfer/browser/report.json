@@ -1,43 +1,44 @@
 {
   "scope": "Synthetic editorial fixtures; real eSpeak/FFmpeg/browser. No live truth or visual-quality claim.",
   "exported": {
-    "archive_id": "61be842e95834975a30acc982386aca5",
-    "sha256": "9f1369438aa911506f10cf517f615d2ef4cddc83888ebc749cead0e6d02fa536",
-    "bytes": 6685787,
-    "manifest_digest": "f210c96ca83aa107241331d3ce9aac595ed143f85f37377bbb8d6f4d67ea50aa",
+    "archive_id": "c7a783b24f554eaea40f2326c26b3c91",
+    "sha256": "85bcce417818a7eb29ebcff93fc93ac510f7e08420c09f572eec701ae2967842",
+    "bytes": 6686039,
+    "manifest_digest": "3fdec01c31f699640a7cdcbf9546d9e3c13e58d713ed71e5b2d1741bf8434899",
     "cache_entries": 11,
     "paid_calls": 0,
-    "url": "/api/story/archives/exports/61be842e95834975a30acc982386aca5"
+    "url": "/api/story/archives/exports/c7a783b24f554eaea40f2326c26b3c91"
   },
   "inspected": {
-    "archive_sha256": "9f1369438aa911506f10cf517f615d2ef4cddc83888ebc749cead0e6d02fa536",
-    "manifest_digest": "f210c96ca83aa107241331d3ce9aac595ed143f85f37377bbb8d6f4d67ea50aa",
-    "source_job_id": "2043115508544dbda3dab607aa0e356c",
+    "archive_sha256": "85bcce417818a7eb29ebcff93fc93ac510f7e08420c09f572eec701ae2967842",
+    "manifest_digest": "3fdec01c31f699640a7cdcbf9546d9e3c13e58d713ed71e5b2d1741bf8434899",
+    "source_job_id": "676f58103e334f8ca180ec4edef68c57",
     "title": "Unterricht",
     "cache_entries": 11,
     "profiles_included": false,
     "factual_proof_included": true,
     "prior_external_origins": 0,
     "authentication": "external_history_not_authenticated",
+    "font": null,
     "requires_explicit_acceptance": true,
     "paid_calls": 0,
     "source_files_preserved": true,
     "ready_to_generate": false,
-    "upload_id": "2343bbd6e11647d8901bdbac16d31519"
+    "upload_id": "18bc70eb56d5479e911c7afdc288b6d4"
   },
   "external_history": [
     {
-      "archive_sha256": "9f1369438aa911506f10cf517f615d2ef4cddc83888ebc749cead0e6d02fa536",
-      "manifest_digest": "f210c96ca83aa107241331d3ce9aac595ed143f85f37377bbb8d6f4d67ea50aa",
-      "factual_digest": "07c5d9773e803d943caad407bde236a26e34ba9a04443433f00785a3732ad768",
-      "source_job_id": "2043115508544dbda3dab607aa0e356c",
-      "local_job_id": "460e8f9a950c4bf1ba1b4db5937a26ca",
-      "accepted_at": "2026-10-17T23:16:12.797280+00:00",
+      "archive_sha256": "85bcce417818a7eb29ebcff93fc93ac510f7e08420c09f572eec701ae2967842",
+      "manifest_digest": "3fdec01c31f699640a7cdcbf9546d9e3c13e58d713ed71e5b2d1741bf8434899",
+      "factual_digest": "aaa0edc9493948f1b580ca6485130cd2c11a1026e7c1bd01552d025a7e853401",
+      "source_job_id": "676f58103e334f8ca180ec4edef68c57",
+      "local_job_id": "e874bcc7d2d84b9289b09eddf6b5f044",
+      "accepted_at": "2026-10-17T23:45:03.400863+00:00",
       "authentication": "external_history_not_authenticated"
     }
   ],
-  "imported_job_id": "460e8f9a950c4bf1ba1b4db5937a26ca",
-  "rebuilt_job_id": "c1d9f2f46907410a96ae93ebed380a6d",
+  "imported_job_id": "e874bcc7d2d84b9289b09eddf6b5f044",
+  "rebuilt_job_id": "e017a0db74d14604941f8780d402b800",
   "cache_hits": {
     "audio": 1,
     "images": 1,

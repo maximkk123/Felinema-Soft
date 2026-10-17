@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="22.511566">
+<testsuite name="course-card-v7.spec.ts" timestamp="2026-10-17T23:42:50.394Z" hostname="" tests="1" failures="0" skipped="0" time="20.638" errors="0">
+<testcase name="candidate card topics references later reload and exact unapproved local MP4" classname="course-card-v7.spec.ts" time="20.638">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

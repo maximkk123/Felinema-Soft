@@ -17,19 +17,19 @@
           "reference_job_id": null,
           "phase": "response_available",
           "error": null,
-          "created": "2026-10-17T22:57:22+00:00",
-          "updated": "2026-10-17T22:57:22+00:00"
+          "created": "2026-10-17T23:43:18+00:00",
+          "updated": "2026-10-17T23:43:18+00:00"
         },
         "versions": [],
         "operations": [
           {
-            "operation_id": "82698edfdea5453ba064e53a6be9877c",
+            "operation_id": "60bcb823e8da434d99c784b65d1c1041",
             "stage": "autotube_editor",
             "provider": "openai_compatible",
             "model": "synthetic-browser-fixture",
             "status": "succeeded",
-            "created": "2026-10-17T22:57:22.707011+00:00",
-            "updated": "2026-10-17T22:57:22.708060+00:00",
+            "created": "2026-10-17T23:43:19.007746+00:00",
+            "updated": "2026-10-17T23:43:19.010436+00:00",
             "reserved_estimate_usd": 0.05,
             "confirmed_spend_usd": 0.03
           }
@@ -49,19 +49,19 @@
           "reference_job_id": null,
           "phase": "failed",
           "error": "Synthetic receipt fixture: unknown acceptance",
-          "created": "2026-10-17T22:57:22+00:00",
-          "updated": "2026-10-17T22:57:22+00:00"
+          "created": "2026-10-17T23:43:19+00:00",
+          "updated": "2026-10-17T23:43:19+00:00"
         },
         "versions": [],
         "operations": [
           {
-            "operation_id": "ce0d6a2501224daab3c09186de1495a2",
+            "operation_id": "08cf5ee2d1b64d30b89f4b5319f27731",
             "stage": "autotube_editor",
             "provider": "openai_compatible",
             "model": "synthetic-browser-fixture",
             "status": "outcome_unknown",
-            "created": "2026-10-17T22:57:22.741186+00:00",
-            "updated": "2026-10-17T22:57:22.813763+00:00",
+            "created": "2026-10-17T23:43:19.024692+00:00",
+            "updated": "2026-10-17T23:43:19.027544+00:00",
             "reserved_estimate_usd": 0.05,
             "confirmed_spend_usd": null
           }
@@ -78,7 +78,7 @@
     "provider_operation_count": 2,
     "provider_receipt_absent": false,
     "unknown_operation_ids": [
-      "ce0d6a2501224daab3c09186de1495a2"
+      "08cf5ee2d1b64d30b89f4b5319f27731"
     ],
     "workflow_reservation_usd": 0.1,
     "accounting": "Workflow reservations and provider amounts are separate records of the same work; never add them. Missing receipts do not establish zero cost."
@@ -100,19 +100,19 @@
           "reference_job_id": null,
           "phase": "response_available",
           "error": null,
-          "created": "2026-10-17T22:57:22+00:00",
-          "updated": "2026-10-17T22:57:22+00:00"
+          "created": "2026-10-17T23:43:18+00:00",
+          "updated": "2026-10-17T23:43:18+00:00"
         },
         "versions": [],
         "operations": [
           {
-            "operation_id": "82698edfdea5453ba064e53a6be9877c",
+            "operation_id": "60bcb823e8da434d99c784b65d1c1041",
             "stage": "autotube_editor",
             "provider": "openai_compatible",
             "model": "synthetic-browser-fixture",
             "status": "succeeded",
-            "created": "2026-10-17T22:57:22.707011+00:00",
-            "updated": "2026-10-17T22:57:22.708060+00:00",
+            "created": "2026-10-17T23:43:19.007746+00:00",
+            "updated": "2026-10-17T23:43:19.010436+00:00",
             "reserved_estimate_usd": 0.05,
             "confirmed_spend_usd": 0.03
           }
@@ -132,19 +132,19 @@
           "reference_job_id": null,
           "phase": "failed",
           "error": "Synthetic receipt fixture: unknown acceptance",
-          "created": "2026-10-17T22:57:22+00:00",
-          "updated": "2026-10-17T22:57:22+00:00"
+          "created": "2026-10-17T23:43:19+00:00",
+          "updated": "2026-10-17T23:43:19+00:00"
         },
         "versions": [],
         "operations": [
           {
-            "operation_id": "ce0d6a2501224daab3c09186de1495a2",
+            "operation_id": "08cf5ee2d1b64d30b89f4b5319f27731",
             "stage": "autotube_editor",
             "provider": "openai_compatible",
             "model": "synthetic-browser-fixture",
             "status": "outcome_unknown",
-            "created": "2026-10-17T22:57:22.741186+00:00",
-            "updated": "2026-10-17T22:57:22.813763+00:00",
+            "created": "2026-10-17T23:43:19.024692+00:00",
+            "updated": "2026-10-17T23:43:19.027544+00:00",
             "reserved_estimate_usd": 0.05,
             "confirmed_spend_usd": null
           }
@@ -157,13 +157,13 @@
     ],
     "local_rule_versions": [
       {
-        "id": "2bea5537e34e44139def9ef846e9fd0d",
+        "id": "b4e2bb9329ea4d1ea491591640c87ea3",
         "version": 1,
         "state": "rejected",
         "method": "local"
       },
       {
-        "id": "7f313039fa6f4cdcb3c32f320579c799",
+        "id": "356f61bf44b3407da3a0ff545cbae8a6",
         "version": 2,
         "state": "candidate",
         "method": "local"
@@ -174,7 +174,7 @@
     "provider_operation_count": 2,
     "provider_receipt_absent": false,
     "unknown_operation_ids": [
-      "ce0d6a2501224daab3c09186de1495a2"
+      "08cf5ee2d1b64d30b89f4b5319f27731"
     ],
     "workflow_reservation_usd": 0.1,
     "accounting": "Workflow reservations and provider amounts are separate records of the same work; never add them. Missing receipts do not establish zero cost."

@@ -1,8 +1,8 @@
 {
   "saved": {
-    "id": "3e1bd80be384419982f1a0f2ab0e8141",
+    "id": "eedca99300b14bec8ed67ce3918335f4",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T22:57:07.431035+00:00",
+    "created": "2026-10-17T23:42:52.300339+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -790,6 +790,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -818,6 +823,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -935,7 +944,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "04ab05fc-9b9f-46ab-ab32-45807fb630e6"
+            "fal": "17def63e-03e5-4a41-bb90-01fe162690b5"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -948,7 +957,7 @@
       ],
       "accounts": [
         {
-          "account_id": "04ab05fc-9b9f-46ab-ab32-45807fb630e6",
+          "account_id": "17def63e-03e5-4a41-bb90-01fe162690b5",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "api_access": null,
@@ -959,6 +968,8 @@
           "billing_timezone": "UTC",
           "graduated_rates": [],
           "carryover_credits": [],
+          "carryover_unit_credits": [],
+          "monthly_credit_rollover": null,
           "monthly_fee_usd": 0,
           "annual_upfront_usd": null,
           "annual_payment_due": false,
@@ -2015,6 +2026,11 @@
                     "paid_fallback_approved": false,
                     "data_use_accepted": false,
                     "max_output_tokens": 8192,
+                    "input_token_limit": null,
+                    "thinking_budget": null,
+                    "count_tokens_reservation_usd": null,
+                    "count_tokens_price_confirmed_at": "",
+                    "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                     "requests_per_minute": 5,
                     "max_parallel": 1,
                     "timeout_seconds": 120
@@ -2043,6 +2059,10 @@
                   "world_extraction": {
                     "mode": "off",
                     "max_source_characters": 30000,
+                    "chunk_source_characters": 6000,
+                    "max_chunks": 20,
+                    "overlap_blocks": 1,
+                    "analysis_revision": 0,
                     "max_output_tokens": 8192,
                     "max_cost_usd": 0.5
                   },
@@ -2359,7 +2379,7 @@
           "per_video_limits_satisfied": true,
           "local_resources_known": false,
           "billing_accounts": {
-            "fal": "04ab05fc-9b9f-46ab-ab32-45807fb630e6"
+            "fal": "17def63e-03e5-4a41-bb90-01fe162690b5"
           },
           "actual": {
             "currency": "USD",
@@ -2470,7 +2490,7 @@
       ],
       "accounts": [
         {
-          "account_id": "04ab05fc-9b9f-46ab-ab32-45807fb630e6",
+          "account_id": "17def63e-03e5-4a41-bb90-01fe162690b5",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "known": true,
@@ -2504,7 +2524,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T22:57:07.413809+00:00",
+        "as_of": "2026-10-17T23:42:52.293430+00:00",
         "channels": [
           {
             "channel_id": "main",
@@ -2685,9 +2705,9 @@
     }
   },
   "revised": {
-    "id": "20cff96d479346a1bce8bde53b47c5bd",
+    "id": "0e930f5450c343aba2e08df62d607cb0",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T22:57:18.623530+00:00",
+    "created": "2026-10-17T23:42:55.130630+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -3475,6 +3495,11 @@
                   "paid_fallback_approved": false,
                   "data_use_accepted": false,
                   "max_output_tokens": 8192,
+                  "input_token_limit": null,
+                  "thinking_budget": null,
+                  "count_tokens_reservation_usd": null,
+                  "count_tokens_price_confirmed_at": "",
+                  "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                   "requests_per_minute": 5,
                   "max_parallel": 1,
                   "timeout_seconds": 120
@@ -3503,6 +3528,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -3620,7 +3649,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "04ab05fc-9b9f-46ab-ab32-45807fb630e6"
+            "fal": "17def63e-03e5-4a41-bb90-01fe162690b5"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -3633,7 +3662,7 @@
       ],
       "accounts": [
         {
-          "account_id": "04ab05fc-9b9f-46ab-ab32-45807fb630e6",
+          "account_id": "17def63e-03e5-4a41-bb90-01fe162690b5",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "api_access": false,
@@ -3644,6 +3673,8 @@
           "billing_timezone": "UTC",
           "graduated_rates": [],
           "carryover_credits": [],
+          "carryover_unit_credits": [],
+          "monthly_credit_rollover": null,
           "monthly_fee_usd": 0,
           "annual_upfront_usd": null,
           "annual_payment_due": false,
@@ -4700,6 +4731,11 @@
                     "paid_fallback_approved": false,
                     "data_use_accepted": false,
                     "max_output_tokens": 8192,
+                    "input_token_limit": null,
+                    "thinking_budget": null,
+                    "count_tokens_reservation_usd": null,
+                    "count_tokens_price_confirmed_at": "",
+                    "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
                     "requests_per_minute": 5,
                     "max_parallel": 1,
                     "timeout_seconds": 120
@@ -4728,6 +4764,10 @@
                   "world_extraction": {
                     "mode": "off",
                     "max_source_characters": 30000,
+                    "chunk_source_characters": 6000,
+                    "max_chunks": 20,
+                    "overlap_blocks": 1,
+                    "analysis_revision": 0,
                     "max_output_tokens": 8192,
                     "max_cost_usd": 0.5
                   },
@@ -5044,7 +5084,7 @@
           "per_video_limits_satisfied": true,
           "local_resources_known": false,
           "billing_accounts": {
-            "fal": "04ab05fc-9b9f-46ab-ab32-45807fb630e6"
+            "fal": "17def63e-03e5-4a41-bb90-01fe162690b5"
           },
           "actual": {
             "currency": "USD",
@@ -5155,7 +5195,7 @@
       ],
       "accounts": [
         {
-          "account_id": "04ab05fc-9b9f-46ab-ab32-45807fb630e6",
+          "account_id": "17def63e-03e5-4a41-bb90-01fe162690b5",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "known": true,
@@ -5189,7 +5229,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T22:57:18.621346+00:00",
+        "as_of": "2026-10-17T23:42:55.128397+00:00",
         "channels": [
           {
             "channel_id": "main",
@@ -5416,7 +5456,7 @@
         "economy_policy": "pause",
         "approved_fallbacks": [],
         "limit_scope": "api",
-        "selected_scenario_id": "20cff96d479346a1bce8bde53b47c5bd"
+        "selected_scenario_id": "0e930f5450c343aba2e08df62d607cb0"
       },
       "publishing": {
         "enabled": false,
@@ -6237,6 +6277,11 @@
             "paid_fallback_approved": false,
             "data_use_accepted": false,
             "max_output_tokens": 8192,
+            "input_token_limit": null,
+            "thinking_budget": null,
+            "count_tokens_reservation_usd": null,
+            "count_tokens_price_confirmed_at": "",
+            "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
             "requests_per_minute": 5,
             "max_parallel": 1,
             "timeout_seconds": 120
@@ -6265,6 +6310,10 @@
           "world_extraction": {
             "mode": "off",
             "max_source_characters": 30000,
+            "chunk_source_characters": 6000,
+            "max_chunks": 20,
+            "overlap_blocks": 1,
+            "analysis_revision": 0,
             "max_output_tokens": 8192,
             "max_cost_usd": 0.5
           },
@@ -6370,7 +6419,7 @@
         }
       ],
       "schedule_execution": {
-        "scenario_id": "20cff96d479346a1bce8bde53b47c5bd",
+        "scenario_id": "0e930f5450c343aba2e08df62d607cb0",
         "scenario_month": "2026-10",
         "start_date": null,
         "stop_date": null,
@@ -6379,7 +6428,7 @@
       },
       "monthly_limit_usd": null
     },
-    "scenario_id": "20cff96d479346a1bce8bde53b47c5bd",
+    "scenario_id": "0e930f5450c343aba2e08df62d607cb0",
     "scheduler_started": false,
     "publication_started": false,
     "baseline_preserved": true,

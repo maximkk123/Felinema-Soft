@@ -1,18 +1,18 @@
 {
   "scope": "Real licensed TTF bytes, eSpeak, FFmpeg and native completed Story; no paid provider or artistic-quality claim",
   "exported": {
-    "archive_id": "1cc4e127c6814415a9be850fbe937726",
-    "sha256": "2185ae257e9839eb8b8a69ae0cac672b8ae05f64ca00afd608d62e0fd4caee61",
-    "bytes": 18598613,
-    "manifest_digest": "36fc4e6acec0ab10586d0582e9c0cdb05e51a78920b92250bcc792f062b256b6",
+    "archive_id": "c0881125983d4e3b9a0b1d2dfe837b4e",
+    "sha256": "734a48636d7b6554d0672a6ab90c9c2ac82cb30e2a45377b7d322ba04858878c",
+    "bytes": 18599055,
+    "manifest_digest": "f8908ac4abcbb586420a1055aa177dadc1f1c3a204c2a59df846a95bbef2e971",
     "cache_entries": 9,
     "paid_calls": 0,
-    "url": "/api/story/archives/exports/1cc4e127c6814415a9be850fbe937726"
+    "url": "/api/story/archives/exports/c0881125983d4e3b9a0b1d2dfe837b4e"
   },
   "inspected": {
-    "archive_sha256": "2185ae257e9839eb8b8a69ae0cac672b8ae05f64ca00afd608d62e0fd4caee61",
-    "manifest_digest": "36fc4e6acec0ab10586d0582e9c0cdb05e51a78920b92250bcc792f062b256b6",
-    "source_job_id": "aca15b60c72d4d6c98b9cb1c489777e7",
+    "archive_sha256": "734a48636d7b6554d0672a6ab90c9c2ac82cb30e2a45377b7d322ba04858878c",
+    "manifest_digest": "f8908ac4abcbb586420a1055aa177dadc1f1c3a204c2a59df846a95bbef2e971",
+    "source_job_id": "12b11f74c47744f0a2f27eb09b46bf09",
     "title": "Свет маяка",
     "cache_entries": 9,
     "profiles_included": false,
@@ -30,26 +30,26 @@
     "paid_calls": 0,
     "source_files_preserved": true,
     "ready_to_generate": false,
-    "upload_id": "26131c2c46f64f6cb7a38d0bd549da51"
+    "upload_id": "9eaacb5d93254b8784d92104863f9660"
   },
   "external_history": [
     {
-      "archive_sha256": "2185ae257e9839eb8b8a69ae0cac672b8ae05f64ca00afd608d62e0fd4caee61",
-      "manifest_digest": "36fc4e6acec0ab10586d0582e9c0cdb05e51a78920b92250bcc792f062b256b6",
+      "archive_sha256": "734a48636d7b6554d0672a6ab90c9c2ac82cb30e2a45377b7d322ba04858878c",
+      "manifest_digest": "f8908ac4abcbb586420a1055aa177dadc1f1c3a204c2a59df846a95bbef2e971",
       "font_digest": "7bbdb734137c8a5e881f691fe0db52b3e09ca30b8c38fc7e4516ca2168abb410",
-      "source_job_id": "aca15b60c72d4d6c98b9cb1c489777e7",
-      "local_job_id": "5fa18250b4d743f3bc736b3413f76a91",
-      "accepted_at": "2026-10-17T23:30:33.355315+00:00",
+      "source_job_id": "12b11f74c47744f0a2f27eb09b46bf09",
+      "local_job_id": "2191e0db6aa44a2ca9f91f7c75a66fe6",
+      "accepted_at": "2026-10-17T23:49:36.220384+00:00",
       "authentication": "external_history_not_authenticated"
     }
   ],
   "font_mapping": {
     "digest": "7bbdb734137c8a5e881f691fe0db52b3e09ca30b8c38fc7e4516ca2168abb410",
     "original_asset_id": "original",
-    "local_asset_id": "ade5db79204844a283d853e448767b47",
+    "local_asset_id": "73339529980a4732873d902597292b55",
     "source_sha256": "3a85e383ce6ce1fbc109bcd53c24e464b432c3f33fb32988c604200a84f6ee7a"
   },
-  "rebuilt_job_id": "9fcc0bd09f8c42cfaa77737859eebae8",
+  "rebuilt_job_id": "b475bda5aaee4a7288d0cb9e91135f0e",
   "cache_hits": {
     "audio": 2,
     "images": 2,

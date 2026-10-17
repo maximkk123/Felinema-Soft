@@ -1,10 +1,10 @@
 {
   "first": {
-    "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+    "asset_id": "8e0e5f12365e49e1afc70245f62ec773",
     "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
     "revision": 1,
     "current": {
-      "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+      "asset_id": "8e0e5f12365e49e1afc70245f62ec773",
       "revision": 1,
       "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
       "declaration": {
@@ -22,7 +22,7 @@
         "valid_through": null,
         "youtube_publication": true
       },
-      "created": "2026-10-17T23:35:04.865340+00:00"
+      "created": "2026-10-17T23:43:45.917383+00:00"
     },
     "assessment": {
       "status": "declared_permitted",
@@ -34,7 +34,7 @@
     },
     "history": [
       {
-        "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+        "asset_id": "8e0e5f12365e49e1afc70245f62ec773",
         "revision": 1,
         "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
         "declaration": {
@@ -52,18 +52,18 @@
           "valid_through": null,
           "youtube_publication": true
         },
-        "created": "2026-10-17T23:35:04.865340+00:00"
+        "created": "2026-10-17T23:43:45.917383+00:00"
       }
     ],
     "history_total": 1,
     "next_offset": null
   },
   "revoked": {
-    "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+    "asset_id": "8e0e5f12365e49e1afc70245f62ec773",
     "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
     "revision": 2,
     "current": {
-      "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+      "asset_id": "8e0e5f12365e49e1afc70245f62ec773",
       "revision": 2,
       "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
       "declaration": {
@@ -81,7 +81,7 @@
         "valid_through": null,
         "youtube_publication": true
       },
-      "created": "2026-10-17T23:35:05.366561+00:00"
+      "created": "2026-10-17T23:43:47.089249+00:00"
     },
     "assessment": {
       "status": "unresolved",
@@ -95,7 +95,7 @@
     },
     "history": [
       {
-        "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+        "asset_id": "8e0e5f12365e49e1afc70245f62ec773",
         "revision": 2,
         "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
         "declaration": {
@@ -113,10 +113,10 @@
           "valid_through": null,
           "youtube_publication": true
         },
-        "created": "2026-10-17T23:35:05.366561+00:00"
+        "created": "2026-10-17T23:43:47.089249+00:00"
       },
       {
-        "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+        "asset_id": "8e0e5f12365e49e1afc70245f62ec773",
         "revision": 1,
         "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
         "declaration": {
@@ -134,7 +134,7 @@
           "valid_through": null,
           "youtube_publication": true
         },
-        "created": "2026-10-17T23:35:04.865340+00:00"
+        "created": "2026-10-17T23:43:45.917383+00:00"
       }
     ],
     "history_total": 2,

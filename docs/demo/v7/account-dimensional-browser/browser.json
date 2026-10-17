@@ -69,6 +69,7 @@
           }
         ],
         "unit_quota_flow": [],
+        "unit_credit_flow": [],
         "monthly_credit_flow": {
           "opening_usd": "0.0",
           "used_usd": null,
@@ -161,22 +162,49 @@
         ],
         "unit_quota_flow": [
           {
+            "id": "@monthly:0",
             "model_id": "gemini-synthetic-dimensional",
             "unit": "input_token",
+            "source": "Synthetic test, not provider settlement",
+            "basis": "monthly_plan",
             "opening_units": "50",
+            "rollover_declared": false,
             "used_units": "50.00",
+            "expired_units": "0.00",
+            "remaining_units": "0",
+            "cap_forfeited_units": "0",
             "unused_units": "0.00",
-            "expires_on": "2026-10-31"
+            "available_on": "2026-10-01",
+            "expires_on": "2026-10-31",
+            "rollover_eligible": false,
+            "entitlement_effective_from": null,
+            "entitlement_effective_through": null,
+            "entitlement_ongoing": false,
+            "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
           },
           {
+            "id": "@monthly:1",
             "model_id": "gemini-synthetic-dimensional",
             "unit": "output_token",
+            "source": "Synthetic test, not provider settlement",
+            "basis": "monthly_plan",
             "opening_units": "20",
+            "rollover_declared": false,
             "used_units": "20",
+            "expired_units": "0",
+            "remaining_units": "0",
+            "cap_forfeited_units": "0",
             "unused_units": "0",
-            "expires_on": "2026-10-31"
+            "available_on": "2026-10-01",
+            "expires_on": "2026-10-31",
+            "rollover_eligible": false,
+            "entitlement_effective_from": null,
+            "entitlement_effective_through": null,
+            "entitlement_ongoing": false,
+            "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
           }
         ],
+        "unit_credit_flow": [],
         "monthly_credit_flow": {
           "opening_usd": "0.0",
           "used_usd": "0",
@@ -223,7 +251,7 @@
             "catalog_usd": "1.00",
             "uncredited_plan_usd": "1.0000",
             "reservation_floor_usd": "1.0000",
-            "covered_units": "20",
+            "covered_units": "20.00",
             "priced_usd": "0.6000",
             "metered_usd": "0.6000",
             "cash_before_topup_usd": "0.6000"
@@ -242,12 +270,14 @@
     {
       "model_id": "gemini-synthetic-dimensional",
       "unit": "input_token",
-      "units": "50"
+      "units": "50",
+      "rollover": null
     },
     {
       "model_id": "gemini-synthetic-dimensional",
       "unit": "output_token",
-      "units": "20"
+      "units": "20",
+      "rollover": null
     }
   ],
   "paid_requests": 0,

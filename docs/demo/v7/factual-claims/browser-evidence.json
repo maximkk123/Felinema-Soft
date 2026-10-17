@@ -1,13 +1,13 @@
 {
   "source": {
-    "id": "S-9ac59d97-2c4d-4036-aaa5-e8758942697b",
+    "id": "S-d9bd9cb9-af61-4af9-963a-6495a11043fd",
     "title": "Учебная заметка",
     "url": "https://example.org/classroom",
     "asset_id": null,
     "asset_sha256": null,
     "excerpt": "Заметка от 2026-09-01. На учебном рисунке три стороны.",
     "excerpt_sha256": "2b4daaa2589d57bcbcb0b625c8c347e554960fea36599009388c45b0f873a44a",
-    "observed_at": "2026-10-17T23:01:51.795000+00:00",
+    "observed_at": "2026-10-17T23:46:10.121000+00:00",
     "data_as_of": "2026-09-01",
     "date_basis": "от 2026-09-01",
     "method": "user_supplied"
