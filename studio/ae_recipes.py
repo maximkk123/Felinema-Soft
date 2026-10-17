@@ -4,6 +4,26 @@ from __future__ import annotations
 import math
 
 
+def vignette_mask(strength, width, height, duration):
+    """Explicit feathered ellipse recipe, distinct from Native's cosine filter."""
+    if (not all(math.isfinite(value) for value in (strength,width,height,duration))
+            or not 0<=strength<=1 or min(width,height,duration)<=0):
+        raise ValueError('Invalid AE vignette dimensions, strength or duration')
+    if not strength:return None
+    cx,cy=width/2,height/2;rx,ry=width*.43,height*.43
+    k=4*(math.sqrt(2)-1)/3
+    return {'recipe':'feathered_ellipse_vignette_v1','strength':strength,
+            'start':0,'end':duration,'opacity':80*strength,'blend':'NORMAL',
+            'vertices':[[cx,cy-ry],[cx+rx,cy],[cx,cy+ry],[cx-rx,cy]],
+            'in_tangents':[[-k*rx,0],[0,-k*ry],[k*rx,0],[0,k*ry]],
+            'out_tangents':[[k*rx,0],[0,k*ry],[-k*rx,0],[0,-k*ry]],
+            'closed':True,'inverted':True,'feather':[min(width,height)*.16]*2,
+            'mask_opacity':100,'mask_offset':0,
+            'order':'above_source_and_flash_below_captions',
+            'units':{'geometry':'output pixels','opacity':'percent','time':'composition seconds'},
+            'difference_from_native':'inverted feathered ellipse; not cosine-luminance vignette'}
+
+
 def _samples(start, end, fps, boundaries=()):
     """Include every output frame and exact phase boundaries, in composition time."""
     if not all(math.isfinite(x) for x in (start,end,fps)) or end<=start or fps<=0:

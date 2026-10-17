@@ -165,7 +165,7 @@ def test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime(media,optio
 
 def test_unmapped_operations_and_orphan_accent_are_still_blocked(media):
     root,_,ctx=media;config,_,timeline,spec=prepared(media)
-    for change in ({'lut_id':'lut'},{'rgb_split':.3},{'grain':.2},{'vignette':.3},{'contrast':1.2}):
+    for change in ({'lut_id':'lut'},{'rgb_split':.3},{'grain':.2},{'contrast':1.2}):
         changed=config.model_copy(deep=True);changed.effects=changed.effects.model_copy(update=change)
         with pytest.raises(ValueError,match='не поддерживает'):validate_source_config(changed)
     timeline.drop_plan=[]

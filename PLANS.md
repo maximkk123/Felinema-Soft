@@ -1407,3 +1407,12 @@ LUT/color/RGB/grain/произвольных masks остаются. Следу�
 JSX fixture, regression/evidence. Actual Adobe отсутствует, готовность E19/E20
 не повышается по локальному fixture.
 
+Реализовано и проверено: `studio/ae_recipes.py::vignette_mask`, сохранённый
+source-spec и исполняемый JSX с проверкой документированных mask controls.
+64 source/recipe + 6 template tests прошли; `docs/demo/v7/ae-vignette` хранит
+реальные procedural input media, SHA, JSX, trace, JUnit и источники IDs.
+Тесты проверяют конечную эллиптическую геометрию до 4K, силу/нулевой режим,
+полный интервал, порядок, отсутствие двойного слоя на переходах и отказ
+missing controls. Actual Adobe не исполнялся. Следующий шаг: следующие
+проверяемые mappings color/RGB/grain/LUT; неподтверждённые остаются blocked.
+

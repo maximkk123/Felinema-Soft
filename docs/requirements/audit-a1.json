@@ -6307,7 +6307,9 @@
         "studio/ae_recipes.py",
         "studio/after_effects.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "tests/test_ae_vignette_v7.py",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6326,11 +6328,22 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
         }
       },
       "missing_work_or_blockers": [
         "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
       ],
       "numbered_id": "A1-23.1"
     },
@@ -6775,7 +6788,12 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_vignette_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6786,10 +6804,21 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
       ]
     },
     {
@@ -6888,7 +6917,9 @@
         "studio/ae_recipes.py",
         "studio/after_effects.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "tests/test_ae_vignette_v7.py",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6907,11 +6938,22 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
       ],
       "numbered_id": "A1-24.3"
     },
@@ -7173,7 +7215,9 @@
         "docs/AFTER_EFFECTS_RU.md",
         "studio/ae_recipes.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "tests/test_ae_vignette_v7.py",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7195,11 +7239,22 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
         }
       },
       "missing_work_or_blockers": [
         "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
       ],
       "numbered_id": "A1-25.4"
     },
@@ -7221,7 +7276,9 @@
         "docs/AFTER_EFFECTS_RU.md",
         "studio/ae_recipes.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "tests/test_ae_vignette_v7.py",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7243,11 +7300,22 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
         }
       },
       "missing_work_or_blockers": [
         "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
       ],
       "numbered_id": "A1-25.5"
     },
@@ -7269,7 +7337,9 @@
         "docs/AFTER_EFFECTS_RU.md",
         "studio/ae_recipes.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "tests/test_ae_vignette_v7.py",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7291,11 +7361,22 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
         }
       },
       "missing_work_or_blockers": [
         "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
       ],
       "numbered_id": "A1-25.6"
     },
@@ -7317,7 +7398,9 @@
         "docs/AFTER_EFFECTS_RU.md",
         "studio/ae_recipes.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "tests/test_ae_vignette_v7.py",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7339,11 +7422,22 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
         }
       },
       "missing_work_or_blockers": [
         "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
       ],
       "numbered_id": "A1-25.7"
     },
@@ -8711,7 +8805,9 @@
         "docs/AFTER_EFFECTS_RU.md",
         "studio/ae_recipes.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "tests/test_ae_vignette_v7.py",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -8733,11 +8829,22 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
         }
       },
       "missing_work_or_blockers": [
         "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Documented vignette mask contract checked locally; no real Adobe execution or rendered pixel/quality acceptance. Other unsupported recipes remain blocked."
       ],
       "acceptance_id": "A1-E19"
     },
@@ -8759,7 +8866,9 @@
         "docs/AFTER_EFFECTS_RU.md",
         "studio/ae_recipes.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "tests/test_ae_vignette_v7.py",
+        "docs/AE_VIGNETTE_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -8781,11 +8890,22 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "ae_vignette_review": {
+          "date": "2026-10-17",
+          "scope": "Documented mask IDs; one full-timeline inverted feathered ellipse solid, above source/flash below captions; independent geometry/order/bounds read-only review",
+          "result": "64 source/recipe and 6 template tests passed; strict synthetic API execution with actual procedural inputs, no Adobe render/AEP; different from Native cosine vignette",
+          "evidence": "docs/demo/v7/ae-vignette/README.md",
+          "junit": [
+            "docs/demo/v7/ae-vignette/round3.xml",
+            "docs/demo/v7/ae-vignette/template-regression.xml"
+          ]
         }
       },
       "missing_work_or_blockers": [
         "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Documented vignette mask contract checked locally; no real Adobe execution or rendered pixel/quality acceptance. Other unsupported recipes remain blocked."
       ],
       "acceptance_id": "A1-E20"
     },

@@ -26,7 +26,7 @@ function layer(comp, kind, source, name) {
   const props = Object.fromEntries(['ADBE Anchor Point','ADBE Position','ADBE Scale','ADBE Opacity'].map(name => [name,property(name)]));
   const text = property('ADBE Text Document',true), remap = property('ADBE Time Remapping');
   remap.keys=[{time:0,value:0},{time:1,value:1}];
-  const value={kind,name:name||source.name,source,props,text,remap,effects:[],canSetTimeRemapEnabled:true,
+  const value={kind,name:name||source.name,source,props,text,remap,effects:[],masks:[],canSetTimeRemapEnabled:true,
     sourceRectAtTime(at,extents) {
       if(kind!=='text' || !Number.isFinite(at) || extents!==false) throw Error('Invalid source rect request');
       const lines=this.content.split('\n'), size=text.value.fontSize;
@@ -39,6 +39,14 @@ function layer(comp, kind, source, name) {
       if (group==='ADBE Transform Group') return {property(name) {if (!(name in props)) throw Error('Unknown transform '+name);return props[name];}};
       if (group==='ADBE Time Remapping') return remap;
       if (group==='ADBE Text Properties') return {property(name) {if(name!=='ADBE Text Document') throw Error('Unknown text property');return text;}};
+      if (group==='ADBE Mask Parade') return {
+        canAddProperty(name) {return name==='ADBE Mask Atom'&&!options.noMask;},
+        addProperty(name) {
+          if(name!=='ADBE Mask Atom'||options.noMask) throw Error('Unsupported mask');
+          const controls=Object.fromEntries(['ADBE Mask Shape','ADBE Mask Feather','ADBE Mask Opacity','ADBE Mask Offset'].map(key=>[key,property(key,key==='ADBE Mask Shape')]));
+          const mask={name,controls,property(key) {return options.missingMaskProperty===key?null:controls[key]||null;}};
+          value.masks.push(mask);return mask;
+        }};
       if (group==='ADBE Effect Parade') return {addProperty(name) {
         if (!(name in effectParameters)) throw Error('Unknown effect '+name);
         const effect={name,values:{},property(key) {
@@ -73,5 +81,6 @@ const app={project,version:'24.0 CONTRACT FIXTURE',
   beginSuppressDialogs() {trace.dialogs.push('begin');},endSuppressDialogs() {trace.dialogs.push('end');},
   quit() {trace.quit=true;},newProject() {return project;}};
 vm.runInNewContext(fs.readFileSync(process.argv[2],'utf8'),{app,File,ImportOptions:function(file){this.file=file;},
-  KeyframeInterpolationType:{LINEAR:'linear'},ParagraphJustification:{CENTER_JUSTIFY:'center'},BlendingMode:{ADD:'add'}}, {timeout:5000});
+  KeyframeInterpolationType:{LINEAR:'linear'},ParagraphJustification:{CENTER_JUSTIFY:'center'},BlendingMode:{ADD:'add',NORMAL:'normal'},
+  MaskMode:{ADD:'add'},Shape:function(){}}, {timeout:5000});
 fs.writeFileSync(process.argv[3],JSON.stringify(trace,(key,value)=>key==='source'&&value&&value.records?{comp:value.name}:value,2));

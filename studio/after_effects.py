@@ -197,6 +197,7 @@ def source_capabilities():
                            'fit/fill without stretch','cut/fade transitions','zoom keyframes','damped shake',
                            'Adobe transform motion blur','Gaussian blur','Glow','static subtitles',
                            'per-span DROP accents','ADD-white flash keys',
+                           'feathered ellipse vignette',
                            'clean phrase caption fade/pop/rise; optional fade exit',
                            'final mixed audio import'],
             'effects':[{'match_name':'ADBE Gaussian Blur 2','parameters':['ADBE Gaussian Blur 2-0001'],
@@ -204,11 +205,16 @@ def source_capabilities():
                        {'match_name':'ADBE Glo2','parameters':['ADBE Glo2-0003','ADBE Glo2-0004'],
                         'units':['pixels','intensity'],'status':'contract_only; runtime checks matchName'}],
             'unsupported':['third-party plugin recipes','object segmentation/tracking','3D/particles',
-                           'LUT/color grading','RGB split','vignette/grain','other kinetic subtitle presets/word effects',
+                           'LUT/color grading','RGB split','grain','other kinetic subtitle presets/word effects',
                            'advertisements/overlays/brand layouts'],
             'recipe_limits':['DROP uses the existing measured-onset/BPM-grid markers; musical meaning is not inferred by this mapping.',
+                             'Vignette is one feathered ellipse above source/flash layers and below captions; it differs from Native cosine-luminance vignette.',
                              'ADD-white flash differs from Native luma brightness; caption layout and compositing need live Adobe visual review.'],
-            'recipes':[{'id':'drop_span_effects_v1','target':'original source span','parameters':{'marker_time':'composition seconds','effect_tag':'accent | accent-flash','dynamic_accents':'boolean'},
+            'recipes':[{'id':'feathered_ellipse_vignette_v1','target':'black solid above sources/flash, below captions; full composition duration',
+                        'parameters':{'strength':'0..1 maps to 0..80 percent opacity','ellipse':'0.43 output width/height radii','feather':'0.16 short side, pixels'},
+                        'match_names':['ADBE Mask Parade','ADBE Mask Atom','ADBE Mask Shape','ADBE Mask Feather','ADBE Mask Opacity','ADBE Mask Offset','ADBE Opacity'],
+                        'dependency':'built-in Shape, MaskMode.ADD, inverted mask; no plugin','status':'contract_only; live Adobe unverified'},
+                       {'id':'drop_span_effects_v1','target':'original source span','parameters':{'marker_time':'composition seconds','effect_tag':'accent | accent-flash','dynamic_accents':'boolean'},
                         'dependency':'existing measured timeline; no new analysis or plugin','status':'contract_only'},
                        {'id':'additive_white_decay_v1','target':'separate white solid; ADD blend','parameters':{'opacity_keys':'percent','times':'composition seconds','peak':'fixed 70 percent','decay':'fixed 30 per second'},
                         'dependency':'built-in layer Transform/Opacity and ADD blending','status':'contract_only; differs from Native luma brightness'},
@@ -223,7 +229,7 @@ def validate_source_config(config):
     config=config if isinstance(config,ProjectConfig) else ProjectConfig.model_validate(config)
     missing=[];effects=config.effects
     if config.transition not in ('cut','fade'):missing.append('переход '+config.transition)
-    for name in ('lut_id','rgb_split','vignette','grain'):
+    for name in ('lut_id','rgb_split','grain'):
         if getattr(effects,name):missing.append(name)
     if effects.contrast!=1 or effects.saturation!=1 or effects.brightness:missing.append('цветокоррекция')
     if config.edits.face_tracking:missing.append('face tracking')
@@ -246,7 +252,7 @@ def build_source_spec(timeline,ctx,*,audio_path,prepared_path,status_path):
     """Convert a validated common timeline into data for a trusted JSX recipe."""
     from .models import TimelineSpec
     from .timeline import dimensions,output_to_source
-    from .ae_recipes import span_effects,flash_keys,caption_keys
+    from .ae_recipes import span_effects,flash_keys,caption_keys,vignette_mask
     timeline=TimelineSpec.model_validate(timeline)
     config=validate_source_config(timeline.config)
     if not timeline.spans or timeline.final_duration<=0:raise ValueError('Пустой исходный timeline для After Effects')
@@ -301,6 +307,7 @@ def build_source_spec(timeline,ctx,*,audio_path,prepared_path,status_path):
     return {'schema':2,'mode':'source_layers','name':config.name,'width':width,'height':height,
             'fps':timeline.fps,'duration':timeline.final_duration,'sources':list(sources.values()),
             'layers':layers,'effects':config.effects.model_dump(),'drop_plan':timeline.drop_plan,'fit':config.fit,'captions':captions,
+            'vignette':vignette_mask(config.effects.vignette,width,height,timeline.final_duration),
             'subtitle_style':config.subtitles.model_dump(exclude={'cues'}),'required_effects':required,
             'minimum_version':'24.0','audio':str(Path(audio_path).resolve()),
             'prepared':str(Path(prepared_path).resolve()),'status':str(Path(status_path).resolve()),
@@ -412,6 +419,25 @@ def build_source_jsx(spec):
                 flash.startTime=item.start;flash.inPoint=item.start;flash.outPoint=item.end;
                 flash.blendingMode=BlendingMode.ADD;
                 numericKeys(flash.property("ADBE Transform Group").property("ADBE Opacity"),item.flash_keys.times,item.flash_keys.values);
+            }
+        }
+        if(spec.vignette) {
+            var v=spec.vignette;
+            var shade=comp.layers.addSolid([0,0,0],"Felinema vignette",spec.width,spec.height,1,spec.duration);
+            shade.startTime=v.start;shade.inPoint=v.start;shade.outPoint=v.end;shade.blendingMode=BlendingMode.NORMAL;
+            shade.property("ADBE Transform Group").property("ADBE Opacity").setValue(v.opacity);
+            var masks=shade.property("ADBE Mask Parade");
+            if(!masks || !masks.canAddProperty("ADBE Mask Atom")) { throw new Error("Cannot create vignette mask: ADBE Mask Atom"); }
+            var mask=masks.addProperty("ADBE Mask Atom");
+            if(!mask) { throw new Error("Cannot create vignette mask: ADBE Mask Atom"); }
+            mask.maskMode=MaskMode.ADD;mask.inverted=v.inverted;mask.rotoBezier=false;
+            var shape=new Shape();shape.vertices=v.vertices;shape.inTangents=v.in_tangents;shape.outTangents=v.out_tangents;shape.closed=v.closed;
+            var maskValues={"ADBE Mask Shape":shape,"ADBE Mask Feather":v.feather,"ADBE Mask Opacity":v.mask_opacity,"ADBE Mask Offset":v.mask_offset};
+            for(var maskName in maskValues) {
+                if(!maskValues.hasOwnProperty(maskName)) { continue; }
+                var maskControl=mask.property(maskName);
+                if(!maskControl) { throw new Error("Missing vignette mask property matchName: "+maskName); }
+                maskControl.setValue(maskValues[maskName]);
             }
         }
         if(spec.captions.length) {
