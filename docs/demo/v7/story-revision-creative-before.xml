@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="1.364" timestamp="2026-10-17T21:09:33.490172+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_revision_creative_snapshot" name="test_api_created_paused_job_refreezes_edit_and_worker_completes_same_id" time="0.538"><failure message="ValueError: Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33/test_api_created_paused_job_re0')
+
+    @pytest.mark.integration
+    def test_api_created_paused_job_refreezes_edit_and_worker_completes_same_id(tmp_path):
+        app = create_app(tmp_path)
+        with TestClient(app, headers={'X-Felinema': '1'}) as client:
+            original = queued(client)
+            edited = deepcopy(original['config'])
+            edited['story_blocks'][1]['text'] = 'Море шумит у далёкого маяка.'
+            edited['script_text'] = '\n\n'.join(row['text'] for row in edited['story_blocks'])
+            saved = client.put(f"/api/story/jobs/{original['id']}/draft", json={'config': edited, 'expected_revision': 0})
+            assert saved.status_code == 200, saved.text
+            updated = saved.json()
+            story = StoryConfig.model_validate(updated['config'])
+&gt;           assert_effective_snapshot(story)
+
+tests/test_story_revision_creative_snapshot.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = StoryConfig(mode='story', title='Кот и свет маяка', input_mode='script', script_source='user', generation_policy='allo...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+
+    def assert_effective_snapshot(config):
+        validate_creative_selection(config)
+        snapshot = config.creative_selection.snapshot
+        if snapshot is None: return
+        values = {path: get_value(config.model_dump(mode='json'), path) for path in FIELDS}
+        if snapshot.policy_sha256 != digest(policy_values(config)) or snapshot.effective_sha256 != digest(values) or snapshot.values != values or snapshot.snapshot_sha256 != digest(snapshot.model_dump(mode='json', exclude={'snapshot_sha256'})):
+&gt;           raise ValueError('Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.')
+E           ValueError: Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.
+
+studio/creative_policies.py:321: ValueError</failure></testcase><testcase classname="tests.test_story_revision_creative_snapshot" name="test_edit_cannot_violate_preserved_pin_or_create_invalid_history" time="0.172"><failure message="AssertionError: {&quot;detail&quot;:[{&quot;loc&quot;:[],&quot;msg&quot;:&quot;Value error, Текущее значение нарушает закрепление/диапазон: visual_style&quot;,&quot;type&quot;:&quot;value_error&quot;}]}&#10;assert 422 == 400&#10; +  where 422 = &lt;Response [422 Unprocessable Entity]&gt;.status_code">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33/test_edit_cannot_violate_prese0')
+
+    def test_edit_cannot_violate_preserved_pin_or_create_invalid_history(tmp_path):
+        app = create_app(tmp_path)
+        with TestClient(app, headers={'X-Felinema': '1'}) as client:
+            original = queued(client)
+            edited = deepcopy(original['config']); edited['visual_style'] = 'A conflicting visual style'
+            response = client.put(f"/api/story/jobs/{original['id']}/draft", json={'config': edited, 'expected_revision': 0})
+&gt;           assert response.status_code == 400, response.text
+E           AssertionError: {"detail":[{"loc":[],"msg":"Value error, Текущее значение нарушает закрепление/диапазон: visual_style","type":"value_error"}]}
+E           assert 422 == 400
+E            +  where 422 = &lt;Response [422 Unprocessable Entity]&gt;.status_code
+
+tests/test_story_revision_creative_snapshot.py:68: AssertionError</failure></testcase><testcase classname="tests.test_story_revision_creative_snapshot" name="test_explicit_policy_edit_is_validated_and_frozen_without_changing_old_policy" time="0.185"><failure message="ValueError: Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-33/test_explicit_policy_edit_is_v0')
+
+    def test_explicit_policy_edit_is_validated_and_frozen_without_changing_old_policy(tmp_path):
+        app = create_app(tmp_path)
+        with TestClient(app, headers={'X-Felinema': '1'}) as client:
+            original = queued(client)
+            edited = deepcopy(original['config'])
+            edited['creative_selection']['policies']['visual_style'] = {'mode': 'pinned', 'value': 'User selected blue ink'}
+            edited['visual_style'] = 'User selected blue ink'
+            response = client.put(f"/api/story/jobs/{original['id']}/draft", json={'config': edited, 'expected_revision': 0})
+            assert response.status_code == 200, response.text
+            saved = StoryConfig.model_validate(response.json()['config'])
+&gt;           assert_effective_snapshot(saved)
+
+tests/test_story_revision_creative_snapshot.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = StoryConfig(mode='story', title='Кот и свет маяка', input_mode='script', script_source='user', generation_policy='allo...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+
+    def assert_effective_snapshot(config):
+        validate_creative_selection(config)
+        snapshot = config.creative_selection.snapshot
+        if snapshot is None: return
+        values = {path: get_value(config.model_dump(mode='json'), path) for path in FIELDS}
+        if snapshot.policy_sha256 != digest(policy_values(config)) or snapshot.effective_sha256 != digest(values) or snapshot.values != values or snapshot.snapshot_sha256 != digest(snapshot.model_dump(mode='json', exclude={'snapshot_sha256'})):
+&gt;           raise ValueError('Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.')
+E           ValueError: Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.
+
+studio/creative_policies.py:321: ValueError</failure></testcase></testsuite></testsuites>

@@ -282,6 +282,7 @@ def register_story_editor(app, directory, store, enqueue, preflight):
 
     def controlled_config(source, draft, *, cache_only=False):
         from autotube.models import StoryConfig
+        from .creative_policies import resolve_creative
         original = story_config(source)
         draft = bind_existing_sources(draft, scene_cards(directory, store, source["id"]))
         config = StoryConfig.model_validate({**draft,
@@ -289,7 +290,12 @@ def register_story_editor(app, directory, store, enqueue, preflight):
             **({"generation_policy":"cache_only", "paid_generation_approved":False} if cache_only else {}),
             "mode": original.get("mode", "story"),
             "channel_id": original.get("channel_id", ""),
-            "episode_id": original.get("episode_id", "")}).model_dump(mode="json")
+            "episode_id": original.get("episode_id", "")})
+        # An explicit saved edit is a new configuration, just like enqueue.
+        # Validate its pins/ranges first, then freeze the actual edited values;
+        # the incoming snapshot still describes the preceding revision. History
+        # preserves that revision, and the worker continues checking its digest.
+        config = resolve_creative(config).model_dump(mode="json")
         return {**source["config"], "faceless": {**source["config"]["faceless"], "story_config": config}} if source["mode"] == "faceless" else config
 
     @app.post("/api/story/jobs/{ident}/pause")

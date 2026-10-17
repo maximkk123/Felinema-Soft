@@ -1,0 +1,44 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="4.529578000000001">
+<testsuite name="story-revision-creative-review.spec.ts" timestamp="2026-10-17T21:10:45.536Z" hostname="" tests="1" failures="0" skipped="0" time="3.415" errors="1">
+<testcase name="same Story job pauses, saves one scene with CAS history and resumes to a real complete video" classname="story-revision-creative-review.spec.ts" time="3.415">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-story-revision-creative-review/story-revision-creative-re-c1899-es-to-a-real-complete-video/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-story-revision-creative-review/story-revision-creative-re-c1899-es-to-a-real-complete-video/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-story-revision-creative-review/story-revision-creative-re-c1899-es-to-a-real-complete-video/trace.zip]]
+]]>
+</system-out>
+<error message="spawnSync /workspace/.venv/bin/python ENOENT" type="Error">
+<![CDATA[  story-revision-creative-review.spec.ts:7:1 › same Story job pauses, saves one scene with CAS history and resumes to a real complete video 
+
+    Error: spawnSync /workspace/.venv/bin/python ENOENT
+
+      41 |   await page.getByRole("button",{name:"Продолжить это же задание",exact:true}).click();
+      42 |   const resumed=await(await resumedResponse).json();expect(resumed.id).toBe(source.id);expect(resumed.status).toBe("queued");
+    > 43 |   execFileSync(resolve(root,".venv/bin/python"),["-m","studio.worker","--data-dir",data!,"--once"],{cwd:root,env:process.env,timeout:100_000});
+         |   ^
+      44 |   const completed=await(await request.get(`/api/jobs/${source.id}`)).json();expect(completed.status,completed.error).toBe("completed");
+      45 |   const verification=await(await request.get(`/api/jobs/${source.id}/files/verification.json`)).json();
+      46 |   expect(verification.decoded).toBe(true);expect(verification.caption_words_match).toBe(true);
+        at /workspace/felinema-next-creative-policies/frontend/tests/story-revision-creative-review.spec.ts:43:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-story-revision-creative-review/story-revision-creative-re-c1899-es-to-a-real-complete-video/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-story-revision-creative-review/story-revision-creative-re-c1899-es-to-a-real-complete-video/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-story-revision-creative-review/story-revision-creative-re-c1899-es-to-a-real-complete-video/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-story-revision-creative-review/story-revision-creative-re-c1899-es-to-a-real-complete-video/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>
