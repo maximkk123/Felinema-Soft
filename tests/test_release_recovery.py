@@ -182,3 +182,26 @@ def test_tracked_retry_selects_only_the_actual_successfully_inspected_artifact()
         recovery.TAG, recovery.COMMIT, recovery.SOURCE_RUN, recovery.SOURCE_ATTEMPT)
     assert proof['report_sha256'] == recovery.REPORT_SHA
     assert selected['approved_manifest_sha256'] == proof['manifest_sha256']
+
+
+def test_windows_metadata_preserves_actual_cancelled_stage_without_inventing_cause(monkeypatch):
+    fixture_api(monkeypatch)
+    real = recovery.api
+    def with_windows(endpoint, *, binary=False):
+        value = real(endpoint, binary=binary)
+        if '/jobs?' in endpoint:
+            value['jobs'].extend([
+                {'id': 99, 'name': 'windows', 'status': 'completed', 'conclusion': 'cancelled',
+                 'started_at': '2026-10-17T12:00:00Z', 'completed_at': '2026-10-17T12:45:00Z',
+                 'steps': [{'number': 7, 'name': 'Python checks', 'conclusion': 'cancelled'},
+                           {'number': 8, 'name': 'secret unknown name', 'conclusion': 'skipped'}]},
+                {'id': 100, 'name': 'publish-windows', 'status': 'completed', 'conclusion': 'skipped',
+                 'started_at': 'private invalid timestamp', 'steps': []}])
+        return value
+    monkeypatch.setattr(recovery, 'api', with_windows)
+    result = recovery.diagnose()['windows_jobs']
+    assert result[0]['conclusion'] == 'cancelled'
+    assert result[0]['steps'][0] == {'number': 7, 'stage': 'pytest', 'conclusion': 'cancelled'}
+    assert result[0]['started_at'] == '2026-10-17T12:00:00Z'
+    assert result[1]['started_at'] is None and result[1]['conclusion'] == 'skipped'
+    assert not any(part in json.dumps(result) for part in ('secret', 'private', 'timeout'))

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 import os
 from pathlib import Path
 import re
@@ -27,6 +28,17 @@ STAGES = {
     'Run actions/download-artifact@v4': 'download_artifact',
     'Publish checked source preview without replacing assets': 'publish',
     'Attach Windows packages after packaged runtime checks': 'publish',
+    'Run actions/setup-python@v5': 'python', 'Run actions/setup-node@v4': 'node',
+    'Run astral-sh/setup-uv@v6': 'uv',
+    'Run uv sync --frozen --extra desktop --extra dev --extra vision --extra asr': 'dependencies',
+    'Verify package version and release tag': 'version', 'Build frontend': 'frontend',
+    'Download and verify FFmpeg and ffprobe': 'ffmpeg',
+    'Extract verified local voice runtime for tests and packaging': 'voice',
+    'Python checks': 'pytest', 'Package Windows executable and installer': 'package',
+    'Verify packaged API and worker startup': 'api_smoke', 'Native Windows GUI smoke': 'gui_smoke',
+    'Free Story using only packaged engines and voice': 'story_smoke',
+    'Prepare verified Windows release artifacts': 'prepare_artifacts',
+    'Save Windows check and publication receipt': 'receipt',
 }
 RECOVERY_STAGES = ('tools_checkout', 'python', 'source_checkout', 'download_artifact', 'inspect')
 RECOVERY_OUTCOMES = {'success', 'failure', 'cancelled', 'skipped', 'not_reached'}
@@ -76,7 +88,18 @@ def source_jobs():
 
 
 def job_summary(job):
-    result = {'job': job['name'], 'conclusion': job.get('conclusion') if job.get('conclusion') in OUTCOMES else 'unknown', 'steps': []}
+    def timestamp(value):
+        if isinstance(value, str) and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', value):
+            try: datetime.fromisoformat(value.replace('Z', '+00:00'))
+            except ValueError: return None
+            return value
+        return None
+    ident = job.get('id')
+    result = {'job': job['name'], 'id': ident if type(ident) is int and 0 < ident < 2**63 else None,
+        'status': job.get('status') if job.get('status') in ('queued', 'waiting', 'pending', 'in_progress', 'completed', None) else 'unknown',
+        'conclusion': job.get('conclusion') if job.get('conclusion') in OUTCOMES else 'unknown', 'steps': []}
+    for key in ('started_at', 'completed_at'):
+        result[key] = timestamp(job.get(key))
     for step in job.get('steps', [])[:100]:
         number = step.get('number')
         result['steps'].append({'number': number if type(number) is int and 0 <= number <= 1000 else None,
@@ -91,6 +114,7 @@ def diagnose():
     if sorted(job['name'] for job in selected) != ['publish-source', 'source']:
         raise ValueError('Expected source and publication jobs are not unique')
     result = {'jobs': [job_summary(job) for job in selected], 'publication_categories': [], 'publication_log_state': 'not_needed'}
+    result['windows_jobs'] = [job_summary(job) for job in rows if job.get('name') in ('windows', 'publish-windows', 'receipt-windows')]
     publish = next(job for job in selected if job['name'] == 'publish-source')
     if publish.get('conclusion') == 'failure':
         job_id = str(publish.get('id', ''))
