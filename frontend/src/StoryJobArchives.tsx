@@ -32,6 +32,7 @@ export function StoryJobArchives({job,onJob,change}:{job?:Job;onJob:(job:Job)=>v
     <label className="field"><span>Импорт готового Story ZIP</span><input type="file" accept=".zip,application/zip" disabled={busy} onChange={e=>inspect(e.target.files?.[0])}/></label>
     {preview&&<div data-testid="story-archive-preview"><p>Проверен архив «{preview.title}»: {preview.cache_entries} групп материалов. Импорт ещё не выполнен.</p>
       {preview.factual_proof_included&&<p>Включены исходные источники и автоматические проверки factual Story. Это внешняя история проверки, а не новое подтверждение истинности человеком.</p>}
+      {preview.prior_external_origins>0&&<p>Сохранена история предыдущих переносов: {preview.prior_external_origins}. Прежние разрешения на оплату и публикацию не переносятся.</p>}
       <p className="notice">SHA подтверждает целостность, но не автора и не художественное качество. Внешнее происхождение сохраняется; импорт не разрешает оплату или публикацию.</p>
       <Toggle label="Принимаю внешнюю историю этого Story" value={accepted} onChange={setAccepted}/>
       <button disabled={busy||!accepted} onClick={restore}>Импортировать готовый Story</button>

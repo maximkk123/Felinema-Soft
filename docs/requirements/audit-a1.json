@@ -1162,7 +1162,9 @@
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
         "frontend/tests/factual-story-archives-v7.spec.ts",
-        "tests/support/factual_story_archive_fixture.py"
+        "tests/support/factual_story_archive_fixture.py",
+        "studio/story_visual_archives.py",
+        "tests/test_factual_story_reexport_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -1202,10 +1204,21 @@
           "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
           "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
           "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
+        },
+        "factual_reexport_checkpoint": {
+          "scope": "Native original -> first fresh cache-only child -> ZIP -> second fresh cache-only child. Exact immutable factual proof and narration SHA, ordered external origin history, new local nonce; C2.9 unapproved source projection retained, changed text requires review. No foreign human approval/episode/spending authority.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-reexport/backend-final.xml",
+          "native_regression": "docs/requirements/evidence/factual-reexport/regression.xml",
+          "browser": "docs/requirements/evidence/factual-reexport/browser/report.json",
+          "independent_review": "claims_finish read-only review of native proof precedence, external projection, closure/history and authority boundaries; no scoped blocker found. Added local intent projection digest pin and adversarial tests.",
+          "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
+          "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
+          "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
         }
       },
       "missing_work_or_blockers": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
         "Live VLM, художественная точность анализа и единый paid budget анализа/выпуска остаются открыты."
       ]
     },
@@ -3699,7 +3712,9 @@
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
         "frontend/tests/factual-story-archives-v7.spec.ts",
-        "tests/support/factual_story_archive_fixture.py"
+        "tests/support/factual_story_archive_fixture.py",
+        "studio/story_visual_archives.py",
+        "tests/test_factual_story_reexport_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3739,10 +3754,21 @@
           "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
           "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
           "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
+        },
+        "factual_reexport_checkpoint": {
+          "scope": "Native original -> first fresh cache-only child -> ZIP -> second fresh cache-only child. Exact immutable factual proof and narration SHA, ordered external origin history, new local nonce; C2.9 unapproved source projection retained, changed text requires review. No foreign human approval/episode/spending authority.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-reexport/backend-final.xml",
+          "native_regression": "docs/requirements/evidence/factual-reexport/regression.xml",
+          "browser": "docs/requirements/evidence/factual-reexport/browser/report.json",
+          "independent_review": "claims_finish read-only review of native proof precedence, external projection, closure/history and authority boundaries; no scoped blocker found. Added local intent projection digest pin and adversarial tests.",
+          "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
+          "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
+          "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
         }
       },
       "missing_work_or_blockers": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -3781,7 +3807,9 @@
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
         "frontend/tests/factual-story-archives-v7.spec.ts",
-        "tests/support/factual_story_archive_fixture.py"
+        "tests/support/factual_story_archive_fixture.py",
+        "studio/story_visual_archives.py",
+        "tests/test_factual_story_reexport_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3821,10 +3849,21 @@
           "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
           "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
           "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
+        },
+        "factual_reexport_checkpoint": {
+          "scope": "Native original -> first fresh cache-only child -> ZIP -> second fresh cache-only child. Exact immutable factual proof and narration SHA, ordered external origin history, new local nonce; C2.9 unapproved source projection retained, changed text requires review. No foreign human approval/episode/spending authority.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-reexport/backend-final.xml",
+          "native_regression": "docs/requirements/evidence/factual-reexport/regression.xml",
+          "browser": "docs/requirements/evidence/factual-reexport/browser/report.json",
+          "independent_review": "claims_finish read-only review of native proof precedence, external projection, closure/history and authority boundaries; no scoped blocker found. Added local intent projection digest pin and adversarial tests.",
+          "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
+          "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
+          "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
         }
       },
       "missing_work_or_blockers": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -3916,7 +3955,9 @@
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
         "frontend/tests/factual-story-archives-v7.spec.ts",
-        "tests/support/factual_story_archive_fixture.py"
+        "tests/support/factual_story_archive_fixture.py",
+        "studio/story_visual_archives.py",
+        "tests/test_factual_story_reexport_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3956,10 +3997,21 @@
           "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
           "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
           "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
+        },
+        "factual_reexport_checkpoint": {
+          "scope": "Native original -> first fresh cache-only child -> ZIP -> second fresh cache-only child. Exact immutable factual proof and narration SHA, ordered external origin history, new local nonce; C2.9 unapproved source projection retained, changed text requires review. No foreign human approval/episode/spending authority.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-reexport/backend-final.xml",
+          "native_regression": "docs/requirements/evidence/factual-reexport/regression.xml",
+          "browser": "docs/requirements/evidence/factual-reexport/browser/report.json",
+          "independent_review": "claims_finish read-only review of native proof precedence, external projection, closure/history and authority boundaries; no scoped blocker found. Added local intent projection digest pin and adversarial tests.",
+          "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
+          "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
+          "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
         }
       },
       "missing_work_or_blockers": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
         "Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами; этот proof resolver не загружает source URLs."
       ]
     },

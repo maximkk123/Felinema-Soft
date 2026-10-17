@@ -1459,7 +1459,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         sealed,_=load_sealed_workflow(config,ctx)
         packaging_metadata=sealed.metadata(plan_scenes,packaging_metadata)
         atomic_json(output_dir/'factual-archive-origin.json',{'authentication':'external_history_not_authenticated',
-            'sealed_factual':ctx.execution_context['sealed_factual'],'truth_guarantee':False,
+            'sealed_factual':ctx.execution_context['sealed_factual'],'external_history':sealed.external_history,'truth_guarantee':False,
             'current_permission':{'paid_generation':False,'publication':False}})
     atomic_json(output_dir/"packaging-translation.json",packaging_translation)
     atomic_json(output_dir / "metadata.json", packaging_metadata)

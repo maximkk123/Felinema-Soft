@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="34.676" timestamp="2026-10-17T22:48:23.974420+00:00" hostname="289de4c015c2"><testcase classname="tests.test_factual_story_reexport_v7" name="test_native_reexport_to_third_store_keeps_full_external_origin_history" time="33.424"><failure message="ValueError: Перенос прежней ручной проверки C2.9 ещё не реализован; её подтверждение не удаляется и не подделывается.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-210/test_native_reexport_to_third_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f059bf8adb0&gt;
+
+    def test_native_reexport_to_third_store_keeps_full_external_origin_history(tmp_path,monkeypatch):
+        case=completed_factual(tmp_path/'original',monkeypatch)
+        path,exported=archive_of(case)
+        original_proof={key:value for key,value in case['original_bytes'].items()}
+        no_requests(monkeypatch)
+        final_proofs=[];origins=[]
+        for index in range(2):
+            app=create_app(tmp_path/f'fresh-{index+1}');store=app.state.store
+            imported=import_job_archive(store,path,expected_sha256=exported['sha256'],accept_external_history=True)['job']
+            assert imported['execution_context']['publish_policy']=='never'
+            client=TestClient(app,headers={'X-Felinema':'1'})
+            response=client.post('/api/story/jobs/'+imported['id']+'/rebuild',json={'config':imported['config'],'request_id':str(uuid4())})
+            assert response.status_code==200,response.text
+            child=response.json();root=store.directory/'jobs'/child['id']
+            result=run_story(StoryConfig.model_validate(child['config']),root,JobContext(store.directory,child['id'],store.asset,lambda:False,lambda *_:None,execution_context=child['execution_context']))
+            store.finish_job(child['id'],'completed',result=result)
+            assert result['cache_hits']['audio']==result['cache_hits']['images']==result['cache_hits']['motion']==1
+            final_proofs.append((root/'spoken-review.json').read_bytes())
+            origins.append(exported['sha256'])
+            if index==0:
+&gt;               exported=export_job(store,child['id'],ExportRequest())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_story_reexport_v7.py:34:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+studio/story_job_archives.py:168: in export_job
+    config=_supported(source,factual=bool(source['execution_context'].get('factual_review')))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = {'config': {'adapt_script': False, 'animated_scene_count': None, 'animation_block_ids': None, 'animation_mode': 'loop'...c448e6813a599cc976f407617309', 'version': 1}, ...}, 'id': '6ef8c17814a7452a849ac3f1075c2295', 'kind': 'automatic', ...}
+
+    def _supported(value,*,factual=False):
+        """Do not silently discard a reference, permission or proof we cannot move."""
+        from autotube.models import StoryConfig
+        config=StoryConfig.model_validate(value['config'])
+        if config.world_extraction.mode!='off':
+            raise ValueError('Перенос подтверждения извлечённого мира ещё не поддержан: нужны точный источник, история кандидата и проверяемое решение. Исходный Story сохранён; подтверждение не удаляется и не подделывается.')
+        context=value.get('execution_context',{})
+        safe_context={'publish_policy','story_rebuild_source_job_id','pipeline_frozen','story_archive_import'}
+        if factual:safe_context|={'factual_review','sealed_factual',LINEAGE_KEY,*DISPATCH_FIELDS}
+        if set(value)!={'id','mode','kind','revision','config','execution_context'}:
+            raise ValueError('Неизвестный контракт исходного задания архива.')
+        if value.get('mode')!='story' or config.mode!='story' or (not factual and (config.channel_id or config.episode_id)) or set(context)-safe_context:
+            raise ValueError('Этот тип Story или execution context пока не поддерживает перенос. Исходное задание и его доказательства сохранены; чужие полномочия не импортируются.')
+        if factual and not context.get('factual_review'):raise ValueError('Factual proof has no native execution binding')
+        if ('publish_policy' in context and context['publish_policy'] not in ({'never','scheduled'} if factual else {'never'})) or ('pipeline_frozen' in context and type(context['pipeline_frozen']) is not bool):
+            raise ValueError('Архив не переносит полномочия выполнения или публикации.')
+        if 'story_rebuild_source_job_id' in context and not re.fullmatch(r'[a-f0-9]{32}',str(context['story_rebuild_source_job_id'])):
+            raise ValueError('Некорректная ссылка на исходное задание; чужое задание не импортируется.')
+        if 'story_archive_import' in context:
+            origin=context['story_archive_import']
+            if not isinstance(origin,dict) or set(origin)!={'archive_sha256','authentication','accepted_at'} or not re.fullmatch(SHA,str(origin['archive_sha256'])) or origin['authentication']!='external_history_not_authenticated':
+                raise ValueError('Некорректная история внешнего происхождения.')
+        if value.get('revision',0)!=0:
+            raise ValueError('Перенос редактировавшейся истории задания ещё не реализован; исходный архив версий сохранён.')
+        def assets(item):
+            if isinstance(item,dict):
+                return any((key.endswith('asset_id') or key.endswith('asset_ids')) and bool(child) or assets(child) for key,child in item.items())
+            return isinstance(item,list) and any(assets(child) for child in item)
+        if assets(value['config']):
+            raise ValueError('Перенос внешних image/audio/font/world assets требует отдельной карты ID; этот архив не обнуляет их настройки.')
+        if any(block.visual_review for block in config.story_blocks):
+&gt;           raise ValueError('Перенос прежней ручной проверки C2.9 ещё не реализован; её подтверждение не удаляется и не подделывается.')
+E           ValueError: Перенос прежней ручной проверки C2.9 ещё не реализован; её подтверждение не удаляется и не подделывается.
+
+studio/story_job_archives.py:101: ValueError</failure></testcase></testsuite></testsuites>

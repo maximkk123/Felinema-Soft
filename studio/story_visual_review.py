@@ -194,7 +194,8 @@ def _block_report(config, directory, block, index):
     if directory is None:
         return {**base, "status": "source_unavailable", "error": "Для проверки сохранённой картинки требуется исходное хранилище проекта."}
     try:
-        source = _load(directory, "visual-review-sources", binding["source_id"])
+        from .story_visual_archives import load_source
+        source = load_source(directory, binding["source_id"])
         if source.get("intent_version") != INTENT_VERSION:
             raise ValueError("Версия доказательства устарела; заново возьмите сохранённые сцены для проверки.")
         if source["block_id"] != value["block_id"]:

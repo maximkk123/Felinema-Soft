@@ -1571,3 +1571,42 @@ Authored full script now accepts up to1,000,000 characters through schema/runtim
 Verified:20 new Python tests137.72s;2 actual Chromium cases85.54s; TypeScript/Vite build; two independent same-job4-block full eSpeak/FFmpeg/decode videos with synthetic model transport and procedural images. Broader neighbor run86passed/1timing failure in pre-existing local-stream cancellation test under concurrent load; full provider retry28passed11.00s. Failed report retained, code not weakened. Final partial-coverage review regression19passed13.17s, including raw coverage refusal and all non-render contracts; reports overlap. Evidence and instructions: docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-chunks*.xml; world-chunks/ and world-chunks-browser/. Updated six exact audit rows (A-L0360/0364/0372/0376/01280/01286), all remain partial; TASKS/index untouched.
 
 Remaining: automatic overlong-block span splitting; generated/adapt text beyond60000; saved bounded auto-apply policy; cross-episode bible; portable extraction approval/history resolver; live trained-model semantic and artistic/visual consistency acceptance. Next after integration: approved next bounded software gap with root coordination; no hidden analysis charge in cache_only.
+## 17 октября — повторный sealed factual перенос и C2.9 source projection
+
+После merge root d78d8e4 в существующий checkout создана ветка
+codex/v7-sealed-factual-reexport. Реальный первый тест original→fresh1→re-export
+выявил два честных отказа: прежний sealed context whitelist и автоматический C2.9
+source binding, который native rebuild добавляет без человеческого approval.
+Оба исходных отказа сохранены; binding и immutable baseline не удалялись ради ZIP.
+
+Добавлены ordered factual_history и проверка completed origin artifact, exact
+closure сохранён без переписывания episode/source/proof IDs. Предыдущие receipt
+nonce остаются только внешней историей, новая установка выдаёт свой server-owned
+receipt. Локальные import intent и archive-import.json сверяются до replay.
+Unapproved C2.9 binding переносит source context/text/intents и media bytes через
+отдельную normalized projection; original source_id остаётся прежним. Её digest
+закреплён в durable import journal, foreign machine paths отсутствуют, native
+_load сохранил строгий SHA. Changed text с прежними материалами требует review;
+старые human approved_for по-прежнему явно отклоняются.
+
+Проверено 19 adversarial/backend cases /118.85с и actual Chromium second export
+→third store import→native worker /1.4мин на общей текущей нагрузке. 1 audio/1 image/
+1 motion hit, 0 новых providers/search/TTS/image/I2V, exact spoken proof/WAV SHA,
+2 external origins, 0 foreign scheduler episodes, новый local nonce. MP4 полностью
+декодирован с audio; screenshot просмотрен; production frontend build прошёл.
+Independent claims_finish read-only review новых authority/projection boundaries
+не выявил scoped blocker. Дополнительно 2 crash/retry/manual-approval cases прошли
+за56.55с; общая factual/standalone/C2.9 regression —97 passed/581.69с (перекрывает
+часть focused cases, это не сумма уникальных тестов). Полный текущий focused scope
+содержит21 проверку; 19+2 отчёта зафиксированы раздельно без пропусков.
+
+Воспроизводимый builder получил --reexport; source API использует source_data
+из source-info.json, тот же browser spec проверяет prior origin count. Root получил
+contract для своего runner; main/runner не редактировались, собственные API8821/8822
+остановлены. Evidence docs/requirements/evidence/factual-reexport содержит initial
+failures, текущие tests, настоящий ZIP/MP4 и browser report; synthetic editorial
+ответы не объявлены live truth/AI animation/4K quality acceptance.
+
+Следующие миграции: approved courses, редактированные revisions и human approvals,
+world-extraction lineage, внешние Story assets/fonts/world refs. Текущие 4 audit rows
+остаются partial; полный ТЗ и перенос любых проектов не объявлены готовыми.
