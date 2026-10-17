@@ -351,11 +351,11 @@ def register_story_editor(app, directory, store, enqueue, preflight):
         from .story_world_extraction import _job_config
         context.pop(KEY,None)
         external_id=f"story-rebuild:{ident}:{payload.request_id}"
-        receipt=issue_receipt(directory,source,_job_config({"mode":source["mode"],"config":config}),external_id)
+        child_story=_job_config({"mode":source["mode"],"config":config})
+        receipt=issue_receipt(directory,source,child_story,external_id)
         if receipt:context[KEY]=receipt
         from .story_factual_archives import LINEAGE_KEY,issue_lineage
-        from autotube.models import StoryConfig
-        if receipt:=issue_lineage(directory,source,StoryConfig.model_validate(config),external_id):
+        if receipt:=issue_lineage(directory,source,child_story,external_id):
             context[LINEAGE_KEY]=receipt
         return enqueue({"mode": source["mode"], "config": config, "kind": "automatic",
                         "project_id": source.get("project_id"), "execution_context": context,

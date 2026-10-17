@@ -1651,3 +1651,21 @@ sealed re-export изменения, затем
 Проверено149Python /23.83с, production build, 2 настоящих Chromium /13.7с и независимый review15tests. Сценарий с началом31октября, расходом$.1/день и$1месячной квотой даёт ноябрьский cash$1.1 после переноса$.9; лимит$.5 даёт$1.5. Неизвестные период/лимит/источник не становятся нулём; save/reload и прежние dimensional quotas проходят. JSON/screenshots и reports: docs/demo/v7/monthly-rollover-*. Первый красный round1 — fixture сравнивал меняющийся as_of; исправлено точным сравнением financial accounts/totals/projected state и исходных данных без изменения production checks. Исходное ТЗ неизменно, TASKS/index root регенерирует. Live API, покупки и публикации отсутствуют.
 
 Остаётся software: перенос квот отдельных единиц, лимит совокупного carry balance, автоматическое применение последовательного расчёта scheduler к сохранённой версии бюджета, другие provider-specific units. Provider-confirmed entitlement/balance/invoice отдельно не проверены. Следующий срочный integration fix: CountTokens нужно атрибутировать caller stage, чтобы world_extract cumulative cap видел отдельный расход. Digest и old operations сохраняются; consumer консервативно связывает или блокирует old generic counts. Root/audit_b2 координируют consumer и cache_only guard. Это checkpoint, не выполнение полного ТЗ.
+## 2026-10-17 — typed Story input for nested rebuild receipt guards
+
+Reproduced a Faceless cache-only rebuild HTTP 422 introduced by the new factual
+lineage hook: it attempted to validate the outer ProjectConfig as StoryConfig.
+Both world and factual hooks now receive the same already-normalized nested
+StoryConfig, while retaining the full immutable source job and outer project.
+Guard rejection still stops enqueue; source channel/episode, cache_only and
+publish_policy=never remain enforced. No paid permissions are copied.
+
+Checks: 9 Python source rebuild/receipt tests passed (18.51s); the actual sealed
+factual copied-proof/source-mutation guard passed (34.92s). Both actual Chromium
+Faceless/AutoTube rebuild cases passed (39.2s), with complete MP4 decode, unchanged
+AutoTube episode pointer, 2/2/2 native audio/image/motion cache hits and zero API
+cost. Frontend production build passed. Evidence: docs/demo/v7/nested-rebuild-
+receipts-browser/README.md and adjacent three XML reports. Images are procedural
+demonstrations; this does not establish semantic image quality or live provider
+acceptance. Next: finish the separate Gemini/chunk budget integration review;
+remaining full-spec requirements are unchanged.

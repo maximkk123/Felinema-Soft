@@ -1,0 +1,12 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="39.169447">
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-17T23:07:56.637Z" hostname="" tests="2" failures="0" skipped="0" time="37.869" errors="0">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="16.857">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="21.012">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>
