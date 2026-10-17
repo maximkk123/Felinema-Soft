@@ -75,3 +75,21 @@ def test_diagnostic_failure_receipt_contains_no_captured_error_text(monkeypatch)
     assert path == 'v0.9.2/recovery-diagnostic-1234-1.json'
     assert result['diagnostic_error'] == {'operation': 'gh_api', 'categories': ['http_403'], 'returncode': 1}
     assert 'secret-token' not in json.dumps(result) and 'private-path' not in json.dumps(result)
+
+
+@pytest.mark.parametrize('endpoint,phase', [
+    ('repos/owner/repo/actions/runs/123/attempts/1', 'source_run_identity'),
+    ('repos/owner/repo/actions/runs/123/attempts/1/jobs?per_page=100&page=1', 'source_jobs'),
+    ('repos/owner/repo/actions/jobs/123/logs', 'publication_log')])
+def test_plain_proxy_error_on_stdout_has_finite_phase_without_raw_text(monkeypatch, endpoint, phase):
+    from types import SimpleNamespace
+    def failed_command(args, *, stdout, stderr):
+        stdout.write(b'Forbidden private response body')
+        stderr.write(b'error connecting to private proxy with secret-key')
+        return SimpleNamespace(returncode=1)
+    monkeypatch.setattr(recovery.subprocess, 'run', failed_command)
+    with pytest.raises(diagnostics.CommandFailure) as error:
+        recovery.api(endpoint)
+    assert error.value.diagnostic == {'operation': 'gh_api', 'returncode': 1,
+        'phase': phase, 'categories': ['forbidden', 'network_connect']}
+    assert 'private' not in json.dumps(error.value.diagnostic)

@@ -37,7 +37,11 @@ def api(endpoint, *, binary=False):
         result = subprocess.run(['gh', 'api', endpoint], stdout=output, stderr=errors)
         errors.seek(0)
         if result.returncode:
-            raise CommandFailure(('gh', 'api'), errors.read(1048576), result.returncode)
+            output.seek(0)
+            failure = CommandFailure(('gh', 'api'), errors.read(524288) + b'\n' + output.read(524288), result.returncode)
+            failure.diagnostic['phase'] = ('publication_log' if endpoint.endswith('/logs') else
+                'source_jobs' if '/jobs?' in endpoint else 'source_run_identity')
+            raise failure
         size = output.tell()
         if size > (1048576 if binary else 4194304):
             raise ValueError('Actions response exceeds diagnostic limit')
