@@ -1,0 +1,35 @@
+{
+  "checks": "success",
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "kind": "source",
+  "native_proofs": [],
+  "progress": {
+    "checkpoints": [],
+    "rejected": 0
+  },
+  "publication": "failure",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39077197940/attempts/1",
+  "schema": 1,
+  "tag": "v0.9.2",
+  "tests": {
+    "failures": [],
+    "reports": [
+      {
+        "artifact_path": "release/Felinema-0.9.2-source-tests.xml",
+        "failures": 0,
+        "name": "Felinema-0.9.2-source-tests.xml",
+        "sha256": "08cf350b6df5c039d674e302ae3cb1a748a5b86b1788770e0440e715455c094a",
+        "skipped": 2,
+        "tests": 1278
+      },
+      {
+        "artifact_path": "source/source-evidence-39077197940-1/source-tests.xml",
+        "failures": 0,
+        "name": "source-tests.xml",
+        "sha256": "08cf350b6df5c039d674e302ae3cb1a748a5b86b1788770e0440e715455c094a",
+        "skipped": 2,
+        "tests": 1278
+      }
+    ]
+  }
+}
