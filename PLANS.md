@@ -1209,3 +1209,20 @@ media/world assets; live paid/4K/native Windows/artistic acceptance отдель
 частичный проверенный checkpoint полного проекта. Собственные API 8813/8814 остановлены;
 чужой 8924 не тронут. Следующий шаг: root integration/regression, затем следующий
 неподдержанный migration scope с новым exact proof контрактом, без сброса исходников.
+## Контрольная точка: проектирование per-span рецептов AE
+
+17 октября 2026, ветка `codex/v7-ae-span-recipes` от `0b5c98e`.
+Независимый денежный review завершён: семь найденных расчётных/TOCTOU случаев
+исправлены владельцем account-pricing; 11 targeted regressions и отдельный
+повтор FLUX pre-network воспроизведения прошли, платных запросов не было.
+Независимый publisher review: 21+8 проверок прошли, включая реальный локальный
+MP4/HTTP и неизменность reviewed packaging; живой YouTube не запускался.
+
+Следующий ограниченный этап AE: перенос `span.effect`/DROP markers и
+эффективных per-span эффектов, числовые ключи акцентов, `clean` phrase
+fade/pop/rise и fade exit. Полный дизайн/открытые mappings:
+`docs/AE_SPAN_RECIPES_V7_RU.md`. Исходные материалы и длительности сохраняются;
+LUT/color/RGB/grain/vignette/overlays/masks/остальные пресеты пока unsupported.
+На этом checkpoint код рецептов ещё не реализован. Следующий шаг — код,
+строго исполняемый JSX fixture, regression и artifact. Adobe на Linux нет,
+поэтому live render/совместимость/визуальная приёмка остаются внешним блокером.
