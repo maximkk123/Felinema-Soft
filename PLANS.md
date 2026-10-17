@@ -642,3 +642,35 @@ Helper приведён к настоящему production invocation, все п
 0.9.1 теперь явно включают production PTS fix и v3 analysis identity.
 Следующий обязательный шаг — полный повтор Ubuntu по этому объединённому HEAD
 с собранным frontend/dist, затем exact-tag Actions; push/tag пока не выполнены.
+
+## 17 октября — узкий release 0.9.2 после подтверждённой SQLite WAL race
+
+Исходниковое задание v0.9.1 на точном 21e9a5b завершилось с 1 failure / 2 skipped
+из 1265: BudgetLedger.connect одновременно выполнял PRAGMA journal_mode=WAL при
+первом запуске нескольких клиентов. GitHub source receipt 39074618191 содержит
+фактический trace database is locked; публикация skipped. Старые теги неизменяемы.
+
+В отдельной ветке от 21e9a5b применены только studio/cloud.py и новые регрессии
+из root 37cea5b: межпроцессный FileLock на WAL/schema initialization,
+synchronous=FULL и существующие транзакции сохранены. Проверены 8 threads × 12
+новых баз и 6 spawn processes с точными суммами резервов, уникальными операциями
+и integrity check. Root доказал 128 local и 30 Ubuntu проверок; в release branch
+дополнительно 36 focused/version/publication/progress passed / 5.76 с.
+Версии Python/uv/frontend/native/installer = 0.9.2, check_version --tag прошёл,
+production frontend build / 2.71 с. Новые ветки функций, включая imported font
+1f7744b, в узкий выпуск не переносились. ТЗ и пользовательские данные не менялись.
+
+Windows v0.9.0 receipt сообщает cancelled без JUnit/native proof; причина не
+установлена. Для следующего запуска добавлены строго валидируемые checkpoints
+перед установкой зависимостей, перед pytest и always после проверок. Первые два
+сразу загружаются как артефакты. Сохраняются только перечисленные outcomes,
+UTC/elapsed и commit/run; неизвестные поля и чужая identity не попадают в receipt.
+Окружение и логи не копируются, проверки не отключаются, таймаут не увеличен.
+Условия публикации Source/Windows сохранены.
+
+Следующий шаг: commit узкой ветки → неизменяемый Git archive + собранный frontend →
+полный Ubuntu 24.04 / FFmpeg 6 pytest и source API/worker headless. После успешных
+проверок root рассматривает diff и создаёт новый tag v0.9.2; я не push/tag.
+Пока итог полного набора и фактической GitHub-публикации неизвестен, этот checkpoint
+не является приёмкой выпуска. Notes: docs/releases/v0.9.2.md. Первоначальные
+проверки: docs/demo/v7/release-0.9.2/.

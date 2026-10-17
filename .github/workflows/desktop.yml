@@ -22,32 +22,64 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - id: checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - id: python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - id: node
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - uses: astral-sh/setup-uv@v6
+      - id: uv
+        uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      - run: uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
+      - name: Record Windows stage checkpoint before-dependencies
+        shell: pwsh
+        env:
+          FELINEMA_OUTCOME_CHECKOUT: ${{ steps.checkout.outcome }}
+          FELINEMA_OUTCOME_PYTHON: ${{ steps.python.outcome }}
+          FELINEMA_OUTCOME_NODE: ${{ steps.node.outcome }}
+          FELINEMA_OUTCOME_UV: ${{ steps.uv.outcome }}
+          FELINEMA_OUTCOME_DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          FELINEMA_OUTCOME_VERSION: ${{ steps.version.outcome }}
+          FELINEMA_OUTCOME_FRONTEND: ${{ steps.frontend.outcome }}
+          FELINEMA_OUTCOME_FFMPEG: ${{ steps.ffmpeg.outcome }}
+          FELINEMA_OUTCOME_VOICE: ${{ steps.voice.outcome }}
+          FELINEMA_OUTCOME_PYTEST: ${{ steps.pytest.outcome }}
+          FELINEMA_OUTCOME_PACKAGE: ${{ steps.package.outcome }}
+          FELINEMA_OUTCOME_API_SMOKE: ${{ steps.api_smoke.outcome }}
+          FELINEMA_OUTCOME_GUI_SMOKE: ${{ steps.gui_smoke.outcome }}
+          FELINEMA_OUTCOME_STORY_SMOKE: ${{ steps.story_smoke.outcome }}
+          FELINEMA_OUTCOME_PREPARE_ARTIFACTS: ${{ steps.prepare_artifacts.outcome }}
+        run: python scripts/release_progress.py --kind windows --phase before-dependencies --directory "$env:RUNNER_TEMP/release-progress"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}-progress-before-dependencies
+          path: ${{ runner.temp }}/release-progress/windows-progress-before-dependencies.json
+          if-no-files-found: error
+      - id: dependencies
+        run: uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
       - name: Verify package version and release tag
+        id: version
         shell: pwsh
         run: |
           python scripts/check_version.py
           if ($env:GITHUB_REF_TYPE -eq 'tag') { python scripts/check_version.py --tag "$env:GITHUB_REF_NAME" }
       - name: Build frontend
+        id: frontend
         working-directory: frontend
         run: |
           npm ci
           npm run build
       - name: Download and verify FFmpeg and ffprobe
+        id: ffmpeg
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -71,6 +103,7 @@ jobs:
           $folder >> $env:GITHUB_PATH
           @("Binary: $base/$asset", "SHA256: $expected", 'Build recipes: https://github.com/BtbN/FFmpeg-Builds', 'FFmpeg source: https://git.ffmpeg.org/ffmpeg.git') | Set-Content "$folder/NOTICE-source.txt"
       - name: Extract verified local voice runtime for tests and packaging
+        id: voice
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -105,7 +138,32 @@ jobs:
           Invoke-WebRequest 'https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/COPYING' -OutFile $license
           if ((Get-FileHash $license -Algorithm SHA256).Hash.ToLower() -ne '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903') { throw 'eSpeak NG license checksum mismatch' }
           @('eSpeak NG 1.52.0, GPL-3.0-or-later', "MSI SHA256: $expected", 'Binary: https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi', 'Corresponding source: https://github.com/espeak-ng/espeak-ng/tree/1.52.0', 'Build instructions: https://github.com/espeak-ng/espeak-ng/blob/1.52.0/docs/building.md') | Set-Content (Join-Path $voice.Directory.FullName 'NOTICE-Felinema-eSpeak.txt')
+      - name: Record Windows stage checkpoint before-tests
+        shell: pwsh
+        env:
+          FELINEMA_OUTCOME_CHECKOUT: ${{ steps.checkout.outcome }}
+          FELINEMA_OUTCOME_PYTHON: ${{ steps.python.outcome }}
+          FELINEMA_OUTCOME_NODE: ${{ steps.node.outcome }}
+          FELINEMA_OUTCOME_UV: ${{ steps.uv.outcome }}
+          FELINEMA_OUTCOME_DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          FELINEMA_OUTCOME_VERSION: ${{ steps.version.outcome }}
+          FELINEMA_OUTCOME_FRONTEND: ${{ steps.frontend.outcome }}
+          FELINEMA_OUTCOME_FFMPEG: ${{ steps.ffmpeg.outcome }}
+          FELINEMA_OUTCOME_VOICE: ${{ steps.voice.outcome }}
+          FELINEMA_OUTCOME_PYTEST: ${{ steps.pytest.outcome }}
+          FELINEMA_OUTCOME_PACKAGE: ${{ steps.package.outcome }}
+          FELINEMA_OUTCOME_API_SMOKE: ${{ steps.api_smoke.outcome }}
+          FELINEMA_OUTCOME_GUI_SMOKE: ${{ steps.gui_smoke.outcome }}
+          FELINEMA_OUTCOME_STORY_SMOKE: ${{ steps.story_smoke.outcome }}
+          FELINEMA_OUTCOME_PREPARE_ARTIFACTS: ${{ steps.prepare_artifacts.outcome }}
+        run: python scripts/release_progress.py --kind windows --phase before-tests --directory "$env:RUNNER_TEMP/release-progress"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}-progress-before-tests
+          path: ${{ runner.temp }}/release-progress/windows-progress-before-tests.json
+          if-no-files-found: error
       - name: Python checks
+        id: pytest
         run: uv run --no-sync pytest -q --junitxml="$env:RUNNER_TEMP/windows-tests.xml"
       - name: Publish actionable test failure annotations
         if: failure()
@@ -124,6 +182,7 @@ jobs:
             }
           }
       - name: Package Windows executable and installer
+        id: package
         shell: pwsh
         run: |
           uv run --no-sync python -m desktop.build --skip-frontend --ffmpeg-dir "$env:FELINEMA_BUILD_FFMPEG" --installer 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP/windows-build.log"
@@ -135,19 +194,23 @@ jobs:
             exit $buildExit
           }
       - name: Verify packaged API and worker startup
+        id: api_smoke
         shell: pwsh
         run: |
           $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--headless-check','--data-dir',"$env:RUNNER_TEMP/felinema-smoke") -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Native startup failed: $($process.ExitCode)" }
       - name: Native Windows GUI smoke
+        id: gui_smoke
         shell: pwsh
         run: |
           $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--smoke-test','--smoke-seconds','3','--data-dir',"$env:RUNNER_TEMP/felinema-gui") -PassThru
           if (-not $process.WaitForExit(90000)) { $process.Kill(); throw 'Native GUI smoke timeout' }
           if ($process.ExitCode -ne 0) { throw "Native GUI smoke failed: $($process.ExitCode)" }
       - name: Free Story using only packaged engines and voice
+        id: story_smoke
         run: uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir "$env:RUNNER_TEMP/felinema-story"
       - name: Prepare verified Windows release artifacts
+        id: prepare_artifacts
         if: startsWith(github.ref, 'refs/tags/v')
         run: uv run --no-sync python scripts/release_assets.py prepare --kind windows --tag "$env:GITHUB_REF_NAME" --report "$env:RUNNER_TEMP/windows-tests.xml" --output "$env:RUNNER_TEMP/release-windows"
       - uses: actions/upload-artifact@v4
@@ -157,6 +220,26 @@ jobs:
           path: ${{ runner.temp }}/release-windows
           if-no-files-found: error
           overwrite: true
+      - name: Record Windows stage checkpoint after-checks
+        if: always()
+        shell: pwsh
+        env:
+          FELINEMA_OUTCOME_CHECKOUT: ${{ steps.checkout.outcome }}
+          FELINEMA_OUTCOME_PYTHON: ${{ steps.python.outcome }}
+          FELINEMA_OUTCOME_NODE: ${{ steps.node.outcome }}
+          FELINEMA_OUTCOME_UV: ${{ steps.uv.outcome }}
+          FELINEMA_OUTCOME_DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          FELINEMA_OUTCOME_VERSION: ${{ steps.version.outcome }}
+          FELINEMA_OUTCOME_FRONTEND: ${{ steps.frontend.outcome }}
+          FELINEMA_OUTCOME_FFMPEG: ${{ steps.ffmpeg.outcome }}
+          FELINEMA_OUTCOME_VOICE: ${{ steps.voice.outcome }}
+          FELINEMA_OUTCOME_PYTEST: ${{ steps.pytest.outcome }}
+          FELINEMA_OUTCOME_PACKAGE: ${{ steps.package.outcome }}
+          FELINEMA_OUTCOME_API_SMOKE: ${{ steps.api_smoke.outcome }}
+          FELINEMA_OUTCOME_GUI_SMOKE: ${{ steps.gui_smoke.outcome }}
+          FELINEMA_OUTCOME_STORY_SMOKE: ${{ steps.story_smoke.outcome }}
+          FELINEMA_OUTCOME_PREPARE_ARTIFACTS: ${{ steps.prepare_artifacts.outcome }}
+        run: python scripts/release_progress.py --kind windows --phase after-checks --directory "$env:RUNNER_TEMP/release-progress"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -171,6 +254,7 @@ jobs:
             ${{ runner.temp }}/espeak-install.log
             ${{ runner.temp }}/windows-tests.xml
             ${{ runner.temp }}/windows-build.log
+            ${{ runner.temp }}/release-progress/*.json
           if-no-files-found: warn
 
   source:
