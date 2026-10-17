@@ -2054,3 +2054,5 @@ approvals, extraction lineage, другие external image/audio/world assets, �
 шаг после root integration — следующий отдельный миграционный gap по согласованному
 контракту; не очищать прежние proof ради успешного ZIP. Локальные API этого browser
 прогона остановлены; ключи, платные запросы и публикация не использовались.
+
+Объединены авторские mask transitions69f3989 и перенос импортированных Story fontsdd85bc4. Все исходные source/receipt/history proofs сохранены. Root просмотрел decoded transition-contact и film-contact: маска техническая, два коротких фильма — соседние кадры однойреплики, художественная самостоятельность ими не доказана. Windowsv0.9.2 actualrun39077197940 на23:38 ещёpytestin_progress; dependencies/build/FFmpeg/voiceуспешны, package/smokesещёне начаты. Дальше immutable fullUbuntu snapshot и fresh browser всей сборки; параллельная разработка в независимых существующих checkouts.

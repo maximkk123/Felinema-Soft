@@ -8247,7 +8247,12 @@
         "frontend/tests/factual-story-archives-v7.spec.ts",
         "tests/support/factual_story_archive_fixture.py",
         "studio/story_visual_archives.py",
-        "tests/test_factual_story_reexport_v7.py"
+        "tests/test_factual_story_reexport_v7.py",
+        "studio/story_font_archives.py",
+        "studio/story_font_lineage.py",
+        "tests/test_story_font_archives_v7.py",
+        "frontend/tests/story-font-archives-v7.spec.ts",
+        "tests/support/font_story_archive_fixture.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8298,10 +8303,23 @@
           "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
           "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
           "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
+        },
+        "font_transfer_checkpoint": {
+          "scope": "Explicit original TTF/OTF closure in the existing native Story ZIP; exact font/config/baseline IDs and source/fallback/license bytes; locally issued original→local mapping/DB child receipt. Real source→fresh1→fresh2 cache-only, job-bound PNG/video preview and combined sealed factual/font replay. No foreign approval, spending or publication authority.",
+          "instruction": "docs/STORY_FONT_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/font-transfer/backend-final.xml",
+          "additional": "docs/requirements/evidence/font-transfer/additional-final.xml",
+          "factual": "docs/requirements/evidence/font-transfer/factual-final.xml",
+          "browser": "docs/requirements/evidence/font-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only archive/authority review: source/bundle SHA before promotion, bounded nested ZIP, durable local mapping and DB/source/config receipt. No confirmed blocker in reviewed scope; tests not independently repeated.",
+          "limitations": "Local licensed-font/procedural-media software proof; no paid AI artistic quality, full-project migration, 4K or native Windows acceptance. Embedded license evidence does not grant redistribution rights.",
+          "regression": "docs/requirements/evidence/font-transfer/native-regression.xml",
+          "invalid_format": "docs/requirements/evidence/font-transfer/format-final.xml",
+          "results": "43 distinct focused cases; 142 native regressions; actual Chromium 1 passed/23.2s; frontend build and full MP4/preview decode passed."
         }
       },
       "missing_work_or_blockers": [
-        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story image/audio/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ],
       "source_lines": [
         517,
@@ -8310,7 +8328,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story image/audio/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -8351,7 +8369,12 @@
         "frontend/tests/factual-story-archives-v7.spec.ts",
         "tests/support/factual_story_archive_fixture.py",
         "studio/story_visual_archives.py",
-        "tests/test_factual_story_reexport_v7.py"
+        "tests/test_factual_story_reexport_v7.py",
+        "studio/story_font_archives.py",
+        "studio/story_font_lineage.py",
+        "tests/test_story_font_archives_v7.py",
+        "frontend/tests/story-font-archives-v7.spec.ts",
+        "tests/support/font_story_archive_fixture.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8402,10 +8425,23 @@
           "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
           "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
           "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
+        },
+        "font_transfer_checkpoint": {
+          "scope": "Explicit original TTF/OTF closure in the existing native Story ZIP; exact font/config/baseline IDs and source/fallback/license bytes; locally issued original→local mapping/DB child receipt. Real source→fresh1→fresh2 cache-only, job-bound PNG/video preview and combined sealed factual/font replay. No foreign approval, spending or publication authority.",
+          "instruction": "docs/STORY_FONT_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/font-transfer/backend-final.xml",
+          "additional": "docs/requirements/evidence/font-transfer/additional-final.xml",
+          "factual": "docs/requirements/evidence/font-transfer/factual-final.xml",
+          "browser": "docs/requirements/evidence/font-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only archive/authority review: source/bundle SHA before promotion, bounded nested ZIP, durable local mapping and DB/source/config receipt. No confirmed blocker in reviewed scope; tests not independently repeated.",
+          "limitations": "Local licensed-font/procedural-media software proof; no paid AI artistic quality, full-project migration, 4K or native Windows acceptance. Embedded license evidence does not grant redistribution rights.",
+          "regression": "docs/requirements/evidence/font-transfer/native-regression.xml",
+          "invalid_format": "docs/requirements/evidence/font-transfer/format-final.xml",
+          "results": "43 distinct focused cases; 142 native regressions; actual Chromium 1 passed/23.2s; frontend build and full MP4/preview decode passed."
         }
       },
       "missing_work_or_blockers": [
-        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story image/audio/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ],
       "source_lines": [
         519,
@@ -8414,7 +8450,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story image/audio/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -8518,7 +8554,12 @@
         "frontend/tests/factual-story-archives-v7.spec.ts",
         "tests/support/factual_story_archive_fixture.py",
         "studio/story_visual_archives.py",
-        "tests/test_factual_story_reexport_v7.py"
+        "tests/test_factual_story_reexport_v7.py",
+        "studio/story_font_archives.py",
+        "studio/story_font_lineage.py",
+        "tests/test_story_font_archives_v7.py",
+        "frontend/tests/story-font-archives-v7.spec.ts",
+        "tests/support/font_story_archive_fixture.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8569,10 +8610,23 @@
           "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
           "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
           "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
+        },
+        "font_transfer_checkpoint": {
+          "scope": "Explicit original TTF/OTF closure in the existing native Story ZIP; exact font/config/baseline IDs and source/fallback/license bytes; locally issued original→local mapping/DB child receipt. Real source→fresh1→fresh2 cache-only, job-bound PNG/video preview and combined sealed factual/font replay. No foreign approval, spending or publication authority.",
+          "instruction": "docs/STORY_FONT_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/font-transfer/backend-final.xml",
+          "additional": "docs/requirements/evidence/font-transfer/additional-final.xml",
+          "factual": "docs/requirements/evidence/font-transfer/factual-final.xml",
+          "browser": "docs/requirements/evidence/font-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only archive/authority review: source/bundle SHA before promotion, bounded nested ZIP, durable local mapping and DB/source/config receipt. No confirmed blocker in reviewed scope; tests not independently repeated.",
+          "limitations": "Local licensed-font/procedural-media software proof; no paid AI artistic quality, full-project migration, 4K or native Windows acceptance. Embedded license evidence does not grant redistribution rights.",
+          "regression": "docs/requirements/evidence/font-transfer/native-regression.xml",
+          "invalid_format": "docs/requirements/evidence/font-transfer/format-final.xml",
+          "results": "43 distinct focused cases; 142 native regressions; actual Chromium 1 passed/23.2s; frontend build and full MP4/preview decode passed."
         }
       },
       "missing_work_or_blockers": [
-        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story image/audio/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
         "Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами; этот proof resolver не загружает source URLs."
       ],
       "source_lines": [
@@ -8582,7 +8636,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story image/audio/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
         "Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами; этот proof resolver не загружает source URLs."
       ]
     },

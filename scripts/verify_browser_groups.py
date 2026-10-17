@@ -25,6 +25,7 @@ ISOLATED_FIXTURES = {"story-variant-cancel-v7.spec.ts"}
 # These scenarios assert an empty initial history, or require two stores.
 DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "course-revision-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts", "story-world-extraction-v7.spec.ts", "story-world-chunks-v7.spec.ts", "subtitle-delivery-v7.spec.ts", "factual-story-archives-v7.spec.ts", "imported-subtitle-fonts.spec.ts"}
 DEDICATED_FIXTURES.update({"native-cutout-layers-v7.spec.ts", "film-observations-v7.spec.ts"})
+DEDICATED_FIXTURES.update({"native-mask-transitions-v7.spec.ts", "story-font-archives-v7.spec.ts"})
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
              "VISUAL_REVIEW", "CREATIVE", "WORLD", "WORLD_EXTRACTION", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "COURSE_REVISION", "SPOKEN_BROWSER", "TRANSFER_SOURCE", "SUBTITLE_DELIVERY")
 
@@ -117,19 +118,23 @@ def main():
                 time.sleep(.25)
             directory = output / group; directory.mkdir(exist_ok=True)
             factual_fixture = group in {"factual-story-archives-v7", "factual-story-reexport-v7"}
+            font_transfer_fixture = group == "story-font-archives-v7"
             imported_font_fixture = group == "imported-subtitle-fonts"
             cutout_fixture = group == "native-cutout-layers-v7"
             film_fixture = group == "film-observations-v7"
-            data = directory / ("fixture/source" if factual_fixture else
+            mask_fixture = group == "native-mask-transitions-v7"
+            data = directory / ("fixture/source" if factual_fixture or font_transfer_fixture else
                                 "imported-font-browser-data" if imported_font_fixture else
                                 "native-cutout-browser-data" if cutout_fixture else
-                                "film-observations-browser-data" if film_fixture else "data")
+                                "film-observations-browser-data" if film_fixture else
+                                "native-mask-browser-data" if mask_fixture else "data")
             if data.exists():
                 raise ValueError(f"Refusing to reuse previous jobs or user data: {data}")
             env = os.environ.copy()
-            if factual_fixture:
+            if factual_fixture or font_transfer_fixture:
                 fixture = directory / "fixture"
-                command = [sys.executable, "tests/support/factual_story_archive_fixture.py", "--directory", str(fixture)]
+                builder = "font_story_archive_fixture.py" if font_transfer_fixture else "factual_story_archive_fixture.py"
+                command = [sys.executable, "tests/support/"+builder, "--directory", str(fixture)]
                 if group == "factual-story-reexport-v7": command.append("--reexport")
                 with (directory / "fixture.log").open("w", encoding="utf-8") as log:
                     subprocess.run(command, cwd=ROOT, env=env,
@@ -137,12 +142,12 @@ def main():
                 info = json.loads((fixture / "source-info.json").read_text(encoding="utf-8"))
                 data = Path(info["source_data"]).resolve()
                 data.relative_to(fixture.resolve())
-                env["FELINEMA_FACTUAL_BROWSER_FIXTURE"] = str(fixture)
+                env["FELINEMA_FONT_BROWSER_FIXTURE" if font_transfer_fixture else "FELINEMA_FACTUAL_BROWSER_FIXTURE"] = str(fixture)
             else:
                 data.mkdir()
             for key in DATA_KEYS:
                 env[f"FELINEMA_{key}_DATA"] = str(data)
-            if imported_font_fixture or cutout_fixture or film_fixture:
+            if imported_font_fixture or cutout_fixture or film_fixture or mask_fixture:
                 env["FELINEMA_TEST_DATA"] = str(data)
                 env["FELINEMA_TEST_EVIDENCE"] = str(directory / "evidence")
             report = directory / "tests.xml"
@@ -150,7 +155,7 @@ def main():
             synthetic_world = group in {"story-world-extraction-v7", "story-world-chunks-v7"}
             url = start_api(data, directory, env, synthetic_world=synthetic_world)
             env["FELINEMA_TEST_URL"] = url
-            if group in {"story-reference-archives-v7", "story-job-archives-v7", "factual-story-archives-v7", "factual-story-reexport-v7"}:
+            if group in {"story-reference-archives-v7", "story-job-archives-v7", "factual-story-archives-v7", "factual-story-reexport-v7", "story-font-archives-v7"}:
                 target = directory / "target"; target.mkdir()
                 target_data = target / "data"; target_data.mkdir()
                 env["FELINEMA_ARCHIVE_TARGET_URL"] = start_api(target_data, target, env)
