@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="24" time="68.484" timestamp="2026-10-17T23:25:40.957664+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_reproduces_real_mixed_script_glyphs_and_license_bytes" time="2.472" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[source_bytes]" time="0.002" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[embedded_license]" time="0.002" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[missing_license]" time="0.017" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[license_bytes]" time="0.017" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[family]" time="0.002" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[different_id]" time="0.001" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[runtime_alias]" time="0.071" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[bundle_identity]" time="0.069" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[source_path]" time="0.001" /><testcase classname="tests.test_story_font_archives_v7" name="test_completed_font_story_fresh_import_immediate_native_rebuild" time="12.530" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_export_requires_explicit_original_bytes" time="0.003" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_reexport_three_stores_preserves_original_closure_and_external_history" time="15.208" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_previews_are_job_bound_and_recheck_source_before_cached_result" time="3.228"><failure message="AssertionError: assert 400 == 422&#10; +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code&#10; +    where &lt;Response [400 Bad Request]&gt; = post('/api/subtitle-styles/preview', json={'format': '1:1', 'story_job_id': '070432e8477549679ccdd9b19218bf93', 'style': {'accent_color': '#e9b19b', 'allowed_families': [], 'animation': 'none', 'animation_intensity': 1.0, ...}, 'text': 'Alice 猫 — مرحبا'})&#10; +      where post = &lt;starlette.testclient.TestClient object at 0x7fab604b5b20&gt;.post">completed_font_story = (&lt;studio.store.Store object at 0x7fab5e95ae10&gt;, {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count'...d': 'original', 'metadata': {'duration': 0, 'family': 'FelinemaFixtureFont', 'has_audio': False, 'type': 'font'}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-301/test_imported_font_previews_ar0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fab606c93a0&gt;
+
+    def test_imported_font_previews_are_job_bound_and_recheck_source_before_cached_result(completed_font_story,tmp_path,monkeypatch):
+        from fastapi.testclient import TestClient
+        app,receipt,*_=imported_font_job(completed_font_story,tmp_path/'fresh');store=app.state.store;job=receipt['job']
+        no_generation(monkeypatch)
+        client=TestClient(app,headers={'X-Felinema':'1'})
+        info=client.get('/api/story/jobs/'+job['id']+'/archive-font')
+        assert info.status_code==200,info.text
+        assert info.json()['original_asset_id']==job['config']['subtitle_style']['font_asset']
+        assert info.json()['local_asset_id']==receipt['font']['local_asset_id']
+        style=job['config']['subtitle_style'];payload={'config':style,'text':'Alice 猫 — مرحبا','format':'1:1','story_job_id':job['id']}
+        png=client.post('/api/subtitles/preview',json=payload)
+        assert png.status_code==200,png.text
+        assert png.json()['image'].startswith('data:image/png;base64,')
+        animated={'style':style,'text':payload['text'],'format':'1:1','story_job_id':job['id']}
+        video=client.post('/api/subtitle-styles/preview',json=animated)
+        assert video.status_code==200,video.text
+        assert client.get(video.json()['video_url']).status_code==200
+        assert client.post('/api/subtitles/preview',json={key:part for key,part in payload.items() if key!='story_job_id'}).status_code==404
+        path=Path(store.asset(receipt['font']['local_asset_id'])['path']);path.write_bytes(b'changed source bytes')
+&gt;       assert client.post('/api/subtitle-styles/preview',json=animated).status_code==422
+E       AssertionError: assert 400 == 422
+E        +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code
+E        +    where &lt;Response [400 Bad Request]&gt; = post('/api/subtitle-styles/preview', json={'format': '1:1', 'story_job_id': '070432e8477549679ccdd9b19218bf93', 'style': {'accent_color': '#e9b19b', 'allowed_families': [], 'animation': 'none', 'animation_intensity': 1.0, ...}, 'text': 'Alice 猫 — مرحبا'})
+E        +      where post = &lt;starlette.testclient.TestClient object at 0x7fab604b5b20&gt;.post
+
+tests/test_story_font_archives_v7.py:215: AssertionError</failure></testcase><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[copied_context]" time="2.316"><failure message="TypeError: Store.enqueue() got an unexpected keyword argument 'execution_context'">completed_font_story = (&lt;studio.store.Store object at 0x7fab5e95ae10&gt;, {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count'...d': 'original', 'metadata': {'duration': 0, 'family': 'FelinemaFixtureFont', 'has_audio': False, 'type': 'font'}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-301/test_imported_font_rejects_loc0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fab5f2cb2c0&gt;
+damage = 'copied_context'
+
+    @pytest.mark.parametrize('damage',['copied_context','copied_receipt','wrong_local_id','license_bytes','wrong_bundle','foreign_history'])
+    def test_imported_font_rejects_local_authority_and_proof_tampering(completed_font_story,tmp_path,monkeypatch,damage):
+        from studio.story_font_lineage import load_font,KEY,LINEAGE_KEY
+        from studio.store import encoded
+        app,receipt,*_=imported_font_job(completed_font_story,tmp_path/'fresh');store=app.state.store;job=receipt['job']
+        no_generation(monkeypatch)
+        if damage=='copied_receipt':job,_=replay(app,job)
+        config=StoryConfig.model_validate(job['config']);context=job['execution_context']
+        if damage in {'copied_context','copied_receipt'}:
+&gt;           fake=store.enqueue({'mode':'story','config':job['config']},execution_context=context)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: Store.enqueue() got an unexpected keyword argument 'execution_context'
+
+tests/test_story_font_archives_v7.py:229: TypeError</failure></testcase><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[copied_receipt]" time="6.867"><failure message="TypeError: Store.enqueue() got an unexpected keyword argument 'execution_context'">completed_font_story = (&lt;studio.store.Store object at 0x7fab5e95ae10&gt;, {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count'...d': 'original', 'metadata': {'duration': 0, 'family': 'FelinemaFixtureFont', 'has_audio': False, 'type': 'font'}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-301/test_imported_font_rejects_loc1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fab604ea600&gt;
+damage = 'copied_receipt'
+
+    @pytest.mark.parametrize('damage',['copied_context','copied_receipt','wrong_local_id','license_bytes','wrong_bundle','foreign_history'])
+    def test_imported_font_rejects_local_authority_and_proof_tampering(completed_font_story,tmp_path,monkeypatch,damage):
+        from studio.story_font_lineage import load_font,KEY,LINEAGE_KEY
+        from studio.store import encoded
+        app,receipt,*_=imported_font_job(completed_font_story,tmp_path/'fresh');store=app.state.store;job=receipt['job']
+        no_generation(monkeypatch)
+        if damage=='copied_receipt':job,_=replay(app,job)
+        config=StoryConfig.model_validate(job['config']);context=job['execution_context']
+        if damage in {'copied_context','copied_receipt'}:
+&gt;           fake=store.enqueue({'mode':'story','config':job['config']},execution_context=context)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: Store.enqueue() got an unexpected keyword argument 'execution_context'
+
+tests/test_story_font_archives_v7.py:229: TypeError</failure></testcase><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[wrong_local_id]" time="2.326" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[license_bytes]" time="2.318" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[wrong_bundle]" time="2.425" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[foreign_history]" time="2.320" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets[origin]" time="3.908" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets[asset]" time="3.915" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets[license]" time="3.983" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets[manifest]" time="3.972" /></testsuite></testsuites>

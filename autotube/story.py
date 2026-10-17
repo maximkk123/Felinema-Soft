@@ -1078,8 +1078,8 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         check_preparation_binding(config,ctx)
         from studio.story_world_lineage import KEY,validate_job_lineage
         if (getattr(ctx,"execution_context",{}) or {}).get(KEY):validate_job_lineage(config,ctx)
-        from studio.subtitle_fonts import prepare_imported_font
-        ctx._subtitle_font_bundle=prepare_imported_font(config.subtitle_style,ctx)
+        from studio.story_font_lineage import prepare_story_font
+        ctx._subtitle_font_bundle=prepare_story_font(config,ctx)
         restored = _restore_completed_story(config, output_dir, ctx)
         if restored is not None:
             return restored
@@ -1476,6 +1476,9 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         atomic_json(output_dir/'factual-archive-origin.json',{'authentication':'external_history_not_authenticated',
             'sealed_factual':ctx.execution_context['sealed_factual'],'external_history':sealed.external_history,'truth_guarantee':False,
             'current_permission':{'paid_generation':False,'publication':False}})
+    if ctx.execution_context.get('story_archive_font'):
+        from studio.story_font_lineage import origin_artifact
+        atomic_json(output_dir/'font-archive-origin.json',origin_artifact(config,ctx))
     atomic_json(output_dir/"packaging-translation.json",packaging_translation)
     atomic_json(output_dir / "metadata.json", packaging_metadata)
     _write_story_blocks(output_dir,config,{"status":"in_progress", "scenes":plan_scenes})

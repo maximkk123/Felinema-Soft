@@ -1,0 +1,47 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="25.424798">
+<testsuite name="story-font-archives-v7.spec.ts" timestamp="2026-10-17T23:29:15.047Z" hostname="" tests="1" failures="0" skipped="0" time="23.806" errors="1">
+<testcase name="Story font ZIP keeps original font ID, renders job-bound previews and replays in a fresh store" classname="story-font-archives-v7.spec.ts" time="23.806">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../workspace/felinema-next-pronunciation/frontend/test-results/story-font-archives-v7-Sto-a82bd-nd-replays-in-a-fresh-store/test-failed-1.png]]
+
+[[ATTACHMENT|../workspace/felinema-next-pronunciation/frontend/test-results/story-font-archives-v7-Sto-a82bd-nd-replays-in-a-fresh-store/error-context.md]]
+
+[[ATTACHMENT|../workspace/felinema-next-pronunciation/frontend/test-results/story-font-archives-v7-Sto-a82bd-nd-replays-in-a-fresh-store/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  story-font-archives-v7.spec.ts:8:1 › Story font ZIP keeps original font ID, renders job-bound previews and replays in a fresh store 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByText('Голос и субтитры', { exact: true })
+
+
+      29 |   const out=resolve(root,'docs/requirements/evidence/font-transfer/browser');mkdirSync(out,{recursive:true});
+      30 |   const galleryButton=page.getByRole('button',{name:/Галерея субтитров/});
+    > 31 |   if(!await galleryButton.isVisible())await page.getByText('Голос и субтитры',{exact:true}).click();
+         |                                                                                             ^
+      32 |   await galleryButton.click();const dialog=page.getByRole('dialog');
+      33 |   if(!await dialog.getByLabel('Импортированный шрифт',{exact:true}).isVisible())await dialog.getByText('Оформление текста',{exact:true}).click();
+      34 |   await expect(dialog.getByLabel('Импортированный шрифт',{exact:true})).toHaveValue(info.font_asset_id);
+        at /workspace/felinema-next-pronunciation/frontend/tests/story-font-archives-v7.spec.ts:31:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/story-font-archives-v7-Sto-a82bd-nd-replays-in-a-fresh-store/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/story-font-archives-v7-Sto-a82bd-nd-replays-in-a-fresh-store/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/story-font-archives-v7-Sto-a82bd-nd-replays-in-a-fresh-store/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/story-font-archives-v7-Sto-a82bd-nd-replays-in-a-fresh-store/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="23.233880000000003">
+<testsuite name="story-font-archives-v7.spec.ts" timestamp="2026-10-17T23:30:24.694Z" hostname="" tests="1" failures="0" skipped="0" time="22.202" errors="0">
+<testcase name="Story font ZIP keeps original font ID, renders job-bound previews and replays in a fresh store" classname="story-font-archives-v7.spec.ts" time="22.202">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

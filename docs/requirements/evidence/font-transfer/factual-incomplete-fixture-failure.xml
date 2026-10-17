@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="7.293" timestamp="2026-10-17T23:31:01.811213+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_font_archives_v7" name="test_sealed_factual_and_font_receipts_survive_together_without_editorial_or_media_calls" time="6.733"><failure message="ValueError: Factual export requires the completed original episode and finalized metadata">tmp_path = PosixPath('/tmp/felinema-font-factual-tests-v2/test_sealed_factual_and_font_r0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fa7b97d56d0&gt;
+
+    def test_sealed_factual_and_font_receipts_survive_together_without_editorial_or_media_calls(tmp_path,monkeypatch):
+        from test_factual_spoken_v7 import prepare
+        from studio.runtime import atomic_json
+        from studio.api import create_app
+        from studio.story_job_archives import ExportRequest,export_job,import_job_archive
+        from autotube.story import run_story
+        source=Store(tmp_path/'original');service,_,episode,payload,calls=prepare(source.directory,monkeypatch)
+        asset=imported_font(source.directory/'assets/factual.ttf');source.add_asset(asset)
+        config=StoryConfig.model_validate(payload['config'])
+        config.subtitle_style=Subtitles(font_asset=asset['id'],animation='none',word_mode='phrase')
+        from studio.creative_policies import resolve_creative
+        config=resolve_creative(config) # Explicit visual-style change, as in the editor.
+        job=source.enqueue({**payload,'config':config.model_dump()});config=StoryConfig.model_validate(job['config'])
+        root=source.directory/'jobs'/job['id'];root.mkdir(parents=True)
+        atomic_json(root/'config.json',{key:job[key] for key in ('mode','kind','config','execution_context')})
+        result=run_story(config,root,JobContext(source.directory,job['id'],source.asset,lambda:False,lambda *_:None,execution_context=job['execution_context']))
+        source.finish_job(job['id'],'completed',result=result);assert len(calls)==5
+        original_proof=(root/'spoken-review.json').read_bytes()
+&gt;       exported=export_job(source,job['id'],ExportRequest(include_font_source=True))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_font_archives_v7.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+studio/story_job_archives.py:249: in export_job
+    closure,proof_blobs,factual_history=collect_closure(store,job,config)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+store = &lt;studio.store.Store object at 0x7fa7b97d5670&gt;
+job = {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count': None, 'animation_block_ids': None, 'animation_mode': 'loop', ...}, 'created': '2026-10-17T23:31:02.649446+00:00', 'error': None, ...}
+story = StoryConfig(mode='story', title='Unterricht', input_mode='script', script_source='user', generation_policy='allow', pi... subtitle_cues=None, subtitle_delivery=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+
+    def collect_closure(store,job,story):
+        """Read one completed episode and its exact proof; never export scheduler DB."""
+        if job['execution_context'].get('sealed_factual'):
+            from .runtime import JobContext
+            view,_=load_sealed_workflow(story,JobContext(store.directory,job['id'],store.asset,lambda:False,lambda *_:None,execution_context=job['execution_context']))
+            blobs={row.sha256:contained_file(view.directory,name) for name,row in view.closure.files.items()}
+            blobs.update({row.sha256:view.asset_paths[ident] for ident,row in view.closure.assets.items()})
+            return view.closure,blobs,view.external_history
+        from autotube.service import AutoTubeService
+        binding=job['execution_context']['factual_review']
+        service=AutoTubeService(store.directory,lambda _:None,lambda:[],lambda _:None)
+        episode=service.episode(binding['episode_id'])
+        if episode['job_id']!=job['id'] or episode['state'] not in {'ready','published'} or not episode.get('metadata'):
+&gt;           raise ValueError('Factual export requires the completed original episode and finalized metadata')
+E           ValueError: Factual export requires the completed original episode and finalized metadata
+
+studio/story_factual_archives.py:256: ValueError</failure></testcase></testsuite></testsuites>

@@ -1,9 +1,9 @@
 # Imported Story font transfer — implementation contract
 
-Status: design only, not implemented or verified. The preceding checkpoint
-5104bc8 supports repeated sealed factual transfer but still refuses font assets.
-This work extends the existing native revision ZIP; it does not introduce a
-second project archive format. Main/releases remain owned by the root agent.
+Status: implemented and verified in the bounded Story-font transport scope.
+Actual backend and Chromium evidence: `requirements/evidence/font-transfer/`.
+This extends the existing native revision ZIP. Main/releases remain owned by
+the root agent; full-project migration and live artistic acceptance remain open.
 
 ## Exact closure
 

@@ -27,6 +27,8 @@ from .story_reference_archives import (Strict,Blob,MAX_BYTES,MAX_MANIFEST,SHA,
 from .story_reference_analysis import file_hash,digest
 from .story_factual_archives import FactualClosure,FactualOrigin,DISPATCH_FIELDS,LINEAGE_KEY
 from .story_visual_archives import VisualSource
+from .story_font_archives import StoryFont
+from .story_font_lineage import FontOrigin
 
 NATIVE_FILE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,180}$')
 CACHE_DIR=re.compile(r'^(?:image|motion|reference-montage|voice|voice/phrase-cache|hook-voice|hook-voice/phrase-cache|prepared-script|thumbnail-source|stages/[a-z][a-z0-9_-]{0,70})/[a-f0-9]{64}$')
@@ -36,6 +38,7 @@ SUFFIXES={'.json','.mp4','.wav','.png','.jpg','.srt','.vtt','.ass','.diff','.ffc
 class ExportRequest(Strict):
     include_reference_sources: bool=Field(default=False,strict=True)
     include_factual_sources: bool=Field(default=False,strict=True)
+    include_font_source: bool=Field(default=False,strict=True)
 
 
 class NativeFile(Blob):
@@ -59,6 +62,8 @@ class Portable(Strict):
     factual: FactualClosure | None=None
     factual_history:list[FactualOrigin]=Field(default_factory=list,max_length=49)
     visual_sources:list[VisualSource]=Field(default_factory=list,max_length=10000)
+    font:StoryFont|None=None
+    font_history:list[FontOrigin]=Field(default_factory=list,max_length=49)
     digest: str=Field(pattern=SHA)
 
 
@@ -69,7 +74,7 @@ class RevisionManifest(Strict):
     portable: Portable
 
 
-def _supported(value,*,factual=False):
+def _supported(value,*,factual=False,font=False):
     """Do not silently discard a reference, permission or proof we cannot move."""
     from autotube.models import StoryConfig
     config=StoryConfig.model_validate(value['config'])
@@ -78,6 +83,9 @@ def _supported(value,*,factual=False):
     context=value.get('execution_context',{})
     safe_context={'publish_policy','story_rebuild_source_job_id','pipeline_frozen','story_archive_import'}
     if factual:safe_context|={'factual_review','sealed_factual',LINEAGE_KEY,*DISPATCH_FIELDS}
+    if font:
+        from .story_font_lineage import KEY as FONT_KEY,LINEAGE_KEY as FONT_LINEAGE_KEY
+        safe_context|={FONT_KEY,FONT_LINEAGE_KEY}
     if set(value)!={'id','mode','kind','revision','config','execution_context'}:
         raise ValueError('Неизвестный контракт исходного задания архива.')
     if value.get('mode')!='story' or config.mode!='story' or (not factual and (config.channel_id or config.episode_id)) or set(context)-safe_context:
@@ -95,7 +103,11 @@ def _supported(value,*,factual=False):
         raise ValueError('Перенос редактировавшейся истории задания ещё не реализован; исходный архив версий сохранён.')
     def assets(item):
         if isinstance(item,dict):
-            return any((key.endswith('asset_id') or key.endswith('asset_ids')) and bool(child) or assets(child) for key,child in item.items())
+            # EffectiveCreativeProfile repeats the selected font in values and
+            # decisions. Permit only that same original ID, never another font.
+            return any(((key.endswith('asset_id') or key.endswith('asset_ids') or key=='font_asset') and bool(child)
+                        and not (key=='font_asset' and font and config.subtitle_style and child==config.subtitle_style.font_asset))
+                       or assets(child) for key,child in item.items())
         return isinstance(item,list) and any(assets(child) for child in item)
     if assets(value['config']):
         raise ValueError('Перенос внешних image/audio/font/world assets требует отдельной карты ID; этот архив не обнуляет их настройки.')
@@ -167,17 +179,23 @@ def export_job(store,ident,request:ExportRequest):
     from autotube.story import _restore_completed_story
     directory=store.directory;job=store.job(ident);root=directory/'jobs'/ident
     source={key:job[key] for key in ('id','mode','kind','revision','config','execution_context')}
-    config=_supported(source,factual=bool(source['execution_context'].get('factual_review')))
+    has_font=bool(source['config'].get('subtitle_style',{}).get('font_asset')) if source['config'].get('subtitle_style') else False
+    config=_supported(source,factual=bool(source['execution_context'].get('factual_review')),font=has_font)
     if job['status']!='completed':raise Conflict('Для переносимого архива нужен завершённый Story.')
     with _edit_lock(root):
-        completed=_restore_completed_story(config,root,JobContext(directory,ident,store.asset,lambda:False,lambda *_:None,execution_context=source['execution_context']))
+        if has_font and not request.include_font_source:raise ValueError('Явно включите исходный TTF/OTF в архив Story; выбранный шрифт не заменяется.')
+        from .story_font_archives import collect_font,validate_output_bundle
+        font_context=JobContext(directory,ident,store.asset,lambda:False,lambda *_:None,execution_context=source['execution_context'])
+        font,font_blobs,font_bundle=collect_font(directory,config,font_context)
+        font_context._subtitle_font_bundle=font_bundle
+        completed=_restore_completed_story(config,root,font_context)
         if completed is None:raise ValueError('Нет проверенного completion исходного Story.')
         try:receipt=_json(contained_file(root,'cache-inputs.json').read_bytes())
         except FileNotFoundError:raise ValueError('В старом результате нет точного списка cache inputs. Сначала выполните обычную cache-only пересборку в новое задание; генерация не нужна.') from None
         if receipt.get('schema_version')!=1 or receipt.get('scope')!='exact_native_story_cache_dependencies':raise ValueError('Версия cache receipt не поддерживается.')
         canonical={key:value for key,value in receipt.items() if key!='digest'}
         if hashlib.sha256(json.dumps(canonical,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()!=receipt['digest']:raise ValueError('Cache receipt повреждён.')
-        contents={};files=[];blobs={};entries=[]
+        contents={};files=[];blobs=dict(font_blobs);entries=[]
         for row in receipt['entries']:
             relative=row['directory']
             if not CACHE_DIR.fullmatch(relative):raise ValueError('Неизвестная native cache directory; перенос не угадывает её смысл.')
@@ -199,7 +217,7 @@ def export_job(store,ident,request:ExportRequest):
         source_completion=_json((root/'completion.json').read_bytes())
         names=set(source_completion['files'])|{'completion.json'}
         for name in sorted(names):
-            if not NATIVE_FILE.fullmatch(name) or Path(name).suffix not in SUFFIXES:raise ValueError('Файл результата не поддерживается переносимым revision ZIP.')
+            if not NATIVE_FILE.fullmatch(name) or (Path(name).suffix not in SUFFIXES and name!='subtitle-fonts.zip'):raise ValueError('Файл результата не поддерживается переносимым revision ZIP.')
             path=contained_file(root,name)
             if name.endswith('.ffconcat'):
                 # Export recipes are never needed to reuse native paid outputs;
@@ -217,6 +235,14 @@ def export_job(store,ident,request:ExportRequest):
                           'bytes':len(item) if isinstance(item,bytes) else item.stat().st_size,'original_sha256':file_hash(path)})
         contents['revision-config.json']=_raw(source)
         files.append({'name':'revision-config.json','sha256':hashlib.sha256(contents['revision-config.json']).hexdigest(),'bytes':len(contents['revision-config.json']),'original_sha256':digest(source)})
+        if 'subtitle-fonts.zip' in contents:
+            if font is None:raise ValueError('Native font ZIP has no original font source closure')
+            validate_output_bundle(root/'subtitle-fonts.zip',font,font_bundle,{name:_json(item) for name,item in contents.items() if name.endswith('.json') and isinstance(item,bytes)})
+        font_history=[]
+        if font:
+            from .story_font_lineage import KEY as FONT_KEY,load_font,origin_history,validate_archive_history
+            if source['execution_context'].get(FONT_KEY):font_history=origin_history(load_font(config,font_context)[3])
+            validate_archive_history(font_history,source,font,{name:_json(item) for name,item in contents.items() if name.endswith('.json') and isinstance(item,bytes)})
         factual=None;factual_history=[]
         if source['execution_context'].get('factual_review'):
             from .story_factual_archives import collect_closure
@@ -240,6 +266,8 @@ def export_job(store,ident,request:ExportRequest):
         if factual is not None:value['portable']['factual']=factual
         if factual_history:value['portable']['factual_history']=factual_history
         if visual_sources:value['portable']['visual_sources']=[row.model_dump() for row in visual_sources]
+        if font:value['portable']['font']=font.model_dump()
+        if font_history:value['portable']['font_history']=font_history
         value['portable']['digest']=_portable_digest(value);RevisionManifest.model_validate(value)
         manifest_bytes=_raw(value)
         if len(manifest_bytes)>MAX_MANIFEST:raise ValueError('Описание переносимого архива превышает предел документа.')
@@ -276,8 +304,9 @@ def _check_tokens(value,allowed):
 def _stage_job(store,path,staging):
     import wave
     import struct
+    from fontTools.ttLib import TTLibError
     try:return _stage_job_contents(store,path,staging)
-    except (zipfile.BadZipFile,KeyError,TypeError,UnicodeError,EOFError,wave.Error,struct.error) as exc:
+    except (zipfile.BadZipFile,KeyError,TypeError,UnicodeError,EOFError,wave.Error,struct.error,TTLibError) as exc:
         raise ValueError('Повреждён или не поддерживается контракт переносимого Story ZIP.') from exc
 
 
@@ -296,7 +325,7 @@ def _stage_job_contents(store,path,staging):
         if _portable_digest(raw)!=manifest.portable.digest:raise ValueError('Digest revision ZIP не совпадает.')
         native={row.name:row for row in manifest.files}
         if len(native)!=len(manifest.files) or {'revision-config.json','completion.json','cache-inputs.json','blocks.json','script.json','output.mp4'}-set(native):raise ValueError('Нет полного описания завершённого Story.')
-        if any(Path(name).suffix not in SUFFIXES or name=='revision-manifest.json' for name in native):raise ValueError('Неизвестный материал исходного результата.')
+        if any((Path(name).suffix not in SUFFIXES and name!='subtitle-fonts.zip') or name=='revision-manifest.json' for name in native):raise ValueError('Неизвестный материал исходного результата.')
         blobs={};directories=set()
         for entry in manifest.portable.cache:
             if not CACHE_DIR.fullmatch(entry.directory) or entry.directory in directories:raise ValueError('Повторная или неизвестная native cache directory.')
@@ -319,6 +348,10 @@ def _stage_job_contents(store,path,staging):
                 row=Blob(sha256=part.sha256,bytes=part.bytes)
                 if row.sha256 in blobs and blobs[row.sha256]!=row:raise ValueError('Конфликт C2.9 source blob.')
                 blobs[row.sha256]=row
+        if manifest.portable.font:
+            for row in [manifest.portable.font.source,*manifest.portable.font.license_files.values()]:
+                if row.sha256 in blobs and blobs[row.sha256]!=row:raise ValueError('Конфликт font source blob.')
+                blobs[row.sha256]=row
         expected_names={'revision-manifest.json',*native,*('portable/blobs/'+sha for sha in blobs)}
         if set(names)!=expected_names:raise ValueError('ZIP содержит посторонний путь, задание или пропущенные материалы.')
         (staging/'native').mkdir();(staging/'blobs').mkdir()
@@ -334,7 +367,18 @@ def _stage_job_contents(store,path,staging):
         source=staging/'native'/name
         if source.stat().st_size>MAX_MANIFEST:raise ValueError('JSON результата превышает предел документа.')
         documents[name]=_json(source.read_bytes())
-    source=documents['revision-config.json'];config=_supported(source,factual=manifest.portable.factual is not None)
+    source=documents['revision-config.json'];config=_supported(source,factual=manifest.portable.factual is not None,font=manifest.portable.font is not None)
+    font_bundle=None
+    if manifest.portable.font:
+        from .story_font_archives import validate_font,validate_output_bundle
+        font=manifest.portable.font
+        font_source=staging/('original-font'+font.suffix);shutil.copyfile(staging/'blobs'/font.source.sha256,font_source)
+        font_bundle=validate_font(font,font_source,{name:staging/'blobs'/row.sha256 for name,row in font.license_files.items()},config.subtitle_style,staging/'font-runtime')
+        if 'subtitle-fonts.zip' in native:validate_output_bundle(staging/'native/subtitle-fonts.zip',font,font_bundle,documents)
+        from .story_font_lineage import validate_archive_history
+        validate_archive_history(manifest.portable.font_history,source,font,documents)
+    elif 'subtitle-fonts.zip' in native:raise ValueError('Native font ZIP has no original font source closure')
+    elif manifest.portable.font_history:raise ValueError('Font history has no font source closure')
     from .story_visual_archives import validate_sources
     validate_sources(config,manifest.portable.visual_sources)
     if manifest.portable.factual:
@@ -357,7 +401,8 @@ def _stage_job_contents(store,path,staging):
     if manifest.portable.source_completion_sha256!=native['completion.json'].original_sha256:
         raise ValueError('Исходный completion SHA не соответствует описанию архива.')
     original=documents.get(completion.get('config_file')) if completion.get('identity_version')==VERSION else source['config']
-    if not matches(config,completion,original):raise ValueError('Настройки не соответствуют завершённому Story.')
+    original_font_identity=documents.get('captions.json',{}).get('imported_font',{}).get('bundle_identity')
+    if not matches(config,completion,original,font_bundle,original_font_identity=original_font_identity):raise ValueError('Настройки не соответствуют завершённому Story.')
     expected_files={name for name in completion['files'] if not name.endswith('.ffconcat')}
     if set(native)!=expected_files|{'completion.json','revision-config.json'}:raise ValueError('Состав готового Story неполон или содержит посторонние документы.')
     if any(native[name].original_sha256!=sha for name,sha in completion['files'].items() if name in native):raise ValueError('Original completion SHA не совпадают с историей преобразования.')
@@ -429,6 +474,7 @@ def inspect_job_archive(store,path):
     return {'archive_sha256':file_hash(path),'manifest_digest':manifest.portable.digest,'source_job_id':manifest.job_id,
             'title':documents['revision-config.json']['config']['title'],'cache_entries':len(manifest.portable.cache),
             'profiles_included':bool(manifest.portable.reference_archive),'factual_proof_included':bool(manifest.portable.factual),'prior_external_origins':len(manifest.portable.factual_history),'authentication':'external_history_not_authenticated',
+            'font':({'original_name':manifest.portable.font.original_name,'family':manifest.portable.font.family,'source_sha256':manifest.portable.font.source.sha256,'license_status':manifest.portable.font.license_status,'prior_external_origins':len(manifest.portable.font_history)} if manifest.portable.font else None),
             'requires_explicit_acceptance':True,'paid_calls':0,'source_files_preserved':True,'ready_to_generate':False}
 
 
@@ -466,6 +512,15 @@ def import_job_archive(store,path,*,expected_sha256,accept_external_history=Fals
         visual_sources={row.source_id:row.digest for row in manifest.portable.visual_sources}
         if saved_intent and intent.get('visual_sources',{})!=visual_sources:raise Conflict('C2.9 source closure changed after import; it is not overwritten')
         if visual_sources:intent['visual_sources']=visual_sources
+        if manifest.portable.font:
+            from .story_font_archives import plan_mapping,preflight_install
+            intent['font']=plan_mapping(store,manifest.portable.font,intent)
+            preflight_install(store,manifest.portable.font,intent['font'])
+        font_history=[row.model_dump() for row in manifest.portable.font_history]
+        if saved_intent and intent.get('font_history',[])!=font_history:raise Conflict('Font origin history changed after import; it is not overwritten')
+        if font_history:
+            if expected_sha256 in {row['archive_sha256'] for row in font_history}:raise ValueError('Cyclic font archive history')
+            intent['font_history']=font_history
         local_id=intent['local_job_id'];job_root=directory/'jobs'/local_id
         with store.connection() as db:
             existing=db.execute('SELECT id,external_id FROM jobs WHERE id=? OR external_id=?',(local_id,'story-archive:'+expected_sha256)).fetchall()
@@ -513,6 +568,10 @@ def import_job_archive(store,path,*,expected_sha256,accept_external_history=Fals
         atomic_json(intent_path,intent)
         job_root.mkdir(parents=True,exist_ok=True)
         atomic_json(job_root/'archive-import.json',intent)
+        if manifest.portable.font:
+            from .story_font_archives import install_font
+            font=manifest.portable.font
+            install_font(store,font,intent['font'],{row.sha256:staging/'blobs'/row.sha256 for row in (font.source,*font.license_files.values())},origin)
         install_sources(directory,manifest.portable.visual_sources,{part.sha256:staging/'blobs'/part.sha256 for source in manifest.portable.visual_sources for part in (source.image,*source.clips)},origin)
         if manifest.portable.factual:
             from .story_factual_archives import install_closure
@@ -547,6 +606,9 @@ def import_job_archive(store,path,*,expected_sha256,accept_external_history=Fals
         if manifest.portable.factual:
             context['factual_review']=documents['revision-config.json']['execution_context']['factual_review']
             context['sealed_factual']={'version':1,'digest':manifest.portable.factual.digest,'archive_sha256':expected_sha256}
+        if manifest.portable.font:
+            from .story_font_lineage import KEY as FONT_KEY
+            context[FONT_KEY]={'version':1,'digest':manifest.portable.font.digest,'archive_sha256':expected_sha256}
         result=local_documents['completion.json']['result']|{'imported_external_result':True,'archive_origin':origin,'import_operation_paid_calls':0,
                     'files':sorted(active_names|{'archive-import.json'})}
         now=timestamp()
@@ -569,10 +631,24 @@ def register_job_archives(app,directory,store):
     from starlette.datastructures import UploadFile
     root=Path(directory)/'cache/story-archives'
 
+    @app.get('/api/story/jobs/{ident}/archive-font')
+    def archive_font(ident:str):
+        from autotube.models import StoryConfig
+        from .story_font_lineage import KEY,load_font
+        job=store.job(ident)
+        if job['mode']!='story':raise ValueError('Font preview requires a Story job')
+        if not job['execution_context'].get(KEY):return None
+        config=StoryConfig.model_validate(job['config'])
+        ctx=JobContext(Path(directory),ident,store.asset,lambda:False,lambda *_:None,execution_context=job['execution_context'])
+        row,_,asset,_=load_font(config,ctx)
+        return {'original_asset_id':row.original_asset_id,'local_asset_id':asset['id'],'name':row.original_name,
+                'family':row.family,'sha256':row.source.sha256,'license_status':row.license_status,
+                'authentication':'external_history_not_authenticated'}
+
     @app.post('/api/story/jobs/{ident}/history/{revision}/export')
     def export(ident:str,revision:int,body:ExportRequest):
         from .job_revisions import _snapshot
-        return _snapshot(store,ident,revision,portable=True,include_reference_sources=body.include_reference_sources,include_factual_sources=body.include_factual_sources)
+        return _snapshot(store,ident,revision,portable=True,include_reference_sources=body.include_reference_sources,include_factual_sources=body.include_factual_sources,include_font_source=body.include_font_source)
 
     @app.get('/api/story/archives/exports/{ident}')
     def download(ident:str):

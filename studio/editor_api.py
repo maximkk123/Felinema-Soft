@@ -23,6 +23,7 @@ class SubtitlePreview(StrictModel):
     resolution: Literal[360,480,720,1080] = 360
     asset_id: str | None = None
     source_time: float = Field(0,ge=0)
+    story_job_id: str | None = Field(default=None,pattern=r'^[a-f0-9]{32}$')
 
 
 # Conservative visual settings; the original reference videos were not supplied.
@@ -149,8 +150,8 @@ def create_router(directory:Path,store,enqueue):
                 cues=cfg.cues or [Cue(start=0,end=max(2,payload.time+.5),text=payload.text)]
                 ctx=JobContext(directory,'subtitle-preview',store.asset,lambda:False,lambda *args:None)
                 from .paths import resource_root
-                from .subtitle_fonts import prepare_imported_font
-                font_bundle=prepare_imported_font(cfg,ctx)
+                from .story_font_lineage import preview_font
+                font_bundle=preview_font(cfg,directory,store,payload.story_job_id)
                 fonts=font_bundle.directory if font_bundle else resource_root()/'assets/fonts'
                 write_subtitles(cues,cfg,folder,width,height,font_bundle=font_bundle,export_fonts=False)
                 output=folder/'preview.png'

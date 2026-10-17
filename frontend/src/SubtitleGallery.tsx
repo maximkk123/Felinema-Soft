@@ -15,6 +15,7 @@ export function SubtitleGallery({
   format = "9:16",
   selectionContext,
   showCueEditor = true,
+  storyJobId,
 }: {
   value: Config;
   onChange: (style: Config) => void;
@@ -24,6 +25,7 @@ export function SubtitleGallery({
   format?: string;
   selectionContext?: Config;
   showCueEditor?: boolean;
+  storyJobId?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [styles, setStyles] = useState<Config[]>([]);
@@ -45,6 +47,7 @@ export function SubtitleGallery({
   const [playingPreview, setPlayingPreview] = useState<string | null>(null);
   const [resolvedStyle, setResolvedStyle] = useState<Config | null>(null);
   const [selectionReport, setSelectionReport] = useState<Config | null>(null);
+  const [archiveFont, setArchiveFont] = useState<Config | null>(null);
   const contextKey = JSON.stringify(selectionContext || {});
   const policyKeys = new Set(["selection_mode", "allowed_families", "auto_keywords", "style_locks", "cues"]);
   const patch = (v: Config) => setDraft((d) => {
@@ -67,6 +70,14 @@ export function SubtitleGallery({
     if (open) refresh().catch((e) => setError(e.message));
   }, [open]);
   useEffect(() => {
+    setArchiveFont(null);
+    if (!open || !storyJobId) return;
+    const controller = new AbortController();
+    api<Config | null>(`/story/jobs/${encodeURIComponent(storyJobId)}/archive-font`, { signal: controller.signal })
+      .then(setArchiveFont).catch(e => { if (e.name !== 'AbortError') setError(e.message); });
+    return () => controller.abort();
+  }, [open, storyJobId]);
+  useEffect(() => {
     if (!open || !draft) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
@@ -84,6 +95,7 @@ export function SubtitleGallery({
           time,
           format,
           resolution: 360,
+          ...(storyJobId ? { story_job_id: storyJobId } : {}),
           ...(assetId ? { asset_id: assetId, source_time: 0 } : {}),
         }),
         signal: controller.signal,
@@ -95,7 +107,7 @@ export function SubtitleGallery({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [open, draft, text, time, format, assetId, contextKey]);
+  }, [open, draft, text, time, format, assetId, contextKey, storyJobId]);
   useEffect(() => {
     if (!open || !animated) return;
     const controller = new AbortController();
@@ -108,7 +120,7 @@ export function SubtitleGallery({
         : { style: draft };
       const result = await api<Config>("/subtitle-styles/preview", {
         method: "POST",
-        body: JSON.stringify({ style: resolved.style, text, format, language: "ru" }),
+        body: JSON.stringify({ style: resolved.style, text, format, language: "ru", ...(storyJobId ? { story_job_id: storyJobId } : {}) }),
         signal: controller.signal,
       });
       setAnimatedUrl(result.video_url);
@@ -116,7 +128,7 @@ export function SubtitleGallery({
       finally { if (!controller.signal.aborted) setAnimatedBusy(false); }
     }, 350);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [open, animated, draft, text, format, contextKey]);
+  }, [open, animated, draft, text, format, contextKey, storyJobId]);
   const select = async (item: Config) => {
     setBusy(true);
     try {
@@ -334,8 +346,9 @@ export function SubtitleGallery({
                   value={styling.font_asset || ""}
                   options={[
                     ["", "Системный шрифт"],
+                    ...(archiveFont ? [[archiveFont.original_asset_id, `${archiveFont.name} · из Story ZIP`] as [string, string]] : []),
                     ...assets
-                      .filter((a) => a.category === "font")
+                      .filter((a) => a.category === "font" && (!archiveFont || ![archiveFont.original_asset_id,archiveFont.local_asset_id].includes(a.id)))
                       .map((a) => [a.id, a.name] as [string, string]),
                   ]}
                   onChange={(v) => patch({ font_asset: v || null })}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="38" time="75.758" timestamp="2026-10-17T23:27:07.971648+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_reproduces_real_mixed_script_glyphs_and_license_bytes" time="2.513" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[source_bytes]" time="0.002" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[embedded_license]" time="0.002" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[missing_license]" time="0.018" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[license_bytes]" time="0.018" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[family]" time="0.002" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[different_id]" time="0.001" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[runtime_alias]" time="0.074" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[bundle_identity]" time="0.073" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_closure_rejects_modified_source_license_identity[source_path]" time="0.001" /><testcase classname="tests.test_story_font_archives_v7" name="test_completed_font_story_fresh_import_immediate_native_rebuild" time="11.855" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_export_requires_explicit_original_bytes" time="0.003" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_reexport_three_stores_preserves_original_closure_and_external_history" time="6.926"><failure message="ValueError: Перенос внешних image/audio/font/world assets требует отдельной карты ID; этот архив не обнуляет их настройки.">completed_font_story = (&lt;studio.store.Store object at 0x7f4bce764860&gt;, {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count'...d': 'original', 'metadata': {'duration': 0, 'family': 'FelinemaFixtureFont', 'has_audio': False, 'type': 'font'}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-303/test_font_reexport_three_store0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4bce343920&gt;
+
+    def test_font_reexport_three_stores_preserves_original_closure_and_external_history(completed_font_story,tmp_path,monkeypatch):
+        from studio.story_job_archives import ExportRequest,export_job,import_job_archive,inspect_job_archive
+        from studio.story_font_lineage import KEY,LINEAGE_KEY,load_font
+        from studio.api import create_app
+        app,receipt,archive,first=imported_font_job(completed_font_story,tmp_path/'first')
+        no_generation(monkeypatch)
+        child,root=replay(app,receipt['job']);store=app.state.store
+&gt;       exported=export_job(store,child['id'],ExportRequest(include_font_source=True))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_font_archives_v7.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+studio/story_job_archives.py:182: in export_job
+    config=_supported(source,factual=bool(source['execution_context'].get('factual_review')),font=has_font)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'config': {'adapt_script': False, 'animated_scene_count': None, 'animation_block_ids': None, 'animation_mode': 'loop'...tion': 'external_history_not_authenticated'}, ...}, 'id': '33f3ca032d144de88de160ecd28108c4', 'kind': 'automatic', ...}
+
+    def _supported(value,*,factual=False,font=False):
+        """Do not silently discard a reference, permission or proof we cannot move."""
+        from autotube.models import StoryConfig
+        config=StoryConfig.model_validate(value['config'])
+        if config.world_extraction.mode!='off':
+            raise ValueError('Перенос подтверждения извлечённого мира ещё не поддержан: нужны точный источник, история кандидата и проверяемое решение. Исходный Story сохранён; подтверждение не удаляется и не подделывается.')
+        context=value.get('execution_context',{})
+        safe_context={'publish_policy','story_rebuild_source_job_id','pipeline_frozen','story_archive_import'}
+        if factual:safe_context|={'factual_review','sealed_factual',LINEAGE_KEY,*DISPATCH_FIELDS}
+        if font:
+            from .story_font_lineage import KEY as FONT_KEY,LINEAGE_KEY as FONT_LINEAGE_KEY
+            safe_context|={FONT_KEY,FONT_LINEAGE_KEY}
+        if set(value)!={'id','mode','kind','revision','config','execution_context'}:
+            raise ValueError('Неизвестный контракт исходного задания архива.')
+        if value.get('mode')!='story' or config.mode!='story' or (not factual and (config.channel_id or config.episode_id)) or set(context)-safe_context:
+            raise ValueError('Этот тип Story или execution context пока не поддерживает перенос. Исходное задание и его доказательства сохранены; чужие полномочия не импортируются.')
+        if factual and not context.get('factual_review'):raise ValueError('Factual proof has no native execution binding')
+        if ('publish_policy' in context and context['publish_policy'] not in ({'never','scheduled'} if factual else {'never'})) or ('pipeline_frozen' in context and type(context['pipeline_frozen']) is not bool):
+            raise ValueError('Архив не переносит полномочия выполнения или публикации.')
+        if 'story_rebuild_source_job_id' in context and not re.fullmatch(r'[a-f0-9]{32}',str(context['story_rebuild_source_job_id'])):
+            raise ValueError('Некорректная ссылка на исходное задание; чужое задание не импортируется.')
+        if 'story_archive_import' in context:
+            origin=context['story_archive_import']
+            if not isinstance(origin,dict) or set(origin)!={'archive_sha256','authentication','accepted_at'} or not re.fullmatch(SHA,str(origin['archive_sha256'])) or origin['authentication']!='external_history_not_authenticated':
+                raise ValueError('Некорректная история внешнего происхождения.')
+        if value.get('revision',0)!=0:
+            raise ValueError('Перенос редактировавшейся истории задания ещё не реализован; исходный архив версий сохранён.')
+        def assets(item):
+            if isinstance(item,dict):
+                return any((key.endswith('asset_id') or key.endswith('asset_ids') or key=='font_asset') and bool(child) or assets(child) for key,child in item.items())
+            return isinstance(item,list) and any(assets(child) for child in item)
+        asset_config=value['config']
+        if font and asset_config.get('subtitle_style'):
+            asset_config={**asset_config,'subtitle_style':{**asset_config['subtitle_style'],'font_asset':None}}
+        if assets(asset_config):
+&gt;           raise ValueError('Перенос внешних image/audio/font/world assets требует отдельной карты ID; этот архив не обнуляет их настройки.')
+E           ValueError: Перенос внешних image/audio/font/world assets требует отдельной карты ID; этот архив не обнуляет их настройки.
+
+studio/story_job_archives.py:112: ValueError</failure></testcase><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_previews_are_job_bound_and_recheck_source_before_cached_result" time="3.431" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[copied_context]" time="2.951" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[copied_receipt]" time="7.314" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[wrong_local_id]" time="2.594" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[license_bytes]" time="2.388" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[wrong_bundle]" time="2.383" /><testcase classname="tests.test_story_font_archives_v7" name="test_imported_font_rejects_local_authority_and_proof_tampering[foreign_history]" time="2.571" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets[origin]" time="3.950" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets[asset]" time="3.989" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets[license]" time="4.058" /><testcase classname="tests.test_story_font_archives_v7" name="test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets[manifest]" time="4.124" /><testcase classname="tests.test_story_font_archives_v7" name="test_native_font_download_zip_rejects_unsafe_or_unreproducible_bytes[traversal]" time="1.079" /><testcase classname="tests.test_story_font_archives_v7" name="test_native_font_download_zip_rejects_unsafe_or_unreproducible_bytes[duplicate]" time="1.034" /><testcase classname="tests.test_story_font_archives_v7" name="test_native_font_download_zip_rejects_unsafe_or_unreproducible_bytes[manifest]" time="1.039" /><testcase classname="tests.test_story_font_archives_v7" name="test_native_font_download_zip_rejects_unsafe_or_unreproducible_bytes[changed_alias]" time="1.079" /><testcase classname="tests.test_story_font_archives_v7" name="test_native_font_download_zip_rejects_unsafe_or_unreproducible_bytes[missing_license]" time="1.540" /><testcase classname="tests.test_story_font_archives_v7" name="test_native_font_download_zip_rejects_unsafe_or_unreproducible_bytes[compression_bomb]" time="1.096" /><testcase classname="tests.test_story_font_archives_v7" name="test_native_font_download_zip_rejects_unsafe_or_unreproducible_bytes[symlink]" time="1.023" /><testcase classname="tests.test_story_font_archives_v7" name="test_hostile_font_story_zip_is_rejected_before_asset_or_job_promotion[source_blob]" time="0.822" /><testcase classname="tests.test_story_font_archives_v7" name="test_hostile_font_story_zip_is_rejected_before_asset_or_job_promotion[missing_closure]" time="0.829" /><testcase classname="tests.test_story_font_archives_v7" name="test_hostile_font_story_zip_is_rejected_before_asset_or_job_promotion[license_fact]" time="0.832" /><testcase classname="tests.test_story_font_archives_v7" name="test_hostile_font_story_zip_is_rejected_before_asset_or_job_promotion[original_id]" time="0.850" /><testcase classname="tests.test_story_font_archives_v7" name="test_hostile_font_story_zip_is_rejected_before_asset_or_job_promotion[foreign_binding]" time="1.003" /><testcase classname="tests.test_story_font_archives_v7" name="test_hostile_font_story_zip_is_rejected_before_asset_or_job_promotion[bundle]" time="0.952" /><testcase classname="tests.test_story_font_archives_v7" name="test_hostile_font_story_zip_is_rejected_before_asset_or_job_promotion[font_history]" time="0.814" /></testsuite></testsuites>

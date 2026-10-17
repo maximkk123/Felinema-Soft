@@ -2013,3 +2013,44 @@ claims_finish остаётся отдельным checkpoint; перед инт�
 font closure/validator + baseline refusal test, затем native resolver/lineage,
 fresh cache-only и gallery browser verification. World extraction ZIP guard
 сохранён; multipart extraction f678d3c требует отдельного будущего resolver.
+## 17 октября — готовый Story ZIP с исходным TTF/OTF и локальной картой шрифта
+
+Реализован следующий ограниченный этап переноса внутри прежнего revision ZIP.
+Явное include_font_source включает точные original TTF/OTF, license name records
+13/14, bundled license bytes, SHA-манифест исходного и воспроизводимого fallback
+комплекта. Валидатор проверяет вложенный subtitle-fonts.zip, тип/размер/декодируемость
+шрифта, traversal/duplicates/symlinks/compression bounds и каждую зависимость до
+продвижения. Исходные asset ID/config/C2.9 baseline/source completion не меняются.
+Durable import intent фиксирует original→local asset mapping до доступного задания;
+местная пересборка получает server-owned DB nonce с source revision/config/context
+и exact child config. Public context не выдаёт такое разрешение. Retry сохраняет
+origin и локальные изменения; совпадающий local font content можно переиспользовать.
+
+Обычный native font resolver не ослаблен: узкая проверенная карта применяется
+только к шрифту конкретного импортированного Story. Она проверяется до готового
+completion и до PNG/animated preview. UI сохраняет исходный выбор, показывает
+«из Story ZIP», embedded license status и явное принятие внешней истории. Новое
+font-archive-origin.json входит в completion и переносит прежние внешние receipts
+при повторном source→fresh1→fresh2. Factual и font lineage сосуществуют; новые
+paid/publication права не импортируются. Формат исходного completion и paid cache
+ключи не изменялись; применяется общий exact/canonical numeric matcher.
+
+Проверено: 38 основных + 3 дополнительных + 1 factual/font + 1 malformed font
+case = 43 разных focused tests; существующая native archive/subtitle/factual
+регрессия 142 passed/293.77с. Chromium 1 passed/23.2с: actual export/download,
+fresh inspect/import, job-bound PNG/video gallery, native worker с запрещёнными
+TTS/image/I2V/editorial calls. 2 audio/2 image/2 motion cache hits; narration.wav,
+обе ASS дорожки и downloadable font ZIP сохраняют точный SHA. MP4 с аудио и
+animated preview полностью декодированы, смешанный Latin/CJK/Arabic PNG просмотрен.
+Frontend production build прошёл. Claims_finish независимо просмотрел границы
+proof/ZIP/local authority/crash без подтверждённых blockers; tests им не повторялись.
+Первоначальные test/fixture/locator failures сохранены вместе с исправленными
+отчётами: docs/requirements/evidence/font-transfer/. A1 migration entries остаются
+partial; TASKS/index обновляет root после объединения.
+
+Не закрыты весь перенос проекта и полное ТЗ: courses, edited history, human C2.9
+approvals, extraction lineage, другие external image/audio/world assets, замена
+исходного font ID, native Windows/macOS/AE и live/4K artistic acceptance. Следующий
+шаг после root integration — следующий отдельный миграционный gap по согласованному
+контракту; не очищать прежние proof ради успешного ZIP. Локальные API этого browser
+прогона остановлены; ключи, платные запросы и публикация не использовались.

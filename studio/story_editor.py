@@ -357,6 +357,9 @@ def register_story_editor(app, directory, store, enqueue, preflight):
         from .story_factual_archives import LINEAGE_KEY,issue_lineage
         if receipt:=issue_lineage(directory,source,child_story,external_id):
             context[LINEAGE_KEY]=receipt
+        from .story_font_lineage import LINEAGE_KEY as FONT_LINEAGE_KEY,issue_receipt as issue_font_receipt
+        if receipt:=issue_font_receipt(directory,source,StoryConfig.model_validate(config),external_id):
+            context[FONT_LINEAGE_KEY]=receipt
         return enqueue({"mode": source["mode"], "config": config, "kind": "automatic",
                         "project_id": source.get("project_id"), "execution_context": context,
                         "external_id": external_id})

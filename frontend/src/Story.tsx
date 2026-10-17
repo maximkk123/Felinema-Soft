@@ -718,6 +718,7 @@ export function Story({
               />
               <SubtitleGallery
                 showCueEditor={false}
+                storyJobId={job?.id}
                 assets={assets}
                 value={
                   c.subtitle_style || {

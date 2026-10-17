@@ -148,7 +148,7 @@ class StyleStore:
         return self.get(ident)
 
 
-def render_style_preview(style, output_dir: Path, ctx, *, language="ru", animated=True, width=640, height=360, text=None):
+def render_style_preview(style, output_dir: Path, ctx, *, language="ru", animated=True, width=640, height=360, text=None, font_bundle=None):
     """Gallery uses known illustrative timestamps, not fabricated ASR evidence."""
     from .models import Cue, Word, Subtitles
     from .subtitles import write_subtitles
@@ -162,7 +162,7 @@ def render_style_preview(style, output_dir: Path, ctx, *, language="ru", animate
     cue = Cue(start=.25,end=2.7,text=text,words=timings,speaker="Александра" if language=="ru" else "Alex")
     config = style if isinstance(style,Subtitles) else Subtitles.model_validate(style)
     from .subtitle_fonts import prepare_imported_font
-    font_bundle=prepare_imported_font(config,ctx)
+    font_bundle=font_bundle or prepare_imported_font(config,ctx)
     fonts_dir=font_bundle.directory if font_bundle else None
     write_subtitles([cue],config,output_dir,width,height,selection_context={"timing_source":"illustrative_not_ASR"},font_bundle=font_bundle,export_fonts=False)
     extension = "mp4" if animated else "png"
@@ -221,7 +221,7 @@ def create_router(data_dir: Path):
     def draft_preview(payload:dict=Body(...)):
         from .models import Subtitles
         from .timeline import dimensions
-        if set(payload)-{"style","language","format","text"}:
+        if set(payload)-{"style","language","format","text","story_job_id"}:
             raise ValueError("Неизвестные параметры предпросмотра.")
         language=payload.get("language","ru");aspect=payload.get("format","16:9")
         text=payload.get("text")
@@ -230,9 +230,13 @@ def create_router(data_dir: Path):
         if text is not None and (not isinstance(text,str) or not 1<=len(text)<=2000):
             raise ValueError("Текст образца: 1–2000 символов.")
         style=Subtitles.model_validate(payload.get("style",{}))
-        from .subtitle_fonts import prepare_imported_font
+        from .story_font_lineage import preview_font
+        import re
+        job_id=payload.get('story_job_id')
+        if job_id is not None and (not isinstance(job_id,str) or not re.fullmatch(r'[a-f0-9]{32}',job_id)):
+            raise ValueError('Invalid Story preview job ID')
         ctx=JobContext(Path(data_dir),"subtitle-preview",asset_store.asset,lambda:False,lambda *_:None)
-        font_bundle=prepare_imported_font(style,ctx)
+        font_bundle=preview_font(style,Path(data_dir),asset_store,job_id)
         identity=[style.model_dump(),language,aspect,text,STYLE_VERSION]
         if font_bundle:identity.append(font_bundle.identity)
         key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
@@ -241,7 +245,7 @@ def create_router(data_dir: Path):
             if not (folder/"preview.mp4").is_file():
                 ctx=JobContext(Path(data_dir),"subtitle-preview",asset_store.asset,lambda:False,lambda *_:None)
                 width,height=dimensions(360,aspect)
-                render_style_preview(style,folder,ctx,language=language,width=width,height=height,text=text)
+                render_style_preview(style,folder,ctx,language=language,width=width,height=height,text=text,font_bundle=font_bundle)
         return {"video_url":"/api/subtitle-styles/previews/"+key+".mp4","timing_source":"illustrative_not_ASR","renderer":"libass"}
 
     @router.post("/resolve")

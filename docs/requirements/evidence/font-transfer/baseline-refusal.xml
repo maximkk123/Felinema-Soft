@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="20.507" timestamp="2026-10-17T23:15:54.779707+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_font_archives_v7" name="test_completed_font_story_fresh_import_immediate_native_rebuild" time="18.406"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for ExportRequest&#10;include_font_source&#10;  Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden">completed_font_story = (&lt;studio.store.Store object at 0x7fc5eb212f30&gt;, {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count'...d': 'original', 'metadata': {'duration': 0, 'family': 'FelinemaFixtureFont', 'has_audio': False, 'type': 'font'}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-276/test_completed_font_story_fres0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fc5eaea76b0&gt;
+
+    def test_completed_font_story_fresh_import_immediate_native_rebuild(completed_font_story,tmp_path,monkeypatch):
+        from uuid import uuid4
+        from fastapi.testclient import TestClient
+        from autotube.story import run_story
+        from studio.api import create_app
+        from studio.story_job_archives import ExportRequest,export_job,import_job_archive
+        store,job,config,root,asset=completed_font_story
+        original={path.name:file_hash(path) for path in root.iterdir() if path.is_file()}
+&gt;       exported=export_job(store,job['id'],ExportRequest(include_font_source=True))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for ExportRequest
+E       include_font_source
+E         Extra inputs are not permitted [type=extra_forbidden, input_value=True, input_type=bool]
+E           For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+tests/test_story_font_archives_v7.py:97: ValidationError</failure></testcase></testsuite></testsuites>
