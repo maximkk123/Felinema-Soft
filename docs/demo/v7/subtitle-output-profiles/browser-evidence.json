@@ -1,0 +1,39 @@
+{
+  "real_api": true,
+  "profile_snapshot_version": 2,
+  "profiles": {
+    "short": {
+      "spoken": {
+        "files": [
+          "vtt"
+        ],
+        "embed": true
+      },
+      "display": {
+        "files": [],
+        "embed": false
+      },
+      "default_track": "spoken"
+    },
+    "long": {
+      "spoken": {
+        "files": [
+          "srt"
+        ],
+        "embed": true
+      },
+      "display": {
+        "files": [
+          "srt"
+        ],
+        "embed": true
+      },
+      "default_track": "display"
+    }
+  },
+  "preview_without_generation": true,
+  "saved_and_reloaded": true,
+  "translations_preserved": true,
+  "paid_calls": 0,
+  "published": false
+}

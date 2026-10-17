@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter, model
 
 # Explicit and reviewed paths only. Credentials, endpoints, tariffs, budgets,
 # rights, publication permissions and executable/model paths are not delegable.
-FIELDS = {
+_V1_FIELDS = {
     'visual_style': 'Визуальный стиль', 'style_profile': 'Паспорт стиля',
     'character_mode': 'Режим персонажей', 'characters': 'Описание персонажей',
     'recurring_characters': 'Постоянные персонажи', 'character_lock': 'Постоянство персонажей',
@@ -49,6 +49,10 @@ FIELDS = {
     'camera': 'Траектория камеры', 'scene_camera': 'Камера по сценам', 'seed': 'Seed',
     'pipeline.profile_id': 'Конвейер',
 }
+# Stored v1 snapshots bind exactly their original field projection. Growing
+# FIELDS must never rewrite or invalidate immutable jobs and archive evidence.
+FIELDS = {**_V1_FIELDS, 'subtitle_delivery': 'Дорожки и экспорт субтитров'}
+SNAPSHOT_FIELDS = {1: tuple(_V1_FIELDS), 2: tuple(FIELDS)}
 NUMERIC = {'generation_count', 'animated_scene_count', 'target_duration_seconds', 'duration_min_seconds',
            'duration_max_seconds', 'duration_tolerance_seconds', 'clip_seconds', 'speech_speed',
            'audio.music_volume', 'image_width', 'image_height', 'fps', 'seed'}
@@ -91,7 +95,7 @@ class PropertyPolicy(BaseModel):
 
 class EffectiveCreativeProfile(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
-    version: Literal[1] = 1
+    version: Literal[1, 2] = 2
     policy_sha256: str = Field(pattern=r'^[0-9a-f]{64}$')
     effective_sha256: str = Field(pattern=r'^[0-9a-f]{64}$')
     snapshot_sha256: str = Field(pattern=r'^[0-9a-f]{64}$')
@@ -197,7 +201,7 @@ def policy_values(config):
 
 
 def _snapshot(**payload):
-    payload = {'version': 1, **payload}
+    payload = {'version': 2, **payload}
     return EffectiveCreativeProfile(**payload, snapshot_sha256=digest(payload))
 
 
@@ -316,7 +320,10 @@ def assert_effective_snapshot(config):
     validate_creative_selection(config)
     snapshot = config.creative_selection.snapshot
     if snapshot is None: return
-    values = {path: get_value(config.model_dump(mode='json'), path) for path in FIELDS}
+    fields = SNAPSHOT_FIELDS[snapshot.version]
+    if set(config.creative_selection.policies) - set(fields):
+        raise ValueError('Правило относится к новой версии творческого профиля; явно пересчитайте настройки перед запуском.')
+    values = {path: get_value(config.model_dump(mode='json'), path) for path in fields}
     if snapshot.policy_sha256 != digest(policy_values(config)) or snapshot.effective_sha256 != digest(values) or snapshot.values != values or snapshot.snapshot_sha256 != digest(snapshot.model_dump(mode='json', exclude={'snapshot_sha256'})):
         raise ValueError('Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.')
 

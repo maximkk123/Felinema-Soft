@@ -1442,3 +1442,28 @@ missing controls. Actual Adobe не исполнялся. Следующий ш�
 - Narrow immutable0.9.2 Ubuntu full validation is running separately. Next:
   profile-v2 compatibility, numeric completion migration, sealed re-export,
   long-source extraction, actual Gemini token accounting and pending requirements.
+## 17 октября — совместимые профили дорожек long/Shorts
+
+В existing codex/v7-factual-spoken после core9a052f1 и merge rootd78d8e4
+добавлено конечное творческое свойство subtitle_delivery. Новые профили v2
+сохраняют независимые long/Shorts настройки; родительские pins, смета и payload
+проверяются по прежним правилам. v1 проверяется по неизменному исходному набору
+полей. Его snapshot, completion, native ZIP и inert evidence не переписываются;
+новая явная ревизия создаёт v2. Найденная преждевременная запись creative-profile
+перед restore перенесена после проверки готового результата, чтобы готовый
+старый выпуск без snapshot во входном config также сохранял SHA.
+
+Проверено 126 combined Python /222.22с, включая creative/forecast, factual spoken,
+sealed ZIP и world lineage; независимый read-only reviewer повторил 4 actual
+теста /48.26с. Реальные короткие EN/AR MP4 имеют разные 1/2 дорожки и defaults,
+второй cache-only render сохраняет исходные 2/2/2 media SHA без запросов.
+Браузер настоящего API подтвердил отдельные значения, preview v2, save/reload.
+Literal v1 fixture и отдельный historical resolver/no-snapshot render сохранили
+старые profile/completion/video bytes. Evidence: docs/demo/v7/subtitle-output-profiles.
+Короткие технические пробы не выдаются за готовые лонги; исходное ТЗ не изменено,
+A-53.5/A-55.4/A-55.5/A-55.8 остаются partial. Новых оплат/публикаций нет.
+
+Следующий шаг: отдельно исправить numeric completion identity (1/1.0 после
+JSON roundtrip), сохранив original production.json SHA и completion proof;
+общий hash платного cache не менять. Остальные неподтверждённые языковые,
+визуальные и Windows требования сохраняются, checkpoint не завершает проект.

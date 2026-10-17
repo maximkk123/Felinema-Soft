@@ -1,0 +1,12 @@
+{
+  "scope": "actual v1 creative resolver source from git 9a052f1; current Story orchestration, normalized input to isolate profile migration",
+  "snapshot_in_input": null,
+  "stored_profile_version": 1,
+  "files": {
+    "production.json": "6e364a259be7b220740ede13014c89affe0eed6fda6a934228f33f8dc8060e64",
+    "creative-profile.json": "3bfc013965ae2b6428760e2f3d7d657ec91243d6776e86faa02180eed0127c98",
+    "completion.json": "7a97a2f5e3757a76c762a0b7948589f40646ef83de5ce6aa09d97c3f739d28c2",
+    "output.mp4": "9793db53ff745c3fe41978e8a21c7f7acf57c10f8e13209730c4999ae98d10ba"
+  },
+  "duration": 4.25
+}
