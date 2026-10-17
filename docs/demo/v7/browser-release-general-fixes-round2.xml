@@ -1,0 +1,235 @@
+<testsuites id="" name="" tests="16" failures="1" skipped="0" errors="3" time="132.740993">
+<testsuite name="advanced-settings.spec.ts" timestamp="2026-10-17T21:13:48.822Z" hostname="" tests="2" failures="1" skipped="0" time="7.867" errors="0">
+<testcase name="shared subscription and model quotas save, reload and bill once across two channels" classname="advanced-settings.spec.ts" time="3.695">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/advanced-settings-shared-s-f2038-ll-once-across-two-channels/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/advanced-settings-shared-s-f2038-ll-once-across-two-channels/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/advanced-settings-shared-s-f2038-ll-once-across-two-channels/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toHaveLength(expected)" type="expect.toHaveLength">
+<![CDATA[  advanced-settings.spec.ts:17:1 › shared subscription and model quotas save, reload and bill once across two channels 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 3
+    Received length: 2
+    Received array:  [{"billing_accounts": {"fal": "0a2549e3-fb7b-4bd2-b96f-acf0510faa3e"}, "budget_scope": "api", "channel_id": "main", "enabled": true, "fixed_monthly_usd": 0, "formats": [{"config": {"adapt_script": false, "animated_scene_count": null, "animation_block_ids": null, "animation_mode": "loop", "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p", "animation_provider": "demo", "animation_resolution": "480p", "audio": [Object], "branding": [Object], "budget_override_approved": false, "camera": [Object], "channel_id": "", "character_lock": false, "character_mode": "auto", "characters": "", "clip_seconds": 5, "creative_selection": [Object], "duration_max_seconds": 7200, "duration_min_seconds": 1, "duration_mode": "natural", "duration_tolerance_seconds": 0, "episode_id": "", "fit": "pad", "fps": 24, "gemini": [Object], "generation_count": 24, "generation_policy": "allow", "hook": [Object], "idea": "", "image_asset_ids": [Array], "image_height": 720, "image_model": "fal-ai/flux/schnell", "image_provider": "demo", "image_size_mode": "auto", "image_width": 1280, "input_mode": "script", "language": "ru", "language_profile": [Object], "llm_reserve_usd": 0.2, "local_device": "auto", "local_image": [Object], "local_model_dir": "", "local_python": "", "local_text_endpoint": "http://127.0.0.1:11434/v1", "local_text_model": "", "max_speech_tempo": 1.2, "max_video_budget_usd": 2, "min_speech_tempo": 0.8, "mode": "story", "openai_image": [Object], "openai_text": [Object], "orientation": "landscape", "output_resolution": "1080p", "paid_generation_approved": false, "pipeline": [Object], "pronunciation": null, "recurring_characters": [Array], "reference_profiles": [Array], "safety_margin": 0.15, "scene_camera": [Object], "script_source": "user", "script_text": "", "seed": 42, "speech_chars_per_second": 13, "speech_speed": 160, "story_blocks": [Array], "style_profile": [Object], "subtitle_color": "#FFFFFF", "subtitle_cues": null, "subtitle_font_size": 48, "subtitle_position": "bottom", "subtitle_style": null, "subtitles": true, "target_duration_seconds": 1800, "text_model": "openai/gpt-4.1-mini", "text_provider": "auto", "thumbnail": true, "thumbnail_style": [Object], "title": "Новая история", "translations": [Object], "tts_model": "fal-ai/inworld-tts", "tts_provider": "local", "visual_references": [Array], "visual_style": "cinematic animation", "voice": "ru", "world_state": [Object]}, "electricity_usd_per_kwh": null, "expected_paid_retries": 0, "format": "story", "gpu_hours_per_video": null, "id": "main", "per_video_budget_usd": null, "planning_context": "standalone", "power_watts": null, "production_minutes_per_video": null, "proxy_gb_per_video": 0, "proxy_usd_per_gb": null, "schedule": {"ready_stock": 0, "start_date": null, "stop_date": null, "test_videos": 0, "videos_per_day": 1, "weekdays": [Array]}, "supplementary_stages": []}], "include_setup": false, "monthly_budget_usd": 60, "name": "Мой канал", "network_profile_id": null, "network_profile_version": null, "ready_episode_ids": [], "scenario_id": null, "setup_cost_usd": 0, "timezone": "Europe/Minsk"}, {"billing_accounts": {"fal": "0a2549e3-fb7b-4bd2-b96f-acf0510faa3e"}, "budget_scope": "api", "channel_id": "billing-ui-1792271630149", "enabled": true, "fixed_monthly_usd": 0, "formats": [{"config": {"adapt_script": false, "animated_scene_count": null, "animation_block_ids": null, "animation_mode": "loop", "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p", "animation_provider": "demo", "animation_resolution": "480p", "audio": [Object], "branding": [Object], "budget_override_approved": false, "camera": [Object], "channel_id": "", "character_lock": false, "character_mode": "auto", "characters": "", "clip_seconds": 5, "creative_selection": [Object], "duration_max_seconds": 7200, "duration_min_seconds": 1, "duration_mode": "natural", "duration_tolerance_seconds": 0, "episode_id": "", "fit": "pad", "fps": 24, "gemini": [Object], "generation_count": 24, "generation_policy": "allow", "hook": [Object], "idea": "", "image_asset_ids": [Array], "image_height": 720, "image_model": "fal-ai/flux/schnell", "image_provider": "demo", "image_size_mode": "auto", "image_width": 1280, "input_mode": "script", "language": "ru", "language_profile": [Object], "llm_reserve_usd": 0.2, "local_device": "auto", "local_image": [Object], "local_model_dir": "", "local_python": "", "local_text_endpoint": "http://127.0.0.1:11434/v1", "local_text_model": "", "max_speech_tempo": 1.2, "max_video_budget_usd": 2, "min_speech_tempo": 0.8, "mode": "story", "openai_image": [Object], "openai_text": [Object], "orientation": "landscape", "output_resolution": "1080p", "paid_generation_approved": false, "pipeline": [Object], "pronunciation": null, "recurring_characters": [Array], "reference_profiles": [Array], "safety_margin": 0.15, "scene_camera": [Object], "script_source": "user", "script_text": "", "seed": 42, "speech_chars_per_second": 13, "speech_speed": 160, "story_blocks": [Array], "style_profile": [Object], "subtitle_color": "#FFFFFF", "subtitle_cues": null, "subtitle_font_size": 48, "subtitle_position": "bottom", "subtitle_style": null, "subtitles": true, "target_duration_seconds": 1800, "text_model": "openai/gpt-4.1-mini", "text_provider": "auto", "thumbnail": true, "thumbnail_style": [Object], "title": "Новая история", "translations": [Object], "tts_model": "fal-ai/inworld-tts", "tts_provider": "local", "visual_references": [Array], "visual_style": "cinematic animation", "voice": "ru", "world_state": [Object]}, "electricity_usd_per_kwh": null, "expected_paid_retries": 0, "format": "story", "gpu_hours_per_video": null, "id": "main", "per_video_budget_usd": null, "planning_context": "standalone", "power_watts": null, "production_minutes_per_video": null, "proxy_gb_per_video": 0, "proxy_usd_per_gb": null, "schedule": {"ready_stock": 0, "start_date": null, "stop_date": null, "test_videos": 0, "videos_per_day": 1, "weekdays": [Array]}, "supplementary_stages": []}], "include_setup": false, "monthly_budget_usd": 60, "name": "Второй расчётный канал", "network_profile_id": null, "network_profile_version": null, "ready_episode_ids": [], "scenario_id": null, "setup_cost_usd": 0, "timezone": "Europe/Minsk"}]
+
+      106 |     expect(response.ok(), await response.text()).toBeTruthy();
+      107 |     const saved = await response.json();
+    > 108 |     expect(saved.scenario.channels).toHaveLength(original.channels.length + 1);
+          |                                     ^
+      109 |     expect(saved.scenario.accounts[0].included_units).toEqual({
+      110 |       "fal-ai/flux/schnell": 1000,
+      111 |     });
+        at /workspace/Felinema-Soft/frontend/tests/advanced-settings.spec.ts:108:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general-fixes/advanced-settings-shared-s-f2038-ll-once-across-two-channels/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general-fixes/advanced-settings-shared-s-f2038-ll-once-across-two-channels/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general-fixes/advanced-settings-shared-s-f2038-ll-once-across-two-channels/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general-fixes/advanced-settings-shared-s-f2038-ll-once-across-two-channels/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="hook voice parameters and Story branding persist in validated projects without generation" classname="advanced-settings.spec.ts" time="4.172">
+</testcase>
+</testsuite>
+<testsuite name="brand-projects-v7.spec.ts" timestamp="2026-10-17T21:13:48.822Z" hostname="" tests="2" failures="0" skipped="0" time="16.699" errors="1">
+<testcase name="independent draft to six layouts, imported source, real kit, restart and safe promotion" classname="brand-projects-v7.spec.ts" time="15.441">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/brand-projects-v7-independ-214c1--restart-and-safe-promotion/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/brand-projects-v7-independ-214c1--restart-and-safe-promotion/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip]]
+]]>
+</system-out>
+<error message="page.waitForResponse: Timeout 15000ms exceeded while waiting for event &quot;response&quot;" type="TimeoutError">
+<![CDATA[  brand-projects-v7.spec.ts:12:1 › independent draft to six layouts, imported source, real kit, restart and safe promotion 
+
+    TimeoutError: page.waitForResponse: Timeout 15000ms exceeded while waiting for event "response"
+
+      14 |   const forbidden: string[] = [];
+      15 |   page.on("request", r => { if (r.method() === "POST" && /\/(connect|apply-branding|uploads|start|generations)$/.test(r.url())) forbidden.push(r.url()); });
+    > 16 |   const catalog = page.waitForResponse(response=>response.url().endsWith('/api/thumbnail-templates/brand-concepts')&&response.request().method()==='GET');
+         |                        ^
+      17 |   const panel = await open(page);
+      18 |   const catalogResponse = await catalog;
+      19 |   expect(catalogResponse.ok(),await catalogResponse.text()).toBeTruthy();
+        at /workspace/Felinema-Soft/frontend/tests/brand-projects-v7.spec.ts:16:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general-fixes/brand-projects-v7-independ-214c1--restart-and-safe-promotion/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general-fixes/brand-projects-v7-independ-214c1--restart-and-safe-promotion/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general-fixes/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general-fixes/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="API quote cannot grant payment and editing invalidates the visible quote" classname="brand-projects-v7.spec.ts" time="1.258">
+</testcase>
+</testsuite>
+<testsuite name="desktop.spec.ts" timestamp="2026-10-17T21:13:48.822Z" hostname="" tests="6" failures="0" skipped="0" time="22.595" errors="0">
+<testcase name="six workspaces retain edits, 4K settings, bounded viewport and keyboard dialogs" classname="desktop.spec.ts" time="2.69">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="project save, reopen and reversible trash preserve source-independent settings" classname="desktop.spec.ts" time="1.346">
+</testcase>
+<testcase name="Unicode media import keeps valid file beside corrupt one; actual export and player seek work" classname="desktop.spec.ts" time="3.538">
+</testcase>
+<testcase name="Story free demo produces real narrated MP4 and keeps output quality independent" classname="desktop.spec.ts" time="8.198">
+</testcase>
+<testcase name="AutoTube free demo creates a real episode with working video endpoint" classname="desktop.spec.ts" time="4.669">
+</testcase>
+<testcase name="cloud selectors serialize matching models without paid calls; local publishing metadata and model diagnostics work" classname="desktop.spec.ts" time="2.154">
+</testcase>
+</testsuite>
+<testsuite name="features.spec.ts" timestamp="2026-10-17T21:13:48.822Z" hostname="" tests="4" failures="0" skipped="0" time="67.816" errors="2">
+<testcase name="Edits and AutoCut retain batch, semantic, hook and renderer settings independently" classname="features.spec.ts" time="7.855">
+</testcase>
+<testcase name="subtitle gallery renders real previews, persists favorites and custom styles; free hooks enter actual Story export" classname="features.spec.ts" time="13.666">
+</testcase>
+<testcase name="100 channel profiles stay isolated, course approval is versioned, calendar budget and profile test work without publication" classname="features.spec.ts" time="27.314">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/features-100-channel-profi-2d888-st-work-without-publication/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/features-100-channel-profi-2d888-st-work-without-publication/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/features-100-channel-profi-2d888-st-work-without-publication/trace.zip]]
+]]>
+</system-out>
+<error message="page.waitForResponse: Timeout 15000ms exceeded while waiting for event &quot;response&quot;" type="TimeoutError">
+<![CDATA[  features.spec.ts:256:1 › 100 channel profiles stay isolated, course approval is versioned, calendar budget and profile test work without publication 
+
+    TimeoutError: page.waitForResponse: Timeout 15000ms exceeded while waiting for event "response"
+
+      412 |       .click();
+      413 |     await expect(page.getByText(/Смета теста:/)).toBeVisible();
+    > 414 |     const created = page.waitForResponse(
+          |                          ^
+      415 |       (r) =>
+      416 |         r.url().endsWith(`/api/autotube/channels/${targetChannel}/test`) &&
+      417 |         r.request().method() === "POST",
+        at /workspace/Felinema-Soft/frontend/tests/features.spec.ts:414:26
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Создать тестовый выпуск', exact: true })
+        - locator resolved to <button disabled class="button primary">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      419 |     await page
+      420 |       .getByRole("button", { name: "Создать тестовый выпуск", exact: true })
+    > 421 |       .click();
+          |        ^
+      422 |     const job = await (await created).json();
+      423 |     expect(job.id, JSON.stringify(job)).toBeTruthy();
+      424 |     expect(job.publishing).toBe("never");
+        at /workspace/Felinema-Soft/frontend/tests/features.spec.ts:421:8
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general-fixes/features-100-channel-profi-2d888-st-work-without-publication/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general-fixes/features-100-channel-profi-2d888-st-work-without-publication/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general-fixes/features-100-channel-profi-2d888-st-work-without-publication/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general-fixes/features-100-channel-profi-2d888-st-work-without-publication/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="local voice sample and customized thumbnail are real assets" classname="features.spec.ts" time="18.981">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general-fixes/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/trace.zip]]
+]]>
+</system-out>
+<error message="locator.selectOption: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  features.spec.ts:489:1 › local voice sample and customized thumbnail are real assets ─────────────
+
+    TimeoutError: locator.selectOption: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Палитра бренд-комплекта')
+
+
+      588 |     .getByLabel("Название нового канала")
+      589 |     .fill("Felinema · Морские истории");
+    > 590 |   await page.getByLabel("Палитра бренд-комплекта").selectOption("mystery");
+          |                                                    ^
+      591 |   const branded = page.waitForResponse(
+      592 |     (r) =>
+      593 |       r.url().endsWith("/api/thumbnail-templates/brand-kit") &&
+        at /workspace/Felinema-Soft/frontend/tests/features.spec.ts:590:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general-fixes/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general-fixes/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general-fixes/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general-fixes/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="local-images-v7.spec.ts" timestamp="2026-10-17T21:13:48.822Z" hostname="" tests="1" failures="0" skipped="0" time="9.958" errors="0">
+<testcase name="explicit local image connection hashes actual files and probes isolated CPU runtime" classname="local-images-v7.spec.ts" time="9.958">
+</testcase>
+</testsuite>
+<testsuite name="openai-image-scope-v7.spec.ts" timestamp="2026-10-17T21:13:48.822Z" hostname="" tests="1" failures="0" skipped="0" time="1.748" errors="0">
+<testcase name="image allowance scope resets on dimensions and reference content changes without generation" classname="openai-image-scope-v7.spec.ts" time="1.748">
+</testcase>
+</testsuite>
+</testsuites>

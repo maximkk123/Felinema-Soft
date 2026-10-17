@@ -148,6 +148,8 @@
     "generated_animation_seconds": 6,
     "imported_image_scene_count": 0,
     "imported_clip_scene_count": 0,
+    "tts_characters": 59,
+    "pronunciation_estimate": "conservative_alias_expansion_bound",
     "commentary_characters": 0,
     "translation": {
       "roles": {
@@ -354,6 +356,8 @@
     "generated_animation_seconds": 6,
     "imported_image_scene_count": 0,
     "imported_clip_scene_count": 0,
+    "tts_characters": 98,
+    "pronunciation_estimate": "conservative_alias_expansion_bound",
     "commentary_characters": 39,
     "translation": {
       "roles": {
@@ -394,7 +398,7 @@
       "source_narration_seconds": 9,
       "commentary": [
         {
-          "id": "comment-5bf86ec2-c559-4f4c-9519-2b885ec797f2",
+          "id": "comment-d9f6eade-21fd-40bf-a320-8a24451f7c83",
           "characters": 39,
           "estimated_seconds": 3,
           "basis": "source_text"
@@ -421,8 +425,8 @@
   },
   "mix": {
     "music": {
-      "asset_id": "de69b2825a574893b53f4301a7658fed",
-      "path": "/workspace/felinema-v7-acceptance-round6-isolated/assets/de69b2825a574893b53f4301a7658fed.wav",
+      "asset_id": "b28b184d93f741518de0223abee958a1",
+      "path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/assets/b28b184d93f741518de0223abee958a1.wav",
       "sha256": "e14383c9894392dab4a450a8fee738e3cb68f84c4a0ab90ed62f862b92aac5c0",
       "metadata": {
         "type": "audio",
@@ -446,9 +450,9 @@
     },
     "gain": 0.18,
     "ducking": true,
-    "narration_source": "/workspace/felinema-v7-acceptance-round6-isolated/jobs/4903117ad96a4a6ab0f677b21ec3f0a2/narration.wav",
+    "narration_source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/bbd1b21fa7b44614b238383aec56eb13/narration.wav",
     "narration_sha256": "74af6ebd64a52e33698164e7d3135215c17929e4fef6cb5671d9c7ceabd3cbaa",
-    "mixed_pcm": "/workspace/felinema-v7-acceptance-round6-isolated/jobs/4903117ad96a4a6ab0f677b21ec3f0a2/music-mixed.wav",
+    "mixed_pcm": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/bbd1b21fa7b44614b238383aec56eb13/music-mixed.wav",
     "mixed_sha256": "1bd3f2fd0bc53307bc58fe16bf698fd92782bf41abe5aebb91df252eb17b9c83",
     "duration_seconds": 5.75,
     "music_loops_locally": true,
@@ -456,8 +460,8 @@
     "speech_not_trimmed": true,
     "human_intelligibility_review": false
   },
-  "source_job": "4903117ad96a4a6ab0f677b21ec3f0a2",
-  "rebuilt_job": "66d71872a3fd41599aa11dfb819f4482",
+  "source_job": "bbd1b21fa7b44614b238383aec56eb13",
+  "rebuilt_job": "0d41303c42db42bd8f99acdb1e2daca5",
   "cache_hits": {
     "audio": 2,
     "images": 2,
@@ -479,7 +483,7 @@
           },
           "cache_key": "66e515f13a990e3b2a00d174645895b1bb44d900d4835507f9a45c9a223034e5",
           "cached": true,
-          "cycle_path": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/motion/66e515f13a990e3b2a00d174645895b1bb44d900d4835507f9a45c9a223034e5/motion.mp4",
+          "cycle_path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/motion/66e515f13a990e3b2a00d174645895b1bb44d900d4835507f9a45c9a223034e5/motion.mp4",
           "cycle_sha256": "75d7d00bba4ae54bf1968bb59ab99b13cce3855d1ea8ea536446e9606729215a",
           "measured_cycle_seconds": 3,
           "metadata": {
@@ -516,7 +520,7 @@
             "status": "procedural_demo",
             "visual_reviewed": false
           },
-          "path": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/motion/66e515f13a990e3b2a00d174645895b1bb44d900d4835507f9a45c9a223034e5/motion.mp4",
+          "path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/motion/66e515f13a990e3b2a00d174645895b1bb44d900d4835507f9a45c9a223034e5/motion.mp4",
           "repeats": 2,
           "requested_motion_mode": "demo",
           "sha256": "75d7d00bba4ae54bf1968bb59ab99b13cce3855d1ea8ea536446e9606729215a"
@@ -533,7 +537,7 @@
         "format": "PNG",
         "has_audio": false,
         "height": 320,
-        "path": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/5dab4f53596f37c091cedd368c8e276235d9c5c0d65c26a18709e0573640f5fa/image.png",
+        "path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/image/5dab4f53596f37c091cedd368c8e276235d9c5c0d65c26a18709e0573640f5fa/image.png",
         "reference_conditioning_applied": false,
         "sha256": "8e9557a2ef0a9d9ce0cb51ade6df6a26a854560b807a426696b5b79aea33834c",
         "source_provider": "demo",
@@ -552,9 +556,18 @@
       "motion_seed": 42,
       "motion_validation_status": "procedural_demo",
       "narration": "Мара проверила ворота у моря.\n\nВ блокноте она сохранила оба измерения.",
+      "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Мара проверила ворота у моря.",
+      "reference_palette": [],
+      "reference_profile_application": {
+        "motion_fields": [],
+        "rhythm_execution": null,
+        "source_media_inserted": false,
+        "visual_fields": []
+      },
       "render_end": 4.083333333333333,
       "render_start": 0,
-      "rendered_segment": "/workspace/felinema-v7-acceptance-round6-isolated/jobs/66d71872a3fd41599aa11dfb819f4482/scene-001.mp4",
+      "rendered_segment": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/0d41303c42db42bd8f99acdb1e2daca5/scene-001.mp4",
       "requested_motion_mode": "demo",
       "source_end": null,
       "source_narration": "Мара проверила ворота у моря.",
@@ -572,16 +585,36 @@
           "voice": {
             "cache_key": "c1848ec10fed56bd44eef8d58d9d2fcceb0ceb5b5596273210c6a7b4a64efafe",
             "measured_seconds": 1.7352083333333332,
+            "pronunciation": {
+              "capabilities": {
+                "method": "application_plain_text_alias",
+                "model": "fal-ai/inworld-tts",
+                "native_dictionary": false,
+                "native_ipa": false,
+                "native_ssml": false,
+                "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания.",
+                "plain_text_alias": true,
+                "provider": "local",
+                "quality_verified": false
+              },
+              "dictionary": null,
+              "effective_identity": null,
+              "locale": "ru",
+              "matches": [],
+              "source_text": "Мара проверила ворота у моря.",
+              "synthesis_text": "Мара проверила ворота у моря.",
+              "warnings": []
+            },
             "sha256": "4816c9aede5b6d6b5c9afa0b7b08a568a4a8aa6f433834d2e5c6f461d0cfcf66",
-            "source": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/voice/c1848ec10fed56bd44eef8d58d9d2fcceb0ceb5b5596273210c6a7b4a64efafe/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/voice/c1848ec10fed56bd44eef8d58d9d2fcceb0ceb5b5596273210c6a7b4a64efafe/voice.wav"
           }
         },
         {
           "block_id": "gate",
-          "commentary_id": "comment-5bf86ec2-c559-4f4c-9519-2b885ec797f2",
+          "commentary_id": "comment-d9f6eade-21fd-40bf-a320-8a24451f7c83",
           "end": 4.083645833333334,
           "heading": "",
-          "id": "commentary:comment-5bf86ec2-c559-4f4c-9519-2b885ec797f2",
+          "id": "commentary:comment-d9f6eade-21fd-40bf-a320-8a24451f7c83",
           "kind": "commentary",
           "source_sha256": "16bd9827de87f1a0a4a8a19bceb65b30907e6f51740fde50e20988870988de2c",
           "source_text": "В блокноте она сохранила оба измерения.",
@@ -590,8 +623,28 @@
           "voice": {
             "cache_key": "eb8e7573b9f1d1bd36c75103bb0c8d7f64d0b2a7c13363ffd395656763273f47",
             "measured_seconds": 2.3484375,
+            "pronunciation": {
+              "capabilities": {
+                "method": "application_plain_text_alias",
+                "model": "fal-ai/inworld-tts",
+                "native_dictionary": false,
+                "native_ipa": false,
+                "native_ssml": false,
+                "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания.",
+                "plain_text_alias": true,
+                "provider": "local",
+                "quality_verified": false
+              },
+              "dictionary": null,
+              "effective_identity": null,
+              "locale": "ru",
+              "matches": [],
+              "source_text": "В блокноте она сохранила оба измерения.",
+              "synthesis_text": "В блокноте она сохранила оба измерения.",
+              "warnings": []
+            },
             "sha256": "120070691ef980851561fa89b51ab9efd02beeedc7415d7ce6ddfb13c255d9cf",
-            "source": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/voice/eb8e7573b9f1d1bd36c75103bb0c8d7f64d0b2a7c13363ffd395656763273f47/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/voice/eb8e7573b9f1d1bd36c75103bb0c8d7f64d0b2a7c13363ffd395656763273f47/voice.wav"
           }
         }
       ],
@@ -609,11 +662,19 @@
         "render_seconds": 4.083645833333334,
         "request_revision": null,
         "sha256": "63afad087d1a79200b0ca12b1975e61c637778525c776a606305ac1713b6f30d",
-        "source": "/workspace/felinema-v7-acceptance-round6-isolated/jobs/66d71872a3fd41599aa11dfb819f4482/block-voice-001.wav",
+        "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/0d41303c42db42bd8f99acdb1e2daca5/block-voice-001.wav",
         "tempo_ratio": 1
       },
       "voice_revision": 0,
-      "voice_revision_scope": null
+      "voice_revision_scope": null,
+      "world_state": {
+        "entry": {},
+        "events": [],
+        "exit": {},
+        "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "rendered": {},
+        "visual_identity_verified": false
+      }
     },
     {
       "block_id": "calm",
@@ -630,7 +691,7 @@
           },
           "cache_key": "cee5ae593aee741e354af8798c04afe437322ae74dd22364b0bb024df24cc1ea",
           "cached": true,
-          "cycle_path": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/motion/cee5ae593aee741e354af8798c04afe437322ae74dd22364b0bb024df24cc1ea/motion.mp4",
+          "cycle_path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/motion/cee5ae593aee741e354af8798c04afe437322ae74dd22364b0bb024df24cc1ea/motion.mp4",
           "cycle_sha256": "f6ba6cad3d8c58dbc8b9b1d91af88bad66111379642c1b05a3da7b39bdfc9bc4",
           "measured_cycle_seconds": 3,
           "metadata": {
@@ -667,7 +728,7 @@
             "status": "procedural_demo",
             "visual_reviewed": false
           },
-          "path": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/motion/cee5ae593aee741e354af8798c04afe437322ae74dd22364b0bb024df24cc1ea/motion.mp4",
+          "path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/motion/cee5ae593aee741e354af8798c04afe437322ae74dd22364b0bb024df24cc1ea/motion.mp4",
           "repeats": 1,
           "requested_motion_mode": "demo",
           "sha256": "f6ba6cad3d8c58dbc8b9b1d91af88bad66111379642c1b05a3da7b39bdfc9bc4"
@@ -684,7 +745,7 @@
         "format": "PNG",
         "has_audio": false,
         "height": 320,
-        "path": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/e89aebbd46c0f844a9b5dbe832cfa67623211b8280e82cddbce9615f8ada421d/image.png",
+        "path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/image/e89aebbd46c0f844a9b5dbe832cfa67623211b8280e82cddbce9615f8ada421d/image.png",
         "reference_conditioning_applied": false,
         "sha256": "f9e57b4a7fc8910dd271791ff683281a340723960e095de6922879600a11b3d9",
         "source_provider": "demo",
@@ -703,9 +764,18 @@
       "motion_seed": 1042,
       "motion_validation_status": "procedural_demo",
       "narration": "Гавань оставалась спокойной.",
+      "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Гавань оставалась спокойной.",
+      "reference_palette": [],
+      "reference_profile_application": {
+        "motion_fields": [],
+        "rhythm_execution": null,
+        "source_media_inserted": false,
+        "visual_fields": []
+      },
       "render_end": 5.75,
       "render_start": 4.083333333333333,
-      "rendered_segment": "/workspace/felinema-v7-acceptance-round6-isolated/jobs/66d71872a3fd41599aa11dfb819f4482/scene-002.mp4",
+      "rendered_segment": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/0d41303c42db42bd8f99acdb1e2daca5/scene-002.mp4",
       "requested_motion_mode": "demo",
       "source_end": null,
       "source_narration": "Гавань оставалась спокойной.",
@@ -723,8 +793,28 @@
           "voice": {
             "cache_key": "ea3ed2c6956325f399944cc311f345300d5148dde7a9a246b11e1dbe2ef15af6",
             "measured_seconds": 1.663375,
+            "pronunciation": {
+              "capabilities": {
+                "method": "application_plain_text_alias",
+                "model": "fal-ai/inworld-tts",
+                "native_dictionary": false,
+                "native_ipa": false,
+                "native_ssml": false,
+                "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания.",
+                "plain_text_alias": true,
+                "provider": "local",
+                "quality_verified": false
+              },
+              "dictionary": null,
+              "effective_identity": null,
+              "locale": "ru",
+              "matches": [],
+              "source_text": "Гавань оставалась спокойной.",
+              "synthesis_text": "Гавань оставалась спокойной.",
+              "warnings": []
+            },
             "sha256": "fae3a252852576e4b8e257de83afba2cd893b83ad6f6b6301548385f51e487df",
-            "source": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/voice/ea3ed2c6956325f399944cc311f345300d5148dde7a9a246b11e1dbe2ef15af6/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/voice/ea3ed2c6956325f399944cc311f345300d5148dde7a9a246b11e1dbe2ef15af6/voice.wav"
           }
         }
       ],
@@ -742,14 +832,22 @@
         "render_seconds": 1.663375,
         "request_revision": null,
         "sha256": "fae3a252852576e4b8e257de83afba2cd893b83ad6f6b6301548385f51e487df",
-        "source": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/voice/ea3ed2c6956325f399944cc311f345300d5148dde7a9a246b11e1dbe2ef15af6/voice.wav",
+        "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/voice/ea3ed2c6956325f399944cc311f345300d5148dde7a9a246b11e1dbe2ef15af6/voice.wav",
         "tempo_ratio": 1
       },
       "voice_revision": 0,
-      "voice_revision_scope": null
+      "voice_revision_scope": null,
+      "world_state": {
+        "entry": {},
+        "events": [],
+        "exit": {},
+        "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "rendered": {},
+        "visual_identity_verified": false
+      }
     }
   ],
   "duration": 5.75,
-  "output": "/workspace/felinema-v7-acceptance-round6-isolated/jobs/66d71872a3fd41599aa11dfb819f4482/output.mp4",
+  "output": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/0d41303c42db42bd8f99acdb1e2daca5/output.mp4",
   "output_sha256": "160b52c5717b0b56179609a265f27420175f73e7979196c2ad561571e1c7e5c2"
 }

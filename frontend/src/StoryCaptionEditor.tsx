@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import type { Config, Job } from "./api";
 import { SubtitleCueEditor } from "./SubtitleCueEditor";
@@ -10,17 +10,27 @@ export function StoryCaptionEditor({ config, change, job, onError }: {
   const [loading, setLoading] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string>();
   const [display, setDisplay] = useState<Config>();
-  useEffect(() => {setAudioUrl(undefined);setDisplay(undefined);}, [job?.id]);
+  const latest = useRef({ change, jobId: job?.id });
+  latest.current = { change, jobId: job?.id };
+  const request = useRef(0);
+  useEffect(() => {
+    ++request.current; setLoading(false); setAudioUrl(undefined); setDisplay(undefined);
+    return () => { ++request.current; };
+  }, [job?.id]);
   const load = async () => {
     if (!job) return;
+    const token = ++request.current;
     setLoading(true);
     try {
       const result = await api(`/story/jobs/${encodeURIComponent(job.id)}/captions`);
-      change({ subtitle_cues: result.cues });
+      if (token !== request.current || latest.current.jobId !== job.id) return;
+      // Nested workspaces merge this patch into their current Story settings.
+      // An older callback captured before the request can restore stale fields.
+      latest.current.change({ subtitle_cues: result.cues });
       setAudioUrl(result.audio_url);
       setDisplay(result);
-    } catch (error) { onError((error as Error).message); }
-    finally { setLoading(false); }
+    } catch (error) { if (token === request.current) onError((error as Error).message); }
+    finally { if (token === request.current) setLoading(false); }
   };
   return <div>
     <button type="button" disabled={!isStoryJob(job) || loading || ["queued", "running"].includes(job.status)} onClick={load}>Загрузить реплики Story из результата</button>

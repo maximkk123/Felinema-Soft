@@ -10,6 +10,7 @@ test("Story pins and ranges persist in project and actual frozen local render", 
   test.skip(!data, "Requires an isolated local API and worker; no paid calls.");
   const root = resolve(".."), evidence = resolve(root, "docs/demo/v7/creative-policies"); mkdirSync(evidence, { recursive: true });
   const defaults = await (await request.get("/api/story/demo")).json();
+  const initialJobs = await (await request.get("/api/jobs")).json();
   const config = { ...defaults, title: "Creative constraints", script_text: "A blue boat arrives at the quiet harbor.\n\nThe lighthouse keeps every traveler safe.",
     generation_count: 2, language: "en-US", voice: "en-us", visual_style: "Blue ink on rice paper", animation_provider: "camera",
     target_duration_seconds: 10, output_resolution: "480p", image_size_mode: "custom", image_width: 480, image_height: 320,
@@ -37,7 +38,7 @@ test("Story pins and ranges persist in project and actual frozen local render", 
   expect((await (await request.get(`/api/projects/${projectId}`)).json()).config.creative_selection.policies).toEqual(selected.creative_selection.policies);
   await page.reload(); await open(); await expect(panel.getByLabel("Правило выбора", { exact: true })).toHaveValue("pinned");
   const jobsBefore = await (await request.get("/api/jobs")).json();
-  expect(jobsBefore).toHaveLength(0);
+  expect(jobsBefore.map((row:any)=>row.id).sort()).toEqual(initialJobs.map((row:any)=>row.id).sort());
   const enqueue = page.waitForResponse(r => r.url().endsWith("/api/story/run") && r.request().method() === "POST");
   await page.getByRole("button", { name: "Создать Story бесплатно", exact: true }).click();
   const response = await enqueue; expect(response.ok(), await response.text()).toBeTruthy(); const job = await response.json();

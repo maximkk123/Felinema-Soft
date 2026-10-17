@@ -1,10 +1,10 @@
 {
   "scope": "Real browser/API/worker with procedural local images/motion and local Russian TTS; no live paid/AI quality acceptance",
   "api_cost_usd": 0,
-  "source_job": "137820309e924757bcc9c9bec15c9e5c",
-  "rebuilt_job": "02cd45b878174fe593db4c16b9eddc8f",
+  "source_job": "3918a2ec9bb044b29c731d069c92fdeb",
+  "rebuilt_job": "18be43548d264899b2aab9a0bea23f6f",
   "before": {
-    "job_id": "137820309e924757bcc9c9bec15c9e5c",
+    "job_id": "3918a2ec9bb044b29c731d069c92fdeb",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -31,7 +31,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/137820309e924757bcc9c9bec15c9e5c/scenes/harbor/media/image/0",
+          "url": "/api/story/jobs/3918a2ec9bb044b29c731d069c92fdeb/scenes/harbor/media/image/0",
           "seed": 227
         },
         "voice": {
@@ -43,7 +43,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/137820309e924757bcc9c9bec15c9e5c/scenes/harbor/media/voice/0"
+          "url": "/api/story/jobs/3918a2ec9bb044b29c731d069c92fdeb/scenes/harbor/media/voice/0"
         },
         "clips": [
           {
@@ -87,7 +87,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/137820309e924757bcc9c9bec15c9e5c/scenes/harbor/media/clip/0",
+            "url": "/api/story/jobs/3918a2ec9bb044b29c731d069c92fdeb/scenes/harbor/media/clip/0",
             "seed": 227
           }
         ],
@@ -98,6 +98,14 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
         },
         "visual_review": {
           "source_available": true,
@@ -134,7 +142,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/137820309e924757bcc9c9bec15c9e5c/scenes/home/media/image/0",
+          "url": "/api/story/jobs/3918a2ec9bb044b29c731d069c92fdeb/scenes/home/media/image/0",
           "seed": 228
         },
         "voice": {
@@ -146,7 +154,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/137820309e924757bcc9c9bec15c9e5c/scenes/home/media/voice/0"
+          "url": "/api/story/jobs/3918a2ec9bb044b29c731d069c92fdeb/scenes/home/media/voice/0"
         },
         "clips": [
           {
@@ -190,7 +198,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/137820309e924757bcc9c9bec15c9e5c/scenes/home/media/clip/0",
+            "url": "/api/story/jobs/3918a2ec9bb044b29c731d069c92fdeb/scenes/home/media/clip/0",
             "seed": 1227
           }
         ],
@@ -201,6 +209,14 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
         },
         "visual_review": {
           "source_available": true,
@@ -230,7 +246,7 @@
         "text": "Кот увидел маяк у гавани.",
         "visual_prompt": "A cat sees a lighthouse",
         "visual_review": {
-          "source_id": "20f02ff60e524b8b70f57c8f1bef809debd08c0cdca88e9e32fa41f830623348",
+          "source_id": "8b877cccfbe4cd9e48e0ea885cd6fbf7ac9fc9157fb4bad1def8b8dad33c8136",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -250,7 +266,7 @@
         "text": "Вечером кот вернулся домой.",
         "visual_prompt": "A cat returns home",
         "visual_review": {
-          "source_id": "9d6a1872fee4dbfc7bc1d8a15d3deb6b1ba753d5d29e622e0ee428f927791cc0",
+          "source_id": "b3a3aaf1466b572963ec2eef45c0d00e23fe8e7e6df3c5a207b5c95c624ab99c",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -277,7 +293,7 @@
     "cost_scope": "Журнал запросов этого задания; резерв не является счётом. Повторно используемые материалы могли быть оплачены в прежнем задании."
   },
   "after": {
-    "job_id": "02cd45b878174fe593db4c16b9eddc8f",
+    "job_id": "18be43548d264899b2aab9a0bea23f6f",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -304,7 +320,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/02cd45b878174fe593db4c16b9eddc8f/scenes/harbor/media/image/0",
+          "url": "/api/story/jobs/18be43548d264899b2aab9a0bea23f6f/scenes/harbor/media/image/0",
           "seed": 227
         },
         "voice": {
@@ -316,7 +332,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/02cd45b878174fe593db4c16b9eddc8f/scenes/harbor/media/voice/0"
+          "url": "/api/story/jobs/18be43548d264899b2aab9a0bea23f6f/scenes/harbor/media/voice/0"
         },
         "clips": [
           {
@@ -360,7 +376,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/02cd45b878174fe593db4c16b9eddc8f/scenes/harbor/media/clip/0",
+            "url": "/api/story/jobs/18be43548d264899b2aab9a0bea23f6f/scenes/harbor/media/clip/0",
             "seed": 227
           }
         ],
@@ -371,6 +387,14 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
         },
         "visual_review": {
           "source_available": true,
@@ -407,7 +431,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/02cd45b878174fe593db4c16b9eddc8f/scenes/home/media/image/0",
+          "url": "/api/story/jobs/18be43548d264899b2aab9a0bea23f6f/scenes/home/media/image/0",
           "seed": 228
         },
         "voice": {
@@ -419,7 +443,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/02cd45b878174fe593db4c16b9eddc8f/scenes/home/media/voice/0"
+          "url": "/api/story/jobs/18be43548d264899b2aab9a0bea23f6f/scenes/home/media/voice/0"
         },
         "clips": [
           {
@@ -463,7 +487,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/02cd45b878174fe593db4c16b9eddc8f/scenes/home/media/clip/0",
+            "url": "/api/story/jobs/18be43548d264899b2aab9a0bea23f6f/scenes/home/media/clip/0",
             "seed": 1227
           }
         ],
@@ -474,6 +498,14 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
         },
         "visual_review": {
           "source_available": true,
@@ -503,7 +535,7 @@
         "text": "Кот увидел маяк у гавани.",
         "visual_prompt": "A cat sees a lighthouse",
         "visual_review": {
-          "source_id": "30ede7e7f842e09ace60c0049c7f49959b0bbe3ee83f17af14a2775498c6a98c",
+          "source_id": "c255ef7a8e8a2cfba41861d969c61b3a3d3b4cb5c517e97fbe1588547dd28469",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -523,7 +555,7 @@
         "text": "Вечером кот вернулся домой.",
         "visual_prompt": "A cat returns home",
         "visual_review": {
-          "source_id": "d6d0ba3d13dc4e2a48d77e7420c3e73631a01015d8cecb9a9e1efde425c984af",
+          "source_id": "086ec64c829d4f5fdb49b72388245ffce2535b8b78268069c7791465e3ace6b6",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -552,7 +584,7 @@
   "execution_context": {
     "pipeline_frozen": true,
     "publish_policy": "never",
-    "story_rebuild_source_job_id": "137820309e924757bcc9c9bec15c9e5c"
+    "story_rebuild_source_job_id": "3918a2ec9bb044b29c731d069c92fdeb"
   },
   "verification": {
     "type": "video",
@@ -595,45 +627,45 @@
     "motion": 2
   },
   "episodeBefore": {
-    "id": "9d6e9521d7d946a2bb15cb72f467d8e3",
+    "id": "0cae9189b7f84e42a80f2df5c6dbe0b3",
     "channel": "demo",
-    "slot": "demo:e4fb311fc4b240349a649d70936bcf42",
+    "slot": "demo:a942f380f4aa4ef39b87ec7bc51c6d05",
     "kind": "short",
     "format": "story",
     "state": "ready",
-    "job_id": "137820309e924757bcc9c9bec15c9e5c",
+    "job_id": "3918a2ec9bb044b29c731d069c92fdeb",
     "attempts": 1,
     "topic": "Вложенная пересборка autotube",
     "video_id": null,
     "error": null,
-    "created": "2026-10-15T21:12:28+00:00",
-    "updated": "2026-10-15T21:12:30+00:00",
+    "created": "2026-10-17T21:19:03+00:00",
+    "updated": "2026-10-17T21:19:07+00:00",
     "next_attempt_at": 0,
     "publish_policy": "never",
     "course_id": null,
     "profile_version": null,
-    "video_url": "/api/autotube/jobs/9d6e9521d7d946a2bb15cb72f467d8e3/video",
+    "video_url": "/api/autotube/jobs/0cae9189b7f84e42a80f2df5c6dbe0b3/video",
     "thumbnail_url": null
   },
   "episodeAfter": {
-    "id": "9d6e9521d7d946a2bb15cb72f467d8e3",
+    "id": "0cae9189b7f84e42a80f2df5c6dbe0b3",
     "channel": "demo",
-    "slot": "demo:e4fb311fc4b240349a649d70936bcf42",
+    "slot": "demo:a942f380f4aa4ef39b87ec7bc51c6d05",
     "kind": "short",
     "format": "story",
     "state": "ready",
-    "job_id": "137820309e924757bcc9c9bec15c9e5c",
+    "job_id": "3918a2ec9bb044b29c731d069c92fdeb",
     "attempts": 1,
     "topic": "Вложенная пересборка autotube",
     "video_id": null,
     "error": null,
-    "created": "2026-10-15T21:12:28+00:00",
-    "updated": "2026-10-15T21:12:30+00:00",
+    "created": "2026-10-17T21:19:03+00:00",
+    "updated": "2026-10-17T21:19:07+00:00",
     "next_attempt_at": 0,
     "publish_policy": "never",
     "course_id": null,
     "profile_version": null,
-    "video_url": "/api/autotube/jobs/9d6e9521d7d946a2bb15cb72f467d8e3/video",
+    "video_url": "/api/autotube/jobs/0cae9189b7f84e42a80f2df5c6dbe0b3/video",
     "thumbnail_url": null
   },
   "forbiddenRequests": [],

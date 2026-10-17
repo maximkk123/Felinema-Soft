@@ -303,7 +303,7 @@ test("100 channel profiles stay isolated, course approval is versioned, calendar
     await expect(page.locator(".channel-nav-item")).toHaveCount(100);
     await expect(
       page.getByRole("button", { name: "Создать проект канала", exact: true }),
-    ).toBeDisabled();
+    ).toBeEnabled();
     await page.getByLabel("Поиск каналов").fill("100");
     await expect(page.locator(".channel-nav-item")).toHaveCount(1);
     await page.locator(".channel-nav-item").click();
@@ -513,7 +513,7 @@ test("local voice sample and customized thumbnail are real assets", async ({
   await expect
     .poll(() => audio.evaluate((e: HTMLAudioElement) => e.readyState))
     .toBeGreaterThan(0);
-  await page.getByText("Обложка", { exact: true }).click();
+  await page.locator("summary").filter({ hasText: /^Обложка$/ }).click();
   await page.getByRole("button", { name: /Галерея обложек/ }).click();
   const dialog = page.getByRole("dialog");
   await expect
@@ -572,7 +572,7 @@ test("local voice sample and customized thumbnail are real assets", async ({
   expect(saved.paid_generation_approved).toBe(false);
   await page.reload();
   await page.getByRole("button", { name: "Story", exact: true }).click();
-  await page.getByText("Обложка", { exact: true }).click();
+  await page.locator("summary").filter({ hasText: /^Обложка$/ }).click();
   await page.getByRole("button", { name: /Галерея обложек/ }).click();
   await expect(page.getByRole("dialog").getByLabel("Текст обложки"))
     .toHaveValue("Тайна северного океана");

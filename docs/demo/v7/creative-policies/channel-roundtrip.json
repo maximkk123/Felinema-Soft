@@ -25,6 +25,15 @@
       "language": "ru"
     },
     "fiction": true,
+    "factual": {
+      "schema_version": 1,
+      "category": "general",
+      "source_mode": "search",
+      "sources": [],
+      "provided_claims": null,
+      "visual_disclosure": "synthetic_illustration",
+      "disclosure_text": ""
+    },
     "transcript_asset_ids": [],
     "story": {
       "mode": "story",
@@ -159,6 +168,7 @@
         "glossary": []
       },
       "voice": "ru",
+      "pronunciation": null,
       "speech_speed": 160,
       "speech_chars_per_second": 13,
       "tts_provider": "local",
@@ -199,6 +209,14 @@
       "character_mode": "auto",
       "recurring_characters": [],
       "style_profile": {},
+      "world_state": {
+        "schema_version": 1,
+        "id": "story-world",
+        "version": 1,
+        "entities": [],
+        "scenes": []
+      },
+      "reference_profiles": [],
       "visual_references": [],
       "character_lock": false,
       "channel_id": "",
@@ -306,6 +324,7 @@
         "subtitle_language": null,
         "packaging_language": null
       },
+      "pronunciation": null,
       "favorite": false,
       "niche": {
         "proposal_method": "local",
@@ -349,7 +368,7 @@
       "llm": null,
       "agent_profiles": null,
       "branding": {},
-      "profile_version": 3,
+      "profile_version": 6,
       "media_reuse_policy": "unused_intervals",
       "pause_reason": null,
       "youtube_channel_id": "",
@@ -367,7 +386,7 @@
         "reaction_offset_seconds": 0,
         "reaction_audio_source": "main",
         "music_asset_id": null,
-        "resolution": "1080p",
+        "resolution": "720p",
         "visual_analysis": false,
         "transcription": {
           "enabled": false,
@@ -375,6 +394,15 @@
           "language": "ru"
         },
         "fiction": true,
+        "factual": {
+          "schema_version": 1,
+          "category": "general",
+          "source_mode": "search",
+          "sources": [],
+          "provided_claims": null,
+          "visual_disclosure": "synthetic_illustration",
+          "disclosure_text": ""
+        },
         "transcript_asset_ids": [],
         "story": {
           "mode": "story",
@@ -487,7 +515,7 @@
           "image_width": 1280,
           "image_height": 720,
           "image_asset_ids": [],
-          "output_resolution": "1080p",
+          "output_resolution": "720p",
           "orientation": "landscape",
           "fps": 24,
           "fit": "pad",
@@ -514,6 +542,7 @@
             "glossary": []
           },
           "voice": "ru",
+          "pronunciation": null,
           "speech_speed": 160,
           "speech_chars_per_second": 13,
           "tts_provider": "local",
@@ -554,6 +583,14 @@
           "character_mode": "auto",
           "recurring_characters": [],
           "style_profile": {},
+          "world_state": {
+            "schema_version": 1,
+            "id": "story-world",
+            "version": 1,
+            "entities": [],
+            "scenes": []
+          },
+          "reference_profiles": [],
           "visual_references": [],
           "character_lock": false,
           "channel_id": "",
@@ -693,6 +730,7 @@
         "subtitle_language": null,
         "packaging_language": null
       },
+      "pronunciation": null,
       "favorite": false,
       "niche": {
         "proposal_method": "local",
@@ -736,7 +774,7 @@
       "llm": null,
       "agent_profiles": null,
       "branding": {},
-      "profile_version": 2,
+      "profile_version": 3,
       "media_reuse_policy": "unused_intervals",
       "pause_reason": null,
       "youtube_channel_id": "",
@@ -754,7 +792,7 @@
         "reaction_offset_seconds": 0,
         "reaction_audio_source": "main",
         "music_asset_id": null,
-        "resolution": "1080p",
+        "resolution": "720p",
         "visual_analysis": false,
         "transcription": {
           "enabled": false,
@@ -762,6 +800,15 @@
           "language": "ru"
         },
         "fiction": true,
+        "factual": {
+          "schema_version": 1,
+          "category": "general",
+          "source_mode": "search",
+          "sources": [],
+          "provided_claims": null,
+          "visual_disclosure": "synthetic_illustration",
+          "disclosure_text": ""
+        },
         "transcript_asset_ids": [],
         "story": {
           "mode": "story",
@@ -869,7 +916,7 @@
           "image_width": 1280,
           "image_height": 720,
           "image_asset_ids": [],
-          "output_resolution": "1080p",
+          "output_resolution": "720p",
           "orientation": "landscape",
           "fps": 24,
           "fit": "pad",
@@ -896,6 +943,7 @@
             "glossary": []
           },
           "voice": "ru",
+          "pronunciation": null,
           "speech_speed": 160,
           "speech_chars_per_second": 13,
           "tts_provider": "local",
@@ -936,6 +984,14 @@
           "character_mode": "auto",
           "recurring_characters": [],
           "style_profile": {},
+          "world_state": {
+            "schema_version": 1,
+            "id": "story-world",
+            "version": 1,
+            "entities": [],
+            "scenes": []
+          },
+          "reference_profiles": [],
           "visual_references": [],
           "character_lock": false,
           "channel_id": "",

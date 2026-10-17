@@ -1,6 +1,6 @@
 {
   "scope": "Actual local API/worker/Chromium; delayed real response for race test; no cloud",
-  "job": "249732d79bc845dabb3ed0581139d86f",
+  "job": "6614990cbfb644e9ad5a7c05bca6823c",
   "verified": {
     "type": "video",
     "duration": 5.416667,
@@ -37,7 +37,7 @@
     "windows_tested": false
   },
   "cards": {
-    "job_id": "249732d79bc845dabb3ed0581139d86f",
+    "job_id": "6614990cbfb644e9ad5a7c05bca6823c",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -219,7 +219,7 @@
           "duration": 0,
           "provider": "user_image",
           "ai_generated": false,
-          "url": "/api/story/jobs/249732d79bc845dabb3ed0581139d86f/scenes/object/media/image/0"
+          "url": "/api/story/jobs/6614990cbfb644e9ad5a7c05bca6823c/scenes/object/media/image/0"
         },
         "voice": {
           "sha256": "9371d6f3499c87415e467726ca3a62f0a8381085b1e63322204ad51310ff04af",
@@ -230,7 +230,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/249732d79bc845dabb3ed0581139d86f/scenes/object/media/voice/0"
+          "url": "/api/story/jobs/6614990cbfb644e9ad5a7c05bca6823c/scenes/object/media/voice/0"
         },
         "clips": [],
         "cost": {
@@ -240,6 +240,14 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
         },
         "visual_review": {
           "source_available": true,
@@ -456,7 +464,7 @@
           "duration": 0,
           "provider": "user_image",
           "ai_generated": false,
-          "url": "/api/story/jobs/249732d79bc845dabb3ed0581139d86f/scenes/chart/media/image/0"
+          "url": "/api/story/jobs/6614990cbfb644e9ad5a7c05bca6823c/scenes/chart/media/image/0"
         },
         "voice": {
           "sha256": "c16243b34636eb6f57e9f6d8d8ab8dd69259f47de9d8400f578f6c5c02d61d9b",
@@ -467,7 +475,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/249732d79bc845dabb3ed0581139d86f/scenes/chart/media/voice/0"
+          "url": "/api/story/jobs/6614990cbfb644e9ad5a7c05bca6823c/scenes/chart/media/voice/0"
         },
         "clips": [],
         "cost": {
@@ -477,6 +485,14 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
         },
         "visual_review": {
           "source_available": true,
@@ -496,7 +512,7 @@
         "block_id": "object",
         "clip_asset_id": null,
         "heading": "Scene 1",
-        "image_asset_id": "eb7b2415ebe24565af0104deb31ee55c",
+        "image_asset_id": "a14ac10a4e5947aaad81607e8583d307",
         "image_revision": 0,
         "image_seed": 42,
         "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -506,7 +522,7 @@
         "text": "A bright shape remains fully visible.",
         "visual_prompt": "cinematic animation. . A bright shape remains fully visible.",
         "visual_review": {
-          "source_id": "3713048d5fb95ee3e82e001543084e723ae0e10ed935e47596fed7d36aef6775",
+          "source_id": "0ff77c6cf4ecb507c7e5df4868bea72f8825fe965c769a54f3d54ce6671251f6",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -516,7 +532,7 @@
         "block_id": "chart",
         "clip_asset_id": null,
         "heading": "Scene 2",
-        "image_asset_id": "d68cac5c29f646d59d1857eb0367cae8",
+        "image_asset_id": "d8decf1c18b04b028519c4a9d8cf2162",
         "image_revision": 0,
         "image_seed": 43,
         "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -526,7 +542,7 @@
         "text": "The important label stays beside the chart.",
         "visual_prompt": "cinematic animation. . The important label stays beside the chart.",
         "visual_review": {
-          "source_id": "f59707df629fc547a648f2449f91d54744d60836834d781c77b4987e635b6bce",
+          "source_id": "7b1b51cbea0d3bfd0a2ed9da29d5d8c419a92153ea0913193d0b029827936bfc",
           "approved_for": null
         },
         "voice_revision": 0,

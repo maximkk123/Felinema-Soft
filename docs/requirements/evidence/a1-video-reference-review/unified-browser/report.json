@@ -9,9 +9,9 @@
       9
     ]
   },
-  "source_job": "434fa31a67cd4dbf8c95c0c640f7f9e9",
-  "rebuild_job": "3839d6f4354d4161bfe6e0acd6108613",
-  "changed_job": "4e0f38f6714c42198def9bad16a37fc3",
+  "source_job": "06a37360965a437eb0ac1c587d1633ea",
+  "rebuild_job": "8261cf05fb214822933fafb3b88c1167",
+  "changed_job": "8aa9bb1dab5b476c93a571ea39cb5b45",
   "imported_blocks": [
     {
       "block_id": "gate",
@@ -27,7 +27,7 @@
       "text": "Mara opened the gate.",
       "visual_prompt": "The harbor gate under a distant lighthouse.",
       "visual_review": {
-        "source_id": "720bb4573026ef8a8df9efc0d6e3167cb0bc31b6e442774542df78cae5982ca0",
+        "source_id": "3ddb30c670f414ae74ed8216ec25776f62463ff26f6c12e3066db43689dfbf19",
         "approved_for": null
       },
       "voice_revision": 0,
@@ -47,7 +47,7 @@
       "text": "The harbor stayed quiet.",
       "visual_prompt": "A peaceful harbor at night.",
       "visual_review": {
-        "source_id": "bbac350ecf3be031d75cdedd32be09e7ad562b7b99976f090dcbba94aa29f218",
+        "source_id": "c96d82cb3415ac8ce1c3acf9d125e4b5d4e9daf255aa97c9f0ef187622c3aa29",
         "approved_for": null
       },
       "voice_revision": 0,
@@ -749,11 +749,11 @@
   },
   "pronunciation": {
     "dictionary": {
-      "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+      "id": "dictionary-e32384dd-db57-49cc-843c-33a4577e1783",
       "version": 4,
       "entries": [
         {
-          "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+          "id": "term-9ff57a13-029f-4fb4-9761-56ddb5a2672b",
           "version": 4,
           "term": "Mara",
           "value": "Mah rah",
@@ -773,12 +773,12 @@
         "synthesis_text": "Mah rah opened the gate.",
         "locale": "en-US",
         "dictionary": {
-          "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "id": "dictionary-e32384dd-db57-49cc-843c-33a4577e1783",
           "version": 4
         },
         "matches": [
           {
-            "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+            "id": "term-9ff57a13-029f-4fb4-9761-56ddb5a2672b",
             "version": 4,
             "term": "Mara",
             "kind": "alias",
@@ -806,10 +806,10 @@
           "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
         },
         "effective_identity": {
-          "dictionary_id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "dictionary_id": "dictionary-e32384dd-db57-49cc-843c-33a4577e1783",
           "entries": [
             {
-              "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+              "id": "term-9ff57a13-029f-4fb4-9761-56ddb5a2672b",
               "version": 4,
               "term": "Mara",
               "kind": "alias",
@@ -829,7 +829,7 @@
         "synthesis_text": "The harbor stayed quiet.",
         "locale": "en-US",
         "dictionary": {
-          "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "id": "dictionary-e32384dd-db57-49cc-843c-33a4577e1783",
           "version": 4
         },
         "matches": [],
@@ -851,11 +851,11 @@
   },
   "changed_pronunciation": {
     "dictionary": {
-      "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+      "id": "dictionary-e32384dd-db57-49cc-843c-33a4577e1783",
       "version": 4,
       "entries": [
         {
-          "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+          "id": "term-9ff57a13-029f-4fb4-9761-56ddb5a2672b",
           "version": 4,
           "term": "Mara",
           "value": "Mah rah",
@@ -875,12 +875,12 @@
         "synthesis_text": "Mah rah closed the gate.",
         "locale": "en-US",
         "dictionary": {
-          "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "id": "dictionary-e32384dd-db57-49cc-843c-33a4577e1783",
           "version": 4
         },
         "matches": [
           {
-            "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+            "id": "term-9ff57a13-029f-4fb4-9761-56ddb5a2672b",
             "version": 4,
             "term": "Mara",
             "kind": "alias",
@@ -908,10 +908,10 @@
           "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
         },
         "effective_identity": {
-          "dictionary_id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "dictionary_id": "dictionary-e32384dd-db57-49cc-843c-33a4577e1783",
           "entries": [
             {
-              "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+              "id": "term-9ff57a13-029f-4fb4-9761-56ddb5a2672b",
               "version": 4,
               "term": "Mara",
               "kind": "alias",
@@ -931,7 +931,7 @@
         "synthesis_text": "The harbor stayed quiet.",
         "locale": "en-US",
         "dictionary": {
-          "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "id": "dictionary-e32384dd-db57-49cc-843c-33a4577e1783",
           "version": 4
         },
         "matches": [],
@@ -956,7 +956,7 @@
       "block_ids": [
         "gate"
       ],
-      "digest": "3a993ecd9ab219cdb5daab4a1250123d537d71818bc1fd8b241c554f5302221e",
+      "digest": "cc9d49f6cd50761df84da1a61dc8358c9c290abecac5701e8d1b6ece34b5db32",
       "fields": [
         "palette"
       ],
@@ -966,8 +966,8 @@
   ],
   "blocked_before_profile_change_http_status": 400,
   "canonical_source_config_preserved": true,
-  "source_config_sha256": "b9aefe377bc856c2500e6f2be2a0cc58edef7833e20625f80a410f3ef8487017",
-  "canonical_config_sha256": "7480b8f8f8f1993521c17e006dbbd2c14aed1230e28913a03604dad7012df856",
+  "source_config_sha256": "9705b5fa1231a83a987e5b65fac149e668757d594fa69348db722c0d95dcf77d",
+  "canonical_config_sha256": "a385d57cc9cc7b07b4694dd4af0702e1bd9216d2a7e58d491a278a0a709431b9",
   "decoded_entire_output": true,
   "probe": {
     "streams": [
@@ -1089,7 +1089,7 @@
       }
     ],
     "format": {
-      "filename": "/tmp/felinema-reference-unified-round6-20261017/jobs/4e0f38f6714c42198def9bad16a37fc3/output.mp4",
+      "filename": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/8aa9bb1dab5b476c93a571ea39cb5b45/output.mp4",
       "nb_streams": 2,
       "nb_programs": 0,
       "nb_stream_groups": 0,
@@ -1124,7 +1124,7 @@
     },
     {
       "file": "combined-controls.png",
-      "sha256": "6840a062b24a8a0c483a1254de6223a9f05d5c3722a504ebd3807e2873e558cc"
+      "sha256": "a7c22d77d30682347be27577d7dd6453506bc3b0271710b5911390c644ad533d"
     }
   ]
 }

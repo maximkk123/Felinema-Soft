@@ -86,7 +86,11 @@ test("shared subscription and model quotas save, reload and bill once across two
     const result = await (await calc).json();
     expect(result.accounts).toHaveLength(1);
     expect(result.accounts[0].subscription_monthly_equivalent_usd).toBe(30);
-    expect(result.total.cash_payment_usd).toBe(30);
+    expect(result.accounts[0].cash_payment_usd).toBe(30);
+    // The shared API invoice is known. No electricity/time assumptions were
+    // entered, so the complete operating payment must remain unknown.
+    expect(result.total.cash_payment_usd).toBeNull();
+    expect(result.channels.every((row:any)=>row.electricity_usd===null)).toBe(true);
     const saving = page.waitForResponse(
       (r) =>
         r.url().endsWith("/api/budget/scenarios") &&
@@ -101,7 +105,7 @@ test("shared subscription and model quotas save, reload and bill once across two
     const response = await saving;
     expect(response.ok(), await response.text()).toBeTruthy();
     const saved = await response.json();
-    expect(saved.scenario.channels).toHaveLength(original.channels.length + 1);
+    expect(saved.scenario.channels.map((row:any)=>row.channel_id).sort()).toEqual([original.channels[0].id,second.id].sort());
     expect(saved.scenario.accounts[0].included_units).toEqual({
       "fal-ai/flux/schnell": 1000,
     });

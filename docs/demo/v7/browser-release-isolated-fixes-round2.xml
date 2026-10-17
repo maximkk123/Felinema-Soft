@@ -1,0 +1,61 @@
+<testsuites id="" name="" tests="4" failures="1" skipped="0" errors="0" time="29.812022999999996">
+<testsuite name="creative-policies-v7.spec.ts" timestamp="2026-10-17T21:13:48.573Z" hostname="" tests="2" failures="0" skipped="0" time="12.102" errors="0">
+<testcase name="Story pins and ranges persist in project and actual frozen local render" classname="creative-policies-v7.spec.ts" time="8.984">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel policies and independent Shorts/long overrides survive save and reload" classname="creative-policies-v7.spec.ts" time="3.118">
+</testcase>
+</testsuite>
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-17T21:13:48.573Z" hostname="" tests="2" failures="1" skipped="0" time="16.039" errors="0">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="8.585">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="7.454">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-fixes/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-fixes/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-fixes/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  story-nested-rebuild-v7.spec.ts:8:3 › autotube: saved scene cards survive reload and rebuild locally without changing the episode 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 720
+    Received: 480
+
+      68 |     expect(rebuilt.result.cache_hits).toEqual({audio:2,images:2,motion:2});
+      69 |     expect(rebuilt.result.paid_api_calls).toBe(0);
+    > 70 |     expect(rebuilt.result.outputs[0].width).toBe(720);
+         |                                             ^
+      71 |     const after = await (await request.get(`/api/story/jobs/${rebuilt.id}/scenes`)).json();
+      72 |     const hashes = (cards:any) => cards.scenes.map((s:any)=>[s.voice.sha256,s.image.sha256,s.clips[0].sha256]);
+      73 |     expect(hashes(after)).toEqual(hashes(before));
+        at /workspace/Felinema-Soft/frontend/tests/story-nested-rebuild-v7.spec.ts:70:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated-fixes/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-isolated-fixes/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated-fixes/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-isolated-fixes/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

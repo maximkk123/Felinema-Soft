@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="33.04872">
+<testsuite name="creative-policies-v7.spec.ts" timestamp="2026-10-17T21:18:43.315Z" hostname="" tests="2" failures="0" skipped="0" time="8.768" errors="0">
+<testcase name="Story pins and ranges persist in project and actual frozen local render" classname="creative-policies-v7.spec.ts" time="5.902">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel policies and independent Shorts/long overrides survive save and reload" classname="creative-policies-v7.spec.ts" time="2.866">
+</testcase>
+</testsuite>
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-17T21:18:43.315Z" hostname="" tests="2" failures="0" skipped="0" time="23.403" errors="0">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="10.905">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="12.498">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

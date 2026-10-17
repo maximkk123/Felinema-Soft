@@ -1,0 +1,58 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="11.41944">
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-17T21:17:09.993Z" hostname="" tests="1" failures="1" skipped="0" time="10.344" errors="0">
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="10.344">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-caption-race-before/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-caption-race-before/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-caption-race-before/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<failure message="expect(locator).toHaveValue(expected) failed" type="expect.toHaveValue">
+<![CDATA[  story-nested-rebuild-v7.spec.ts:8:3 › autotube: saved scene cards survive reload and rebuild locally without changing the episode 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel('Качество экспорта', { exact: true })
+    Expected: "720p"
+    Received: "480p"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Качество экспорта', { exact: true }) with timeout 5000ms
+      - waiting for getByLabel('Качество экспорта', { exact: true })
+        14 × locator resolved to <select aria-label="Качество экспорта">…</select>
+           - unexpected value "480p"
+
+
+      69 |       return (parent === "autotube" ? value.production.story : value.faceless.story_config).subtitle_cues?.length || 0;
+      70 |     }, parent)).toBeGreaterThan(0);
+    > 71 |     await expect(page.getByLabel("Качество экспорта",{exact:true})).toHaveValue("720p");
+         |                                                                     ^
+      72 |     await page.unroute(captionsUrl);
+      73 |     const forbiddenRequests: string[] = [];
+      74 |     page.on("request", req => { if(req.method()==="POST" && /\/autotube\/story\/start$/.test(req.url())) forbiddenRequests.push(req.url()); });
+        at /workspace/Felinema-Soft/frontend/tests/story-nested-rebuild-v7.spec.ts:71:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-caption-race-before/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-caption-race-before/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-caption-race-before/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-caption-race-before/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

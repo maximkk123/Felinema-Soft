@@ -91,8 +91,17 @@ main {
 .autotube-content.has-story {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: auto;
   padding-bottom: 0;
+}
+.autotube-content.has-story > * {
+  flex-shrink: 0;
+}
+.autotube-content.has-story > .story-workspace.nested {
+  /* Review and saved-job controls must not squeeze the editor to zero height.
+     The outer production area scrolls; each editor panel keeps its own scroll. */
+  flex: 0 0 clamp(420px, calc(100dvh - 240px), 700px);
+  min-height: 420px;
 }
 .overview-grid {
   display: grid;

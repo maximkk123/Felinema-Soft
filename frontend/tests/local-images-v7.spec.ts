@@ -10,7 +10,7 @@ test("explicit local image connection hashes actual files and probes isolated CP
   page.on("request", request => { if (request.method() === "POST") writes.push(new URL(request.url()).pathname); });
   await page.goto("/");
   await page.getByRole("button", { name: "Story", exact: true }).click();
-  await page.getByText("Исходные изображения", { exact: true }).click();
+  await page.locator("summary").filter({ hasText: /^Исходные изображения$/ }).click();
   await page.getByLabel("Источник изображений", { exact: true }).selectOption("local");
   const panel = page.getByRole("region", { name: "Локальные изображения" });
   await panel.getByLabel("Python локального генератора", { exact: true }).fill(python!);

@@ -1,6 +1,6 @@
 {
-  "job": "6477a24358424880b6673dd1c3b490c3",
-  "project": "32c8d4705d4e44c0b2248929090bcbcb",
+  "job": "05ffa86b02ff468db1290b5b25d131c4",
+  "project": "1d5b60b2629c4c5d859fe4b75380ce49",
   "profile": {
     "version": 1,
     "policy_sha256": "0332984394793a443e832f484a8e1f39b65d49524931cbb3e0c659a14b5cbd91",
@@ -652,7 +652,7 @@
           "provider": "local_camera",
           "ai_generated": false
         },
-        "source_image": "/tmp/felinema-creative-policies-v7/cache/story/image/6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a/image.png",
+        "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/image/6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a/image.png",
         "image_key": "6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a",
         "motion_key": null,
         "cached": false,
@@ -666,7 +666,7 @@
           "provider": "local_camera",
           "ai_generated": false
         },
-        "source_image": "/tmp/felinema-creative-policies-v7/cache/story/image/f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f/image.png",
+        "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/image/f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f/image.png",
         "image_key": "f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f",
         "motion_key": null,
         "cached": false,
@@ -698,6 +698,23 @@
         "motion_seed": 42,
         "visual_prompt": "Blue ink on rice paper. Рыжий кот Феликс. A blue boat arrives at the quiet harbor.\n\n",
         "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+        "reference_base_visual_prompt": "Blue ink on rice paper. Рыжий кот Феликс. A blue boat arrives at the quiet harbor.\n\n",
+        "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+        "reference_profile_application": {
+          "visual_fields": [],
+          "motion_fields": [],
+          "source_media_inserted": false,
+          "rhythm_execution": null
+        },
+        "reference_palette": [],
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
+        },
         "source_narration": "A blue boat arrives at the quiet harbor.\n\n",
         "speech_segments": [
           {
@@ -710,10 +727,30 @@
             "start": 0,
             "end": 2.665770833333333,
             "voice": {
-              "source": "/tmp/felinema-creative-policies-v7/cache/story/voice/5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e/voice.wav",
+              "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/voice/5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e/voice.wav",
               "sha256": "23f2de9bcef4a3b4d9a61f89737fea44bd50043f29fbf85abdfb3fe011d2ed7b",
               "cache_key": "5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e",
-              "measured_seconds": 2.665770833333333
+              "measured_seconds": 2.665770833333333,
+              "pronunciation": {
+                "source_text": "A blue boat arrives at the quiet harbor.\n\n",
+                "synthesis_text": "A blue boat arrives at the quiet harbor.\n\n",
+                "locale": "en-US",
+                "dictionary": null,
+                "matches": [],
+                "warnings": [],
+                "capabilities": {
+                  "provider": "local",
+                  "model": "fal-ai/inworld-tts",
+                  "plain_text_alias": true,
+                  "native_ipa": false,
+                  "native_ssml": false,
+                  "native_dictionary": false,
+                  "method": "application_plain_text_alias",
+                  "quality_verified": false,
+                  "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+                },
+                "effective_identity": null
+              }
             }
           }
         ],
@@ -722,7 +759,7 @@
         "duration": 2.665770833333333,
         "voice": {
           "cache_key": "5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e",
-          "source": "/tmp/felinema-creative-policies-v7/cache/story/voice/5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e/voice.wav",
+          "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/voice/5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e/voice.wav",
           "sha256": "23f2de9bcef4a3b4d9a61f89737fea44bd50043f29fbf85abdfb3fe011d2ed7b",
           "measured_seconds": 2.665770833333333,
           "render_seconds": 2.665770833333333,
@@ -734,7 +771,7 @@
         "motion_generation_seed": 42,
         "visual_references": [],
         "image": {
-          "path": "/tmp/felinema-creative-policies-v7/cache/story/image/6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a/image.png",
+          "path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/image/6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a/image.png",
           "sha256": "ba524c65ba908ceff819906de2d71bb614a87f4ceb87a5655b494876fdb9ff33",
           "type": "image",
           "width": 480,
@@ -774,7 +811,7 @@
         "render_start": 0,
         "render_end": 2.6666666666666665,
         "image_cache_key": "6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a",
-        "rendered_segment": "/tmp/felinema-creative-policies-v7/jobs/6477a24358424880b6673dd1c3b490c3/scene-001.mp4",
+        "rendered_segment": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/05ffa86b02ff468db1290b5b25d131c4/scene-001.mp4",
         "subtitle_file": "scene-001.ass",
         "status": "rendered"
       },
@@ -797,6 +834,23 @@
         "motion_seed": 1042,
         "visual_prompt": "Blue ink on rice paper. Рыжий кот Феликс. The lighthouse keeps every traveler safe.",
         "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+        "reference_base_visual_prompt": "Blue ink on rice paper. Рыжий кот Феликс. The lighthouse keeps every traveler safe.",
+        "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+        "reference_profile_application": {
+          "visual_fields": [],
+          "motion_fields": [],
+          "source_media_inserted": false,
+          "rhythm_execution": null
+        },
+        "reference_palette": [],
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
+        },
         "source_narration": "The lighthouse keeps every traveler safe.",
         "speech_segments": [
           {
@@ -809,10 +863,30 @@
             "start": 2.665770833333333,
             "end": 5.392729166666666,
             "voice": {
-              "source": "/tmp/felinema-creative-policies-v7/cache/story/voice/ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66/voice.wav",
+              "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/voice/ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66/voice.wav",
               "sha256": "6297283283c0d23ce5a28a11dc5bd79796108dac9250b215f917b13a0b7a930c",
               "cache_key": "ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66",
-              "measured_seconds": 2.726958333333333
+              "measured_seconds": 2.726958333333333,
+              "pronunciation": {
+                "source_text": "The lighthouse keeps every traveler safe.",
+                "synthesis_text": "The lighthouse keeps every traveler safe.",
+                "locale": "en-US",
+                "dictionary": null,
+                "matches": [],
+                "warnings": [],
+                "capabilities": {
+                  "provider": "local",
+                  "model": "fal-ai/inworld-tts",
+                  "plain_text_alias": true,
+                  "native_ipa": false,
+                  "native_ssml": false,
+                  "native_dictionary": false,
+                  "method": "application_plain_text_alias",
+                  "quality_verified": false,
+                  "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+                },
+                "effective_identity": null
+              }
             }
           }
         ],
@@ -821,7 +895,7 @@
         "duration": 2.726958333333333,
         "voice": {
           "cache_key": "ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66",
-          "source": "/tmp/felinema-creative-policies-v7/cache/story/voice/ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66/voice.wav",
+          "source": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/voice/ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66/voice.wav",
           "sha256": "6297283283c0d23ce5a28a11dc5bd79796108dac9250b215f917b13a0b7a930c",
           "measured_seconds": 2.726958333333333,
           "render_seconds": 2.726958333333333,
@@ -833,7 +907,7 @@
         "motion_generation_seed": 1042,
         "visual_references": [],
         "image": {
-          "path": "/tmp/felinema-creative-policies-v7/cache/story/image/f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f/image.png",
+          "path": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/cache/story/image/f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f/image.png",
           "sha256": "a7d3e9597fee61f389c87730eabe84ce26e1b84907882f180bcccce104611578",
           "type": "image",
           "width": 480,
@@ -873,7 +947,7 @@
         "render_start": 2.6666666666666665,
         "render_end": 5.416666666666667,
         "image_cache_key": "f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f",
-        "rendered_segment": "/tmp/felinema-creative-policies-v7/jobs/6477a24358424880b6673dd1c3b490c3/scene-002.mp4",
+        "rendered_segment": "/workspace/felinema-v7-evidence/release-0.9/browser-isolated/jobs/05ffa86b02ff468db1290b5b25d131c4/scene-002.mp4",
         "subtitle_file": "scene-002.ass",
         "status": "rendered"
       }
@@ -887,8 +961,8 @@
     },
     "duration": 5.416666666666667,
     "config_snapshot": {
-      "file": "story-config-dbcbc9924bd3ff540eb8858479ee3008bbea94d86c998d805d52eafea9e6e986.json",
-      "sha256": "dbcbc9924bd3ff540eb8858479ee3008bbea94d86c998d805d52eafea9e6e986"
+      "file": "story-config-c3f5e9c2078db616479bad024a83d30802475e07a704b93adb3ce2f95fa025f2.json",
+      "sha256": "c3f5e9c2078db616479bad024a83d30802475e07a704b93adb3ce2f95fa025f2"
     }
   },
   "scope": "Actual browser/API/local worker. Procedural image with camera, no live AI artistic/style guarantee or paid request."

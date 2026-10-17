@@ -1,0 +1,282 @@
+<testsuites id="" name="" tests="18" failures="2" skipped="0" errors="1" time="242.52493399999997">
+<testsuite name="brand-test-video-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="14.741" errors="0">
+<testcase name="brand draft to own-script estimate and decoded test video survives reload" classname="brand-test-video-v7.spec.ts" time="14.741">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="camera-composition-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="9.929" errors="0">
+<testcase name="CPU camera uses actual block/result images, persists regions and ignores stale preview" classname="camera-composition-v7.spec.ts" time="9.929">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="content-languages-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="2" failures="0" skipped="0" time="17.065" errors="0">
+<testcase name="four independent Story languages preserve the original through real playback and reload" classname="content-languages-v7.spec.ts" time="13.649">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel default language profile persists without rewriting source language or episode overrides" classname="content-languages-v7.spec.ts" time="3.416">
+</testcase>
+</testsuite>
+<testsuite name="creative-policies-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="2" failures="1" skipped="0" time="7.949" errors="0">
+<testcase name="Story pins and ranges persist in project and actual frozen local render" classname="creative-policies-v7.spec.ts" time="3.715">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/creative-policies-v7-Story-242e1--actual-frozen-local-render/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/creative-policies-v7-Story-242e1--actual-frozen-local-render/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/creative-policies-v7-Story-242e1--actual-frozen-local-render/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toHaveLength(expected)" type="expect.toHaveLength">
+<![CDATA[  creative-policies-v7.spec.ts:8:1 › Story pins and ranges persist in project and actual frozen local render 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 3
+    Received array:  [{"cancel": 0, "config": [Object], "created": "2026-10-17T21:05:57.009993+00:00", "error": null, "execution_context": [Object], "external_id": null, "id": "75891c1debf34724972ee1a3c31d7d4c", "kind": "automatic", "mode": "story", "next_attempt_at": 0, "pause_requested": 0, "plan": null, "progress": 1, "project_id": null, "result": [Object], "revision": 0, "stage": "completed", "status": "completed", "updated": "2026-10-17T21:06:03.620657+00:00"}, {"cancel": 0, "config": [Object], "created": "2026-10-17T21:05:43.105466+00:00", "error": null, "execution_context": [Object], "external_id": null, "id": "6614990cbfb644e9ad5a7c05bca6823c", "kind": "automatic", "mode": "story", "next_attempt_at": 0, "pause_requested": 0, "plan": null, "progress": 1, "project_id": null, "result": [Object], "revision": 0, "stage": "completed", "status": "completed", "updated": "2026-10-17T21:05:47.658897+00:00"}, {"cancel": 0, "config": [Object], "created": "2026-10-17T21:05:33.278221+00:00", "error": null, "execution_context": [Object], "external_id": "autotube:f33f7827e4874a3daebdb24be8a6876f", "id": "b23021abb67d417a827aaadd6b83eaa8", "kind": "automatic", "mode": "story", "next_attempt_at": 0, "pause_requested": 0, "plan": null, "progress": 1, "project_id": null, "result": [Object], "revision": 0, "stage": "completed", "status": "completed", "updated": "2026-10-17T21:05:40.341061+00:00"}]
+
+      38 |   await page.reload(); await open(); await expect(panel.getByLabel("Правило выбора", { exact: true })).toHaveValue("pinned");
+      39 |   const jobsBefore = await (await request.get("/api/jobs")).json();
+    > 40 |   expect(jobsBefore).toHaveLength(0);
+         |                      ^
+      41 |   const enqueue = page.waitForResponse(r => r.url().endsWith("/api/story/run") && r.request().method() === "POST");
+      42 |   await page.getByRole("button", { name: "Создать Story бесплатно", exact: true }).click();
+      43 |   const response = await enqueue; expect(response.ok(), await response.text()).toBeTruthy(); const job = await response.json();
+        at /workspace/Felinema-Soft/frontend/tests/creative-policies-v7.spec.ts:40:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated/creative-policies-v7-Story-242e1--actual-frozen-local-render/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-isolated/creative-policies-v7-Story-242e1--actual-frozen-local-render/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated/creative-policies-v7-Story-242e1--actual-frozen-local-render/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-isolated/creative-policies-v7-Story-242e1--actual-frozen-local-render/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="channel policies and independent Shorts/long overrides survive save and reload" classname="creative-policies-v7.spec.ts" time="4.234">
+</testcase>
+</testsuite>
+<testsuite name="story-audio-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="16.171" errors="0">
+<testcase name="Story music and commentary survive real rendering and local volume rebuild" classname="story-audio-v7.spec.ts" time="16.171">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-job-revisions-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="1" skipped="0" time="4.193" errors="0">
+<testcase name="same Story job pauses, saves one scene with CAS history and resumes to a real complete video" classname="story-job-revisions-v7.spec.ts" time="4.193">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/story-job-revisions-v7-sam-dece3-es-to-a-real-complete-video/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/story-job-revisions-v7-sam-dece3-es-to-a-real-complete-video/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/story-job-revisions-v7-sam-dece3-es-to-a-real-complete-video/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<failure message="Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском." type="expect.toBe">
+<![CDATA[  story-job-revisions-v7.spec.ts:7:1 › same Story job pauses, saves one scene with CAS history and resumes to a real complete video 
+
+    Error: Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "completed"
+    Received: "failed"
+
+      42 |   const resumed=await(await resumedResponse).json();expect(resumed.id).toBe(source.id);expect(resumed.status).toBe("queued");
+      43 |   execFileSync(resolve(root,".venv/bin/python"),["-m","studio.worker","--data-dir",data!,"--once"],{cwd:root,env:process.env,timeout:100_000});
+    > 44 |   const completed=await(await request.get(`/api/jobs/${source.id}`)).json();expect(completed.status,completed.error).toBe("completed");
+         |                                                                                                                      ^
+      45 |   const verification=await(await request.get(`/api/jobs/${source.id}/files/verification.json`)).json();
+      46 |   expect(verification.decoded).toBe(true);expect(verification.caption_words_match).toBe(true);
+      47 |   const cards=await(await request.get(`/api/story/jobs/${source.id}/scenes`)).json();
+        at /workspace/Felinema-Soft/frontend/tests/story-job-revisions-v7.spec.ts:44:118
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated/story-job-revisions-v7-sam-dece3-es-to-a-real-complete-video/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-isolated/story-job-revisions-v7-sam-dece3-es-to-a-real-complete-video/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated/story-job-revisions-v7-sam-dece3-es-to-a-real-complete-video/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-isolated/story-job-revisions-v7-sam-dece3-es-to-a-real-complete-video/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="2" failures="0" skipped="0" time="34.061" errors="1">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="13.958">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="20.103">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  story-nested-rebuild-v7.spec.ts:8:3 › autotube: saved scene cards survive reload and rebuild locally without changing the episode 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByText('Сюжетные блоки и ручная раскадровка', { exact: true })
+        - locator resolved to <summary>…</summary>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="actionbar">…</div> intercepts pointer events
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h1>…</h1> from <div class="modebar">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="actionbar">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        6 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="actionbar">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <h1>…</h1> from <div class="modebar">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="actionbar">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="actionbar">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="actionbar">…</div> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <h1>…</h1> from <div class="modebar">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      47 |       await page.getByRole("button",{name:"Взять настройки выбранного задания",exact:true}).click();
+      48 |     }
+    > 49 |     await page.getByText("Сюжетные блоки и ручная раскадровка",{exact:true}).click();
+         |                                                                              ^
+      50 |     await expect(page.locator(`[data-story-job-id="${baseline.id}"]`)).toHaveAttribute("data-story-job-status","completed");
+      51 |     await page.getByRole("button",{name:"Взять сцены результата для редактирования",exact:true}).click();
+      52 |     await expect(page.getByRole("img",{name:"Исходная картинка: Гавань",exact:true})).toBeVisible();
+        at /workspace/Felinema-Soft/frontend/tests/story-nested-rebuild-v7.spec.ts:49:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-isolated/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-isolated/story-nested-rebuild-v7-au-b189d-ithout-changing-the-episode/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="story-pipelines-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="2" failures="0" skipped="0" time="24.594" errors="0">
+<testcase name="pipeline preview, constraints and templates persist; actual P7/P8 retain authored source IDs" classname="story-pipelines-v7.spec.ts" time="20.416">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="finite cheapest proposal and two-scene P8 selection persist without starting generation" classname="story-pipelines-v7.spec.ts" time="4.178">
+</testcase>
+</testsuite>
+<testsuite name="story-reference-unified-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="24.709" errors="0">
+<testcase name="Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild" classname="story-reference-unified-v7.spec.ts" time="24.709">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-scene-editor-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="31.815" errors="0">
+<testcase name="Story scene cards edit one clip, reuse other materials and rebuild without generation" classname="story-scene-editor-v7.spec.ts" time="31.815">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-variant-cancel-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="4.091" errors="0">
+<testcase name="variant UI cancellation reaches real backend before delayed generation and recovery stays local" classname="story-variant-cancel-v7.spec.ts" time="4.091">
+</testcase>
+</testsuite>
+<testsuite name="story-video-references-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="16.974" errors="0">
+<testcase name="Real reference interval, approve palette, new Story and generation-free rebuild" classname="story-video-references-v7.spec.ts" time="16.974">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-visual-review-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="17.637" errors="0">
+<testcase name="changed narration requires human source review, then keeps actual image/clip bytes and refreshes voice" classname="story-visual-review-v7.spec.ts" time="17.637">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-world-v7.spec.ts" timestamp="2026-10-17T21:05:27.279Z" hostname="" tests="1" failures="0" skipped="0" time="12.698" errors="0">
+<testcase name="World cards and exact Unicode evidence persist and reach actual Story and cache-only render" classname="story-world-v7.spec.ts" time="12.698">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

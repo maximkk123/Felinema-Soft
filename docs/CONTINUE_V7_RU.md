@@ -1,80 +1,119 @@
-# Продолжение Felinema после сохранения в GitHub
+# Продолжение Felinema V7
 
-Разработка остановлена **по просьбе пользователя из-за лимитов**, а не потому,
-что всё ТЗ выполнено. Не начинать приложение заново, не удалять незавершённые
-ветки. Исходное ТЗ: `docs/requirements/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt`,
+Разработка продолжается по всему исходному ТЗ; предварительный выпуск 0.9.0
+не означает завершение проекта. Не начинать заново и не заменять дерево
+устаревшими ветками. Исходное ТЗ полностью прочитано и сохранено без изменений:
+`docs/requirements/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt`,
 6074 строки, SHA256 `5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60`.
-Карта: TASKS.md, PLANS.md, audit JSON в docs/requirements.
+Карта требований: TASKS.md, PLANS.md и audit JSON в docs/requirements.
+Повторяющиеся номера разных частей A/B/C не объединять.
 
-## Основная ветка
+## Текущая интеграция
 
-Исходный main был `715a63c`. Последовательно сохранены `a3570dd`, `fb77a26`,
-`ba0d1f0`, `d3fd4a6` и следующий коммит расходов/этой инструкции. В main нет
-объединения шести следующих веток. Последний полный согласованный прогон
-`d3fd4a6`: 948 Python, 30 общих + 12 отдельных browser, build/native Linux smoke.
-Последний этап расходов: 111 targeted Python, один реальный UI/API browser,
-production build; общий suite после него ещё не запускался.
+Все шесть ранее сохранённых feature-веток уже объединены и исправлены в
+локальной ветке `work`: local roles, bounded writer, pronunciation, video
+references, creative policies и branding. Дополнительно объединены:
 
-## Сохранённые независимые ветки
+- точное распределение общего счёта без накопления округлений;
+- short/long прогнозы с эффективными языками и профилями, годовые платежи;
+- восстановление ASR после гибели родителя и запуск локальных engines из пакета;
+- атрибуция setup-расходов после promotion без переписывания ledger;
+- собственный пробный Story MP4 непосредственно из мастера брендинга;
+- типизированный world-state и scoped conditioning с точными цитатами;
+- immutable factual source/claim ledger с различением дат и pre-spend gates;
+- версии 0.9.0, выпускные проверки и GitHub Actions release workflow;
+- исправление native API dispatch: runpy alter_sys=True;
+- исправление creative snapshot после явного сохранения правок Story.
 
-Все созданы от `ba0d1f0`; **не заменять main их полным деревом**. Применять
-коммиты с сохранением новых исправлений основной ветки и проверять результат.
+Последний полный Python-прогон на `b1662a0`: **1241 passed, 0 skipped**,
+495.99 с, `docs/demo/v7/python-release-integrated-round1.xml`.
+Этот коммит предшествует следующим browser fixes. Первый объединённый
+Chromium-прогон: общая группа 30 passed / 8 failed, изолированная 15 passed /
+3 failed; отчёты `browser-release-{general,isolated}-round1.xml` сохранены.
+Ошибки исправляются по фактическим trace и повторным сценариям; не считать
+этот прогон успешным по наличию прошедших Python-тестов.
 
-| Ветка | Работа | Проверка / ограничения |
-| --- | --- | --- |
-| `codex/v7-video-references` | Интервалы видео, реальные PTS/frame/motion, версия profile/CAS, выбор scope, UI | Коммит `c3875c4`: 65 Python, 1 browser, build, настоящий MP4. WIP: exact rhythm и платный analysis не завершены; после объединения включить profile inputs в `story_visual_review._intents` по block scope. |
-| `codex/v7-bounded-writer` | Общий multipart writer, bounded creative repair, бюджет и checkpoints, nonfiction review-off guard | Коммит `87975c6`: 115 Python, 1 browser, build, реальный 204.875 с MP4. Нужны live quality, dated claim ledger, sensitive detection, structured bible. |
-| `codex/v7-local-roles` | Явные локальные роли AutoTube, $0 external, кэш/отмена; оба ASR пути через отдельный процесс/общую очередь | Коммит `e281be8`: 153 targeted + final44 ASR (пересекаются), 1 browser, build. Обученных весов нет, качество и общий merged suite не проверены. |
-| `codex/v7-pronunciation` | Версионные pronunciation aliases, исходные cues, точечный кэш, отдельные платные voice samples | Коммит `e0bef67`: 43 focused + 11 samples + 64 integration (пересекаются), 2 browser, build. Native IPA/SSML unsupported явно, live quality не проверено. |
-| `codex/v7-creative-policies` | Auto/Pinned/Range, effective snapshots, layered creative profiles, UI | Коммиты `7f257a3`, `7ce26f8`: 104 Python, 2 browser, build, MP4. WIP: forecast short/long gap и интеграция с newer main открыты; не полная реализация всех форматов. |
-| `codex/v7-branding` | Разные brand layouts, independent onboarding drafts, setup operations, quota connected channels | Коммит `13164e1`: 18 art/setup tests, TypeScript, локальный draft→kit→promotion; WIP. Финансовые/OAuth пути и полный browser не проверены. См. `docs/BRANDING_WIP_CHECKPOINT_RU.md` в ветке. |
+Linux frozen package на `b1662a0` действительно создал полностью декодируемый
+H.264/AAC MP4 и прошёл GUI smoke. Данные:
+`/workspace/felinema-v7-evidence/release-0.9/native-package-round2` и
+`native-package-gui`. Linux использует системный eSpeak; это явно учитывается
+проверкой, не выдаётся за вложенный Windows runtime. Финальный пакет после
+исправлений требует повторной сборки. Ошибочный native preflight и его
+исправление сохранены в Git и отчётах.
 
-Рекомендуемый порядок: local roles → bounded writer → pronunciation → video
-references → creative policies → branding. Это порядок для удобства разрешения
-пересечений, не команда автоматически принять все изменения без review.
+## Выпуск и GitHub
 
-## Важные стыки объединения
+Публикация предварительной версии разрешена пользователем. До push/tag
+сверить текущий origin/main, завершить затронутые проверки и сохранить
+контрольную точку. Никогда не переписывать опубликованный тег.
 
-- `service.test_estimate`: сохранить writer/repair call counts A2 и local $0 /
-  effective editorial profiles B1. Метод `Workflow.call` сохраняет публичную
-  сигнатуру. Объединить независимые controls LLM/review в AutoTube.tsx.
-- Сохранить `d3fd4a6` immutable rendered config baseline и legacy ZIP проверки
-  visual guard. Не возвращать старый mutable job.config baseline.
-- `service.channel_forecast` / `accept_forecast`: сохранить setup month,
-  операционные поля, сетевой account/hash и unknown checks основной ветки;
-  проверить новые short/long creative overrides и languages/pronunciation.
-- StoryConfig/service/UI меняются несколькими ветками. Не потерять поля,
-  разрешения расходов, scene/source IDs и full-text/cues.
-- Branding использует stage `setup_branding_image` (OpenAI `:scene`) и
-  `setup_branding_hold`, job `brand-setup:<project-id>`. До promotion channel_id
-  пустой; связать прежние расходы через onboarding_projects без дублирования
-  operation_id. Категории основного ledger уже поддерживают prefix `setup_`.
-- Проверить frozen effective profiles после применения языкового наследования,
-  course/style и pipeline optimization: hash не должен устаревать до enqueue.
+`.github/workflows/desktop.yml` реагирует на `v*`. Source и Windows проверяются
+отдельно; Windows-пакет прикрепляется только после его Python/API/GUI/real-MP4
+проверок. Файлы получают SHA256 и manifest точного коммита. Неполный проект
+публикуется как prerelease с честными ограничениями в `docs/releases/v0.9.0.md`.
+GitHub API из этой облачной среды запрещён текущей сетевой политикой (403),
+но Git работает. Обычный Actions workflow публикует проверенные артефакты
+своим GITHUB_TOKEN и добавляет receipts в `codex/release-receipts`:
+`v0.9.0/{source|windows}-<run-id>-<attempt>.json`. Проверять через обычный Git;
+не обходить сетевую политику, не считать один push доказательством публикации.
 
-## Проверка и остающаяся работа
+На момент этой записи последний подтверждённый remote/main — `b19eff9`;
+проверить актуальные refs и последующие записи PLANS перед продолжением.
+Версия и шаблон workflow сами по себе не подтверждают наличие GitHub Release.
+После выпуска продолжать невыполненные требования, не останавливаться на нём.
 
-Инструкция: `docs/VALIDATION_V7_RU.md`. Новые worker-owning browser tests
-нужно отделять от группы с постоянным worker; всем процессам — отдельный
-Playwright output и согласованный test data-dir. Не использовать данные
-пользователя. Реестр обновляется `python scripts/build_tasks.py`; он проверяет
-SHA/ID, но не доказывает готовность функций.
+## Независимые работы после core
 
-Дальнейшие программные пробелы перечислены в
+Существующие checkout сохраняются; не создавать новые worktree без явного
+запроса пользователя. Ветки с незавершённой работой не уничтожать:
+
+- `/workspace/felinema-next-writer`: final-spoken factual review после hook,
+  commentary, перевода и pronunciation. Original source ledger сохраняется;
+  дополнительная пара researcher/quality входит в единый лимит и смету.
+- `/workspace/felinema-next-pronunciation`: перенос утверждённых Story reference
+  profiles, analysis, revisions и assets с проверкой SHA. Импорт истории не
+  означает подтверждение достоверности чужого согласования; свежий cache-only
+  требует отдельного переноса готового render cache.
+- `/workspace/felinema-next-local-roles`: согласование channel calculator и
+  применённого прогноза при активных editorial stages.
+- `/workspace/felinema-next-branding`: регрессии актуального browser-мастера.
+- `/workspace/felinema-next-creative-policies`: portability/release review.
+
+Сначала проверить Git HEAD/status этих checkout и сообщения/PLANS: коммит
+мог быть уже перенесён. Не заменять всё дерево main деревом побочной ветки.
+
+## Проверка и дальнейшее выполнение
+
+Инструкция: `docs/VALIDATION_V7_RU.md`. Worker-owning browser tests выполняются
+отдельно от группы с постоянным worker. API, worker и Playwright должны
+использовать один data-dir внутри своей группы, уникальные порты и output.
+Не использовать данные пользователя. Неподнятый API, неправильный cwd,
+остаточное queued задание и настоящий дефект различать; сохранять красные
+отчёты, исправлять причину и проверять реальный результат. Продолжать запуск
+из `frontend` для тестов, которые разрешают пути через `..`.
+
+`python scripts/build_tasks.py` пересобирает реестр, проверяет SHA/уникальность
+ID/покрытие именованных критериев; он не проводит функциональную приёмку.
+После существенного этапа обновить audit JSON, TASKS.md и PLANS.md, сохранить
+код, тесты, доказательства и следующий шаг в Git.
+
+Открыты, среди прочего: автоматические подтверждаемые world transitions,
+визуальная проверка идентичности и ограниченные исправления, точное исполнение
+ритма/переходов референса, сложные композиции/эффекты, полная проверка factual
+packaging, тарифные/ресурсные границы и художественная приёмка. Подробности:
 `docs/requirements/evidence/a2-current-software-gaps.md`,
-`docs/requirements/b2-gap-reconciliation-2026-10-15.md` и последних docs веток.
-В частности: world/character state, полный factual/source ledger, исполняемые
-операции сложных сцен/эффектов, exact reference rhythm, отдельные тарифные
-условия/границы ресурсов, неподтверждённое художественное качество.
+`docs/requirements/b2-gap-reconciliation-2026-10-15.md` и актуальные feature docs.
 
-В среде нет пользовательских API-ключей/OAuth, Adobe, GPU и необходимых
-обученных весов. Full film downloads с download.blender.org и дополнительно
-storage.googleapis.com получили CONNECT403; не обходить сетевые ограничения.
-Случайная tiny SD fixture подтверждает loader/inference, не качество модели.
-eSpeak/процедурные видео и HTTP fixtures не заменяют живую AI/AE-приёмку.
-Windows/macOS команды проверены контрактно, сами ОС недоступны.
+В среде нет пользовательских API-ключей/OAuth, Adobe After Effects, GPU и
+необходимых обученных весов. Полный фильм недоступен; прежние разрешённые
+попытки загрузки получили CONNECT403. Не обходить сеть. Random tiny-SD fixture
+проверяет loader/inference, но не художественное качество; eSpeak/procedural
+MP4 и HTTP fixtures не заменяют живую AI/AE-приёмку. Windows/macOS доступны
+только через отдельно исполняемые платформенные задания, их результаты надо
+проверить. Код адаптера и зелёный mock не закрывают соответствующее требование.
 
-Часть больших MP4 находится только в `/workspace/felinema-v7-evidence`;
-manifests явно указывают локальные пути. Git содержит тесты/скрипты, отчёты,
-скриншоты и небольшие демонстрации. Платные запросы, покупки и публикация видео
-не разрешены автоматически сохранением кода в GitHub.
+Большие видео/модели находятся в `/workspace/felinema-v7-evidence`; manifests
+различают локальные и сохранённые в Git материалы. Покупки, платные запросы
+и публикация видео не разрешены автоматически запросом на сохранение кода
+или выпуском приложения. При внешнем блокере продолжать независимую работу;
+вынужденную контрольную точку не называть полным выполнением.
