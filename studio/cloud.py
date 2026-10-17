@@ -263,6 +263,35 @@ class BudgetLedger:
             db.execute('BEGIN IMMEDIATE')
             return db.execute("UPDATE operations SET status='submitting',updated=? WHERE operation_id=? AND status='reserved'", (_now(), ident)).rowcount == 1
 
+    def _promoted_setup_jobs(self, channel_id):
+        """Resolve persisted promotion without rewriting historical operations.
+
+        An absent database/table is a valid legacy workspace. An unreadable
+        database or malformed existing link must not silently lower a total.
+        """
+        path = self.root / 'autotube' / 'state.sqlite3'
+        if not path.exists():
+            return []
+        try:
+            db = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True, timeout=30)
+            try:
+                if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='onboarding_projects'").fetchone():
+                    return []
+                rows = db.execute('SELECT id,channel_id FROM onboarding_projects WHERE channel_id=?', (channel_id,)).fetchall()
+            finally:
+                db.close()
+        except (sqlite3.Error, OSError) as exc:
+            raise ProviderError('Не удалось проверить атрибуцию расходов оформления: база проектов недоступна или повреждена. Сводка канала не рассчитана.') from exc
+        jobs = []
+        for project_id, linked_channel in rows:
+            # Promotion owns a stable brand-<uuid> profile ID. Accept only that
+            # explicit committed link, never a similarly named draft/job.
+            if (not isinstance(project_id, str) or not re.fullmatch(r'brand-[0-9a-f]{24}', project_id)
+                    or project_id != linked_channel or linked_channel != channel_id):
+                raise ProviderError('Некорректная атрибуция расходов оформления: связь проекта с каналом повреждена. Сводка канала не рассчитана.')
+            jobs.append('brand-setup:' + project_id)
+        return sorted(set(jobs))
+
     def summary(self, job_id=None, *, month=None, channel_id=None):
         month=month or _month()
         try:date.fromisoformat(month+'-01')
@@ -270,7 +299,12 @@ class BudgetLedger:
         clause='job_id=?' if job_id else 'month=?'
         parameters=[job_id or month]
         if channel_id:
-            clause+=' AND channel_id=?';parameters.append(channel_id)
+            jobs = self._promoted_setup_jobs(channel_id)
+            clause+=' AND (channel_id=?';parameters.append(channel_id)
+            if jobs:
+                clause+=" OR (channel_id IS NULL AND substr(stage,1,6)='setup_' AND job_id IN ("+','.join('?' for _ in jobs)+'))'
+                parameters.extend(jobs)
+            clause+=')'
         with self.connect() as db:
             rows = [dict(row) for row in db.execute('SELECT * FROM operations WHERE '+clause,parameters)]
             monthly = db.execute("SELECT value FROM settings WHERE key='monthly_limit_micros'").fetchone()[0]

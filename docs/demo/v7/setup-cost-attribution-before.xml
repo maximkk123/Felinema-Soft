@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="6" time="0.660" timestamp="2026-10-17T20:56:53.696141+00:00" hostname="289de4c015c2"><testcase classname="tests.test_setup_cost_attribution_v7" name="test_real_promotion_attributes_original_setup_once_preserving_month_and_entire_ledger" time="0.144"><failure message="assert 0.7 == 0.9">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-20/test_real_promotion_attributes0')
+
+    def test_real_promotion_attributes_original_setup_once_preserving_month_and_entire_ledger(tmp_path):
+        app = service(tmp_path)
+        projects = OnboardingProjects(app)
+        project = projects.create({'name': 'Historical setup costs'})
+        ident = project['id']
+        ledger = BudgetLedger(tmp_path)
+        setup = reserve(ledger, ident, 'setup-september', .2)
+        reserve(ledger, ident, 'setup-october', .3, month='2026-10')
+        reserve(ledger, ident, 'production-not-inherited', .4, stage='image')
+        reserve(ledger, ident, 'similarly-named-stage', .5, stage='setupXbranding_image')
+        reserve(ledger, ident+'-other', 'different-project', .6)
+        reserve(ledger, ident, 'already-owned', .7, channel_id=ident)
+        reserve(ledger, ident, 'another-channel', .8, channel_id='main')
+        before = snapshot(ledger)
+        workspace = {month: ledger.summary(month=month) for month in ('2026-09', '2026-10')}
+        assert ledger.summary(month='2026-09', channel_id=ident)['total_accounted_usd'] == .7
+        assert ledger.summary(month='2026-10', channel_id=ident)['total_accounted_usd'] == 0
+        assert projects.promote(ident, 1)['channel']['id'] == ident
+        for _ in range(2):
+            projects = OnboardingProjects(service(tmp_path))
+            assert projects.promote(ident, 1)['channel']['id'] == ident
+            ledger = BudgetLedger(tmp_path)
+            september = ledger.summary(month='2026-09', channel_id=ident)
+&gt;           assert september['total_accounted_usd'] == .9
+E           assert 0.7 == 0.9
+
+tests/test_setup_cost_attribution_v7.py:58: AssertionError</failure></testcase><testcase classname="tests.test_setup_cost_attribution_v7" name="test_promotion_preserves_unknown_operations_and_does_not_count_batch_hold_as_paid_operation" time="0.063"><failure message="assert 0.0 == 0.5">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-20/test_promotion_preserves_unkno0')
+
+    def test_promotion_preserves_unknown_operations_and_does_not_count_batch_hold_as_paid_operation(tmp_path):
+        projects = OnboardingProjects(service(tmp_path))
+        project = projects.create()
+        ident = project['id']; ledger = BudgetLedger(tmp_path)
+        hold, _ = ledger.reserve_batch(request_hash='setup-hold', job_id='brand-setup:'+ident,
+            amount_usd=.5, budget_usd=1, stage='setup_branding_hold')
+        child, _ = ledger.reserve(request_hash='setup-unknown', job_id='brand-setup:'+ident,
+            scene_id='first', stage='setup_branding_image', provider='openai', model='fixture', endpoint='local',
+            amount_usd=.2, budget_usd=1, batch_credit_hash='setup-hold')
+        ledger.update(child['operation_id'], status='outcome_unknown')
+        workspace = ledger.summary()
+        before = snapshot(ledger)
+        projects.promote(ident, 1)
+        attributed = BudgetLedger(tmp_path).summary(channel_id=ident)
+        for key in ('total_accounted_usd', 'batch_reserved_usd', 'batch_hold_count', 'operation_count', 'unknown_operations', 'categories'):
+&gt;           assert attributed[key] == workspace[key]
+E           assert 0.0 == 0.5
+
+tests/test_setup_cost_attribution_v7.py:85: AssertionError</failure></testcase><testcase classname="tests.test_setup_cost_attribution_v7" name="test_missing_onboarding_database_or_legacy_table_does_not_create_or_modify_it" time="0.002" /><testcase classname="tests.test_setup_cost_attribution_v7" name="test_corrupt_onboarding_attribution_fails_explicitly_instead_of_returning_lower_cost[sqlite]" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'studio.providers.ProviderError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-20/test_corrupt_onboarding_attrib0')
+damage = 'sqlite'
+
+    @pytest.mark.parametrize('damage', ['sqlite', 'schema', 'invalid_link'])
+    def test_corrupt_onboarding_attribution_fails_explicitly_instead_of_returning_lower_cost(tmp_path, damage):
+        ledger = BudgetLedger(tmp_path)
+        database = tmp_path / 'autotube/state.sqlite3'; database.parent.mkdir()
+        ident = 'brand-' + 'a'*24
+        reserve(ledger, ident, 'setup', .2)
+        if damage == 'sqlite':
+            database.write_bytes(b'Not a SQLite database')
+        else:
+            with sqlite3.connect(database) as db:
+                if damage == 'schema':
+                    db.execute('CREATE TABLE onboarding_projects(id TEXT)')
+                else:
+                    db.execute('CREATE TABLE onboarding_projects(id TEXT, channel_id TEXT)')
+                    db.execute('INSERT INTO onboarding_projects VALUES (?,?)', ('brand-'+'b'*24, ident))
+&gt;       with pytest.raises(ProviderError, match='атрибуц'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'studio.providers.ProviderError'&gt;
+
+tests/test_setup_cost_attribution_v7.py:121: Failed</failure></testcase><testcase classname="tests.test_setup_cost_attribution_v7" name="test_corrupt_onboarding_attribution_fails_explicitly_instead_of_returning_lower_cost[schema]" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'studio.providers.ProviderError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-20/test_corrupt_onboarding_attrib1')
+damage = 'schema'
+
+    @pytest.mark.parametrize('damage', ['sqlite', 'schema', 'invalid_link'])
+    def test_corrupt_onboarding_attribution_fails_explicitly_instead_of_returning_lower_cost(tmp_path, damage):
+        ledger = BudgetLedger(tmp_path)
+        database = tmp_path / 'autotube/state.sqlite3'; database.parent.mkdir()
+        ident = 'brand-' + 'a'*24
+        reserve(ledger, ident, 'setup', .2)
+        if damage == 'sqlite':
+            database.write_bytes(b'Not a SQLite database')
+        else:
+            with sqlite3.connect(database) as db:
+                if damage == 'schema':
+                    db.execute('CREATE TABLE onboarding_projects(id TEXT)')
+                else:
+                    db.execute('CREATE TABLE onboarding_projects(id TEXT, channel_id TEXT)')
+                    db.execute('INSERT INTO onboarding_projects VALUES (?,?)', ('brand-'+'b'*24, ident))
+&gt;       with pytest.raises(ProviderError, match='атрибуц'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'studio.providers.ProviderError'&gt;
+
+tests/test_setup_cost_attribution_v7.py:121: Failed</failure></testcase><testcase classname="tests.test_setup_cost_attribution_v7" name="test_corrupt_onboarding_attribution_fails_explicitly_instead_of_returning_lower_cost[invalid_link]" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'studio.providers.ProviderError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-20/test_corrupt_onboarding_attrib2')
+damage = 'invalid_link'
+
+    @pytest.mark.parametrize('damage', ['sqlite', 'schema', 'invalid_link'])
+    def test_corrupt_onboarding_attribution_fails_explicitly_instead_of_returning_lower_cost(tmp_path, damage):
+        ledger = BudgetLedger(tmp_path)
+        database = tmp_path / 'autotube/state.sqlite3'; database.parent.mkdir()
+        ident = 'brand-' + 'a'*24
+        reserve(ledger, ident, 'setup', .2)
+        if damage == 'sqlite':
+            database.write_bytes(b'Not a SQLite database')
+        else:
+            with sqlite3.connect(database) as db:
+                if damage == 'schema':
+                    db.execute('CREATE TABLE onboarding_projects(id TEXT)')
+                else:
+                    db.execute('CREATE TABLE onboarding_projects(id TEXT, channel_id TEXT)')
+                    db.execute('INSERT INTO onboarding_projects VALUES (?,?)', ('brand-'+'b'*24, ident))
+&gt;       with pytest.raises(ProviderError, match='атрибуц'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'studio.providers.ProviderError'&gt;
+
+tests/test_setup_cost_attribution_v7.py:121: Failed</failure></testcase></testsuite></testsuites>
