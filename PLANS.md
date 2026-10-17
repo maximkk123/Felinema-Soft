@@ -1314,3 +1314,23 @@ no-network Workflow, current permission prohibition и local lineage прове�
 review передал автору off-frame sampling и text-box overflow; он исправил на
 composition-frame grid и measured text bounds с fail-closed safe area. Это
 contract review, не подтверждение настоящего Adobe рендера.
+
+### 2026-10-17 — actual merged subtitle/world browser and archive regression
+
+- Fresh dedicated APIs/Chromium: world-review→same-source cache-only child and
+  independent Story/channel subtitle choices all passed:3 tests,0 skipped.
+  Runner now provisions a separate subtitle delivery store; videos play and all
+  selected SRT/VTT/ASS downloads contain the expected complete phrases.
+- Combined subtitle/factual/world/Story archive group:71 passed,1 failed /212.57s.
+  The failing test constructed a supposedly legacy config with the newly added
+  disabled world-extraction field. Fixed that fixture's legacy projection; its
+  focused retry passed. Production completion guards were not weakened. Original
+  report retained as subtitle-factual-world-integration-first.xml.
+- A separate investigation found numerically equivalent default float values
+  serialize as 1 versus 1.0 in model_dump-based completion hashes. A scoped
+  compatibility migration is pending; global paid-cache hashes must not change.
+- v0.9.0 Windows receipt arrived:cancelled,no tests/native proof,publication skipped.
+  This is not a passed Windows check; cancellation cause is not in the receipt.
+  Narrow0.9.2 adds bounded stage evidence to diagnose another interruption.
+- Next: imported-font/two-track integration, native factual dispatch/server receipts,
+  dimensional account quotas and remaining source AE mappings, then merged checks.

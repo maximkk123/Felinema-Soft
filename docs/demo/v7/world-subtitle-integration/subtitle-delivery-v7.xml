@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="19.306780999999997">
+<testsuite name="subtitle-delivery-v7.spec.ts" timestamp="2026-10-17T22:40:32.629Z" hostname="" tests="2" failures="0" skipped="0" time="17.91" errors="0">
+<testcase name="independent subtitle tracks persist, render and download through the real API" classname="subtitle-delivery-v7.spec.ts" time="14.595">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel delivery choices persist independently of the voice and translation settings" classname="subtitle-delivery-v7.spec.ts" time="3.315">
+</testcase>
+</testsuite>
+</testsuites>
