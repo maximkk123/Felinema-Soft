@@ -1,0 +1,77 @@
+"""Release diagnostics keep only finite metadata and pin the original CI identity."""
+import json
+
+import pytest
+
+from scripts import release_diagnostics as diagnostics
+from scripts import release_recovery as recovery
+
+
+def test_failure_categories_never_return_raw_commands_secrets_or_unknown_messages():
+    text = """GH_TOKEN=synthetic-secret private project text
+subprocess.CalledProcessError: Command '['gh', 'release', 'upload', 'v0.9.2', '/home/private/file']' returned non-zero exit status 1.
+HTTP 403 Resource not accessible by integration (https://private.example/path?key=secret)
+unknown personal message
+"""
+    assert diagnostics.categories(text) == ['gh_release_upload_failed', 'http_403', 'integration_permission', 'subprocess_failed']
+    failure = diagnostics.CommandFailure(('gh', 'release', 'upload', '--token=private'), text, 1)
+    serialized = json.dumps(failure.diagnostic) + str(failure)
+    for forbidden in ('synthetic-secret', 'private', 'unknown personal', 'home', 'GH_TOKEN', 'https'):
+        assert forbidden not in serialized
+    assert diagnostics.categories('an unknown error with secrets') == []
+
+
+def fixture_api(monkeypatch, *, bad_identity=False, duplicate=False):
+    calls = []
+    def api(endpoint, *, binary=False):
+        calls.append(endpoint)
+        if endpoint.endswith('/attempts/1'):
+            return {'id': int(recovery.SOURCE_RUN), 'head_sha': '0'*40 if bad_identity else recovery.COMMIT,
+                    'path': '.github/workflows/desktop.yml', 'event': 'push', 'head_branch': recovery.TAG}
+        if '/jobs?' in endpoint:
+            source = {'id': 11, 'name': 'source', 'conclusion': 'success', 'steps': []}
+            publish = {'id': 12, 'name': 'publish-source', 'conclusion': 'failure', 'steps': [
+                {'number': 1, 'name': 'Run actions/checkout@v4', 'conclusion': 'success'},
+                {'number': 2, 'name': 'Publish checked source preview without replacing assets', 'conclusion': 'failure'},
+                {'number': 3, 'name': 'sensitive-user-defined-step', 'conclusion': 'unknown-sensitive'}]}
+            return {'jobs': [source, publish] + ([source] if duplicate else [])}
+        assert endpoint.endswith('/jobs/12/logs') and binary
+        return b"Traceback: ValueError: Remote tag moved; refusing publication\nsecret text"
+    monkeypatch.setattr(recovery, 'api', api)
+    return calls
+
+
+def test_diagnostic_reads_only_failed_publication_log_and_finite_steps(monkeypatch):
+    calls = fixture_api(monkeypatch)
+    result = recovery.diagnose()
+    assert result['publication_categories'] == ['tag_changed']
+    assert result['jobs'][1]['steps'] == [
+        {'number': 1, 'stage': 'checkout', 'conclusion': 'success'},
+        {'number': 2, 'stage': 'publish', 'conclusion': 'failure'},
+        {'number': 3, 'stage': 'other', 'conclusion': 'unknown'}]
+    assert len(calls) == 3 and calls[-1].endswith('/jobs/12/logs')
+    assert 'sensitive' not in json.dumps(result) and 'secret' not in json.dumps(result)
+
+
+@pytest.mark.parametrize('option', ['bad_identity', 'duplicate'])
+def test_wrong_original_run_or_ambiguous_job_refuses_before_logs(monkeypatch, option):
+    calls = fixture_api(monkeypatch, **{option: True})
+    with pytest.raises(ValueError):
+        recovery.diagnose()
+    assert not any(call.endswith('/logs') for call in calls)
+
+
+def test_diagnostic_failure_receipt_contains_no_captured_error_text(monkeypatch):
+    monkeypatch.setenv('GITHUB_REPOSITORY', recovery.REPO)
+    monkeypatch.setenv('GITHUB_RUN_ID', '1234')
+    monkeypatch.setenv('GITHUB_RUN_ATTEMPT', '1')
+    def fail():
+        raise diagnostics.CommandFailure(('gh', 'api', 'private-path'), 'HTTP 403 secret-token', 1)
+    monkeypatch.setattr(recovery, 'diagnose', fail)
+    receipts = []
+    monkeypatch.setattr(recovery, 'append_receipt', lambda root, path, payload: receipts.append((path, payload)))
+    assert recovery.main() == 1
+    path, result = receipts[0]
+    assert path == 'v0.9.2/recovery-diagnostic-1234-1.json'
+    assert result['diagnostic_error'] == {'operation': 'gh_api', 'categories': ['http_403'], 'returncode': 1}
+    assert 'secret-token' not in json.dumps(result) and 'private-path' not in json.dumps(result)

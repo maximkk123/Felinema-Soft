@@ -1669,3 +1669,20 @@ receipts-browser/README.md and adjacent three XML reports. Images are procedural
 demonstrations; this does not establish semantic image quality or live provider
 acceptance. Next: finish the separate Gemini/chunk budget integration review;
 remaining full-spec requirements are unchanged.
+
+## 17 октября — безопасная диагностика публикации неизменяемого v0.9.2
+
+Source receipt run39077197940: 1278 tests, 2 skipped, 0 failures; checks success,
+publication failure. Причина ещё не установлена. Прямой Actions API в облачной
+среде запрещён сетевой политикой; обход не выполнялся. Отдельный workflow только
+для codex/release-recovery-v092 читает исходный run/attempt, проверяет exact
+tag/commit/workflow identity и сохраняет конечные категории ошибок/этапов в
+receipt branch. Свободные имена этапов, команды, логи и окружение не экспортируются.
+Diagnostic checkpoint не изменяет Release, assets или tag.
+
+34 release/receipt/diagnostic tests прошли за2.78с; отчёт
+docs/demo/v7/release-recovery/diagnostic-tests.xml. Исторический gh CLI поддерживает
+draft lookup, поэтому невозможность draft upload не объявляется причиной без
+фактического receipt. Следующий шаг: root активирует diagnostic branch; затем
+конкретное исправление и отдельный retry exact checked artifact после проверки
+исходного JUnit/manifest SHA. Полный проект и выпуск пока не объявлены готовыми.
