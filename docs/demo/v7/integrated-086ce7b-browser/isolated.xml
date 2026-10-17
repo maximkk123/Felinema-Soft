@@ -1,0 +1,18 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="88.716867">
+<testsuite name="brand-test-video-v7.spec.ts" timestamp="2026-10-17T23:15:29.014Z" hostname="" tests="1" failures="0" skipped="0" time="28.626" errors="0">
+<testcase name="brand draft to own-script estimate and decoded test video survives reload" classname="brand-test-video-v7.spec.ts" time="28.626">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-17T23:15:29.014Z" hostname="" tests="2" failures="0" skipped="0" time="57.678" errors="0">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="31.468">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="26.21">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

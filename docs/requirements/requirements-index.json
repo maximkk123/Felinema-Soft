@@ -3,8 +3,8 @@
   "sha256": "5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60",
   "line_count": 6074,
   "status_counts": {
-    "partial": 1130,
-    "implemented_unverified": 654,
+    "partial": 1132,
+    "implemented_unverified": 652,
     "external_blocker": 30,
     "verified": 8,
     "in_progress": 40
@@ -5074,7 +5074,9 @@
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
         "frontend/tests/factual-story-archives-v7.spec.ts",
-        "tests/support/factual_story_archive_fixture.py"
+        "tests/support/factual_story_archive_fixture.py",
+        "studio/story_visual_archives.py",
+        "tests/test_factual_story_reexport_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -5114,10 +5116,21 @@
           "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
           "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
           "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
+        },
+        "factual_reexport_checkpoint": {
+          "scope": "Native original -> first fresh cache-only child -> ZIP -> second fresh cache-only child. Exact immutable factual proof and narration SHA, ordered external origin history, new local nonce; C2.9 unapproved source projection retained, changed text requires review. No foreign human approval/episode/spending authority.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-reexport/backend-final.xml",
+          "native_regression": "docs/requirements/evidence/factual-reexport/regression.xml",
+          "browser": "docs/requirements/evidence/factual-reexport/browser/report.json",
+          "independent_review": "claims_finish read-only review of native proof precedence, external projection, closure/history and authority boundaries; no scoped blocker found. Added local intent projection digest pin and adversarial tests.",
+          "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
+          "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
+          "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
         }
       },
       "missing_work_or_blockers": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
         "Live VLM, художественная точность анализа и единый paid budget анализа/выпуска остаются открыты."
       ],
       "source_lines": [
@@ -5127,7 +5140,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
         "Live VLM, художественная точность анализа и единый paid budget анализа/выпуска остаются открыты."
       ]
     },
@@ -5419,9 +5432,12 @@
         "autotube/story_budget.py",
         "frontend/src/StoryWorldExtractionControls.tsx",
         "tests/test_world_extraction_v7.py",
-        "tests/test_world_extraction_lineage_v7.py"
+        "tests/test_world_extraction_lineage_v7.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_chunks_v7.py",
+        "frontend/tests/story-world-chunks-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5433,10 +5449,11 @@
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
         "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml",
-        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
+        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json",
+        "world_chunks_checkpoint": "2026-10-17: finite full-source N-part + 1 reconcile реализован с exact owned/overlap coverage, prior registry, evidence-bound stable-ID aliases, conflict/manual review, all-pass current caps, persisted phase input/raw hashes, middle/reconcile unknown without replay, keyless received-response recovery и проверкой всех raw parts при parent lineage. Authored >60k:100 blocks/51 synthetic HTTP calls через actual API/preparation; actual4-block eSpeak/FFmpeg/decode и Chromium UI. Semantic/artistic/live quality не подтверждены. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-chunks-tests.xml; docs/demo/v7/world-chunks-regression-tests.xml; docs/demo/v7/world-chunks-browser-tests.xml; docs/demo/v7/world-chunks/result.json; docs/demo/v7/world-chunks-browser/result.json"
       },
       "missing_work_or_blockers": [
-        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
         "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
         "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ],
@@ -5446,9 +5463,9 @@
         360
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "remaining": [
-        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
         "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
         "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ]
@@ -5531,9 +5548,12 @@
         "autotube/story_budget.py",
         "frontend/src/StoryWorldExtractionControls.tsx",
         "tests/test_world_extraction_v7.py",
-        "tests/test_world_extraction_lineage_v7.py"
+        "tests/test_world_extraction_lineage_v7.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_chunks_v7.py",
+        "frontend/tests/story-world-chunks-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5545,10 +5565,11 @@
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
         "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml",
-        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
+        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json",
+        "world_chunks_checkpoint": "2026-10-17: finite full-source N-part + 1 reconcile реализован с exact owned/overlap coverage, prior registry, evidence-bound stable-ID aliases, conflict/manual review, all-pass current caps, persisted phase input/raw hashes, middle/reconcile unknown without replay, keyless received-response recovery и проверкой всех raw parts при parent lineage. Authored >60k:100 blocks/51 synthetic HTTP calls через actual API/preparation; actual4-block eSpeak/FFmpeg/decode и Chromium UI. Semantic/artistic/live quality не подтверждены. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-chunks-tests.xml; docs/demo/v7/world-chunks-regression-tests.xml; docs/demo/v7/world-chunks-browser-tests.xml; docs/demo/v7/world-chunks/result.json; docs/demo/v7/world-chunks-browser/result.json"
       },
       "missing_work_or_blockers": [
-        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
         "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
         "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ],
@@ -5558,9 +5579,9 @@
         364
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "remaining": [
-        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
         "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
         "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ]
@@ -5641,9 +5662,12 @@
         "autotube/story_budget.py",
         "frontend/src/StoryWorldExtractionControls.tsx",
         "tests/test_world_extraction_v7.py",
-        "tests/test_world_extraction_lineage_v7.py"
+        "tests/test_world_extraction_lineage_v7.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_chunks_v7.py",
+        "frontend/tests/story-world-chunks-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5655,10 +5679,11 @@
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
         "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml",
-        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
+        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json",
+        "world_chunks_checkpoint": "2026-10-17: finite full-source N-part + 1 reconcile реализован с exact owned/overlap coverage, prior registry, evidence-bound stable-ID aliases, conflict/manual review, all-pass current caps, persisted phase input/raw hashes, middle/reconcile unknown without replay, keyless received-response recovery и проверкой всех raw parts при parent lineage. Authored >60k:100 blocks/51 synthetic HTTP calls через actual API/preparation; actual4-block eSpeak/FFmpeg/decode и Chromium UI. Semantic/artistic/live quality не подтверждены. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-chunks-tests.xml; docs/demo/v7/world-chunks-regression-tests.xml; docs/demo/v7/world-chunks-browser-tests.xml; docs/demo/v7/world-chunks/result.json; docs/demo/v7/world-chunks-browser/result.json"
       },
       "missing_work_or_blockers": [
-        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
         "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
         "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ],
@@ -5668,9 +5693,9 @@
         372
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "remaining": [
-        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
         "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
         "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ]
@@ -5738,9 +5763,12 @@
         "autotube/story_budget.py",
         "frontend/src/StoryWorldExtractionControls.tsx",
         "tests/test_world_extraction_v7.py",
-        "tests/test_world_extraction_lineage_v7.py"
+        "tests/test_world_extraction_lineage_v7.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_chunks_v7.py",
+        "frontend/tests/story-world-chunks-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5752,10 +5780,11 @@
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
         "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml",
-        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
+        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json",
+        "world_chunks_checkpoint": "2026-10-17: finite full-source N-part + 1 reconcile реализован с exact owned/overlap coverage, prior registry, evidence-bound stable-ID aliases, conflict/manual review, all-pass current caps, persisted phase input/raw hashes, middle/reconcile unknown without replay, keyless received-response recovery и проверкой всех raw parts при parent lineage. Authored >60k:100 blocks/51 synthetic HTTP calls через actual API/preparation; actual4-block eSpeak/FFmpeg/decode и Chromium UI. Semantic/artistic/live quality не подтверждены. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-chunks-tests.xml; docs/demo/v7/world-chunks-regression-tests.xml; docs/demo/v7/world-chunks-browser-tests.xml; docs/demo/v7/world-chunks/result.json; docs/demo/v7/world-chunks-browser/result.json"
       },
       "missing_work_or_blockers": [
-        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
         "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
         "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ],
@@ -5765,9 +5794,9 @@
         376
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "remaining": [
-        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
         "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
         "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ]
@@ -8216,7 +8245,9 @@
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
         "frontend/tests/factual-story-archives-v7.spec.ts",
-        "tests/support/factual_story_archive_fixture.py"
+        "tests/support/factual_story_archive_fixture.py",
+        "studio/story_visual_archives.py",
+        "tests/test_factual_story_reexport_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8256,10 +8287,21 @@
           "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
           "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
           "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
+        },
+        "factual_reexport_checkpoint": {
+          "scope": "Native original -> first fresh cache-only child -> ZIP -> second fresh cache-only child. Exact immutable factual proof and narration SHA, ordered external origin history, new local nonce; C2.9 unapproved source projection retained, changed text requires review. No foreign human approval/episode/spending authority.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-reexport/backend-final.xml",
+          "native_regression": "docs/requirements/evidence/factual-reexport/regression.xml",
+          "browser": "docs/requirements/evidence/factual-reexport/browser/report.json",
+          "independent_review": "claims_finish read-only review of native proof precedence, external projection, closure/history and authority boundaries; no scoped blocker found. Added local intent projection digest pin and adversarial tests.",
+          "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
+          "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
+          "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
         }
       },
       "missing_work_or_blockers": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ],
       "source_lines": [
         517,
@@ -8268,7 +8310,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -8307,7 +8349,9 @@
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
         "frontend/tests/factual-story-archives-v7.spec.ts",
-        "tests/support/factual_story_archive_fixture.py"
+        "tests/support/factual_story_archive_fixture.py",
+        "studio/story_visual_archives.py",
+        "tests/test_factual_story_reexport_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8347,10 +8391,21 @@
           "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
           "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
           "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
+        },
+        "factual_reexport_checkpoint": {
+          "scope": "Native original -> first fresh cache-only child -> ZIP -> second fresh cache-only child. Exact immutable factual proof and narration SHA, ordered external origin history, new local nonce; C2.9 unapproved source projection retained, changed text requires review. No foreign human approval/episode/spending authority.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-reexport/backend-final.xml",
+          "native_regression": "docs/requirements/evidence/factual-reexport/regression.xml",
+          "browser": "docs/requirements/evidence/factual-reexport/browser/report.json",
+          "independent_review": "claims_finish read-only review of native proof precedence, external projection, closure/history and authority boundaries; no scoped blocker found. Added local intent projection digest pin and adversarial tests.",
+          "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
+          "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
+          "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
         }
       },
       "missing_work_or_blockers": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ],
       "source_lines": [
         519,
@@ -8359,7 +8414,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -8461,7 +8516,9 @@
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
         "frontend/tests/factual-story-archives-v7.spec.ts",
-        "tests/support/factual_story_archive_fixture.py"
+        "tests/support/factual_story_archive_fixture.py",
+        "studio/story_visual_archives.py",
+        "tests/test_factual_story_reexport_v7.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8501,10 +8558,21 @@
           "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
           "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
           "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
+        },
+        "factual_reexport_checkpoint": {
+          "scope": "Native original -> first fresh cache-only child -> ZIP -> second fresh cache-only child. Exact immutable factual proof and narration SHA, ordered external origin history, new local nonce; C2.9 unapproved source projection retained, changed text requires review. No foreign human approval/episode/spending authority.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-reexport/backend-final.xml",
+          "native_regression": "docs/requirements/evidence/factual-reexport/regression.xml",
+          "browser": "docs/requirements/evidence/factual-reexport/browser/report.json",
+          "independent_review": "claims_finish read-only review of native proof precedence, external projection, closure/history and authority boundaries; no scoped blocker found. Added local intent projection digest pin and adversarial tests.",
+          "limitations": "Synthetic editorial fixture, real local media/browser; no live truth, AI motion artistic quality, 4K or native Windows acceptance. Courses, edited/manual/extracted-world/external-asset history remain unsupported.",
+          "retry": "docs/requirements/evidence/factual-reexport/crash-retry.xml",
+          "results": "19 final focused + 2 additional crash/manual cases; 97 overlapping regression cases; actual browser 1/77.146s; production frontend build passed"
         }
       },
       "missing_work_or_blockers": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
         "Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами; этот proof resolver не загружает source URLs."
       ],
       "source_lines": [
@@ -8514,7 +8582,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Standalone, original completed factual Story и повторный sealed re-export через три хранилища проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
         "Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами; этот proof resolver не загружает source URLs."
       ]
     },
@@ -16343,18 +16411,22 @@
         "autotube/story_budget.py",
         "frontend/src/StoryWorldExtractionControls.tsx",
         "tests/test_world_extraction_v7.py",
-        "tests/test_world_extraction_lineage_v7.py"
+        "tests/test_world_extraction_lineage_v7.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_chunks_v7.py",
+        "frontend/tests/story-world-chunks-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs.",
         "docs/verification/autopilot-v7.json",
         "docs/demo/v7/B2_COURSES_NETWORK_RU.md",
-        "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
+        "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json",
+        "2026-10-17: finite full-source N-part + 1 reconcile реализован с exact owned/overlap coverage, prior registry, evidence-bound stable-ID aliases, conflict/manual review, all-pass current caps, persisted phase input/raw hashes, middle/reconcile unknown without replay, keyless received-response recovery и проверкой всех raw parts при parent lineage. Authored >60k:100 blocks/51 synthetic HTTP calls через actual API/preparation; actual4-block eSpeak/FFmpeg/decode и Chromium UI. Semantic/artistic/live quality не подтверждены. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-chunks-tests.xml; docs/demo/v7/world-chunks-regression-tests.xml; docs/demo/v7/world-chunks-browser-tests.xml; docs/demo/v7/world-chunks/result.json; docs/demo/v7/world-chunks-browser/result.json"
       ],
-      "missing_work": "Reference conditioning and optional characters are implemented; live serialized character identity/state versus new-character/noncharacter stories need reviewed outputs. Multi-chunk extraction/reconcile, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work.",
+      "missing_work": "Reference conditioning and optional characters are implemented; live serialized character identity/state versus new-character/noncharacter stories need reviewed outputs. Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work.",
       "blockers": [],
-      "current_state": "Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs. 2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls.",
+      "current_state": "Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs. 2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. 2026-10-17: finite full-source N-part + 1 reconcile реализован с exact owned/overlap coverage, prior registry, evidence-bound stable-ID aliases, conflict/manual review, all-pass current caps, persisted phase input/raw hashes, middle/reconcile unknown without replay, keyless received-response recovery и проверкой всех raw parts при parent lineage. Authored >60k:100 blocks/51 synthetic HTTP calls через actual API/preparation; actual4-block eSpeak/FFmpeg/decode и Chromium UI. Semantic/artistic/live quality не подтверждены.",
       "last_reconciled": "2026-10-17",
       "source_lines": [
         1280,
@@ -16362,8 +16434,8 @@
       ],
       "source_text": "32.4. Добавляй новых персонажей, места и предметы самостоятельно, соблюдая стиль.\nПостоянные персонажи необязательны. В сериальном режиме сохраняй идентичность\nи состояние героев, в несериальном — придумывай новых; допустимы истории без\nгероев. Внутри одного выпуска сохраняются причинность, одежда, предметы и мир.\nНе выдавай постоянство описания за гарантированное визуальное совпадение.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
-      "remaining": "Reference conditioning and optional characters are implemented; live serialized character identity/state versus new-character/noncharacter stories need reviewed outputs. Multi-chunk extraction/reconcile, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work."
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
+      "remaining": "Reference conditioning and optional characters are implemented; live serialized character identity/state versus new-character/noncharacter stories need reviewed outputs. Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work."
     },
     {
       "id": "A-L01286",
@@ -16389,18 +16461,22 @@
         "autotube/story_budget.py",
         "frontend/src/StoryWorldExtractionControls.tsx",
         "tests/test_world_extraction_v7.py",
-        "tests/test_world_extraction_lineage_v7.py"
+        "tests/test_world_extraction_lineage_v7.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_chunks_v7.py",
+        "frontend/tests/story-world-chunks-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs.",
         "docs/verification/autopilot-v7.json",
         "docs/demo/v7/B2_COURSES_NETWORK_RU.md",
-        "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
+        "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json",
+        "2026-10-17: finite full-source N-part + 1 reconcile реализован с exact owned/overlap coverage, prior registry, evidence-bound stable-ID aliases, conflict/manual review, all-pass current caps, persisted phase input/raw hashes, middle/reconcile unknown without replay, keyless received-response recovery и проверкой всех raw parts при parent lineage. Authored >60k:100 blocks/51 synthetic HTTP calls через actual API/preparation; actual4-block eSpeak/FFmpeg/decode и Chromium UI. Semantic/artistic/live quality не подтверждены. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-chunks-tests.xml; docs/demo/v7/world-chunks-regression-tests.xml; docs/demo/v7/world-chunks-browser-tests.xml; docs/demo/v7/world-chunks/result.json; docs/demo/v7/world-chunks-browser/result.json"
       ],
-      "missing_work": "Versioned course/reference snapshots exist; full story-bible continuity and compatibility checks across actual model switches remain unverified. Multi-chunk extraction/reconcile, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work.",
+      "missing_work": "Versioned course/reference snapshots exist; full story-bible continuity and compatibility checks across actual model switches remain unverified. Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work.",
       "blockers": [],
-      "current_state": "Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs. 2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls.",
+      "current_state": "Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs. 2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. 2026-10-17: finite full-source N-part + 1 reconcile реализован с exact owned/overlap coverage, prior registry, evidence-bound stable-ID aliases, conflict/manual review, all-pass current caps, persisted phase input/raw hashes, middle/reconcile unknown without replay, keyless received-response recovery и проверкой всех raw parts при parent lineage. Authored >60k:100 blocks/51 synthetic HTTP calls через actual API/preparation; actual4-block eSpeak/FFmpeg/decode и Chromium UI. Semantic/artistic/live quality не подтверждены.",
       "last_reconciled": "2026-10-17",
       "source_lines": [
         1286,
@@ -16408,8 +16484,8 @@
       ],
       "source_text": "32.5. Храни versioned style bible, story bible при необходимости, визуальные\nэталоны и зависимости. Общая рисовка не равна одной композиции, одинаковому\nконфликту и одному финалу всех выпусков. При смене модели проверяй совместимость\nреференсов и сохранение стиля в пределах заранее разрешённого бюджета.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
-      "remaining": "Versioned course/reference snapshots exist; full story-bible continuity and compatibility checks across actual model switches remain unverified. Multi-chunk extraction/reconcile, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work."
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py; .venv/bin/python -m pytest -q tests/test_world_chunks_v7.py",
+      "remaining": "Versioned course/reference snapshots exist; full story-bible continuity and compatibility checks across actual model switches remain unverified. Overlong single-block span-split, generated/adapt >60000, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work."
     },
     {
       "id": "A-L01291",
@@ -25995,9 +26071,11 @@
         "frontend/src/Story.tsx",
         "frontend/tests/subtitle-delivery-v7.spec.ts",
         "studio/creative_policies.py",
+        "studio/story_completion.py",
         "studio/story_subtitle_delivery.py",
         "studio/subtitle_styles.py",
         "studio/subtitles.py",
+        "tests/test_story_completion_identity_v7.py",
         "tests/test_story_subtitle_delivery_v7.py",
         "tests/test_subtitle_output_profiles_v7.py"
       ],
@@ -26012,13 +26090,15 @@
         "docs/demo/v7/subtitle-output-profiles/README.md",
         "docs/demo/v7/subtitle-output-profiles/integrated-tests.xml",
         "docs/demo/v7/subtitle-output-profiles/verification.json",
-        "docs/demo/v7/subtitle-output-profiles/browser-evidence.json"
+        "docs/demo/v7/subtitle-output-profiles/browser-evidence.json",
+        "docs/demo/v7/completion-numbers/README.md",
+        "docs/demo/v7/completion-numbers/after.json"
       ],
       "missing_work": [
         "additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ],
       "blockers": [],
-      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed. Separate long/Shorts subtitle_delivery resolves through creative v2 into matching quote and actual payload. v1 exact field projection, old completion/profile bytes and native ZIP remain intact; explicit new revision creates v2. Actual 1 vs 2 EN/AR MP4 tracks, saved/reloaded UI values and 2/2/2 unchanged media cache hits verified.",
+      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed. Separate long/Shorts subtitle_delivery resolves through creative v2 into matching quote and actual payload. v1 exact field projection, old completion/profile bytes and native ZIP remain intact; explicit new revision creates v2. Actual 1 vs 2 EN/AR MP4 tracks, saved/reloaded UI values and 2/2/2 unchanged media cache hits verified. Numeric completion spelling after JSON roundtrip no longer triggers reassembly: original bound v3 proof is reused without changing its bytes or paid cache identities.",
       "part": "A",
       "source_text": "55.8. Изменение только шрифта/пресета/позиции субтитров запускает лишь нужные\nлокальные этапы. Изменение языка субтитров может потребовать перевода/выравнивания,\nно не новых картинок и I2V. Смена озвучки/её языка может изменить длительности:\nобнови зависимые тайминги и монтаж, не оплачивая неизменный визуальный материал.",
       "audit_file": "docs/requirements/audit-a3.json",
@@ -68935,25 +69015,49 @@
         "end": 5194
       },
       "requirement": "Смета LLM включает нужные входные/выходные токены и контекст, а не только\nтекст финального сценария. До готового сценария используй диапазон,\nпосле — уточнённые данные. Не применяй одну норму символов/минут ко всем\nязыкам. Платные исправления и повторы показывай явной отдельной оценкой.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "autotube/gemini.py",
+        "autotube/gemini_tokens.py",
+        "studio/account_admission.py",
+        "tests/test_gemini_token_budget_v7.py",
+        "docs/GEMINI_TOKEN_BUDGET_RU.md"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Paid Gemini forecast uses explicit input ceiling, unknown expected usage and documented thinking bound; execution refines full GenerateContentRequest via durable CountTokens before separate input/output money reserve. Real Story/calendar unit quotas, API/UI saved fields, cached restart, paid unknown outcomes and no fabricated settlement.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "token_pricing_runtime_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-budget-final.xml",
+          "note": "223 Python passed; full-request CountTokens, separate input/output frozen basis, actual four processes/loopback HTTP, immutable resume cost, usage bounds. Synthetic tariffs; zero external provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-independent-recheck.xml",
+          "note": "7 independent targeted rechecks; original SQLite retry and totalTokenCount repros closed, evidence in gemini-token-independent-recheck.json."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-browser-final.xml",
+          "note": "2 real Chromium tests passed: shared project policy and paid token settings/estimate/reload. Production UI/API; no generation/upload or paid provider requests."
         }
       ],
       "missing_work": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Software: broader pre-script probabilistic lower/expected/conservative ranges and contextual input/output cost contracts for other LLM providers and unsupported model families. Do not convert reserved_call into unverified token units.",
+        "External: authorized live Google protocol/usage semantics, current model rates/availability and provider invoice reconciliation remain unverified."
       ],
       "blockers": [],
       "source_lines": [
@@ -68963,7 +69067,8 @@
       "source_text": "Смета LLM включает нужные входные/выходные токены и контекст, а не только\nтекст финального сценария. До готового сценария используй диапазон,\nпосле — уточнённые данные. Не применяй одну норму символов/минут ко всем\nязыкам. Платные исправления и повторы показывай явной отдельной оценкой.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Software: broader pre-script probabilistic lower/expected/conservative ranges and contextual input/output cost contracts for other LLM providers and unsupported model families. Do not convert reserved_call into unverified token units.",
+        "External: authorized live Google protocol/usage semantics, current model rates/availability and provider invoice reconciliation remain unverified."
       ]
     },
     {
@@ -68999,9 +69104,15 @@
         "frontend/tests/account-pricing-v7.spec.ts",
         "tests/test_account_dimensional_v7.py",
         "frontend/tests/account-dimensional-v7.spec.ts",
-        "docs/ACCOUNT_DIMENSIONAL_QUOTAS_RU.md"
+        "docs/ACCOUNT_DIMENSIONAL_QUOTAS_RU.md",
+        "autotube/gemini_tokens.py",
+        "tests/test_gemini_token_budget_v7.py",
+        "docs/GEMINI_TOKEN_BUDGET_RU.md",
+        "tests/test_monthly_credit_rollover_v7.py",
+        "frontend/tests/monthly-credit-rollover-v7.spec.ts",
+        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md"
       ],
-      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review.",
+      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves.",
       "evidence": [
         {
           "kind": "local_process_http_and_financial_regression",
@@ -69050,14 +69161,50 @@
           "status": "passed",
           "path": "docs/demo/v7/account-dimensional-independent-review.xml",
           "note": "34 focused tests passed; no confirmed blockers in bounded dimensional scope."
+        },
+        {
+          "kind": "token_pricing_runtime_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-budget-final.xml",
+          "note": "223 Python passed; full-request CountTokens, separate input/output frozen basis, actual four processes/loopback HTTP, immutable resume cost, usage bounds. Synthetic tariffs; zero external provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-independent-recheck.xml",
+          "note": "7 independent targeted rechecks; original SQLite retry and totalTokenCount repros closed, evidence in gemini-token-independent-recheck.json."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-browser-final.xml",
+          "note": "2 real Chromium tests passed: shared project policy and paid token settings/estimate/reload. Production UI/API; no generation/upload or paid provider requests."
+        },
+        {
+          "kind": "monthly_credit_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-final.xml",
+          "note": "149 Python passed; explicit effective dates/per-new-grant cap/fixed expiry/FIFO/Decimal conservation, source and bucket capacity. Real calculator, synthetic entitlement, zero paid provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-independent-review.xml",
+          "note": "15 independent tests passed, read-only core review including effective dates and unchanged earned grant expiry."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-browser-final.xml",
+          "note": "2 real Chromium UI/API tests: unknown entitlement, explicit grant period/expiry, uncapped1.1 and capped1.5 November cash, save/reload; prior dimensional-quota flow retained. No generation or provider calls."
         }
       ],
       "missing_work": [
         "Verify current official account tariffs, eligible balances, expirations, provider-side request limits and invoices on authorized real accounts; current proofs use explicitly synthetic plans.",
         "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
-        "Software gap: explicit entitlement for carrying unused monthly credits into later periods is not yet implemented; current dated opening and prepaid buckets preserve only their declared terms.",
         "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
-        "Software gap: genuine Gemini input/output pricing basis with full-request token preflight and supported thinking bounds; generic reserved_call is not interchangeable with tokens/search/image units."
+        "Software: provider-specific dimensional contracts outside the supported Gemini text path; generic reserved_call is not interchangeable with tokens/search/image units. Current official usage/settlement remains separate.",
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
       ],
       "blockers": [
         "No authorized provider account balance/invoice evidence available for live settlement verification."
@@ -69071,9 +69218,9 @@
       "remaining": [
         "Verify current official account tariffs, eligible balances, expirations, provider-side request limits and invoices on authorized real accounts; current proofs use explicitly synthetic plans.",
         "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
-        "Software gap: explicit entitlement for carrying unused monthly credits into later periods is not yet implemented; current dated opening and prepaid buckets preserve only their declared terms.",
         "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
-        "Software gap: genuine Gemini input/output pricing basis with full-request token preflight and supported thinking bounds; generic reserved_call is not interchangeable with tokens/search/image units."
+        "Software: provider-specific dimensional contracts outside the supported Gemini text path; generic reserved_call is not interchangeable with tokens/search/image units. Current official usage/settlement remains separate.",
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
       ]
     },
     {
@@ -70168,7 +70315,12 @@
         "studio/pipeline_api.py",
         "tests/test_pipelines_v7.py",
         "studio/network_budget.py",
-        "studio/money_allocation.py"
+        "studio/money_allocation.py",
+        "autotube/gemini.py",
+        "autotube/gemini_tokens.py",
+        "studio/account_admission.py",
+        "tests/test_gemini_token_budget_v7.py",
+        "docs/GEMINI_TOKEN_BUDGET_RU.md"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
@@ -70216,7 +70368,25 @@
           ]
         },
         "docs/demo/v7/operating-review-round4.xml: 87 targeted passed; shared invoice/tax micro-USD allocation, timezone expiry. Annual carryover verified after integration: docs/demo/v7/forecast-integration-round2.xml, 39 passed.",
-        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls."
+        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls.",
+        {
+          "kind": "token_pricing_runtime_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-budget-final.xml",
+          "note": "223 Python passed; full-request CountTokens, separate input/output frozen basis, actual four processes/loopback HTTP, immutable resume cost, usage bounds. Synthetic tariffs; zero external provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-independent-recheck.xml",
+          "note": "7 independent targeted rechecks; original SQLite retry and totalTokenCount repros closed, evidence in gemini-token-independent-recheck.json."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-browser-final.xml",
+          "note": "2 real Chromium tests passed: shared project policy and paid token settings/estimate/reload. Production UI/API; no generation/upload or paid provider requests."
+        }
       ],
       "missing_work": [
         "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
@@ -71029,25 +71199,49 @@
         "end": 5400
       },
       "requirement": "После перезапуска AutoTube продолжает выбранный курс без повторной настройки.\nНа следующий месяц действует то же расписание и правила; расчёт учитывает\nчисло дней, доступные квоты и текущие тарифы. Пока прогноз укладывается\nв выбранные рамки, отдельное ежемесячное подтверждение не требуется.\nЕсли период длиннее или общая подписка изменилась, нельзя скрыто переносить\nпрежнюю оценку как точную: заранее пересчитай её и примени политику отклонений.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
         "autotube/courses.py",
         "studio/budget.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "studio/account_pricing.py",
+        "frontend/src/AccountTariffs.tsx",
+        "tests/test_monthly_credit_rollover_v7.py",
+        "frontend/tests/monthly-credit-rollover-v7.spec.ts",
+        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "monthly_credit_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-final.xml",
+          "note": "149 Python passed; explicit effective dates/per-new-grant cap/fixed expiry/FIFO/Decimal conservation, source and bucket capacity. Real calculator, synthetic entitlement, zero paid provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-independent-review.xml",
+          "note": "15 independent tests passed, read-only core review including effective dates and unchanged earned grant expiry."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-browser-final.xml",
+          "note": "2 real Chromium UI/API tests: unknown entitlement, explicit grant period/expiry, uncapped1.1 and capped1.5 November cash, save/reload; prior dimensional-quota flow retained. No generation or provider calls."
         }
       ],
       "missing_work": [
-        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication."
+        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication.",
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
       ],
       "blockers": [],
       "source_lines": [
@@ -71057,7 +71251,8 @@
       "source_text": "После перезапуска AutoTube продолжает выбранный курс без повторной настройки.\nНа следующий месяц действует то же расписание и правила; расчёт учитывает\nчисло дней, доступные квоты и текущие тарифы. Пока прогноз укладывается\nв выбранные рамки, отдельное ежемесячное подтверждение не требуется.\nЕсли период длиннее или общая подписка изменилась, нельзя скрыто переносить\nпрежнюю оценку как точную: заранее пересчитай её и примени политику отклонений.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication."
+        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication.",
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
       ]
     },
     {
@@ -73621,18 +73816,21 @@
         "autotube/motion_validation.py",
         "autotube/story.py",
         "scripts/validate_story_blocks.py",
+        "studio/story_completion.py",
+        "studio/story_job_archives.py",
         "studio/story_visual_review.py",
         "tests/test_story_blocks_v7.py",
+        "tests/test_story_completion_identity_v7.py",
         "tests/test_story_features.py",
         "tests/test_story_generation.py",
         "tests/test_story_visual_guard_v7.py"
       ],
-      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.; python -m pytest tests/test_story_completion_identity_v7.py",
       "evidence": {
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts. Actual local 2-scene Story now verifies changed source/commentary/provided spoken translation against immutable prior media/text proof. Retained visual requires explicit user confirmation before any generation; approved text edit reused both images/motion with generators poisoned, changed only one voice. Approval metadata does not invalidate prepared cache, actual rendered SHA must match reviewed media. Integer 5 / float 5.0 duration cache spelling regression found and fixed without changing global identities. Each partial/final blocks document now binds an immutable content-hashed source config. Actual same-job early failure changed mutable production.json while old blocks and their source snapshot remained unchanged, preventing a newer draft from falsely approving older visual media.",
+        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts. Actual local 2-scene Story now verifies changed source/commentary/provided spoken translation against immutable prior media/text proof. Retained visual requires explicit user confirmation before any generation; approved text edit reused both images/motion with generators poisoned, changed only one voice. Approval metadata does not invalidate prepared cache, actual rendered SHA must match reviewed media. Integer 5 / float 5.0 duration cache spelling regression found and fixed without changing global identities. Each partial/final blocks document now binds an immutable content-hashed source config. Actual same-job early failure changed mutable production.json while old blocks and their source snapshot remained unchanged, preventing a newer draft from falsely approving older visual media. Completion v4 now normalizes declared numeric types without changing paid cache hashes. Exact prior v3 completion/config/media bytes replay after JSON roundtrip only through bound raw-config SHA and original v3 hash; unknown/missing/corrupt proof blocks before generation. New completion binds original requested config separately from effective world production; native ZIP uses the same validator.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
@@ -73646,7 +73844,11 @@
           "docs/validation/v7/story/resumed-blocks.json",
           "docs/validation/v7/story/twenty-blocks.json",
           "docs/validation/v7/story/visual-guard-audio-tests.xml",
-          "docs/validation/v7/story/voice-revision-tests.xml"
+          "docs/validation/v7/story/voice-revision-tests.xml",
+          "docs/demo/v7/completion-numbers/README.md",
+          "docs/demo/v7/completion-numbers/before.json",
+          "docs/demo/v7/completion-numbers/after.json",
+          "docs/demo/v7/completion-numbers/targeted.xml"
         ]
       },
       "missing_work": "Manual source/media-bound review is implemented and mechanically tested, not an automatic semantic AI evaluator. Human artistic judgement of chosen neural results and live-provider all-scene acceptance remain unverified; new source materials honestly remain unreviewed.",

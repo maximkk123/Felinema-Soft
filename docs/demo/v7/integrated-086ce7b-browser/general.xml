@@ -1,0 +1,78 @@
+<testsuites id="" name="" tests="8" failures="1" skipped="0" errors="0" time="93.832948">
+<testsuite name="advanced-settings.spec.ts" timestamp="2026-10-17T23:15:27.893Z" hostname="" tests="2" failures="0" skipped="0" time="26.764" errors="0">
+<testcase name="shared subscription and model quotas save, reload and bill once across two channels" classname="advanced-settings.spec.ts" time="12.924">
+</testcase>
+<testcase name="hook voice parameters and Story branding persist in validated projects without generation" classname="advanced-settings.spec.ts" time="13.84">
+</testcase>
+</testsuite>
+<testsuite name="brand-projects-v7.spec.ts" timestamp="2026-10-17T23:15:27.893Z" hostname="" tests="2" failures="1" skipped="0" time="20.807" errors="0">
+<testcase name="independent draft to six layouts, imported source, real kit, restart and safe promotion" classname="brand-projects-v7.spec.ts" time="16.315">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright/brand-projects-v7-independ-214c1--restart-and-safe-promotion/test-failed-1.png]]
+
+[[ATTACHMENT|playwright/brand-projects-v7-independ-214c1--restart-and-safe-promotion/error-context.md]]
+
+[[ATTACHMENT|playwright/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  brand-projects-v7.spec.ts:12:1 › independent draft to six layouts, imported source, real kit, restart and safe promotion 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('brand-projects').getByAltText('Шапка на телефоне', { exact: true })
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('brand-projects').getByAltText('Шапка на телефоне', { exact: true }) with timeout 5000ms
+      - waiting for getByTestId('brand-projects').getByAltText('Шапка на телефоне', { exact: true })
+        - locator resolved to <img alt="Шапка на телефоне" src="/api/thumbnail-templates/files/46eb1b434aefa30227e28d4c2d996c7d/preview-mobile.jpg"/>
+        - unexpected value "hidden"
+
+
+      49 |   expect((await (await request.get("/api/autotube/config")).json()).channels).toEqual(config.channels);
+      50 |   await panel.getByRole("button", { name: "Подготовить файлы шаблона · $0 API", exact: true }).click();
+    > 51 |   await expect(panel.getByAltText("Шапка на телефоне", { exact: true })).toBeVisible();
+         |                                                                          ^
+      52 |   await expect.poll(() => panel.getByAltText("Шапка на телефоне", { exact: true }).evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1546);
+      53 |   const ready = await (await request.get(`/api/autotube/onboarding-projects/${id}`)).json();
+      54 |   expect(ready.kit_current).toBe(true);
+        at /workspace/Felinema-Soft/frontend/tests/brand-projects-v7.spec.ts:51:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-086ce7b/general/playwright/brand-projects-v7-independ-214c1--restart-and-safe-promotion/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../felinema-v7-evidence/browser-integrated-086ce7b/general/playwright/brand-projects-v7-independ-214c1--restart-and-safe-promotion/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-086ce7b/general/playwright/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../felinema-v7-evidence/browser-integrated-086ce7b/general/playwright/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="API quote cannot grant payment and editing invalidates the visible quote" classname="brand-projects-v7.spec.ts" time="4.492">
+</testcase>
+</testsuite>
+<testsuite name="gemini-token-budget-v7.spec.ts" timestamp="2026-10-17T23:15:27.893Z" hostname="" tests="1" failures="0" skipped="0" time="12.32" errors="0">
+<testcase name="paid Gemini token bounds and CountTokens allowance persist and drive real estimate" classname="gemini-token-budget-v7.spec.ts" time="12.32">
+</testcase>
+</testsuite>
+<testsuite name="monthly-credit-rollover-v7.spec.ts" timestamp="2026-10-17T23:15:27.893Z" hostname="" tests="1" failures="0" skipped="0" time="14.129" errors="0">
+<testcase name="explicit monthly grant rollover retains terms and changes next-month cash without spending" classname="monthly-credit-rollover-v7.spec.ts" time="14.129">
+</testcase>
+</testsuite>
+<testsuite name="pronunciation-v7.spec.ts" timestamp="2026-10-17T23:15:27.893Z" hostname="" tests="2" failures="0" skipped="0" time="14.246" errors="0">
+<testcase name="real local dictionary preview persists canonical text, version and cached audio; preferences never generate" classname="pronunciation-v7.spec.ts" time="8.21">
+</testcase>
+<testcase name="paid preview blocks unreviewed tariff, then exact fixture quote consent resets without POST generation" classname="pronunciation-v7.spec.ts" time="6.036">
+</testcase>
+</testsuite>
+</testsuites>

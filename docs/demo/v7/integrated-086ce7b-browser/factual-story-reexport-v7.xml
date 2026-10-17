@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="25.030952000000003">
+<testsuite name="factual-story-archives-v7.spec.ts" timestamp="2026-10-17T23:17:03.128Z" hostname="" tests="1" failures="0" skipped="0" time="23.891" errors="0">
+<testcase name="Factual ZIP preserves external proof and immediately rebuilds in a fresh store without API calls" classname="factual-story-archives-v7.spec.ts" time="23.891">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

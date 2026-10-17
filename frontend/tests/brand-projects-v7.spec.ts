@@ -47,7 +47,10 @@ test("independent draft to six layouts, imported source, real kit, restart and s
   await panel.getByRole("button", { name: "Сохранить черновик оформления", exact: true }).click();
   const id = await panel.getByLabel("Сохранённый проект оформления", { exact: true }).inputValue();
   expect((await (await request.get("/api/autotube/config")).json()).channels).toEqual(config.channels);
+  const preparedResponse = page.waitForResponse(r => /\/onboarding-projects\/[^/]+\/prepare$/.test(r.url()) && r.request().method() === "POST");
   await panel.getByRole("button", { name: "Подготовить файлы шаблона · $0 API", exact: true }).click();
+  const prepared = await preparedResponse;
+  expect(prepared.ok(), await prepared.text()).toBeTruthy();
   await expect(panel.getByAltText("Шапка на телефоне", { exact: true })).toBeVisible();
   await expect.poll(() => panel.getByAltText("Шапка на телефоне", { exact: true }).evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1546);
   const ready = await (await request.get(`/api/autotube/onboarding-projects/${id}`)).json();

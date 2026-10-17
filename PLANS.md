@@ -1705,3 +1705,15 @@ transfer/completion/branding проверок. Все затронутые faile
 выполняются; свежий браузер086ce7b проверяет10specs/6groups, включая re-export.
 Новые production mutations отложены до завершения этих запусков, чтобы отчёты
 относились к неизменной исполняемой версии.
+
+Merged regression:96 tests passed /135.56s across every file that failed in full
+513beba snapshot. Fresh Chromium086ce7b:17passed,1failed,0skipped. All nested
+Story, two factual transfer paths, chunks, subtitle delivery, Gemini and monthly
+credit tests passed. Remaining cold-brand test started its5s image deadline
+before a4.4s prepare response; it now explicitly waits for successful prepare
+before the unchanged image/bytes/save/reload assertions. Repeat next.
+
+Recovery diagnostic39078431576 failed at gh API with unclassified returncode1;
+no reason is fabricated. Need finite endpoint phase and stderr classifier before
+retry publication. v0.9.1 Windows also cancelled with no test/native artifacts.
+No Windows success claim. GitHub dev branch saved throughb03714a.

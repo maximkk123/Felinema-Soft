@@ -1,0 +1,124 @@
+{
+  "code_commit": "086ce7b2b4862c90c414147b2c213e963c44b41f",
+  "tracked_changes": [
+    "tests/test_niche_research_v7.py"
+  ],
+  "max_parallel": 3,
+  "groups": {
+    "general": {
+      "files": [
+        "advanced-settings.spec.ts",
+        "brand-projects-v7.spec.ts",
+        "gemini-token-budget-v7.spec.ts",
+        "monthly-credit-rollover-v7.spec.ts",
+        "pronunciation-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/general/data",
+      "url": "http://127.0.0.1:59941",
+      "permanent_worker": true,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/general/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 1,
+      "result": {
+        "tests": 8,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 7
+    },
+    "isolated": {
+      "files": [
+        "brand-test-video-v7.spec.ts",
+        "story-nested-rebuild-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/isolated/data",
+      "url": "http://127.0.0.1:49107",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/isolated/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 3
+    },
+    "factual-story-archives-v7": {
+      "files": [
+        "factual-story-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/factual-story-archives-v7/fixture/source",
+      "url": "http://127.0.0.1:33435",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/factual-story-archives-v7/tests.xml",
+      "api_model_fixture": "Synthetic editorial replies in fresh native-dispatch seed; real API/worker/media",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "factual-story-reexport-v7": {
+      "files": [
+        "factual-story-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/factual-story-reexport-v7/fixture/first-transfer",
+      "url": "http://127.0.0.1:59321",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/factual-story-reexport-v7/tests.xml",
+      "api_model_fixture": "Synthetic editorial replies in fresh native-dispatch seed; real API/worker/media",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "story-world-chunks-v7": {
+      "files": [
+        "story-world-chunks-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/story-world-chunks-v7/data",
+      "url": "http://127.0.0.1:56689",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/story-world-chunks-v7/tests.xml",
+      "api_model_fixture": "Explicit synthetic world responses; real API/worker/media",
+      "exit_code": 0,
+      "result": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 2
+    },
+    "subtitle-delivery-v7": {
+      "files": [
+        "subtitle-delivery-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/subtitle-delivery-v7/data",
+      "url": "http://127.0.0.1:53707",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-086ce7b/subtitle-delivery-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 3
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": false
+}

@@ -2,6 +2,6 @@
   "identity": "0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a",
   "phase": "part-001",
   "plan_sha256": "bafa7dd820fd261afc6b08ff47f2b220668c852d17d8f1ee9a182dbe2222a046",
-  "prompt_sha256": "84ce48758a8d5bcd929dc27683aa93ba905abff840655a6a5b9b6495980e25e3",
+  "prompt_sha256": "a195d54d1f1d5302c7ec3d54f08fc3fb813496fdc527c093f9040ebe0747b2ea",
   "text": "{\"world\": {\"entities\": [], \"scenes\": [{\"block_id\": \"chunk-block-2\", \"visible_entity_ids\": [\"mara\"], \"transitions\": []}, {\"block_id\": \"chunk-block-3\", \"visible_entity_ids\": [\"mara\"], \"transitions\": [{\"id\": \"final-cloak\", \"entity_id\": \"mara\", \"patch\": {\"clothing\": \"красный плащ\"}, \"reason\": \"Fixture final change\", \"evidence\": {\"source_sha256\": \"8e09ff40b568e88fee011fed2ca1b2b289012915f6ed0001f48a7ba2d4fe78a7\", \"start\": 0, \"end\": 25, \"quote\": \"Мара надела красный плащ.\"}}]}]}, \"covered_block_ids\": [\"chunk-block-2\", \"chunk-block-3\"], \"field_evidence\": [], \"limitations\": [\"Synthetic predetermined part; no live semantic accuracy claim.\"]}"
 }

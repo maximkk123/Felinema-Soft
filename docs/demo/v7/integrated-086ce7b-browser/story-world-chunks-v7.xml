@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="39.883464">
+<testsuite name="story-world-chunks-v7.spec.ts" timestamp="2026-10-17T23:17:04.193Z" hostname="" tests="2" failures="0" skipped="0" time="38.218" errors="0">
+<testcase name="bounded chunk plan persists → explicit full review → actual local same-job video" classname="story-world-chunks-v7.spec.ts" time="36.901">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="author full script above 60k survives actual editor and saved API request" classname="story-world-chunks-v7.spec.ts" time="1.317">
+</testcase>
+</testsuite>
+</testsuites>

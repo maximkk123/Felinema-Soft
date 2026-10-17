@@ -308,10 +308,10 @@
                       "version": 1,
                       "policies": {},
                       "snapshot": {
-                        "version": 1,
+                        "version": 2,
                         "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                        "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                        "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                        "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                        "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                         "values": {
                           "visual_style": "cinematic animation",
                           "style_profile": {},
@@ -502,7 +502,8 @@
                           },
                           "scene_camera": {},
                           "seed": 42,
-                          "pipeline.profile_id": "P6"
+                          "pipeline.profile_id": "P6",
+                          "subtitle_delivery": null
                         },
                         "decisions": [
                           {
@@ -1088,6 +1089,13 @@
                             "source": "saved_user_settings",
                             "effective": "P6",
                             "reason": "Сохранённое значение; нового автоматического предложения нет."
+                          },
+                          {
+                            "path": "subtitle_delivery",
+                            "mode": "inherited",
+                            "source": "saved_user_settings",
+                            "effective": null,
+                            "reason": "Сохранённое значение; нового автоматического предложения нет."
                           }
                         ],
                         "layers": [
@@ -1348,6 +1356,10 @@
                     "world_extraction": {
                       "mode": "off",
                       "max_source_characters": 30000,
+                      "chunk_source_characters": 6000,
+                      "max_chunks": 20,
+                      "overlap_blocks": 1,
+                      "analysis_revision": 0,
                       "max_output_tokens": 8192,
                       "max_cost_usd": 0.5
                     },
@@ -1490,6 +1502,7 @@
                     "subtitle_color": "#FFFFFF",
                     "subtitle_position": "bottom",
                     "subtitle_cues": null,
+                    "subtitle_delivery": null,
                     "thumbnail": true,
                     "local_python": "",
                     "local_model_dir": "",
@@ -1928,7 +1941,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-10",
-          "as_of": "2026-10-17T23:08:41.835372+00:00",
+          "as_of": "2026-10-17T23:16:39.991123+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -2409,10 +2422,10 @@
                       "version": 1,
                       "policies": {},
                       "snapshot": {
-                        "version": 1,
+                        "version": 2,
                         "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                        "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                        "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                        "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                        "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                         "values": {
                           "visual_style": "cinematic animation",
                           "style_profile": {},
@@ -2603,7 +2616,8 @@
                           },
                           "scene_camera": {},
                           "seed": 42,
-                          "pipeline.profile_id": "P6"
+                          "pipeline.profile_id": "P6",
+                          "subtitle_delivery": null
                         },
                         "decisions": [
                           {
@@ -3189,6 +3203,13 @@
                             "source": "saved_user_settings",
                             "effective": "P6",
                             "reason": "Сохранённое значение; нового автоматического предложения нет."
+                          },
+                          {
+                            "path": "subtitle_delivery",
+                            "mode": "inherited",
+                            "source": "saved_user_settings",
+                            "effective": null,
+                            "reason": "Сохранённое значение; нового автоматического предложения нет."
                           }
                         ],
                         "layers": [
@@ -3449,6 +3470,10 @@
                     "world_extraction": {
                       "mode": "off",
                       "max_source_characters": 30000,
+                      "chunk_source_characters": 6000,
+                      "max_chunks": 20,
+                      "overlap_blocks": 1,
+                      "analysis_revision": 0,
                       "max_output_tokens": 8192,
                       "max_cost_usd": 0.5
                     },
@@ -3591,6 +3616,7 @@
                     "subtitle_color": "#FFFFFF",
                     "subtitle_position": "bottom",
                     "subtitle_cues": null,
+                    "subtitle_delivery": null,
                     "thumbnail": true,
                     "local_python": "",
                     "local_model_dir": "",
@@ -4506,7 +4532,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-11",
-          "as_of": "2026-10-17T23:08:41.842614+00:00",
+          "as_of": "2026-10-17T23:16:40.011183+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -4734,10 +4760,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -4928,7 +4954,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -5514,6 +5541,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -5774,6 +5808,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -5916,6 +5954,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -6352,10 +6391,10 @@
                       "version": 1,
                       "policies": {},
                       "snapshot": {
-                        "version": 1,
+                        "version": 2,
                         "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                        "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                        "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                        "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                        "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                         "values": {
                           "visual_style": "cinematic animation",
                           "style_profile": {},
@@ -6546,7 +6585,8 @@
                           },
                           "scene_camera": {},
                           "seed": 42,
-                          "pipeline.profile_id": "P6"
+                          "pipeline.profile_id": "P6",
+                          "subtitle_delivery": null
                         },
                         "decisions": [
                           {
@@ -7132,6 +7172,13 @@
                             "source": "saved_user_settings",
                             "effective": "P6",
                             "reason": "Сохранённое значение; нового автоматического предложения нет."
+                          },
+                          {
+                            "path": "subtitle_delivery",
+                            "mode": "inherited",
+                            "source": "saved_user_settings",
+                            "effective": null,
+                            "reason": "Сохранённое значение; нового автоматического предложения нет."
                           }
                         ],
                         "layers": [
@@ -7392,6 +7439,10 @@
                     "world_extraction": {
                       "mode": "off",
                       "max_source_characters": 30000,
+                      "chunk_source_characters": 6000,
+                      "max_chunks": 20,
+                      "overlap_blocks": 1,
+                      "analysis_revision": 0,
                       "max_output_tokens": 8192,
                       "max_cost_usd": 0.5
                     },
@@ -7534,6 +7585,7 @@
                     "subtitle_color": "#FFFFFF",
                     "subtitle_position": "bottom",
                     "subtitle_cues": null,
+                    "subtitle_delivery": null,
                     "thumbnail": true,
                     "local_python": "",
                     "local_model_dir": "",
@@ -7972,7 +8024,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-10",
-          "as_of": "2026-10-17T23:08:42.345580+00:00",
+          "as_of": "2026-10-17T23:16:41.085859+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -8453,10 +8505,10 @@
                       "version": 1,
                       "policies": {},
                       "snapshot": {
-                        "version": 1,
+                        "version": 2,
                         "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                        "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                        "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                        "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                        "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                         "values": {
                           "visual_style": "cinematic animation",
                           "style_profile": {},
@@ -8647,7 +8699,8 @@
                           },
                           "scene_camera": {},
                           "seed": 42,
-                          "pipeline.profile_id": "P6"
+                          "pipeline.profile_id": "P6",
+                          "subtitle_delivery": null
                         },
                         "decisions": [
                           {
@@ -9233,6 +9286,13 @@
                             "source": "saved_user_settings",
                             "effective": "P6",
                             "reason": "Сохранённое значение; нового автоматического предложения нет."
+                          },
+                          {
+                            "path": "subtitle_delivery",
+                            "mode": "inherited",
+                            "source": "saved_user_settings",
+                            "effective": null,
+                            "reason": "Сохранённое значение; нового автоматического предложения нет."
                           }
                         ],
                         "layers": [
@@ -9493,6 +9553,10 @@
                     "world_extraction": {
                       "mode": "off",
                       "max_source_characters": 30000,
+                      "chunk_source_characters": 6000,
+                      "max_chunks": 20,
+                      "overlap_blocks": 1,
+                      "analysis_revision": 0,
                       "max_output_tokens": 8192,
                       "max_cost_usd": 0.5
                     },
@@ -9635,6 +9699,7 @@
                     "subtitle_color": "#FFFFFF",
                     "subtitle_position": "bottom",
                     "subtitle_cues": null,
+                    "subtitle_delivery": null,
                     "thumbnail": true,
                     "local_python": "",
                     "local_model_dir": "",
@@ -10550,7 +10615,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-11",
-          "as_of": "2026-10-17T23:08:42.353007+00:00",
+          "as_of": "2026-10-17T23:16:41.106570+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -10778,10 +10843,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -10972,7 +11037,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -11558,6 +11624,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -11818,6 +11891,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -11960,6 +12037,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -12088,9 +12166,9 @@
     ]
   },
   "saved": {
-    "id": "0c397930d3224fbfbc45afe1f5ee6a57",
+    "id": "239ed46b46754a7c846aabadcd8b9a39",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T23:08:42.608707+00:00",
+    "created": "2026-10-17T23:16:41.831309+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -12139,10 +12217,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -12333,7 +12411,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -12919,6 +12998,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -13179,6 +13265,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -13321,6 +13411,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -13728,10 +13819,10 @@
                     "version": 1,
                     "policies": {},
                     "snapshot": {
-                      "version": 1,
+                      "version": 2,
                       "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                      "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                      "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                      "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                      "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                       "values": {
                         "visual_style": "cinematic animation",
                         "style_profile": {},
@@ -13922,7 +14013,8 @@
                         },
                         "scene_camera": {},
                         "seed": 42,
-                        "pipeline.profile_id": "P6"
+                        "pipeline.profile_id": "P6",
+                        "subtitle_delivery": null
                       },
                       "decisions": [
                         {
@@ -14508,6 +14600,13 @@
                           "source": "saved_user_settings",
                           "effective": "P6",
                           "reason": "Сохранённое значение; нового автоматического предложения нет."
+                        },
+                        {
+                          "path": "subtitle_delivery",
+                          "mode": "inherited",
+                          "source": "saved_user_settings",
+                          "effective": null,
+                          "reason": "Сохранённое значение; нового автоматического предложения нет."
                         }
                       ],
                       "layers": [
@@ -14768,6 +14867,10 @@
                   "world_extraction": {
                     "mode": "off",
                     "max_source_characters": 30000,
+                    "chunk_source_characters": 6000,
+                    "max_chunks": 20,
+                    "overlap_blocks": 1,
+                    "analysis_revision": 0,
                     "max_output_tokens": 8192,
                     "max_cost_usd": 0.5
                   },
@@ -14910,6 +15013,7 @@
                   "subtitle_color": "#FFFFFF",
                   "subtitle_position": "bottom",
                   "subtitle_cues": null,
+                  "subtitle_delivery": null,
                   "thumbnail": true,
                   "local_python": "",
                   "local_model_dir": "",
@@ -15348,7 +15452,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T23:08:42.606407+00:00",
+        "as_of": "2026-10-17T23:16:41.815099+00:00",
         "channels": [
           {
             "channel_id": "main",
@@ -15830,10 +15934,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -16024,7 +16128,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -16610,6 +16715,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -16870,6 +16982,10 @@
                 "world_extraction": {
                   "mode": "off",
                   "max_source_characters": 30000,
+                  "chunk_source_characters": 6000,
+                  "max_chunks": 20,
+                  "overlap_blocks": 1,
+                  "analysis_revision": 0,
                   "max_output_tokens": 8192,
                   "max_cost_usd": 0.5
                 },
@@ -17012,6 +17128,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -17433,7 +17550,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-10",
-      "as_of": "2026-10-17T23:08:41.161000+00:00",
+      "as_of": "2026-10-17T23:16:38.073605+00:00",
       "channels": [
         {
           "channel_id": "main",

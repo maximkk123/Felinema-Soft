@@ -1,5 +1,5 @@
 {
-  "job_id": "af65fe48d2cc4b38bad11130bf939e40",
+  "job_id": "2b10b3efd2bb41f1a50098ab1b348db6",
   "identity": "0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a",
   "binding": {
     "preparation_sha256": "50d880198418c5f4958dc888be25e98b94275f32dff1655e66bb24327cf2b6ff",
@@ -95,9 +95,9 @@
     {
       "phase": "part-001",
       "stage": "world_extract:0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a:part-001",
-      "prompt_sha256": "84ce48758a8d5bcd929dc27683aa93ba905abff840655a6a5b9b6495980e25e3",
+      "prompt_sha256": "a195d54d1f1d5302c7ec3d54f08fc3fb813496fdc527c093f9040ebe0747b2ea",
       "response_file": "world-part-0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a-part-001.json",
-      "response_sha256": "4f63a85bea70b74859e57e64505a5f87876fb144cf202d82e9a99594c4792143"
+      "response_sha256": "9a6d596505892731fbf6ed842718696e2d00335b476014bbc8f061c77ebaf762"
     },
     {
       "phase": "reconcile",
@@ -111,7 +111,7 @@
   "decision": {
     "kind": "explicit_user_review",
     "job_revision": 0,
-    "at": "2026-10-17T22:59:57.714122+00:00",
+    "at": "2026-10-17T23:17:13.236422+00:00",
     "candidate_sha256": "6550f5c49440c7c66b7b05634eabe6f66b99d50f36cebc47d8852037b842cd29",
     "source_sha256": "f4c500ab3d526d9efeee385aa333bcd39201a39d7c6fab9452246247b7b8f326",
     "baseline_world_sha256": "daee238e4a9f22c288a8a539adc2bc11ec95a426c80c004c58346901783dc48a"
@@ -171,7 +171,38 @@
     "max_cost_usd": 0.5,
     "semantic_accuracy_verified": false
   },
-  "provider_operations": [],
+  "provider_operations": [
+    {
+      "operation_id": "5f0e7994ab124240820be4117418d0ce",
+      "request_hash": "895fc220492082b97626c0335584904b8b05e5af996e7c024584f2790f0bd761",
+      "provider": "openai_compatible",
+      "model": "fixture-world-model",
+      "status": "succeeded",
+      "stage": "world_extract:0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a:part-000",
+      "reservation_micros": 100000,
+      "confirmed_micros": null
+    },
+    {
+      "operation_id": "1da4f80c51ef4343accf8d7a6e05737c",
+      "request_hash": "221d7b0ad8f8c4a550c94e0bb2baa86641ce579fcbe7411d4afc33acc2426678",
+      "provider": "openai_compatible",
+      "model": "fixture-world-model",
+      "status": "succeeded",
+      "stage": "world_extract:0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a:part-001",
+      "reservation_micros": 100000,
+      "confirmed_micros": null
+    },
+    {
+      "operation_id": "61aee53ffbf54a58b842699a2f9f04d7",
+      "request_hash": "b97f948a839d50a8acdc5b94029f894699db3a8d19128afc41b291ba030e57eb",
+      "provider": "openai_compatible",
+      "model": "fixture-world-model",
+      "status": "succeeded",
+      "stage": "world_extract:0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a:reconcile",
+      "reservation_micros": 100000,
+      "confirmed_micros": null
+    }
+  ],
   "reconciliation_draft": {
     "covered_block_ids": [
       "chunk-block-0",
@@ -288,6 +319,6 @@
   },
   "response_kind": "assembled_from_all_parts",
   "response_file": "world-response-0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a.json",
-  "response_sha256": "d184dabf097b7a24fa24f33446d1954d4f59ccac50c80ca02d3f1a622ec2df93",
+  "response_sha256": "e1b385208711fb6a22de26696505de972777c8aab1877a2646d6f5e07397bb49",
   "candidate_sha256": "6550f5c49440c7c66b7b05634eabe6f66b99d50f36cebc47d8852037b842cd29"
 }

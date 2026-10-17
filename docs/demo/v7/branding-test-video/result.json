@@ -1,7 +1,7 @@
 {
-  "project_id": "brand-5512b561f0254595a91e8f3d",
-  "episode_id": "355cf691877b4396ba5ff4c12dc7fa3f",
-  "job_id": "e7c4028b82e841a0822d2c6b1de5ce05",
+  "project_id": "brand-3477d9479072464d9be87539",
+  "episode_id": "2b55da48104443d8b8cad6afcd55f331",
+  "job_id": "83b67b0dfa274a2283b73c8df79ba2d9",
   "source_text": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
   "original_script": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
   "narration_script": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
@@ -40,10 +40,10 @@
         "version": 1,
         "policies": {},
         "snapshot": {
-          "version": 1,
+          "version": 2,
           "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-          "effective_sha256": "5ec7099d0c5c104cb7d5fd079a68299742524b25cf9491167b09c88a09e3af3f",
-          "snapshot_sha256": "f76298a636af44e6416c949a723a2b16d302a81a9bf135e425e7459480829869",
+          "effective_sha256": "a393c73c32c962cdeea28b4bec4db375d01a13562a8b359e3ce110c129487f29",
+          "snapshot_sha256": "bcc1ed56c23ad0c841d78d425bba1f2e738683e0e339fd94fcfa3e033d0e0431",
           "values": {
             "visual_style": "Слои ландшафта, органические листья и спокойная композиция.",
             "style_profile": {},
@@ -145,7 +145,8 @@
             },
             "scene_camera": {},
             "seed": 42,
-            "pipeline.profile_id": "P6"
+            "pipeline.profile_id": "P6",
+            "subtitle_delivery": null
           },
           "decisions": [
             {
@@ -438,34 +439,34 @@
             {
               "path": "language_profile.script_language",
               "mode": "auto",
-              "source": "channel_language:brand-5512b561f0254595a91e8f3d",
+              "source": "channel_language:brand-3477d9479072464d9be87539",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: channel_language:brand-5512b561f0254595a91e8f3d"
+              "reason": "Разрешённое автоматическое решение: channel_language:brand-3477d9479072464d9be87539"
             },
             {
               "path": "language_profile.voice_locale",
               "mode": "auto",
-              "source": "channel_language:brand-5512b561f0254595a91e8f3d",
+              "source": "channel_language:brand-3477d9479072464d9be87539",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: channel_language:brand-5512b561f0254595a91e8f3d"
+              "reason": "Разрешённое автоматическое решение: channel_language:brand-3477d9479072464d9be87539"
             },
             {
               "path": "language_profile.subtitle_language",
               "mode": "auto",
-              "source": "channel_language:brand-5512b561f0254595a91e8f3d",
+              "source": "channel_language:brand-3477d9479072464d9be87539",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: channel_language:brand-5512b561f0254595a91e8f3d"
+              "reason": "Разрешённое автоматическое решение: channel_language:brand-3477d9479072464d9be87539"
             },
             {
               "path": "language_profile.packaging_language",
               "mode": "auto",
-              "source": "channel_language:brand-5512b561f0254595a91e8f3d",
+              "source": "channel_language:brand-3477d9479072464d9be87539",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: channel_language:brand-5512b561f0254595a91e8f3d"
+              "reason": "Разрешённое автоматическое решение: channel_language:brand-3477d9479072464d9be87539"
             },
             {
               "path": "audio.music_asset_id",
@@ -642,11 +643,18 @@
               "source": "saved_user_settings",
               "effective": "P6",
               "reason": "Сохранённое значение; нового автоматического предложения нет."
+            },
+            {
+              "path": "subtitle_delivery",
+              "mode": "inherited",
+              "source": "saved_user_settings",
+              "effective": null,
+              "reason": "Сохранённое значение; нового автоматического предложения нет."
             }
           ],
           "layers": [
             "saved_user_settings",
-            "channel_language:brand-5512b561f0254595a91e8f3d"
+            "channel_language:brand-3477d9479072464d9be87539"
           ]
         }
       },
@@ -771,6 +779,11 @@
         "paid_fallback_approved": false,
         "data_use_accepted": false,
         "max_output_tokens": 8192,
+        "input_token_limit": null,
+        "thinking_budget": null,
+        "count_tokens_reservation_usd": null,
+        "count_tokens_price_confirmed_at": "",
+        "count_tokens_price_source": "https://ai.google.dev/gemini-api/docs/pricing",
         "requests_per_minute": 5,
         "max_parallel": 1,
         "timeout_seconds": 120
@@ -796,10 +809,20 @@
         "entities": [],
         "scenes": []
       },
+      "world_extraction": {
+        "mode": "off",
+        "max_source_characters": 30000,
+        "chunk_source_characters": 6000,
+        "max_chunks": 20,
+        "overlap_blocks": 1,
+        "analysis_revision": 0,
+        "max_output_tokens": 8192,
+        "max_cost_usd": 0.5
+      },
       "reference_profiles": [],
       "visual_references": [],
       "character_lock": false,
-      "channel_id": "brand-5512b561f0254595a91e8f3d",
+      "channel_id": "brand-3477d9479072464d9be87539",
       "episode_id": "",
       "subtitle_style": null,
       "hook": {
@@ -881,6 +904,7 @@
       "subtitle_color": "#FFFFFF",
       "subtitle_position": "bottom",
       "subtitle_cues": null,
+      "subtitle_delivery": null,
       "thumbnail": true,
       "local_python": "",
       "local_model_dir": "",
@@ -889,6 +913,7 @@
     "estimated_usd": 0,
     "editorial_reservation_usd": 0,
     "editorial_stages": [],
+    "metadata_policy": "configured_publisher",
     "editorial_profiles": {},
     "hard_cap_usd": 2,
     "requires_paid_approval": false,
