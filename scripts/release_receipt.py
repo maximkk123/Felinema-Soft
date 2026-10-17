@@ -119,6 +119,8 @@ def main():
         'checks': args.check_result, 'publication': args.publish_result,
         'run_url': f'https://github.com/{repo}/actions/runs/{run}/attempts/{attempt}',
         'tests': summary(args.evidence, include_test_diagnostics=args.include_test_diagnostics), 'native_proofs': []}
+    from scripts.release_progress import summarize as progress_summary
+    receipt['progress'] = progress_summary(args.evidence, kind=args.kind, tag=tag, commit=commit, run=run)
     for name in ('desktop-smoke.json', 'packaged-story-verification.json'):
         for path in args.evidence.rglob(name):
             data = json.loads(path.read_text(encoding='utf-8'))
