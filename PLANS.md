@@ -28,6 +28,17 @@ partial. Следующий шаг — интеграция проверенно
 effective grant dates, exact FIFO/cap/conservation/projection проверены read-only,
 новых подтверждённых blockers не найдено. Это не provider entitlement/settlement.
 
+## 2026-10-17 — следующий Native mask transition, дизайн
+
+После5932ed0 начата самостоятельная ветка codex/v7-native-mask-transitions.
+Bounded авторский PNG grayscale/alpha reveal между полными source spans,
+linear/smoothstep/feather, no lost tail и строгий decoded digital-silence guard
+при включённом source audio; automatic muting запрещено. Root design согласован.
+Прототип FFmpeg maskedmerge выявил YUV chroma-mask ошибку, explicit gbrp+CFR
+дал42кадра/1.75s для2×1s с overlap.25s. Пока это исследование, не готовая функция.
+Следующий шаг: typed model/preflight, exact overlap recipe, actual pixel/audio
+regressions, user controls и worker evidence. Подробности docs/NATIVE_MASK_TRANSITIONS_V7_RU.md.
+
 ## Источник и правила учёта
 
 - Полный неизменённый TXT: `docs/requirements/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt`, 6074 строки, SHA-256 `5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60`.
