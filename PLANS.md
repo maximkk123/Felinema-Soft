@@ -819,6 +819,64 @@ reserve показаны отдельно, не складываются в дв
 course-costs-account-publisher-integration.xml и course-costs-merged-browser.*.
 B-L005603 остаётся partial без live invoice и платного LLM proof.
 
+## Исправление релизных проверок 0.9.1, 17 октября 2026
+
+Source Actions для неизменяемого v0.9.0 (2a5e6a4) завершился 73 failures / 6 skips
+из 1257, публикация исходников пропущена. Создана отдельная ветка исправления от
+этого тега; новые feature-ветки в неё не включаются, существующий тег не переносится.
+Подтверждена утечка временного ESPEAK_DATA_PATH из desktop fixture: delenv при
+изначально отсутствующей переменной не регистрировал восстановление. Настоящий
+системный eSpeak наследовал несуществующие голосовые данные, ломая следующие
+проверки readiness/Story. Локальный setup wrapper эту утечку маскировал.
+
+На настоящем native eSpeak с сохранением унаследованного ESPEAK_DATA_PATH:
+до исправления 3 failed / 2 passed; после исправления 87 passed / 0 skipped,
+17.71 s, включая фактический локальный Story/Hook, readiness и release guards.
+Оба JUnit сохранены в docs/demo/v7/release-0.9.1/. Fixture теперь явно проверяет
+полное восстановление ранее отсутствующих и заданных переменных. Production
+readiness не ослаблялся. Native zoom проходит локально на FFmpeg 7.1; отдельное
+воспроизведение Ubuntu 24.04 / FFmpeg 6 ещё требуется для остальных CI-причин.
+
+Версия согласована как 0.9.1 во всех metadata/lockfiles без обновления зависимостей;
+check_version и frontend build прошли. В receipts добавлена только явная опция
+коротких очищенных ошибок собственного synthetic CI: не более 20 × 2000 символов,
+redact ключей/токенов/URL credentials, без stdout/stderr/env. Проверки публикации,
+неизменяемых assets и concurrent receipts сохранены; добавлены проверки очистки.
+Release notes docs/releases/v0.9.1.md сохраняют ограничения ТЗ и отдельные условия
+появления исходников/Windows assets. Следующий шаг: независимый полный Ubuntu
+прогон, необходимые точечные исправления, review родителем и новый тег v0.9.1
+только после проверок; затем получение фактических source/Windows receipts.
+Полная приёмка ТЗ и Windows/AE/API/объектное движение/4K не объявлены завершёнными.
+
+Дополнение 0.9.1: независимый Ubuntu 24.04 / FFmpeg 6.1.1 воспроизвёл отдельный
+zoom false failure. У lossy H.264 xMax красного порога 470→469, area1654→1625
+(−1.75%), centroidΔx−0.177px, всё внутреннее37×37 ядро сохранено. Тот же полный
+production execute с единственным тестовым codec override CRF0 дал побайтно
+одинаковые первый/последний RGB кадры SHA482d5548…; эффект и длительность не
+менялись. Добавлена отдельная точная lossless проверка и ограниченная геометрия
+обычного H.264: ≤1px границы, ≤одного ребра area, целое ядро, ≤0.25px centroid.
+Обе проверки сохраняют visible motion, peak area >35% и duration, не пропускаются.
+Ubuntu2passed/3.03s; red/green JUnit и точные измерения сохранены рядом с eSpeak
+доказательствами. Полный Ubuntu/Windows/точный новый тег пока проверяются отдельно.
+
+Продолжение Ubuntu-проверки 0.9.1: полный snapshot ac474de получил1251passed,
+6failed,2skipped/453.77s; исходный неуспешный JUnit сохранён. Один boundary failure
+от отсутствующего frontend/dist в ручном snapshot: после добавления проверенного
+build точный test1passed, отчёт сохранён. Помимо уже разобранного zoom, выявлены
+2PTS failure (отдельный production fix root) и2Arabic bounds failure.
+
+Arabic trace доказал test-only расхождение: пиксельный helper не передавал fontsdir,
+libass подменял Noto Sans Arabic на системный DejaVuSans-Bold, хотя измерение
+использовало bundled Noto. Production preview/export уже указывают assets/fonts.
+Helper приведён к настоящему production invocation, все прежние строгие размеры,
+границы и2строки сохранены; дополнительно проверяется фактически выбранный font.
+Поздний fallback пунктуации допустим (Noto Hebrew не содержит U+002E), отсутствие
+шрифта для glyph запрещено. Финальные Ubuntu15passed/20.90s включают7pixel tests,
+5реальныхpreview и3полныхlocalmultilingualvideo; local7passed/1.49s. Production
+размеры/масштаб/тайминги не менялись. Отчёты docs/demo/v7/release-0.9.1/.
+Следующий шаг: объединить PTS commit b3806d4 и повторить весь Ubuntu набор по
+точному финальному HEAD; два optional model/photo skips явно остаются в отчёте.
+
 ### 2026-10-17 — exact reference PTS on Ubuntu release runtime
 
 - Reproduced the release suite in Ubuntu 24.04 / FFmpeg 6.1.1: 1251 passed,
@@ -970,6 +1028,259 @@ revision-config/completion на retry были переданы автору и 
 Следующий шаг: интеграция root и общий regression; работа по sensitive routing,
 complete claim coverage и реальному long-form качеству остаётся открытой.
 
+### 2026-10-17 — active-course revision and exact factual publication integration
+
+- Integrated explicit active-course → editable candidate → separate approval.
+  Frozen episodes, existing active version, evidence dates and pending edits stay
+  preserved; no model call or new spending authority accompanies this action.
+- Integrated the complete reviewed hashtag/source/chapter UTF-8 envelope before
+  voice generation and exact final publication metadata binding. The actual
+  network adapter validates it before OAuth/HTTP; external publishing was not run.
+- Combined course/cost/factual regression: 87 passed /41.87 s. Two Chromium
+  scenarios passed without skips from fresh stores: saved active-course revision
+  and final-spoken evidence browser. Runner owns separate data for both.
+- Evidence: docs/demo/v7/course-publication-merged.xml and
+  docs/demo/v7/course-publication-integration. The agent's separate real localhost
+  MP4 upload/readback proof remains in docs/demo/v7/factual-publication.
+- Remaining work: exact graduated account pricing and carry projection, sealed
+  factual project transfer, automatic world extraction, imported font fallback,
+  other outstanding spec rows and external acceptance blockers. A release or
+  checkpoint does not imply complete V7 acceptance.
+
+### 2026-10-17 — Edits semantic cache keeps source guards on replay
+
+- Found six reproducible bypasses in cached semantic selection: altered quotes,
+  unknown scene, invalid closure, fabricated human review, coverage and intervals.
+  Fresh model responses already had source guards; final cache replay omitted them.
+- Revalidate cached arcs and coverage against the exact indexed observations and
+  original request. Damaged results stop without silently repurchasing analysis;
+  compatible healthy caches preserve their identity and reuse ASR/model work.
+- 32 tests passed /19.33 s, including actual excerpt indexing and synthetic batch
+  exports. Preserved all six pre-fix failures; docs/FILM_CACHE_GUARDS_RU.md gives
+  scope and limitations. A-L0719/A-L1019 remain partial, not full-film acceptance.
+- Release 0.9.1 exact source21e9a5b finished Ubuntu24.04 verification:1263 passed,
+  2 explicit optional skips /440.52s; native API/worker headless check passed.
+  New immutable tag sent for remote CI/publication, whose result remains pending.
+Объединение release checkpoint: subtitle fix98d9b0e и PTS b3806d4 перенесённый
+как0969265 находятся на отдельной release-ветке от v0.9.0. PLANS сохраняет обе
+новые записи; пострелизные feature-ветки root не подтягивались. Release notes
+0.9.1 теперь явно включают production PTS fix и v3 analysis identity.
+Следующий обязательный шаг — полный повтор Ubuntu по этому объединённому HEAD
+с собранным frontend/dist, затем exact-tag Actions; push/tag пока не выполнены.
+
+### 2026-10-17 — 0.9.1 tag pushed, development preserved
+
+- Immutable v0.9.1 targets21e9a5bd36882016e64ff850d82dfa16c380fe42. Atomic push
+  advanced main from2a5e6a4 and created the new tag. Existing v0.9.0 was not moved.
+- Exact archived source plus its built frontend passed Ubuntu24.04/FFmpeg6.1.1:
+  1263 passed,0failed,2optional skips /440.52s. Headless API/worker/media discovery
+  passed with version0.9.1. Reports, Docker recipe and commit-bound receipt:
+  docs/demo/v7/release-0.9.1-final. No network was enabled during these checks.
+- Merged those release fixes and version metadata back into ongoing development
+  (7b0a3c5) without discarding the later features. Remote Release publication and
+  native Windows assets remain unconfirmed until their GitHub Actions receipts.
+- Continue remaining spec work; this pre-release is not full V7 completion.
+## B2 world extraction — design checkpoint (2026-10-17)
+
+Создана ветка codex/v7-world-extraction от b81e83e в существующем felinema-next-video; предыдущая video-reference ветка сохранена. Read-only review подтвердил отсутствие автоматического извлечения мира: три авторских блока со сменой одежды/передачей ключа дают пустые карточки/переходы. Зафиксирован контракт docs/STORY_WORLD_EXTRACTION_DESIGN_RU.md: полный frozen prepared source, bounded same-job ledger, candidate evidence для initial+transitions, explicit CAS review и продолжение до media. Далее реализация authored пути, проверки HTTP/real render, затем idea/adapt. Live модели/API и публикации не вызываются; готовность не заявлена.
+
+## B2 world extraction — executable checkpoint (2026-10-17)
+
+В codex/v7-world-extraction реализован полный frozen prepared source→bounded same-job extraction→candidate→explicit CAS review→тот же Story job до TTS/media. Авторские блоки и сохранённый итог idea/adapt поддержаны; оригинальный текст/config не переписываются, измеренная длительность generated story проверяется. Все блоки включая последний обязательны; новые initial/name/traits и переходы требуют точных цитат/SHA. Авторские свойства/asset refs не заменяются моделью. Неполный ответ остаётся на паузе для исправления без повторной покупки. Сохранены raw response hashes, provider operations и immutable candidate/decision history. Старые completion identities при выключенной функции сохраняются; отзыв разрешения/денежных cap не вызывает повторную оплату сохранённого результата.
+
+Проверено: core/world/revision55 passed/36.01s; neighboring budget/generation/pipeline49 passed/3.91s; actual loopbackHTTP2 passed/1.52s с одним POST при потерянном ответе; actual Chromium1 passed/10.6s через настоящий API/worker/eSpeak/FFmpeg/decode; frontend production build. Generated-path evidence сохраняется отдельной повторной проверкой idea/adapt. Наборы частично перекрываются; counts не суммируются. В browser найден и исправлен доступный label редактора; затем добавлен читаемый просмотр карточек/изменений вместо обязательного чтения JSON. Неверные fixture expectations для JSON tuple normalization и credential metadata исправлены без ослабления проверок.
+
+Evidence: docs/demo/v7/world-extraction*/; инструкции docs/STORY_WORLD_EXTRACTION_RU.md; привязка к A-L0360/0364/0372/0376/A-L01280/01286 — docs/requirements/evidence/b2-world-extraction.json. Исходное ТЗ не изменено. Модельные ответы синтетические; видео с процедурными изображениями доказывают orchestration, full speech, state propagation и decode, не live семантику или визуальную идентичность. Live API, покупки и публикации отсутствуют.
+
+Остаётся: saved auto-approval policy, multi-chunk extraction/reconcile, безопасный перенос approval/history в автономные архивы, межсерийная world bible; живой trained extractor и artistic/visual acceptance. Следующий шаг после scoped merge/review — интеграционная проверка с final-spoken factual review и archive guards; затем перечисленные доступные программные пункты. Это checkpoint, не выполнение полного ТЗ.
+
+Следующий конкретный шаг: safe cache-only lineage через server-owned source job, без копирования платных разрешений; при изменении source/approval требуется новое явное решение.
+
+### 2026-10-17 — world extraction integrated with media and factual guards
+
+- Combined world extraction with the current native cache recorder, Story ZIP,
+  factual final-spoken and exact publication metadata:75 passed /140.84 s.
+  Existing API/revision/factual behavior remains covered by the selected group.
+- Fresh Chromium explicit-edit/review/same-job render passed with no skip. The
+  runner labels its synthetic model-response server explicitly; actual eSpeak,
+  FFmpeg, API and separate worker run. This does not verify trained-model meaning.
+- Standalone archive now explicitly refuses extracted-world projects until their
+  source/candidate/decision history has a verified portable resolver. Real rendered
+  source and proof stay unchanged; the focused worker/guard check passed /5.52 s.
+  Before this guard the test reported the more generic unsupported-context reason;
+  it did not demonstrate successful unsafe import. Both reports are retained.
+- Evidence:world-transfer-factual-integration.xml,world-extraction-integration,
+  world-archive-guard-{first,final}.xml. Next: same-source child-job proof reuse,
+  bounded chunk/reconcile, account tariffs integration and other unfinished rows.
+
+## Общие AccountPlan: ступени, остатки и защита исполнения, 17 октября 2026
+
+В `codex/v7-account-plan-tiers` от `d3e5933` завершён следующий ограниченный этап B-L005196. Добавлены Decimal-ступени по модели/единице, датированные included/prepaid остатки с явным сроком либо бессрочностью, FIFO, совместимые модели и детерминированный порядок общего аккаунта. Сохранён закон opening=used+expired+remaining и точное распределение микродолларов. Подписка/потребление/денежный платёж разделены. API и UI строят последовательную проекцию месяцев без изменения исходного остатка; прямой переход месяца не начисляет его заново. Неизвестные единицы, expiry/timezone, конечная неполная ставка и неизвестная дата годовой оплаты не считаются нулём. Перенос через лимит 200 buckets останавливается с причиной, без потери условий.
+
+Исправлены реальные денежные gaps независимого review: premium plan теперь повышает conservative API, per-video/channel/workspace caps и остаток календаря, даже при включённых кредитах; Decimal retries не создают лишний микродоллар; prepaid-only неизвестный срок одинаково обрабатывается calculate/projection; operational и cash округляются один раз на общий счёт. Runtime не уменьшает reserve за счёт прогнозной скидки. Адаптер передаёт исходную ценовую основу cost в immutable `billing_reservation_tariffs`; current/frozen plan и проверенный тариф повторно проверяются до POST. Смена прайса между cost и reserve не подменяет старую сумму новым высоким тарифом. FLUX и отдельная Nano4K unit проверены regression. Compatible/Tavily/Gemini/GPT Image передают исходную консервативную сумму целого запроса с явным basis, не выдавая её за официальный unit tariff. Несопоставимые units и legacy без basis блокируются; все существующие hard caps, unknown outcomes, cache identities и ревизии сохранены.
+
+Проверено: **324 Python passed / 38.31 с**, `docs/demo/v7/account-pricing-final.xml`; production frontend build; **2 Chromium passed / 9.1 с**, `account-pricing-browser-final.xml`. Browser использует настоящий API: создание/редактирование тарифа и кредита, calculate/save/reload, октябрь→ноябрь с остатком, unknown при прямом переиспользовании opening, premium $8 при лимите $1. JSON и просмотренные screenshots — `account-pricing-browser/`; повторная admission UI проверка — `account-pricing-admission-browser/`. Четыре реальных процесса конкурируют за SQLite/loopback HTTP; один POST и три wait, затем resume, повышение тарифа блокирует следующий POST, кэш читается после остановки сервера. Независимый reviewer подтвердил исправление 7 найденных случаев: **11 targeted tests**, `account-pricing-independent-recheck.xml`, плюс original adapter/SQLite TOCTOU proof `account-pricing-toctou-recheck.json` (operations=0, external_requests=0). Финальная промежуточная красная проверка — тест ожидал400 вместо корректного422 для invalid timezone; ожидание исправлено, отказ/причина проверены явно, отчёт сохранён. Guards не ослаблялись.
+
+Исходное ТЗ не изменено, TASKS/index обновлены. B-L005196 остаётся **partial**: официальные цены, доступный баланс/entitlement, invoice и лимиты настоящего провайдера не проверены. Прогноз не является settlement и не покупает пополнения. Неиспользованная implicit monthly quota не превращается автоматически в rollover без явного датированного остатка; неподтверждённая скидка не уменьшает денежный reserve; платный резерв прежнего бюджетного периода требует сверки. Следующий шаг — интегрировать этот coherent checkpoint в актуальную root-ветку, сохранить параллельные audit изменения, проверить merged release regression и продолжить оставшиеся пункты полного ТЗ/внешние проверки при наличии разрешённых ресурсов. Push и GitHub Release этим агентом не выполнялись.
+
+### 2026-10-17 — account pricing integration on current development
+
+- Current account tariffs/credits/admission integrated with Story worlds, factual
+  publication and budget/provider paths: 191 passed /37.80 s. Real fresh Chromium
+  account pricing and admission flows:2 passed,0 skipped; production frontend builds.
+  Evidence:account-world-factual-integration.xml and account-pricing-integration/.
+- Actual API edits, save/reload and monthly projections are covered. This does not
+  verify external account balances, invoices, provider entitlements or paid APIs.
+- GitHub source validation for immutable v0.9.1 has now reported one concurrent
+  SQLite WAL-initialization failure; release publication was skipped. Receipt:
+  release-receipts/v0.9.1-source.json. Local full pass alone was insufficient.
+  Fixing initialization across threads/processes; old tags will remain unchanged.
+
+### 2026-10-17 — serialize real ledger initialization after GitHub CI failure
+
+- Actual v0.9.1 source CI found `database is locked` while four provider clients
+  enabled SQLite WAL concurrently. Added an OS file lock around WAL/schema
+  initialization across threads and processes; ordinary connections retain FULL
+  synchronous durability without repeating the journal-mode transition. Initializer
+  connections close explicitly, including failure. Reservations/caps/retry rules
+  remain unchanged. The existing filelock dependency is reused.
+- 128 ledger/provider/account tests passed /18.32s, including six spawned processes
+  and twelve rounds of eight first-use threads; all reservations, WAL/FULL and
+  SQLite integrity are checked. Reports:ledger-initialization-final.xml. The two
+  earlier local stress reports passed even before the fix; they are not a local
+  reproduction of the race. The failed GitHub receipt is the actual failure evidence.
+- Next: Ubuntu reproduction and exact narrow 0.9.2 full-source/package checks,
+  immutable new tag, remote CI and release receipt. Full V7 remains unfinished.
+## 17 октября — sealed factual transfer, незавершённый следующий этап
+
+В существующем checkout ветка codex/v7-sealed-factual-transfer сохранена после merge
+root a79e804 и publisher/export checkpoint956516b. Конфликты PLANS разрешены сохранением
+обоих этапов; версия root содержит актуальные интеграционные evidence и notes. Ни main,
+ни release, ни чужие файлы не изменялись. Краткий transport disconnect восстановился
+обычным retry; два собственных тестовых API остановлены до этого.
+
+Контракт: docs/STORY_FACTUAL_TRANSFER_CONTRACT.md. Root одобрил immutable whitelist,
+все actual source bytes, прежние validators и отдельную local mapping без чужих scheduler
+rows/paid/publication authority. Тест tests/test_factual_story_archives_v7.py подготавливает
+реальный завершённый factual Story с synthetic editorial HTTP replies, source/final/
+publisher proof, затем требует fresh transfer/cache-only. Реализация sealed resolver
+ещё не подключена; сохранён прежний явный отказ. Следующий шаг: снять failing baseline,
+реализовать proof view и exact-equality checkpoint helper, добиться этого же сценария
+без новых requests, затем tamper/crash/native regression и реальный browser.
+Первый фактический baseline выполнен: source Story и финализация episode прошли,
+новый тест остановился в правильном текущем upfront refusal `_supported` (6.50 с).
+Failing JUnit: docs/requirements/evidence/factual-transfer/initial-unsupported.xml.
+Это сохраняемая WIP-проверка будущей возможности, не готовый release checkpoint.
+
+## 17 октября — проверенный sealed factual Story transfer
+
+В существующий revision ZIP добавлен typed immutable factual closure и native
+read-only Workflow resolver. Original episode/channel/asset ID и SHA сохранены;
+source assets только по явному include_factual_sources, saved search без URL fetch.
+Native source/Unicode/date/claim/final-spoken/publisher/metadata validators повторно
+исполняются; checkpoint writes проверяют точное совпадение вместо мутации. Current
+job доступен только через durable import receipt + local rebuild lineage, строго
+cache_only/paid=false/publish=never, без foreign scheduler rows, credentials или
+spend authority. Missing/tampered proof блокирует до network/provider/резервирования.
+Metadata новой локальной сборки сохраняет full factual proof/publication snapshot,
+external origin отдельный и входит native completion; baseline C2.9 остаётся exact.
+
+Проверено: 26 focused backend passed / 68.15s, дополнительно saved-search real replay
+1 passed / 26.11s. Native factual/Story ZIP/cache suite: 78 passed / 139.21s.
+Chromium через два реальных API: export/download → fresh inspect/accept/import →
+немедленный настоящий worker cache-only, 1 passed / 13.5s. Full eSpeak/FFmpeg media,
+полный decode video+audio, exact final spoken proof и publication fields, 0 новых
+editorial/search/TTS/image/motion requests (они запрещены тестом), episodes DB пустая.
+URL excerpts и явно скопированные source file bytes проверены. Замены spans/dates/
+source/publisher/accepted/context/paths/secrets, текущих прав и crash/retry не проходят.
+Synthetic editor/search response contracts обозначены явно, live truth/quality не
+заявлены. TypeScript/Vite build прошёл (2.50s, прежний large-chunk advisory).
+
+Claims_finish независимо прочитал native validator parity и authority/network границы;
+нового bypass в рассмотренном scope не нашёл. Первые ошибки fixtures (regex, неверное
+значение policy и несогласованные block/text inputs) исправлены без ослабления проверок,
+JUnit исходных падений сохранён. Артефакты: docs/requirements/evidence/factual-transfer/;
+документация STORY_JOB_ARCHIVES_RU/STORY_FACTUAL_TRANSFER_CONTRACT обновлена. Четыре
+source-linked audit rows остаются partial; TASKS/index генерирует root после merge.
+
+Осталось: approved course projection, повторный sealed re-export, edited revision
+history, prior manual C2.9 proof, extraction approval/history, external Story font/
+media/world assets; live paid/4K/native Windows/artistic acceptance отдельно. Это
+частичный проверенный checkpoint полного проекта. Собственные API 8813/8814 остановлены;
+чужой 8924 не тронут. Следующий шаг: root integration/regression, затем следующий
+неподдержанный migration scope с новым exact proof контрактом, без сброса исходников.
+## Контрольная точка: проектирование per-span рецептов AE
+
+17 октября 2026, ветка `codex/v7-ae-span-recipes` от `0b5c98e`.
+Независимый денежный review завершён: семь найденных расчётных/TOCTOU случаев
+исправлены владельцем account-pricing; 11 targeted regressions и отдельный
+повтор FLUX pre-network воспроизведения прошли, платных запросов не было.
+Независимый publisher review: 21+8 проверок прошли, включая реальный локальный
+MP4/HTTP и неизменность reviewed packaging; живой YouTube не запускался.
+
+Следующий ограниченный этап AE: перенос `span.effect`/DROP markers и
+эффективных per-span эффектов, числовые ключи акцентов, `clean` phrase
+fade/pop/rise и fade exit. Полный дизайн/открытые mappings:
+`docs/AE_SPAN_RECIPES_V7_RU.md`. Исходные материалы и длительности сохраняются;
+LUT/color/RGB/grain/vignette/overlays/masks/остальные пресеты пока unsupported.
+На этом checkpoint код рецептов ещё не реализован. Следующий шаг — код,
+строго исполняемый JSX fixture, regression и artifact. Adobe на Linux нет,
+поэтому live render/совместимость/визуальная приёмка остаются внешним блокером.
+
+## Контрольная точка: per-span DROP и фразовая кинетика source AE
+
+17 октября 2026. Реализованы `studio/ae_recipes.py` и source-spec2:
+маркеры/происхождение DROP, `effect_tag`, эффективные per-span эффекты, отдельные
+ADD-white flash layers с opacity keys; clean phrase none/fade/pop/rise и fade exit.
+Ключи — числа на глобальных output frames плюс точные границы фаз. Импорт
+исходников/crop/remap/mix и template bridge сохранены. Остальные mappings
+остаются явно неподдержанными. Импортированный font_asset блокируется для
+source AE по согласованию с владельцем Native font bundle; aliases не
+объявлены установленными Adobe шрифтами.
+
+Независимый review нашёл смещённую sampling-сетку и возможное скрытое обрезание
+paragraph box. Исправлены global frame grid и point text с sourceRect/safe-area
+проверкой фактических bounds, обводки и движения. Полный caption path также
+выявил внутреннее transform_keys как лишнее поле Cue; отделены данные рецепта
+от общего контракта реплики. Реальный auto-style selector повторно проверяется
+до AfterFX, shared font fitting сохраняется.
+
+Финально **47 tests passed**, `docs/demo/v7/ae-span-recipes/final.xml`.
+Строгий Node fixture исполнил реальный JSX:7source layers/3accents/2flash,
+точные2реплики, imports и числовые ключи; missing font/effect/property,
+oversized text и occupied user project fail closed. Сохранены42passed,
+42passed/2failed и45passed/1failed промежуточные отчёты с объяснением.
+Процедурный source.mp4/WAV — действительные входы, не Adobe output; AEP
+не создавался, Adobe не запускался, внешних запросов0. Обновлены docs и только
+связанные source IDs audit-a1; полная приёмка E19/E20 не заявлена.
+
+Следующий шаг: интеграционный regression root; отдельные mappings LUT/color,
+RGB/grain/vignette/overlays/другие caption presets и настоящая Windows/AE
+проверка. Ни JSX fixture, ни наличие source MP4 не заменяют Adobe render.
+## B2 world extraction — pinned cache-only lineage (2026-10-17)
+
+Добавлен server-issued durable receipt для обычной пересборки: nonce+unique external_id, точные SHA полного frozen config/context, source preparation, полного текста, candidate/world и explicit decision исходного задания. Public execution_context не заменяет серверную запись. Проверка выполняется до восстановления завершённого результата, до source/media и перед завершением. Изменённые source/config/context/revision, отсутствующая immutable approval history, повреждённый raw response, отзыв или истёкший явно записанный срок блокируют работу. Без нового анализа и без новых разрешений расходов.
+
+Дочернее и следующее дочернее задания реально пересобираются с cache_only/paidfalse, без API-ключа и с бюджетом0: все3 голоса/изображения переиспользованы, ledger child пуст, MP4 декодирован. Текущая подготовленная narrative recipe должна совпасть с parent proof; смысловые правки требуют новой явной проверки. История родительского решения не переписывается. Перенос extraction в автономный ZIP пока не реализован; это согласовано с world_finish. Цепочки ограничены8 уровнями и проверяют исходный root.
+
+Проверено:17 Python/34.00s existing rebuild+newlineage, затем8 Python/18.70s pinned config/context + parent/child/grandchild (частичное перекрытие); финальный actual Chromium1/14.1s теперь включает настоящую кнопку cache-only, серверный receipt, все cache hits и0 новых paid calls. TypeScript/Vite build прошёл. Evidence в world-extraction-lineage*-tests.xml и world-extraction-browser/lineage-result.json. Обновлены только6 точных audit строк A-L0360/0364/0372/0376/01280/01286, прежние proofs сохранены, partial не повышен до полной готовности. TASKS/index оставлены root-интегратору.
+
+Следующий обязательный доступный этап: deterministic complete-block chunk plan с overlap, bounded quotes всех extraction/reconcile passes до HTTP, устойчивое объединение entity IDs и явная обработка неоднозначностей. Сохранить single-request/approved cache compatibility. Потом отдельно auto-apply policy и сериализованная межсерийная память. Live trained semantics и художественная приёмка остаются внешней проверкой.
+
+### 2026-10-17 — integrated world lineage, AE recipes and WAL verification
+
+- Combined source-world reuse, extraction, AE span recipes and existing AE/provider
+  contracts:87 passed /36.45s; frontend production build passed. Adobe itself is
+  unavailable; the strict JSX fixture is contract execution only.
+- Actual Ubuntu24.04/FFmpeg6 image:30 ledger/provider tests passed /9.57s. Independent
+  reviewer ran both real concurrency tests and inspected the lock/transaction
+  call graph without finding a new deadlock/durability issue. Exact narrow release
+  full run remains next; no tag or published Release is claimed by this checkpoint.
+- Preserved the preceding merged world browser evidence under
+  world-extraction-integration/source-browser before importing newer lineage proof.
+- Rebuilt TASKS/index from source-linked audits; full V7 is still partial. Next:
+  integrate subtitle delivery and imported fonts, sealed factual native-dispatch
+  and server-lineage fixes, then fresh merged browser/media verification.
 ## 17 октября — независимые Story subtitle tracks и проверенный mux
 
 A-55.5 / A-52.10 / A-55.8: реальный исходный multilingual fixture подтвердил
@@ -1003,3 +1314,110 @@ no-network Workflow, current permission prohibition и local lineage прове�
 review передал автору off-frame sampling и text-box overflow; он исправил на
 composition-frame grid и measured text bounds с fail-closed safe area. Это
 contract review, не подтверждение настоящего Adobe рендера.
+
+### 2026-10-17 — actual merged subtitle/world browser and archive regression
+
+- Fresh dedicated APIs/Chromium: world-review→same-source cache-only child and
+  independent Story/channel subtitle choices all passed:3 tests,0 skipped.
+  Runner now provisions a separate subtitle delivery store; videos play and all
+  selected SRT/VTT/ASS downloads contain the expected complete phrases.
+- Combined subtitle/factual/world/Story archive group:71 passed,1 failed /212.57s.
+  The failing test constructed a supposedly legacy config with the newly added
+  disabled world-extraction field. Fixed that fixture's legacy projection; its
+  focused retry passed. Production completion guards were not weakened. Original
+  report retained as subtitle-factual-world-integration-first.xml.
+- A separate investigation found numerically equivalent default float values
+  serialize as 1 versus 1.0 in model_dump-based completion hashes. A scoped
+  compatibility migration is pending; global paid-cache hashes must not change.
+- v0.9.0 Windows receipt arrived:cancelled,no tests/native proof,publication skipped.
+  This is not a passed Windows check; cancellation cause is not in the receipt.
+  Narrow0.9.2 adds bounded stage evidence to diagnose another interruption.
+- Next: imported-font/two-track integration, native factual dispatch/server receipts,
+  dimensional account quotas and remaining source AE mappings, then merged checks.
+## 17 октября — импортированные шрифты без потери CJK/RTL, проверенный checkpoint
+
+Подтверждён production-дефект исходного bdcdbbc: на Ubuntu 24.04 импорт DejaVu Serif
+давал побайтно одинаковые PNG для «猫回家» и «灯照路». Editor/preview передавали libass
+каталог только импортированного шрифта; Story измеряла его через имя семейства ОС.
+Теперь единый resolver проверяет SHA исходного материала, готовит копию с уникальным
+внутренним именем и полным bundled fallback, измеряет те же реальные файлы и пишет
+явные ASS font runs. Исходные слова/тайминги/TTF не меняются. Unknown glyph и другой
+asset ID дают явный отказ; cached gallery/completed Story сначала проверяют исходник.
+Кэш font bundle имеет SHA всех зависимостей и атомарную замену каждого файла.
+Native output содержит переносимый ASS font ZIP с manifest и лицензиями.
+
+Проверено: 91 focused Linux тест /43.19 с; 17 Ubuntu FFmpeg 6 тестов /24.50 с без skip;
+actual Chromium API/worker /12.4 с; TypeScript/Vite build /2.72 с. Реальные 4K кадры
+landscape/portrait, шесть групп письменностей, libass selection, safe bounds,
+PNG/MP4 mask IoU >.95 и exact RGB после распаковки ASS/font ZIP. Смена шрифта Story
+в cache_only сохранила обе image SHA и полные 180229 PCM-сэмплов (48kHz), 2 audio+
+2 image hits, генератор изображения запрещён тестом. Изменённый оригинал после
+completed restore снова отказал без регенерации. Доказательства и воспроизведение:
+docs/IMPORTED_SUBTITLE_FONTS_RU.md и docs/verification/imported-fonts/.
+
+Источник ТЗ не изменён. A-L01366/A-L01372/A-L01390, B-S02-L3186-2/B-L004933 дополнены
+точным partial scope; TASKS/index пересобирает root после объединения. Не заявлены
+готовыми Windows/macOS этого изменения, arbitrary OTF, native-language/artistic
+acceptance, AE или перенос внешнего font asset ID в архив Story. Следующий шаг —
+объединение с root, независимые оставшиеся требования; release 0.9.1 frozen 21e9a5b
+не менялся. Узкий следующий release 0.9.2 для ledger WAL race ведётся отдельно.
+
+Независимый read-only review world_finish подтвердил source-before-restore guard,
+полный SHA bundle identity, изоляцию одинаковых family names и отсутствие нового
+paid-generation пути в cache_only; визуальную/Windows приёмку review не подменяет.
+
+## 17 октября — native AutoTube dispatch и серверное владение sealed rebuild
+
+После checkpoint630ac16 собственный boundary review обнаружил два конкретных
+ограничения: source fixture шёл из native _payload, а реальный _dispatch добавляет
+channel/budget/course/network context; кроме того /api/jobs принимает public context,
+поэтому одной цепочки story_rebuild_source_job_id недостаточно. Первый случай давал
+безопасный отказ; второй не разрешал оплату, но не доказывал server-owned lineage.
+
+Исправлено: строгий whitelist всех исторических dispatch полей с exact frozen
+snapshot сравнением; импорт активирует только cache_only/paid=false/publish=never,
+исторические полномочия остаются inert. Native rebuild теперь до enqueue выдаёт
+persisted DB receipt (nonce + unique external_id + source revision/config/context
+SHA + child preparation identity). Retry после receipt-before-enqueue возвращает
+тот же nonce; copied public context с чужим job/external_id, старый unreceipted
+parent pointer, изменение исходной revision и semantic preparation отклоняются.
+Parent→child→grandchild реально пересобраны без новых генераторов, исходные слова
+и WAV SHA совпадают. World extraction receipts и их ZIP guard остаются отдельными.
+
+Проверено: actual _dispatch scope33 passed/78.82s, final receipt suite35 passed/107.45s,
+checked-in fresh builder CLI, затем Chromium source export→fresh import→real worker
+1 passed/13.3s, full media decode. tests/support/factual_story_archive_fixture.py
+создаёт source/ и source-info.json из пустой папки; реальные API/store + FFmpeg,
+редакционные ответы явно synthetic. Parent root получил точный contract для своего
+verify_browser_groups.py; runner не редактировался. Собственные API8813/8814 остановлены.
+Доказательства native-dispatch/lineage и новый browser report сохранены в factual-transfer.
+
+Следующий шаг после root merge: следующий migration gap; approved course, повторный
+sealed re-export, edited/manual/extraction/external asset history остаются открыты.
+Также сделан read-only review font fallback для forecast_finish: source SHA before
+restore, runtime alias и bundle identity проверены по коду, нового blocker в scope
+не найдено; visual/Windows готовность этим review не заявлена.
+# Checkpoint 2026-10-17: проектирование source-AE vignette
+
+От `b252bac` начат отдельный bounded recipe `docs/AE_VIGNETTE_V7_RU.md`:
+документированные Shape/MaskPropertyGroup/ADBE Mask IDs, одна feathered
+инвертированная маска над исходным монтажом и под текстом. Source-spec должен
+сохранять геометрию, силу, время и compositing order. Существующие ограничения
+LUT/color/RGB/grain/произвольных masks остаются. Следующий шаг: код, строгий
+JSX fixture, regression/evidence. Actual Adobe отсутствует, готовность E19/E20
+не повышается по локальному fixture.
+
+Реализовано и проверено: `studio/ae_recipes.py::vignette_mask`, сохранённый
+source-spec и исполняемый JSX с проверкой документированных mask controls.
+64 source/recipe + 6 template tests прошли; `docs/demo/v7/ae-vignette` хранит
+реальные procedural input media, SHA, JSX, trace, JUnit и источники IDs.
+Тесты проверяют конечную эллиптическую геометрию до 4K, силу/нулевой режим,
+полный интервал, порядок, отсутствие двойного слоя на переходах и отказ
+missing controls. Actual Adobe не исполнялся. Следующий шаг: следующие
+проверяемые mappings color/RGB/grain/LUT; неподтверждённые остаются blocked.
+
+## Точные единицы общих квот — 17 октября 2026
+
+Ветка codex/v7-dimensional-quotas от3620d9a: исправлен воспроизводимый денежный дефект legacy model-only quota, которая покрывала одновременно входные и выходные токены. Добавлены Decimal-квоты model+unit, запрет двойного задания одной модели, общий пул аккаунта и точная conservation. Неоднозначные legacy единицы теперь unknown, а денежный safety reserve с нулевым количеством сохраняется расходом. UI/API редактируют и сохраняют пары единиц, показывают opening/used/unused/expiry. Неподтверждённые скидки не уменьшают reserve, активные финансовые записи не меняются.
+
+Проверено 141 Python /13.20с, 1 настоящий Chromium /6.4с, production frontend build; независимый review34 Python. Evidence docs/demo/v7/account-dimensional-{final,browser-final,independent-review}.xml, браузерный JSON и просмотренный screenshot account-dimensional-browser/. Реальный browser без route mocks подтвердил unknown→точные квоты, $0.60 cash/$1.50 conservative, save/reload. Все тарифы синтетические, внешних API/публикаций нет. B-L005196 остаётся partial. Далее: настоящее Gemini input/output token basis с полным CountTokens preflight и явным thinking cap, затем описываемый перенос monthly unused quota. Официальный баланс/invoice остаются непроверенными; программные пробелы не отнесены к внешним блокерам.

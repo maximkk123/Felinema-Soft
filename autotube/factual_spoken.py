@@ -31,6 +31,10 @@ def check_preparation_binding(config,ctx):
     if binding and binding.get('version') not in {1,2}:raise ValueError('Unsupported factual preparation binding version')
     if binding and (digest(config.script_text)!=binding['original_script_sha256'] or preparation_identity(config)!=binding['preparation_sha256']):
         raise ValueError('Factual source or speech preparation inputs changed; create an explicit episode revision before any new request')
+    if ctx.execution_context.get('sealed_factual'):
+        from studio.story_factual_archives import load_sealed_workflow
+        load_sealed_workflow(config,ctx)
+        return
     if binding:
         from .service import AutoTubeService
         from .config import Production
@@ -66,6 +70,11 @@ def render_binding(workflow,story):
 
 def bound_workflow(ctx):
     binding=ctx.execution_context['factual_review']
+    if ctx.execution_context.get('sealed_factual'):
+        from studio.story_factual_archives import load_sealed_workflow
+        from studio.store import Store
+        from .models import StoryConfig
+        return load_sealed_workflow(StoryConfig.model_validate(Store(ctx.data_dir).job(ctx.job_id)['config']),ctx)
     from .config import AutoTubeConfig, Production
     from .service import AutoTubeService
     from .workflows import Workflow
@@ -126,7 +135,7 @@ def review_spoken(config,segments,ctx,output_dir,*,hook_manifest=None,display_se
         saved=json.loads(path.read_text(encoding='utf-8'))
         if saved.get('input_sha256')!=identity or saved.get('input')!=payload:
             raise ValueError('Final spoken inputs changed after review preparation; create an explicit episode revision before new requests')
-    atomic_json(path,{'input_sha256':identity,'input':payload})
+    workflow._write('final-spoken/input.json',{'input_sha256':identity,'input':payload})
     text='\n\n'.join(row['synthesis_text'] for row in rows)
     scenes=[{'narration':row['synthesis_text'],'segment_id':row['id'],'block_id':row['block_id'],'kind':row['kind']} for row in rows]
     workflow.context=ctx;workflow.roles.ctx=ctx
@@ -138,8 +147,8 @@ def review_spoken(config,segments,ctx,output_dir,*,hook_manifest=None,display_se
             'spoken_text':'\n\n'.join(row['synthesis_text'] for row in rows if row['voiced']),
             'spoken_sha256':digest('\n\n'.join(row['synthesis_text'] for row in rows if row['voiced']))}
     atomic_json(output_dir/'spoken-review.json',result)
-    atomic_json(workflow.directory/'final-spoken'/'accepted.json',{'input_sha256':identity,'review_sha256':digest(report),
-                                                                  'spoken_sha256':result['spoken_sha256']})
+    workflow._write('final-spoken/accepted.json',{'input_sha256':identity,'review_sha256':digest(report),
+                                                'spoken_sha256':result['spoken_sha256']})
     return result
 
 
@@ -248,7 +257,7 @@ def prepare_publisher(config,scenes,speech,captions,baseline,translation,ctx):
     request_path=workflow.directory/'final-preparation'/'publisher-request.json'
     if request_path.exists() and json.loads(request_path.read_text(encoding='utf-8'))!=request:
         raise ValueError('Factual publisher input changed; create an explicit episode revision before a new request')
-    atomic_json(request_path,request)
+    workflow._write('final-preparation/publisher-request.json',request)
     workflow._final_spoken_context={'media_job_id':ctx.job_id,'cache_only':config.generation_policy=='cache_only',
                                     'publisher_required':True}
     response=workflow.call('publisher',
@@ -283,7 +292,7 @@ def prepare_publisher(config,scenes,speech,captions,baseline,translation,ctx):
     proof_path=workflow.directory/'final-preparation'/'publisher-proof.json'
     if proof_path.exists() and json.loads(proof_path.read_text(encoding='utf-8'))!=proof:
         raise ValueError('Factual publisher output changed after checkpoint; final review and media remain blocked')
-    atomic_json(proof_path,proof)
+    workflow._write('final-preparation/publisher-proof.json',proof)
     source={row['id']:row for row in baseline}
     values=[]
     for row in actual:

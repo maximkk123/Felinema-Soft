@@ -1,0 +1,14 @@
+{
+  "checks": "cancelled",
+  "commit": "2a5e6a4b57d2d2f93bb428774c4380f66e73c2e7",
+  "kind": "windows",
+  "native_proofs": [],
+  "publication": "skipped",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39072022122/attempts/1",
+  "schema": 1,
+  "tag": "v0.9.0",
+  "tests": {
+    "failures": [],
+    "reports": []
+  }
+}

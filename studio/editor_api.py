@@ -148,12 +148,11 @@ def create_router(directory:Path,store,enqueue):
                 # Preview renders selected user styles; no recognition/generation happens here.
                 cues=cfg.cues or [Cue(start=0,end=max(2,payload.time+.5),text=payload.text)]
                 ctx=JobContext(directory,'subtitle-preview',store.asset,lambda:False,lambda *args:None)
-                fonts=Path(__file__).resolve().parent.parent/'assets/fonts'
-                if cfg.font_asset:
-                    import shutil
-                    asset=ctx.asset(cfg.font_asset);cfg.font=asset['metadata'].get('family',cfg.font)
-                    fonts=folder/'fonts';fonts.mkdir();source=Path(asset['path']);shutil.copyfile(source,fonts/source.name)
-                write_subtitles(cues,cfg,folder,width,height)
+                from .paths import resource_root
+                from .subtitle_fonts import prepare_imported_font
+                font_bundle=prepare_imported_font(cfg,ctx)
+                fonts=font_bundle.directory if font_bundle else resource_root()/'assets/fonts'
+                write_subtitles(cues,cfg,folder,width,height,font_bundle=font_bundle,export_fonts=False)
                 output=folder/'preview.png'
                 vf=f"ass=filename='{_quote_filter(folder/'captions.ass')}':fontsdir='{_quote_filter(fonts)}'"
                 inputs=['-f','lavfi','-i',f'color=c=0x151716:s={width}x{height}:r=30:d={max(2,payload.time+1)}']

@@ -1337,21 +1337,33 @@
       3190
     ],
     "requirement": "Сохрани импорт шрифтов, ручную правку текста и таймингов, экспорт SRT/ASS, отключение субтитров и прожиг в готовое видео.",
-    "status": "implemented_unverified",
+    "status": "partial",
     "implementation_paths": [
       "studio/subtitle_styles.py",
       "studio/subtitles.py",
-      "frontend/src/SubtitleGallery.tsx"
+      "frontend/src/SubtitleGallery.tsx",
+      "studio/subtitle_fonts.py",
+      "tests/test_imported_subtitle_fonts.py",
+      "frontend/tests/imported-subtitle-fonts.spec.ts"
     ],
     "validation": "Render all twelve styles in RU/EN, verify preview/final parity and readable landscape/portrait/square/4K layouts; prove edits survive and no ASR/TTS rerun.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "kind": "actual_imported_font_render",
+        "date": "2026-10-17",
+        "report": "docs/IMPORTED_SUBTITLE_FONTS_RU.md",
+        "artifacts": "docs/verification/imported-fonts/manifest.json",
+        "scope": "91 Linux regressions, 17 Ubuntu FFmpeg6 actual glyph/pixel/export/cache tests, Chromium actual upload/preview/export; exact original SHA/words/timing, full PCM/image reuse on font change. No Windows/macOS/AE/live-provider or native-language acceptance claim."
       }
     ],
     "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Render all twelve styles in RU/EN, verify preview/final parity and readable landscape/portrait/square/4K layouts; prove edits survive and no ASR/TTS rerun.",
-    "blockers": []
+    "blockers": [],
+    "current_imported_font_scope": "SHA-bound source guard and alias, bundled glyph fallback using measured actual font bytes, cached preview/completed source checks, portable ASS/font ZIP, unchanged words/timing/images/full voice. Independent original bdcdbbc baseline repeated with identical fixture bytes.",
+    "imported_font_remaining": "Native Windows/macOS, arbitrary imported fonts, native-language/artistic quality, face/object safe areas, AE and completed Story external-font asset remapping remain open."
   },
   {
     "id": "B-S02-L3192-1",

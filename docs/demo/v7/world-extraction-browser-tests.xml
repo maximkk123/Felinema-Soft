@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="14.113823">
+<testsuite name="story-world-extraction-v7.spec.ts" timestamp="2026-10-17T22:34:26.874Z" hostname="" tests="1" failures="0" skipped="0" time="13.23" errors="0">
+<testcase name="full source → explicit edited world review → same-job real local video" classname="story-world-extraction-v7.spec.ts" time="13.23">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

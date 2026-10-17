@@ -296,6 +296,7 @@ def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
     visual_review=visual_review_report(config,data_dir)
     errors.extend(visual_review['errors']);warnings.extend(visual_review['warnings'])
     estimate = estimate_story(config, data_dir=data_dir)
+    errors.extend(estimate.get("configuration_errors",[]))
     if estimate['duration_plan']['applies_to_generated_text'] and estimate['duration_plan']['source_narration_seconds']<=0:
         errors.append("Хук и авторский комментарий занимают всю целевую длительность. Увеличьте длину выпуска или сократите вставки до запуска генератора сценария.")
     if estimate.get("translation",{}).get("auto_calls") and config.resolved_text_provider()=="local_rules":
@@ -673,15 +674,17 @@ def _llm_json(text: str) -> dict:
 
 class _LocalTextClient:
     def __init__(self, config, ctx): self.config,self.ctx=config,ctx
-    def generate_text(self,prompt,model,*,stage="script",scene_id=None,json_mode=True):
+    def generate_text(self,prompt,model,*,stage="script",scene_id=None,json_mode=True,max_output_tokens=8192):
         from studio.cloud import semantic_json
         from studio.runtime import atomic_json
-        key=_hash({"prompt":prompt,"model":self.config.local_text_model,"endpoint":self.config.local_text_endpoint,"stage":stage,"json_mode":json_mode})
+        identity={"prompt":prompt,"model":self.config.local_text_model,"endpoint":self.config.local_text_endpoint,"stage":stage,"json_mode":json_mode}
+        if max_output_tokens!=8192:identity["max_output_tokens"]=max_output_tokens
+        key=_hash(identity)
         cached=Path(self.ctx.data_dir)/"cache"/"story"/"local-text"/(key+".json")
         if cached.is_file(): return _read_json(cached)["text"]
         _require_generation(self.config, "текст " + stage, self.ctx)
         request=prompt if json_mode else prompt+' Return JSON {"text": "complete requested narration"}.'
-        result=semantic_json(request,executor="local_model",model=self.config.local_text_model,local_endpoint=self.config.local_text_endpoint,ctx=self.ctx,stage=stage,timeout_seconds=900)
+        result=semantic_json(request,executor="local_model",model=self.config.local_text_model,local_endpoint=self.config.local_text_endpoint,ctx=self.ctx,stage=stage,timeout_seconds=900,max_output_tokens=max_output_tokens)
         text=json.dumps(result,ensure_ascii=False) if json_mode else result.get("text","")
         if not isinstance(text,str) or not text.strip(): raise ValueError("Локальная модель вернула пустой текст.")
         cached.parent.mkdir(parents=True,exist_ok=True);atomic_json(cached,{"text":text,"stage":stage,"model":self.config.local_text_model,"api_cost_usd":0})
@@ -920,12 +923,12 @@ def _ass_text(text: str, width: int = 43):
     return "\\N".join(lines)
 
 
-def write_captions(cues: list[dict], directory: Path, config: StoryConfig, stem="captions"):
+def write_captions(cues: list[dict], directory: Path, config: StoryConfig, stem="captions", *, font_bundle=None):
     from studio.models import Subtitles, Cue
     from studio.subtitles import write_subtitles
     style=config.subtitle_style or Subtitles(enabled=config.subtitles,size=config.subtitle_font_size,color=config.subtitle_color,position=config.subtitle_position)
     folder=directory if stem=="captions" else directory/"subtitle-scenes"/stem
-    write_subtitles([Cue.model_validate({key:value for key,value in cue.items() if key != "block_id"}) for cue in cues],style,folder,*config.output_size())
+    write_subtitles([Cue.model_validate({key:value for key,value in cue.items() if key != "block_id"}) for cue in cues],style,folder,*config.output_size(),font_bundle=font_bundle,export_fonts=stem=="captions")
     if stem!="captions":
         for suffix in ("ass","srt"):
             shutil.copy2(folder/("captions."+suffix),directory/(stem+"."+suffix))
@@ -1010,13 +1013,19 @@ def _cycle(clip: Path, output: Path, ctx):
     os.replace(temporary, output)
 
 
-def _completed_story_identity(config):
+def _completed_story_identity(config, font_bundle=None):
     """Execution permission/billing cannot invalidate an already saved video."""
     value = config.model_dump(exclude={"generation_policy", "paid_generation_approved", "budget_override_approved", "max_video_budget_usd", "llm_reserve_usd", "safety_margin"})
+    extraction=value.pop("world_extraction", {"mode":"off"})
+    if extraction["mode"]!="off":
+        value["world_extraction"]={key:item for key,item in extraction.items() if key not in {"max_cost_usd","max_source_characters"}}
+    # Disabled extraction preserves completion identities predating this field.
     # Legacy completions predate independent track delivery. An unset option
     # preserves their exact identity; an explicit change requires local export.
     if value.get("subtitle_delivery") is None:
         value.pop("subtitle_delivery", None)
+    if config.subtitle_style and config.subtitle_style.font_asset:
+        value['subtitle_font_identity']=font_bundle.identity if font_bundle else 'unresolved-imported-font'
     value["gemini"] = {key:value["gemini"][key] for key in ("model", "max_output_tokens")}
     value["openai_text"] = {key:value["openai_text"][key] for key in ("model", "max_output_tokens")}
     value["openai_image"] = {key:value["openai_image"][key] for key in ("model", "quality", "background", "output_format")}
@@ -1032,7 +1041,7 @@ def _restore_completed_story(config, output_dir, ctx):
         return None
     try:
         completed = _read_json(path)
-        if completed["identity"] != _completed_story_identity(config):
+        if completed["identity"] != _completed_story_identity(config,getattr(ctx,'_subtitle_font_bundle',None)):
             return None
         for filename, digest in completed["files"].items():
             ctx.check_cancel()
@@ -1063,16 +1072,21 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         atomic_json(output_dir/'creative-profile.json', effective.creative_selection.snapshot.model_dump(mode='json'))
         from .factual_spoken import check_preparation_binding
         check_preparation_binding(config,ctx)
+        from studio.story_world_lineage import KEY,validate_job_lineage
+        if (getattr(ctx,"execution_context",{}) or {}).get(KEY):validate_job_lineage(config,ctx)
+        from studio.subtitle_fonts import prepare_imported_font
+        ctx._subtitle_font_bundle=prepare_imported_font(config.subtitle_style,ctx)
         restored = _restore_completed_story(config, output_dir, ctx)
         if restored is not None:
             return restored
         result = _run_story_impl(config, output_dir, ctx)
+        if (getattr(ctx,"execution_context",{}) or {}).get(KEY):validate_job_lineage(config,ctx)
         if 'creative-profile.json' not in result['files']: result['files'].append('creative-profile.json')
         from studio.runtime import atomic_json
         atomic_json(output_dir/'cache-inputs.json',capture.document())
         result['files'].append('cache-inputs.json')
         files = {name:_file_hash(output_dir/name) for name in result["files"] if name not in {"completion.json", "failure.json"}}
-        atomic_json(output_dir/"completion.json", {"identity":_completed_story_identity(config), "files":files, "result":result})
+        atomic_json(output_dir/"completion.json", {"identity":_completed_story_identity(config,getattr(ctx,'_subtitle_font_bundle',None)), "files":files, "result":result})
         return result
     except Exception as exc:
         from studio.runtime import atomic_json, redact, Paused
@@ -1152,18 +1166,8 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     except ValueError:
         pass  # preflight below reports the invalid source, without a model call.
     atomic_json(output_dir/"visual-references.json", {"bindings":[{key:value for key,value in ref.items() if key != "path"} for ref in resolved_references], "conditioning_only":True,"character_identity_verified":False})
-    custom_font_dir=None
-    if config.subtitle_style and config.subtitle_style.font_asset:
-        from studio.paths import resource_root
-        fontasset=ctx.asset(config.subtitle_style.font_asset)
-        if fontasset.get("metadata",{}).get("type")!="font": raise ValueError("Материал шрифта не является проверенным TTF/OTF.")
-        sourcefont=Path(fontasset["path"])
-        custom_font_dir=Path(ctx.data_dir)/"cache"/"story-fonts"/_file_hash(sourcefont)
-        if not custom_font_dir.is_dir():
-            shutil.copytree(resource_root()/"assets"/"fonts",custom_font_dir,dirs_exist_ok=True)
-            shutil.copy2(sourcefont,custom_font_dir/("user-font"+sourcefont.suffix))
-        config=config.model_copy(deep=True)
-        config.subtitle_style.font=fontasset["metadata"].get("family",config.subtitle_style.font)
+    font_bundle=getattr(ctx,'_subtitle_font_bundle',None)
+    custom_font_dir=font_bundle.directory if font_bundle else None
     preflight = preflight_story(config, data_dir=ctx.data_dir)
     atomic_json(output_dir / "estimate.json", preflight["estimate"])
     if not preflight["ok"]:
@@ -1197,6 +1201,16 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         source_config = source_config.model_copy(deep=True)
         source_config.style_profile["approved_reference_narrative"] = reference_narrative
     narration, scenes = _prepare_script(source_config, output_dir, ctx, text_client)
+    from studio.story_world_extraction import run_extraction
+    config = run_extraction(config,narration,scenes,output_dir,ctx,text_client)
+    # Extracted cards cannot introduce reference assets; preserved authored
+    # references still undergo the ordinary source and pricing checks.
+    if config.world_extraction.mode!='off':
+        config=effective_world_config(config)
+        resolved_references=mark_world_conditioning(config,resolve_visual_references(config,ctx))
+        checked=preflight_story(config,data_dir=ctx.data_dir)
+        if not checked['ok']:raise ValueError(' '.join(checked['errors']))
+        atomic_json(output_dir/'world-compiled-config.json',config.model_dump(mode='json'))
     apply_scene_directives(scenes, resolved_profiles)
     world_report = apply_world_scenes(config, scenes)
     atomic_json(output_dir/'world-state.json', world_report)
@@ -1401,7 +1415,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             *config.output_size(),context=getattr(ctx,"execution_context",None))
         config.subtitle_style=selected
         atomic_json(output_dir/"subtitle-selection.json",decision)
-    write_captions(cues, output_dir, config)
+    write_captions(cues, output_dir, config,font_bundle=font_bundle)
     atomic_json(output_dir / "subtitle_cues.json", {"text_source": "narration_script" if display_matches_narration else "source_bound_display_translation", "timing_source": "manual" if config.subtitle_cues is not None else "measured_phrase_audio",
                 "word_alignment": all(bool(cue.get("words")) for cue in cues), "cues": cues})
     planned_prefix=round(config.hook.duration*config.fps)/config.fps if hook_manifest and config.hook.duration_mode=="extend" else 0
@@ -1436,6 +1450,13 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     if spoken_review:
         from .factual_spoken import verify_display, packaging_segments
         verify_display(spoken_review,'packaging',packaging_segments(packaging_metadata))
+    if ctx.execution_context.get('sealed_factual'):
+        from studio.story_factual_archives import load_sealed_workflow
+        sealed,_=load_sealed_workflow(config,ctx)
+        packaging_metadata=sealed.metadata(plan_scenes,packaging_metadata)
+        atomic_json(output_dir/'factual-archive-origin.json',{'authentication':'external_history_not_authenticated',
+            'sealed_factual':ctx.execution_context['sealed_factual'],'truth_guarantee':False,
+            'current_permission':{'paid_generation':False,'publication':False}})
     atomic_json(output_dir/"packaging-translation.json",packaging_translation)
     atomic_json(output_dir / "metadata.json", packaging_metadata)
     _write_story_blocks(output_dir,config,{"status":"in_progress", "scenes":plan_scenes})
@@ -1662,7 +1683,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         previous_frame += frames
         scene_cues = [{**cue, "start": max(0, cue["start"]-segment_start), "end": min(segment_end-segment_start, cue["end"]-segment_start), "words":[{**w,"start":max(0,w["start"]-segment_start),"end":min(segment_end-segment_start,w["end"]-segment_start)} for w in cue.get("words",[]) if w["end"]>segment_start and w["start"]<segment_end]}
                       for cue in cues if cue["end"] > segment_start and cue["start"] < segment_end]
-        write_captions(scene_cues, output_dir, config, stem=scene_id)
+        write_captions(scene_cues, output_dir, config, stem=scene_id,font_bundle=font_bundle)
         if scene_provider == "camera":
             source_args = ["-loop", "1", "-framerate", str(config.fps), "-i", str(image_path)]
             timed["motion_validation_status"] = "explicit_camera"
@@ -1796,7 +1817,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             atomic_json(output_dir/"spoken-cues.json",spoken_track)
             cues=[{**cue,"start":cue["start"]+shift,"end":cue["end"]+shift,"words":[{**word,"start":word["start"]+shift,"end":word["end"]+shift} for word in cue.get("words",[])]} for cue in cues]
             if selected_text: cues.insert(0,{"start":0,"end":shift,"text":selected_text})
-            write_captions(cues,output_dir,config)
+            write_captions(cues,output_dir,config,font_bundle=font_bundle)
             atomic_json(output_dir/"subtitle_cues.json",{"text_source":"narration_script_plus_explicit_hook","timing_source":"measured_phrase_audio","cues":cues})
             hook_manifest["time_map"]={"prefix_seconds":shift,"prefix_samples":prefix_samples,"sample_rate":48000,"content_to_final":"t + prefix_seconds","reversible":True,"audio_source":"narration-with-hook.wav"}
         elif hook_voice:
@@ -1903,6 +1924,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         files = [name for name in files if Path(name).suffix not in {'.srt', '.vtt', '.ass'} or name in selected]
     else:
         files = [name for name in files if not name.startswith(('captions-spoken.', 'captions-display.')) and name != 'subtitle-delivery.json']
+    if (output_dir/"subtitle-fonts.zip").is_file():files.append("subtitle-fonts.zip")
     return {"files": sorted(files), "output": "output.mp4", "outputs": [{"filename": "output.mp4", **actual}],
             "plan": plan, "warnings": preflight["warnings"], "estimate": actual_estimate, "cache_hits": plan["cache_hits"],
             "duration": final_duration, "demo": config.animation_provider == "demo", "paid_api_calls": 0 if not paid_client_active else None}

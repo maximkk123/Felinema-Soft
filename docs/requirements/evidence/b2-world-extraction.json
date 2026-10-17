@@ -1,0 +1,60 @@
+{
+  "scope": "full-script world extraction checkpoint",
+  "requirements": [
+    "A-L0360",
+    "A-L0364",
+    "A-L0372",
+    "A-L0376",
+    "A-L01280",
+    "A-L01286"
+  ],
+  "status": "partial",
+  "implementation": [
+    "studio/story_world_extraction.py",
+    "autotube/models.py",
+    "autotube/story.py",
+    "autotube/story_budget.py",
+    "studio/api.py",
+    "frontend/src/StoryWorldExtractionControls.tsx",
+    "frontend/src/Story.tsx"
+  ],
+  "verified": [
+    "authored and idea/adapt prepared full source, original job/config preserved",
+    "strict complete ordered coverage including twentieth/last block",
+    "initial property and transition exact source SHA/Unicode spans",
+    "same-job explicit review and CAS before voice/media",
+    "same ledger hard cap and cumulative extraction cap; no paid permission escalation",
+    "lost response one POST; crash restores cached response; invalid candidate manual repair",
+    "immutable candidate/decision/raw-response provenance; corrupt data refusal",
+    "actual eSpeak/FFmpeg and decode, synthetic model responses",
+    "actual Chromium UI edit/review/resume with persisted source and exact same job",
+    "server-issued pinned receipt; parent config/context/revision/approval integrity rechecked; cache-only parent-child-grandchild real renders with no key/generator/ledger operations"
+  ],
+  "evidence": [
+    "docs/demo/v7/world-extraction-tests.xml",
+    "docs/demo/v7/world-extraction-regression-tests.xml",
+    "docs/demo/v7/world-extraction-wire-tests.xml",
+    "docs/demo/v7/world-extraction-generated-tests.xml",
+    "docs/demo/v7/world-extraction-browser-tests.xml",
+    "docs/demo/v7/world-extraction/result.json",
+    "docs/demo/v7/world-extraction-browser/result.json",
+    "docs/demo/v7/world-extraction-render-tests.xml",
+    "docs/demo/v7/world-extraction-lineage-tests.xml",
+    "docs/demo/v7/world-extraction-lineage-context-tests.xml",
+    "docs/demo/v7/world-extraction-browser/lineage-result.json"
+  ],
+  "not_verified": [
+    "live trained-model semantics",
+    "artistic/visual identity",
+    "4K quality of depicted entity identity"
+  ],
+  "remaining_implementation": [
+    "multi-chunk extraction/reconcile beyond bounded single request",
+    "saved bounded auto-approval policy",
+    "portable extraction approval/history archive resolver",
+    "cross-episode serialized world bible"
+  ],
+  "paid_live_calls": 0,
+  "publication_performed": false,
+  "notes": "Exact quotes prove provenance rather than entailment; procedural video images intentionally do not demonstrate extracted-character appearance."
+}

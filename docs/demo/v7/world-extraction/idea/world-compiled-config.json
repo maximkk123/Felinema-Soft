@@ -1,0 +1,417 @@
+{
+  "mode": "story",
+  "title": "Новая история",
+  "input_mode": "script",
+  "script_source": "generated",
+  "generation_policy": "allow",
+  "pipeline": {
+    "profile_id": "P6",
+    "mode": "manual",
+    "allowed_profiles": [
+      "P6"
+    ],
+    "constraints": {
+      "allowed_motion": [],
+      "locked_stages": [
+        "text",
+        "image",
+        "animation",
+        "tts"
+      ],
+      "min_image_pixels": null,
+      "min_animation_pixels": null,
+      "min_export_pixels": null,
+      "preserve_i2v_count": true,
+      "require_live_access_evidence": false
+    },
+    "template_id": null,
+    "template_version": null,
+    "snapshot": null
+  },
+  "creative_selection": {
+    "version": 1,
+    "policies": {},
+    "snapshot": null
+  },
+  "script_text": "Мара пришла в синем пальто. Мара держала ключ.\n\nМара надела красный плащ и оставила ключ на столе.\n\nМара вернулась в красном плаще. Ключ остался на столе. Наконец Мара спокойно уснула. История завершилась.",
+  "idea": "Мара, плащ и ключ",
+  "adapt_script": false,
+  "target_duration_seconds": 9.0,
+  "duration_mode": "range",
+  "duration_min_seconds": 1.0,
+  "duration_max_seconds": 30.0,
+  "duration_tolerance_seconds": 0.0,
+  "min_speech_tempo": 0.8,
+  "max_speech_tempo": 1.2,
+  "story_blocks": [
+    {
+      "block_id": "scene-001",
+      "text": "Мара пришла в синем пальто. Мара держала ключ.\n\n",
+      "heading": "",
+      "visual_prompt": "",
+      "motion_prompt": "",
+      "target_duration_seconds": null,
+      "image_revision": 0,
+      "motion_revision": 0,
+      "voice_revision": 0,
+      "visual_review": null,
+      "voice_revision_scope": null,
+      "image_asset_id": null,
+      "clip_asset_id": null,
+      "image_seed": null,
+      "motion_seed": null
+    },
+    {
+      "block_id": "scene-002",
+      "text": "Мара надела красный плащ и оставила ключ на столе.\n\n",
+      "heading": "",
+      "visual_prompt": "",
+      "motion_prompt": "",
+      "target_duration_seconds": null,
+      "image_revision": 0,
+      "motion_revision": 0,
+      "voice_revision": 0,
+      "visual_review": null,
+      "voice_revision_scope": null,
+      "image_asset_id": null,
+      "clip_asset_id": null,
+      "image_seed": null,
+      "motion_seed": null
+    },
+    {
+      "block_id": "scene-003",
+      "text": "Мара вернулась в красном плаще. Ключ остался на столе. Наконец Мара спокойно уснула. История завершилась.",
+      "heading": "",
+      "visual_prompt": "",
+      "motion_prompt": "",
+      "target_duration_seconds": null,
+      "image_revision": 0,
+      "motion_revision": 0,
+      "voice_revision": 0,
+      "visual_review": null,
+      "voice_revision_scope": null,
+      "image_asset_id": null,
+      "clip_asset_id": null,
+      "image_seed": null,
+      "motion_seed": null
+    }
+  ],
+  "generation_count": 3,
+  "animation_mode": "loop",
+  "animation_provider": "camera",
+  "camera": {
+    "enabled": false,
+    "apply_to_animation": false,
+    "preset": "auto",
+    "zoom_start": 1.0,
+    "zoom_end": 1.12,
+    "center_start": [
+      0.5,
+      0.5
+    ],
+    "center_end": [
+      0.5,
+      0.5
+    ],
+    "easing": "smooth",
+    "hold_start": 0.0,
+    "hold_end": 0.0,
+    "intensity": 1.0,
+    "protected_regions": []
+  },
+  "scene_camera": {},
+  "animated_scene_count": 0,
+  "animation_block_ids": null,
+  "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+  "animation_resolution": "480p",
+  "clip_seconds": 5.0,
+  "image_provider": "demo",
+  "local_image": {
+    "python": "",
+    "model_dir": "",
+    "model_fingerprint": "",
+    "runtime_fingerprint": "",
+    "device": "cpu",
+    "steps": 20,
+    "guidance_scale": 7.5,
+    "negative_prompt": "",
+    "cpu_threads": 4,
+    "timeout_seconds": 3600
+  },
+  "openai_image": {
+    "model": "gpt-image-2.5-sunburst-2026-09-08",
+    "quality": "high",
+    "background": "opaque",
+    "output_format": "png",
+    "key_env": "OPENAI_API_KEY",
+    "timeout_seconds": 300,
+    "request_cost_usd": null,
+    "full_cost_allowance_confirmed": false,
+    "allowance_scope": null,
+    "price_verified_at": "",
+    "price_source": "https://developers.openai.com/api/docs/pricing"
+  },
+  "image_model": "fal-ai/flux/schnell",
+  "image_size_mode": "custom",
+  "image_width": 320,
+  "image_height": 320,
+  "image_asset_ids": [],
+  "output_resolution": "480p",
+  "orientation": "square",
+  "fps": 24,
+  "fit": "pad",
+  "language": "ru",
+  "language_profile": {
+    "script_language": null,
+    "voice_locale": null,
+    "subtitle_language": null,
+    "packaging_language": null
+  },
+  "translations": {
+    "narration": {
+      "mode": "provided",
+      "segments": []
+    },
+    "subtitles": {
+      "mode": "provided",
+      "segments": []
+    },
+    "packaging": {
+      "mode": "provided",
+      "segments": []
+    },
+    "glossary": []
+  },
+  "voice": "ru",
+  "pronunciation": null,
+  "speech_speed": 160,
+  "speech_chars_per_second": 13.0,
+  "tts_provider": "local",
+  "tts_model": "fal-ai/inworld-tts",
+  "text_provider": "openai",
+  "gemini": {
+    "profile_id": "default",
+    "key_env": "GEMINI_API_KEY",
+    "project_id": "",
+    "model": "",
+    "spend_policy": "free_only",
+    "billing_tier": "unknown",
+    "tier_confirmed_at": "",
+    "tier_source": "https://aistudio.google.com/",
+    "model_free_tier_confirmed": false,
+    "price_confirmed_at": "",
+    "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "paid_fallback_approved": false,
+    "data_use_accepted": false,
+    "max_output_tokens": 8192,
+    "requests_per_minute": 5,
+    "max_parallel": 1,
+    "timeout_seconds": 120
+  },
+  "openai_text": {
+    "model": "fixture-world-model",
+    "key_env": "OPENAI_API_KEY",
+    "reservation_usd_per_call": 0.1,
+    "max_output_tokens": 8192
+  },
+  "local_text_endpoint": "http://127.0.0.1:11434/v1",
+  "local_text_model": "",
+  "text_model": "openai/gpt-4.1-mini",
+  "visual_style": "cinematic animation",
+  "characters": "",
+  "character_mode": "auto",
+  "recurring_characters": [],
+  "style_profile": {},
+  "world_state": {
+    "schema_version": 1,
+    "id": "story-world",
+    "version": 1,
+    "entities": [
+      {
+        "entity_id": "mara",
+        "name": "Мара",
+        "version": 1,
+        "references": [],
+        "initial": {
+          "clothing": "синее пальто"
+        },
+        "kind": "character",
+        "traits": {
+          "appearance": "",
+          "proportions": "",
+          "distinctive_features": []
+        }
+      },
+      {
+        "entity_id": "key",
+        "name": "ключ",
+        "version": 1,
+        "references": [],
+        "initial": {
+          "holder_id": "mara"
+        },
+        "kind": "object",
+        "traits": {
+          "appearance": "",
+          "material": "",
+          "distinctive_features": []
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "block_id": "scene-001",
+        "visible_entity_ids": [
+          "mara",
+          "key"
+        ],
+        "transitions": []
+      },
+      {
+        "block_id": "scene-002",
+        "visible_entity_ids": [
+          "mara",
+          "key"
+        ],
+        "transitions": [
+          {
+            "id": "cloak",
+            "entity_id": "mara",
+            "moment": "before_scene",
+            "patch": {
+              "clothing": "красный плащ"
+            },
+            "reason": "Переоделась",
+            "evidence": {
+              "source_sha256": "4f852b81b7a5e5eb68f5028cc1f59cd14328c0f0acebffd28d33144004882c2d",
+              "start": 0,
+              "end": 52,
+              "quote": "Мара надела красный плащ и оставила ключ на столе.\n\n"
+            }
+          },
+          {
+            "id": "table",
+            "entity_id": "key",
+            "moment": "before_scene",
+            "patch": {
+              "condition": "на столе",
+              "holder_id": null
+            },
+            "reason": "Оставила ключ",
+            "evidence": {
+              "source_sha256": "4f852b81b7a5e5eb68f5028cc1f59cd14328c0f0acebffd28d33144004882c2d",
+              "start": 0,
+              "end": 52,
+              "quote": "Мара надела красный плащ и оставила ключ на столе.\n\n"
+            }
+          }
+        ]
+      },
+      {
+        "block_id": "scene-003",
+        "visible_entity_ids": [
+          "mara",
+          "key"
+        ],
+        "transitions": []
+      }
+    ]
+  },
+  "world_extraction": {
+    "mode": "review",
+    "max_source_characters": 30000,
+    "max_output_tokens": 8192,
+    "max_cost_usd": 0.5
+  },
+  "reference_profiles": [],
+  "visual_references": [],
+  "character_lock": false,
+  "channel_id": "",
+  "episode_id": "",
+  "subtitle_style": null,
+  "hook": {
+    "mode": "off",
+    "type": "quote",
+    "duration": 3.0,
+    "variants": 3,
+    "executor": "rules",
+    "format": "text_overlay",
+    "duration_mode": "within",
+    "text": "",
+    "selected_id": null,
+    "candidates": [],
+    "allow_spoilers": false,
+    "intensity": 1.0,
+    "voice_provider": "none",
+    "voice_model": "fal-ai/inworld-tts",
+    "voice_id": "",
+    "source_volume": 1.0,
+    "music_volume": 0.18,
+    "provider": "openai",
+    "model": "",
+    "local_endpoint": "http://127.0.0.1:11434/v1",
+    "approved": false,
+    "budget_usd": 2.0,
+    "request_estimate": 0.0,
+    "generation": 0
+  },
+  "audio": {
+    "music_asset_id": null,
+    "music_volume": 0.18,
+    "ducking": true,
+    "commentary": []
+  },
+  "branding": {
+    "enabled": false,
+    "channel_name": "",
+    "template": "watermark",
+    "background_color": "#14241F",
+    "accent_color": "#E9AE94",
+    "text_color": "#F2F4EE",
+    "font": "DejaVu Sans",
+    "opacity": 0.7,
+    "position": "top_right",
+    "scale": 0.23,
+    "margin": 0.045,
+    "frame_width": 4,
+    "start": 0.0,
+    "end": null,
+    "show_play_symbol": false,
+    "tagline": ""
+  },
+  "thumbnail_style": {
+    "template_id": "cinematic",
+    "template_version": 1,
+    "title": "",
+    "subtitle": "",
+    "channel_name": "",
+    "font": "DejaVu Sans",
+    "title_size": 72,
+    "text_color": "#FFFFFF",
+    "accent_color": "#EAB092",
+    "background_color": "#14241F",
+    "text_position": "auto",
+    "image_focus": 0.5,
+    "source": "scene",
+    "source_asset_id": null,
+    "generation_prompt": "",
+    "opacity": 0.85
+  },
+  "seed": 42,
+  "max_video_budget_usd": 2.0,
+  "budget_override_approved": false,
+  "llm_reserve_usd": 0.2,
+  "safety_margin": 0.15,
+  "paid_generation_approved": true,
+  "subtitles": true,
+  "subtitle_font_size": 48,
+  "subtitle_color": "#FFFFFF",
+  "subtitle_position": "bottom",
+  "subtitle_cues": null,
+  "thumbnail": false,
+  "local_python": "",
+  "local_model_dir": "",
+  "local_device": "auto"
+}

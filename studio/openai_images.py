@@ -208,7 +208,9 @@ def generate_openai_image(settings,prompt,output,ctx,*,width,height,references=N
                 except (ValueError,AttributeError):usage=None
                 atomic_json(accounting_path,{'usage':usage,'request_cost_usd':settings.request_cost_usd,'price_source':settings.price_source,'price_verified_at':settings.price_verified_at,'model':settings.model,'quality':settings.quality,'size':payload['size'],'reference_count':len(files),'allowance_scope':settings.allowance_scope.model_dump() if settings.allowance_scope else None})
             return response
-        value=_guarded_direct(client,provider='openai',model=settings.model,stage=stage,identity=identity,cost=settings.request_cost_usd,submit=submit)
+        from .account_admission import explicit_reservation_basis
+        value=_guarded_direct(client,provider='openai',model=settings.model,stage=stage,identity=identity,cost=settings.request_cost_usd,submit=submit,
+            pricing_basis=explicit_reservation_basis(settings.model,settings.request_cost_usd,'Reviewed image request allowance; '+str(settings.price_source)))
         ctx.check_cancel()
         raw=decode_image_response(value,width=width,height=height,output_format=settings.output_format)
         output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)

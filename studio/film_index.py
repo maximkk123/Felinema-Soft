@@ -251,6 +251,54 @@ def _context_groups(arcs,scenes,limit):
         if produced>=limit:return
 
 
+def _validate_cached_semantics(value,index,request,executor,model):
+    """Cached model output keeps the same source guards as a fresh response.
+
+    This validates source consistency, not model authorship or semantic truth.
+    Failure must not silently trigger another potentially paid analysis.
+    """
+    try:
+        if (value['model']!=model or value['executor']!=executor or value['selection_request']!=request
+                or value['human_semantic_review'] is not False
+                or value['model_closure_is_human_verification'] is not False):
+            raise ValueError('Настройки или статус проверки не совпадают.')
+        known={scene['id']:scene for scene in index['scenes']}
+        passes=value['passes']
+        if not isinstance(passes,list):raise ValueError('Нет списка исходных проходов.')
+        evaluated=[]
+        for item in passes:
+            ids=item['scene_ids']
+            if (item['phase'] not in {'initial','context'} or not isinstance(ids,list) or not ids
+                    or any(not isinstance(ident,str) or ident not in known for ident in ids)
+                    or len(set(ids))!=len(ids)):
+                raise ValueError('Проход ссылается на неподтверждённые сцены.')
+            intervals=[{'start':known[ident]['start'],'end':known[ident]['end']} for ident in ids]
+            if item['intervals']!=intervals:raise ValueError('Изменены исходные интервалы прохода.')
+            evaluated.extend(ids)
+        evaluated=list(dict.fromkeys(evaluated))
+        if (value['evaluated_scene_ids']!=evaluated or value['unobserved_scene_ids']!=
+                [scene['id'] for scene in index['scenes'] if scene['id'] not in set(evaluated)]):
+            raise ValueError('Покрытие не совпадает с исходными проходами.')
+        arcs=value['arcs']
+        if not isinstance(arcs,list):raise ValueError('Некорректный список сюжетных линий.')
+        arc_ids=set()
+        for arc in arcs:
+            validated=validate_semantic_arcs([arc],index['scenes'],executor=executor,model=model)[0]
+            # The stable ID was assigned by the original chunk. All source-bound
+            # fields and the method must remain exactly the validated values.
+            if any(arc.get(key)!=expected for key,expected in validated.items() if key!='id'):
+                raise ValueError('Поля сюжетной линии не совпадают с исходными наблюдениями.')
+            ident=arc['id']
+            if not isinstance(ident,str) or not re.fullmatch(r'arc-(?:\d+|context-\d+)-\d+',ident) or ident in arc_ids:
+                raise ValueError('Некорректный ID сюжетной линии.')
+            arc_ids.add(ident)
+            if not any(set(arc['scene_ids'])<=set(item['scene_ids']) for item in passes):
+                raise ValueError('Сюжетная линия не принадлежит ни одному исходному проходу.')
+    except (ValueError,KeyError,TypeError,AttributeError) as exc:
+        raise ValueError('Кэш смыслового анализа фильма повреждён или не соответствует исходным наблюдениям; '
+                         'автоматический повтор анализа не выполнен. '+str(exc)) from exc
+
+
 def semantic_annotations(index,config,ctx):
     """Hierarchical, bounded model annotations with immutable source references."""
     from .cloud import semantic_json
@@ -263,7 +311,9 @@ def semantic_annotations(index,config,ctx):
     identity={'index':index['id'],'planner':a.planner,'model':a.model,'endpoint':a.local_endpoint if executor=='local_model' else a.provider,'schema':9,'vision':index.get('visual_annotations'),'selection_request':request}
     folder=index_path(ctx,index['id']);target=folder/('semantic-'+_digest(identity)+'.json')
     if target.exists():
-        result=deepcopy(index);result['semantic_annotations']=json.loads(target.read_text(encoding='utf-8'));result['semantic_cache_hit']=True
+        cached=json.loads(target.read_text(encoding='utf-8'))
+        _validate_cached_semantics(cached,index,request,executor,a.model)
+        result=deepcopy(index);result['semantic_annotations']=cached;result['semantic_cache_hit']=True
         result.setdefault('coverage',{})['semantic_scene_ids']=result['semantic_annotations'].get('evaluated_scene_ids',[])
         return result
     groups=[];passes=[]

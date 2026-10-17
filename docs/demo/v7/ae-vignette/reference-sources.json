@@ -1,0 +1,45 @@
+{
+  "retrieved_date": "2026-10-17",
+  "source_type": "community AE scripting reference, not Adobe execution",
+  "references": [
+    {
+      "url": "https://raw.githubusercontent.com/docsforadobe/after-effects-scripting-guide/master/docs/property/propertygroup.md",
+      "sha256": "ee6bae774d500506020a44670382552b7519fc06d5da13c75637573c1f697d7c",
+      "identifiers_verified_in_document": [
+        "ADBE Mask Parade",
+        "ADBE Mask Atom",
+        "ADBE Mask Shape",
+        "ADBE Mask Feather",
+        "ADBE Mask Opacity",
+        "ADBE Mask Offset"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docsforadobe/after-effects-scripting-guide/master/docs/property/maskpropertygroup.md",
+      "sha256": "0fe426c439d222fd5affa94250760327b722924166fbe1c5653396f28a8d3a6a",
+      "identifiers_verified_in_document": [
+        "MaskMode.ADD",
+        "inverted",
+        "rotoBezier"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docsforadobe/after-effects-scripting-guide/master/docs/other/shape.md",
+      "sha256": "bea0bd961cb3585074ac693b4099d53aba16ef51064f8b9ab78c7f4ab0eb27f9",
+      "identifiers_verified_in_document": [
+        "Shape",
+        "vertices",
+        "inTangents",
+        "outTangents",
+        "closed"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docsforadobe/after-effects-scripting-guide/master/docs/matchnames/layer/avlayer.md",
+      "sha256": "d9c31b68b9fd8ee4ae9f28173a6609fbd48859af0b0ebdad8e50a8e7b41361d6",
+      "identifiers_verified_in_document": [
+        "ADBE Opacity"
+      ]
+    }
+  ]
+}

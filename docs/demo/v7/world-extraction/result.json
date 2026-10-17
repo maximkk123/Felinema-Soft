@@ -1,0 +1,13 @@
+{
+  "job_id": "0536bba546914d07ae40ebb4eeefacc6",
+  "status": "completed",
+  "same_job": true,
+  "model_transport": "synthetic HTTP contract",
+  "real_voice": "eSpeak",
+  "real_render": "FFmpeg",
+  "decode_ok": true,
+  "world_request_count": 1,
+  "all_blocks_spoken": true,
+  "live_extraction_accuracy_verified": false,
+  "visual_identity_verified": false
+}

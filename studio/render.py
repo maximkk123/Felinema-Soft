@@ -380,10 +380,9 @@ def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None,hook
         else: continue
         v=label;has_visual=True
     if config.subtitles.enabled and timeline.cues:
-        fonts_dir=Path(__file__).resolve().parent.parent/'assets/fonts'
-        if config.subtitles.font_asset:
-            fonts_dir=output.parent/'fonts';fonts_dir.mkdir(exist_ok=True)
-            font=Path(ctx.asset(config.subtitles.font_asset)['path']);shutil.copyfile(font,fonts_dir/font.name)
+        from .paths import resource_root
+        font_bundle=getattr(ctx,'_subtitle_font_bundle',None)
+        fonts_dir=font_bundle.directory if font_bundle else resource_root()/'assets/fonts'
         filters.append(f"[{v}]ass=filename='{_quote_filter(output.parent/'captions.ass')}':fontsdir='{_quote_filter(fonts_dir)}'[captions]");v='captions';has_visual=True
     if voice:
         cmd+=['-i',str(voice['path'])];filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={config.source_volume}[voice]');a='voice';index+=1
@@ -511,8 +510,7 @@ def _render(config,output_dir,ctx,kind,plan=None):
             factor=elapsed(sample,1,1)
             clip.speed_curve=[SpeedPoint(at=p.at,speed=p.speed*factor) for p in points]
             Clip.model_validate(clip.model_dump())
-    if config.subtitles.font_asset:
-        config.subtitles.font=ctx.asset(config.subtitles.font_asset)['metadata'].get('family',config.subtitles.font)
+
     timeline=build_timeline(config,ctx.asset)
     if kind=='automatic' and plan and plan.get('candidate'):
         from .film_index import _settings
@@ -550,7 +548,7 @@ def _render(config,output_dir,ctx,kind,plan=None):
         atomic_json(output_dir/'drop_plan.json',{'bpm':config.edits.drop.bpm,'phase':config.edits.drop.phase,'markers':timeline.drop_plan,'note':'Source order and total duration preserved; accents do not invent new scenes'})
         files.append('drop_plan.json')
     if config.subtitles.enabled or config.subtitles.export:
-        caption_started=time.monotonic();captions=write_subtitles(timeline.cues,config.subtitles,output_dir,width,height,selection_context={**ctx.execution_context,'mode':config.mode});files+=captions;stage_times['subtitles']=time.monotonic()-caption_started
+        caption_started=time.monotonic();captions=write_subtitles(timeline.cues,config.subtitles,output_dir,width,height,selection_context={**ctx.execution_context,'mode':config.mode},font_bundle=getattr(ctx,'_subtitle_font_bundle',None));files+=captions;stage_times['subtitles']=time.monotonic()-caption_started
     cache_dir=Path(ctx.data_dir)/'cache'/'editor';cache_dir.mkdir(parents=True,exist_ok=True)
     paths=[];cache_hits=0;stages=[]
     for i,span in enumerate(timeline.spans):
@@ -635,11 +633,13 @@ def execute(config:ProjectConfig,kind:str,output_dir:Path,ctx,plan:dict|None=Non
     config=ProjectConfig.model_validate(config.model_dump() if isinstance(config,ProjectConfig) else config)
     status=preflight(config,kind,ctx)
     if not status['ok']: raise ValueError('\n'.join(status['errors']))
+    from .subtitle_fonts import prepare_imported_font
+    ctx._subtitle_font_bundle=prepare_imported_font(config.subtitles,ctx)
     if kind=='transcribe':
         s=config.subtitles;asset_id=s.cue_asset_id or (config.banners.webcam_id if config.banners.audio_source=='webcam' else config.clips[0].asset_id)
         cues=transcribe_asset(s,ctx,asset_id)
         width,height=dimensions(config.resolution,config.format)
-        files=write_subtitles(cues,s,output_dir,width,height)
+        files=write_subtitles(cues,s,output_dir,width,height,font_bundle=ctx._subtitle_font_bundle)
         transcript={'cue_timing':'source','cue_asset_id':asset_id,'cues':[c.model_dump() for c in cues]}
         atomic_json(output_dir/'transcript.json',transcript)
         atomic_json(output_dir/'captions.json',transcript)

@@ -221,10 +221,12 @@ def _mark_keywords(body, config):
                    for token in re.findall(r'\w+(?:[-’\']\w+)*|[^\w]+',body,flags=re.UNICODE))
 
 
-def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width: int, height: int, *, selection_context=None):
+def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width: int, height: int, *, selection_context=None, font_bundle=None, export_fonts=True):
     from .subtitle_policy import select_subtitle_style
     config,selection=select_subtitle_style(config,cues,width,height,selection_context)
     config=_resolved(config)
+    if config.font_asset and (font_bundle is None or font_bundle.asset_id != config.font_asset):
+        raise ValueError('Импортированный шрифт должен быть разрешён по исходным байтам выбранного материала до рендера.')
     output_dir.mkdir(parents=True,exist_ok=True)
     scale=min(width,height)/1080
     size=max(8,config.size*scale)
@@ -247,7 +249,7 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
     bold=(-1 if config.bold and config.font_weight>=600 else 0)
     style=f'Default,{font},{size},{_ass_color(primary)},{_ass_color(secondary)},{outline_color},{back},{bold},{-1 if config.italic else 0},0,0,100,100,{config.spacing*scale},0,{3 if config.background else 1},{outline},{config.shadow*scale},{alignment},{round(horizontal)},{round(horizontal)},{round(vertical)},1'
     header=f'[Script Info]\nScriptType: v4.00+\nPlayResX: {width}\nPlayResY: {height}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: {style}\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n'
-    warnings=[]; events=[]; renderer_cues=[]
+    warnings=[]; events=[]; renderer_cues=[]; font_families_used=set()
 
     def add_event(start,end,prefix,body,animation,target_y=None,line_step=None):
         duration=end-start
@@ -284,8 +286,16 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
         if config.show_speaker and cue.speaker:
             original=cue.speaker+': '+original
         family=fallback_font(original,font)
-        measuring=measure_font(family,size)
-        font_scale=fallback_ass_scale(family,font)
+        layout=None
+        if config.font_asset:
+            from .subtitle_fonts import ImportedLayout
+            layout=ImportedLayout(font_bundle,size)
+            family=font_bundle.alias
+            measuring=layout
+            font_scale=1.0
+        else:
+            measuring=measure_font(family,size)
+            font_scale=fallback_ass_scale(family,font)
         animation=config.animation
         if animation in {'letters','burst'} and text_script(original) in {'rtl','hebrew','devanagari'}:
             animation='fade'
@@ -364,7 +374,7 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
                 prefix+='{\\fs'+f'{fitted*font_scale:.2f}'+'}'
             # Fallback cell normalization must not also enlarge the gaps
             # between lines. Preserve the user's baseline spacing in pixels.
-            line_step=fitted*config.line_spacing if font_scale!=1 else None
+            line_step=fitted*config.line_spacing if font_scale!=1 or layout is not None else None
             if config.glow: prefix+='{\\blur'+f'{config.glow*scale:.2f}'+'}'
             if cue.accent or preset=='bold_shorts': prefix+='{\\1c'+_ass_color(config.accent_color)+'}'
             if animation in {'letters','burst'} and not tagged:
@@ -373,18 +383,30 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
                 for index in range(1,len(glyphs)+1):
                     when=start+reveal*(index-1)/max(1,len(glyphs));until=start+reveal*index/max(1,len(glyphs)) if index<len(glyphs) else end
                     partial=escape_ass(''.join(glyphs[:index]))
+                    if layout: partial=layout.ass(partial,fitted)
                     tag=r'{\fscx115\fscy115\t(0,80,\fscx100\fscy100)}' if animation=='burst' else ''
                     add_event(when,until,prefix+tag,partial,'none',line_step=line_step)
             else:
                 rendered=body if tagged else _mark_keywords(body,config)
+                if layout: rendered=layout.ass(rendered,fitted)
                 add_event(start,end,prefix,rendered,animation,line_step=line_step)
+            if layout: font_families_used.update(layout.used)
             renderer_cues.append({'start':start,'end':end,'text':visible,'font':family,
-                                  'font_size':round(fitted*font_scale,2),'automatic_font_scale':round(font_scale,4)})
+                                  'font_size':round(fitted*font_scale,2),'automatic_font_scale':round(font_scale,4),
+                                  **({'font_families':layout.evidence(),'imported_font':font_bundle.evidence()} if layout else {})})
     metadata={'cue_timing':'final','cues':[c.model_dump() for c in cues], 'style':config.model_dump(), 'style_selection':selection,
               'renderer':'libass','renderer_cues':renderer_cues,'warnings':sorted(set(warnings)),
               'word_timing_source':'provided' if any(c.words for c in cues) else 'unavailable_phrase_fallback'}
+    font_files=[]
+    if font_bundle and config.font_asset:
+        if export_fonts:
+            font_files.append(font_bundle.export(output_dir,font_families_used))
+            metadata['font_bundle_file']=font_files[0]
+        metadata['imported_font']=font_bundle.evidence()
+        if any(row.get('font_families') and row['font_families'] != [font_bundle.family] for row in renderer_cues):
+            metadata['warnings'].append('Отсутствующие в выбранном шрифте символы отображаются поставляемыми резервными шрифтами; текст и время сохранены.')
     (output_dir/'captions.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
     (output_dir/'captions.srt').write_text('\n\n'.join(f'{i+1}\n{_srt_time(c.start)} --> {_srt_time(c.end)}\n{c.text}' for i,c in enumerate(cues))+'\n',encoding='utf-8')
     (output_dir/'captions.vtt').write_text('WEBVTT\n\n'+'\n\n'.join(f'{_srt_time(c.start).replace(",",".")} --> {_srt_time(c.end).replace(",",".")}\n{c.text}' for c in cues)+'\n',encoding='utf-8')
     (output_dir/'captions.ass').write_text(header+'\n'.join(events)+'\n',encoding='utf-8')
-    return ['captions.json','captions.srt','captions.vtt','captions.ass']
+    return ['captions.json','captions.srt','captions.vtt','captions.ass']+font_files

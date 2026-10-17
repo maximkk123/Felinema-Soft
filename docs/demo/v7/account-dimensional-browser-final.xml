@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="6.35139">
+<testsuite name="account-dimensional-v7.spec.ts" timestamp="2026-10-17T22:35:49.012Z" hostname="" tests="1" failures="0" skipped="0" time="5.278" errors="0">
+<testcase name="model quotas preserve input and output token units through calculate save reload" classname="account-dimensional-v7.spec.ts" time="5.278">
+</testcase>
+</testsuite>
+</testsuites>

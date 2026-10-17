@@ -1,0 +1,46 @@
+{
+  "code_commit": "d8bfabcbf33951f862aa85883ed4bf89b49f4127",
+  "tracked_changes": [
+    "scripts/verify_browser_groups.py"
+  ],
+  "groups": {
+    "story-world-extraction-v7": {
+      "files": [
+        "story-world-extraction-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-world-subtitle-merged-20261017/story-world-extraction-v7/data",
+      "url": "http://127.0.0.1:48937",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-world-subtitle-merged-20261017/story-world-extraction-v7/tests.xml",
+      "api_model_fixture": "Explicit synthetic world responses; real API/worker/media",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "subtitle-delivery-v7": {
+      "files": [
+        "subtitle-delivery-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-world-subtitle-merged-20261017/subtitle-delivery-v7/data",
+      "url": "http://127.0.0.1:40175",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-world-subtitle-merged-20261017/subtitle-delivery-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 2
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

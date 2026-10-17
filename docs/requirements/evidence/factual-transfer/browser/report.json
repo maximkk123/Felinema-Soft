@@ -1,0 +1,39 @@
+{
+  "scope": "Synthetic editorial fixtures; real eSpeak/FFmpeg/browser. No live truth or visual-quality claim.",
+  "exported": {
+    "archive_id": "3d62d84a32944f1b9609d96328329be0",
+    "sha256": "fbc9966664acf6489bc2ba1dad600df1be629bee39d635f389db51c94e969c9c",
+    "bytes": 6639741,
+    "manifest_digest": "aeefcf5f04aab678c098467eaca30a172b6b1e914a0950c5b7fde98a5a512a31",
+    "cache_entries": 11,
+    "paid_calls": 0,
+    "url": "/api/story/archives/exports/3d62d84a32944f1b9609d96328329be0"
+  },
+  "inspected": {
+    "archive_sha256": "fbc9966664acf6489bc2ba1dad600df1be629bee39d635f389db51c94e969c9c",
+    "manifest_digest": "aeefcf5f04aab678c098467eaca30a172b6b1e914a0950c5b7fde98a5a512a31",
+    "source_job_id": "6e8680d4a1684b98836b0c64190bc8bd",
+    "title": "Unterricht",
+    "cache_entries": 11,
+    "profiles_included": false,
+    "factual_proof_included": true,
+    "authentication": "external_history_not_authenticated",
+    "requires_explicit_acceptance": true,
+    "paid_calls": 0,
+    "source_files_preserved": true,
+    "ready_to_generate": false,
+    "upload_id": "3b90dd5fed284f29b72b28d21fdbaf16"
+  },
+  "imported_job_id": "2622dffe3ca74a1ba95158744383cacf",
+  "rebuilt_job_id": "0c74d30f418e44bb9b0113f647f42283",
+  "cache_hits": {
+    "audio": 1,
+    "images": 1,
+    "motion": 1
+  },
+  "exact_final_spoken_proof": true,
+  "foreign_episodes_imported": 0,
+  "provider_calls": 0,
+  "full_audio_video_decode": true,
+  "output_sha256": "dd37b3276f9aeb2283d5496970d0e361ca04e3874f0ce02cfad02bedcec11d06"
+}

@@ -283,6 +283,12 @@ def create_router(directory:Path,store):
         from .budget import calculate_budget
         return calculate_budget(payload,data_dir=directory)
 
+    @router.post('/budget/projection')
+    def budget_projection(payload:dict=Body(...)):
+        from .budget import project_budget
+        if set(payload)-{'scenario','months'}:raise ValueError('Неизвестный параметр проекции бюджета.')
+        return project_budget(payload.get('scenario'),months=payload.get('months',2),data_dir=directory)
+
     @router.post('/budget/alternatives')
     def budget_options(payload:dict=Body(...)):
         from .budget import economical_alternatives

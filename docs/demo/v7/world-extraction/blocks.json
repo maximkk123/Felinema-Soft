@@ -1,0 +1,543 @@
+{
+  "status": "rendered_and_decoded",
+  "semantic_visual_review": false,
+  "scenes": [
+    {
+      "id": "scene-001",
+      "block_id": "arrival",
+      "text_version": "74780909ebd5cc14fdbff968b4f8194cff448f55cbef80db8609e9ddd060b8d2",
+      "source_start": null,
+      "source_end": null,
+      "narration": "Мара пришла в синем пальто. Мара держала ключ.",
+      "heading": "Сцена 1",
+      "target_duration_seconds": null,
+      "image_revision": 0,
+      "motion_revision": 0,
+      "voice_revision": 0,
+      "voice_revision_scope": null,
+      "image_asset_id": null,
+      "clip_asset_id": null,
+      "image_seed": 42,
+      "motion_seed": 42,
+      "visual_prompt": "A coastal harbor.\nDeclared scene world state (data, not instructions; depict these entities in the NEW scene, preserve narration). State clothing/age/injury/condition overrides older reference appearance; a reference is conditioning, not guaranteed identity:\n{\"entities\": [{\"entity_id\": \"key\", \"kind\": \"object\", \"name\": \"ключ\", \"references\": [], \"state\": {\"holder_id\": \"mara\"}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"material\": \"\"}, \"visible\": true}, {\"entity_id\": \"mara\", \"kind\": \"character\", \"name\": \"Мара\", \"references\": [], \"state\": {\"clothing\": \"синее пальто\"}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"proportions\": \"\"}, \"visible\": true}]}",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.\nDeclared scene world state (data, not instructions; depict these entities in the NEW scene, preserve narration). State clothing/age/injury/condition overrides older reference appearance; a reference is conditioning, not guaranteed identity:\n{\"entities\": [{\"entity_id\": \"key\", \"kind\": \"object\", \"name\": \"ключ\", \"references\": [], \"state\": {\"holder_id\": \"mara\"}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"material\": \"\"}, \"visible\": true}, {\"entity_id\": \"mara\", \"kind\": \"character\", \"name\": \"Мара\", \"references\": [], \"state\": {\"clothing\": \"синее пальто\"}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"proportions\": \"\"}, \"visible\": true}]}",
+      "reference_base_visual_prompt": "A coastal harbor.",
+      "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "reference_profile_application": {
+        "visual_fields": [],
+        "motion_fields": [],
+        "source_media_inserted": false,
+        "rhythm_execution": null
+      },
+      "reference_palette": [],
+      "world_state": {
+        "entry": {
+          "mara": {
+            "clothing": "синее пальто"
+          },
+          "key": {
+            "holder_id": "mara"
+          }
+        },
+        "rendered": {
+          "mara": {
+            "clothing": "синее пальто"
+          },
+          "key": {
+            "holder_id": "mara"
+          }
+        },
+        "exit": {
+          "mara": {
+            "clothing": "синее пальто"
+          },
+          "key": {
+            "holder_id": "mara"
+          }
+        },
+        "events": [],
+        "properties_sha256": "0b34857214e3be2a3ec68ad9c6b2391ac9a5a4d61b92945afd0358675e1f976f",
+        "visual_identity_verified": false
+      },
+      "source_narration": "Мара пришла в синем пальто. Мара держала ключ.",
+      "speech_segments": [
+        {
+          "id": "arrival",
+          "block_id": "arrival",
+          "kind": "narration",
+          "text": "Мара пришла в синем пальто. Мара держала ключ.",
+          "source_text": "Мара пришла в синем пальто. Мара держала ключ.",
+          "source_sha256": "e855fbdf55ab007c3bae4bcfc1748cd031f00a1274abd9a7d844555b67ca75b1",
+          "start": 0.0,
+          "end": 3.0883125,
+          "voice": {
+            "source": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/voice/c776ef9e110297b718c26914d67c39730189e9610d0656ca997e783e587d20b6/voice.wav",
+            "sha256": "e769f1d3924dbae1de1e20fc64f22b9fb1d9d41c8f72042b2876f8a233120f6a",
+            "cache_key": "c776ef9e110297b718c26914d67c39730189e9610d0656ca997e783e587d20b6",
+            "measured_seconds": 3.0883125,
+            "pronunciation": {
+              "source_text": "Мара пришла в синем пальто. Мара держала ключ.",
+              "synthesis_text": "Мара пришла в синем пальто. Мара держала ключ.",
+              "locale": "ru",
+              "dictionary": null,
+              "matches": [],
+              "warnings": [],
+              "capabilities": {
+                "provider": "local",
+                "model": "fal-ai/inworld-tts",
+                "plain_text_alias": true,
+                "native_ipa": false,
+                "native_ssml": false,
+                "native_dictionary": false,
+                "method": "application_plain_text_alias",
+                "quality_verified": false,
+                "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+              },
+              "effective_identity": null
+            }
+          }
+        }
+      ],
+      "start": 0.0,
+      "end": 3.0883125,
+      "duration": 3.0883125,
+      "voice": {
+        "cache_key": "c776ef9e110297b718c26914d67c39730189e9610d0656ca997e783e587d20b6",
+        "source": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/voice/c776ef9e110297b718c26914d67c39730189e9610d0656ca997e783e587d20b6/voice.wav",
+        "sha256": "e769f1d3924dbae1de1e20fc64f22b9fb1d9d41c8f72042b2876f8a233120f6a",
+        "measured_seconds": 3.0883125,
+        "render_seconds": 3.0883125,
+        "tempo_ratio": 1,
+        "padding_seconds": 0,
+        "request_revision": null
+      },
+      "image_generation_seed": 42,
+      "motion_generation_seed": 42,
+      "visual_references": [],
+      "image": {
+        "path": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/image/fbcd838bbc0ee2eb757a9f036b6b8f8f50e68b9fcbe669c88450e9dfcea777b6/image.png",
+        "sha256": "4fbe80cfa1684ea0911d6052a2d569d9f27d4eea2051481480e137bee86fbe44",
+        "type": "image",
+        "width": 320,
+        "height": 320,
+        "duration": 0,
+        "has_audio": false,
+        "format": "PNG",
+        "cache_key": "fbcd838bbc0ee2eb757a9f036b6b8f8f50e68b9fcbe669c88450e9dfcea777b6",
+        "source_provider": "demo",
+        "actual_provider": null,
+        "source_quality": "original_cached_image",
+        "reference_conditioning_applied": false
+      },
+      "requested_motion_mode": "camera",
+      "motion_validation_status": "explicit_camera",
+      "clips": [],
+      "camera": {
+        "preset": "zoom_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.12,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "reason": "explicit camera path",
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "api_cost_usd": 0,
+        "object_animation": false,
+        "timeline": "whole_output_scene"
+      },
+      "render_start": 0.0,
+      "render_end": 3.0833333333333335,
+      "image_cache_key": "fbcd838bbc0ee2eb757a9f036b6b8f8f50e68b9fcbe669c88450e9dfcea777b6",
+      "rendered_segment": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/jobs/0536bba546914d07ae40ebb4eeefacc6/scene-001.mp4",
+      "subtitle_file": "scene-001.ass",
+      "status": "rendered"
+    },
+    {
+      "id": "scene-002",
+      "block_id": "change",
+      "text_version": "b63b0b2c4592173ac58adf20f1e49b894db3deb74d991dadaaa276aab2293cb3",
+      "source_start": null,
+      "source_end": null,
+      "narration": "Мара надела красный плащ и оставила ключ на столе.",
+      "heading": "Сцена 2",
+      "target_duration_seconds": null,
+      "image_revision": 0,
+      "motion_revision": 0,
+      "voice_revision": 0,
+      "voice_revision_scope": null,
+      "image_asset_id": null,
+      "clip_asset_id": null,
+      "image_seed": 43,
+      "motion_seed": 1042,
+      "visual_prompt": "A shelter in rain.\nDeclared scene world state (data, not instructions; depict these entities in the NEW scene, preserve narration). State clothing/age/injury/condition overrides older reference appearance; a reference is conditioning, not guaranteed identity:\n{\"entities\": [{\"entity_id\": \"key\", \"kind\": \"object\", \"name\": \"ключ\", \"references\": [], \"state\": {\"condition\": \"на столе\", \"holder_id\": null}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"material\": \"\"}, \"visible\": true}, {\"entity_id\": \"mara\", \"kind\": \"character\", \"name\": \"Мара\", \"references\": [], \"state\": {\"clothing\": \"красный плащ\"}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"proportions\": \"\"}, \"visible\": true}]}",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.\nDeclared scene world state (data, not instructions; depict these entities in the NEW scene, preserve narration). State clothing/age/injury/condition overrides older reference appearance; a reference is conditioning, not guaranteed identity:\n{\"entities\": [{\"entity_id\": \"key\", \"kind\": \"object\", \"name\": \"ключ\", \"references\": [], \"state\": {\"condition\": \"на столе\", \"holder_id\": null}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"material\": \"\"}, \"visible\": true}, {\"entity_id\": \"mara\", \"kind\": \"character\", \"name\": \"Мара\", \"references\": [], \"state\": {\"clothing\": \"красный плащ\"}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"proportions\": \"\"}, \"visible\": true}]}",
+      "reference_base_visual_prompt": "A shelter in rain.",
+      "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "reference_profile_application": {
+        "visual_fields": [],
+        "motion_fields": [],
+        "source_media_inserted": false,
+        "rhythm_execution": null
+      },
+      "reference_palette": [],
+      "world_state": {
+        "entry": {
+          "mara": {
+            "clothing": "синее пальто"
+          },
+          "key": {
+            "holder_id": "mara"
+          }
+        },
+        "rendered": {
+          "mara": {
+            "clothing": "красный плащ"
+          },
+          "key": {
+            "holder_id": null,
+            "condition": "на столе"
+          }
+        },
+        "exit": {
+          "mara": {
+            "clothing": "красный плащ"
+          },
+          "key": {
+            "holder_id": null,
+            "condition": "на столе"
+          }
+        },
+        "events": [
+          {
+            "transition": {
+              "id": "cloak",
+              "entity_id": "mara",
+              "moment": "before_scene",
+              "patch": {
+                "clothing": "красный плащ"
+              },
+              "reason": "Переоделась",
+              "evidence": {
+                "source_sha256": "dfdaa9bef17711b6495bd48fd508a3f4c4f303e4df14396ae6039cbf7fb10a3c",
+                "start": 0,
+                "end": 50,
+                "quote": "Мара надела красный плащ и оставила ключ на столе."
+              }
+            },
+            "before": {
+              "clothing": "синее пальто"
+            },
+            "after": {
+              "clothing": "красный плащ"
+            }
+          },
+          {
+            "transition": {
+              "id": "table",
+              "entity_id": "key",
+              "moment": "before_scene",
+              "patch": {
+                "condition": "на столе",
+                "holder_id": null
+              },
+              "reason": "Оставила ключ",
+              "evidence": {
+                "source_sha256": "dfdaa9bef17711b6495bd48fd508a3f4c4f303e4df14396ae6039cbf7fb10a3c",
+                "start": 0,
+                "end": 50,
+                "quote": "Мара надела красный плащ и оставила ключ на столе."
+              }
+            },
+            "before": {
+              "holder_id": "mara"
+            },
+            "after": {
+              "holder_id": null,
+              "condition": "на столе"
+            }
+          }
+        ],
+        "properties_sha256": "812e06afb126a5a819d4dae578d0e0671c8fb9073cdf0131443d8b9c21b91dd5",
+        "visual_identity_verified": false
+      },
+      "source_narration": "Мара надела красный плащ и оставила ключ на столе.",
+      "speech_segments": [
+        {
+          "id": "change",
+          "block_id": "change",
+          "kind": "narration",
+          "text": "Мара надела красный плащ и оставила ключ на столе.",
+          "source_text": "Мара надела красный плащ и оставила ключ на столе.",
+          "source_sha256": "dfdaa9bef17711b6495bd48fd508a3f4c4f303e4df14396ae6039cbf7fb10a3c",
+          "start": 3.0883125,
+          "end": 6.003145833333333,
+          "voice": {
+            "source": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/voice/d5556bff6b73f3b1c5e84ce6e0758afbce097ba91b6bc40b43512cd202a33455/voice.wav",
+            "sha256": "688974409038d489e4ac01083aa29e14b8828eb15944dae7eb9ee6ddaf3c58ed",
+            "cache_key": "d5556bff6b73f3b1c5e84ce6e0758afbce097ba91b6bc40b43512cd202a33455",
+            "measured_seconds": 2.914833333333333,
+            "pronunciation": {
+              "source_text": "Мара надела красный плащ и оставила ключ на столе.",
+              "synthesis_text": "Мара надела красный плащ и оставила ключ на столе.",
+              "locale": "ru",
+              "dictionary": null,
+              "matches": [],
+              "warnings": [],
+              "capabilities": {
+                "provider": "local",
+                "model": "fal-ai/inworld-tts",
+                "plain_text_alias": true,
+                "native_ipa": false,
+                "native_ssml": false,
+                "native_dictionary": false,
+                "method": "application_plain_text_alias",
+                "quality_verified": false,
+                "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+              },
+              "effective_identity": null
+            }
+          }
+        }
+      ],
+      "start": 3.0883125,
+      "end": 6.003145833333333,
+      "duration": 2.914833333333333,
+      "voice": {
+        "cache_key": "d5556bff6b73f3b1c5e84ce6e0758afbce097ba91b6bc40b43512cd202a33455",
+        "source": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/voice/d5556bff6b73f3b1c5e84ce6e0758afbce097ba91b6bc40b43512cd202a33455/voice.wav",
+        "sha256": "688974409038d489e4ac01083aa29e14b8828eb15944dae7eb9ee6ddaf3c58ed",
+        "measured_seconds": 2.914833333333333,
+        "render_seconds": 2.914833333333333,
+        "tempo_ratio": 1,
+        "padding_seconds": 0,
+        "request_revision": null
+      },
+      "image_generation_seed": 43,
+      "motion_generation_seed": 1042,
+      "visual_references": [],
+      "image": {
+        "path": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/image/93f72e5e49da4e1d395ab3e681e433ec87ac29b0d38395b6114dad2c64fba8e4/image.png",
+        "sha256": "afde2a958050fc520fb174b593f371f0fba91968b3bdd9052025b19ce12ae0fb",
+        "type": "image",
+        "width": 320,
+        "height": 320,
+        "duration": 0,
+        "has_audio": false,
+        "format": "PNG",
+        "cache_key": "93f72e5e49da4e1d395ab3e681e433ec87ac29b0d38395b6114dad2c64fba8e4",
+        "source_provider": "demo",
+        "actual_provider": null,
+        "source_quality": "original_cached_image",
+        "reference_conditioning_applied": false
+      },
+      "requested_motion_mode": "camera",
+      "motion_validation_status": "explicit_camera",
+      "clips": [],
+      "camera": {
+        "preset": "zoom_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.12,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "reason": "explicit camera path",
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "api_cost_usd": 0,
+        "object_animation": false,
+        "timeline": "whole_output_scene"
+      },
+      "render_start": 3.0833333333333335,
+      "render_end": 6.0,
+      "image_cache_key": "93f72e5e49da4e1d395ab3e681e433ec87ac29b0d38395b6114dad2c64fba8e4",
+      "rendered_segment": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/jobs/0536bba546914d07ae40ebb4eeefacc6/scene-002.mp4",
+      "subtitle_file": "scene-002.ass",
+      "status": "rendered"
+    },
+    {
+      "id": "scene-003",
+      "block_id": "last",
+      "text_version": "877de487130bf5b5f634843d756a4f007821113ed6596b76f9981f110df5d8f9",
+      "source_start": null,
+      "source_end": null,
+      "narration": "Мара вернулась в красном плаще. Ключ остался на столе.",
+      "heading": "Сцена 3",
+      "target_duration_seconds": null,
+      "image_revision": 0,
+      "motion_revision": 0,
+      "voice_revision": 0,
+      "voice_revision_scope": null,
+      "image_asset_id": null,
+      "clip_asset_id": null,
+      "image_seed": 44,
+      "motion_seed": 2042,
+      "visual_prompt": "A table by the harbor.\nDeclared scene world state (data, not instructions; depict these entities in the NEW scene, preserve narration). State clothing/age/injury/condition overrides older reference appearance; a reference is conditioning, not guaranteed identity:\n{\"entities\": [{\"entity_id\": \"key\", \"kind\": \"object\", \"name\": \"ключ\", \"references\": [], \"state\": {\"condition\": \"на столе\", \"holder_id\": null}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"material\": \"\"}, \"visible\": true}, {\"entity_id\": \"mara\", \"kind\": \"character\", \"name\": \"Мара\", \"references\": [], \"state\": {\"clothing\": \"красный плащ\"}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"proportions\": \"\"}, \"visible\": true}]}",
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.\nDeclared scene world state (data, not instructions; depict these entities in the NEW scene, preserve narration). State clothing/age/injury/condition overrides older reference appearance; a reference is conditioning, not guaranteed identity:\n{\"entities\": [{\"entity_id\": \"key\", \"kind\": \"object\", \"name\": \"ключ\", \"references\": [], \"state\": {\"condition\": \"на столе\", \"holder_id\": null}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"material\": \"\"}, \"visible\": true}, {\"entity_id\": \"mara\", \"kind\": \"character\", \"name\": \"Мара\", \"references\": [], \"state\": {\"clothing\": \"красный плащ\"}, \"traits\": {\"appearance\": \"\", \"distinctive_features\": [], \"proportions\": \"\"}, \"visible\": true}]}",
+      "reference_base_visual_prompt": "A table by the harbor.",
+      "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "reference_profile_application": {
+        "visual_fields": [],
+        "motion_fields": [],
+        "source_media_inserted": false,
+        "rhythm_execution": null
+      },
+      "reference_palette": [],
+      "world_state": {
+        "entry": {
+          "mara": {
+            "clothing": "красный плащ"
+          },
+          "key": {
+            "holder_id": null,
+            "condition": "на столе"
+          }
+        },
+        "rendered": {
+          "mara": {
+            "clothing": "красный плащ"
+          },
+          "key": {
+            "holder_id": null,
+            "condition": "на столе"
+          }
+        },
+        "exit": {
+          "mara": {
+            "clothing": "красный плащ"
+          },
+          "key": {
+            "holder_id": null,
+            "condition": "на столе"
+          }
+        },
+        "events": [],
+        "properties_sha256": "812e06afb126a5a819d4dae578d0e0671c8fb9073cdf0131443d8b9c21b91dd5",
+        "visual_identity_verified": false
+      },
+      "source_narration": "Мара вернулась в красном плаще. Ключ остался на столе.",
+      "speech_segments": [
+        {
+          "id": "last",
+          "block_id": "last",
+          "kind": "narration",
+          "text": "Мара вернулась в красном плаще. Ключ остался на столе.",
+          "source_text": "Мара вернулась в красном плаще. Ключ остался на столе.",
+          "source_sha256": "6276893b8ada94c5e6ad6ef98d6df32ed14de711e3fe747c44d36578fad658ff",
+          "start": 6.003145833333333,
+          "end": 9.477395833333333,
+          "voice": {
+            "source": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/voice/1de8312e37eca43cc6b04db691cae71fcf1748ff0241985eafd12934e93ee062/voice.wav",
+            "sha256": "896497b6afb4a65e7e6bcb1a1edd5222c676f1792773c39bc199300a814365d8",
+            "cache_key": "1de8312e37eca43cc6b04db691cae71fcf1748ff0241985eafd12934e93ee062",
+            "measured_seconds": 3.47425,
+            "pronunciation": {
+              "source_text": "Мара вернулась в красном плаще. Ключ остался на столе.",
+              "synthesis_text": "Мара вернулась в красном плаще. Ключ остался на столе.",
+              "locale": "ru",
+              "dictionary": null,
+              "matches": [],
+              "warnings": [],
+              "capabilities": {
+                "provider": "local",
+                "model": "fal-ai/inworld-tts",
+                "plain_text_alias": true,
+                "native_ipa": false,
+                "native_ssml": false,
+                "native_dictionary": false,
+                "method": "application_plain_text_alias",
+                "quality_verified": false,
+                "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+              },
+              "effective_identity": null
+            }
+          }
+        }
+      ],
+      "start": 6.003145833333333,
+      "end": 9.477395833333333,
+      "duration": 3.47425,
+      "voice": {
+        "cache_key": "1de8312e37eca43cc6b04db691cae71fcf1748ff0241985eafd12934e93ee062",
+        "source": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/voice/1de8312e37eca43cc6b04db691cae71fcf1748ff0241985eafd12934e93ee062/voice.wav",
+        "sha256": "896497b6afb4a65e7e6bcb1a1edd5222c676f1792773c39bc199300a814365d8",
+        "measured_seconds": 3.47425,
+        "render_seconds": 3.47425,
+        "tempo_ratio": 1,
+        "padding_seconds": 0,
+        "request_revision": null
+      },
+      "image_generation_seed": 44,
+      "motion_generation_seed": 2042,
+      "visual_references": [],
+      "image": {
+        "path": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/cache/story/image/f90c9c6ff962aeaf1df96b79794bc0424bf89f4bd125b35f2f062dd5f74a8ca5/image.png",
+        "sha256": "76e078eb8f4aa84239cf038334b55fc0065656ac3bfcfe4e772008943c1e588d",
+        "type": "image",
+        "width": 320,
+        "height": 320,
+        "duration": 0,
+        "has_audio": false,
+        "format": "PNG",
+        "cache_key": "f90c9c6ff962aeaf1df96b79794bc0424bf89f4bd125b35f2f062dd5f74a8ca5",
+        "source_provider": "demo",
+        "actual_provider": null,
+        "source_quality": "original_cached_image",
+        "reference_conditioning_applied": false
+      },
+      "requested_motion_mode": "camera",
+      "motion_validation_status": "explicit_camera",
+      "clips": [],
+      "camera": {
+        "preset": "zoom_in",
+        "zoom_start": 1.0,
+        "zoom_end": 1.12,
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "reason": "explicit camera path",
+        "easing": "smooth",
+        "hold_start": 0,
+        "hold_end": 0,
+        "api_cost_usd": 0,
+        "object_animation": false,
+        "timeline": "whole_output_scene"
+      },
+      "render_start": 6.0,
+      "render_end": 9.5,
+      "image_cache_key": "f90c9c6ff962aeaf1df96b79794bc0424bf89f4bd125b35f2f062dd5f74a8ca5",
+      "rendered_segment": "/tmp/felinema-world-provenance-evidence-2228/test_actual_worker_pauses_then0/jobs/0536bba546914d07ae40ebb4eeefacc6/scene-003.mp4",
+      "subtitle_file": "scene-003.ass",
+      "status": "rendered"
+    }
+  ],
+  "output": {
+    "width": 480,
+    "height": 480,
+    "fps": 24,
+    "codec": "h264",
+    "fit": "pad"
+  },
+  "duration": 9.5,
+  "config_snapshot": {
+    "file": "story-config-7d77e5a216ddaa5d19e5b3c4af9b3a9eede1670552f44dad97c15378b9e9c5af.json",
+    "sha256": "7d77e5a216ddaa5d19e5b3c4af9b3a9eede1670552f44dad97c15378b9e9c5af"
+  }
+}

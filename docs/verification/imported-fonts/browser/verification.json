@@ -1,0 +1,21 @@
+{
+  "job": "74406b65ae5744d380c9982eca554c91",
+  "font_sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+  "previews": [
+    "391feadcf11f8308ec3f57732476d2ec6024ddce273b3e59c6d4237f9b3588ea",
+    "3c82c079203cecda4c10d0b5029ff23e0bd6c2e0eaebc5b7b12f2093e63bb722"
+  ],
+  "decoded": true,
+  "files": [
+    "timeline.json",
+    "captions.json",
+    "captions.srt",
+    "captions.vtt",
+    "captions.ass",
+    "subtitle-fonts.zip",
+    "output.mp4",
+    "verification.json",
+    "execution.json"
+  ],
+  "cloud_requests": 0
+}

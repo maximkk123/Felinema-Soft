@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import type { Config } from "./api";
 import { Field, NumberField, Select, Toggle, Section } from "./StudioTools";
+import { AccountTariffs } from "./AccountTariffs";
 
 export function AccountPlans({
   scenario,
@@ -43,6 +44,7 @@ export function AccountPlans({
       annual_payment_due: false,
       included_credit_usd: 0,
       included_units: {},
+      included_model_units: [],
       eligible_models: [],
       included_expires: null,
       prepaid_balance_usd: 0,
@@ -78,6 +80,7 @@ export function AccountPlans({
         <AccountCard
           key={account.account_id}
           value={account}
+          month={scenario.month}
           services={services}
           onChange={(next) => {
             const channels =
@@ -162,17 +165,19 @@ export function AccountPlans({
 
 function AccountCard({
   value: a,
+  month,
   services,
   onChange,
   onRemove,
 }: {
   value: Config;
+  month: string;
   services: Config[];
   onChange: (v: Config) => void;
   onRemove: () => void;
 }) {
   const [quotaMode, setQuotaMode] = useState(
-    Object.keys(a.included_units || {}).length ? "units" : "credit",
+    a.included_model_units?.length ? "scoped_units" : Object.keys(a.included_units || {}).length ? "units" : "credit",
   );
   const patch = (p: Config) => onChange({ ...a, ...p });
   const service = services.find((s) => s.provider === a.provider);
@@ -214,7 +219,10 @@ function AccountCard({
             provider: v,
             eligible_models: [],
             included_units: {},
+            included_model_units: [],
             included_credit_usd: 0,
+            graduated_rates: [],
+            carryover_credits: [],
             user_estimate: true,
           })
         }
@@ -297,10 +305,11 @@ function AccountCard({
         options={[
           ["credit", "Кредиты в USD"],
           ["units", "Единицы отдельных моделей"],
+          ["scoped_units", "Точные единицы модели и квоты"],
         ]}
         onChange={(v) => {
           setQuotaMode(v);
-          patch({ included_credit_usd: 0, included_units: {} });
+          patch({ included_credit_usd: 0, included_units: {},included_model_units:[] });
         }}
       />
       {quotaMode === "credit" ? (
@@ -311,7 +320,21 @@ function AccountCard({
           step={0.01}
           onChange={(v) => patch({ included_credit_usd: v })}
         />
-      ) : (
+      ) : quotaMode==="scoped_units" ? <>
+        {(a.included_model_units||[]).map((quota:Config,index:number)=><div key={index} className="quota-row">
+          <Field label={`Модель точной квоты ${index+1}`}><input value={quota.model_id} maxLength={200}
+            onChange={event=>patch({included_model_units:a.included_model_units.map((q:Config,i:number)=>i===index?{...q,model_id:event.target.value}:q)})}/></Field>
+          <Field label={`Единица точной квоты ${index+1}`}><input value={quota.unit} maxLength={100} placeholder="input_token"
+            onChange={event=>patch({included_model_units:a.included_model_units.map((q:Config,i:number)=>i===index?{...q,unit:event.target.value}:q)})}/></Field>
+          <Field label={`Количество точной квоты ${index+1}`}><input type="number" min={0} step="any" value={quota.units}
+            onChange={event=>patch({included_model_units:a.included_model_units.map((q:Config,i:number)=>i===index?{...q,units:event.target.value}:q)})}/></Field>
+          <button className="text-button" onClick={()=>patch({included_model_units:a.included_model_units.filter((_:Config,i:number)=>i!==index)})}>Удалить точную квоту {index+1}</button>
+        </div>)}
+        <button className="text-button" disabled={(a.included_model_units||[]).length>=100}
+          onClick={()=>patch({included_model_units:[...(a.included_model_units||[]),{model_id:"",unit:"",units:""}]})}>Добавить точную квоту</button>
+        <p className="microcopy">Укажите единицу из сметы: входные токены, выходные токены, изображения и секунды не взаимозаменяемы.
+          Каждая квота расходуется один раз общим аккаунтом.</p>
+      </> : (
         <>
           {unitEntries.map(([id, units], i) => (
             <div className="quota-row" key={i}>
@@ -371,6 +394,7 @@ function AccountCard({
           <p className="microcopy">
             Количество соответствует единицам расхода модели в смете. Квоты
             разных моделей не складываются в одну взаимозаменяемую сумму.
+            Если модель использует несколько единиц, выберите точную квоту с явной единицей.
           </p>
         </>
       )}
@@ -415,7 +439,7 @@ function AccountCard({
           <input
             type="date"
             value={a.prepaid_expires || ""}
-            onChange={(e) => patch({ prepaid_expires: e.target.value || null })}
+            onChange={(e) => patch({ prepaid_expires: e.target.value || null,...(e.target.value?{prepaid_never_expires:false}:{}) })}
           />
         </Field>
       </div>
@@ -440,6 +464,7 @@ function AccountCard({
         value={a.overage_allowed ?? true}
         onChange={(v) => patch({ overage_allowed: v })}
       />
+      <AccountTariffs value={a} month={month} onChange={onChange}/>
       <Field label="Источник условий тарифа">
         <input
           maxLength={2000}

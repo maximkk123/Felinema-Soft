@@ -46,11 +46,12 @@ def test_source_layers_reference_originals_and_preserve_exact_time_mapping(media
 
 @pytest.mark.parametrize('changes',[
     {'effects':{'rgb_split':.3}}, {'effects':{'contrast':1.1}},
-    {'edits':{'face_tracking':True}}, {'edits':{'drop':{'enabled':True}}},
-    {'transition':'wipeleft'}, {'subtitles':{'enabled':True,'animation':'pop'}},
+    {'edits':{'face_tracking':True}}, {'effects':{'dynamic_accents':True}},
+    {'transition':'wipeleft'}, {'subtitles':{'enabled':True,'animation':'bounce'}},
     {'subtitles':{'enabled':True,'shadow':1}}, {'overlays':[{'text':'not mapped'}]},
     {'subtitles':{'enabled':True,'shadow':0,'keywords':['accent']}},
     {'subtitles':{'enabled':True,'shadow':0,'cues':[{'start':0,'end':1,'text':'accent','accent':True}]}},
+    {'subtitles':{'enabled':True,'shadow':0,'font_asset':'imported-font'}},
 ])
 def test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored(changes):
     with pytest.raises(ValueError):

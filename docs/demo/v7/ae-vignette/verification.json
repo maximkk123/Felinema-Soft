@@ -1,0 +1,12 @@
+{
+  "adobe_executed": false,
+  "aep_created": false,
+  "actual_adobe_render": null,
+  "scope": "synthetic API contract with actual procedural source media; no Adobe pixel/quality claim",
+  "source_sha256": "896f6638f906a635d586cc662fbef0d5fd1b3e271d3c357df817b3cc30263288",
+  "audio_sha256": "d97620d6cd57dcfe590a6844042f6dc7f92504a5138846e3909f6d06f86bed8a",
+  "mask_count": 1,
+  "correct_layer_order": true,
+  "external_requests": 0,
+  "imported_font_remains_unsupported": true
+}

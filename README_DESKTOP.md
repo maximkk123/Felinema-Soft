@@ -1,8 +1,8 @@
-# Felinema 0.9.0 — предварительная настольная версия
+# Felinema 0.9.1 — предварительная настольная версия
 
 Это конкретная версия продолжающейся разработки V7. Полная приёмка ТЗ ещё
 не завершена; статус требований сохранён в `TASKS.md`. Исходный архив и проверенные
-Windows-пакеты публикуются во [вкладке Releases](https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.0).
+Windows-пакеты публикуются во [вкладке Releases](https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.1).
 Наличие ссылки не означает завершённую сборку: доступные файлы, manifest и отчёты
 на странице релиза показывают фактически прошедшие проверки.
 
@@ -14,8 +14,8 @@ Windows-пакеты публикуются во [вкладке Releases](https
 
 В этой Linux-среде Windows EXE не собирался и на Windows не проверялся. Workflow **Desktop checks and Windows packages** собирает настоящий Windows x64 пакет, проверяет его API/worker и пытается открыть нативное окно. Его успешный результат и артефакты нужно проверять в GitHub Actions; наличие workflow не означает успешного прохождения Windows QA.
 
-После успешной сборки скачайте `Felinema-0.9.0-Windows-x64-Setup.exe` для установки
-или `Felinema-0.9.0-win32-AMD64.zip`, распакуйте **весь** архив и запустите
+После успешной сборки скачайте `Felinema-0.9.1-Windows-x64-Setup.exe` для установки
+или `Felinema-0.9.1-win32-AMD64.zip`, распакуйте **весь** архив и запустите
 `Felinema.exe`. Если этих файлов в Releases нет, Windows-проверка ещё не прошла;
 исходный `source.zip` не является готовым EXE. Python, Node.js и архив исходников
 для готового пакета не нужны. Microsoft Edge WebView2 Runtime должен быть
@@ -66,7 +66,7 @@ uv run --no-sync python -m desktop.app --headless-check
 uv run --no-sync python -m desktop.app --smoke-test
 ```
 
-`--installer` доступен только в Windows с Inno Setup 6. PyInstaller собирает исполняемый файл для текущей ОС. Полный исходный архив — `dist/Felinema-0.9.0-source.zip`: backend, frontend, desktop, ресурсы, тесты, документация, скрипты и lockfiles; виртуальное окружение, node_modules, локальные данные и секреты исключены. Нативный архив содержит готовый frontend/dist и библиотеки, source.zip ему не нужен.
+`--installer` доступен только в Windows с Inno Setup 6. PyInstaller собирает исполняемый файл для текущей ОС. Полный исходный архив — `dist/Felinema-0.9.1-source.zip`: backend, frontend, desktop, ресурсы, тесты, документация, скрипты и lockfiles; виртуальное окружение, node_modules, локальные данные и секреты исключены. Нативный архив содержит готовый frontend/dist и библиотеки, source.zip ему не нужен.
 
 Windows CI и облачная подготовка включают extra `asr`; для минимальной самостоятельной сборки её можно не устанавливать. Сборщик добавляет faster-whisper/ctranslate2/onnxruntime/tokenizers только при наличии. Для совместимости faster-whisper закреплён `av>=11,<17`: PyAV19 удалил используемый аргумент `metadata_errors`. Веса моделей устанавливаются отдельно явным действием; автоматического скачивания во время экспорта нет. Локальная LLM также требует установленного сервера и весов.
 

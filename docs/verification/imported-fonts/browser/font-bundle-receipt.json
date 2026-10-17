@@ -1,0 +1,14 @@
+{
+  "sha256": "0ac02eaf84440b391ae7ca301038aff28647c50a0459dc5e6eaeda818706ffab",
+  "bytes": 16122825,
+  "files": [
+    "DejaVu-LICENSE.txt",
+    "DejaVuSans.ttf",
+    "NotoSansCJK-Regular.ttc",
+    "fonts-noto-cjk-LICENSE.txt",
+    "fonts-noto-core-LICENSE.txt",
+    "imported-8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7.ttf",
+    "font-manifest.json"
+  ],
+  "note": "Actual generated ZIP verified; bundled font bytes already tracked under assets/fonts, so this duplicate archive is not committed."
+}

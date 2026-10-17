@@ -1,0 +1,691 @@
+{
+  "title": "Unterricht",
+  "description": "Ein illustriertes Unterrichtsbeispiel. Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.\n\n#Unterricht\n\nSynthetic illustrations; not documentary footage.\nSources (capture date is not the date of the underlying data):\nS1: Authored classroom example — https://example.org/classroom; data as of 2026-09-01; captured 2026-10-16T15:00:00+00:00",
+  "tags": [
+    "Felinema",
+    "de"
+  ],
+  "chapters": [
+    {
+      "start": 4.0,
+      "title": "Unterricht"
+    }
+  ],
+  "contains_synthetic_media": true,
+  "format": "long",
+  "published": false,
+  "hashtags": [
+    "Unterricht"
+  ],
+  "language": "de",
+  "audio_language": "de",
+  "metadata_policy": "publisher_before_final_review",
+  "editorial_review": {
+    "enabled": true,
+    "status": "automated_review_passed",
+    "sources": [
+      {
+        "id": "S1",
+        "title": "Authored classroom example",
+        "url": "https://example.org/classroom",
+        "asset_id": null,
+        "asset_sha256": null,
+        "excerpt": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing.",
+        "excerpt_sha256": "303aa9dbf4df5250cb2c3e9a20ad446e8d9a12a33fb585f5ec4f4e91450892e9",
+        "observed_at": "2026-10-16T15:00:00+00:00",
+        "data_as_of": "2026-09-01",
+        "date_basis": "dated 2026-09-01",
+        "method": "user_supplied",
+        "content": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing."
+      }
+    ],
+    "supported_points": [
+      {
+        "text": "Drawing has three sides",
+        "source_ids": [
+          "S1"
+        ]
+      }
+    ],
+    "issues": [],
+    "script_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+    "request_sha256": "7f5c7fa689d2d1c1723b074fdec50ddb580322442d0484b635ddea46b68903c4",
+    "sources_sha256": "951877e24f6531b8565e239319525908f26435ef22bb82989ef3f283abfc474e",
+    "truth_guarantee": false,
+    "claim_ledger": {
+      "schema_version": 1,
+      "script_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+      "sources_sha256": "951877e24f6531b8565e239319525908f26435ef22bb82989ef3f283abfc474e",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "fact",
+          "quote": "The measured box has three sides in this drawing.",
+          "script_start": 0,
+          "script_end": 49,
+          "scene_index": 0,
+          "support": "supported",
+          "citations": [
+            {
+              "source_id": "S1",
+              "quote": "The measured box has three sides in this drawing.",
+              "excerpt_start": 33,
+              "excerpt_end": 82
+            }
+          ],
+          "qualification": ""
+        }
+      ],
+      "unsupported_claim_ids": [],
+      "integrity_checked": true,
+      "truth_guarantee": false,
+      "coverage": "Declared important claims; reviewer must assess omissions across the full script"
+    }
+  },
+  "factual_disclosure": {
+    "kind": "synthetic_illustration",
+    "text": "Synthetic illustrations; not documentary footage.",
+    "truth_guarantee": false
+  },
+  "final_spoken_review": {
+    "accepted": {
+      "input_sha256": "c8e5f296f8ab8ff6c5136fbb69224facd39f81ee07e7ea7cc13ba3a4a50a9c1f",
+      "review_sha256": "09b52d78bb69550b2260f7ad96af2e75d94c9c3246dcd042f03589248ec6ea84",
+      "spoken_sha256": "a0626ff68260c60209545c3a3f591fcd411ce524266209415aeb3aad5e993d76"
+    },
+    "input": {
+      "version": 1,
+      "segments": [
+        {
+          "id": "hook",
+          "block_id": null,
+          "kind": "hook",
+          "voiced": true,
+          "source_text": "What does the drawing show?",
+          "source_sha256": "cc6212a969c932866f293897cdc27ca1e6edfa5011cd4707d76e21cb99fb1541",
+          "display_text": "Was zeigt die Zeichnung?",
+          "display_sha256": "3430085dfe9677b19d96c30b98f45f95f9f46a0dfc2aaa626c65e0a747f421ab",
+          "synthesis_text": "Was zeigt die Zeichnung?",
+          "synthesis_sha256": "3430085dfe9677b19d96c30b98f45f95f9f46a0dfc2aaa626c65e0a747f421ab",
+          "synthesis_parts": [
+            {
+              "text": "Was zeigt die Zeichnung?",
+              "synthesis_text": "Was zeigt die Zeichnung?"
+            }
+          ],
+          "source_language": "en",
+          "voice_language": "de",
+          "pronunciation": {
+            "source_text": "Was zeigt die Zeichnung?",
+            "synthesis_text": "Was zeigt die Zeichnung?",
+            "locale": "de",
+            "dictionary": {
+              "id": "spoken",
+              "version": 1
+            },
+            "matches": [],
+            "warnings": [],
+            "capabilities": {
+              "provider": "local",
+              "model": "fal-ai/inworld-tts",
+              "plain_text_alias": true,
+              "native_ipa": false,
+              "native_ssml": false,
+              "native_dictionary": false,
+              "method": "application_plain_text_alias",
+              "quality_verified": false,
+              "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+            },
+            "effective_identity": null
+          }
+        },
+        {
+          "id": "scene-001",
+          "block_id": "scene-001",
+          "kind": "narration",
+          "voiced": true,
+          "source_text": "The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+          "source_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+          "display_text": "Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+          "display_sha256": "2faa4a3547a65959d1d5165e92d13874646f456fcafc763c0050e11f91321179",
+          "synthesis_text": "Die Kasten hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+          "synthesis_sha256": "7ddf08952d95018b16ec4c754e4e92811f167029928aac320f72b1d416dc13c9",
+          "synthesis_parts": [
+            {
+              "text": "Die Box hat drei Seiten in dieser Zeichnung.",
+              "synthesis_text": "Die Kasten hat drei Seiten in dieser Zeichnung."
+            },
+            {
+              "text": "Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+              "synthesis_text": "Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels."
+            }
+          ],
+          "source_language": "en",
+          "voice_language": "de",
+          "pronunciation": {
+            "source_text": "Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+            "synthesis_text": "Die Kasten hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+            "locale": "de",
+            "dictionary": {
+              "id": "spoken",
+              "version": 1
+            },
+            "matches": [
+              {
+                "id": "box",
+                "version": 1,
+                "term": "Box",
+                "kind": "alias",
+                "value": "Kasten",
+                "locale": "de",
+                "method": "alias",
+                "replacement": "Kasten",
+                "case_sensitive": true,
+                "match_mode": "word",
+                "source_start": 4,
+                "source_end": 7,
+                "source": "Box"
+              }
+            ],
+            "warnings": [],
+            "capabilities": {
+              "provider": "local",
+              "model": "fal-ai/inworld-tts",
+              "plain_text_alias": true,
+              "native_ipa": false,
+              "native_ssml": false,
+              "native_dictionary": false,
+              "method": "application_plain_text_alias",
+              "quality_verified": false,
+              "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+            },
+            "effective_identity": {
+              "dictionary_id": "spoken",
+              "entries": [
+                {
+                  "id": "box",
+                  "version": 1,
+                  "term": "Box",
+                  "kind": "alias",
+                  "value": "Kasten",
+                  "locale": "de",
+                  "method": "alias",
+                  "replacement": "Kasten",
+                  "case_sensitive": true,
+                  "match_mode": "word"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "commentary:explain",
+          "block_id": "scene-001",
+          "kind": "commentary",
+          "voiced": true,
+          "source_text": "This is a synthetic classroom illustration.",
+          "source_sha256": "9212bade0302db507d4332ad35c25324c3fc0aae23fdf26009180a1ebf2d94a5",
+          "display_text": "Dies ist eine künstliche Unterrichtsillustration.",
+          "display_sha256": "3183fc46452e38110e2daccfd63cfe3769be7cf9ff254052ef0acbdba5928d08",
+          "synthesis_text": "Dies ist eine künstliche Unterrichtsillustration.",
+          "synthesis_sha256": "3183fc46452e38110e2daccfd63cfe3769be7cf9ff254052ef0acbdba5928d08",
+          "synthesis_parts": [
+            {
+              "text": "Dies ist eine künstliche Unterrichtsillustration.",
+              "synthesis_text": "Dies ist eine künstliche Unterrichtsillustration."
+            }
+          ],
+          "source_language": "en",
+          "voice_language": "de",
+          "pronunciation": {
+            "source_text": "Dies ist eine künstliche Unterrichtsillustration.",
+            "synthesis_text": "Dies ist eine künstliche Unterrichtsillustration.",
+            "locale": "de",
+            "dictionary": {
+              "id": "spoken",
+              "version": 1
+            },
+            "matches": [],
+            "warnings": [],
+            "capabilities": {
+              "provider": "local",
+              "model": "fal-ai/inworld-tts",
+              "plain_text_alias": true,
+              "native_ipa": false,
+              "native_ssml": false,
+              "native_dictionary": false,
+              "method": "application_plain_text_alias",
+              "quality_verified": false,
+              "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+            },
+            "effective_identity": null
+          }
+        },
+        {
+          "id": "caption:cue-000001",
+          "display_id": "cue-000001",
+          "block_id": null,
+          "kind": "caption",
+          "voiced": false,
+          "source_text": "Die Box hat drei Seiten in dieser Zeichnung.",
+          "source_sha256": "6a9e94cb9f8fdf9068a80f6e9a34c140205a0325ea30d098fc91947e41de3583",
+          "display_text": "Die Box hat drei Seiten in dieser Zeichnung.",
+          "display_sha256": "6a9e94cb9f8fdf9068a80f6e9a34c140205a0325ea30d098fc91947e41de3583",
+          "synthesis_text": "Die Box hat drei Seiten in dieser Zeichnung.",
+          "synthesis_sha256": "6a9e94cb9f8fdf9068a80f6e9a34c140205a0325ea30d098fc91947e41de3583",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "prepared_display"
+        },
+        {
+          "id": "caption:cue-000002",
+          "display_id": "cue-000002",
+          "block_id": null,
+          "kind": "caption",
+          "voiced": false,
+          "source_text": "Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+          "source_sha256": "56695e8a58f3550ff59dd008c6cc9715dec31718819f1f26192e243e0d419774",
+          "display_text": "Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+          "display_sha256": "56695e8a58f3550ff59dd008c6cc9715dec31718819f1f26192e243e0d419774",
+          "synthesis_text": "Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+          "synthesis_sha256": "56695e8a58f3550ff59dd008c6cc9715dec31718819f1f26192e243e0d419774",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "prepared_display"
+        },
+        {
+          "id": "caption:cue-000003",
+          "display_id": "cue-000003",
+          "block_id": null,
+          "kind": "caption",
+          "voiced": false,
+          "source_text": "Dies ist eine künstliche Unterrichtsillustration.",
+          "source_sha256": "3183fc46452e38110e2daccfd63cfe3769be7cf9ff254052ef0acbdba5928d08",
+          "display_text": "Dies ist eine künstliche Unterrichtsillustration.",
+          "display_sha256": "3183fc46452e38110e2daccfd63cfe3769be7cf9ff254052ef0acbdba5928d08",
+          "synthesis_text": "Dies ist eine künstliche Unterrichtsillustration.",
+          "synthesis_sha256": "3183fc46452e38110e2daccfd63cfe3769be7cf9ff254052ef0acbdba5928d08",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "prepared_display"
+        },
+        {
+          "id": "caption:hook",
+          "display_id": "hook",
+          "block_id": null,
+          "kind": "caption",
+          "voiced": false,
+          "source_text": "Was zeigt die Zeichnung?",
+          "source_sha256": "3430085dfe9677b19d96c30b98f45f95f9f46a0dfc2aaa626c65e0a747f421ab",
+          "display_text": "Was zeigt die Zeichnung?",
+          "display_sha256": "3430085dfe9677b19d96c30b98f45f95f9f46a0dfc2aaa626c65e0a747f421ab",
+          "synthesis_text": "Was zeigt die Zeichnung?",
+          "synthesis_sha256": "3430085dfe9677b19d96c30b98f45f95f9f46a0dfc2aaa626c65e0a747f421ab",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "prepared_display"
+        },
+        {
+          "id": "packaging:title",
+          "display_id": "title",
+          "block_id": null,
+          "kind": "packaging",
+          "voiced": false,
+          "source_text": "Unterricht",
+          "source_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+          "display_text": "Unterricht",
+          "display_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+          "synthesis_text": "Unterricht",
+          "synthesis_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "publisher_locked_variant"
+        },
+        {
+          "id": "packaging:description",
+          "display_id": "description",
+          "block_id": null,
+          "kind": "packaging",
+          "voiced": false,
+          "source_text": "Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.",
+          "source_sha256": "3be77bead2cd816a3de78272c1ba3834e7c87e7f086caf32acdfa036112a64fa",
+          "display_text": "Ein illustriertes Unterrichtsbeispiel. Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.",
+          "display_sha256": "d9cce6f8c6cae8a00053325e8f2ee5b27b11b0f385c8e15cf04014248c9e1ae3",
+          "synthesis_text": "Ein illustriertes Unterrichtsbeispiel. Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.",
+          "synthesis_sha256": "d9cce6f8c6cae8a00053325e8f2ee5b27b11b0f385c8e15cf04014248c9e1ae3",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "publisher_generated"
+        },
+        {
+          "id": "packaging:tag-001",
+          "display_id": "tag-001",
+          "block_id": null,
+          "kind": "packaging",
+          "voiced": false,
+          "source_text": "Felinema",
+          "source_sha256": "3e2eaea1669caef6586df8954c6e4c3038c56887550ce4a8670596fd4410747b",
+          "display_text": "Felinema",
+          "display_sha256": "3e2eaea1669caef6586df8954c6e4c3038c56887550ce4a8670596fd4410747b",
+          "synthesis_text": "Felinema",
+          "synthesis_sha256": "3e2eaea1669caef6586df8954c6e4c3038c56887550ce4a8670596fd4410747b",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "publisher_generated"
+        },
+        {
+          "id": "packaging:tag-002",
+          "display_id": "tag-002",
+          "block_id": null,
+          "kind": "packaging",
+          "voiced": false,
+          "source_text": "de",
+          "source_sha256": "959a45d44e6fcf58361ed004681556fe50129f2109e817dec098c00c9e5d2578",
+          "display_text": "de",
+          "display_sha256": "959a45d44e6fcf58361ed004681556fe50129f2109e817dec098c00c9e5d2578",
+          "synthesis_text": "de",
+          "synthesis_sha256": "959a45d44e6fcf58361ed004681556fe50129f2109e817dec098c00c9e5d2578",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "publisher_generated"
+        },
+        {
+          "id": "packaging:hashtag-001",
+          "display_id": "hashtag-001",
+          "block_id": null,
+          "kind": "packaging",
+          "voiced": false,
+          "source_text": "",
+          "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "display_text": "Unterricht",
+          "display_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+          "synthesis_text": "Unterricht",
+          "synthesis_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "publisher_generated"
+        },
+        {
+          "id": "packaging:chapter-001",
+          "display_id": "chapter-001",
+          "block_id": null,
+          "kind": "packaging",
+          "voiced": false,
+          "source_text": "Unterricht",
+          "source_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+          "display_text": "Unterricht",
+          "display_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+          "synthesis_text": "Unterricht",
+          "synthesis_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+          "synthesis_parts": [],
+          "source_language": "de",
+          "voice_language": "de",
+          "pronunciation": null,
+          "origin": "publisher_locked_variant"
+        }
+      ],
+      "original_review_sha256": "18ad0595a21895f27abcbe0d11f4437cc8c20397fa36501bf5ac2112324055f0",
+      "sources_sha256": "951877e24f6531b8565e239319525908f26435ef22bb82989ef3f283abfc474e",
+      "hook": {
+        "candidates": [
+          {
+            "id": "manual-5076d9e70e51",
+            "text": "Was zeigt die Zeichnung?",
+            "evidence_ids": [],
+            "clips": [],
+            "reason": "Текст введён пользователем; содержание не переписывалось.",
+            "title": "Свой хук",
+            "verified_quote": false
+          }
+        ],
+        "selected": {
+          "id": "manual-5076d9e70e51",
+          "text": "Was zeigt die Zeichnung?",
+          "evidence_ids": [],
+          "clips": [],
+          "reason": "Текст введён пользователем; содержание не переписывалось.",
+          "title": "Свой хук",
+          "verified_quote": false
+        },
+        "events": [
+          {
+            "start": 0,
+            "end": 4.0,
+            "text": "Was zeigt die Zeichnung?",
+            "style": {
+              "animation": "pop",
+              "intensity": 1.0
+            }
+          }
+        ],
+        "duration_delta": 4.0,
+        "warnings": [
+          "Достаточных разных вариантов найдено 1 из 3; выдуманные реплики не добавлены.",
+          "Хук выбран локальными правилами по доступным фактам; нейросетевое понимание и рост удержания не заявляются.",
+          "Голос применяется только при рендере выбранного варианта; создание текстовых вариантов не синтезирует речь."
+        ],
+        "provenance": {
+          "executor": "rules",
+          "model": null,
+          "api_calls": 0,
+          "evidence_ids": [],
+          "quote_verified": false,
+          "language": "de"
+        },
+        "timing_basis": "planned before speech; selected text fixed before voice; display duration is explicit"
+      },
+      "truth_guarantee": false,
+      "scope": "Exact final narration/commentary/hook synthesis, caption text and packaging content; measured timing is attached later",
+      "packaging": {
+        "content": {
+          "title": "Unterricht",
+          "description": "Ein illustriertes Unterrichtsbeispiel. Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.",
+          "tags": [
+            "Felinema",
+            "de"
+          ],
+          "hashtags": [
+            "Unterricht"
+          ],
+          "chapters": [
+            {
+              "title": "Unterricht"
+            }
+          ]
+        },
+        "translation": {
+          "version": "source-bound-translation-v1",
+          "role": "packaging",
+          "source_language": "de",
+          "target_language": "de",
+          "mode": "provided",
+          "original_text": "Unterricht\n\nDie Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.\n\nFelinema\n\nde\n\nUnterricht",
+          "translated_text": "Unterricht\n\nDie Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.\n\nFelinema\n\nde\n\nUnterricht",
+          "segments": [
+            {
+              "source_id": "title",
+              "source_text": "Unterricht",
+              "source_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+              "source_language": "en",
+              "text": "Unterricht",
+              "text_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+              "method": "provided",
+              "revision": "1"
+            },
+            {
+              "source_id": "description",
+              "source_text": "Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.",
+              "source_sha256": "3be77bead2cd816a3de78272c1ba3834e7c87e7f086caf32acdfa036112a64fa",
+              "source_language": "de",
+              "text": "Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.",
+              "text_sha256": "3be77bead2cd816a3de78272c1ba3834e7c87e7f086caf32acdfa036112a64fa",
+              "method": "original",
+              "revision": "original"
+            },
+            {
+              "source_id": "tag-001",
+              "source_text": "Felinema",
+              "source_sha256": "3e2eaea1669caef6586df8954c6e4c3038c56887550ce4a8670596fd4410747b",
+              "source_language": "de",
+              "text": "Felinema",
+              "text_sha256": "3e2eaea1669caef6586df8954c6e4c3038c56887550ce4a8670596fd4410747b",
+              "method": "original",
+              "revision": "original"
+            },
+            {
+              "source_id": "tag-002",
+              "source_text": "de",
+              "source_sha256": "959a45d44e6fcf58361ed004681556fe50129f2109e817dec098c00c9e5d2578",
+              "source_language": "de",
+              "text": "de",
+              "text_sha256": "959a45d44e6fcf58361ed004681556fe50129f2109e817dec098c00c9e5d2578",
+              "method": "original",
+              "revision": "original"
+            },
+            {
+              "source_id": "chapter-001",
+              "source_text": "Unterricht",
+              "source_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+              "source_language": "en",
+              "text": "Unterricht",
+              "text_sha256": "babd27d7cd219e4a28262140f3a76b1d772dc288af31eef187cee313b95a564c",
+              "method": "provided",
+              "revision": "1"
+            }
+          ],
+          "glossary": [],
+          "semantic_fidelity_verified": false,
+          "checks": [
+            "stable source IDs and order",
+            "written numbers unchanged",
+            "explicit glossary preserved"
+          ],
+          "limits": [
+            "Structural checks and model instructions do not prove absence of all added or omitted meaning.",
+            "No translation output changes permissions or provider budgets."
+          ]
+        },
+        "policy": "publisher_before_final_review",
+        "publisher": {
+          "request_sha256": "0e0c9e543e6cac6571e011d87e301571dbf69c1870749b304558beddc328f1cd",
+          "response_sha256": "164bf9fb9495cd9ce254fd83c4f851eada442e4fae2034f7fa7604c478f4b846",
+          "provider": "openai_compatible",
+          "model": "fixture-editorial-a",
+          "response": {
+            "title": "Unterricht",
+            "description": "Ein illustriertes Unterrichtsbeispiel. Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.",
+            "tags": [
+              "Felinema",
+              "de"
+            ],
+            "hashtags": [
+              "Unterricht"
+            ],
+            "chapter_labels": [
+              "Unterricht"
+            ]
+          },
+          "truth_guarantee": false
+        }
+      }
+    },
+    "review": {
+      "enabled": true,
+      "status": "automated_review_passed",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Authored classroom example",
+          "url": "https://example.org/classroom",
+          "asset_id": null,
+          "asset_sha256": null,
+          "excerpt": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing.",
+          "excerpt_sha256": "303aa9dbf4df5250cb2c3e9a20ad446e8d9a12a33fb585f5ec4f4e91450892e9",
+          "observed_at": "2026-10-16T15:00:00+00:00",
+          "data_as_of": "2026-09-01",
+          "date_basis": "dated 2026-09-01",
+          "method": "user_supplied",
+          "content": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing."
+        }
+      ],
+      "supported_points": [
+        {
+          "text": "Three sides in the classroom example",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "issues": [],
+      "script_sha256": "d6c3add089c975fe05cd81c0a1fea3584f1ef05f6d56224628a493afc5bc86ba",
+      "request_sha256": "7e14a73bd2663767736d18103d6b4588ef680f17f316029bd731fce0fb138289",
+      "sources_sha256": "951877e24f6531b8565e239319525908f26435ef22bb82989ef3f283abfc474e",
+      "truth_guarantee": false,
+      "claim_ledger": {
+        "schema_version": 1,
+        "script_sha256": "d6c3add089c975fe05cd81c0a1fea3584f1ef05f6d56224628a493afc5bc86ba",
+        "sources_sha256": "951877e24f6531b8565e239319525908f26435ef22bb82989ef3f283abfc474e",
+        "claims": [
+          {
+            "id": "spoken-C1",
+            "kind": "fact",
+            "quote": "Die Kasten hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.",
+            "script_start": 26,
+            "script_end": 141,
+            "scene_index": 1,
+            "support": "supported",
+            "citations": [
+              {
+                "source_id": "S1",
+                "quote": "The measured box has three sides in this drawing.",
+                "excerpt_start": 33,
+                "excerpt_end": 82
+              }
+            ],
+            "qualification": ""
+          }
+        ],
+        "unsupported_claim_ids": [],
+        "integrity_checked": true,
+        "truth_guarantee": false,
+        "coverage": "Declared important claims; reviewer must assess omissions across the full script"
+      }
+    },
+    "truth_guarantee": false
+  },
+  "publication_metadata": {
+    "version": 1,
+    "input_sha256": "c8e5f296f8ab8ff6c5136fbb69224facd39f81ee07e7ea7cc13ba3a4a50a9c1f",
+    "review_sha256": "09b52d78bb69550b2260f7ad96af2e75d94c9c3246dcd042f03589248ec6ea84",
+    "fields": {
+      "title": "Unterricht",
+      "description": "Ein illustriertes Unterrichtsbeispiel. Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.\n\n#Unterricht\n\nSynthetic illustrations; not documentary footage.\nSources (capture date is not the date of the underlying data):\nS1: Authored classroom example — https://example.org/classroom; data as of 2026-09-01; captured 2026-10-16T15:00:00+00:00",
+      "tags": [
+        "Felinema",
+        "de"
+      ],
+      "defaultLanguage": "de",
+      "defaultAudioLanguage": "de"
+    },
+    "fields_sha256": "7a25ef467d7ee1a1a647dfd9f06a670e2d8b6035f4ee66f5af36886a767bdccc",
+    "truth_guarantee": false
+  }
+}

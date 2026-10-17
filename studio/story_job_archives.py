@@ -25,6 +25,7 @@ from .store import Conflict,encoded,timestamp
 from .story_reference_archives import (Strict,Blob,MAX_BYTES,MAX_MANIFEST,SHA,
     _json,_copy_new,_lock,ArchiveRequest,ArchiveImport,export_archive,inspect_archive,import_archive)
 from .story_reference_analysis import file_hash,digest
+from .story_factual_archives import FactualClosure,DISPATCH_FIELDS
 
 NATIVE_FILE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,180}$')
 CACHE_DIR=re.compile(r'^(?:image|motion|reference-montage|voice|voice/phrase-cache|hook-voice|hook-voice/phrase-cache|prepared-script|thumbnail-source|stages/[a-z][a-z0-9_-]{0,70})/[a-f0-9]{64}$')
@@ -33,6 +34,7 @@ SUFFIXES={'.json','.mp4','.wav','.png','.jpg','.srt','.vtt','.ass','.diff','.ffc
 
 class ExportRequest(Strict):
     include_reference_sources: bool=Field(default=False,strict=True)
+    include_factual_sources: bool=Field(default=False,strict=True)
 
 
 class NativeFile(Blob):
@@ -53,6 +55,7 @@ class Portable(Strict):
     source_completion_sha256: str=Field(pattern=SHA)
     cache: list[CacheEntry]=Field(min_length=1,max_length=10000)
     reference_archive: Blob | None=None
+    factual: FactualClosure | None=None
     digest: str=Field(pattern=SHA)
 
 
@@ -63,17 +66,21 @@ class RevisionManifest(Strict):
     portable: Portable
 
 
-def _supported(value):
+def _supported(value,*,factual=False):
     """Do not silently discard a reference, permission or proof we cannot move."""
     from autotube.models import StoryConfig
     config=StoryConfig.model_validate(value['config'])
+    if config.world_extraction.mode!='off':
+        raise ValueError('Перенос подтверждения извлечённого мира ещё не поддержан: нужны точный источник, история кандидата и проверяемое решение. Исходный Story сохранён; подтверждение не удаляется и не подделывается.')
     context=value.get('execution_context',{})
     safe_context={'publish_policy','story_rebuild_source_job_id','pipeline_frozen','story_archive_import'}
+    if factual:safe_context|={'factual_review',*DISPATCH_FIELDS}
     if set(value)!={'id','mode','kind','revision','config','execution_context'}:
         raise ValueError('Неизвестный контракт исходного задания архива.')
-    if value.get('mode')!='story' or config.mode!='story' or config.channel_id or config.episode_id or set(context)-safe_context:
-        raise ValueError('Перенос пока поддерживает отдельный Story без AutoTube/factual execution context. Исходное задание сохранено; sealed episode/ledger перенос ещё не реализован.')
-    if ('publish_policy' in context and context['publish_policy']!='never') or ('pipeline_frozen' in context and type(context['pipeline_frozen']) is not bool):
+    if value.get('mode')!='story' or config.mode!='story' or (not factual and (config.channel_id or config.episode_id)) or set(context)-safe_context:
+        raise ValueError('Этот тип Story или execution context пока не поддерживает перенос. Исходное задание и его доказательства сохранены; чужие полномочия не импортируются.')
+    if factual and not context.get('factual_review'):raise ValueError('Factual proof has no native execution binding')
+    if ('publish_policy' in context and context['publish_policy'] not in ({'never','scheduled'} if factual else {'never'})) or ('pipeline_frozen' in context and type(context['pipeline_frozen']) is not bool):
         raise ValueError('Архив не переносит полномочия выполнения или публикации.')
     if 'story_rebuild_source_job_id' in context and not re.fullmatch(r'[a-f0-9]{32}',str(context['story_rebuild_source_job_id'])):
         raise ValueError('Некорректная ссылка на исходное задание; чужое задание не импортируется.')
@@ -157,10 +164,10 @@ def export_job(store,ident,request:ExportRequest):
     from autotube.story import _restore_completed_story
     directory=store.directory;job=store.job(ident);root=directory/'jobs'/ident
     source={key:job[key] for key in ('id','mode','kind','revision','config','execution_context')}
-    config=_supported(source)
+    config=_supported(source,factual=bool(source['execution_context'].get('factual_review')))
     if job['status']!='completed':raise Conflict('Для переносимого архива нужен завершённый Story.')
     with _edit_lock(root):
-        completed=_restore_completed_story(config,root,JobContext(directory,ident,store.asset,lambda:False,lambda *_:None))
+        completed=_restore_completed_story(config,root,JobContext(directory,ident,store.asset,lambda:False,lambda *_:None,execution_context=source['execution_context']))
         if completed is None:raise ValueError('Нет проверенного completion исходного Story.')
         try:receipt=_json(contained_file(root,'cache-inputs.json').read_bytes())
         except FileNotFoundError:raise ValueError('В старом результате нет точного списка cache inputs. Сначала выполните обычную cache-only пересборку в новое задание; генерация не нужна.') from None
@@ -207,6 +214,14 @@ def export_job(store,ident,request:ExportRequest):
                           'bytes':len(item) if isinstance(item,bytes) else item.stat().st_size,'original_sha256':file_hash(path)})
         contents['revision-config.json']=_raw(source)
         files.append({'name':'revision-config.json','sha256':hashlib.sha256(contents['revision-config.json']).hexdigest(),'bytes':len(contents['revision-config.json']),'original_sha256':digest(source)})
+        factual=None
+        if source['execution_context'].get('factual_review'):
+            from .story_factual_archives import collect_closure
+            closure,proof_blobs=collect_closure(store,job,config)
+            if closure.assets and not request.include_factual_sources:
+                raise ValueError('Для полного factual архива явно включите исходные файлы доказательств; без них перенос не выполняется.')
+            factual=closure.model_dump();_check_tokens(factual,set())
+            blobs.update(proof_blobs)
         reference=None
         if config.reference_profiles:
             exported=export_archive(directory,store,ArchiveRequest(bindings=config.reference_profiles,include_source_media=request.include_reference_sources))
@@ -214,6 +229,7 @@ def export_job(store,ident,request:ExportRequest):
             reference={'sha256':exported['sha256'],'bytes':exported['bytes']};blobs[exported['sha256']]=path
         value={'job_id':ident,'revision':job['revision'],'files':files,'portable':{'version':1,'authentication':'external_history_not_authenticated',
                'source_completion_sha256':file_hash(root/'completion.json'),'cache':entries,'reference_archive':reference}}
+        if factual is not None:value['portable']['factual']=factual
         value['portable']['digest']=_portable_digest(value);RevisionManifest.model_validate(value)
         manifest_bytes=_raw(value)
         if len(manifest_bytes)>MAX_MANIFEST:raise ValueError('Описание переносимого архива превышает предел документа.')
@@ -284,6 +300,10 @@ def _stage_job_contents(store,path,staging):
             row=manifest.portable.reference_archive
             if row.sha256 in blobs and blobs[row.sha256]!=row:raise ValueError('Конфликт reference archive blob.')
             blobs[row.sha256]=row
+        if manifest.portable.factual:
+            for row in [*manifest.portable.factual.files.values(),*manifest.portable.factual.assets.values()]:
+                if row.sha256 in blobs and blobs[row.sha256]!=row:raise ValueError('Конфликт factual proof blob.')
+                blobs[row.sha256]=row
         expected_names={'revision-manifest.json',*native,*('portable/blobs/'+sha for sha in blobs)}
         if set(names)!=expected_names:raise ValueError('ZIP содержит посторонний путь, задание или пропущенные материалы.')
         (staging/'native').mkdir();(staging/'blobs').mkdir()
@@ -299,7 +319,19 @@ def _stage_job_contents(store,path,staging):
         source=staging/'native'/name
         if source.stat().st_size>MAX_MANIFEST:raise ValueError('JSON результата превышает предел документа.')
         documents[name]=_json(source.read_bytes())
-    source=documents['revision-config.json'];config=_supported(source)
+    source=documents['revision-config.json'];config=_supported(source,factual=manifest.portable.factual is not None)
+    if manifest.portable.factual:
+        from .story_factual_archives import validate_closure,validate_dispatch_context
+        closure=manifest.portable.factual;proof_root=staging/'factual-documents';proof_root.mkdir()
+        for name,row in closure.files.items():
+            destination=contained_file(proof_root,name,required=False);destination.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(staging/'blobs'/row.sha256,destination)
+        assets={ident:staging/'blobs'/row.sha256 for ident,row in closure.assets.items()}
+        view,_=validate_closure(closure,proof_root,assets,config,store.directory)
+        if view._read('factual-render-binding.json')!=source['execution_context']['factual_review']:
+            raise ValueError('Factual closure does not match the source execution binding')
+        validate_dispatch_context(source['execution_context'],closure)
+        _check_tokens(closure.model_dump(),set())
     if source['id']!=manifest.job_id or source['revision']!=manifest.revision:raise ValueError('Revision ZIP относится к другому исходному заданию.')
     from autotube.story import _completed_story_identity
     completion=documents['completion.json']
@@ -375,7 +407,7 @@ def inspect_job_archive(store,path):
         manifest,documents=_stage_job(store,path,Path(temporary))
     return {'archive_sha256':file_hash(path),'manifest_digest':manifest.portable.digest,'source_job_id':manifest.job_id,
             'title':documents['revision-config.json']['config']['title'],'cache_entries':len(manifest.portable.cache),
-            'profiles_included':bool(manifest.portable.reference_archive),'authentication':'external_history_not_authenticated',
+            'profiles_included':bool(manifest.portable.reference_archive),'factual_proof_included':bool(manifest.portable.factual),'authentication':'external_history_not_authenticated',
             'requires_explicit_acceptance':True,'paid_calls':0,'source_files_preserved':True,'ready_to_generate':False}
 
 
@@ -399,11 +431,12 @@ def import_job_archive(store,path,*,expected_sha256,accept_external_history=Fals
         saved_intent=intent_path.exists()
         if saved_intent:
             intent=_json(intent_path.read_bytes())
-            if intent.get('archive_sha256')!=expected_sha256 or intent.get('manifest_digest')!=manifest.portable.digest or not re.fullmatch(r'[a-f0-9]{32}',intent.get('local_job_id','')):
+            if intent.get('archive_sha256')!=expected_sha256 or intent.get('manifest_digest')!=manifest.portable.digest or intent.get('factual_digest')!=(manifest.portable.factual.digest if manifest.portable.factual else None) or not re.fullmatch(r'[a-f0-9]{32}',intent.get('local_job_id','')):
                 raise Conflict('Журнал переноса повреждён; автоматическая замена запрещена.')
         else:
             intent={'archive_sha256':expected_sha256,'manifest_digest':manifest.portable.digest,'local_job_id':uuid.uuid4().hex,
                     'source_job_id':manifest.job_id,'accepted_at':timestamp(),'authentication':'external_history_not_authenticated'}
+        if manifest.portable.factual:intent['factual_digest']=manifest.portable.factual.digest
         local_id=intent['local_job_id'];job_root=directory/'jobs'/local_id
         with store.connection() as db:
             existing=db.execute('SELECT id,external_id FROM jobs WHERE id=? OR external_id=?',(local_id,'story-archive:'+expected_sha256)).fetchall()
@@ -442,10 +475,17 @@ def import_job_archive(store,path,*,expected_sha256,accept_external_history=Fals
             target=contained_file(job_root,'archive-evidence/'+name,required=False)
             if target.exists() and file_hash(target)!=file_hash(staging/'native'/name):
                 raise Conflict('Неизменная исходная история архива повреждена; повтор не заменил её.')
+        if manifest.portable.factual:
+            from .story_factual_archives import preflight_closure
+            preflight_closure(directory,manifest.portable.factual)
         # Durable intent/origin precedes every imported cache manifest/job file.
         atomic_json(intent_path,intent)
         job_root.mkdir(parents=True,exist_ok=True)
         atomic_json(job_root/'archive-import.json',intent)
+        if manifest.portable.factual:
+            from .story_factual_archives import install_closure
+            closure=manifest.portable.factual
+            install_closure(directory,closure,{row.sha256:staging/'blobs'/row.sha256 for row in (*closure.files.values(),*closure.assets.values())},origin)
         reference=manifest.portable.reference_archive
         reference_receipt=None
         if reference:
@@ -472,6 +512,9 @@ def import_job_archive(store,path,*,expected_sha256,accept_external_history=Fals
         from autotube.models import StoryConfig
         active_config=StoryConfig.model_validate(documents['revision-config.json']['config']).model_copy(update={'generation_policy':'cache_only','paid_generation_approved':False,'budget_override_approved':False}).model_dump(mode='json')
         context={'publish_policy':'never','story_archive_import':origin}
+        if manifest.portable.factual:
+            context['factual_review']=documents['revision-config.json']['execution_context']['factual_review']
+            context['sealed_factual']={'version':1,'digest':manifest.portable.factual.digest,'archive_sha256':expected_sha256}
         result=local_documents['completion.json']['result']|{'imported_external_result':True,'archive_origin':origin,'import_operation_paid_calls':0,
                     'files':sorted(active_names|{'archive-import.json'})}
         now=timestamp()
@@ -497,7 +540,7 @@ def register_job_archives(app,directory,store):
     @app.post('/api/story/jobs/{ident}/history/{revision}/export')
     def export(ident:str,revision:int,body:ExportRequest):
         from .job_revisions import _snapshot
-        return _snapshot(store,ident,revision,portable=True,include_reference_sources=body.include_reference_sources)
+        return _snapshot(store,ident,revision,portable=True,include_reference_sources=body.include_reference_sources,include_factual_sources=body.include_factual_sources)
 
     @app.get('/api/story/archives/exports/{ident}')
     def download(ident:str):

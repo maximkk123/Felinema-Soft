@@ -16,6 +16,7 @@ from studio.language_profiles import LanguageProfile, TranslationSettings, resol
 from studio.local_images import LocalImageConfig
 from studio.pronunciation import PronunciationDictionary
 from studio.story_world import StoryWorld
+from studio.story_world_extraction import WorldExtractionConfig
 from studio.story_reference_models import StoryReferenceBinding
 from studio.story_subtitle_delivery import StorySubtitleDelivery
 from .gemini import GeminiTextConfig
@@ -124,6 +125,7 @@ class StoryConfig(BaseModel):
     recurring_characters: list[dict] = Field(default_factory=list, max_length=30)
     style_profile: dict = Field(default_factory=dict)
     world_state: StoryWorld = Field(default_factory=StoryWorld)
+    world_extraction: WorldExtractionConfig = Field(default_factory=WorldExtractionConfig)
     reference_profiles: list[StoryReferenceBinding] = Field(default_factory=list, max_length=20)
     visual_references: list[VisualReference] = Field(default_factory=list, max_length=200)
     character_lock: bool = False

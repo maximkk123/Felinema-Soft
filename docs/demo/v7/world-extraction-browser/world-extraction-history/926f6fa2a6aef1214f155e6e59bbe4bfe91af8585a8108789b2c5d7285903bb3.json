@@ -1,0 +1,178 @@
+{
+  "job_id": "56c5fda0a8c84b0da4b7acfd4adb6d91",
+  "identity": "90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
+  "binding": {
+    "preparation_sha256": "896d3edd3ac12c5b02c3a354743c31c9c58b197ad38d389e042586026626307a",
+    "version": "world-extraction-v1",
+    "source_sha256": "2811303dca285d460518e401bb6d50d0d093d8977394353a313573118f3d9dc2",
+    "baseline_world_sha256": "daee238e4a9f22c288a8a539adc2bc11ec95a426c80c004c58346901783dc48a",
+    "settings": {
+      "mode": "review",
+      "max_output_tokens": 8192
+    },
+    "provider": "openai",
+    "model": "fixture-world-model",
+    "character_mode": "auto",
+    "provider_profile": {
+      "model": "fixture-world-model",
+      "key_env": "OPENAI_API_KEY",
+      "max_output_tokens": 8192
+    }
+  },
+  "source": {
+    "narration": "Мара пришла в синем пальто. Мара держала ключ.\n\nМара надела красный плащ и оставила ключ на столе.\n\nМара вернулась в красном плаще. Ключ остался на столе.",
+    "blocks": [
+      {
+        "block_id": "arrival",
+        "text": "Мара пришла в синем пальто. Мара держала ключ.",
+        "sha256": "e855fbdf55ab007c3bae4bcfc1748cd031f00a1274abd9a7d844555b67ca75b1"
+      },
+      {
+        "block_id": "change",
+        "text": "Мара надела красный плащ и оставила ключ на столе.",
+        "sha256": "dfdaa9bef17711b6495bd48fd508a3f4c4f303e4df14396ae6039cbf7fb10a3c"
+      },
+      {
+        "block_id": "last",
+        "text": "Мара вернулась в красном плаще. Ключ остался на столе.",
+        "sha256": "6276893b8ada94c5e6ad6ef98d6df32ed14de711e3fe747c44d36578fad658ff"
+      }
+    ],
+    "prepared_script_cache_key": "896d3edd3ac12c5b02c3a354743c31c9c58b197ad38d389e042586026626307a",
+    "sha256": "2811303dca285d460518e401bb6d50d0d093d8977394353a313573118f3d9dc2"
+  },
+  "status": "awaiting_review",
+  "quote": {
+    "stage": "world_extract",
+    "units": 1,
+    "unit": "full_script_request",
+    "estimated_usd": 0.1,
+    "price_status": "conservative_user_reservation",
+    "provider": "openai",
+    "model": "fixture-world-model",
+    "errors": [],
+    "max_source_characters": 30000,
+    "max_output_tokens": 8192,
+    "max_cost_usd": 0.5,
+    "semantic_accuracy_verified": false
+  },
+  "candidate": {
+    "world": {
+      "schema_version": 1,
+      "id": "story-world",
+      "version": 1,
+      "entities": [
+        {
+          "entity_id": "mara",
+          "name": "Мара",
+          "version": 1,
+          "references": [],
+          "initial": {
+            "clothing": "синее пальто"
+          },
+          "kind": "character",
+          "traits": {
+            "appearance": "",
+            "proportions": "",
+            "distinctive_features": []
+          }
+        }
+      ],
+      "scenes": [
+        {
+          "block_id": "arrival",
+          "visible_entity_ids": [
+            "mara"
+          ],
+          "transitions": []
+        },
+        {
+          "block_id": "change",
+          "visible_entity_ids": [
+            "mara"
+          ],
+          "transitions": [
+            {
+              "id": "cloak",
+              "entity_id": "mara",
+              "moment": "before_scene",
+              "patch": {
+                "clothing": "красный плащ"
+              },
+              "reason": "Fixture: explicit costume change",
+              "evidence": {
+                "source_sha256": "dfdaa9bef17711b6495bd48fd508a3f4c4f303e4df14396ae6039cbf7fb10a3c",
+                "start": 0,
+                "end": 50,
+                "quote": "Мара надела красный плащ и оставила ключ на столе."
+              }
+            }
+          ]
+        },
+        {
+          "block_id": "last",
+          "visible_entity_ids": [
+            "mara"
+          ],
+          "transitions": []
+        }
+      ]
+    },
+    "covered_block_ids": [
+      "arrival",
+      "change",
+      "last"
+    ],
+    "field_evidence": [
+      {
+        "entity_id": "mara",
+        "field": "/name",
+        "block_id": "arrival",
+        "evidence": {
+          "source_sha256": "e855fbdf55ab007c3bae4bcfc1748cd031f00a1274abd9a7d844555b67ca75b1",
+          "start": 0,
+          "end": 46,
+          "quote": "Мара пришла в синем пальто. Мара держала ключ."
+        }
+      },
+      {
+        "entity_id": "mara",
+        "field": "/initial/clothing",
+        "block_id": "arrival",
+        "evidence": {
+          "source_sha256": "e855fbdf55ab007c3bae4bcfc1748cd031f00a1274abd9a7d844555b67ca75b1",
+          "start": 0,
+          "end": 46,
+          "quote": "Мара пришла в синем пальто. Мара держала ключ."
+        }
+      }
+    ],
+    "unresolved": [],
+    "limitations": [
+      "Synthetic HTTP fixture; no live semantic accuracy claim.",
+      "User-reviewed fixture: exact three blocks checked."
+    ]
+  },
+  "source_sha256": "2811303dca285d460518e401bb6d50d0d093d8977394353a313573118f3d9dc2",
+  "baseline_world_sha256": "daee238e4a9f22c288a8a539adc2bc11ec95a426c80c004c58346901783dc48a",
+  "decision": null,
+  "semantic_accuracy_verified": false,
+  "visual_identity_verified": false,
+  "candidate_sha256": "03ba6da761b41be7c10dd0e8cd83ae3b771421d43fc2e6fcfbbd60c78901c299",
+  "provider_operations": [
+    {
+      "operation_id": "86b4c1ba1b784c1bacf35234058ed258",
+      "request_hash": "0669547dfe413dff215b0f1cb4602a431c7b7aff38181b728fcd324510b89c52",
+      "provider": "openai_compatible",
+      "model": "fixture-world-model",
+      "status": "succeeded",
+      "stage": "world_extract:90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
+      "reservation_micros": 100000,
+      "confirmed_micros": null
+    }
+  ],
+  "response_file": "world-response-90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8.json",
+  "response_sha256": "dde33ef2642082886d7988884d4bb6ba191c16e2b987c975e8c61c7407be3e82",
+  "edited_by_user": true,
+  "error": null
+}

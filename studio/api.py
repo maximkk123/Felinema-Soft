@@ -452,6 +452,8 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
         bindings = snapshot_reference_bindings(effective.visual_references, store.asset)
         return {**world_plan(cfg), 'resolved_references':bindings, 'reference_bytes_checked':True}
 
+    from .story_world_extraction import register_world_extraction
+    register_world_extraction(app,directory,store)
     from .story_editor import register_story_editor
     register_story_editor(app, directory, store, enqueue, lambda payload: preflight(JobPayload.model_validate(payload)))
     from .story_variants import register_story_variants

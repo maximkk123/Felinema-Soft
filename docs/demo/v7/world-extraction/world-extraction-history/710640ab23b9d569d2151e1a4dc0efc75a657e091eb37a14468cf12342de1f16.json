@@ -1,0 +1,60 @@
+{
+  "job_id": "0536bba546914d07ae40ebb4eeefacc6",
+  "identity": "6176886ecf335126659391ab3674bc43eed1274890a92f6a6273c28b356feb44",
+  "binding": {
+    "preparation_sha256": "e4adb32c66a30957a465c93e5ebea63a63e5f7ca6f8869692bf7f53d66b83210",
+    "version": "world-extraction-v1",
+    "source_sha256": "f78572296873d9e5fcd3a180b40054c58791bbccf873a1986e53523d227429e7",
+    "baseline_world_sha256": "daee238e4a9f22c288a8a539adc2bc11ec95a426c80c004c58346901783dc48a",
+    "settings": {
+      "mode": "review",
+      "max_output_tokens": 8192
+    },
+    "provider": "openai",
+    "model": "fixture-world-model",
+    "character_mode": "auto",
+    "provider_profile": {
+      "model": "fixture-world-model",
+      "key_env": "OPENAI_API_KEY",
+      "max_output_tokens": 8192
+    }
+  },
+  "source": {
+    "narration": "Мара пришла в синем пальто. Мара держала ключ.\n\nМара надела красный плащ и оставила ключ на столе.\n\nМара вернулась в красном плаще. Ключ остался на столе.",
+    "blocks": [
+      {
+        "block_id": "arrival",
+        "text": "Мара пришла в синем пальто. Мара держала ключ.",
+        "sha256": "e855fbdf55ab007c3bae4bcfc1748cd031f00a1274abd9a7d844555b67ca75b1"
+      },
+      {
+        "block_id": "change",
+        "text": "Мара надела красный плащ и оставила ключ на столе.",
+        "sha256": "dfdaa9bef17711b6495bd48fd508a3f4c4f303e4df14396ae6039cbf7fb10a3c"
+      },
+      {
+        "block_id": "last",
+        "text": "Мара вернулась в красном плаще. Ключ остался на столе.",
+        "sha256": "6276893b8ada94c5e6ad6ef98d6df32ed14de711e3fe747c44d36578fad658ff"
+      }
+    ],
+    "prepared_script_cache_key": "e4adb32c66a30957a465c93e5ebea63a63e5f7ca6f8869692bf7f53d66b83210",
+    "sha256": "f78572296873d9e5fcd3a180b40054c58791bbccf873a1986e53523d227429e7"
+  },
+  "status": "generating",
+  "quote": {
+    "stage": "world_extract",
+    "units": 1,
+    "unit": "full_script_request",
+    "estimated_usd": 0.1,
+    "price_status": "conservative_user_reservation",
+    "provider": "openai",
+    "model": "fixture-world-model",
+    "errors": [],
+    "max_source_characters": 30000,
+    "max_output_tokens": 8192,
+    "max_cost_usd": 0.5,
+    "semantic_accuracy_verified": false
+  },
+  "decision": null
+}

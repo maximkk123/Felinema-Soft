@@ -1,0 +1,14 @@
+{
+  "job_id": "4acf309612ec4698bcecbc876de92360",
+  "mode": "adapt",
+  "original_config_unchanged": true,
+  "same_job": true,
+  "prepared_script_reused_on_resume": true,
+  "all_prepared_words_preserved": true,
+  "generated_duration_guard_verified": true,
+  "model_transport": "synthetic HTTP contract",
+  "real_voice": "eSpeak",
+  "real_render": "FFmpeg",
+  "live_semantic_accuracy_verified": false,
+  "visual_identity_verified": false
+}

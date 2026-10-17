@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.691" timestamp="2026-10-17T22:25:30.774155+00:00" hostname="289de4c015c2"><testcase classname="tests.test_world_extraction_v7" name="test_actual_worker_pauses_then_same_job_renders_full_espeak_ffmpeg_story" time="5.165"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'Перенос подтверждения извлечённого мира'&#10; Input: 'Перенос пока поддерживает отдельный Story без AutoTube/factual execution context. Исходное задание сохранено; sealed episode/ledger перенос ещё не реализован.'">setup = (StoryConfig(mode='story', title='Новая история', input_mode='script', script_source='user', generation_policy='allow'...tual_worker_pauses_then0/jobs/49fae53c60c24e0497e2f6fa498dcbd8'), &lt;studio.runtime.JobContext object at 0x7f2e349e6ab0&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f2e34437ce0&gt;
+
+    def test_actual_worker_pauses_then_same_job_renders_full_espeak_ffmpeg_story(setup,monkeypatch):
+        """Only model transport is synthetic; worker, speech, render and API are real."""
+        import os
+        import shutil
+        from pathlib import Path
+        from fastapi.testclient import TestClient
+        from studio.api import create_app
+        from studio.worker import Worker
+        from studio.media import verify_video
+        cfg,store,job,root,ctx=setup;calls=[]
+        def handler(req):
+            payload=json.loads(req.content);prompt=payload['messages'][0]['content'];calls.append(prompt)
+            return response(candidate(cfg) if prompt.startswith('Extract the world') else {'title':'Мара и ключ','description':'Synthetic metadata contract for actual local rendering.','tags':['история']})
+        actual=ProviderClient.__init__
+        def client_init(self,*args,**kwargs):kwargs['transport']=httpx.MockTransport(handler);actual(self,*args,**kwargs)
+        monkeypatch.setattr(ProviderClient,'__init__',client_init)
+        worker=Worker(store.directory);worker.execute_job(store.job(job['id']))
+        paused=store.job(job['id']);assert paused['status']=='paused',paused.get('error')
+        assert not list(root.glob('*.wav')) and not list(root.glob('*.mp4'))
+        api=TestClient(create_app(store.directory),headers={'X-Felinema':'1'})
+        record=api.get(f"/api/story/jobs/{job['id']}/world/extraction").json()
+        accepted=api.post(f"/api/story/jobs/{job['id']}/world/extraction/approve",json=decision(record).model_dump())
+        assert accepted.status_code==200,accepted.text
+        resumed=api.post(f"/api/story/jobs/{job['id']}/resume",json={'expected_revision':0})
+        assert resumed.status_code==200,resumed.text
+        worker.execute_job(store.claim_job())
+        completed=store.job(job['id']);assert completed['status']=='completed',completed.get('error')
+        rendered=json.loads((root/'blocks.json').read_text())
+        assert [row['narration'] for row in rendered['scenes']]==[block.text for block in cfg.story_blocks]
+        world=json.loads((root/'world-state.json').read_text())
+        assert world['scenes'][-1]['rendered']['key']['condition']=='на столе'
+        assert world['semantic_visual_review'] is False
+        report=verify_video(root/'output.mp4')
+        assert report['decoded'] and report['verified']
+        assert len([prompt for prompt in calls if prompt.startswith('Extract the world')])==1
+        assert len(store.jobs())==1 and completed['execution_context']==job['execution_context']
+        # The original complete result remains reusable after financial permission
+        # is withdrawn; no new metadata/world request may be bought.
+        before=len(calls)
+        from autotube.story import run_story
+        persisted_cfg=StoryConfig.model_validate(completed['config'])
+        cached_cfg=persisted_cfg.model_copy(update={'paid_generation_approved':False,'max_video_budget_usd':0,'world_extraction':cfg.world_extraction.model_copy(update={'max_cost_usd':.01})})
+        monkeypatch.delenv('OPENAI_API_KEY')
+        restored=run_story(cached_cfg,root,ctx)
+        assert restored['completed_result_reused'] and len(calls)==before
+        # A finished video alone cannot make its separately approved world portable.
+        # Until the archive has an approval resolver, refuse before producing a ZIP.
+        from studio.story_job_archives import export_job,ExportRequest
+        proof_before=(root/'world-extraction.json').read_bytes()
+        with pytest.raises(ValueError,match='Перенос подтверждения извлечённого мира'):
+&gt;           export_job(store,job['id'],ExportRequest())
+
+tests/test_world_extraction_v7.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+studio/story_job_archives.py:160: in export_job
+    config=_supported(source)
+           ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = {'config': {'adapt_script': False, 'animated_scene_count': 0, 'animation_block_ids': None, 'animation_mode': 'loop', ....olicy': 'never', 'workspace_monthly_limit_usd': 2}, 'id': '49fae53c60c24e0497e2f6fa498dcbd8', 'kind': 'automatic', ...}
+
+    def _supported(value):
+        """Do not silently discard a reference, permission or proof we cannot move."""
+        from autotube.models import StoryConfig
+        config=StoryConfig.model_validate(value['config'])
+        context=value.get('execution_context',{})
+        safe_context={'publish_policy','story_rebuild_source_job_id','pipeline_frozen','story_archive_import'}
+        if set(value)!={'id','mode','kind','revision','config','execution_context'}:
+            raise ValueError('Неизвестный контракт исходного задания архива.')
+        if value.get('mode')!='story' or config.mode!='story' or config.channel_id or config.episode_id or set(context)-safe_context:
+&gt;           raise ValueError('Перенос пока поддерживает отдельный Story без AutoTube/factual execution context. Исходное задание сохранено; sealed episode/ledger перенос ещё не реализован.')
+E           ValueError: Перенос пока поддерживает отдельный Story без AutoTube/factual execution context. Исходное задание сохранено; sealed episode/ledger перенос ещё не реализован.
+
+studio/story_job_archives.py:75: ValueError
+
+During handling of the above exception, another exception occurred:
+
+setup = (StoryConfig(mode='story', title='Новая история', input_mode='script', script_source='user', generation_policy='allow'...tual_worker_pauses_then0/jobs/49fae53c60c24e0497e2f6fa498dcbd8'), &lt;studio.runtime.JobContext object at 0x7f2e349e6ab0&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f2e34437ce0&gt;
+
+    def test_actual_worker_pauses_then_same_job_renders_full_espeak_ffmpeg_story(setup,monkeypatch):
+        """Only model transport is synthetic; worker, speech, render and API are real."""
+        import os
+        import shutil
+        from pathlib import Path
+        from fastapi.testclient import TestClient
+        from studio.api import create_app
+        from studio.worker import Worker
+        from studio.media import verify_video
+        cfg,store,job,root,ctx=setup;calls=[]
+        def handler(req):
+            payload=json.loads(req.content);prompt=payload['messages'][0]['content'];calls.append(prompt)
+            return response(candidate(cfg) if prompt.startswith('Extract the world') else {'title':'Мара и ключ','description':'Synthetic metadata contract for actual local rendering.','tags':['история']})
+        actual=ProviderClient.__init__
+        def client_init(self,*args,**kwargs):kwargs['transport']=httpx.MockTransport(handler);actual(self,*args,**kwargs)
+        monkeypatch.setattr(ProviderClient,'__init__',client_init)
+        worker=Worker(store.directory);worker.execute_job(store.job(job['id']))
+        paused=store.job(job['id']);assert paused['status']=='paused',paused.get('error')
+        assert not list(root.glob('*.wav')) and not list(root.glob('*.mp4'))
+        api=TestClient(create_app(store.directory),headers={'X-Felinema':'1'})
+        record=api.get(f"/api/story/jobs/{job['id']}/world/extraction").json()
+        accepted=api.post(f"/api/story/jobs/{job['id']}/world/extraction/approve",json=decision(record).model_dump())
+        assert accepted.status_code==200,accepted.text
+        resumed=api.post(f"/api/story/jobs/{job['id']}/resume",json={'expected_revision':0})
+        assert resumed.status_code==200,resumed.text
+        worker.execute_job(store.claim_job())
+        completed=store.job(job['id']);assert completed['status']=='completed',completed.get('error')
+        rendered=json.loads((root/'blocks.json').read_text())
+        assert [row['narration'] for row in rendered['scenes']]==[block.text for block in cfg.story_blocks]
+        world=json.loads((root/'world-state.json').read_text())
+        assert world['scenes'][-1]['rendered']['key']['condition']=='на столе'
+        assert world['semantic_visual_review'] is False
+        report=verify_video(root/'output.mp4')
+        assert report['decoded'] and report['verified']
+        assert len([prompt for prompt in calls if prompt.startswith('Extract the world')])==1
+        assert len(store.jobs())==1 and completed['execution_context']==job['execution_context']
+        # The original complete result remains reusable after financial permission
+        # is withdrawn; no new metadata/world request may be bought.
+        before=len(calls)
+        from autotube.story import run_story
+        persisted_cfg=StoryConfig.model_validate(completed['config'])
+        cached_cfg=persisted_cfg.model_copy(update={'paid_generation_approved':False,'max_video_budget_usd':0,'world_extraction':cfg.world_extraction.model_copy(update={'max_cost_usd':.01})})
+        monkeypatch.delenv('OPENAI_API_KEY')
+        restored=run_story(cached_cfg,root,ctx)
+        assert restored['completed_result_reused'] and len(calls)==before
+        # A finished video alone cannot make its separately approved world portable.
+        # Until the archive has an approval resolver, refuse before producing a ZIP.
+        from studio.story_job_archives import export_job,ExportRequest
+        proof_before=(root/'world-extraction.json').read_bytes()
+&gt;       with pytest.raises(ValueError,match='Перенос подтверждения извлечённого мира'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'Перенос подтверждения извлечённого мира'
+E        Input: 'Перенос пока поддерживает отдельный Story без AutoTube/factual execution context. Исходное задание сохранено; sealed episode/ledger перенос ещё не реализован.'
+
+tests/test_world_extraction_v7.py:191: AssertionError</failure></testcase></testsuite></testsuites>

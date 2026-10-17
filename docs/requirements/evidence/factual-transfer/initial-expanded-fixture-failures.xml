@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="26" time="59.693" timestamp="2026-10-17T22:26:20.072892+00:00" hostname="289de4c015c2"><testcase classname="tests.test_factual_story_archives_v7" name="test_completed_factual_source_and_final_proof_survive_fresh_immediate_cache_only[url]" time="16.003" /><testcase classname="tests.test_factual_story_archives_v7" name="test_completed_factual_source_and_final_proof_survive_fresh_immediate_cache_only[asset]" time="4.627" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_sources_require_explicit_copy_and_api_forwards_choice" time="0.640"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'include_factual_sources'&#10; Input: 'Для полного factual архива явно включите исходные файлы доказательств; без них перенос не выполняется.'">completed_factual_cases = {'asset': {'calls': [{'max_tokens': 2000, 'model': 'fixture-editorial-a', 'prompt': 'Return JSON {usable_source_ids:[]...": "Unavailable before voice. Return chapter labels only; no timestamp or duration may be invented."\n}\n', ...}, ...}}
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-176/test_factual_sources_require_e0')
+
+    def test_factual_sources_require_explicit_copy_and_api_forwards_choice(completed_factual_cases,tmp_path):
+        case=completed_factual_cases['asset']
+        with pytest.raises(ValueError,match='include_factual_sources'):
+&gt;           archive_of(case)
+
+tests/test_factual_story_archives_v7.py:119:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests/test_factual_story_archives_v7.py:57: in archive_of
+    exported=export_job(source,job['id'],ExportRequest(include_factual_sources=sources))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = &lt;studio.store.Store object at 0x7f0679fcda60&gt;
+ident = '7ff58b757dc048baaee8366ee65bfb06'
+request = ExportRequest(include_reference_sources=False, include_factual_sources=False)
+
+    def export_job(store,ident,request:ExportRequest):
+        from .job_revisions import _edit_lock
+        from autotube.story import _restore_completed_story
+        directory=store.directory;job=store.job(ident);root=directory/'jobs'/ident
+        source={key:job[key] for key in ('id','mode','kind','revision','config','execution_context')}
+        config=_supported(source,factual=bool(source['execution_context'].get('factual_review')))
+        if job['status']!='completed':raise Conflict('Для переносимого архива нужен завершённый Story.')
+        with _edit_lock(root):
+            completed=_restore_completed_story(config,root,JobContext(directory,ident,store.asset,lambda:False,lambda *_:None,execution_context=source['execution_context']))
+            if completed is None:raise ValueError('Нет проверенного completion исходного Story.')
+            try:receipt=_json(contained_file(root,'cache-inputs.json').read_bytes())
+            except FileNotFoundError:raise ValueError('В старом результате нет точного списка cache inputs. Сначала выполните обычную cache-only пересборку в новое задание; генерация не нужна.') from None
+            if receipt.get('schema_version')!=1 or receipt.get('scope')!='exact_native_story_cache_dependencies':raise ValueError('Версия cache receipt не поддерживается.')
+            canonical={key:value for key,value in receipt.items() if key!='digest'}
+            if hashlib.sha256(json.dumps(canonical,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()!=receipt['digest']:raise ValueError('Cache receipt повреждён.')
+            contents={};files=[];blobs={};entries=[]
+            for row in receipt['entries']:
+                relative=row['directory']
+                if not CACHE_DIR.fullmatch(relative):raise ValueError('Неизвестная native cache directory; перенос не угадывает её смысл.')
+                folder=contained_file(directory/'cache/story',relative+'/manifest.json').parent
+                manifest=folder/'manifest.json'
+                if file_hash(manifest)!=row['manifest_sha256']:raise ValueError('Native cache manifest изменился после рендера.')
+                original=_json(manifest.read_bytes())
+                if original['files']!={name:part['sha256'] for name,part in row['files'].items()}:raise ValueError('Cache receipt не совпадает с native manifest.')
+                for name,part in row['files'].items():
+                    path=contained_file(folder,name)
+                    if not NATIVE_FILE.fullmatch(name) or path.stat().st_size!=part['bytes'] or file_hash(path)!=part['sha256']:raise ValueError('Материал native cache изменился после рендера.')
+                    if path.suffix=='.json':
+                        if path.stat().st_size&gt;MAX_MANIFEST:raise ValueError('Cache JSON превышает предел документа.')
+                        data=_json(path.read_bytes())
+                        if _transform(data,directory/'cache/story',root)!=data:
+                            raise ValueError('Этот cache result содержит локальные пути и требует отдельной миграции; он не экспортирован частично.')
+                    blobs[part['sha256']]=path
+                entries.append({'directory':relative,'manifest':_transform(original,directory/'cache/story',root),'files':row['files'],'original_manifest_sha256':row['manifest_sha256']})
+            source_completion=_json((root/'completion.json').read_bytes())
+            names=set(source_completion['files'])|{'completion.json'}
+            for name in sorted(names):
+                if not NATIVE_FILE.fullmatch(name) or Path(name).suffix not in SUFFIXES:raise ValueError('Файл результата не поддерживается переносимым revision ZIP.')
+                path=contained_file(root,name)
+                if name.endswith('.ffconcat'):
+                    # Export recipes are never needed to reuse native paid outputs;
+                    # do not transport executable path expressions from another PC.
+                    continue
+                if path.suffix=='.json':
+                    if path.stat().st_size&gt;MAX_MANIFEST:raise ValueError('Документ результата слишком велик.')
+                    contents[name]=_raw(_transform(_json(path.read_bytes()),directory/'cache/story',root))
+                else:
+                    if path.suffix in {'.srt','.vtt','.ass','.diff'} and str(directory.absolute()) in path.read_text(encoding='utf-8'):
+                        raise ValueError('Текстовый материал содержит непереносимый локальный путь.')
+                    contents[name]=path
+                item=contents[name]
+                files.append({'name':name,'sha256':hashlib.sha256(item).hexdigest() if isinstance(item,bytes) else file_hash(item),
+                              'bytes':len(item) if isinstance(item,bytes) else item.stat().st_size,'original_sha256':file_hash(path)})
+            contents['revision-config.json']=_raw(source)
+            files.append({'name':'revision-config.json','sha256':hashlib.sha256(contents['revision-config.json']).hexdigest(),'bytes':len(contents['revision-config.json']),'original_sha256':digest(source)})
+            factual=None
+            if source['execution_context'].get('factual_review'):
+                from .story_factual_archives import collect_closure
+                closure,proof_blobs=collect_closure(store,job,config)
+                if closure.assets and not request.include_factual_sources:
+&gt;                   raise ValueError('Для полного factual архива явно включите исходные файлы доказательств; без них перенос не выполняется.')
+E                   ValueError: Для полного factual архива явно включите исходные файлы доказательств; без них перенос не выполняется.
+
+studio/story_job_archives.py:222: ValueError
+
+During handling of the above exception, another exception occurred:
+
+completed_factual_cases = {'asset': {'calls': [{'max_tokens': 2000, 'model': 'fixture-editorial-a', 'prompt': 'Return JSON {usable_source_ids:[]...": "Unavailable before voice. Return chapter labels only; no timestamp or duration may be invented."\n}\n', ...}, ...}}
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-176/test_factual_sources_require_e0')
+
+    def test_factual_sources_require_explicit_copy_and_api_forwards_choice(completed_factual_cases,tmp_path):
+        case=completed_factual_cases['asset']
+&gt;       with pytest.raises(ValueError,match='include_factual_sources'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'include_factual_sources'
+E        Input: 'Для полного factual архива явно включите исходные файлы доказательств; без них перенос не выполняется.'
+
+tests/test_factual_story_archives_v7.py:118: AssertionError</failure></testcase><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[missing_final]" time="0.837" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[unknown_job]" time="0.680" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[traversal]" time="0.727" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[accepted]" time="0.640" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[publisher]" time="0.659" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[sources_date]" time="0.749" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[foreign_episode]" time="0.748" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[secret]" time="0.637" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[foreign_path]" time="0.722" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_zip_tamper_rejected_before_any_promotion[source_asset]" time="0.724" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[missing_checkpoint]" time="1.592" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[proof_bytes]" time="1.722" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[source_bytes]" time="1.769" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[origin]" time="1.972" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[receipt]" time="1.942" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[foreign_job]" time="2.029" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[paid]" time="2.014" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[auto]" time="1.912"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig&#10;generation_policy&#10;  Input should be 'allow' or 'cache_only' [type=literal_error, input_value='auto', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">completed_factual_cases = {'asset': {'calls': [{'max_tokens': 2000, 'model': 'fixture-editorial-a', 'prompt': 'Return JSON {usable_source_ids:[]...": "Unavailable before voice. Return chapter labels only; no timestamp or duration may be invented."\n}\n', ...}, ...}}
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-176/test_local_factual_replay_fail7')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f066a912480&gt;
+attack = 'auto'
+
+    @pytest.mark.parametrize('attack',['missing_checkpoint','proof_bytes','source_bytes','origin','receipt','foreign_job','paid','auto','publish','changed_words'])
+    def test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes(completed_factual_cases,tmp_path,monkeypatch,attack):
+        from autotube.factual_spoken import check_preparation_binding
+        path,exported=archive_of(completed_factual_cases['asset'],sources=True)
+        store=Store(tmp_path/'fresh');job=import_job_archive(store,path,expected_sha256=exported['sha256'],accept_external_history=True)['job']
+        context=job['execution_context'];config=StoryConfig.model_validate(job['config']);sealed=store.directory/'cache/story-factual'/context['sealed_factual']['digest']
+        if attack=='missing_checkpoint':(sealed/'documents/final-spoken/accepted.json').unlink()
+        elif attack=='proof_bytes':(sealed/'documents/quality_report.json').write_text('{}')
+        elif attack=='source_bytes':next((sealed/'assets').iterdir()).write_text('Same source ID, different actual bytes')
+        elif attack=='origin':atomic_json(sealed/'external-origins.json',[])
+        elif attack=='receipt':atomic_json(store.directory/'cache/story-archives/imports'/(exported['sha256']+'.json'),{})
+        elif attack=='foreign_job':job=store.enqueue({'mode':'story','config':job['config'],'execution_context':context})
+        elif attack=='paid':config.paid_generation_approved=True
+&gt;       elif attack=='auto':config.generation_policy='auto'
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_story_archives_v7.py:187:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+../Felinema-Soft/.venv/lib/python3.12/site-packages/pydantic/main.py:1112: in __setattr__
+    setattr_handler(self, name, value)  # call here to not memo on possibly unknown fields
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+model = StoryConfig(mode='story', title='Unterricht', input_mode='script', script_source='user', generation_policy='cache_only...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+name = 'generation_policy', val = 'auto'
+
+&gt;       'validate_assignment': lambda model, name, val: model.__pydantic_validator__.validate_assignment(model, name, val),  # pyright: ignore[reportAssignmentType]
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'private': _private_setattr_handler,
+        'cached_property': lambda model, name, val: model.__dict__.__setitem__(name, val),  # pyright: ignore[reportAttributeAccessIssue] (https://github.com/microsoft/pyright/issues/11548)
+        'extra_known': lambda model, name, val: _object_setattr(model, name, val),
+    }
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig
+E   generation_policy
+E     Input should be 'allow' or 'cache_only' [type=literal_error, input_value='auto', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+../Felinema-Soft/.venv/lib/python3.12/site-packages/pydantic/main.py:129: ValidationError</failure></testcase><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[publish]" time="1.951" /><testcase classname="tests.test_factual_story_archives_v7" name="test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes[changed_words]" time="1.923"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig&#10;  Value error, Сюжетные блоки должны сохранять весь сценарий в исходном порядке. [type=value_error, input_value=StoryConfig(mode='story',...'', local_device='auto'), input_type=StoryConfig]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/value_error">completed_factual_cases = {'asset': {'calls': [{'max_tokens': 2000, 'model': 'fixture-editorial-a', 'prompt': 'Return JSON {usable_source_ids:[]...": "Unavailable before voice. Return chapter labels only; no timestamp or duration may be invented."\n}\n', ...}, ...}}
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-176/test_local_factual_replay_fail9')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f06694d3ef0&gt;
+attack = 'changed_words'
+
+    @pytest.mark.parametrize('attack',['missing_checkpoint','proof_bytes','source_bytes','origin','receipt','foreign_job','paid','auto','publish','changed_words'])
+    def test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes(completed_factual_cases,tmp_path,monkeypatch,attack):
+        from autotube.factual_spoken import check_preparation_binding
+        path,exported=archive_of(completed_factual_cases['asset'],sources=True)
+        store=Store(tmp_path/'fresh');job=import_job_archive(store,path,expected_sha256=exported['sha256'],accept_external_history=True)['job']
+        context=job['execution_context'];config=StoryConfig.model_validate(job['config']);sealed=store.directory/'cache/story-factual'/context['sealed_factual']['digest']
+        if attack=='missing_checkpoint':(sealed/'documents/final-spoken/accepted.json').unlink()
+        elif attack=='proof_bytes':(sealed/'documents/quality_report.json').write_text('{}')
+        elif attack=='source_bytes':next((sealed/'assets').iterdir()).write_text('Same source ID, different actual bytes')
+        elif attack=='origin':atomic_json(sealed/'external-origins.json',[])
+        elif attack=='receipt':atomic_json(store.directory/'cache/story-archives/imports'/(exported['sha256']+'.json'),{})
+        elif attack=='foreign_job':job=store.enqueue({'mode':'story','config':job['config'],'execution_context':context})
+        elif attack=='paid':config.paid_generation_approved=True
+        elif attack=='auto':config.generation_policy='auto'
+        elif attack=='publish':context['publish_policy']='auto'
+&gt;       else:config.script_text+=' Unreviewed new words.'
+             ^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_story_archives_v7.py:189:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+../Felinema-Soft/.venv/lib/python3.12/site-packages/pydantic/main.py:1112: in __setattr__
+    setattr_handler(self, name, value)  # call here to not memo on possibly unknown fields
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+model = StoryConfig(mode='story', title='Unterricht', input_mode='script', script_source='user', generation_policy='cache_only...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+name = 'script_text'
+val = 'The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example. Unreviewed new words.'
+
+&gt;       'validate_assignment': lambda model, name, val: model.__pydantic_validator__.validate_assignment(model, name, val),  # pyright: ignore[reportAssignmentType]
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'private': _private_setattr_handler,
+        'cached_property': lambda model, name, val: model.__dict__.__setitem__(name, val),  # pyright: ignore[reportAttributeAccessIssue] (https://github.com/microsoft/pyright/issues/11548)
+        'extra_known': lambda model, name, val: _object_setattr(model, name, val),
+    }
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig
+E     Value error, Сюжетные блоки должны сохранять весь сценарий в исходном порядке. [type=value_error, input_value=StoryConfig(mode='story',...'', local_device='auto'), input_type=StoryConfig]
+E       For further information visit https://errors.pydantic.dev/2.14/v/value_error
+
+../Felinema-Soft/.venv/lib/python3.12/site-packages/pydantic/main.py:129: ValidationError</failure></testcase><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_install_crash_keeps_origin_and_retry_converges[origin]" time="4.088" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_install_crash_keeps_origin_and_retry_converges[document]" time="4.022" /><testcase classname="tests.test_factual_story_archives_v7" name="test_factual_install_crash_keeps_origin_and_retry_converges[manifest]" time="3.693" /></testsuite></testsuites>

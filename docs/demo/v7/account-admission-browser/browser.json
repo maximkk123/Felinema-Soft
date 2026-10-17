@@ -1,8 +1,8 @@
 {
   "saved": {
-    "id": "2b8bcd2ae68c436d92afa665cbd68cb2",
+    "id": "23f9b9a722e24f14971ccea60e411f87",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T21:51:31.648999+00:00",
+    "created": "2026-10-17T22:29:04.634810+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -807,6 +807,12 @@
                   "entities": [],
                   "scenes": []
                 },
+                "world_extraction": {
+                  "mode": "off",
+                  "max_source_characters": 30000,
+                  "max_output_tokens": 8192,
+                  "max_cost_usd": 0.5
+                },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
@@ -920,7 +926,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "0714f43c-e673-426b-9e86-226187ab17c5"
+            "fal": "8bb96ef8-8832-43c2-86bb-92b5392f107a"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -933,7 +939,7 @@
       ],
       "accounts": [
         {
-          "account_id": "0714f43c-e673-426b-9e86-226187ab17c5",
+          "account_id": "8bb96ef8-8832-43c2-86bb-92b5392f107a",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "api_access": null,
@@ -941,6 +947,9 @@
             "requests_per_minute": 12,
             "max_parallel": 2
           },
+          "billing_timezone": "UTC",
+          "graduated_rates": [],
+          "carryover_credits": [],
           "monthly_fee_usd": 0,
           "annual_upfront_usd": null,
           "annual_payment_due": false,
@@ -950,6 +959,7 @@
           "included_expires": null,
           "prepaid_balance_usd": 0,
           "prepaid_expires": null,
+          "prepaid_never_expires": false,
           "minimum_topup_usd": 0,
           "topup_increment_usd": 0,
           "overage_allowed": true,
@@ -2012,6 +2022,12 @@
                     "entities": [],
                     "scenes": []
                   },
+                  "world_extraction": {
+                    "mode": "off",
+                    "max_source_characters": 30000,
+                    "max_output_tokens": 8192,
+                    "max_cost_usd": 0.5
+                  },
                   "reference_profiles": [],
                   "visual_references": [],
                   "character_lock": false,
@@ -2324,7 +2340,7 @@
           "per_video_limits_satisfied": true,
           "local_resources_known": false,
           "billing_accounts": {
-            "fal": "0714f43c-e673-426b-9e86-226187ab17c5"
+            "fal": "8bb96ef8-8832-43c2-86bb-92b5392f107a"
           },
           "actual": {
             "currency": "USD",
@@ -2362,7 +2378,8 @@
           "allocation": {
             "subscription_usd": 0,
             "metered_usd": 0,
-            "cash_payment_usd": 0
+            "cash_payment_usd": 0,
+            "operational_usd": 0
           },
           "network": null,
           "operational_usd": null,
@@ -2434,7 +2451,7 @@
       ],
       "accounts": [
         {
-          "account_id": "0714f43c-e673-426b-9e86-226187ab17c5",
+          "account_id": "8bb96ef8-8832-43c2-86bb-92b5392f107a",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "known": true,
@@ -2449,7 +2466,8 @@
             "main": {
               "subscription_usd": 0,
               "metered_usd": 0,
-              "cash_payment_usd": 0
+              "cash_payment_usd": 0,
+              "operational_usd": 0
             }
           },
           "source": "Синтетическая проверка интерфейса; официальный тариф не проверен",
@@ -2467,7 +2485,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T21:51:31.645968+00:00",
+        "as_of": "2026-10-17T22:29:04.633026+00:00",
         "channels": [
           {
             "channel_id": "main",
@@ -2648,9 +2666,9 @@
     }
   },
   "revised": {
-    "id": "2f1cfff272cc416da2aa6efe5df6b09b",
+    "id": "43018d214849444d8f06919adb791fb2",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T21:51:33.478060+00:00",
+    "created": "2026-10-17T22:29:06.022314+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -3455,6 +3473,12 @@
                   "entities": [],
                   "scenes": []
                 },
+                "world_extraction": {
+                  "mode": "off",
+                  "max_source_characters": 30000,
+                  "max_output_tokens": 8192,
+                  "max_cost_usd": 0.5
+                },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
@@ -3568,7 +3592,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "0714f43c-e673-426b-9e86-226187ab17c5"
+            "fal": "8bb96ef8-8832-43c2-86bb-92b5392f107a"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -3581,7 +3605,7 @@
       ],
       "accounts": [
         {
-          "account_id": "0714f43c-e673-426b-9e86-226187ab17c5",
+          "account_id": "8bb96ef8-8832-43c2-86bb-92b5392f107a",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "api_access": false,
@@ -3589,6 +3613,9 @@
             "requests_per_minute": null,
             "max_parallel": 2
           },
+          "billing_timezone": "UTC",
+          "graduated_rates": [],
+          "carryover_credits": [],
           "monthly_fee_usd": 0,
           "annual_upfront_usd": null,
           "annual_payment_due": false,
@@ -3598,6 +3625,7 @@
           "included_expires": null,
           "prepaid_balance_usd": 0,
           "prepaid_expires": null,
+          "prepaid_never_expires": false,
           "minimum_topup_usd": 0,
           "topup_increment_usd": 0,
           "overage_allowed": true,
@@ -4660,6 +4688,12 @@
                     "entities": [],
                     "scenes": []
                   },
+                  "world_extraction": {
+                    "mode": "off",
+                    "max_source_characters": 30000,
+                    "max_output_tokens": 8192,
+                    "max_cost_usd": 0.5
+                  },
                   "reference_profiles": [],
                   "visual_references": [],
                   "character_lock": false,
@@ -4972,7 +5006,7 @@
           "per_video_limits_satisfied": true,
           "local_resources_known": false,
           "billing_accounts": {
-            "fal": "0714f43c-e673-426b-9e86-226187ab17c5"
+            "fal": "8bb96ef8-8832-43c2-86bb-92b5392f107a"
           },
           "actual": {
             "currency": "USD",
@@ -5010,7 +5044,8 @@
           "allocation": {
             "subscription_usd": 0,
             "metered_usd": 0,
-            "cash_payment_usd": 0
+            "cash_payment_usd": 0,
+            "operational_usd": 0
           },
           "network": null,
           "operational_usd": null,
@@ -5082,7 +5117,7 @@
       ],
       "accounts": [
         {
-          "account_id": "0714f43c-e673-426b-9e86-226187ab17c5",
+          "account_id": "8bb96ef8-8832-43c2-86bb-92b5392f107a",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "known": true,
@@ -5097,7 +5132,8 @@
             "main": {
               "subscription_usd": 0,
               "metered_usd": 0,
-              "cash_payment_usd": 0
+              "cash_payment_usd": 0,
+              "operational_usd": 0
             }
           },
           "source": "Синтетическая проверка интерфейса; официальный тариф не проверен",
@@ -5115,7 +5151,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T21:51:33.473695+00:00",
+        "as_of": "2026-10-17T22:29:06.020210+00:00",
         "channels": [
           {
             "channel_id": "main",
@@ -5342,7 +5378,7 @@
         "economy_policy": "pause",
         "approved_fallbacks": [],
         "limit_scope": "api",
-        "selected_scenario_id": "2f1cfff272cc416da2aa6efe5df6b09b"
+        "selected_scenario_id": "43018d214849444d8f06919adb791fb2"
       },
       "publishing": {
         "enabled": false,
@@ -6180,6 +6216,12 @@
             "entities": [],
             "scenes": []
           },
+          "world_extraction": {
+            "mode": "off",
+            "max_source_characters": 30000,
+            "max_output_tokens": 8192,
+            "max_cost_usd": 0.5
+          },
           "reference_profiles": [],
           "visual_references": [],
           "character_lock": false,
@@ -6281,7 +6323,7 @@
         }
       ],
       "schedule_execution": {
-        "scenario_id": "2f1cfff272cc416da2aa6efe5df6b09b",
+        "scenario_id": "43018d214849444d8f06919adb791fb2",
         "scenario_month": "2026-10",
         "start_date": null,
         "stop_date": null,
@@ -6290,7 +6332,7 @@
       },
       "monthly_limit_usd": null
     },
-    "scenario_id": "2f1cfff272cc416da2aa6efe5df6b09b",
+    "scenario_id": "43018d214849444d8f06919adb791fb2",
     "scheduler_started": false,
     "publication_started": false,
     "baseline_preserved": true,

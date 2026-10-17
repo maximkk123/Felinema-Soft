@@ -1,0 +1,109 @@
+{
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "production_lossy": {
+    "first_equals_last": false,
+    "mean_endpoint_rgb_difference": 3.582084780092593,
+    "mean_peak_rgb_difference": 45.84743778935185,
+    "sha256": "05fd33ccf422dbf806ee2a1dd1a8cd93f79ebab75934ca041701cddfbb273c02",
+    "frames": [
+      {
+        "raw_sha256": "9fbb6a14d4fac024565ff5e5881dfd4297d2be220405abb1a68dd0140e53371b",
+        "marker_area": 1654,
+        "marker_bounds": [
+          430,
+          100,
+          470,
+          140
+        ],
+        "marker_centroid": [
+          449.7629987908102,
+          119.84885126964933
+        ],
+        "marker_core_all_red": true
+      },
+      {
+        "raw_sha256": "f1ddd18d61a463cfa953ceabbdfbf12553c5fc604054e039f880e0b0e2744cad",
+        "marker_area": 2546,
+        "marker_bounds": [
+          459,
+          82,
+          509,
+          131
+        ],
+        "marker_centroid": [
+          484.0392772977219,
+          106.49842890809113
+        ],
+        "marker_core_all_red": false
+      },
+      {
+        "raw_sha256": "02266a4fc1a57b9aee7bdcebce0afd3ab6f2b719db8d1b80163d7a991941e2ae",
+        "marker_area": 1625,
+        "marker_bounds": [
+          430,
+          100,
+          469,
+          140
+        ],
+        "marker_centroid": [
+          449.58646153846155,
+          119.81538461538462
+        ],
+        "marker_core_all_red": true
+      }
+    ]
+  },
+  "diagnostic_crf0": {
+    "first_equals_last": true,
+    "mean_endpoint_rgb_difference": 0.0,
+    "mean_peak_rgb_difference": 45.03090711805555,
+    "sha256": "369c4dae79e6c3717ee79ef213abda37f9eca9caf4b6b871721c3a158d83e868",
+    "frames": [
+      {
+        "raw_sha256": "482d554809cb9f7185fbc5885b9253b49350fe823daf6692e67d827620b6e52d",
+        "marker_area": 1672,
+        "marker_bounds": [
+          430,
+          100,
+          470,
+          140
+        ],
+        "marker_centroid": [
+          449.89234449760767,
+          120.00956937799043
+        ],
+        "marker_core_all_red": true
+      },
+      {
+        "raw_sha256": "6fdf3fe855fd7e39eb5a826de7d59ab186dc03c9c2d830c7cfea51ae371a90ab",
+        "marker_area": 2546,
+        "marker_bounds": [
+          459,
+          82,
+          509,
+          131
+        ],
+        "marker_centroid": [
+          484.0392772977219,
+          106.49842890809113
+        ],
+        "marker_core_all_red": false
+      },
+      {
+        "raw_sha256": "482d554809cb9f7185fbc5885b9253b49350fe823daf6692e67d827620b6e52d",
+        "marker_area": 1672,
+        "marker_bounds": [
+          430,
+          100,
+          470,
+          140
+        ],
+        "marker_centroid": [
+          449.89234449760767,
+          120.00956937799043
+        ],
+        "marker_core_all_red": true
+      }
+    ]
+  }
+}

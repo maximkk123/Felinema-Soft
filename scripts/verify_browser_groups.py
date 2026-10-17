@@ -23,9 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # This test writes a completed scene fixture directly, so it also owns its DB.
 ISOLATED_FIXTURES = {"story-variant-cancel-v7.spec.ts"}
 # These scenarios assert an empty initial history, or require two stores.
-DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts"}
+DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "course-revision-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts", "story-world-extraction-v7.spec.ts", "subtitle-delivery-v7.spec.ts"}
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
-             "VISUAL_REVIEW", "CREATIVE", "WORLD", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "SPOKEN_BROWSER", "TRANSFER_SOURCE")
+             "VISUAL_REVIEW", "CREATIVE", "WORLD", "WORLD_EXTRACTION", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "COURSE_REVISION", "SPOKEN_BROWSER", "TRANSFER_SOURCE", "SUBTITLE_DELIVERY")
 
 
 def free_port():
@@ -84,9 +84,11 @@ def main():
         processes.append(process)
         return process
 
-    def start_api(data, directory, env):
+    def start_api(data, directory, env, *, synthetic_world=False):
         port = free_port(); url = f"http://127.0.0.1:{port}"
-        api = launch([sys.executable, "-m", "studio.api", "--data-dir", str(data), "--port", str(port)], directory / "api.log", env)
+        command = ([sys.executable, "tests/support/world_extraction_server.py"] if synthetic_world
+                   else [sys.executable, "-m", "studio.api"])
+        api = launch(command + ["--data-dir", str(data), "--port", str(port)], directory / "api.log", env)
         deadline = time.monotonic() + 45
         while True:
             if api.poll() is not None:
@@ -113,7 +115,8 @@ def main():
                 env[f"FELINEMA_{key}_DATA"] = str(data)
             report = directory / "tests.xml"
             env["PLAYWRIGHT_JUNIT_OUTPUT_FILE"] = str(report)
-            url = start_api(data, directory, env)
+            synthetic_world = group == "story-world-extraction-v7"
+            url = start_api(data, directory, env, synthetic_world=synthetic_world)
             env["FELINEMA_TEST_URL"] = url
             if group in {"story-reference-archives-v7", "story-job-archives-v7"}:
                 target = directory / "target"; target.mkdir()
@@ -128,7 +131,8 @@ def main():
                            "--reporter=list,junit", "--output=" + str(directory / "playwright")], directory / "browser.log", env, ROOT / "frontend")
             runners[group] = (test, report)
             summary["groups"][group] = {"files": [p.name for p in paths], "data_dir": str(data), "url": url,
-                                       "permanent_worker": group == "general", "report": str(report)}
+                                       "permanent_worker": group == "general", "report": str(report),
+                                       "api_model_fixture": "Explicit synthetic world responses; real API/worker/media" if synthetic_world else None}
             print(f"Started {group}: {len(paths)} files, {url}, data {data}", flush=True)
         while any(process.poll() is None for process, _ in runners.values()):
             time.sleep(.5)

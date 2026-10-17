@@ -97,7 +97,9 @@ class Workflow:
         ledger=BudgetLedger(self.service.data_dir)
         channel=next((c for c in self.config.channels if c.id==self.episode['channel']),None)
         channel_limits={} if not channel else {'channel_id':channel.id,'channel_daily_limit_usd':channel.budget.daily_limit_usd,'channel_monthly_limit_usd':channel.budget.monthly_limit_usd,'channel_timezone':channel.timezone}
-        operation,_=ledger.reserve(**channel_limits,request_hash='tavily:'+request_hash,job_id='autotube:'+self.episode['id'],scene_id=None,stage='research',provider='tavily',model='search/basic',endpoint='https://api.tavily.com/search',amount_usd=reserve,budget_usd=self.roles.budget_usd,monthly_limit_usd=self.config.budget.monthly_limit_usd)
+        from studio.account_admission import explicit_reservation_basis
+        operation,_=ledger.reserve(**channel_limits,request_hash='tavily:'+request_hash,job_id='autotube:'+self.episode['id'],scene_id=None,stage='research',provider='tavily',model='search/basic',endpoint='https://api.tavily.com/search',amount_usd=reserve,budget_usd=self.roles.budget_usd,monthly_limit_usd=self.config.budget.monthly_limit_usd,
+            pricing_basis=explicit_reservation_basis('search/basic',reserve,'Configured conservative research-call allowance'))
         if operation['response_json']: result=json.loads(operation['response_json'])
         else:
             if not ledger.claim_submission(operation['operation_id']): raise UnknownOutcome('The research request has an uncertain outcome; do not pay for an automatic duplicate')
@@ -124,7 +126,7 @@ class Workflow:
     def evidence_sources(self,script=''):
         from .factual import source_rows
         if self.production.factual.source_mode=='provided':
-            return source_rows(self.production.factual,self.service.data_dir)
+            return source_rows(self.production.factual,self.service.data_dir,asset_resolver=getattr(self,'source_asset_resolver',None))
         return self.search(self.production.master_prompt or script[:1800])['sources']
 
     def review(self,script,*,prefix='',scenes=None,final_spoken=None):
@@ -363,7 +365,7 @@ class Workflow:
 
     def _require_factual_review(self):
         from .factual import factual_readiness
-        readiness=factual_readiness(self.production,self.config.editorial_review,data_dir=self.service.data_dir)
+        readiness=factual_readiness(self.production,self.config.editorial_review,data_dir=self.service.data_dir,asset_resolver=getattr(self,'source_asset_resolver',None))
         if not readiness['ready']:raise WorkflowError(' '.join(readiness['errors']))
 
     def _write_script(self,settings,topic,course,*,prefix='',feedback=None):
@@ -578,7 +580,7 @@ class Workflow:
         checked=validate_claims(ClaimBundle(script_sha256=facts['script_sha256'],claims=facts['claims']),narration,report['sources'],scenes)
         if checked['unsupported_claim_ids'] or checked['sources_sha256']!=report['sources_sha256'] or checked['script_sha256']!=report['script_sha256']:
             raise WorkflowError('Final factual metadata does not match the reviewed script and source material')
-        if policy.source_mode=='provided' and self._digest(source_rows(policy,self.service.data_dir))!=report['sources_sha256']:
+        if policy.source_mode=='provided' and self._digest(source_rows(policy,self.service.data_dir,asset_resolver=getattr(self,'source_asset_resolver',None)))!=report['sources_sha256']:
             raise WorkflowError('Provided sources changed before final factual metadata; create an explicit new review')
         from .factual import evidence_disclosure, evidence_appendix
         disclosure=evidence_disclosure(policy)

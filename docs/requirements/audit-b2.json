@@ -6676,7 +6676,10 @@
         "autotube/models.py",
         "autotube/story.py",
         "studio/subtitles.py",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/subtitle_fonts.py",
+        "tests/test_imported_subtitle_fonts.py",
+        "frontend/tests/imported-subtitle-fonts.spec.ts"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -6684,12 +6687,21 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "actual_imported_font_render",
+          "date": "2026-10-17",
+          "report": "docs/IMPORTED_SUBTITLE_FONTS_RU.md",
+          "artifacts": "docs/verification/imported-fonts/manifest.json",
+          "scope": "91 Linux regressions, 17 Ubuntu FFmpeg6 actual glyph/pixel/export/cache tests, Chromium actual upload/preview/export; exact original SHA/words/timing, full PCM/image reuse on font change. No Windows/macOS/AE/live-provider or native-language acceptance claim."
         }
       ],
       "missing_work": [
         "Add/verify missing language favorites/recent, separate subtitle/publication-language paths and paid voice samples; render and inspect five RU/EN/Latin/CJK/RTL examples including actual glyphs and audio."
       ],
-      "blockers": []
+      "blockers": [],
+      "current_imported_font_scope": "SHA-bound source guard and alias, bundled glyph fallback using measured actual font bytes, cached preview/completed source checks, portable ASS/font ZIP, unchanged words/timing/images/full voice. Independent original bdcdbbc baseline repeated with identical fixture bytes.",
+      "imported_font_remaining": "Native Windows/macOS, arbitrary imported fonts, native-language/artistic quality, face/object safe areas, AE and completed Story external-font asset remapping remain open."
     },
     {
       "id": "B-L004941",
@@ -8656,9 +8668,21 @@
         "autotube/service.py",
         "frontend/src/AccountPlans.tsx",
         "tests/test_account_admission_v7.py",
-        "docs/ACCOUNT_PLAN_EXECUTION_RU.md"
+        "docs/ACCOUNT_PLAN_EXECUTION_RU.md",
+        "studio/account_pricing.py",
+        "studio/provider_api.py",
+        "studio/veo.py",
+        "studio/openai_images.py",
+        "autotube/workflows.py",
+        "frontend/src/AccountTariffs.tsx",
+        "frontend/src/MonthlyBudget.tsx",
+        "tests/test_account_pricing_v7.py",
+        "frontend/tests/account-pricing-v7.spec.ts",
+        "tests/test_account_dimensional_v7.py",
+        "frontend/tests/account-dimensional-v7.spec.ts",
+        "docs/ACCOUNT_DIMENSIONAL_QUOTAS_RU.md"
       ],
-      "validation": "197 focused Python tests and 1 real Chromium save/reload/apply test; independent review reproduced and verified four fixed migration/lease/resume/batch cases. Actual four-process SQLite + loopback POST race, durable worker/scheduler/Gemini resume, unknown holds, frozen identity, revoked authority, cached replay, no paid provider requests.",
+      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review.",
       "evidence": [
         {
           "kind": "local_process_http_and_financial_regression",
@@ -8671,15 +8695,54 @@
           "status": "passed",
           "path": "docs/demo/v7/account-admission-browser.xml",
           "note": "1 passed; nullable limits and API entitlement save/reload/apply; screenshot and JSON in account-admission-browser/."
+        },
+        {
+          "kind": "pricing_execution_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/account-pricing-final.xml",
+          "note": "Broad financial/provider regression, including exact arithmetic, original tariff race, actual processes/loopback HTTP and pure projection API; synthetic plans only."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/account-pricing-browser-final.xml",
+          "note": "2 actual Chromium tests; compiled production UI + local API, no route mocks or paid calls. Projection and premium cap screenshots/JSON in account-pricing-browser/."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/account-pricing-independent-recheck.xml",
+          "note": "11 independent targeted rechecks; original adapter/SQLite race repeated separately in account-pricing-toctou-recheck.json."
+        },
+        {
+          "kind": "financial_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/account-dimensional-final.xml",
+          "note": "141 Python passed; synthetic tariffs, no provider calls."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/account-dimensional-browser-final.xml",
+          "note": "1 real Chromium production UI/API; exact input/output quotas save/reload, unknown legacy no free coverage."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/account-dimensional-independent-review.xml",
+          "note": "34 focused tests passed; no confirmed blockers in bounded dimensional scope."
         }
       ],
       "missing_work": [
-        "Implement graduated per-model/unit rates and dated rollover credit buckets with exact shared allocation and no duplicate coverage.",
-        "Reconcile tariff entitlements with actual execution and invoices without treating unverified discounts as permission to lower monetary reservations.",
+        "Verify current official account tariffs, eligible balances, expirations, provider-side request limits and invoices on authorized real accounts; current proofs use explicitly synthetic plans.",
+        "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
+        "Software gap: explicit entitlement for carrying unused monthly credits into later periods is not yet implemented; current dated opening and prepaid buckets preserve only their declared terms.",
         "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
-        "Verify current official account terms and provider-side request limits; local synthetic policies are not live account verification."
+        "Software gap: genuine Gemini input/output pricing basis with full-request token preflight and supported thinking bounds; generic reserved_call is not interchangeable with tokens/search/image units."
       ],
-      "blockers": []
+      "blockers": [
+        "No authorized provider account balance/invoice evidence available for live settlement verification."
+      ]
     },
     {
       "id": "B-L005205",

@@ -161,16 +161,10 @@ def render_style_preview(style, output_dir: Path, ctx, *, language="ru", animate
     timings = [Word(start=.25+index*2.3/len(words),end=.25+(index+1)*2.3/len(words),text=word) for index,word in enumerate(words)]
     cue = Cue(start=.25,end=2.7,text=text,words=timings,speaker="Александра" if language=="ru" else "Alex")
     config = style if isinstance(style,Subtitles) else Subtitles.model_validate(style)
-    fonts_dir=None
-    if config.font_asset:
-        import shutil
-        asset=ctx.asset(config.font_asset)
-        if asset.get("category")!="font":raise ValueError("Выбранный материал не является шрифтом.")
-        source=Path(asset["path"])
-        fonts_dir=output_dir/"fonts";fonts_dir.mkdir(exist_ok=True)
-        shutil.copyfile(source,fonts_dir/source.name)
-        config=config.model_copy(update={"font":asset.get("metadata",{}).get("family",config.font)})
-    write_subtitles([cue],config,output_dir,width,height,selection_context={"timing_source":"illustrative_not_ASR"})
+    from .subtitle_fonts import prepare_imported_font
+    font_bundle=prepare_imported_font(config,ctx)
+    fonts_dir=font_bundle.directory if font_bundle else None
+    write_subtitles([cue],config,output_dir,width,height,selection_context={"timing_source":"illustrative_not_ASR"},font_bundle=font_bundle,export_fonts=False)
     extension = "mp4" if animated else "png"
     path = output_dir / ("preview." + extension)
     from .paths import resource_root
@@ -236,7 +230,12 @@ def create_router(data_dir: Path):
         if text is not None and (not isinstance(text,str) or not 1<=len(text)<=2000):
             raise ValueError("Текст образца: 1–2000 символов.")
         style=Subtitles.model_validate(payload.get("style",{}))
-        key=hashlib.sha256(json.dumps([style.model_dump(),language,aspect,text,STYLE_VERSION],sort_keys=True).encode()).hexdigest()
+        from .subtitle_fonts import prepare_imported_font
+        ctx=JobContext(Path(data_dir),"subtitle-preview",asset_store.asset,lambda:False,lambda *_:None)
+        font_bundle=prepare_imported_font(style,ctx)
+        identity=[style.model_dump(),language,aspect,text,STYLE_VERSION]
+        if font_bundle:identity.append(font_bundle.identity)
+        key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
         folder=Path(data_dir)/"style-previews"/key
         with _PREVIEW_LIMIT:
             if not (folder/"preview.mp4").is_file():
@@ -277,7 +276,12 @@ def create_router(data_dir: Path):
         if format not in {"mp4","png"} or language not in {"ru","en","es","zh","ar"}:
             raise ValueError("Выберите формат mp4/png и язык ru/en/es/zh/ar.")
         style = store.apply(ident)
-        key = hashlib.sha256(json.dumps([style.model_dump(),language,format],sort_keys=True).encode()).hexdigest()
+        from .subtitle_fonts import prepare_imported_font
+        ctx=JobContext(Path(data_dir),"subtitle-preview",asset_store.asset,lambda:False,lambda *_:None)
+        font_bundle=prepare_imported_font(style,ctx)
+        identity=[style.model_dump(),language,format]
+        if font_bundle:identity.append(font_bundle.identity)
+        key = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
         folder = Path(data_dir)/"style-previews"/key
         path = folder/("preview."+format)
         with _PREVIEW_LIMIT:

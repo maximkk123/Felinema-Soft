@@ -1,6 +1,6 @@
 {
   "old_active": {
-    "id": "7784a31170274f829a3fce71e9f6bb99",
+    "id": "ea899df5ea2342af9155d908f646bf5a",
     "channel": "main",
     "version": 1,
     "state": "active",
@@ -46,7 +46,7 @@
       "text": "Истории старого маяка",
       "references": [
         {
-          "asset_id": "1f47b85fb0f044c3bbead6b38bca99f0",
+          "asset_id": "694ce64b8b194f5b88284986dc4ef2b8",
           "observed": {
             "analysis_version": 1,
             "hash": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",
@@ -130,18 +130,18 @@
       "replaces_rejected_versions": []
     },
     "method": "local",
-    "created": "2026-10-17T22:06:01+00:00",
-    "approved": "2026-10-17T22:06:01+00:00",
+    "created": "2026-10-17T22:14:32+00:00",
+    "approved": "2026-10-17T22:14:32+00:00",
     "approval_method": "explicit_user",
     "approval": {
-      "candidate_id": "7784a31170274f829a3fce71e9f6bb99",
+      "candidate_id": "ea899df5ea2342af9155d908f646bf5a",
       "version": 1,
       "method": "explicit_user",
-      "at": "2026-10-17T22:06:01+00:00"
+      "at": "2026-10-17T22:14:32+00:00"
     }
   },
   "new_active": {
-    "id": "7362366992174c4e83e9d1ed02f02409",
+    "id": "03fba5b412ba441abe0a823d4a0578e9",
     "channel": "main",
     "version": 3,
     "state": "active",
@@ -187,7 +187,7 @@
       "text": "Истории старого маяка",
       "references": [
         {
-          "asset_id": "1f47b85fb0f044c3bbead6b38bca99f0",
+          "asset_id": "694ce64b8b194f5b88284986dc4ef2b8",
           "observed": {
             "analysis_version": 1,
             "hash": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",
@@ -270,20 +270,20 @@
       ],
       "replaces_rejected_versions": [],
       "revision_of": {
-        "id": "7784a31170274f829a3fce71e9f6bb99",
+        "id": "ea899df5ea2342af9155d908f646bf5a",
         "version": 1,
         "method": "explicit_user_revision"
       }
     },
     "method": "manual_edit",
-    "created": "2026-10-17T22:06:02+00:00",
-    "approved": "2026-10-17T22:06:03+00:00",
+    "created": "2026-10-17T22:14:33+00:00",
+    "approved": "2026-10-17T22:14:34+00:00",
     "approval_method": "explicit_user",
     "approval": {
-      "candidate_id": "7362366992174c4e83e9d1ed02f02409",
+      "candidate_id": "03fba5b412ba441abe0a823d4a0578e9",
       "version": 3,
       "method": "explicit_user",
-      "at": "2026-10-17T22:06:03+00:00"
+      "at": "2026-10-17T22:14:34+00:00"
     }
   },
   "copied_reference_sha256": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",

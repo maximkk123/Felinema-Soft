@@ -49,7 +49,10 @@ def test_delivery_validation_and_complete_overlap():
 
 def test_unset_delivery_preserves_legacy_completion_identity():
     cfg = settings()
-    value = cfg.model_dump(exclude={'generation_policy','paid_generation_approved','budget_override_approved','max_video_budget_usd','llm_reserve_usd','safety_margin','subtitle_delivery'})
+    # This fixture predates both opt-in fields. Disabled world extraction was
+    # independently added after this test's branch; it is absent in old receipts.
+    assert cfg.world_extraction.mode == 'off'
+    value = cfg.model_dump(exclude={'generation_policy','paid_generation_approved','budget_override_approved','max_video_budget_usd','llm_reserve_usd','safety_margin','subtitle_delivery','world_extraction'})
     value['gemini'] = {key:value['gemini'][key] for key in ('model','max_output_tokens')}
     value['openai_text'] = {key:value['openai_text'][key] for key in ('model','max_output_tokens')}
     value['openai_image'] = {key:value['openai_image'][key] for key in ('model','quality','background','output_format')}

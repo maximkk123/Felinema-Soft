@@ -1,0 +1,30 @@
+{
+  "checks": "failure",
+  "commit": "21e9a5bd36882016e64ff850d82dfa16c380fe42",
+  "kind": "source",
+  "native_proofs": [],
+  "publication": "skipped",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39074618191/attempts/1",
+  "schema": 1,
+  "tag": "v0.9.1",
+  "tests": {
+    "failures": [
+      {
+        "artifact_path": "source/source-evidence-39074618191-1/source-tests.xml",
+        "class": "tests.test_provider_features",
+        "diagnostic": "ith ThreadPoolExecutor(max_workers=4) as pool:assert len(list(pool.map(call,range(4))))==4\n                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_provider_features.py:242: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel\n    return fut.result(timeout)\n           ^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/concurrent/futures/_base.py:449: in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/concurrent/futures/_base.py:401: in __get_result\n    raise self._exception\n/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/concurrent/futures/thread.py:59: in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_provider_features.py:238: in call\n    client=ProviderClient(tmp_path,'job-'+str(index),2,approved=True,transport=httpx.MockTransport(handler))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstudio/cloud.py:408: in __init__\n    self.ledger = BudgetLedger(data_dir)\n                  ^^^^^^^^^^^^^^^^^^^^^^\nstudio/cloud.py:109: in __init__\n    with self.connect() as db:\n         ^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <studio.cloud.BudgetLedger object at 0x7fb270211250>\n\n    def connect(self):\n        db = sqlite3.connect(self.path, timeout=30)\n        db.row_factory = sqlite3.Row\n>       db.execute('PRAGMA journal_mode=WAL')\nE       sqlite3.OperationalError: database is locked\n\nstudio/cloud.py:143: OperationalError",
+        "test": "test_provider_post_concurrency_obeys_workspace_setting"
+      }
+    ],
+    "reports": [
+      {
+        "artifact_path": "source/source-evidence-39074618191-1/source-tests.xml",
+        "failures": 1,
+        "name": "source-tests.xml",
+        "sha256": "be992892daa128bfb7098bc800e662819018ed4915c97d06cecbfb394fd608db",
+        "skipped": 2,
+        "tests": 1265
+      }
+    ]
+  }
+}

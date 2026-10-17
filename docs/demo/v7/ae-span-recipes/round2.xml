@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="44" time="10.391" timestamp="2026-10-17T22:28:11.180982+00:00" hostname="289de4c015c2"><testcase classname="tests.test_ae_span_recipes_v7" name="test_drop_source_spec_keeps_original_intervals_provenance_and_selective_effects" time="0.626" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[0.001-none]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[0.001-fade]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[0.001-pop]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[0.001-rise]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[0.04-none]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[0.04-fade]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[0.04-pop]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[0.04-rise]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[1.0-none]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[1.0-fade]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[1.0-pop]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_parameters_produce_finite_bounded_keys_without_changing_words[1.0-rise]" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_caption_strength_and_speed_change_keys_and_static_remains_static" time="0.000" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_jsx_executes_expected_layer_keys_imports_and_text_without_adobe" time="0.731" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options0-existing project preserved]" time="0.720" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options1-Missing caption font]" time="0.608" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options2-Missing effect matchName]" time="0.729" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options3-Missing effect parameter]" time="1.125" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_unmapped_operations_and_orphan_accent_are_still_blocked" time="1.028" /><testcase classname="tests.test_ae_span_recipes_v7" name="test_subframe_span_does_not_create_transform_key_after_its_outpoint" time="0.773"><failure message="ValueError: Clip must last at least one output frame">media = (PosixPath('/tmp/pytest-of-agent/pytest-178/test_subframe_span_does_not_cr0'), {'ad': {'category': 'image', 'hash': 'a...tion': 2.0, 'audio_start_time': 0.0, 'bytes': 77126, ...}, ...}}, &lt;studio.runtime.JobContext object at 0x7f386c1f86e0&gt;)
+
+    def test_subframe_span_does_not_create_transform_key_after_its_outpoint(media):
+        root,_,ctx=media
+        config=ProjectConfig(mode='edits',clips=[{'asset_id':'video','end':.02}],effects={'zoom':.2})
+&gt;       timeline=build_timeline(config,ctx.asset)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ae_span_recipes_v7.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = ProjectConfig(version=2, name='Новый проект', mode='edits', clips=[Clip(asset_id='video', start=0, end=0.02, speed=1, ... model='', local_endpoint='http://127.0.0.1:11434/v1', approved=False, budget_usd=2, request_estimate=0, generation=0))
+asset_lookup = &lt;bound method JobContext.asset of &lt;studio.runtime.JobContext object at 0x7f386c1f86e0&gt;&gt;
+clips = [Clip(asset_id='video', start=0, end=0.02, speed=1, crop=Crop(x=0, y=0, w=1, h=1), transition_before='inherit', speed_curve=[])]
+reasons = None
+
+    def build_timeline(config, asset_lookup, clips=None, reasons=None) -&gt; TimelineSpec:
+        clips=clips if clips is not None else config.clips
+        spans=[]; cursor=Fraction(0)
+        for i,clip in enumerate(clips):
+            asset=asset_lookup(clip.asset_id); meta=asset['metadata']
+            source_duration=float(meta.get('duration') or 0)
+            is_image=meta.get('type')=='image' or asset.get('category')=='image'
+            end=clip.end if clip.end is not None else (5. if is_image else source_duration)
+            if not is_image and (clip.start&gt;=source_duration or end&gt;source_duration+.065):
+                raise ValueError(f"Clip {asset['name']} interval exceeds source duration {source_duration:.3f}s")
+            duration=elapsed(clip,end-clip.start,end-clip.start)
+&gt;           if duration&lt;1/config.fps: raise ValueError('Clip must last at least one output frame')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: Clip must last at least one output frame
+
+studio/timeline.py:78: ValueError</failure></testcase><testcase classname="tests.test_ae_span_recipes_v7" name="test_actual_auto_subtitle_selection_cannot_silently_become_a_simple_ae_recipe" time="0.942"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'кинетический стиль субтитров'&#10; Input: &quot;1 validation error for Cue\ntransform_keys\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'times': [0.1, 0.1416666...n_phrase_transforms_v1'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden&quot;">media = (PosixPath('/tmp/pytest-of-agent/pytest-178/test_actual_auto_subtitle_sele0'), {'ad': {'category': 'image', 'hash': 'b...tion': 2.0, 'audio_start_time': 0.0, 'bytes': 77126, ...}, ...}}, &lt;studio.runtime.JobContext object at 0x7f386c1f9f70&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f386c1f90a0&gt;
+
+    def test_actual_auto_subtitle_selection_cannot_silently_become_a_simple_ae_recipe(media,monkeypatch):
+        from studio.after_effects import RendererSettings,render_source_configured
+        root,assets,ctx=media;config,_,timeline,_=prepared(media)
+        config.subtitles.selection_mode='auto';config.subtitles.allowed_families=['animated']
+        timeline.config=config.model_dump()
+        monkeypatch.setattr(ctx,'run',lambda *a,**k:pytest.fail('No Adobe or media process before resolved unsupported style is rejected'))
+        with pytest.raises(ValueError,match='кинетический стиль субтитров'):
+&gt;           render_source_configured(RendererSettings(),assets['video']['path'],timeline,root/'auto',ctx)
+
+tests/test_ae_span_recipes_v7.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+settings = RendererSettings(afterfx='', aerender='', template='', template_comp='', placeholder_layer='FELINEMA_EDIT', required_effects=[], minimum_ae_version='', allow_template_resize=False, timeout=None, output_module='')
+native_video = '/tmp/pytest-of-agent/pytest-178/test_actual_auto_subtitle_sele0/исходник.mp4'
+timeline = TimelineSpec(version=1, fps=24, ticks_per_second=48000, content_duration=2.0, final_duration=2.0, spans=[Span(asset_id...l_endpoint': 'http://127.0.0.1:11434/v1', 'approved': False, 'budget_usd': 2, 'request_estimate': 0, 'generation': 0}})
+output_dir = PosixPath('/tmp/pytest-of-agent/pytest-178/test_actual_auto_subtitle_sele0/auto')
+ctx = &lt;studio.runtime.JobContext object at 0x7f386c1f9f70&gt;
+
+    def render_source_configured(settings,native_video,timeline,output_dir,ctx):
+        """Create an AEP from actual source layers, then render its final composition."""
+        work=Path(output_dir)/'after-effects';work.mkdir(parents=True,exist_ok=True)
+        attempt=uuid.uuid4().hex[:12]
+        spec=build_source_spec(timeline,ctx,audio_path=work/'mix.wav',prepared_path=work/f'sources-{attempt}.aep',status_path=work/f'prepare-status-{attempt}.json')
+        if settings.minimum_ae_version:
+            requested=tuple(map(int,settings.minimum_ae_version.split('.')))
+            if requested&gt;(24,0):spec['minimum_version']=settings.minimum_ae_version
+        spec['required_effects']=list(dict.fromkeys(spec['required_effects']+settings.required_effects))
+        if spec['captions']:
+            # Reuse real final phrase pagination/font selection from the shared
+            # subtitle renderer rather than inventing a second timing algorithm.
+            from .models import Cue,Subtitles
+            from .subtitles import write_subtitles
+            caption_dir=work/'source-captions'
+&gt;           write_subtitles([Cue.model_validate(cue) for cue in spec['captions']],Subtitles.model_validate(spec['subtitle_style']),caption_dir,spec['width'],spec['height'])
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+E           pydantic_core._pydantic_core.ValidationError: 1 validation error for Cue
+E           transform_keys
+E             Extra inputs are not permitted [type=extra_forbidden, input_value={'times': [0.1, 0.1416666...n_phrase_transforms_v1'}, input_type=dict]
+E               For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden
+
+studio/after_effects.py:468: ValidationError
+
+During handling of the above exception, another exception occurred:
+
+media = (PosixPath('/tmp/pytest-of-agent/pytest-178/test_actual_auto_subtitle_sele0'), {'ad': {'category': 'image', 'hash': 'b...tion': 2.0, 'audio_start_time': 0.0, 'bytes': 77126, ...}, ...}}, &lt;studio.runtime.JobContext object at 0x7f386c1f9f70&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f386c1f90a0&gt;
+
+    def test_actual_auto_subtitle_selection_cannot_silently_become_a_simple_ae_recipe(media,monkeypatch):
+        from studio.after_effects import RendererSettings,render_source_configured
+        root,assets,ctx=media;config,_,timeline,_=prepared(media)
+        config.subtitles.selection_mode='auto';config.subtitles.allowed_families=['animated']
+        timeline.config=config.model_dump()
+        monkeypatch.setattr(ctx,'run',lambda *a,**k:pytest.fail('No Adobe or media process before resolved unsupported style is rejected'))
+&gt;       with pytest.raises(ValueError,match='кинетический стиль субтитров'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'кинетический стиль субтитров'
+E        Input: "1 validation error for Cue\ntransform_keys\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'times': [0.1, 0.1416666...n_phrase_transforms_v1'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+
+tests/test_ae_span_recipes_v7.py:183: AssertionError</failure></testcase><testcase classname="tests.test_after_effects_source" name="test_source_layers_reference_originals_and_preserve_exact_time_mapping" time="0.662" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes0]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes1]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes2]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes3]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes4]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes5]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes6]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes7]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes8]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes9]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_unsupported_operations_are_blocked_instead_of_flattened_or_ignored[changes10]" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_basic_clean_caption_contract_is_available" time="0.000" /><testcase classname="tests.test_after_effects_source" name="test_generated_jsx_uses_trusted_recipe_and_data_only" time="0.761" /><testcase classname="tests.test_after_effects_source" name="test_source_mode_detects_tools_without_requiring_prebuilt_template" time="0.001" /><testcase classname="tests.test_after_effects_source" name="test_old_success_marker_cannot_validate_a_new_source_attempt" time="0.688" /><testcase classname="tests.test_provider_ae" name="test_jsx_preserves_untrusted_title_as_data_and_relative_media" time="0.000" /><testcase classname="tests.test_provider_ae" name="test_ae_linux_status_is_honest_and_requires_explicit_render" time="0.003" /><testcase classname="tests.test_provider_ae" name="test_ae_config_rejects_arbitrary_executable_and_symlink" time="0.001" /><testcase classname="tests.test_provider_ae" name="test_bridge_copies_actual_verified_video_and_preserves_native" time="0.282" /><testcase classname="tests.test_provider_ae" name="test_automatic_template_jsx_escaped_data_and_preserves_open_project" time="0.047" /><testcase classname="tests.test_provider_ae" name="test_automatic_preflight_rejects_linux_before_subprocess" time="0.002" /></testsuite></testsuites>
