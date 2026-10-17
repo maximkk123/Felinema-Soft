@@ -225,6 +225,7 @@ function AccountCard({
             graduated_rates: [],
             carryover_credits: [],
             carryover_unit_credits: [],
+            carry_balance_caps: [],
             monthly_credit_rollover: null,
             user_estimate: true,
           })

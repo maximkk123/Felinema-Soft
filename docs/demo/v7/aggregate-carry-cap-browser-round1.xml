@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="7.358555">
+<testsuite name="aggregate-carry-cap-v7.spec.ts" timestamp="2026-10-17T23:33:17.808Z" hostname="" tests="1" failures="0" skipped="0" time="6.39" errors="0">
+<testcase name="aggregate unit and subscription caps require explicit loss order and survive save reload" classname="aggregate-carry-cap-v7.spec.ts" time="6.39">
+</testcase>
+</testsuite>
+</testsuites>

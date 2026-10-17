@@ -1,0 +1,14 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="17.465312">
+<testsuite name="aggregate-carry-cap-v7.spec.ts" timestamp="2026-10-17T23:38:00.698Z" hostname="" tests="1" failures="0" skipped="0" time="6.503" errors="0">
+<testcase name="aggregate unit and subscription caps require explicit loss order and survive save reload" classname="aggregate-carry-cap-v7.spec.ts" time="6.503">
+</testcase>
+</testsuite>
+<testsuite name="monthly-credit-rollover-v7.spec.ts" timestamp="2026-10-17T23:38:00.698Z" hostname="" tests="1" failures="0" skipped="0" time="4.381" errors="0">
+<testcase name="explicit monthly grant rollover retains terms and changes next-month cash without spending" classname="monthly-credit-rollover-v7.spec.ts" time="4.381">
+</testcase>
+</testsuite>
+<testsuite name="unit-quota-rollover-v7.spec.ts" timestamp="2026-10-17T23:38:00.698Z" hostname="" tests="1" failures="0" skipped="0" time="5.589" errors="0">
+<testcase name="dimensional rollover and dated opening units survive real save reload without spending" classname="unit-quota-rollover-v7.spec.ts" time="5.589">
+</testcase>
+</testsuite>
+</testsuites>
