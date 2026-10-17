@@ -1,4 +1,4 @@
-"""Exercise a built Windows package through its real private API and worker."""
+"""Exercise a native desktop package through its real private API and worker."""
 from __future__ import annotations
 
 import argparse
@@ -12,22 +12,44 @@ from urllib.request import Request, ProxyHandler, build_opener
 from .app import EngineSession
 
 
-def verify(binary: Path, data: Path) -> dict:
-    binary, data = Path(binary).resolve(), Path(data).resolve()
+def runtime_requirements(binary: Path) -> tuple[Path, list[str], str]:
+    binary = Path(binary).resolve()
     bundled = binary.parent / '_internal'
-    required = ['desktop/bin/ffmpeg.exe', 'desktop/bin/ffprobe.exe', 'desktop/bin/espeak-ng.exe',
-                'desktop/bin/espeak-ng-data/phondata', 'assets/fonts/NotoSansCJK-Regular.ttc',
+    suffix = '.exe' if binary.suffix.lower() == '.exe' else ''
+    required = [f'desktop/bin/ffmpeg{suffix}', f'desktop/bin/ffprobe{suffix}', 'assets/fonts/NotoSansCJK-Regular.ttc',
                 'assets/fonts/NotoSansArabic-Regular.ttf', 'frontend/dist/index.html',
                 'autotube/local_animation.py', 'studio/local_image_worker.py',
                 'studio/local_asr_worker.py']
+    if suffix:
+        required += ['desktop/bin/espeak-ng.exe', 'desktop/bin/espeak-ng-data/phondata']
     for relative in required:
         if not (bundled / relative).is_file():
             raise RuntimeError(f'Required packaged runtime missing: {relative}')
+    return bundled, required, suffix
+
+
+def verify(binary: Path, data: Path) -> dict:
+    binary, data = Path(binary).resolve(), Path(data).resolve()
+    bundled, required, suffix = runtime_requirements(binary)
+    external = []
+    if not suffix:
+        # The Linux archive currently requires an installed system voice. Make
+        # that dependency explicit instead of reporting a standalone package.
+        from studio.languages import espeak_executable
+        voice = espeak_executable()
+        if not voice:
+            raise RuntimeError('Linux package verification requires system eSpeak NG; install it or set FELINEMA_ESPEAK.')
+        voice_probe = subprocess.run([voice, '--version'], capture_output=True, text=True,
+                                     encoding='utf-8', errors='replace', check=True, timeout=10)
+        external.append({'name': 'eSpeak', 'path': voice, 'bundled': False,
+                         'version': (voice_probe.stdout or voice_probe.stderr).strip()})
     data.mkdir(parents=True, exist_ok=True)
     (data / 'logs').mkdir(exist_ok=True)
     # Do not let the build runner's external FFmpeg/eSpeak overrides mask a
     # missing dependency in the shipped application.
-    names = ('FELINEMA_FFMPEG', 'FELINEMA_FFPROBE', 'FELINEMA_ESPEAK', 'ESPEAK_DATA_PATH')
+    names = ('FELINEMA_FFMPEG', 'FELINEMA_FFPROBE')
+    if suffix:
+        names += ('FELINEMA_ESPEAK', 'ESPEAK_DATA_PATH')
     previous = {name: os.environ.pop(name, None) for name in names}
     session = EngineSession(data, binary=binary)
     local = build_opener(ProxyHandler({}))
@@ -58,7 +80,7 @@ def verify(binary: Path, data: Path) -> dict:
         else:
             raise TimeoutError('Packaged Story exceeded 180 seconds.')
         output = data / 'jobs' / job['id'] / job['result']['output']
-        probe = subprocess.run([str(bundled / 'desktop/bin/ffprobe.exe'), '-v', 'error', '-show_format',
+        probe = subprocess.run([str(bundled / f'desktop/bin/ffprobe{suffix}'), '-v', 'error', '-show_format',
                                 '-show_streams', '-of', 'json', str(output)], capture_output=True, check=True)
         measured = json.loads(probe.stdout)
         video = next(stream for stream in measured['streams'] if stream['codec_type'] == 'video')
@@ -67,10 +89,11 @@ def verify(binary: Path, data: Path) -> dict:
             raise RuntimeError('Packaged Story did not produce the expected real H.264/AAC MP4.')
         if (video['width'], video['height']) != (854, 480):
             raise RuntimeError('Packaged Story did not preserve the selected landscape 480p export.')
-        subprocess.run([str(bundled / 'desktop/bin/ffmpeg.exe'), '-v', 'error', '-nostdin', '-i', str(output),
+        subprocess.run([str(bundled / f'desktop/bin/ffmpeg{suffix}'), '-v', 'error', '-nostdin', '-i', str(output),
                         '-f', 'null', '-'], capture_output=True, check=True, timeout=60)
         result = {'health': health, 'job_id': job['id'], 'cost_usd': estimate['total'],
-                  'output': str(output), 'ffprobe': measured, 'decoded': True, 'bundled_dependencies': required}
+                  'output': str(output), 'ffprobe': measured, 'decoded': True, 'bundled_dependencies': required,
+                  'external_dependencies': external}
         (data / 'packaged-story-verification.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
         return result
     finally:

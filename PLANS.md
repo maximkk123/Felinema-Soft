@@ -215,6 +215,8 @@ Handoff и точные ограничения: `docs/STORY_VIDEO_REFERENCES_RU.
 
 Исправлен путь запуска ASR для PyInstaller: `Felinema.exe --engine local_asr_worker` запускает встроенный модуль, а не передаёт файл Python в GUI как аргумент. Передача data directory не добавляет посторонние аргументы ASR-запросу. `local_image_worker.py` (исполняется внешним `Python -I`) и `local_asr_worker.py` добавлены в явные данные поставки и проверку обязательных файлов. Проверены реальный desktop-dispatch→ASR worker→completed receipt, запуск скопированного SD worker с `-I` вне checkout, существующие desktop/ASR сценарии: **44 passed / 5.50 с**, `docs/requirements/evidence/b1-desktop-local-workers.xml`. Проверка свежесобранного frozen бинарного файла выполняется отдельно при подготовке релиза; этот результат её не заменяет.
 
+`desktop.verify_package` теперь выбирает FFmpeg/ffprobe по суффиксу нативного бинарного файла. Для Windows наличие встроенного eSpeak и phondata по-прежнему обязательно. Для Linux проверяется системный eSpeak; его путь, версия и `bundled: false` входят в отчёт. Весь реальный цикл API/worker→Story→ffprobe→полное декодирование сохранён. Desktop и проверки обеих структур поставки: **25 passed / 0.64 с**, `docs/requirements/evidence/b1-native-package-verifier.xml`. Сам native build проверяется общей релизной процедурой после интеграции.
+
 ## Возобновление 16 октября: локальное объединение веток
 
 По просьбе пользователя работа возобновлена от `b19eff9`. Среда и история

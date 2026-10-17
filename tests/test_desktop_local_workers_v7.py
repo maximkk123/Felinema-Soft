@@ -6,6 +6,8 @@ import shutil
 import subprocess
 import sys
 
+import pytest
+
 from desktop import app
 from studio import local_asr, local_images
 from studio.runtime import atomic_json
@@ -75,3 +77,31 @@ def test_external_image_worker_source_executes_isolated_from_checkout(tmp_path):
     assert report["downloads_automatic"] is False
     assert report["errors"] == ["ValueError: Unsupported local image worker operation"]
     assert "ModuleNotFoundError" not in result.stderr
+
+
+@pytest.mark.parametrize("filename,suffix", [("Felinema.exe", ".exe"), ("Felinema", "")])
+def test_package_runtime_requirements_match_native_binary_and_keep_windows_voice_mandatory(tmp_path, filename, suffix):
+    from desktop.verify_package import runtime_requirements
+    binary = tmp_path / filename
+    binary.touch()
+    common = [f'desktop/bin/ffmpeg{suffix}', f'desktop/bin/ffprobe{suffix}',
+              'assets/fonts/NotoSansCJK-Regular.ttc', 'assets/fonts/NotoSansArabic-Regular.ttf',
+              'frontend/dist/index.html', 'autotube/local_animation.py',
+              'studio/local_image_worker.py', 'studio/local_asr_worker.py']
+    for relative in common:
+        path = tmp_path / '_internal' / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b'Runtime inventory fixture, not executable')
+    if suffix:
+        with pytest.raises(RuntimeError, match='espeak-ng.exe'):
+            runtime_requirements(binary)
+        (tmp_path / '_internal/desktop/bin/espeak-ng.exe').touch()
+        with pytest.raises(RuntimeError, match='phondata'):
+            runtime_requirements(binary)
+        data = tmp_path / '_internal/desktop/bin/espeak-ng-data'
+        data.mkdir()
+        (data / 'phondata').touch()
+    bundled, required, actual_suffix = runtime_requirements(binary)
+    assert actual_suffix == suffix and bundled == tmp_path / '_internal'
+    assert ('desktop/bin/espeak-ng.exe' in required) is bool(suffix)
+    assert all((bundled / path).is_file() for path in required)
