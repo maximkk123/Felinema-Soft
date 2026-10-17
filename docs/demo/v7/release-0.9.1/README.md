@@ -49,3 +49,39 @@ Windows validation are separate required checks; these local results do not
 replace them. The `v0.9.0` Actions receipt reported 73 failures / 6 skips out of
 1257, and source publication was skipped. The local reproduction isolates the
 voice leak but does not assert it accounts for every one of those failures.
+
+## Ubuntu 24.04 / FFmpeg 6 zoom result
+
+The independent container reproduced the original zoom assertion failure on
+FFmpeg `6.1.1-3ubuntu5`; `ubuntu-zoom-before-tests.xml` retains the failed result.
+The ordinary H.264 marker's rightmost threshold-red pixel changed from x=470 to
+x=469, area changed 1654→1625 (−1.75%), and centroid x changed by −0.177 pixels.
+Its 37×37 interior stayed entirely red. The original 1% area assertion would
+also have failed after the exact-bounds assertion.
+
+The same production `execute` and complete filter graph, with only the codec's
+CRF set to 0 in the test, produced **byte-identical first and last RGB frames**:
+`482d554809cb9f7185fbc5885b9253b49350fe823daf6692e67d827620b6e52d`.
+Lossless endpoint area was exactly 1672 at both ends; bounds were identical.
+The midpoint still had >35% marker growth and substantial visible motion.
+`ubuntu-zoom-encoder-measurements.json` records measured area, bounds, centroid,
+full-frame hashes and MP4 hashes for both outputs. This isolates encoder
+quantization from the production motion/timeline, which was not changed.
+
+The test now runs both actual outputs. Lossless endpoints must match every
+pixel. Normal production H.264 retains duration/movement/peak-growth checks and
+allows at most one boundary pixel, at most one edge's worth of marker area,
+an intact marker core and centroid error ≤0.25px. No test is skipped or mocked.
+Both tests passed in Ubuntu 24.04 / FFmpeg 6 (`ubuntu-zoom-after-tests.xml`).
+
+Reproduction after the patch, using a Python 3.12 environment with locked dev,
+vision and asr extras plus native FFmpeg/eSpeak:
+
+```sh
+python -m pytest tests/test_native_zoom_motion.py -q \
+  --junitxml=zoom-tests.xml --basetemp=zoom-evidence
+```
+
+The two temporary directories retain the complete production H.264 outputs.
+The CRF0 override is local to the lossless test and never changes application
+export quality, video/audio duration, or the production cache implementation.

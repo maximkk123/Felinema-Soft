@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.812" timestamp="2026-10-17T21:56:48.130689+00:00" hostname="6ae3cd6e3e98"><testcase classname="tests.test_native_zoom_motion" name="test_zoom_has_visible_motion_returns_to_start_and_preserves_duration" time="1.159"><failure message="assert (430, 100, 469, 140) == (430, 100, 470, 140)&#10;  &#10;  At index 2 diff: 469 != 470&#10;  Use -v to get more diff">tmp_path = PosixPath('/evidence/zoom-tmp/test_zoom_has_visible_motion_r0')
+
+&gt;   ???
+E   assert (430, 100, 469, 140) == (430, 100, 470, 140)
+E     
+E     At index 2 diff: 469 != 470
+E     Use -v to get more diff
+
+/workspace/felinema-next-creative-policies/tests/test_native_zoom_motion.py:49: AssertionError</failure></testcase></testsuite></testsuites>
