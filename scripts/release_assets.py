@@ -1,0 +1,142 @@
+"""Bind checked release assets to one immutable tag and publish without replacing bytes."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.check_version import check_version
+
+
+def run(*args, **kwargs):
+    return subprocess.run(args, check=True, capture_output=True, **kwargs).stdout
+
+
+def sha(path: Path) -> str:
+    with path.open('rb') as stream: return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def checked_junit(path: Path) -> dict:
+    root = ET.parse(path).getroot()
+    cases = list(root.iter('testcase'))
+    if not cases or all(case.find('skipped') is not None for case in cases) or any(case.find('failure') is not None or case.find('error') is not None for case in cases):
+        raise ValueError('Release test report is empty or contains failures')
+    return {'tests': len(cases), 'skipped': sum(case.find('skipped') is not None for case in cases), 'failures': 0}
+
+
+def prepare(kind: str, tag: str, report: Path, output: Path, root: Path = ROOT) -> Path:
+    version = check_version(root, tag)
+    commit = run('git', 'rev-parse', 'HEAD', cwd=root, text=True).strip()
+    tagged = run('git', 'rev-parse', tag + '^{commit}', cwd=root, text=True).strip()
+    if commit != tagged: raise ValueError('Checkout does not match the immutable release tag')
+    if run('git', 'status', '--porcelain', '--untracked-files=no', cwd=root, text=True).strip():
+        raise ValueError('Tracked files changed after checkout; refusing a mixed release')
+    tests = checked_junit(report)
+    names = ([f'Felinema-{version}-source.zip'] if kind == 'source' else
+             [f'Felinema-{version}-win32-AMD64.zip', f'Felinema-{version}-Windows-x64-Setup.exe'])
+    output.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        path = root / 'dist' / name
+        if not path.is_file() or path.stat().st_size == 0: raise ValueError('Missing release artifact: ' + name)
+        shutil.copyfile(path, output / name)
+        (output / (name + '.sha256')).write_text(sha(path) + '  ' + name + '\n', encoding='utf-8')
+    report_name = f'Felinema-{version}-{kind}-tests.xml'
+    shutil.copyfile(report, output / report_name)
+    files = names + [name + '.sha256' for name in names] + [report_name]
+    manifest = {'schema': 1, 'version': version, 'tag': tag, 'commit': commit, 'kind': kind,
+                'prerelease': True, 'tests': tests,
+                'assets': [{'name': name, 'bytes': (output / name).stat().st_size, 'sha256': sha(output / name)} for name in files]}
+    target = output / f'Felinema-{version}-{kind}-manifest.json'
+    target.write_text(json.dumps(manifest, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    return target
+
+
+def verify_manifest(path: Path, tag: str) -> dict:
+    manifest = json.loads(path.read_text(encoding='utf-8'))
+    version = check_version(tag=tag)
+    if manifest.get('schema') != 1 or manifest.get('version') != version or manifest.get('tag') != tag or not manifest.get('prerelease'):
+        raise ValueError('Invalid release manifest identity')
+    if not re.fullmatch(r'[0-9a-f]{40}', manifest.get('commit', '')): raise ValueError('Invalid release commit')
+    kind = manifest.get('kind')
+    names = ([f'Felinema-{version}-source.zip'] if kind == 'source' else
+             [f'Felinema-{version}-win32-AMD64.zip', f'Felinema-{version}-Windows-x64-Setup.exe'] if kind == 'windows' else [])
+    expected = set(names + [name + '.sha256' for name in names] + [f'Felinema-{version}-{kind}-tests.xml'])
+    assets = manifest.get('assets', [])
+    if not names or len(assets) != len(expected) or {item['name'] for item in assets} != expected:
+        raise ValueError('Manifest does not contain the exact required artifacts')
+    for item in assets:
+        asset = path.parent / item['name']
+        if asset.is_symlink() or not asset.is_file() or asset.stat().st_size != item['bytes'] or sha(asset) != item['sha256']:
+            raise ValueError('Release asset changed: ' + item['name'])
+    for name in names:
+        if (path.parent / (name + '.sha256')).read_text().strip() != sha(path.parent / name) + '  ' + name:
+            raise ValueError('Invalid checksum receipt: ' + name)
+    report = checked_junit(path.parent / f'Felinema-{version}-{kind}-tests.xml')
+    if report != manifest['tests']: raise ValueError('Test summary differs from its report')
+    return manifest
+
+
+def api(endpoint: str):
+    return json.loads(run('gh', 'api', endpoint, text=True))
+
+
+def publish(path: Path, tag: str, repo: str):
+    manifest = verify_manifest(path, tag)
+    if run('git', 'rev-parse', 'HEAD', cwd=ROOT, text=True).strip() != manifest['commit']:
+        raise ValueError('Publication checkout differs from the tested commit')
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo): raise ValueError('Invalid repository')
+    remote = api(f'repos/{repo}/git/ref/tags/{tag}')['object']
+    while remote['type'] == 'tag': remote = api(f'repos/{repo}/git/tags/{remote["sha"]}')['object']
+    if remote['type'] != 'commit' or remote['sha'] != manifest['commit']:
+        raise ValueError('Remote tag moved; refusing publication')
+    result = subprocess.run(['gh', 'api', f'repos/{repo}/releases/tags/{tag}'], capture_output=True, text=True)
+    if result.returncode:
+        if 'HTTP 404' not in result.stderr or manifest['kind'] != 'source':
+            raise RuntimeError('Cannot read the source release: ' + result.stderr)
+        run('gh', 'release', 'create', tag, '--repo', repo, '--verify-tag', '--target', manifest['commit'],
+            '--draft', '--prerelease', '--title', 'Felinema ' + manifest['version'] + ' — preview',
+            '--notes-file', str(ROOT / 'docs/releases' / (tag + '.md')))
+        release = api(f'repos/{repo}/releases/tags/{tag}')
+    else: release = json.loads(result.stdout)
+    if not release['prerelease']: raise ValueError('Refusing to modify a non-preview release')
+    if manifest['kind'] == 'windows' and release['draft']: raise ValueError('Source release has not passed publication')
+    existing = {asset['name']: asset for asset in release['assets']}
+    for asset in [*(path.parent / item['name'] for item in manifest['assets']), path]:
+        if asset.name in existing:
+            saved = existing[asset.name]
+            digest = saved.get('digest')
+            if not digest:
+                digest = 'sha256:' + hashlib.sha256(run('gh', 'api', f'repos/{repo}/releases/assets/{saved["id"]}',
+                    '--header', 'Accept: application/octet-stream')).hexdigest()
+            if digest != 'sha256:' + sha(asset): raise ValueError('Published bytes are immutable: ' + asset.name)
+        else:
+            run('gh', 'release', 'upload', tag, str(asset), '--repo', repo)
+    if manifest['kind'] == 'source' and release['draft']:
+        run('gh', 'release', 'edit', tag, '--repo', repo, '--draft=false', '--prerelease')
+    print(f'Published verified {manifest["kind"]} assets for {tag} at {manifest["commit"]}')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    command = parser.add_subparsers(dest='command', required=True)
+    make = command.add_parser('prepare')
+    make.add_argument('--kind', choices=['source', 'windows'], required=True)
+    make.add_argument('--tag', required=True)
+    make.add_argument('--report', type=Path, required=True)
+    make.add_argument('--output', type=Path, required=True)
+    send = command.add_parser('publish')
+    send.add_argument('--manifest', type=Path, required=True)
+    send.add_argument('--tag', required=True)
+    send.add_argument('--repo', default=os.environ.get('GITHUB_REPOSITORY', ''))
+    args = parser.parse_args()
+    if args.command == 'prepare': print(prepare(args.kind, args.tag, args.report, args.output))
+    else: publish(args.manifest, args.tag, args.repo)

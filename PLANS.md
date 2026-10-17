@@ -197,6 +197,30 @@ browser UI/API/save/apply/reload и production build прошли. Исходн�
 `docs/CONTINUE_V7_RU.md`, истории Git и текущих TASKS/PLANS, объединить сохранённые
 изменения с учётом указанных конфликтов, выполнить общий прогон и продолжить
 оставшиеся требования. Остановка по лимитам не является завершением проекта.
+
+## Подготовка конкретной предварительной версии 0.9.0
+
+- Версии Python, frontend, desktop, Windows metadata и installer согласованы.
+  Запуск и установщик читают центральную версию; проверка запрещает несовпадающий
+  tag/lockfile/native metadata. Архив исходников повторяем при одинаковых файлах
+  независимо от времени checkout; EXE установщика получает SHA-256.
+- Tag workflow сначала проверяет Linux source suite/frontend/API/worker, затем
+  публикует исходный preview. Windows package добавляется отдельным job только
+  после полного Windows suite, сборки, API/worker, GUI и реального Story на
+  упакованных движках. Неуспешная Windows-сборка не выдаётся за готовый EXE.
+- Manifest связывает точный commit/tag, размеры и SHA-256 assets, JUnit с числом
+  skip. Изменившийся tag, dirty checkout, испорченный файл, failed/empty/all-skipped
+  report запрещают публикацию. Уже опубликованные байты не заменяются.
+- Стандартный workflow пишет отдельные receipts в `codex/release-receipts`:
+  результат source/Windows, run URL, точный SHA и опубликованные assets либо
+  имена неуспешных тестов. Исключения, переменные окружения и журналы в receipt
+  не копируются. Конкурирующие записи сохраняют оба результата без force push.
+- Локально: 36 version/packaging/publication/receipt тестов прошли, 0,61 с;
+  production frontend build прошёл. Git concurrency и artifact hashes проверены
+  фактически; GitHub API публикации — recording fixture, сам удалённый запуск
+  ещё не выполнен. Следующий шаг: review, общий прогон на объединённом коде,
+  push точного version tag, проверка фактических Actions/Release receipts.
+  Релиз 0.9.0 остаётся промежуточной поставкой; выполнение всего ТЗ не заявляется.
 ### Остановка по указанию пользователя: отдельная ветка video references
 
 2026-10-15, worktree `/workspace/felinema-next-video`, branch `codex/v7-video-references`, base `ba0d1f0`. Пользователь попросил прекратить дальнейшую разработку и сохранить всё для GitHub. Main этой веткой не изменён.

@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ['v*']
     paths-ignore:
       - 'docs/**'
       - 'examples/**'
@@ -10,12 +11,17 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -28,6 +34,11 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
+      - name: Verify package version and release tag
+        shell: pwsh
+        run: |
+          python scripts/check_version.py
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { python scripts/check_version.py --tag "$env:GITHUB_REF_NAME" }
       - name: Build frontend
         working-directory: frontend
         run: |
@@ -133,10 +144,19 @@ jobs:
           if ($process.ExitCode -ne 0) { throw "Native GUI smoke failed: $($process.ExitCode)" }
       - name: Free Story using only packaged engines and voice
         run: uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir "$env:RUNNER_TEMP/felinema-story"
+      - name: Prepare verified Windows release artifacts
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: uv run --no-sync python scripts/release_assets.py prepare --kind windows --tag "$env:GITHUB_REF_NAME" --report "$env:RUNNER_TEMP/windows-tests.xml" --output "$env:RUNNER_TEMP/release-windows"
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: release-windows-${{ github.run_id }}
+          path: ${{ runner.temp }}/release-windows
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Felinema-0.8.0-Windows-x64
+          name: windows-evidence-${{ github.run_id }}
           path: |
             dist/*.zip
             dist/*.exe
@@ -148,3 +168,136 @@ jobs:
             ${{ runner.temp }}/windows-tests.xml
             ${{ runner.temp }}/windows-build.log
           if-no-files-found: warn
+
+  source:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install local media engines
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - run: uv sync --frozen --extra dev --extra vision --extra asr
+      - name: Verify immutable version identity
+        run: python scripts/check_version.py --tag "$GITHUB_REF_NAME"
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Python and real local media checks
+        run: uv run --no-sync pytest -q --junitxml="$RUNNER_TEMP/source-tests.xml"
+      - name: Verify source API and worker startup
+        run: uv run --no-sync python -m desktop.app --headless-check --data-dir "$RUNNER_TEMP/felinema-source-smoke"
+      - name: Build source archive and bind checks to tag
+        run: |
+          uv run --no-sync python -m desktop.build --source-only
+          python scripts/release_assets.py prepare --kind source --tag "$GITHUB_REF_NAME" --report "$RUNNER_TEMP/source-tests.xml" --output "$RUNNER_TEMP/release-source"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/release-source
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-evidence-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/source-tests.xml
+            ${{ runner.temp }}/felinema-source-smoke/logs
+          if-no-files-found: warn
+
+  publish-source:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: source
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-source-${{ github.run_id }}
+          path: release-source
+      - name: Publish checked source preview without replacing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release_assets.py publish --tag "$GITHUB_REF_NAME" --manifest "release-source/Felinema-${GITHUB_REF_NAME#v}-source-manifest.json"
+
+  publish-windows:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, publish-source]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-windows-${{ github.run_id }}
+          path: release-windows
+      - name: Attach Windows packages after packaged runtime checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release_assets.py publish --tag "$GITHUB_REF_NAME" --manifest "release-windows/Felinema-${GITHUB_REF_NAME#v}-windows-manifest.json"
+
+  receipt-source:
+    if: always() && startsWith(github.ref, 'refs/tags/v')
+    needs: [source, publish-source]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: source-evidence-${{ github.run_id }}
+          path: evidence/source
+      - uses: actions/download-artifact@v4
+        if: needs.source.result == 'success'
+        with:
+          name: release-source-${{ github.run_id }}
+          path: evidence/release
+      - name: Save source check and publication receipt
+        env:
+          CHECK_RESULT: ${{ needs.source.result }}
+          PUBLISH_RESULT: ${{ needs.publish-source.result }}
+        run: python scripts/release_receipt.py --kind source --check-result "$CHECK_RESULT" --publish-result "$PUBLISH_RESULT" --evidence evidence
+
+  receipt-windows:
+    if: always() && startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, publish-windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: windows-evidence-${{ github.run_id }}
+          path: evidence/windows
+      - uses: actions/download-artifact@v4
+        if: needs.windows.result == 'success'
+        with:
+          name: release-windows-${{ github.run_id }}
+          path: evidence/release
+      - name: Save Windows check and publication receipt
+        env:
+          CHECK_RESULT: ${{ needs.windows.result }}
+          PUBLISH_RESULT: ${{ needs.publish-windows.result }}
+        run: python scripts/release_receipt.py --kind windows --check-result "$CHECK_RESULT" --publish-result "$PUBLISH_RESULT" --evidence evidence

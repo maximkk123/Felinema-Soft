@@ -1,0 +1,122 @@
+"""Append a small workflow provenance receipt to the repository's receipt branch."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+BRANCH = 'codex/release-receipts'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+
+def summary(evidence: Path) -> dict:
+    result = {'reports': [], 'failures': []}
+    for path in sorted(evidence.rglob('*tests.xml')):
+        try: cases = list(ET.parse(path).getroot().iter('testcase'))
+        except (ET.ParseError, OSError): continue
+        result['reports'].append({'name': path.name, 'tests': len(cases),
+            'skipped': sum(case.find('skipped') is not None for case in cases),
+            'failures': sum(case.find('failure') is not None or case.find('error') is not None for case in cases),
+            'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
+        for case in cases:
+            failure = case.find('failure')
+            if failure is None: failure = case.find('error')
+            if failure is not None:
+                # Test names identify the exact failing fixture without copying
+                # arbitrary exception text, environment, project text or logs.
+                result['failures'].append({'test': case.get('name', '')[:180], 'class': case.get('classname', '')[:180]})
+    result['failures'] = result['failures'][:20]
+    return result
+
+
+def git(*args, cwd: Path, check=True):
+    result = subprocess.run(['git', *args], cwd=cwd, capture_output=True, text=True)
+    if check and result.returncode:
+        raise RuntimeError('Receipt Git operation failed: ' + args[0])
+    return result
+
+
+def append_receipt(root: Path, relative: str, payload: dict):
+    """Concurrent jobs append unique paths; a push race rebases onto the winner."""
+    remote = git('remote', 'get-url', 'origin', cwd=root).stdout.strip()
+    # Checkout's scoped HTTP auth is reused without printing or persisting it in
+    # a receipt. Never copy credentials into the URL or the committed tree.
+    auth = git('config', '--local', '--get-regexp', r'^http\..*\.extraheader$', cwd=root, check=False).stdout.splitlines()
+    with tempfile.TemporaryDirectory(prefix='felinema-release-receipt-') as name:
+        checkout = Path(name)
+        git('init', cwd=checkout)
+        git('remote', 'add', 'origin', remote, cwd=checkout)
+        for row in auth:
+            key, value = row.split(' ', 1)
+            git('config', '--local', key, value, cwd=checkout)
+        git('config', 'user.name', 'github-actions[bot]', cwd=checkout)
+        git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com', cwd=checkout)
+        content = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + '\n'
+        for attempt in range(5):
+            fetched = git('fetch', '--depth=1', 'origin', f'refs/heads/{BRANCH}', cwd=checkout, check=False)
+            if fetched.returncode == 0:
+                git('checkout', '--detach', '--force', 'FETCH_HEAD', cwd=checkout)
+            elif attempt == 0:
+                # A missing branch is expected on its first publication. Other
+                # transport/auth failures are not turned into an empty branch.
+                if "couldn't find remote ref" not in fetched.stderr:
+                    raise RuntimeError('Receipt branch fetch failed')
+                git('checkout', '--orphan', 'receipt-root', cwd=checkout)
+            else: raise RuntimeError('Receipt branch refresh failed')
+            path = checkout / relative
+            if path.exists():
+                if path.read_text(encoding='utf-8') != content: raise ValueError('Receipt identity already contains different data')
+                return
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding='utf-8')
+            git('add', relative, cwd=checkout)
+            git('commit', '-m', 'Record ' + relative, cwd=checkout)
+            if git('push', 'origin', f'HEAD:refs/heads/{BRANCH}', cwd=checkout, check=False).returncode == 0:
+                return
+        raise RuntimeError('Concurrent receipt updates did not converge after five attempts')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--kind', choices=['source', 'windows'], required=True)
+    parser.add_argument('--check-result', required=True)
+    parser.add_argument('--publish-result', required=True)
+    parser.add_argument('--evidence', type=Path, required=True)
+    args = parser.parse_args()
+    repo, tag = os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_REF_NAME']
+    run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
+    if not re.fullmatch(r'v\d+\.\d+\.\d+', tag) or not run.isdecimal() or not attempt.isdecimal():
+        raise ValueError('Invalid receipt identity')
+    root = Path(__file__).resolve().parents[1]
+    commit = git('rev-parse', 'HEAD', cwd=root).stdout.strip()
+    receipt = {'schema': 1, 'tag': tag, 'commit': commit, 'kind': args.kind,
+        'checks': args.check_result, 'publication': args.publish_result,
+        'run_url': f'https://github.com/{repo}/actions/runs/{run}/attempts/{attempt}',
+        'tests': summary(args.evidence), 'native_proofs': []}
+    for name in ('desktop-smoke.json', 'packaged-story-verification.json'):
+        for path in args.evidence.rglob(name):
+            data = json.loads(path.read_text(encoding='utf-8'))
+            receipt['native_proofs'].append({'name': name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                'dom_loaded': bool(data.get('root') and data.get('text')) if name == 'desktop-smoke.json' else None,
+                'video_decoded': data.get('decoded') if name == 'packaged-story-verification.json' else None})
+    if args.publish_result == 'success':
+        from scripts.release_assets import verify_manifest
+        manifests = list(args.evidence.rglob(f'Felinema-{tag[1:]}-{args.kind}-manifest.json'))
+        if len(manifests) != 1: raise ValueError('Successful publication must have exactly one asset manifest')
+        manifest = verify_manifest(manifests[0], tag)
+        if manifest['commit'] != commit: raise ValueError('Published manifest commit differs from receipt checkout')
+        receipt['release_url'] = f'https://github.com/{repo}/releases/tag/{tag}'
+        receipt['assets'] = manifest['assets']
+        receipt['manifest_sha256'] = hashlib.sha256(manifests[0].read_bytes()).hexdigest()
+    append_receipt(root, f'{tag}/{args.kind}-{run}-{attempt}.json', receipt)
+    print('Saved workflow receipt:', f'{tag}/{args.kind}-{run}-{attempt}.json')
+
+
+if __name__ == '__main__': main()

@@ -1,0 +1,157 @@
+"""Real local Git/artifact boundaries; GitHub publication uses a recording fixture."""
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import threading
+
+import pytest
+
+from scripts import release_assets as release
+from scripts import release_receipt as receipts
+from studio.version import __version__
+
+TAG = 'v' + __version__
+
+
+def git(root, *args):
+    return subprocess.run(['git', *args], cwd=root, check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.fixture
+def checked(tmp_path, monkeypatch):
+    root = tmp_path / 'repository'; root.mkdir()
+    git(root, 'init'); git(root, 'config', 'user.name', 'Release tests'); git(root, 'config', 'user.email', 'tests@example.invalid')
+    (root / 'source.txt').write_text('immutable source')
+    git(root, 'add', 'source.txt'); git(root, 'commit', '-m', 'Tested source'); git(root, 'tag', TAG)
+    (root / 'dist').mkdir()
+    (root / 'dist' / f'Felinema-{__version__}-source.zip').write_bytes(b'archive fixture')
+    report = tmp_path / 'tests.xml'
+    report.write_text('<testsuite><testcase name="real-local-fixture"/><testcase name="optional-model"><skipped/></testcase></testsuite>')
+    monkeypatch.setattr(release, 'check_version', lambda *_, **__: __version__)
+    manifest = release.prepare('source', TAG, report, tmp_path / 'artifacts', root)
+    return root, report, manifest
+
+
+def test_verified_manifest_binds_actual_bytes_tests_and_tag(checked):
+    root, _, manifest = checked
+    value = release.verify_manifest(manifest, TAG)
+    assert value['commit'] == git(root, 'rev-parse', 'HEAD')
+    assert value['tests'] == {'tests': 2, 'skipped': 1, 'failures': 0}
+    assert len(value['assets']) == 3
+
+
+def test_changed_artifact_is_rejected_before_publication(checked):
+    _, _, manifest = checked
+    archive = manifest.parent / f'Felinema-{__version__}-source.zip'
+    archive.write_bytes(b'same size poison')
+    with pytest.raises(ValueError, match='asset changed'):
+        release.verify_manifest(manifest, TAG)
+
+
+@pytest.mark.parametrize('body', ['<testsuite/>', '<testsuite><testcase><failure>broken</failure></testcase></testsuite>',
+                                 '<testsuite><testcase><skipped/></testcase></testsuite>'])
+def test_failed_empty_and_fully_skipped_checks_cannot_prepare_release(checked, body):
+    root, report, manifest = checked
+    report.write_text(body)
+    with pytest.raises(ValueError, match='report'):
+        release.prepare('source', TAG, report, manifest.parent, root)
+
+
+def test_changed_checkout_and_moved_local_tag_cannot_prepare_release(checked):
+    root, report, manifest = checked
+    (root / 'source.txt').write_text('changed after checks')
+    with pytest.raises(ValueError, match='Tracked files changed'):
+        release.prepare('source', TAG, report, manifest.parent, root)
+    git(root, 'commit', '-am', 'Later code')
+    with pytest.raises(ValueError, match='immutable release tag'):
+        release.prepare('source', TAG, report, manifest.parent, root)
+
+
+def publisher(monkeypatch, checked, *, published=None, remote_commit=None):
+    root, _, path = checked
+    manifest = release.verify_manifest(path, TAG)
+    monkeypatch.setattr(release, 'ROOT', root)
+    commands = []
+    response = {'id': 7, 'draft': True, 'prerelease': True, 'assets': published or []}
+    def api(endpoint):
+        assert endpoint.endswith('/git/ref/tags/' + TAG)
+        return {'object': {'type': 'commit', 'sha': remote_commit or manifest['commit']}}
+    monkeypatch.setattr(release, 'api', api)
+    real_run = subprocess.run
+    def process(args, **kwargs):
+        if args[0] == 'git': return real_run(args, **kwargs)
+        assert args[:2] == ['gh', 'api']
+        return subprocess.CompletedProcess(args, 0, json.dumps(response), '')
+    monkeypatch.setattr(release.subprocess, 'run', process)
+    def run(*args, **kwargs):
+        if args[0] == 'git': return real_run(args, check=True, capture_output=True, **kwargs).stdout
+        commands.append(args)
+        return b''
+    monkeypatch.setattr(release, 'run', run)
+    return path, commands
+
+
+def test_successful_source_uploads_then_publishes_draft(checked, monkeypatch):
+    path, commands = publisher(monkeypatch, checked)
+    release.publish(path, TAG, 'owner/repository')
+    assert sum(command[:3] == ('gh', 'release', 'upload') for command in commands) == 4
+    assert commands[-1][:4] == ('gh', 'release', 'edit', TAG)
+    assert '--draft=false' in commands[-1]
+    assert all('--clobber' not in command for command in commands)
+
+
+def test_published_asset_with_different_bytes_is_never_overwritten(checked, monkeypatch):
+    name = f'Felinema-{__version__}-source.zip'
+    path, commands = publisher(monkeypatch, checked, published=[{'name': name, 'digest': 'sha256:' + '0' * 64}])
+    with pytest.raises(ValueError, match='immutable'):
+        release.publish(path, TAG, 'owner/repository')
+    assert commands == []
+
+
+def test_moved_remote_tag_blocks_all_release_mutation(checked, monkeypatch):
+    path, commands = publisher(monkeypatch, checked, remote_commit='0' * 40)
+    with pytest.raises(ValueError, match='Remote tag moved'):
+        release.publish(path, TAG, 'owner/repository')
+    assert commands == []
+
+
+def test_manifest_cannot_add_arbitrary_files(checked):
+    _, _, path = checked
+    value = json.loads(path.read_text()); value['assets'].append({'name': '../private-key', 'sha256': '0' * 64, 'bytes': 0})
+    path.write_text(json.dumps(value))
+    with pytest.raises(ValueError, match='exact required artifacts'):
+        release.verify_manifest(path, TAG)
+
+
+def test_receipt_summarizes_failure_without_copying_exception_body(tmp_path):
+    report = tmp_path / 'source-tests.xml'
+    report.write_text('<testsuite><testcase name="broken" classname="test_fixture"><failure>api_key=SECRET_VALUE private user text</failure></testcase></testsuite>')
+    result = receipts.summary(tmp_path)
+    assert result['reports'][0]['failures'] == 1
+    assert result['failures'] == [{'test': 'broken', 'class': 'test_fixture'}]
+    assert 'SECRET_VALUE' not in json.dumps(result)
+
+
+def test_concurrent_receipts_preserve_both_jobs_and_reject_rewrites(tmp_path, monkeypatch):
+    remote = tmp_path / 'remote.git'; remote.mkdir(); git(remote, 'init', '--bare')
+    root = tmp_path / 'caller'; root.mkdir(); git(root, 'init'); git(root, 'remote', 'add', 'origin', str(remote))
+    barrier = threading.Barrier(2)
+    first_push = threading.local()
+    real_git = receipts.git
+    def competing_git(*args, **kwargs):
+        if args[0] == 'push' and not getattr(first_push, 'started', False):
+            first_push.started = True
+            barrier.wait(timeout=20)
+        return real_git(*args, **kwargs)
+    monkeypatch.setattr(receipts, 'git', competing_git)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        futures = [executor.submit(receipts.append_receipt, root, f'{TAG}/{kind}-1-1.json', {'kind': kind, 'commit': 'a' * 40}) for kind in ('source', 'windows')]
+        for future in futures: future.result(timeout=30)
+    monkeypatch.setattr(receipts, 'git', real_git)
+    tree = git(remote, 'ls-tree', '-r', '--name-only', 'refs/heads/' + receipts.BRANCH)
+    assert set(tree.splitlines()) == {f'{TAG}/source-1-1.json', f'{TAG}/windows-1-1.json'}
+    receipts.append_receipt(root, f'{TAG}/source-1-1.json', {'kind': 'source', 'commit': 'a' * 40})
+    with pytest.raises(ValueError, match='different data'):
+        receipts.append_receipt(root, f'{TAG}/source-1-1.json', {'kind': 'source', 'commit': 'b' * 40})
