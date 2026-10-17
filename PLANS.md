@@ -1151,3 +1151,23 @@ Evidence: docs/demo/v7/world-extraction*/; инструкции docs/STORY_WORLD
   reproduction of the race. The failed GitHub receipt is the actual failure evidence.
 - Next: Ubuntu reproduction and exact narrow 0.9.2 full-source/package checks,
   immutable new tag, remote CI and release receipt. Full V7 remains unfinished.
+## 17 октября — sealed factual transfer, незавершённый следующий этап
+
+В существующем checkout ветка codex/v7-sealed-factual-transfer сохранена после merge
+root a79e804 и publisher/export checkpoint956516b. Конфликты PLANS разрешены сохранением
+обоих этапов; версия root содержит актуальные интеграционные evidence и notes. Ни main,
+ни release, ни чужие файлы не изменялись. Краткий transport disconnect восстановился
+обычным retry; два собственных тестовых API остановлены до этого.
+
+Контракт: docs/STORY_FACTUAL_TRANSFER_CONTRACT.md. Root одобрил immutable whitelist,
+все actual source bytes, прежние validators и отдельную local mapping без чужих scheduler
+rows/paid/publication authority. Тест tests/test_factual_story_archives_v7.py подготавливает
+реальный завершённый factual Story с synthetic editorial HTTP replies, source/final/
+publisher proof, затем требует fresh transfer/cache-only. Реализация sealed resolver
+ещё не подключена; сохранён прежний явный отказ. Следующий шаг: снять failing baseline,
+реализовать proof view и exact-equality checkpoint helper, добиться этого же сценария
+без новых requests, затем tamper/crash/native regression и реальный browser.
+Первый фактический baseline выполнен: source Story и финализация episode прошли,
+новый тест остановился в правильном текущем upfront refusal `_supported` (6.50 с).
+Failing JUnit: docs/requirements/evidence/factual-transfer/initial-unsupported.xml.
+Это сохраняемая WIP-проверка будущей возможности, не готовый release checkpoint.

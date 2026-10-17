@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="6.503" timestamp="2026-10-17T22:15:13.217880+00:00" hostname="289de4c015c2"><testcase classname="tests.test_factual_story_archives_v7" name="test_completed_factual_source_and_final_proof_survive_fresh_immediate_cache_only" time="5.744"><failure message="ValueError: Перенос пока поддерживает отдельный Story без AutoTube/factual execution context. Исходное задание сохранено; sealed episode/ledger перенос ещё не реализован.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-153/test_completed_factual_source_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe4ded73bc0&gt;
+
+    def test_completed_factual_source_and_final_proof_survive_fresh_immediate_cache_only(tmp_path,monkeypatch):
+        directory=tmp_path/'source'
+        service,_,episode,payload,calls=prepare(directory,monkeypatch)
+        source=Store(directory);job=source.enqueue(payload);settings=StoryConfig.model_validate(job['config'])
+        root=directory/'jobs'/job['id'];root.mkdir(parents=True)
+        atomic_json(root/'config.json',{key:job[key] for key in ('mode','kind','config','execution_context')})
+        result=run_story(settings,root,JobContext(directory,job['id'],source.asset,lambda:False,lambda *_:None,execution_context=job['execution_context']))
+        source.finish_job(job['id'],'completed',result=result)
+        service.get_job=source.job;service._update(episode['id'],state='running',job_id=job['id'])
+        service.reconcile();service._finish_metadata()
+        original_episode=service.episode(episode['id']);assert original_episode['state']=='ready',original_episode['error']
+        original_metadata=json.loads(original_episode['metadata']);assert original_metadata['publication_metadata']
+        assert len(calls)==5 # Declared HTTP contract fixtures; no live factual/quality claim.
+        proof_root=service.directory/'episodes'/episode['id']
+        original_bytes={path.relative_to(proof_root).as_posix():path.read_bytes() for path in proof_root.rglob('*.json')}
+&gt;       exported=export_job(source,job['id'],ExportRequest())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_story_archives_v7.py:32:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+studio/story_job_archives.py:160: in export_job
+    config=_supported(source)
+           ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = {'config': {'adapt_script': False, 'animated_scene_count': None, 'animation_block_ids': None, 'animation_mode': 'loop'...c8940609ea905fa30', ...}, 'pipeline_frozen': True}, 'id': '718547aa3707443c9f0589c4223b0da2', 'kind': 'automatic', ...}
+
+    def _supported(value):
+        """Do not silently discard a reference, permission or proof we cannot move."""
+        from autotube.models import StoryConfig
+        config=StoryConfig.model_validate(value['config'])
+        context=value.get('execution_context',{})
+        safe_context={'publish_policy','story_rebuild_source_job_id','pipeline_frozen','story_archive_import'}
+        if set(value)!={'id','mode','kind','revision','config','execution_context'}:
+            raise ValueError('Неизвестный контракт исходного задания архива.')
+        if value.get('mode')!='story' or config.mode!='story' or config.channel_id or config.episode_id or set(context)-safe_context:
+&gt;           raise ValueError('Перенос пока поддерживает отдельный Story без AutoTube/factual execution context. Исходное задание сохранено; sealed episode/ledger перенос ещё не реализован.')
+E           ValueError: Перенос пока поддерживает отдельный Story без AutoTube/factual execution context. Исходное задание сохранено; sealed episode/ledger перенос ещё не реализован.
+
+studio/story_job_archives.py:75: ValueError</failure></testcase></testsuite></testsuites>
