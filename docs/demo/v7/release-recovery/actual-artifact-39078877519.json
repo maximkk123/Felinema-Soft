@@ -1,0 +1,37 @@
+{
+  "assets": [
+    {
+      "bytes": 22401871,
+      "name": "Felinema-0.9.2-source.zip",
+      "sha256": "cbcec8fe2391baf5594ae6e91cfe29e481be7cb7d4d4b93dcb536119ef19b1fa"
+    },
+    {
+      "bytes": 92,
+      "name": "Felinema-0.9.2-source.zip.sha256",
+      "sha256": "ec47b44f02471126453cc5f99e4bb455e32956e9d68c8ab27d6bfa8ccae4e1cd"
+    },
+    {
+      "bytes": 5424085,
+      "name": "Felinema-0.9.2-source-tests.xml",
+      "sha256": "08cf350b6df5c039d674e302ae3cb1a748a5b86b1788770e0440e715455c094a"
+    }
+  ],
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "manifest_sha256": "f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1",
+  "mode": "inspect",
+  "publication": "not_requested",
+  "recovery_attempt": "1",
+  "recovery_run": "39078877519",
+  "report_sha256": "08cf350b6df5c039d674e302ae3cb1a748a5b86b1788770e0440e715455c094a",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39078877519/attempts/1",
+  "schema": 1,
+  "source_attempt": "1",
+  "source_run": "39077197940",
+  "status": "success",
+  "tag": "v0.9.2",
+  "tests": {
+    "failures": 0,
+    "skipped": 2,
+    "tests": 1278
+  }
+}

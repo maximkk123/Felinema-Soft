@@ -1909,3 +1909,16 @@ Audit B-L005196/B-L005395 остаются partial, исходное ТЗ не �
   нужного героя. Новый полный фильм, обученная VLM/LLM и художественная приёмка
   пока не проверены; этот checkpoint не завершает полное ТЗ.
 
+Actual39078877519 inspect succeeded: original source ZIP22401871B SHA
+cbcec8fe2391baf5594ae6e91cfe29e481be7cb7d4d4b93dcb536119ef19b1fa; manifest
+f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1; original
+JUnit exact1278/2/0. GitHub diagnostic proves source success and old publish-source
+step4 failure after successful checkout/download; original log remains unavailable
+(stderr99B, no finite category), so old failure cause is not guessed.
+
+Added always finite current stage receipt for checkout/Python/source checkout/
+artifact download/inspect, including failures before inspection Python runs.
+No arbitrary environment/step outputs are included; authority gates unchanged.
+61 checks passed /1.16s. Actual receipts and stage test report are saved under
+release-recovery/. Root independently reviewed this exact artifact and authorized
+a separate tracked retry selection; activation stays a separate commit and root push.

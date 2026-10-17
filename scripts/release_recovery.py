@@ -28,6 +28,8 @@ STAGES = {
     'Publish checked source preview without replacing assets': 'publish',
     'Attach Windows packages after packaged runtime checks': 'publish',
 }
+RECOVERY_STAGES = ('tools_checkout', 'python', 'source_checkout', 'download_artifact', 'inspect')
+RECOVERY_OUTCOMES = {'success', 'failure', 'cancelled', 'skipped', 'not_reached'}
 
 
 def api(endpoint, *, binary=False):
@@ -129,5 +131,29 @@ def main():
     return 0 if receipt['status'] in ('success', 'partial') else 1
 
 
+def save_current_stages():
+    """Always receipt for failures before the artifact-inspection script starts."""
+    if os.environ.get('GITHUB_REPOSITORY') != REPO:
+        raise ValueError('Recovery is restricted to the original repository')
+    run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
+    if not re.fullmatch(r'[1-9][0-9]{0,29}', run) or not re.fullmatch(r'[1-9][0-9]{0,5}', attempt):
+        raise ValueError('Invalid recovery run identity')
+    outcomes = {}
+    for stage in RECOVERY_STAGES:
+        value = os.environ.get('FELINEMA_RECOVERY_' + stage.upper()) or 'not_reached'
+        outcomes[stage] = value if value in RECOVERY_OUTCOMES else 'unknown'
+    receipt = {'schema': 1, 'tag': TAG, 'commit': COMMIT, 'source_run': SOURCE_RUN,
+        'source_attempt': SOURCE_ATTEMPT, 'recovery_run': run, 'recovery_attempt': attempt,
+        'run_url': f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}',
+        'kind': 'recovery_stage_outcomes', 'stages': outcomes}
+    append_receipt(ROOT, f'{TAG}/recovery-progress-{run}-{attempt}.json', receipt)
+    print('Saved finite recovery stage outcomes')
+    return 0
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--current-stages']:
+        raise SystemExit(save_current_stages())
+    if sys.argv[1:]:
+        raise SystemExit('Unsupported diagnostic arguments')
     raise SystemExit(main())
