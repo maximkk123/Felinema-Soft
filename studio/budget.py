@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from pydantic import BaseModel,ConfigDict,Field,model_validator
 from .providers import ProviderError,get_model
 from .cloud import pricing_model,_money,BudgetLedger
+from .money_allocation import allocate_usd
 
 
 class Strict(BaseModel):
@@ -467,8 +468,8 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
         channel_rows.append(row)
     if sum(row['new_productions'] for row in channel_rows)>100000:
         raise ProviderError('Сценарий превышает 100000 производств за месяц.')
-    billing=[];allocated={row['channel_id']:{'subscription_usd':0.,'metered_usd':0.,'cash_payment_usd':0.} for row in channel_rows}
-    unallocated=0.
+    billing=[];allocated={row['channel_id']:{'subscription_usd':Decimal(0),'metered_usd':Decimal(0),'cash_payment_usd':Decimal(0)} for row in channel_rows}
+    unallocated=Decimal(0);unallocated_cash=Decimal(0)
     for account_id in sorted(set(accounts)|{x['account'] for x in contributions}):
         plan=accounts.get(account_id)
         usage=[x for x in contributions if x['account']==account_id]
@@ -514,13 +515,16 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
         payment=due+topup
         breakdown={}
         bound=[c.channel_id for c in scenario.channels if c.enabled and account_id in c.billing_accounts.values()]
+        weights={channel_id:sum((x['amount'] or Decimal(0) for x in usage if x['channel']==channel_id),Decimal(0)) if subtotal else Decimal(int(channel_id in bound)) for channel_id in allocated}
+        shares={key:allocate_usd(amount,weights) for key,amount in (
+            ('subscription_usd',subscription),('metered_usd',metered),('cash_payment_usd',payment))}
         for channel_id in allocated:
-            consumption=sum((x['amount'] or Decimal(0) for x in usage if x['channel']==channel_id),Decimal(0))
-            weight=consumption/subtotal if subtotal else Decimal(1)/len(bound) if channel_id in bound else Decimal(0)
-            share={'subscription_usd':float(subscription*weight),'metered_usd':float(metered*weight),'cash_payment_usd':float(payment*weight)}
-            breakdown[channel_id]=share
+            share={key:values[channel_id] for key,values in shares.items()}
+            breakdown[channel_id]={key:float(value) for key,value in share.items()}
             for key,value in share.items():allocated[channel_id][key]+=value
-        if not subtotal and not bound:unallocated+=float(subscription)
+        if not subtotal and not bound:
+            unallocated+=Decimal(_money(subscription))/1_000_000
+            unallocated_cash+=Decimal(_money(payment))/1_000_000
         billing.append({'account_id':account_id,'provider':plan.provider if plan else usage[0]['provider'],'name':plan.name if plan else 'Pay-as-you-go',
                         'known':known,'usage_equivalent_usd':_round(subtotal) if known else None,'subscription_monthly_equivalent_usd':_round(subscription),
                         'included_used_usd':_round(coverage) if known else None,'metered_consumption_usd':_round(metered) if known else None,
@@ -535,31 +539,35 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
         all_known &= known
     channel_lookup={c.channel_id:c for c in scenario.channels}
     ledger=BudgetLedger(data_dir)
+    # Round the shared invoice/tax once, then allocate its exact micro-USD.
+    # Independently rounding every channel up overcharges the same account and
+    # can even produce a negative marginal cost when another channel is added.
+    operational_weights={'unallocated':unallocated};cash_weights={'unallocated':unallocated_cash}
+    for row in channel_rows:
+        allocation=allocated[row['channel_id']]
+        extra=sum((Decimal(str(row[key] or 0)) for key in ('fixed_monthly_usd','setup_usd','electricity_usd','proxy_variable_usd')),Decimal(0))
+        key='channel:'+row['channel_id']
+        operational_weights[key]=allocation['subscription_usd']+allocation['metered_usd']+extra
+        cash_weights[key]=allocation['cash_payment_usd']+extra
+    factor=Decimal(1)+Decimal(str(scenario.tax_percent))/100 if scenario.include_tax else Decimal(1)
+    operational_shares=allocate_usd(sum(operational_weights.values(),Decimal(0))*factor,operational_weights)
+    cash_shares=allocate_usd(sum(cash_weights.values(),Decimal(0))*factor,cash_weights)
     for row in channel_rows:
         row['actual']=ledger.summary(month=scenario.month,channel_id=row['channel_id'])
         allocation=allocated[row['channel_id']]
         row['allocation']={key:_round(value) for key,value in allocation.items()}
-        operational=allocation['subscription_usd']+allocation['metered_usd']+row['fixed_monthly_usd']+row['setup_usd']
         row['network']=network['channels'].get(row['channel_id'])
         complete=row['costs_known'] and row['electricity_usd'] is not None and row['proxy_variable_usd'] is not None and (not row['network'] or row['network']['costs_known'])
-        row['operational_usd']=_round(operational+(row['electricity_usd'] or 0)+(row['proxy_variable_usd'] or 0)) if complete else None
-        row['cash_payment_usd']=_round(allocation['cash_payment_usd']+row['fixed_monthly_usd']+row['setup_usd']+(row['electricity_usd'] or 0)+(row['proxy_variable_usd'] or 0)) if complete else None
-        if scenario.include_tax:
-            factor=Decimal(1)+Decimal(str(scenario.tax_percent))/100
-            for key in ('operational_usd','cash_payment_usd'):
-                if row[key] is not None:row[key]=_round(Decimal(str(row[key]))*factor)
+        row['operational_usd']=float(operational_shares['channel:'+row['channel_id']]) if complete else None
+        row['cash_payment_usd']=float(cash_shares['channel:'+row['channel_id']]) if complete else None
         own=channel_lookup[row['channel_id']]
         selected={'api':row['conservative_api_usd'],'operational':row['operational_usd'],'cash_payment':row['cash_payment_usd']}[own.budget_scope]
         row['budget_scope']=own.budget_scope;row['monthly_budget_usd']=own.monthly_budget_usd
         row['within_budget']=selected is not None and selected<=own.monthly_budget_usd and row['per_video_limits_satisfied']
-    api_total=sum(row['api_usage_usd'] or 0 for row in channel_rows) if all_known else None
-    conservative=sum(row['conservative_api_usd'] or 0 for row in channel_rows) if all_known else None
-    tax_factor=1+scenario.tax_percent/100 if scenario.include_tax else 1
-    operational=sum(row['operational_usd'] or 0 for row in channel_rows)+unallocated*tax_factor if all_known and all(row['operational_usd'] is not None for row in channel_rows) else None
-    cash=sum((Decimal(str(item['cash_payment_usd'] or 0)) for item in billing),Decimal(0))+sum((sum((Decimal(str(row[key] or 0)) for key in ('fixed_monthly_usd','setup_usd','electricity_usd','proxy_variable_usd')),Decimal(0)) for row in channel_rows),Decimal(0)) if all_known and all(row['cash_payment_usd'] is not None for row in channel_rows) else None
-    if scenario.include_tax:
-        factor=Decimal(1)+Decimal(str(scenario.tax_percent))/100
-        cash=None if cash is None else cash*factor
+    api_total=sum((Decimal(str(row['api_usage_usd'] or 0)) for row in channel_rows),Decimal(0)) if all_known else None
+    conservative=sum((Decimal(str(row['conservative_api_usd'] or 0)) for row in channel_rows),Decimal(0)) if all_known else None
+    operational=sum(operational_shares.values(),Decimal(0)) if all_known and all(row['operational_usd'] is not None for row in channel_rows) else None
+    cash=sum(cash_shares.values(),Decimal(0)) if all_known and all(row['cash_payment_usd'] is not None for row in channel_rows) else None
     reconciliation=reconcile_forecast(scenario,channel_rows,data_dir=data_dir)
     return {'version':1,'month':scenario.month,'currency':'USD','channels':channel_rows,'accounts':billing,'prices_known':all_known,'reconciliation':reconciliation,'network':network,
             'total':{'new_productions':sum(row['new_productions'] for row in channel_rows),'output_minutes':sum(row['output_minutes'] for row in channel_rows),

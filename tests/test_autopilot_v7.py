@@ -221,9 +221,17 @@ def test_short_preview_preserves_whole_selected_blocks_and_full_profile(tmp_path
     assert actual['script_text']==text and actual['target_duration_seconds']==720
     full=service.test_episode('main',preview=False)
     frozen_full=json.loads(service.episode(full['episode_id'])['config'])['production']['story']
-    # Only the nullable language preferences are resolved for the immutable
-    # episode. Compare the entire profile so no unrelated field can disappear.
+    # Languages are resolved and creative choices receive an integrity-bound
+    # snapshot. Validate that snapshot, then compare every other authored field.
+    from studio.creative_policies import assert_effective_snapshot
+    from autotube.models import StoryConfig
+    selected=StoryConfig.model_validate(frozen_full)
+    assert selected.creative_selection.snapshot is not None
+    assert_effective_snapshot(selected)
+    for key,value in expected_languages.items():
+        assert selected.creative_selection.snapshot.values['language_profile.'+key]==value
     expected=json.loads(json.dumps(actual))
     expected['language_profile']=expected_languages
+    expected['creative_selection']['snapshot']=selected.creative_selection.snapshot.model_dump(mode='json')
     assert frozen_full==expected
     assert json.loads(json.dumps(service.config().channels[0].production.story))==original

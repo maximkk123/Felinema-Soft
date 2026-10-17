@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="6" time="0.458" timestamp="2026-10-15T21:36:26.820494+00:00" hostname="9a9201b5c719"><testcase classname="tests.test_operating_forecast_review_v7" name="test_subscription_shares_sum_to_invoice_and_are_stable_after_reordering" time="0.011"><failure message="AssertionError: assert Decimal('1.000002') == Decimal('1')&#10; +  where Decimal('1.000002') = sum(&lt;generator object test_subscription_shares_sum_to_invoice_and_are_stable_after_reordering.&lt;locals&gt;.&lt;genexpr&gt; at 0x7fb5db883e60&gt;)&#10; +  and   Decimal('1') = Decimal('1')">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-288/test_subscription_shares_sum_t0')
+
+    def test_subscription_shares_sum_to_invoice_and_are_stable_after_reordering(tmp_path):
+        value={'month':'2026-10','channels':[channel(name,billing_accounts={'network':'shared'}) for name in ('c','a','b')],
+            'accounts':[{'account_id':'shared','provider':'network','monthly_fee_usd':1}]}
+        result=calculate_budget(value,data_dir=tmp_path)
+        shares={row['channel_id']:row['allocation']['subscription_usd'] for row in result['channels']}
+&gt;       assert sum(Decimal(str(x)) for x in shares.values())==Decimal('1')
+E       AssertionError: assert Decimal('1.000002') == Decimal('1')
+E        +  where Decimal('1.000002') = sum(&lt;generator object test_subscription_shares_sum_to_invoice_and_are_stable_after_reordering.&lt;locals&gt;.&lt;genexpr&gt; at 0x7fb5db883e60&gt;)
+E        +  and   Decimal('1') = Decimal('1')
+
+tests/test_operating_forecast_review_v7.py:25: AssertionError</failure></testcase><testcase classname="tests.test_operating_forecast_review_v7" name="test_annual_payment_is_not_repeated_by_next_month_forecast" time="0.085"><failure message="assert 120.0 == 0">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-288/test_annual_payment_is_not_rep0')
+
+    def test_annual_payment_is_not_repeated_by_next_month_forecast(tmp_path):
+        service=AutoTubeService(tmp_path,lambda _:None,lambda:[],lambda _:None)
+        config=service.config();config.channels[0].production=Production(story=demo_config().model_dump())
+        config.channels[0].budget.selected_scenario_id='annual';config.channels[0].budget.limit_scope='payments'
+        service.save_config(config.model_dump())
+        value=BudgetScenario.model_validate({'month':'2026-10','channels':[channel('main',billing_accounts={'network':'annual'})],
+            'accounts':[{'account_id':'annual','provider':'network','annual_upfront_usd':120,'annual_payment_due':True}]}).model_dump(mode='json')
+        Store(tmp_path).set_setting('budget_scenarios',[{'id':'annual','scenario':deepcopy(value)}])
+        assert service.channel_forecast('main','2026-10')['baseline']['cash_payment_monthly_usd']==120
+        next_month=service.channel_forecast('main','2026-11')
+&gt;       assert next_month['baseline']['cash_payment_monthly_usd']==0
+E       assert 120.0 == 0
+
+tests/test_operating_forecast_review_v7.py:46: AssertionError</failure></testcase><testcase classname="tests.test_operating_forecast_review_v7" name="test_network_expiry_must_cover_whole_forecast_month[2026-10-31T00:00:00Z-False]" time="0.005"><failure message="assert True is False">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-288/test_network_expiry_must_cover0')
+expiry = '2026-10-31T00:00:00Z', known = False
+
+    @pytest.mark.parametrize('expiry,known',[
+        ('2026-10-31T00:00:00Z',False),('2026-10-31T23:59:59Z',False),
+        ('2026-11-01T00:00:00Z',True),('2026-11-01T01:00:00+03:00',False),
+    ])
+    def test_network_expiry_must_cover_whole_forecast_month(tmp_path,expiry,known):
+        net=NetworkProfileService(tmp_path).save({'label':'Expiring','mode':'proxy','host':'proxy.example','monthly_cost_usd':12,
+            'traffic_gb_per_video':0,'traffic_usd_per_gb':0,'expires_at':expiry})
+        result=calculate_budget({'month':'2026-10','channels':[channel('a',timezone='UTC',network_profile_id=net['id'],network_profile_version=net['version'])]},data_dir=tmp_path)
+&gt;       assert result['network']['channels']['a']['costs_known'] is known
+E       assert True is False
+
+tests/test_operating_forecast_review_v7.py:59: AssertionError</failure></testcase><testcase classname="tests.test_operating_forecast_review_v7" name="test_network_expiry_must_cover_whole_forecast_month[2026-10-31T23:59:59Z-False]" time="0.004"><failure message="assert True is False">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-288/test_network_expiry_must_cover1')
+expiry = '2026-10-31T23:59:59Z', known = False
+
+    @pytest.mark.parametrize('expiry,known',[
+        ('2026-10-31T00:00:00Z',False),('2026-10-31T23:59:59Z',False),
+        ('2026-11-01T00:00:00Z',True),('2026-11-01T01:00:00+03:00',False),
+    ])
+    def test_network_expiry_must_cover_whole_forecast_month(tmp_path,expiry,known):
+        net=NetworkProfileService(tmp_path).save({'label':'Expiring','mode':'proxy','host':'proxy.example','monthly_cost_usd':12,
+            'traffic_gb_per_video':0,'traffic_usd_per_gb':0,'expires_at':expiry})
+        result=calculate_budget({'month':'2026-10','channels':[channel('a',timezone='UTC',network_profile_id=net['id'],network_profile_version=net['version'])]},data_dir=tmp_path)
+&gt;       assert result['network']['channels']['a']['costs_known'] is known
+E       assert True is False
+
+tests/test_operating_forecast_review_v7.py:59: AssertionError</failure></testcase><testcase classname="tests.test_operating_forecast_review_v7" name="test_network_expiry_must_cover_whole_forecast_month[2026-11-01T00:00:00Z-True]" time="0.005" /><testcase classname="tests.test_operating_forecast_review_v7" name="test_network_expiry_must_cover_whole_forecast_month[2026-11-01T01:00:00+03:00-False]" time="0.005"><failure message="assert True is False">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-288/test_network_expiry_must_cover3')
+expiry = '2026-11-01T01:00:00+03:00', known = False
+
+    @pytest.mark.parametrize('expiry,known',[
+        ('2026-10-31T00:00:00Z',False),('2026-10-31T23:59:59Z',False),
+        ('2026-11-01T00:00:00Z',True),('2026-11-01T01:00:00+03:00',False),
+    ])
+    def test_network_expiry_must_cover_whole_forecast_month(tmp_path,expiry,known):
+        net=NetworkProfileService(tmp_path).save({'label':'Expiring','mode':'proxy','host':'proxy.example','monthly_cost_usd':12,
+            'traffic_gb_per_video':0,'traffic_usd_per_gb':0,'expires_at':expiry})
+        result=calculate_budget({'month':'2026-10','channels':[channel('a',timezone='UTC',network_profile_id=net['id'],network_profile_version=net['version'])]},data_dir=tmp_path)
+&gt;       assert result['network']['channels']['a']['costs_known'] is known
+E       assert True is False
+
+tests/test_operating_forecast_review_v7.py:59: AssertionError</failure></testcase></testsuite></testsuites>

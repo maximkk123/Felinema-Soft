@@ -1,8 +1,8 @@
 """Read-only network subscription estimates, distinct from provider API usage."""
 from __future__ import annotations
 
-import calendar
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 
 from .network_profiles import NetworkProfileService
 from .providers import ProviderError
@@ -17,8 +17,8 @@ def resolve_network_costs(scenario, *, data_dir):
     service=NetworkProfileService(data_dir) if any(c.get('network_profile_id') and c['enabled'] for c in value['channels']) else None
     accounts={a['account_id']:a for a in value['accounts']}
     generated=set()
-    last=date.fromisoformat(value['month']+'-01')
-    last=last.replace(day=calendar.monthrange(last.year,last.month)[1])
+    first=date.fromisoformat(value['month']+'-01')
+    next_year,next_month=(first.year+1,1) if first.month==12 else (first.year,first.month+1)
     for channel in value['channels']:
         prior=channel['billing_accounts'].get('network')
         if prior in accounts and str(accounts[prior].get('source','')).startswith('felinema-network:'):
@@ -39,7 +39,10 @@ def resolve_network_costs(scenario, *, data_dir):
         generated.add(account_id)
         channel['billing_accounts']['network']=account_id
         costs_known=True
-        if snap.get('expires_at') and datetime.fromisoformat(snap['expires_at'].replace('Z','+00:00')).date()<last:
+        expiry=datetime.fromisoformat(snap['expires_at'].replace('Z','+00:00')) if snap.get('expires_at') else None
+        if expiry is not None and expiry.tzinfo is None:expiry=expiry.replace(tzinfo=timezone.utc)
+        month_end=datetime(next_year,next_month,1,tzinfo=ZoneInfo(channel['timezone']))
+        if expiry is not None and expiry<month_end:
             costs_known=False
             report['warnings'].append('Сеть '+snap['label']+': срок профиля не покрывает весь месяц; стоимость продления/замены неизвестна.')
         for plan in channel['formats']:

@@ -234,3 +234,27 @@ binding reference profiles, short/long monthly forecasts и финансовые
 В существующую ветку `codex/v7-video-references` сначала объединён main checkpoint `d3fd4a6`; неизменяемые source snapshots, legacy archive hashes и sqlite failure guards сохранены. C2.9 теперь использует общий с исполнителем projection selected profile fields по block scope, без включения display/revision/unused fields. Схема intent evidence v3 требует явного повторного получения старых исходных сцен, не переносит прежнее подтверждение автоматически и не меняет исходный текст/промпты/creative profile.
 
 До исправления: четыре ожидаемо падавших boundary tests, отчёт сохранён. После исправления: **99 passed / 43.84 с**, включая actual scene-card import→cache-only, blocked stale-image case до генераторов и изменение одного profile/image/voice при сохранении SHA второго блока. Доказательства: `docs/requirements/evidence/a1-video-reference-review/`. Следующий шаг — в этом же worktree объединить unified `6b6c0f2` и проверить настоящий UI/worker цикл с одновременно включёнными creative policy snapshot и словарём произношения. Paid reference analysis и точное исполнение ритма пока не разрабатываются.
+
+## Продолжение 17 октября: подготовка конкретного релиза
+
+Пользователь разрешил продолжение разработки и публикацию конкретной версии в
+GitHub Releases. Основной checkout сохранён; локальные review follow-ups
+объединены: ASR/readiness `0a45236`, writer review/allowance `dd76ae6`,
+pronunciation/sample reserve `6bd4921`, reference intents `3ec0eb3`.
+
+Первый полный merged Python: **1072 passed / 2 failed**, 335.35 с, без skip,
+`docs/demo/v7/python-integrated-round1.xml`. Оба failure — старое ожидание
+отсутствия creative snapshot; вместо удаления сравнения проверены integrity,
+языки и весь остальной профиль. Новые бюджетные тесты сначала воспроизвели
+округление общих подписок, истечение прокси и повтор годового платежа.
+Точное распределение micro-USD/налога и timezone expiry исправлены;
+**87 targeted passed / 1 deselected**, `operating-review-round4.xml`.
+Годовой платёж остаётся в следующем scoped forecast исправлении, не скрыт.
+
+Продолжаются шесть сохранённых worktree: branding, short/long forecast,
+world state, dated claims, ASR crash recovery и combined reference browser.
+Следующий шаг — объединить проверенные scoped commits, полный regression,
+реальный packaged smoke/render, номер версии и release artifacts. GitHub API
+недоступен из текущего network preset; штатная публикация готовится через
+репозиторный GitHub Actions. API-ключи/GPU/AE/live quality по-прежнему блокеры;
+релиз не будет обозначать выполнение всех обязательных требований ТЗ.
