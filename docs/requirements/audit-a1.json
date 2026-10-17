@@ -1348,22 +1348,27 @@
       "implementation_paths": [
         "autotube/models.py",
         "autotube/story.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "studio/story_world.py",
+        "frontend/src/StoryWorldControls.tsx",
+        "tests/test_story_world_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_channel_profiles.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null,
+        "current_verification": "Typed authored cards and world-state transitions with exact Unicode source spans/SHA, actual reference bytes in offline edit HTTP contract and real local render/cache-only. Voice/text remain unchanged; changing only the second scene state reuses both voices and the first image. Automatic semantic/visual quality is not verified.",
         "current_reconciliation": "docs/verification/openai-references-v7.json; studio/visual_references.py; docs/requirements/evidence/a1-current-software-gaps.md",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
       },
       "missing_work_or_blockers": [
-        "Версионированные визуальные bindings, character lock, разные роли и реальные image bytes реализованы. Нет полного структурированного состояния мира по блокам и бюджетной визуальной проверки отклонений; узнаваемость на новых сценах требует фактической художественной приёмки."
+        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
       ]
     },
     {
@@ -1387,23 +1392,27 @@
         "studio/openai_images.py",
         "studio/visual_references.py",
         "tests/test_openai_image_story_v7.py",
-        "tests/test_reference_transfer_preflight_v7.py"
+        "tests/test_reference_transfer_preflight_v7.py",
+        "studio/story_world.py",
+        "frontend/src/StoryWorldControls.tsx",
+        "tests/test_story_world_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_channel_profiles.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Source contract inspection 2026-10-15; execution pending for this requirement.",
         "historical_only": [
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null,
+        "current_verification": "Typed authored cards and world-state transitions with exact Unicode source spans/SHA, actual reference bytes in offline edit HTTP contract and real local render/cache-only. Voice/text remain unchanged; changing only the second scene state reuses both voices and the first image. Automatic semantic/visual quality is not verified.",
         "current_provider_contracts": "docs/verification/openai-references-v7.json: 31 adapter/reference tests,16 adapter/actual-local-Story tests (overlapping suites), 1 realbrowser scope-confirmation; realreferencebytes throughofflineHTTPtransport, actualTTS/FFmpeg andkeyless720pcache-onlyreuse.",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
       },
       "missing_work_or_blockers": [
-        "Живые платные OpenAI/fal/Nano Banana ответы, биллинг, художественное следование стилю и идентичность персонажа на новых сценах не проверены; нужны разрешённый бюджет, ключи и доступ к исполнителям.",
-        "Видео-референс/монтажный ритм не эквивалентны image-conditioning; не считать роль неподдерживаемого типа принятой без реализации."
+        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
       ]
     },
     {
@@ -1421,22 +1430,27 @@
       "implementation_paths": [
         "autotube/models.py",
         "autotube/story.py",
-        "autotube/courses.py"
+        "autotube/courses.py",
+        "studio/story_world.py",
+        "frontend/src/StoryWorldControls.tsx",
+        "tests/test_story_world_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_channel_profiles.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null,
+        "current_verification": "Typed authored cards and world-state transitions with exact Unicode source spans/SHA, actual reference bytes in offline edit HTTP contract and real local render/cache-only. Voice/text remain unchanged; changing only the second scene state reuses both voices and the first image. Automatic semantic/visual quality is not verified.",
         "current_reconciliation": "docs/verification/openai-references-v7.json; studio/visual_references.py; docs/requirements/evidence/a1-current-software-gaps.md",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
       },
       "missing_work_or_blockers": [
-        "StoryBlock не хранит типизированные переходы состояния персонажа/предмета/локации по сюжету; общий bible/prompt и роли изображений не заменяют этот контракт. Нужны реализация и проверки зависимостей состояния."
+        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
       ]
     },
     {
@@ -1459,23 +1473,27 @@
         "studio/openai_images.py",
         "frontend/src/VisualReferences.tsx",
         "tests/test_visual_references_v7.py",
-        "tests/test_openai_image_story_v7.py"
+        "tests/test_openai_image_story_v7.py",
+        "studio/story_world.py",
+        "frontend/src/StoryWorldControls.tsx",
+        "tests/test_story_world_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_channel_profiles.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": "docs/verification/openai-references-v7.json: versioned roles and per-scene scope, actual PNG reference bytes through offline OpenAI/fal contracts and real local output for different scenes. This verifies conditioning/data flow, not identity.",
+        "current_verification": "Typed authored cards and world-state transitions with exact Unicode source spans/SHA, actual reference bytes in offline edit HTTP contract and real local render/cache-only. Voice/text remain unchanged; changing only the second scene state reuses both voices and the first image. Automatic semantic/visual quality is not verified.",
         "current_reconciliation": "docs/verification/openai-references-v7.json; studio/visual_references.py; docs/requirements/evidence/a1-current-software-gaps.md",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
       },
       "missing_work_or_blockers": [
-        "Не завершён бюджетный visual-consistency review стиля/персонажей/локаций по нескольким новым сценам с основаниями и явным выбором ограниченного повтора; это программная работа.",
-        "Живые выходы обученного генератора и визуальная узнаваемость на нескольких новых сценах не проверены; транспортные PNG и character lock не доказывают художественную идентичность."
+        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
       ]
     },
     {
@@ -1492,22 +1510,27 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/story.py",
-        "autotube/originality.py"
+        "autotube/originality.py",
+        "studio/story_world.py",
+        "frontend/src/StoryWorldControls.tsx",
+        "tests/test_story_world_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_generation.py tests/test_story.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null,
+        "current_verification": "Typed authored cards and world-state transitions with exact Unicode source spans/SHA, actual reference bytes in offline edit HTTP contract and real local render/cache-only. Voice/text remain unchanged; changing only the second scene state reuses both voices and the first image. Automatic semantic/visual quality is not verified.",
         "current_reconciliation": "docs/validation/v7/story/README.md; docs/CHANNEL_PROFILES_V7_RU.md",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
       },
       "missing_work_or_blockers": [
-        "План, исходные слова, отдельные блоки и image-референсы сохранены и проверены. Структурированные переходы состояния мира отсутствуют; художественная связность и семантическая межканальная уникальность требуют отдельной проверки, локальные правила не доказывают их."
+        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
       ]
     },
     {
@@ -1555,22 +1578,27 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/story.py",
-        "autotube/originality.py"
+        "autotube/originality.py",
+        "studio/story_world.py",
+        "frontend/src/StoryWorldControls.tsx",
+        "tests/test_story_world_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_generation.py tests/test_story.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null,
+        "current_verification": "Typed authored cards and world-state transitions with exact Unicode source spans/SHA, actual reference bytes in offline edit HTTP contract and real local render/cache-only. Voice/text remain unchanged; changing only the second scene state reuses both voices and the first image. Automatic semantic/visual quality is not verified.",
         "current_reconciliation": "docs/validation/v7/story/README.md; docs/CHANNEL_PROFILES_V7_RU.md",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
       },
       "missing_work_or_blockers": [
-        "План, исходные слова, отдельные блоки и image-референсы сохранены и проверены. Структурированные переходы состояния мира отсутствуют; художественная связность и семантическая межканальная уникальность требуют отдельной проверки, локальные правила не доказывают их."
+        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
       ]
     },
     {
@@ -1587,22 +1615,27 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/story.py",
-        "autotube/originality.py"
+        "autotube/originality.py",
+        "studio/story_world.py",
+        "frontend/src/StoryWorldControls.tsx",
+        "tests/test_story_world_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_generation.py tests/test_story.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
           "docs/STORY_RU.md",
           "docs/REQUIREMENTS_AUDIT_RU.md"
         ],
-        "current_verification": null,
+        "current_verification": "Typed authored cards and world-state transitions with exact Unicode source spans/SHA, actual reference bytes in offline edit HTTP contract and real local render/cache-only. Voice/text remain unchanged; changing only the second scene state reuses both voices and the first image. Automatic semantic/visual quality is not verified.",
         "current_reconciliation": "docs/validation/v7/story/README.md; docs/CHANNEL_PROFILES_V7_RU.md",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
       },
       "missing_work_or_blockers": [
-        "План, исходные слова, отдельные блоки и image-референсы сохранены и проверены. Структурированные переходы состояния мира отсутствуют; художественная связность и семантическая межканальная уникальность требуют отдельной проверки, локальные правила не доказывают их."
+        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
       ]
     },
     {

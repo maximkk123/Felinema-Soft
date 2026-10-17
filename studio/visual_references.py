@@ -109,7 +109,7 @@ def resolve_visual_references(config,ctx):
 
 def references_for_scene(resolved,block_id,character_lock=False):
     selected=[ref for ref in resolved if not ref['block_ids'] or block_id in ref['block_ids']]
-    identity=[{key:value for key,value in ref.items() if key!='path'} for ref in selected]
+    identity=[{key:value for key,value in ref.items() if key not in {'path','world_block_ids'}} for ref in selected]
     instructions=[]
     for index,ref in enumerate(selected,1):
         label=ref.get('label','').strip()
@@ -120,6 +120,8 @@ def references_for_scene(resolved,block_id,character_lock=False):
             'object':'Preserve the referenced object design, material, shape and identifying details. Place that object in the new scene; do not treat it as a character or copy unrelated surroundings.',
             'composition':'Use the spatial layout, framing, camera angle, subject placement and relative scale as a composition guide. Follow the requested story content; do not copy object or character identity from this reference.',
         }[ref['role']]
+        if block_id in ref.get('world_block_ids',[]):
+            instruction += ' The declared scene world state explicitly overrides clothing, age, injury, weather and object condition shown by an older reference. Preserve identifying traits while depicting these justified story changes.'
         if ref['role']=='character' and character_lock:
             instruction+=' Character continuity is explicitly locked: do not replace the selected character with a different person or species.'
         instructions.append(f'Reference image {index} ({ref["role"]}{": "+label if label else ""}, version {ref["version"]}): {instruction}')

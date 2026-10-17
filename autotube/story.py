@@ -260,6 +260,12 @@ def _known_speech_inputs(config):
 
 def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
     errors, warnings = [], []
+    from studio.story_world import effective_world_config, world_plan
+    try:
+        config = effective_world_config(config)
+        warnings.extend(world_plan(config)['warnings'])
+    except ValueError as exc:
+        return {'ok':False,'errors':[str(exc)],'warnings':[],'estimate':None}
     from studio.creative_policies import assert_effective_snapshot
     try: assert_effective_snapshot(config)
     except ValueError as exc: errors.append(str(exc))
@@ -1061,12 +1067,15 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     from .local_animation import procedural_animation, generate_local_animation
 
     config = config.model_copy(deep=True)
+    from studio.story_world import effective_world_config, apply_world_scenes, mark_world_conditioning
+    config = effective_world_config(config)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     ctx.check_cancel()
     from studio.visual_references import resolve_visual_references, references_for_scene
     _pause(ctx)
     resolved_references = resolve_visual_references(config, ctx)
+    resolved_references = mark_world_conditioning(config, resolved_references)
     from studio.story_reference_profiles import compile_story_reference_directives, narrative_guidance, apply_scene_directives
     resolved_profiles = compile_story_reference_directives(config, ctx.data_dir)
     atomic_json(output_dir/"reference-profiles.json", {"profiles":resolved_profiles,"source_media_inserted":False})
@@ -1131,6 +1140,8 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         source_config.style_profile["approved_reference_narrative"] = reference_narrative
     narration, scenes = _prepare_script(source_config, output_dir, ctx, text_client)
     apply_scene_directives(scenes, resolved_profiles)
+    world_report = apply_world_scenes(config, scenes)
+    atomic_json(output_dir/'world-state.json', world_report)
     for scene in scenes:
         scene["source_narration"] = scene["narration"]
     speech_segments = _speech_inputs(config,scenes)

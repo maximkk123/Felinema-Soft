@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="10.553840999999998">
+<testsuite name="story-world-v7.spec.ts" timestamp="2026-10-17T20:55:28.445Z" hostname="" tests="1" failures="0" skipped="0" time="9.736" errors="0">
+<testcase name="World cards and exact Unicode evidence persist and reach actual Story and cache-only render" classname="story-world-v7.spec.ts" time="9.736">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

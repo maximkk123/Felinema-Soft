@@ -31,6 +31,8 @@ def generation_duration_plan(config: StoryConfig) -> dict:
 def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float | None = None,
                    actual_characters: int | None = None, actual_scenes: int | None = None,
                    actual_scene_durations: list[float] | None = None, for_channel: bool = False) -> dict:
+    from studio.story_world import effective_world_config
+    config = effective_world_config(config)
     D = lambda value: Decimal(str(value))
     scene_count = actual_scenes or min(config.generation_count, max(1, len(config.script_text) if re.search(r"[\u3400-\u9fff]",config.script_text) else len(config.script_text.split()))) if config.input_mode == "script" else config.generation_count
     if actual_scenes is not None:

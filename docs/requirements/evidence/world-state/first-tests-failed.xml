@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="13" time="8.102" timestamp="2026-10-17T20:53:07.644404+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_world_v7" name="test_state_survives_snapshot_and_unseen_objects_persist_without_forcing_visibility" time="0.002" /><testcase classname="tests.test_story_world_v7" name="test_after_scene_and_explicit_null_survive_roundtrip" time="0.002" /><testcase classname="tests.test_story_world_v7" name="test_invalid_transition_or_source_fails_before_production[source]" time="0.043" /><testcase classname="tests.test_story_world_v7" name="test_invalid_transition_or_source_fails_before_production[span]" time="0.002" /><testcase classname="tests.test_story_world_v7" name="test_invalid_transition_or_source_fails_before_production[quote]" time="0.001" /><testcase classname="tests.test_story_world_v7" name="test_invalid_transition_or_source_fails_before_production[missing_entity]" time="0.021" /><testcase classname="tests.test_story_world_v7" name="test_invalid_transition_or_source_fails_before_production[bad_kind]" time="0.001" /><testcase classname="tests.test_story_world_v7" name="test_invalid_transition_or_source_fails_before_production[unavailable]" time="0.001" /><testcase classname="tests.test_story_world_v7" name="test_invalid_transition_or_source_fails_before_production[no_change]" time="0.001" /><testcase classname="tests.test_story_world_v7" name="test_invalid_transition_or_source_fails_before_production[adapted]" time="0.001"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig&#10;  Value error, Ручные сюжетные блоки требуют готового сценария без автоматической переписи. [type=value_error, input_value={'mode': 'story', 'title'... 'local_device': 'auto'}, input_type=dict]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/value_error">corruption = 'adapted'
+
+    @pytest.mark.parametrize('corruption',['source','span','quote','missing_entity','bad_kind','unavailable','no_change','adapted'])
+    def test_invalid_transition_or_source_fails_before_production(corruption):
+        raw=config().model_dump(mode='json');world=raw['world_state'];event=world['scenes'][1]['transitions'][0]
+        if corruption=='source':event['evidence']['source_sha256']='0'*64
+        if corruption=='span':event['evidence']['end']-=1
+        if corruption=='quote':event['evidence']['quote']='другая цитата'
+        if corruption=='missing_entity':event['entity_id']='unknown'
+        if corruption=='bad_kind':event['patch']={'holder_id':'mara'}
+        if corruption=='unavailable':event['patch']={'available':False}
+        if corruption=='no_change':event['patch']={'clothing':'blue coat'}
+        if corruption=='adapted':raw['adapt_script']=True
+        from autotube.story import preflight_story
+&gt;       cfg=StoryConfig.model_validate(raw)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig
+E         Value error, Ручные сюжетные блоки требуют готового сценария без автоматической переписи. [type=value_error, input_value={'mode': 'story', 'title'... 'local_device': 'auto'}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.14/v/value_error
+
+tests/test_story_world_v7.py:64: ValidationError</failure></testcase><testcase classname="tests.test_story_world_v7" name="test_model_and_asset_alias_versions_do_not_change_actual_scene_properties" time="0.002" /><testcase classname="tests.test_story_world_v7" name="test_actual_reference_bytes_are_pinned_before_any_voice_and_all_scene_prices_include_them" time="0.041" /><testcase classname="tests.test_story_world_v7" name="test_real_render_and_changed_state_reuse_all_voice_but_only_unaffected_image" time="7.401" /></testsuite></testsuites>

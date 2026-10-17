@@ -111,6 +111,10 @@ def _intents(config, block, index, directory):
         properties=scene_reference_properties(compile_story_reference_directives(config,directory),block["block_id"])
         prompt=reference_prompt(prompt,properties["visual"])
         motion_prompt=reference_prompt(motion_prompt,properties["motion"])
+    from .story_world import world_scene_properties, world_prompt
+    world = world_scene_properties(config, block['block_id'])
+    prompt = world_prompt(prompt, world)
+    motion_prompt = world_prompt(motion_prompt, world)
     seed = block.get("image_seed") if block.get("image_seed") is not None else (config.seed + index) % 2147483648
     if image_id:
         image = {"kind": "asset", **_asset_content(directory, image_id)}

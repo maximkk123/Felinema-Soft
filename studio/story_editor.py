@@ -265,6 +265,7 @@ def scene_cards(directory, store, ident):
         blocks.append(block)
         cards.append({**{key: scene[key] for key in ("id", "block_id", "heading", "narration", "start", "end", "duration", "render_start", "render_end", "status", "requested_motion_mode", "motion_validation_status", "camera", "camera_analysis") if key in scene},
                       "image": image, "voice": voice, "clips": clips, "cost": _cost(selected),
+                      "world_state": scene.get('world_state'),
                       "visual_review": {"source_available": bool(review), "error": review_error, "semantic_ai_verified": False},
                       "visual_review_saved": {key: value for key, value in saved_reviews.get(scene["block_id"], {}).items()
                                               if key in {"status", "reason", "semantic_ai_verified", "actual_media_sha256"}},

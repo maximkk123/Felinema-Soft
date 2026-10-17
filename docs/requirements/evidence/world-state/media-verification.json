@@ -1,0 +1,27 @@
+{
+  "scope": "Actual local procedural illustration/eSpeak/camera output, not trained visual identity",
+  "metadata": {
+    "type": "video",
+    "duration": 5.083333,
+    "width": 480,
+    "height": 480,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 219830,
+    "video_start_time": 0.0,
+    "video_duration": 5.083333,
+    "audio_start_time": 0.0,
+    "audio_duration": 5.083
+  },
+  "sha256": "20c2a3c43c3955fa7472bb8dba51c02786f7def20651486cf32dc93099511067",
+  "full_decode_exit_code": 0,
+  "decoder_errors": "",
+  "api_spend_usd": 0,
+  "semantic_visual_review": false
+}
