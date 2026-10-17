@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="15.829562">
+<testsuite name="unit-quota-rollover-v7.spec.ts" timestamp="2026-10-17T23:29:41.382Z" hostname="" tests="1" failures="0" skipped="0" time="14.095" errors="0">
+<testcase name="dimensional rollover and dated opening units survive real save reload without spending" classname="unit-quota-rollover-v7.spec.ts" time="14.095">
+</testcase>
+</testsuite>
+</testsuites>

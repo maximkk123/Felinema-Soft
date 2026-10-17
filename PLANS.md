@@ -1934,3 +1934,9 @@ or overwrite. Actual publication remains unconfirmed pending the new receipt.
 ### Follow-up: точность до общего денежного округления
 
 После355298d собственная проверка выявила соседний крайний случай: price_account сохранял metered1E-101, но сложение с подпиской$1 в calculate_budget возвращалось к globalprecision28 и теряло положительный остаток. Локальный контекст теперь сохраняется до общего ceiling/allocation: результат$1.000001, дополнительный микродоллар делится между каналами один раз. Ledger _money/reserve не менялись. Actual calculator single/shared account regression и все прежние financial checks: **164 passed /11.16 с**, docs/demo/v7/unit-rollover-rounding-final.xml. Глобальная precision по завершении остаётся исходной; это узкий follow-up, не новый тариф или invoice proof.
+
+## Интеграция фильма/тарифов и опубликованный v0.9.2 — 17 октября
+
+89d66ea:165 Python passed /34.78s. После precision follow-up648a6b4 настоящий browser:2 passed,0 failed,0 skipped, fresh API/data; фильм→индекс→два декодированных MP4 с reuse, тариф→условия→save/reload. Production frontend build прошёл. Evidence integrated-film-units-648a6b4; provider transport управляемый, художественная приёмка полного фильма не заявлена.
+
+GitHub recovery39079205146: publication success, source archive SHA cbcec8fe2391baf5594ae6e91cfe29e481be7cb7d4d4b93dcb536119ef19b1fa, exact tag dbd4ae1, final visible prerelease/asset readback passed. https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.2 . В выпуске исходники и1278-test report (1276passed/2optional skips), не последние dev-функции и не проверенный Windows installer. Старый сбой publication остаётся без доказанной причины. Продолжаются font portability, mask reveal, selected-character crop, full-catalog novelty и прочие пункты; root начал контракт прав материалов, docs/ASSET_RIGHTS_DESIGN_RU.md.

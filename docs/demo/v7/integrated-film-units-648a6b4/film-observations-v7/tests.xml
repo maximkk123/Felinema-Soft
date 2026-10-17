@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="17.765054">
+<testsuite name="film-observations-v7.spec.ts" timestamp="2026-10-17T23:29:42.926Z" hostname="" tests="1" failures="0" skipped="0" time="15.745" errors="0">
+<testcase name="real uploaded excerpt: bounded refinement, source registry, preserved cache and actual batch export" classname="film-observations-v7.spec.ts" time="15.745">
+</testcase>
+</testsuite>
+</testsuites>

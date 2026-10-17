@@ -1,0 +1,47 @@
+{
+  "code_commit": "648a6b4c25aefa77cfe52b7a7a199c2f6bee7b3a",
+  "tracked_changes": [
+    "scripts/verify_browser_groups.py"
+  ],
+  "max_parallel": 3,
+  "groups": {
+    "general": {
+      "files": [
+        "unit-quota-rollover-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-film-units-precision/general/data",
+      "url": "http://127.0.0.1:56759",
+      "permanent_worker": true,
+      "report": "/workspace/felinema-v7-evidence/browser-film-units-precision/general/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "film-observations-v7": {
+      "files": [
+        "film-observations-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-film-units-precision/film-observations-v7/film-observations-browser-data",
+      "url": "http://127.0.0.1:47001",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-film-units-precision/film-observations-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

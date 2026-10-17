@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ISOLATED_FIXTURES = {"story-variant-cancel-v7.spec.ts"}
 # These scenarios assert an empty initial history, or require two stores.
 DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "course-revision-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts", "story-world-extraction-v7.spec.ts", "story-world-chunks-v7.spec.ts", "subtitle-delivery-v7.spec.ts", "factual-story-archives-v7.spec.ts", "imported-subtitle-fonts.spec.ts"}
-DEDICATED_FIXTURES.add("native-cutout-layers-v7.spec.ts")
+DEDICATED_FIXTURES.update({"native-cutout-layers-v7.spec.ts", "film-observations-v7.spec.ts"})
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
              "VISUAL_REVIEW", "CREATIVE", "WORLD", "WORLD_EXTRACTION", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "COURSE_REVISION", "SPOKEN_BROWSER", "TRANSFER_SOURCE", "SUBTITLE_DELIVERY")
 
@@ -119,9 +119,11 @@ def main():
             factual_fixture = group in {"factual-story-archives-v7", "factual-story-reexport-v7"}
             imported_font_fixture = group == "imported-subtitle-fonts"
             cutout_fixture = group == "native-cutout-layers-v7"
+            film_fixture = group == "film-observations-v7"
             data = directory / ("fixture/source" if factual_fixture else
                                 "imported-font-browser-data" if imported_font_fixture else
-                                "native-cutout-browser-data" if cutout_fixture else "data")
+                                "native-cutout-browser-data" if cutout_fixture else
+                                "film-observations-browser-data" if film_fixture else "data")
             if data.exists():
                 raise ValueError(f"Refusing to reuse previous jobs or user data: {data}")
             env = os.environ.copy()
@@ -140,7 +142,7 @@ def main():
                 data.mkdir()
             for key in DATA_KEYS:
                 env[f"FELINEMA_{key}_DATA"] = str(data)
-            if imported_font_fixture or cutout_fixture:
+            if imported_font_fixture or cutout_fixture or film_fixture:
                 env["FELINEMA_TEST_DATA"] = str(data)
                 env["FELINEMA_TEST_EVIDENCE"] = str(directory / "evidence")
             report = directory / "tests.xml"
