@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="33.281811000000005">
+<testsuite name="features.spec.ts" timestamp="2026-10-17T21:18:58.481Z" hostname="" tests="2" failures="0" skipped="0" time="32.111" errors="0">
+<testcase name="100 channel profiles stay isolated, course approval is versioned, calendar budget and profile test work without publication" classname="features.spec.ts" time="27.021">
+</testcase>
+<testcase name="local voice sample and customized thumbnail are real assets" classname="features.spec.ts" time="5.09">
+</testcase>
+</testsuite>
+</testsuites>
