@@ -1,0 +1,48 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="15.820997999999998">
+<testsuite name="factual-story-archives-v7.spec.ts" timestamp="2026-10-17T23:40:09.281Z" hostname="" tests="1" failures="1" skipped="0" time="14.1" errors="0">
+<testcase name="Factual ZIP preserves external proof and immediately rebuilds in a fresh store without API calls" classname="factual-story-archives-v7.spec.ts" time="14.1">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright/factual-story-archives-v7--8c7e8-esh-store-without-API-calls/test-failed-1.png]]
+
+[[ATTACHMENT|playwright/factual-story-archives-v7--8c7e8-esh-store-without-API-calls/error-context.md]]
+
+[[ATTACHMENT|playwright/factual-story-archives-v7--8c7e8-esh-store-without-API-calls/trace.zip]]
+]]>
+</system-out>
+<failure message="{&quot;detail&quot;:&quot;name &apos;StoryConfig&apos; is not defined&quot;,&quot;error_id&quot;:&quot;83d155489c1646d6&quot;}" type="expect.toBeTruthy">
+<![CDATA[  factual-story-archives-v7.spec.ts:7:1 › Factual ZIP preserves external proof and immediately rebuilds in a fresh store without API calls 
+
+    Error: {"detail":"name 'StoryConfig' is not defined","error_id":"83d155489c1646d6"}
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      25 |   const importing=page.waitForResponse(r=>r.url().endsWith('/api/story/archives/import')&&r.request().method()==='POST');await area.getByRole('button',{name:'Импортировать готовый Story',exact:true}).click();const im=await importing;expect(im.ok(),await im.text()).toBeTruthy();const imported=await im.json();
+      26 |   expect(imported.job.execution_context.factual_review).toEqual(original.execution_context.factual_review);expect(imported.job.execution_context.publish_policy).toBe('never');expect(imported.job.config.generation_policy).toBe('cache_only');expect(imported.job.config.paid_generation_approved).toBe(false);
+    > 27 |   const rebuilding=page.waitForResponse(r=>r.url().endsWith(`/api/story/jobs/${imported.job.id}/rebuild`)&&r.request().method()==='POST');await page.getByRole('button',{name:'Пересобрать из готовых материалов',exact:true}).click();const rr=await rebuilding;expect(rr.ok(),await rr.text()).toBeTruthy();const queued=await rr.json();
+         |                                                                                                                                                                                                                                                                                                  ^
+      28 |   // Real native worker and real cache bytes; every generator/editor/search call is fatal.
+      29 |   const script="from unittest.mock import patch;from contextlib import ExitStack;from studio.worker import main;import sys\nwith ExitStack() as stack:\n for target in ['autotube.story._local_speech','autotube.agents.RoleRunner.run','autotube.workflows.Workflow.search','autotube.local_animation.procedural_animation','autotube.illustrations.render_illustration']:\n  stack.enter_context(patch(target,side_effect=AssertionError('Unexpected API/generator call')))\n main(['--data-dir',sys.argv[1],'--once'])";
+      30 |   execFileSync(resolve(root,'.venv/bin/python'),['-c',script,targetData!],{cwd:root,timeout:110_000,env:process.env});
+        at /workspace/Felinema-Soft/frontend/tests/factual-story-archives-v7.spec.ts:27:290
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-full-ddfe2b4/factual-story-archives-v7/playwright/factual-story-archives-v7--8c7e8-esh-store-without-API-calls/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../felinema-v7-evidence/browser-full-ddfe2b4/factual-story-archives-v7/playwright/factual-story-archives-v7--8c7e8-esh-store-without-API-calls/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-full-ddfe2b4/factual-story-archives-v7/playwright/factual-story-archives-v7--8c7e8-esh-store-without-API-calls/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../felinema-v7-evidence/browser-full-ddfe2b4/factual-story-archives-v7/playwright/factual-story-archives-v7--8c7e8-esh-store-without-API-calls/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,5 @@
+{
+  "commit": "ddfe2b4",
+  "complete": false,
+  "reason": "Merged font rebuild hook referenced removed flat StoryConfig; fixture failed; previous runner aborted remaining groups. Existing individual reports retained; aborted/missing scenarios are not passes."
+}

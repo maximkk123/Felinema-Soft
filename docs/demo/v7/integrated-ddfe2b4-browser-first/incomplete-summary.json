@@ -1,0 +1,120 @@
+{
+  "code_commit": "ddfe2b4517681c3f317ce9c6243eb4e5ddb68b93",
+  "tracked_changes": [],
+  "max_parallel": 3,
+  "groups": {
+    "general": {
+      "files": [
+        "account-admission-v7.spec.ts",
+        "account-dimensional-v7.spec.ts",
+        "account-pricing-v7.spec.ts",
+        "advanced-settings.spec.ts",
+        "asset-rights-v7.spec.ts",
+        "brand-projects-v7.spec.ts",
+        "channel-agent-providers-v7.spec.ts",
+        "channel-branding-v7.spec.ts",
+        "creative-presets-v7.spec.ts",
+        "desktop.spec.ts",
+        "factual-claims-v7.spec.ts",
+        "features.spec.ts",
+        "gemini-project-policy-v7.spec.ts",
+        "gemini-token-budget-v7.spec.ts",
+        "language-preferences-v7.spec.ts",
+        "local-images-v7.spec.ts",
+        "local-role-profiles-v7.spec.ts",
+        "monthly-credit-rollover-v7.spec.ts",
+        "niche-discovery-v7.spec.ts",
+        "niche-research-v7.spec.ts",
+        "openai-image-scope-v7.spec.ts",
+        "operating-budget-v7.spec.ts",
+        "pronunciation-v7.spec.ts",
+        "story-providers-camera-v7.spec.ts",
+        "subtitle-import-v7.spec.ts",
+        "subtitle-policy-v7.spec.ts",
+        "subtitles-v3.spec.ts",
+        "unit-quota-rollover-v7.spec.ts",
+        "writer-repair-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/general/data",
+      "url": "http://127.0.0.1:42397",
+      "permanent_worker": true,
+      "report": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/general/tests.xml",
+      "api_model_fixture": null
+    },
+    "isolated": {
+      "files": [
+        "brand-test-video-v7.spec.ts",
+        "camera-composition-v7.spec.ts",
+        "content-languages-v7.spec.ts",
+        "creative-policies-v7.spec.ts",
+        "story-audio-v7.spec.ts",
+        "story-job-revisions-v7.spec.ts",
+        "story-nested-rebuild-v7.spec.ts",
+        "story-pipelines-v7.spec.ts",
+        "story-reference-execution-v7.spec.ts",
+        "story-reference-unified-v7.spec.ts",
+        "story-scene-editor-v7.spec.ts",
+        "story-variant-cancel-v7.spec.ts",
+        "story-video-references-v7.spec.ts",
+        "story-visual-review-v7.spec.ts",
+        "story-world-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/isolated/data",
+      "url": "http://127.0.0.1:53727",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/isolated/tests.xml",
+      "api_model_fixture": null
+    },
+    "course-card-v7": {
+      "files": [
+        "course-card-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/course-card-v7/data",
+      "url": "http://127.0.0.1:48999",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/course-card-v7/tests.xml",
+      "api_model_fixture": null
+    },
+    "course-costs-v7": {
+      "files": [
+        "course-costs-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/course-costs-v7/data",
+      "url": "http://127.0.0.1:39807",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/course-costs-v7/tests.xml",
+      "api_model_fixture": null
+    },
+    "course-revision-v7": {
+      "files": [
+        "course-revision-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/course-revision-v7/data",
+      "url": "http://127.0.0.1:59043",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/course-revision-v7/tests.xml",
+      "api_model_fixture": null
+    },
+    "factual-spoken-v7": {
+      "files": [
+        "factual-spoken-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/factual-spoken-v7/data",
+      "url": "http://127.0.0.1:41651",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/factual-spoken-v7/tests.xml",
+      "api_model_fixture": null
+    },
+    "factual-story-archives-v7": {
+      "files": [
+        "factual-story-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/factual-story-archives-v7/fixture/source",
+      "url": "http://127.0.0.1:56243",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-full-ddfe2b4/factual-story-archives-v7/tests.xml",
+      "api_model_fixture": "Synthetic editorial replies in fresh native-dispatch seed; real API/worker/media"
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim"
+}

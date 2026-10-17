@@ -136,9 +136,17 @@ def main():
                 builder = "font_story_archive_fixture.py" if font_transfer_fixture else "factual_story_archive_fixture.py"
                 command = [sys.executable, "tests/support/"+builder, "--directory", str(fixture)]
                 if group == "factual-story-reexport-v7": command.append("--reexport")
-                with (directory / "fixture.log").open("w", encoding="utf-8") as log:
-                    subprocess.run(command, cwd=ROOT, env=env,
-                                   stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
+                try:
+                    with (directory / "fixture.log").open("w", encoding="utf-8") as log:
+                        subprocess.run(command, cwd=ROOT, env=env,
+                                       stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+                    summary["groups"][group] = {"files": [p.name for p in paths],
+                        "phase": "fixture", "error": type(error).__name__,
+                        "fixture_log": str(directory / "fixture.log"),
+                        "not_started": True, "passed": 0, "exit_code": 1}
+                    print(json.dumps({group: summary["groups"][group]}, ensure_ascii=False), flush=True)
+                    continue
                 info = json.loads((fixture / "source-info.json").read_text(encoding="utf-8"))
                 data = Path(info["source_data"]).resolve()
                 data.relative_to(fixture.resolve())
@@ -174,7 +182,7 @@ def main():
             print(f"Started {group}: {len(paths)} files, {url}, data {data}", flush=True)
         while any(process.poll() is None for process, _ in runners.values()):
             time.sleep(.5)
-        success = True
+        success = not any(row.get("error") for row in summary["groups"].values())
         for group, (process, report) in runners.items():
             row = summary["groups"][group]; row["exit_code"] = process.returncode
             if report.exists():

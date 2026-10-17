@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="10.328468">
+<testsuite name="course-costs-v7.spec.ts" timestamp="2026-10-17T23:39:06.790Z" hostname="" tests="1" failures="0" skipped="0" time="8.572" errors="0">
+<testcase name="course setup expenses persist across local proposal rejection and reload without calls" classname="course-costs-v7.spec.ts" time="8.572">
+</testcase>
+</testsuite>
+</testsuites>
