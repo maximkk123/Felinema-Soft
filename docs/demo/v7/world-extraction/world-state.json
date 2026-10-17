@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "world_id": "story-world",
+  "world_version": 1,
+  "entities": [
+    {
+      "entity_id": "mara",
+      "name": "Мара",
+      "version": 1,
+      "references": [],
+      "initial": {
+        "clothing": "синее пальто"
+      },
+      "kind": "character",
+      "traits": {
+        "appearance": "",
+        "proportions": "",
+        "distinctive_features": []
+      }
+    },
+    {
+      "entity_id": "key",
+      "name": "ключ",
+      "version": 1,
+      "references": [],
+      "initial": {
+        "holder_id": "mara"
+      },
+      "kind": "object",
+      "traits": {
+        "appearance": "",
+        "material": "",
+        "distinctive_features": []
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "block_id": "arrival",
+      "entry": {
+        "mara": {
+          "clothing": "синее пальто"
+        },
+        "key": {
+          "holder_id": "mara"
+        }
+      },
+      "rendered": {
+        "mara": {
+          "clothing": "синее пальто"
+        },
+        "key": {
+          "holder_id": "mara"
+        }
+      },
+      "exit": {
+        "mara": {
+          "clothing": "синее пальто"
+        },
+        "key": {
+          "holder_id": "mara"
+        }
+      },
+      "events": [],
+      "properties": {
+        "entities": [
+          {
+            "entity_id": "key",
+            "kind": "object",
+            "name": "ключ",
+            "traits": {
+              "appearance": "",
+              "material": "",
+              "distinctive_features": []
+            },
+            "state": {
+              "holder_id": "mara"
+            },
+            "references": [],
+            "visible": true
+          },
+          {
+            "entity_id": "mara",
+            "kind": "character",
+            "name": "Мара",
+            "traits": {
+              "appearance": "",
+              "proportions": "",
+              "distinctive_features": []
+            },
+            "state": {
+              "clothing": "синее пальто"
+            },
+            "references": [],
+            "visible": true
+          }
+        ]
+      },
+      "references": [],
+      "properties_sha256": "0b34857214e3be2a3ec68ad9c6b2391ac9a5a4d61b92945afd0358675e1f976f",
+      "visual_identity_verified": false
+    },
+    {
+      "block_id": "change",
+      "entry": {
+        "mara": {
+          "clothing": "синее пальто"
+        },
+        "key": {
+          "holder_id": "mara"
+        }
+      },
+      "rendered": {
+        "mara": {
+          "clothing": "красный плащ"
+        },
+        "key": {
+          "holder_id": null,
+          "condition": "на столе"
+        }
+      },
+      "exit": {
+        "mara": {
+          "clothing": "красный плащ"
+        },
+        "key": {
+          "holder_id": null,
+          "condition": "на столе"
+        }
+      },
+      "events": [
+        {
+          "transition": {
+            "id": "cloak",
+            "entity_id": "mara",
+            "moment": "before_scene",
+            "patch": {
+              "clothing": "красный плащ"
+            },
+            "reason": "Переоделась",
+            "evidence": {
+              "source_sha256": "dfdaa9bef17711b6495bd48fd508a3f4c4f303e4df14396ae6039cbf7fb10a3c",
+              "start": 0,
+              "end": 50,
+              "quote": "Мара надела красный плащ и оставила ключ на столе."
+            }
+          },
+          "before": {
+            "clothing": "синее пальто"
+          },
+          "after": {
+            "clothing": "красный плащ"
+          }
+        },
+        {
+          "transition": {
+            "id": "table",
+            "entity_id": "key",
+            "moment": "before_scene",
+            "patch": {
+              "condition": "на столе",
+              "holder_id": null
+            },
+            "reason": "Оставила ключ",
+            "evidence": {
+              "source_sha256": "dfdaa9bef17711b6495bd48fd508a3f4c4f303e4df14396ae6039cbf7fb10a3c",
+              "start": 0,
+              "end": 50,
+              "quote": "Мара надела красный плащ и оставила ключ на столе."
+            }
+          },
+          "before": {
+            "holder_id": "mara"
+          },
+          "after": {
+            "holder_id": null,
+            "condition": "на столе"
+          }
+        }
+      ],
+      "properties": {
+        "entities": [
+          {
+            "entity_id": "key",
+            "kind": "object",
+            "name": "ключ",
+            "traits": {
+              "appearance": "",
+              "material": "",
+              "distinctive_features": []
+            },
+            "state": {
+              "holder_id": null,
+              "condition": "на столе"
+            },
+            "references": [],
+            "visible": true
+          },
+          {
+            "entity_id": "mara",
+            "kind": "character",
+            "name": "Мара",
+            "traits": {
+              "appearance": "",
+              "proportions": "",
+              "distinctive_features": []
+            },
+            "state": {
+              "clothing": "красный плащ"
+            },
+            "references": [],
+            "visible": true
+          }
+        ]
+      },
+      "references": [],
+      "properties_sha256": "812e06afb126a5a819d4dae578d0e0671c8fb9073cdf0131443d8b9c21b91dd5",
+      "visual_identity_verified": false
+    },
+    {
+      "block_id": "last",
+      "entry": {
+        "mara": {
+          "clothing": "красный плащ"
+        },
+        "key": {
+          "holder_id": null,
+          "condition": "на столе"
+        }
+      },
+      "rendered": {
+        "mara": {
+          "clothing": "красный плащ"
+        },
+        "key": {
+          "holder_id": null,
+          "condition": "на столе"
+        }
+      },
+      "exit": {
+        "mara": {
+          "clothing": "красный плащ"
+        },
+        "key": {
+          "holder_id": null,
+          "condition": "на столе"
+        }
+      },
+      "events": [],
+      "properties": {
+        "entities": [
+          {
+            "entity_id": "key",
+            "kind": "object",
+            "name": "ключ",
+            "traits": {
+              "appearance": "",
+              "material": "",
+              "distinctive_features": []
+            },
+            "state": {
+              "holder_id": null,
+              "condition": "на столе"
+            },
+            "references": [],
+            "visible": true
+          },
+          {
+            "entity_id": "mara",
+            "kind": "character",
+            "name": "Мара",
+            "traits": {
+              "appearance": "",
+              "proportions": "",
+              "distinctive_features": []
+            },
+            "state": {
+              "clothing": "красный плащ"
+            },
+            "references": [],
+            "visible": true
+          }
+        ]
+      },
+      "references": [],
+      "properties_sha256": "812e06afb126a5a819d4dae578d0e0671c8fb9073cdf0131443d8b9c21b91dd5",
+      "visual_identity_verified": false
+    }
+  ],
+  "warnings": [
+    "Процедурное демо не подтверждает внешность и состояние персонажей; схема и промпты проверяются отдельно от визуального результата."
+  ],
+  "structural_consistency_checked": true,
+  "semantic_visual_review": false,
+  "paid_calls": 0
+}

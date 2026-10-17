@@ -182,6 +182,12 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
                              confirmed_billing_usd=None)
                 if calls and not config.openai_text.model:
                     unknown.append(stage["stage"])
+    from studio.story_world_extraction import extraction_quote
+    world_quote=extraction_quote(config,data_dir=data_dir)
+    if world_quote['units']:
+        stages.append(world_quote)
+        configuration_errors.extend(world_quote['errors'])
+        if world_quote['estimated_usd'] is None:unknown.append('world_extract')
     add("local_camera", scene_count, 0, "local_scene", False)
     from studio.visual_references import reference_counts_by_scene,visual_reference_preflight
     all_reference_counts=list(reference_counts_by_scene(config).values())[:scene_count]
@@ -261,7 +267,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     return {"stages": stages, "subtotal": float(subtotal), "reserve": float(reserve), "total": float(total),
             "budget": config.max_video_budget_usd, "within_budget": not unknown and not configuration_errors and total <= D(config.max_video_budget_usd),
             "historical_within_budget": total <= D(config.max_video_budget_usd) and all(stage["estimated_usd"] is not None for stage in stages), "prices_verified": not unknown,
-            "requires_keys": sorted(set((["fal"] if (paid_text and llm_calls) or (config.image_provider=="fal" and (generated_image_count or thumbnail_generation)) or (config.animation_provider=="fal" and animated_count) else []) + ([config.tts_provider] if config.tts_provider!="local" else []) + ([config.hook.provider] if config.hook.mode!="off" and config.hook.executor in {"api","hybrid"} else []))), "unknown_components": unknown, "warnings": warnings,
+            "requires_keys": sorted(set((["fal"] if (paid_text and (llm_calls or world_quote["units"])) or (config.image_provider=="fal" and (generated_image_count or thumbnail_generation)) or (config.animation_provider=="fal" and animated_count) else []) + ([config.tts_provider] if config.tts_provider!="local" else []) + ([config.hook.provider] if config.hook.mode!="off" and config.hook.executor in {"api","hybrid"} else []))), "unknown_components": unknown, "warnings": warnings,
             "scene_count": scene_count, "animated_scene_count": animated_count, "image_count": generated_image_count, "generated_animation_seconds": animation_seconds,
             "imported_image_scene_count":len(imported_image_indices),"imported_clip_scene_count":len(imported_clip_indices),
             "tts_characters":tts_characters,"pronunciation_estimate":"actual_synthesis_input" if actual_characters is not None else "conservative_alias_expansion_bound",

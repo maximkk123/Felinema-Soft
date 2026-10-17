@@ -296,6 +296,7 @@ def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
     visual_review=visual_review_report(config,data_dir)
     errors.extend(visual_review['errors']);warnings.extend(visual_review['warnings'])
     estimate = estimate_story(config, data_dir=data_dir)
+    errors.extend(estimate.get("configuration_errors",[]))
     if estimate['duration_plan']['applies_to_generated_text'] and estimate['duration_plan']['source_narration_seconds']<=0:
         errors.append("Хук и авторский комментарий занимают всю целевую длительность. Увеличьте длину выпуска или сократите вставки до запуска генератора сценария.")
     if estimate.get("translation",{}).get("auto_calls") and config.resolved_text_provider()=="local_rules":
@@ -673,15 +674,17 @@ def _llm_json(text: str) -> dict:
 
 class _LocalTextClient:
     def __init__(self, config, ctx): self.config,self.ctx=config,ctx
-    def generate_text(self,prompt,model,*,stage="script",scene_id=None,json_mode=True):
+    def generate_text(self,prompt,model,*,stage="script",scene_id=None,json_mode=True,max_output_tokens=8192):
         from studio.cloud import semantic_json
         from studio.runtime import atomic_json
-        key=_hash({"prompt":prompt,"model":self.config.local_text_model,"endpoint":self.config.local_text_endpoint,"stage":stage,"json_mode":json_mode})
+        identity={"prompt":prompt,"model":self.config.local_text_model,"endpoint":self.config.local_text_endpoint,"stage":stage,"json_mode":json_mode}
+        if max_output_tokens!=8192:identity["max_output_tokens"]=max_output_tokens
+        key=_hash(identity)
         cached=Path(self.ctx.data_dir)/"cache"/"story"/"local-text"/(key+".json")
         if cached.is_file(): return _read_json(cached)["text"]
         _require_generation(self.config, "текст " + stage, self.ctx)
         request=prompt if json_mode else prompt+' Return JSON {"text": "complete requested narration"}.'
-        result=semantic_json(request,executor="local_model",model=self.config.local_text_model,local_endpoint=self.config.local_text_endpoint,ctx=self.ctx,stage=stage,timeout_seconds=900)
+        result=semantic_json(request,executor="local_model",model=self.config.local_text_model,local_endpoint=self.config.local_text_endpoint,ctx=self.ctx,stage=stage,timeout_seconds=900,max_output_tokens=max_output_tokens)
         text=json.dumps(result,ensure_ascii=False) if json_mode else result.get("text","")
         if not isinstance(text,str) or not text.strip(): raise ValueError("Локальная модель вернула пустой текст.")
         cached.parent.mkdir(parents=True,exist_ok=True);atomic_json(cached,{"text":text,"stage":stage,"model":self.config.local_text_model,"api_cost_usd":0})
@@ -1013,6 +1016,10 @@ def _cycle(clip: Path, output: Path, ctx):
 def _completed_story_identity(config):
     """Execution permission/billing cannot invalidate an already saved video."""
     value = config.model_dump(exclude={"generation_policy", "paid_generation_approved", "budget_override_approved", "max_video_budget_usd", "llm_reserve_usd", "safety_margin"})
+    extraction=value.pop("world_extraction", {"mode":"off"})
+    if extraction["mode"]!="off":
+        value["world_extraction"]={key:item for key,item in extraction.items() if key not in {"max_cost_usd","max_source_characters"}}
+    # Disabled extraction preserves completion identities predating this field.
     value["gemini"] = {key:value["gemini"][key] for key in ("model", "max_output_tokens")}
     value["openai_text"] = {key:value["openai_text"][key] for key in ("model", "max_output_tokens")}
     value["openai_image"] = {key:value["openai_image"][key] for key in ("model", "quality", "background", "output_format")}
@@ -1193,6 +1200,16 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         source_config = source_config.model_copy(deep=True)
         source_config.style_profile["approved_reference_narrative"] = reference_narrative
     narration, scenes = _prepare_script(source_config, output_dir, ctx, text_client)
+    from studio.story_world_extraction import run_extraction
+    config = run_extraction(config,narration,scenes,output_dir,ctx,text_client)
+    # Extracted cards cannot introduce reference assets; preserved authored
+    # references still undergo the ordinary source and pricing checks.
+    if config.world_extraction.mode!='off':
+        config=effective_world_config(config)
+        resolved_references=mark_world_conditioning(config,resolve_visual_references(config,ctx))
+        checked=preflight_story(config,data_dir=ctx.data_dir)
+        if not checked['ok']:raise ValueError(' '.join(checked['errors']))
+        atomic_json(output_dir/'world-compiled-config.json',config.model_dump(mode='json'))
     apply_scene_directives(scenes, resolved_profiles)
     world_report = apply_world_scenes(config, scenes)
     atomic_json(output_dir/'world-state.json', world_report)

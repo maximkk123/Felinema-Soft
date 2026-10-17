@@ -28,6 +28,7 @@ import { StoryCameraControls } from "./StoryCameraControls";
 import { StoryBlockControls } from "./StoryBlockControls";
 import { VisualReferences } from "./VisualReferences";
 import { StoryVideoReferences } from "./StoryVideoReferences";
+import { StoryWorldExtractionControls } from "./StoryWorldExtractionControls";
 import { StoryWorldControls } from "./StoryWorldControls";
 import { OpenAIImageControls } from "./OpenAIImageControls";
 import { StoryCaptionEditor } from "./StoryCaptionEditor";
@@ -442,6 +443,7 @@ export function Story({
             </Section>
             <StoryPipelineControls config={c} onChange={change} />
             <StoryVideoReferences value={c} assets={assets} onChange={change} />
+            <StoryWorldExtractionControls value={c} onChange={change} job={job} onJob={onJob} />
             <StoryWorldControls value={c} assets={assets} onChange={change} />
             <CreativePolicyControls config={c} onChange={change} />
             <VisualReferences value={c} assets={assets} onChange={change} />
