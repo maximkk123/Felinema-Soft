@@ -1546,3 +1546,13 @@ UTC/elapsed и commit/run; неизвестные поля и чужая identit
 Пока итог полного набора и фактической GitHub-публикации неизвестен, этот checkpoint
 не является приёмкой выпуска. Notes: docs/releases/v0.9.2.md. Первоначальные
 проверки: docs/demo/v7/release-0.9.2/.
+
+## Gemini: полный token preflight и исходный денежный basis — 17 октября 2026
+
+На ветке codex/v7-dimensional-quotas после d4f7323 объединён WAL fix37cea5b (connect/init не менялись). Новый bounded checkpoint B-L005191/5196/5303: paid Gemini требует точные input/output ставки, полный input ceiling, документированный thinking budget и отдельно проверенный allowance CountTokens. Официальные proto/cookbook pin+SHA сохранены, цены ими не подтверждаются. CountTokens получает полный GenerateContentRequest, сохраняет shared project cache/ledger receipt, проходит все money/account/project limits. Затем actual counted input + candidate/thinking bounds резервируются по двум исходным ставкам с immutable pricing basis. Прогноз Story/редакторских ролей использует те же input/output/count компоненты; world quote passthrough согласован с audit_b2, его файл не изменялся. Legacy completed/unknown identities сохранены; unknown не вызывает повторной покупки.
+
+Независимое review нашло и подтвердило исправление production bugs: новое ценообразование после ожидания больше не использует старый меньший денежный резерв; CountTokens allowance increase также блокируется; totalTokenCount/malformed known paid usage сохраняются outcome_unknown без принятия текста и без fake settlement; денежные проверки не исчезают под Python -O. Старые финансовые строки не переписываются, forecast credits не уменьшают money reserve.
+
+Проверено: 223 Python /74.87с, 2 реальных Chromium /56.3с, production build. Четыре отдельных процесса и настоящий loopback HTTP отправили ровно1CountTokens+1generateContent; replay после остановки HTTP прошёл без нового запроса. Original retry/totalcounter repro reviewer повторил на свежем SQLite, 7 independent tests passed. Evidence docs/demo/v7/gemini-token-{budget-final,browser-final,independent-recheck,review-fixes}.xml и JSON/screenshots; инструкции docs/GEMINI_TOKEN_BUDGET_RU.md. Синтетические ставки, 0externalprovider requests, 0публикаций. TASKS/index root пересоберёт после merge из общих audits.
+
+Остаётся: интеграционный world chunk quote test после merge; explicit monthly unused-credit rollover entitlement и другие provider-specificunits; вероятностные LLM ranges, liveGoogle/currentprices/usage semantics/invoices. Следующий software этап — USD monthly rollover по явному сроку/cap, FIFO и неизменяемым grant expiries, без перевода unit quotas в деньги. Это checkpoint, не завершение полного ТЗ; release/push агент не выполнял.

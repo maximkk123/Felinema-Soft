@@ -171,6 +171,40 @@ def explicit_reservation_basis(model, amount, source):
             'price':{'usd':str(amount),'unit':'reserved_call'},'source':source}
 
 
+def component_tariff(basis, model, reservation_micros=None):
+    """Validate a captured Gemini two-rate bound, including under Python -O."""
+    if not basis or basis.get('basis')!='gemini_token_components':
+        return None
+    from autotube.gemini import _recent
+    from autotube.gemini_tokens import THINKING_BOUNDS, PRICING_SOURCE
+    from .cloud import _money
+    import re
+    def require(condition):
+        if not condition:raise ValueError('Invalid token basis')
+    try:
+        require(basis['id']==model and basis['pricing_verified'] is True)
+        require(basis['source']==PRICING_SOURCE and _recent(basis['checked_at']))
+        require(re.fullmatch('[0-9a-f]{64}',basis['request_sha256']) is not None)
+        require(re.fullmatch('gemini:[0-9a-f]{64}',basis['count_operation']) is not None)
+        limits=THINKING_BOUNDS[model]
+        thinking=basis['thinking_budget'];candidate=basis['candidate_token_limit'];input_limit=basis['input_token_limit']
+        require(type(thinking) is int and limits[0]<=thinking<=limits[1])
+        require(type(candidate) is int and 1<=candidate<=32768)
+        require(type(input_limit) is int and 1<=input_limit<=1048576)
+        parts=basis['components'];require(len(parts)==2)
+        rates={};amount=Decimal(0)
+        for part in parts:
+            unit=part['unit'];quantity=part['quantity'];rate=Decimal(part['usd_per_unit'])
+            require(unit in {'input_token','output_token'} and unit not in rates)
+            require(type(quantity) is int and quantity>=0 and rate.is_finite() and 0<=rate<=Decimal('.001'))
+            require(quantity<=input_limit if unit=='input_token' else quantity==candidate+thinking and rate>0)
+            rates[unit]=rate;amount+=quantity*rate
+        require(reservation_micros is None or _money(amount)<=reservation_micros)
+        return rates
+    except (KeyError,TypeError,ValueError,ArithmeticError,AttributeError) as exc:
+        raise ProviderError('Gemini: frozen token pricing basis не подтверждает денежный резерв; новый POST запрещён.') from exc
+
+
 def assert_tariff_ceiling(policies, model, basis):
     """No plan discount changes a reserve; an unsupported premium fails closed.
 
@@ -179,6 +213,12 @@ def assert_tariff_ceiling(policies, model, basis):
     same unit ceiling; no provider consumption/settlement is guessed here.
     """
     rates=_rates_for(policies,model)
+    components=component_tariff(basis,model)
+    if components is not None:
+        for rate in rates:
+            if rate['unit'] not in components or rate['bands'][-1]['up_to'] is not None or any(Decimal(str(band['price_usd']))/Decimal(str(rate['quantity']))>components.get(rate['unit'],Decimal(-1)) for band in rate['bands']):
+                raise ProviderError('Gemini: единица или ступень плана превышает исходную входную/выходную ставку; новый POST запрещён.')
+        return bool(rates)
     if not rates:return False
     explicit=basis and basis.get('basis')=='explicit_call_reserve' and basis.get('price',{}).get('unit')=='reserved_call'
     if not basis or basis.get('id')!=_registry_model(model) or not (basis.get('pricing_verified') or explicit) or basis.get('price',{}).get('usd') is None:
@@ -193,9 +233,9 @@ def assert_tariff_ceiling(policies, model, basis):
 
 
 def reservation_tariff(directory, policies, model, captured):
-    if not _rates_for(policies,model):return None
+    if not _rates_for(policies,model) and not (captured and captured.get('basis')=='gemini_token_components'):return None
     assert_tariff_ceiling(policies,model,captured)
-    if captured.get('basis')=='explicit_call_reserve':return captured
+    if captured.get('basis') in {'explicit_call_reserve','gemini_token_components'}:return captured
     from .cloud import pricing_model
     basis=pricing_model(directory,_registry_model(model))
     if captured['price']['unit']=='image_4k' and 'price_4k_usd' in basis:

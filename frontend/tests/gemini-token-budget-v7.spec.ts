@@ -1,0 +1,57 @@
+import {test,expect} from "@playwright/test";
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
+import {resolve} from "node:path";
+
+test("paid Gemini token bounds and CountTokens allowance persist and drive real estimate",async({page,request})=>{
+  const fixture=JSON.parse(readFileSync(resolve("../docs/demo/v7/content-languages/config.json"),"utf8"));
+  const actions:string[]=[];
+  page.on("request",r=>{if(r.method()==="POST"&&/\/api\/(jobs$|story\/run$|.*\/start$|.*\/uploads$)/.test(r.url()))actions.push(r.url());});
+  await page.goto("/");
+  await page.evaluate(config=>{
+    const current=JSON.parse(localStorage.getItem("felinema-workspaces-v070")||"{}");
+    current.story={...current.story,config:{...config,story_blocks:[],paid_generation_approved:false}};
+    localStorage.setItem("felinema-workspaces-v070",JSON.stringify(current));
+  },fixture);
+  await page.reload();await page.getByRole("button",{name:"Story",exact:true}).click();
+  await page.getByRole("button",{name:"По идее",exact:true}).click();
+  await page.getByLabel("Идея истории",{exact:true}).fill("Synthetic token budgeting demonstration.");
+  await page.getByLabel("Исполнитель сценария",{exact:true}).selectOption("gemini");
+  await page.getByLabel("Google project ID",{exact:true}).fill("synthetic-token-browser");
+  await page.getByLabel("Точная модель Gemini",{exact:true}).fill("gemini-2.5-flash");
+  await page.getByLabel("Тариф выбранного Google-проекта",{exact:true}).selectOption("paid");
+  await page.getByLabel("Оплата текста",{exact:true}).selectOption("paid_allowed");
+  await page.getByLabel("Я сверил тариф именно этого проекта в AI Studio",{exact:true}).check();
+  await page.getByLabel("Я сверил текущий тариф этой текстовой модели",{exact:true}).check();
+  await page.getByLabel(/^Материалы разрешено передавать с учётом условий обработки Google/).check();
+  await page.getByLabel("Вход, USD за миллион токенов",{exact:true}).fill("1");
+  await page.getByLabel("Выход, USD за миллион токенов",{exact:true}).fill("2");
+  const readConfig=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("felinema-workspaces-v070")!).story.config);
+  const unknownResponse=await request.post("/api/story/estimate",{headers:{"X-Felinema":"1"},data:await readConfig()});
+  expect(unknownResponse.ok(),await unknownResponse.text()).toBeTruthy();const unknown=await unknownResponse.json();expect(unknown.prices_verified).toBe(false);
+  await page.getByLabel("Предел входных токенов для проверенных ставок",{exact:true}).fill("1000");
+  await page.getByLabel("Предел thinking tokens",{exact:true}).fill("64");
+  await page.getByLabel("Максимум выходных токенов",{exact:true}).fill("128");
+  await page.getByLabel("Консервативный резерв CountTokens, USD",{exact:true}).fill("0.001");
+  await page.getByLabel("Я отдельно сверил цену CountTokens для этой модели и проекта",{exact:true}).check();
+  const saved=await readConfig();
+  const quoted=await request.post("/api/story/estimate",{headers:{"X-Felinema":"1"},data:saved});
+  expect(quoted.ok(),await quoted.text()).toBeTruthy();const quote=await quoted.json();expect(quote.prices_verified).toBe(true);
+  const stages=quote.stages.filter((s:any)=>s.provider==="gemini");
+  expect(new Set(stages.map((s:any)=>s.unit))).toEqual(new Set(["input_token","output_token","reserved_call"]));
+  expect(stages.filter((s:any)=>s.unit==="output_token").every((s:any)=>s.units%192===0)).toBe(true);
+  expect(stages.filter((s:any)=>s.unit==="reserved_call").every((s:any)=>s.model==="gemini-2.5-flash:countTokens")).toBe(true);
+  await expect(page.getByRole("button",{name:"Создать Story",exact:true})).toBeDisabled();
+  const output=resolve("../docs/demo/v7/gemini-token-browser");mkdirSync(output,{recursive:true});
+  await page.getByLabel("Предел входных токенов для проверенных ставок",{exact:true}).scrollIntoViewIfNeeded();
+  await page.screenshot({path:resolve(output,"token-policy.png"),fullPage:true});
+  await page.getByLabel("Я отдельно сверил цену CountTokens для этой модели и проекта",{exact:true}).scrollIntoViewIfNeeded();
+  await page.screenshot({path:resolve(output,"count-policy.png"),fullPage:true});
+  await page.reload();await page.getByRole("button",{name:"Story",exact:true}).click();
+  await expect(page.getByLabel("Предел входных токенов для проверенных ставок",{exact:true})).toHaveValue("1000");
+  await expect(page.getByLabel("Предел thinking tokens",{exact:true})).toHaveValue("64");
+  await expect(page.getByLabel("Консервативный резерв CountTokens, USD",{exact:true})).toHaveValue("0.001");
+  await expect(page.getByLabel("Я отдельно сверил цену CountTokens для этой модели и проекта",{exact:true})).toBeChecked();
+  expect(actions).toEqual([]);
+  writeFileSync(resolve(output,"browser.json"),JSON.stringify({unknown:unknown.prices_verified,stages,gemini:saved.gemini,
+    paid_requests:0,provider_tariff_verified:false,note:"Synthetic tariff fixture; real production UI/API arithmetic only"},null,2));
+});

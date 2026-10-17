@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from contextlib import closing, contextmanager
 from datetime import datetime, timezone
+from decimal import Decimal
 import hashlib
 import json
 import os
@@ -45,6 +46,11 @@ class GeminiTextConfig(BaseModel):
     paid_fallback_approved: bool = False
     data_use_accepted: bool = False
     max_output_tokens: int = Field(8192, ge=128, le=32768)
+    input_token_limit: int | None = Field(None, ge=1, le=1048576, strict=True)
+    thinking_budget: int | None = Field(None, ge=0, le=32768, strict=True)
+    count_tokens_reservation_usd: float | None = Field(None, ge=0, le=100)
+    count_tokens_price_confirmed_at: str = ""
+    count_tokens_price_source: str = PRICING_SOURCE
     requests_per_minute: int = Field(5, ge=1, le=10000)
     max_parallel: int = Field(1, ge=1, le=16)
     timeout_seconds: int = Field(120, ge=5, le=600)
@@ -125,14 +131,16 @@ def gemini_estimate(config: GeminiTextConfig, *, calls: int, input_characters: i
     # the distinct paid approval; displaying a known price must not require it.
     errors = gemini_preflight(config, check_key=False, paid_approved=True)
     free = config.billing_tier == "free" and not errors
-    # UTF-8 bytes upper-bound token count conservatively for ordinary text;
-    # reserve full output allowance, including thinking tokens if returned.
-    amount = None
-    if free:
-        amount = 0.
-    elif not errors:
-        amount = calls * (input_characters * 4 * config.input_usd_per_million + config.max_output_tokens * config.output_usd_per_million) / 1_000_000
+    parts = []
+    if not free:
+        from .gemini_tokens import token_policy_errors, components
+        errors += token_policy_errors(config)
+        if not errors:
+            parts = components(config, calls=calls)
+    amount = 0. if free else float(sum((Decimal(str(p['estimated_usd'])) for p in parts), Decimal(0))) if not errors else None
     return {"estimated_usd": amount, "price_status": "user_confirmed_free_tier" if free else "user_confirmed_paid_tariff" if not errors else "unverified",
+            "input_token_range": {"lower": 0, "expected": None, "conservative": config.input_token_limit},
+            "components": parts, "estimate_method": "configured_input_ceiling_before_count_tokens" if parts else "project_tier",
             "model": config.model, "source": config.price_source, "checked_at": config.price_confirmed_at,
             "project_tier_source": config.tier_source, "project_tier_checked_at": config.tier_confirmed_at,
             "errors": errors, "provider_quota_remaining": None}
@@ -280,7 +288,7 @@ class GeminiTextClient:
                 raise ProviderError("Gemini: предыдущий ответ неполон/заблокирован или его результат неизвестен; автоматическая повторная отправка запрещена.")
             policy = db.execute("SELECT * FROM projects WHERE project=?", (self.config.project_id,)).fetchone()
             due = max(policy["blocked_until"], previous["retry_at"] if previous else 0)
-            running = db.execute("SELECT COUNT(*) FROM requests WHERE project=? AND state='running' AND deadline>?", (self.config.project_id, now)).fetchone()[0]
+            running = db.execute("SELECT COUNT(*) FROM requests WHERE project=? AND (state='outcome_unknown' OR (state='running' AND (deadline>? OR ?)))", (self.config.project_id, now, self.config.billing_tier=='paid')).fetchone()[0]
             recent = db.execute("SELECT started FROM attempts WHERE project=? AND started>? ORDER BY started", (self.config.project_id, now - 60)).fetchall()
             if previous and previous["state"] == "running":
                 if previous['deadline'] > now:
@@ -299,35 +307,106 @@ class GeminiTextClient:
             db.execute("DELETE FROM attempts WHERE started<?", (now - 86400,))
         return (None,(attempt.lastrowid,now)) if with_lease else None
 
+    def _previous(self, digest):
+        # Read before tokenization: never spend on a completed/uncertain old
+        # generation merely because a newly configured thinking cap changes JSON.
+        with self.db() as db:
+            row = db.execute('SELECT * FROM requests WHERE digest=?', (digest,)).fetchone()
+        if not row:
+            return None
+        if row['state'] == 'complete':
+            return row['text']
+        if row['state'] in {'incomplete', 'blocked', 'outcome_unknown'} or (row['state']=='running' and self.config.billing_tier=='paid' and row['deadline']<=time.time()):
+            raise ProviderError('Gemini: исход прежней операции неизвестен/неполон; новая tokenization или генерация без сверки запрещена.')
+        if row['state']=='running':
+            raise GeminiDeferred('Gemini: прежний запрос ещё выполняется.', row['deadline'])
+        return None
+
     def generate_text(self, prompt, model=None, *, stage="script", scene_id=None, json_mode=True, max_output_tokens=None):
         errors = gemini_preflight(self.config, paid_approved=self.paid_approved)
         if errors:
             raise ProviderError(" ".join(errors))
         self.ctx.check_cancel()
-        key = selected_key(self.config)
-        if not key:
-            raise MissingKey("Gemini credential profile unavailable.")
         tokens = min(max_output_tokens or self.config.max_output_tokens, self.config.max_output_tokens)
         payload = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"maxOutputTokens": tokens}}
         if json_mode:
             payload["generationConfig"]["responseMimeType"] = "application/json"
-        digest = hashlib.sha256(json.dumps({"project": self.config.project_id, "model": self.config.model, "payload": payload, "stage": stage}, sort_keys=True).encode()).hexdigest()
+        def identity(body):
+            return hashlib.sha256(json.dumps({"project": self.config.project_id, "model": self.config.model, "payload": body, "stage": stage}, sort_keys=True).encode()).hexdigest()
+        digest = identity(payload)
+        cached = self._previous(digest)
+        if cached is not None:
+            return cached
+        paid = self.config.billing_tier == 'paid'
+        amount, basis = 0, None
+        if paid:
+            from .gemini_tokens import token_policy_errors, pricing_basis
+            errors = token_policy_errors(self.config)
+            if errors:
+                raise ProviderError(' '.join(errors))
+            payload['generationConfig']['thinkingConfig'] = {'thinkingBudget': self.config.thinking_budget}
+            digest = identity(payload)
+            cached = self._previous(digest)
+            if cached is not None:
+                return cached
+            # Official CountTokensRequest alternative: full GenerateContentRequest,
+            # not a contents-only approximation. No credential enters the hash.
+            full = {'model': 'models/'+self.config.model, **payload}
+            count_payload = {'generateContentRequest': full}
+            request_sha = hashlib.sha256(json.dumps(full,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+            count_digest = hashlib.sha256(json.dumps({'project':self.config.project_id,'full_request':full,'method':'countTokens'},sort_keys=True).encode()).hexdigest()
+            from studio.account_admission import explicit_reservation_basis
+            count_model = self.config.model+':countTokens'
+            receipt = json.loads(self._execute_request(count_payload,count_digest,'gemini_count_tokens',scene_id,
+                self.config.count_tokens_reservation_usd,
+                explicit_reservation_basis(count_model,self.config.count_tokens_reservation_usd,'User-reviewed CountTokens allowance; not proof of free tokenization'),
+                method='countTokens', operation_model=count_model, json_mode=True))
+            from studio.cloud import BudgetLedger
+            count_op=BudgetLedger(Path(self.ctx.data_dir)).get('gemini:'+count_digest)
+            saved_result=json.loads(count_op['response_json']) if count_op and count_op['status']=='succeeded' and count_op['response_json'] else None
+            if (receipt.get('request_sha256')!=request_sha or type(receipt.get('total_tokens')) is not int or receipt['total_tokens']<0
+                    or not saved_result or json.loads(saved_result['text'])!=receipt):
+                raise ProviderError('Gemini: token preflight cache повреждён; автоматический пересчёт и генерация запрещены.')
+            if receipt['total_tokens'] > self.config.input_token_limit:
+                raise ProviderError('Gemini: полный запрос превышает проверенный входной token limit; генерация не отправлена.')
+            basis = pricing_basis(self.config,input_tokens=receipt['total_tokens'],output_tokens=tokens,
+                                  request_sha256=request_sha,count_operation='gemini:'+count_digest)
+            amount = sum(Decimal(str(p['quantity']))*Decimal(p['usd_per_unit']) for p in basis['components'])
+        return self._execute_request(payload,digest,stage,scene_id,amount,basis,json_mode=json_mode)
+
+    def _execute_request(self, payload, digest, stage, scene_id, amount, basis, *, method='generateContent', operation_model=None, json_mode=True):
+        self.ctx.check_cancel()
+        key = selected_key(self.config)
+        if not key:
+            raise MissingKey('Gemini credential profile unavailable.')
         cached, lease = self._claim(digest, stage, with_lease=True)
         if cached is not None:
             return cached
         from studio.cloud import BudgetLedger
         ledger = BudgetLedger(Path(self.ctx.data_dir))
         paid = self.config.billing_tier == "paid"
-        amount = (len(prompt.encode("utf-8")) * self.config.input_usd_per_million + tokens * self.config.output_usd_per_million) / 1e6 if paid else 0
         from studio.account_admission import explicit_reservation_basis
-        url = ENDPOINT + self.config.model + ":generateContent"
+        url = ENDPOINT + self.config.model + ":" + method
         try:
             op, _ = ledger.reserve(request_hash="gemini:" + digest, job_id=self.ctx.job_id, scene_id=scene_id, stage=stage, provider="gemini",
-                                   model=self.config.model, endpoint=url, amount_usd=amount, budget_usd=self.budget_usd,
-                                   pricing_basis=explicit_reservation_basis(self.config.model,amount,'Configured conservative UTF-8 input/output token allowance; not an invoice'),
+                                   model=operation_model or self.config.model, endpoint=url, amount_usd=amount, budget_usd=self.budget_usd,
+                                   pricing_basis=basis or explicit_reservation_basis(self.config.model,amount,'Confirmed free project; not a paid token tariff'),
                                    monthly_limit_usd=(getattr(self.ctx, "execution_context", {}) or {}).get("workspace_monthly_limit_usd"),
                                    channel_id=getattr(self.ctx, "channel_id", None), channel_daily_limit_usd=getattr(self.ctx, "channel_daily_limit_usd", None),
                                    channel_monthly_limit_usd=getattr(self.ctx, "channel_monthly_limit_usd", None), channel_timezone=getattr(self.ctx, "channel_timezone", "UTC"))
+            # reserve() returns immutable existing rows on retry. A new profile
+            # must not attach a higher/current cost to that old smaller hold.
+            from studio.cloud import _money
+            if _money(amount)>op['reservation_micros']:
+                raise ProviderError('Gemini: текущий тариф превышает сохранённый денежный резерв; требуется сверка, новый POST запрещён.')
+            if basis and basis.get('basis')=='gemini_token_components':
+                with ledger.connect() as db:
+                    frozen=db.execute('SELECT document FROM billing_reservation_tariffs WHERE operation_id=?',(op['operation_id'],)).fetchone()
+                original=json.loads(frozen[0]) if frozen else None
+                # Renewing the same price attestation is allowed. Changing its
+                # rates, quantities or full-request binding is not a migration.
+                if original is None or {k:v for k,v in original.items() if k!='checked_at'}!={k:v for k,v in basis.items() if k!='checked_at'}:
+                    raise ProviderError('Gemini: frozen token pricing basis отличается от нового плана; сверка обязательна до POST.')
         except Exception:
             self._unsubmitted(digest, "unsubmitted", lease)
             raise
@@ -377,14 +456,35 @@ class GeminiTextClient:
             if len(response.content) > 4 * 1024 * 1024:
                 raise ValueError
             result = response.json()
-            candidate = result["candidates"][0]
-            if candidate.get("finishReason") != "STOP":
-                raise ValueError
-            text = "".join(part.get("text", "") for part in candidate["content"]["parts"] if not part.get("thought"))
-            if not text.strip():
-                raise ValueError
-            if json_mode:
-                json.loads(text)
+            if method == 'countTokens':
+                count = result['totalTokens']
+                if type(count) is not int or not 0 <= count <= 2**31-1:
+                    raise ValueError
+                text = json.dumps({'total_tokens': count,'request_sha256':hashlib.sha256(json.dumps(payload['generateContentRequest'],sort_keys=True,separators=(',',':')).encode()).hexdigest()})
+            else:
+                candidate = result["candidates"][0]
+                if candidate.get("finishReason") != "STOP":
+                    raise ValueError
+                text = "".join(part.get("text", "") for part in candidate["content"]["parts"] if not part.get("thought"))
+                if not text.strip():
+                    raise ValueError
+                if json_mode:
+                    json.loads(text)
+                usage = _usage_counters(result.get('usageMetadata'))
+                if basis and basis.get('basis')=='gemini_token_components':
+                    raw_usage=result.get('usageMetadata')
+                    allowed={'promptTokenCount','candidatesTokenCount','totalTokenCount','cachedContentTokenCount','thoughtsTokenCount','toolUsePromptTokenCount'}
+                    invalid=[name for name in allowed if isinstance(raw_usage,dict) and name in raw_usage and name not in usage]
+                    malformed=raw_usage is not None and not isinstance(raw_usage,dict)
+                    bounds = {'promptTokenCount': basis['components'][0]['quantity'],
+                              'cachedContentTokenCount':basis['components'][0]['quantity'],
+                              'totalTokenCount':sum(part['quantity'] for part in basis['components']),
+                              'candidatesTokenCount': basis['candidate_token_limit'], 'thoughtsTokenCount':basis['thinking_budget'],
+                              'toolUsePromptTokenCount':0}
+                    if malformed or invalid or any(usage.get(name,0)>bound for name,bound in bounds.items()):
+                        self._update(digest,'outcome_unknown',details={'usage':usage,'invalid_usage_fields':sorted(invalid),'malformed_usage':malformed,'basis':basis,'reason':'provider_usage_contradicts_bounds'})
+                        ledger.update(op['operation_id'],status='outcome_unknown',response_json=json.dumps({'usage':usage,'invalid_usage_fields':sorted(invalid),'malformed_usage':malformed,'basis':basis}),diagnostic='Gemini usage exceeded frozen token bounds; reconciliation required')
+                        raise ProviderError('Gemini: usage превысил frozen token bounds; результат и резерв требуют сверки, повтор не отправляется.')
         except (ValueError, KeyError, IndexError, TypeError):
             self._update(digest, "incomplete")
             ledger.update(op["operation_id"], status="outcome_unknown", diagnostic="Gemini incomplete/invalid response; not accepted as a script")
@@ -392,7 +492,8 @@ class GeminiTextClient:
         text = text.replace(key, "[REDACTED]")
         details = {"provider": "gemini", "model": self.config.model, "project_id": self.config.project_id, "profile_id": self.config.profile_id,
                    "tier": self.config.billing_tier, "tier_confirmation_source": self.config.tier_source, "tier_confirmed_at": self.config.tier_confirmed_at,
-                   "usage": _usage_counters(result.get("usageMetadata")), "api_cost_usd": None if paid else 0,
+                   "usage": _usage_counters(result.get("usageMetadata")), "method": method, "pricing_basis": basis,
+                   "counted_input_tokens": result.get("totalTokens") if method=="countTokens" else None, "reserved_micros": op["reservation_micros"], "api_cost_usd": None if paid else 0,
                    "project_limits": project_limit_status(self.config, self.ctx.data_dir), "provider_quota_remaining": None}
         self._update(digest, "complete", text=text, details=details)
         update = {"status": "succeeded", "response_json": json.dumps({"text": text, "provenance": details}, ensure_ascii=False)}

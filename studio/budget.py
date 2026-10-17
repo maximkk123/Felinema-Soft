@@ -41,7 +41,7 @@ class SupplementaryStage(Strict):
     stage:str=Field(min_length=1,max_length=100)
     provider:str=Field(min_length=1,max_length=100)
     model:str=Field(min_length=1,max_length=200)
-    units:float=Field(default=1,ge=0,le=1000000)
+    units:float=Field(default=1,ge=0,le=1000000000)
     unit:str=Field(default='reserved_call',min_length=1,max_length=100)
     estimated_usd:float|None=Field(default=None,ge=0,le=1000000)
     price_verified:bool=False

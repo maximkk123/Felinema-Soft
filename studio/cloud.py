@@ -190,6 +190,9 @@ class BudgetLedger:
                 # after the unused part of its batch has been released.
                 return dict(row), False
             binding=None;tariff_basis=None
+            from .account_admission import component_tariff
+            if component_tariff(pricing_basis,model,amount) is not None:
+                tariff_basis=pricing_basis
             if channel_id and not _batch_hold:
                 snapshot=runtime_snapshot(self.root)
                 sync_snapshot(db,snapshot)
@@ -306,6 +309,10 @@ class BudgetLedger:
             db.execute('BEGIN IMMEDIATE')
             operation=db.execute('SELECT * FROM operations WHERE operation_id=?',(ident,)).fetchone()
             if not operation or operation['status']!='reserved':return False
+            from .account_admission import component_tariff
+            saved_basis=db.execute('SELECT document FROM billing_reservation_tariffs WHERE operation_id=?',(ident,)).fetchone()
+            if saved_basis:
+                component_tariff(json.loads(saved_basis[0]),operation['model'],operation['reservation_micros'])
             if operation['channel_id'] or operation['billing_account_id']:
                 snapshot=runtime_snapshot(self.root)
                 sync_snapshot(db,snapshot)

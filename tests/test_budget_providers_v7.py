@@ -17,10 +17,11 @@ from studio.providers import ProviderError
 
 def gemini_profile(paid=False):
     now=datetime.now(timezone.utc).isoformat()
-    return {'project_id':'shared-google-project','model':'gemini-price-test','billing_tier':'paid' if paid else 'free',
+    return {'project_id':'shared-google-project','model':'gemini-2.5-flash' if paid else 'gemini-price-test','billing_tier':'paid' if paid else 'free',
             'tier_confirmed_at':now,'price_confirmed_at':now,'model_free_tier_confirmed':not paid,'data_use_accepted':True,
             'spend_policy':'paid_allowed' if paid else 'free_only','input_usd_per_million':1 if paid else None,
-            'output_usd_per_million':2 if paid else None,'max_output_tokens':128}
+            'output_usd_per_million':2 if paid else None,'max_output_tokens':128,
+            'input_token_limit':64000,'thinking_budget':0,'count_tokens_reservation_usd':.001,'count_tokens_price_confirmed_at':now}
 
 
 def story(**updates):
@@ -239,7 +240,8 @@ def test_channel_originality_calls_are_explicit_forecast_context_without_fake_ep
         assert not production['config']['episode_id']
     estimate=result['forecast']['channels'][0]['formats'][0]['per_video']
     novelty=next(stage for stage in estimate['stages'] if stage['stage']=='novelty')
-    assert novelty['units']==2 and novelty['estimated_usd']>0
+    assert novelty['units']==2*64000 and novelty['unit']=='input_token' and novelty['estimated_usd']>0
+    assert next(stage for stage in estimate['stages'] if stage['stage']=='novelty_count_tokens')['units']==2
     assert estimate['total']==expected['estimated_usd']
 
 

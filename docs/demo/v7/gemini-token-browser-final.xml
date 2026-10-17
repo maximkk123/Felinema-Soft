@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="56.287478">
+<testsuite name="gemini-project-policy-v7.spec.ts" timestamp="2026-10-17T22:57:02.168Z" hostname="" tests="1" failures="0" skipped="0" time="23.64" errors="0">
+<testcase name="an explicit Gemini project policy persists without requests or paid consent" classname="gemini-project-policy-v7.spec.ts" time="23.64">
+</testcase>
+</testsuite>
+<testsuite name="gemini-token-budget-v7.spec.ts" timestamp="2026-10-17T22:57:02.168Z" hostname="" tests="1" failures="0" skipped="0" time="26.809" errors="0">
+<testcase name="paid Gemini token bounds and CountTokens allowance persist and drive real estimate" classname="gemini-token-budget-v7.spec.ts" time="26.809">
+</testcase>
+</testsuite>
+</testsuites>
