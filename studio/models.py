@@ -236,6 +236,14 @@ class OverlayKeyframe(StrictModel):
         return self
 
 
+class MaskTransition(StrictModel):
+    asset_id: str | None = None
+    role: Literal['author_mask'] = 'author_mask'
+    channel: Literal['luma','alpha'] = 'luma'
+    progress: Literal['linear','smoothstep'] = 'linear'
+    feather: float = Field(.1, ge=.01, le=1)
+
+
 class Overlay(StrictModel):
     asset_id: str | None = None
     text: str = Field('', max_length=2000)
@@ -444,8 +452,9 @@ class ProjectConfig(StrictModel):
     music_volume: float = Field(.18, ge=0, le=2)
     ducking: bool = True
     normalize: bool = True
-    transition: Literal['cut','fade','wipeleft','smoothleft'] = 'cut'
+    transition: Literal['cut','fade','wipeleft','smoothleft','author_mask'] = 'cut'
     transition_duration: float = Field(.25, ge=.01, le=5)
+    mask_transition: MaskTransition = Field(default_factory=MaskTransition)
     subtitles: Subtitles = Field(default_factory=Subtitles)
     effects: Effects = Field(default_factory=Effects)
     edits: Edits = Field(default_factory=Edits)

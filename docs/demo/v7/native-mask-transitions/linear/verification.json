@@ -1,0 +1,98 @@
+{
+  "type": "video",
+  "duration": 3.5,
+  "width": 640,
+  "height": 360,
+  "has_audio": true,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": "24/1",
+  "color_transfer": null,
+  "color_primaries": null,
+  "color_space": "bt709",
+  "sample_rate": 48000,
+  "bytes": 80806,
+  "video_start_time": 0.0,
+  "video_duration": 3.5,
+  "audio_start_time": 0.0,
+  "audio_duration": 3.5,
+  "decoded": true,
+  "verified": true,
+  "signal_checks": {
+    "black_intervals": [],
+    "audio_rms_db": -34.819414,
+    "audio_silent": false,
+    "av_start_delta_seconds": 0.0,
+    "av_end_delta_seconds": 0.0,
+    "warnings": [],
+    "semantic_lip_sync_verified": false
+  },
+  "checks": [
+    "ffprobe",
+    "full_decode",
+    "duration",
+    "H264_AAC",
+    "resolution",
+    "fps"
+  ],
+  "actual_seconds": 3.5,
+  "content_seconds": 3.5,
+  "final_seconds": 3.5,
+  "preview": false,
+  "source_time_map": [
+    {
+      "asset_id": "out",
+      "src_in": 0.0,
+      "src_out": 2.0,
+      "out_in": 0.0,
+      "out_out": 2.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "in",
+      "src_in": 0.0,
+      "src_out": 2.0,
+      "out_in": 1.5,
+      "out_out": 3.5,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "warnings": [],
+  "render_performance": {
+    "total_seconds": 2.6916896869952325,
+    "cache_hits": 0,
+    "segment_count": 2,
+    "final_video_reencoded": false,
+    "stages": [
+      {
+        "stage": "segment-1",
+        "seconds": 0.4704721710004378,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-2",
+        "seconds": 0.4712992820132058,
+        "video_reencoded": true
+      }
+    ]
+  },
+  "human_artistic_review": false
+}

@@ -1,0 +1,67 @@
+{
+  "contract": "felinema-native-author-mask-transition-v1",
+  "asset_id": "alpha",
+  "source_sha256": "d364b8efb1cfd70bc612bb72560b499527c8e594b1e34ec5b795e81509e89b05",
+  "source_width": 640,
+  "source_height": 360,
+  "source_channel_extrema": [
+    30,
+    220
+  ],
+  "parameters": {
+    "asset_id": "alpha",
+    "role": "author_mask",
+    "channel": "alpha",
+    "progress": "linear",
+    "feather": 0.1
+  },
+  "source_ae": "unsupported",
+  "automatic_segmentation": false,
+  "tracking": false,
+  "boundaries": [
+    {
+      "incoming_span": 1,
+      "start": 0.75,
+      "duration": 0.25,
+      "frames": 6,
+      "windows": [
+        {
+          "side": "outgoing",
+          "asset_id": "out",
+          "source_start": 0.75,
+          "source_end": 1.0,
+          "audio_guard": "explicit_source_audio_disabled"
+        },
+        {
+          "side": "incoming",
+          "asset_id": "in",
+          "source_start": 0.0,
+          "source_end": 0.25,
+          "audio_guard": "explicit_source_audio_disabled"
+        }
+      ]
+    },
+    {
+      "incoming_span": 2,
+      "start": 1.5,
+      "duration": 0.25,
+      "frames": 6,
+      "windows": [
+        {
+          "side": "outgoing",
+          "asset_id": "in",
+          "source_start": 0.75,
+          "source_end": 1.0,
+          "audio_guard": "explicit_source_audio_disabled"
+        },
+        {
+          "side": "incoming",
+          "asset_id": "out",
+          "source_start": 0.0,
+          "source_end": 0.25,
+          "audio_guard": "explicit_source_audio_disabled"
+        }
+      ]
+    }
+  ]
+}

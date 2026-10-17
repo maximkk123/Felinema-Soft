@@ -1,0 +1,45 @@
+{
+  "contract": "felinema-native-author-mask-transition-v1",
+  "asset_id": "2945b461d64f4597a04299466948c1c6",
+  "source_sha256": "97cfc9350760df6a763183b4d601d5394e56b3c25d3c0eef14eac5f467eae1b8",
+  "source_width": 640,
+  "source_height": 360,
+  "source_channel_extrema": [
+    30,
+    220
+  ],
+  "parameters": {
+    "asset_id": "2945b461d64f4597a04299466948c1c6",
+    "role": "author_mask",
+    "channel": "luma",
+    "progress": "smoothstep",
+    "feather": 0.3
+  },
+  "source_ae": "unsupported",
+  "automatic_segmentation": false,
+  "tracking": false,
+  "boundaries": [
+    {
+      "incoming_span": 1,
+      "start": 0.75,
+      "duration": 0.25,
+      "frames": 6,
+      "windows": [
+        {
+          "side": "outgoing",
+          "asset_id": "e694e85a4c974372a2e69b5905d8bc0b",
+          "source_start": 0.75,
+          "source_end": 1.0,
+          "audio_guard": "explicit_source_audio_disabled"
+        },
+        {
+          "side": "incoming",
+          "asset_id": "325433ff0df645ecb1e9c73fbd79de53",
+          "source_start": 0.0,
+          "source_end": 0.25,
+          "audio_guard": "explicit_source_audio_disabled"
+        }
+      ]
+    }
+  ]
+}

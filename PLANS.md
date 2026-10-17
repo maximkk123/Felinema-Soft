@@ -39,6 +39,30 @@ linear/smoothstep/feather, no lost tail и строгий decoded digital-silenc
 Следующий шаг: typed model/preflight, exact overlap recipe, actual pixel/audio
 regressions, user controls и worker evidence. Подробности docs/NATIVE_MASK_TRANSITIONS_V7_RU.md.
 
+## 2026-10-17 — Native mask transition, фактический checkpoint
+
+Дизайн 4948a57 реализован: typed PNG grayscale/alpha, linear/smoothstep/feather,
+точные endpoints, полный incoming tail, цепочка mask/cut, сохраняемые UI controls
+и SHA/time/audio report. Включённый source audio допускается только при decoded
+digital silence в overlap, с guard padding и actual/imported metadata equality
+во всех spans. Ненулевой/неизвестный звук не выключается автоматически.
+Независимый reviewer подтвердил прежнюю metadata/audio потерю реальным MP4;
+регрессия и fail-closed guard устраняют её до source cache outputs.
+
+Проверено 12 scoped actual/typed checks (32.42 s), 88 существующих editor,
+cutout/font/source-AE (95.34 s), Chromium save/reload→blocked audio→explicit
+slider→worker export (7.4 s). Build прошёл. A/B endpoints/tail/curve/feather,
+музыка, preserved tone вне overlap, 4K и последовательные границы сохранены
+в docs/demo/v7/native-mask-transitions. Ошибочные ранние тестовые запуски не
+удалены; assertions на отсутствие outputs при отказе не ослаблялись.
+
+Осталось: автоназначение по замыслу, segmentation/tracking, alpha video,
+произвольные масочные/объектные рецепты, художественное сравнение и source AE.
+Следующий шаг — интеграция checkpoint, затем следующий bounded software gap
+из A1 списка; исходное ТЗ и partial статусы сохраняются. Независимый review
+unit quota rollover и tiny monetary rounding: последние 15 tests прошли,
+новых bounded blockers не найдено; provider entitlement этим не подтверждён.
+
 ## Источник и правила учёта
 
 - Полный неизменённый TXT: `docs/requirements/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt`, 6074 строки, SHA-256 `5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60`.

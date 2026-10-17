@@ -1,0 +1,44 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="1.024335">
+<testsuite name="native-mask-transitions-v7.spec.ts" timestamp="2026-10-17T23:24:57.093Z" hostname="" tests="1" failures="0" skipped="0" time="0.259" errors="1">
+<testcase name="authored mask saves and renders only after explicit source audio choice" classname="native-mask-transitions-v7.spec.ts" time="0.259">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|felinema-native-mask-browser-round1/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/test-failed-1.png]]
+
+[[ATTACHMENT|felinema-native-mask-browser-round1/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/error-context.md]]
+
+[[ATTACHMENT|felinema-native-mask-browser-round1/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/trace.zip]]
+]]>
+</system-out>
+<error message="spawnSync /workspace/.venv/bin/python ENOENT" type="Error">
+<![CDATA[  native-mask-transitions-v7.spec.ts:6:1 › authored mask saves and renders only after explicit source audio choice 
+
+    Error: spawnSync /workspace/.venv/bin/python ENOENT
+
+       9 |  const evidence=resolve(process.env.FELINEMA_TEST_EVIDENCE||'../docs/demo/v7/native-mask-transitions/browser');mkdirSync(evidence,{recursive:true});
+      10 |  const python=process.env.FELINEMA_TEST_PYTHON||resolve(root,'.venv/bin/python');
+    > 11 |  execFileSync(python,['-c',`from PIL import Image,ImageDraw
+         |  ^
+      12 | from pathlib import Path
+      13 | import subprocess,sys
+      14 | from studio.runtime import ffmpeg
+        at /workspace/felinema-next-branding/frontend/tests/native-mask-transitions-v7.spec.ts:11:2
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-native-mask-browser-round1/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-native-mask-browser-round1/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-native-mask-browser-round1/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-native-mask-browser-round1/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

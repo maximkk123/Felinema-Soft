@@ -719,6 +719,7 @@ export function Editor({
                   ["fade", "Растворение"],
                   ["wipeleft", "Шторка"],
                   ["smoothleft", "Плавный сдвиг"],
+                  ["author_mask", "Раскрытие по своей PNG-маске"],
                 ]}
                 onChange={(v) => change({ transition: v })}
               />
@@ -730,6 +731,20 @@ export function Editor({
                 step={0.05}
                 onChange={(v) => change({ transition_duration: v })}
               />
+              {c.transition === "author_mask" && <>
+                <p className="muted">Авторская маска раскрывает следующий клип. Исходная речь не приглушается автоматически: перекрытие допускается только при цифровой тишине либо вашем явном отключении исходного звука. Retiming, DROP и составной layout пока не поддержаны.</p>
+                <Select label="PNG-маска перехода" value={c.mask_transition?.asset_id || ""}
+                  options={[["", "Выберите PNG"], ...assets.filter(a => a.category === "image" || a.metadata.type === "image").map(a => [a.id, a.name] as [string, string])]}
+                  onChange={asset_id => patch("mask_transition", { asset_id: asset_id || null })} />
+                <Select label="Канал маски перехода" value={c.mask_transition?.channel || "luma"}
+                  options={[["luma", "Grayscale (одинаковые R/G/B)"], ["alpha", "Прозрачность alpha"]]}
+                  onChange={channel => patch("mask_transition", { channel })} />
+                <Select label="Кривая раскрытия" value={c.mask_transition?.progress || "linear"}
+                  options={[["linear", "Линейная"], ["smoothstep", "Плавный разгон и остановка"]]}
+                  onChange={progress => patch("mask_transition", { progress })} />
+                <NumberField label="Мягкость раскрытия" value={c.mask_transition?.feather ?? .1} min={.01} max={1} step={.01}
+                  onChange={feather => patch("mask_transition", { feather })} />
+              </>}
               {[
                 ["contrast", "Контраст", 0.5, 2],
                 ["saturation", "Насыщенность", 0, 2],
