@@ -64,7 +64,7 @@ def approve_profile(directory, request: ProfileApproval):
         raise Conflict("Профиль утверждается другим процессом.") from None
 
 
-def compile_story_reference_directives(config, directory):
+def compile_story_reference_directives(config, directory, *, require_execution_acceptance=True):
     result=[];known={block.block_id for block in config.story_blocks} or {f"scene-{n+1:03d}" for n in range(config.generation_count)}
     for binding in config.reference_profiles:
         binding=StoryReferenceBinding.model_validate(binding)
@@ -85,6 +85,11 @@ def compile_story_reference_directives(config, directory):
         selected=[observations[field] for field in binding.fields]
         visual=set(binding.fields)-{"camera_motion","object_motion","rhythm","transitions","speech_visual_ratio","narrative"}
         motion=set(binding.fields)&{"camera_motion","object_motion","rhythm","transitions","speech_visual_ratio"}
+        execution=None
+        if binding.execution:
+            from .story_reference_execution import measured_mapping
+            execution=measured_mapping(config,binding,profile,directory,require_acceptance=require_execution_acceptance)
+            motion-= {"rhythm"}
         scope=set(binding.block_ids) or known
         if visual and config.image_provider=="demo":
             if visual!={"palette"} or len(palette_colors(selected))<2:
@@ -94,7 +99,10 @@ def compile_story_reference_directives(config, directory):
         animated={list(config.story_blocks)[i].block_id if config.story_blocks else f"scene-{i+1:03d}" for i in config.animation_indices()}
         if motion and (config.animation_provider not in {"fal","local"} or not scope<=animated or any(b.block_id in scope and b.clip_asset_id for b in config.story_blocks)):
             raise ValueError("Референс движения/ритма передаётся в I2V prompt только выбранным генерируемым сценам. Камера, demo и готовые клипы этот prompt не исполняют.")
-        result.append({"binding":binding.model_dump(),"profile":profile,"selected":selected})
+        result.append({"binding":binding.model_dump(),"profile":profile,"selected":selected,**({"execution":execution} if execution else {})})
+    from .story_reference_execution import scene_mapping
+    for block_id in known:
+        scene_mapping(result,block_id)
     return result
 
 
@@ -108,7 +116,8 @@ def scene_reference_properties(resolved, block_id):
     The same projection controls renderer prompts and retained-media review.
     Revision/title/provenance and unselected fields cannot imply new imagery.
     """
-    selected=[row for ref in resolved if not ref["binding"]["block_ids"] or block_id in ref["binding"]["block_ids"] for row in ref["selected"]]
+    selected=[row for ref in resolved if not ref["binding"]["block_ids"] or block_id in ref["binding"]["block_ids"] for row in ref["selected"]
+              if not (ref.get("execution") and row["field"]=="rhythm")]
     visual={};motion={}
     for row in selected:
         if row["field"]=="narrative":continue
@@ -133,6 +142,9 @@ def apply_scene_directives(scenes, resolved):
             scene[field]=reference_prompt(scene.get(field,""),values)
         scene["reference_profile_application"]={"visual_fields":sorted(visual),"motion_fields":sorted(motion),
             "source_media_inserted":False,"rhythm_execution":"prompt_guidance_only" if motion else None}
+        from .story_reference_execution import scene_mapping
+        if mapping:=scene_mapping(resolved,scene["block_id"]):
+            scene["reference_profile_application"].update(rhythm_execution="repeat_within_block",mapping_digest=mapping["digest"])
         scene["reference_palette"] = properties["palette"]
     return scenes
 

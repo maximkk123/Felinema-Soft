@@ -1,6 +1,7 @@
 """Explicit, bounded local analysis and immutable reference-profile bindings."""
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serializer
+from .story_reference_execution_models import ReferenceRhythmExecution
 
 
 class Strict(BaseModel):
@@ -78,6 +79,15 @@ class StoryReferenceBinding(Strict):
     digest: str = Field(pattern=r"^[a-f0-9]{64}$")
     fields: list[ProfileField] = Field(min_length=1, max_length=16)
     block_ids: list[str] = Field(default_factory=list, max_length=200)
+    # Preserve byte-equivalent legacy binding serialization (including archives).
+    execution: ReferenceRhythmExecution | None = None
+
+    @model_serializer(mode="wrap")
+    def serialize_execution(self, handler):
+        value = handler(self)
+        if self.execution is None:
+            value.pop("execution", None)
+        return value
 
     @model_validator(mode="after")
     def unique(self):

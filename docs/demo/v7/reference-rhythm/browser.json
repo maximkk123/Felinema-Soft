@@ -1,0 +1,1396 @@
+{
+  "scope": "Actual measured marker reference, explicit repeat-within-block camera montage and authored crossfade; procedural images/eSpeak, not live neural I2V or artistic edit-copy acceptance",
+  "analysis": {
+    "id": "69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2",
+    "status": "completed",
+    "version": "story-reference-interval-v2",
+    "source_sha256": "16dba6bf2ed79fd0a436b268b2cd890f6cd98348118c2dd4bd794e384ae88d2e",
+    "source": {
+      "bytes": 19705,
+      "type": "video",
+      "width": 96,
+      "height": 64,
+      "duration_seconds": 1.75,
+      "timestamp_origin_seconds": 0,
+      "rotation": [],
+      "sample_aspect_ratio": "1:1"
+    },
+    "settings": {
+      "start_seconds": 0,
+      "end_seconds": 1.75,
+      "roles": [
+        "rhythm"
+      ],
+      "fields": [
+        "rhythm"
+      ],
+      "include_narrative": false,
+      "max_frames": 4,
+      "proxy_edge": 480,
+      "scene_threshold": 0.3,
+      "max_interval_seconds": 300,
+      "time_budget_seconds": 120,
+      "motion_windows": 0,
+      "audio_mode": "off",
+      "semantic_executor": "none",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "local_model": "",
+      "semantic_max_tokens": 2048
+    },
+    "interval": [
+      0,
+      1.75
+    ],
+    "frames": [
+      {
+        "id": "frame-000",
+        "file": "frame-000.png",
+        "requested_seconds": 0,
+        "pts_seconds": 0,
+        "source_pts_seconds": 0,
+        "sha256": "b15d501caa5b4fc3f8de3cbbdea6b6a6e144c4eada2e0fb3fedcc16281e5f55c",
+        "width": 480,
+        "height": 320,
+        "url": "/api/story/references/analyses/69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2/frames/frame-000"
+      },
+      {
+        "id": "frame-001",
+        "file": "frame-001.png",
+        "requested_seconds": 0.25,
+        "pts_seconds": 0.25,
+        "source_pts_seconds": 0.25,
+        "sha256": "b15d501caa5b4fc3f8de3cbbdea6b6a6e144c4eada2e0fb3fedcc16281e5f55c",
+        "width": 480,
+        "height": 320,
+        "url": "/api/story/references/analyses/69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2/frames/frame-001"
+      },
+      {
+        "id": "frame-002",
+        "file": "frame-002.png",
+        "requested_seconds": 1.5,
+        "pts_seconds": 1.5,
+        "source_pts_seconds": 1.5,
+        "sha256": "6f4462dad234efefd889ddc336bcd3e18714d361c68f7f1a12f97f829787258e",
+        "width": 480,
+        "height": 320,
+        "url": "/api/story/references/analyses/69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2/frames/frame-002"
+      },
+      {
+        "id": "frame-003",
+        "file": "frame-003.png",
+        "requested_seconds": 1.65,
+        "pts_seconds": 1.666667,
+        "source_pts_seconds": 1.666667,
+        "sha256": "6f4462dad234efefd889ddc336bcd3e18714d361c68f7f1a12f97f829787258e",
+        "width": 480,
+        "height": 320,
+        "url": "/api/story/references/analyses/69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2/frames/frame-003"
+      }
+    ],
+    "motion_frames": [],
+    "observations": [
+      {
+        "field": "rhythm",
+        "value": "Observed 2 cut candidates in 1.750s; median shot 0.500s; 68.57 cuts/minute.",
+        "evidence_frame_ids": [
+          "frame-000",
+          "frame-001",
+          "frame-002",
+          "frame-003"
+        ],
+        "limitations": "Threshold-based cut candidates; flashes/fades may be misclassified. This guidance does not shorten narration or enforce shot count.",
+        "provenance": "measured"
+      }
+    ],
+    "unknown_fields": [],
+    "measurements": {
+      "pixels": [
+        {
+          "mean_rgb": [
+            252,
+            0,
+            0
+          ],
+          "mean_luminance": 53.575,
+          "luminance_stddev": 0,
+          "mean_saturation": 1,
+          "dark_pixel_fraction": 0,
+          "bright_pixel_fraction": 0,
+          "palette": [
+            {
+              "rgb": [
+                252,
+                0,
+                0
+              ],
+              "fraction": 1
+            }
+          ]
+        },
+        {
+          "mean_rgb": [
+            252,
+            0,
+            0
+          ],
+          "mean_luminance": 53.575,
+          "luminance_stddev": 0,
+          "mean_saturation": 1,
+          "dark_pixel_fraction": 0,
+          "bright_pixel_fraction": 0,
+          "palette": [
+            {
+              "rgb": [
+                252,
+                0,
+                0
+              ],
+              "fraction": 1
+            }
+          ]
+        },
+        {
+          "mean_rgb": [
+            0,
+            127,
+            0
+          ],
+          "mean_luminance": 90.83,
+          "luminance_stddev": 0,
+          "mean_saturation": 1,
+          "dark_pixel_fraction": 0,
+          "bright_pixel_fraction": 0,
+          "palette": [
+            {
+              "rgb": [
+                0,
+                127,
+                0
+              ],
+              "fraction": 1
+            }
+          ]
+        },
+        {
+          "mean_rgb": [
+            0,
+            127,
+            0
+          ],
+          "mean_luminance": 90.83,
+          "luminance_stddev": 0,
+          "mean_saturation": 1,
+          "dark_pixel_fraction": 0,
+          "bright_pixel_fraction": 0,
+          "palette": [
+            {
+              "rgb": [
+                0,
+                127,
+                0
+              ],
+              "fraction": 1
+            }
+          ]
+        }
+      ],
+      "cuts_seconds": [
+        0.5,
+        1.25
+      ],
+      "shot_lengths_seconds": [
+        0.5,
+        0.75,
+        0.5
+      ],
+      "motion": [],
+      "audio": {
+        "mode": "off",
+        "speech_fraction": null,
+        "transcription": null
+      }
+    },
+    "coverage": {
+      "scene_scan_complete": true,
+      "scene_scan_interval": [
+        0,
+        1.75
+      ],
+      "representative_frames": 4,
+      "motion_pair_count": 0,
+      "all_frames_semantically_reviewed": false
+    },
+    "cost": {
+      "api_usd": 0,
+      "paid_requests": 0,
+      "local_compute_seconds": 0.522
+    },
+    "limitations": [
+      "Bounded sample, not exhaustive semantic review.",
+      "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
+      "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
+    ],
+    "digest": "4fa97ec3bf6a90bc97943f664c4fe4e80e94b8298efd04b5c188a8c0d1695fa0",
+    "cache_hit": false
+  },
+  "profile": {
+    "id": "69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2",
+    "revision": 1,
+    "title": "Измеренный ритм",
+    "analysis_id": "69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2",
+    "analysis_digest": "4fa97ec3bf6a90bc97943f664c4fe4e80e94b8298efd04b5c188a8c0d1695fa0",
+    "source_sha256": "16dba6bf2ed79fd0a436b268b2cd890f6cd98348118c2dd4bd794e384ae88d2e",
+    "interval": [
+      0,
+      1.75
+    ],
+    "roles": [
+      "rhythm"
+    ],
+    "include_narrative": false,
+    "observations": [
+      {
+        "field": "rhythm",
+        "value": "Observed 2 cut candidates in 1.750s; median shot 0.500s; 68.57 cuts/minute.",
+        "evidence_frame_ids": [
+          "frame-000",
+          "frame-001",
+          "frame-002",
+          "frame-003"
+        ],
+        "limitations": "Threshold-based cut candidates; flashes/fades may be misclassified. This guidance does not shorten narration or enforce shot count.",
+        "provenance": "measured"
+      }
+    ],
+    "coverage": {
+      "scene_scan_complete": true,
+      "scene_scan_interval": [
+        0,
+        1.75
+      ],
+      "representative_frames": 4,
+      "motion_pair_count": 0,
+      "all_frames_semantically_reviewed": false
+    },
+    "limitations": [
+      "Bounded sample, not exhaustive semantic review.",
+      "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
+      "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
+    ],
+    "cost": {
+      "api_usd": 0,
+      "paid_requests": 0,
+      "local_compute_seconds": 0.522
+    },
+    "digest": "32a6a6b208a7807206f2d9cf6a65329a42dcd6a2d5a75a389045072a8140fe80"
+  },
+  "preview": {
+    "mappings": [
+      {
+        "version": "reference-rhythm-repeat-v1",
+        "analysis_digest": "4fa97ec3bf6a90bc97943f664c4fe4e80e94b8298efd04b5c188a8c0d1695fa0",
+        "profile_digest": "32a6a6b208a7807206f2d9cf6a65329a42dcd6a2d5a75a389045072a8140fe80",
+        "block_ids": [
+          "gate",
+          "harbor"
+        ],
+        "fps": 24,
+        "shot_lengths_seconds": [
+          0.5,
+          0.75,
+          0.5
+        ],
+        "mode": "repeat_within_block",
+        "transition": "crossfade",
+        "transition_frames": 1,
+        "transition_requested_seconds": 0.05,
+        "source_transition_classification": "unknown",
+        "transition_origin": "explicit_user_choice",
+        "visual_policy": "restart_existing_media_and_selected_camera_per_shot",
+        "source_media_inserted": false,
+        "voice_policy": "unchanged_complete_pcm",
+        "digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "binding_index": 0
+      }
+    ],
+    "timing": "measured_full_voice_determines_final_frames",
+    "estimated_plans": [
+      {
+        "estimated": true,
+        "timing_source": "text_length_or_requested_duration_not_measured_voice",
+        "version": "reference-rhythm-repeat-v1",
+        "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "block_id": "gate",
+        "fps": 24,
+        "total_frames": 78,
+        "duration_seconds": 3.25,
+        "transition": "crossfade",
+        "shots": [
+          {
+            "index": 0,
+            "source_length_index": 0,
+            "cycle": 0,
+            "start_frame": 0,
+            "end_frame": 12,
+            "frames": 12,
+            "measured_seconds": 0.5,
+            "actual_seconds": 0.5,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 0,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 1,
+            "source_length_index": 1,
+            "cycle": 0,
+            "start_frame": 12,
+            "end_frame": 30,
+            "frames": 18,
+            "measured_seconds": 0.75,
+            "actual_seconds": 0.75,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 2,
+            "source_length_index": 2,
+            "cycle": 0,
+            "start_frame": 30,
+            "end_frame": 42,
+            "frames": 12,
+            "measured_seconds": 0.5,
+            "actual_seconds": 0.5,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 3,
+            "source_length_index": 0,
+            "cycle": 1,
+            "start_frame": 42,
+            "end_frame": 54,
+            "frames": 12,
+            "measured_seconds": 0.5,
+            "actual_seconds": 0.5,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 4,
+            "source_length_index": 1,
+            "cycle": 1,
+            "start_frame": 54,
+            "end_frame": 72,
+            "frames": 18,
+            "measured_seconds": 0.75,
+            "actual_seconds": 0.75,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 5,
+            "source_length_index": 2,
+            "cycle": 1,
+            "start_frame": 72,
+            "end_frame": 78,
+            "frames": 6,
+            "measured_seconds": 0.5,
+            "actual_seconds": 0.25,
+            "quantization_seconds": 0,
+            "last_shortened": true,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 0
+          }
+        ],
+        "diff": {
+          "original_blocks": 1,
+          "result_blocks": 1,
+          "visual_shots": 6,
+          "additional_cycle_shots": 3,
+          "completed_cycles": 2,
+          "last_shortened": true,
+          "quantization_seconds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "speech_changes": [],
+          "block_timing_changes": [],
+          "visual_handle_frames": 5
+        },
+        "digest": "9f16c85bd3c57b3b9d1899863f61e6199e82b18377435a78a37948dea1f11036"
+      },
+      {
+        "estimated": true,
+        "timing_source": "text_length_or_requested_duration_not_measured_voice",
+        "version": "reference-rhythm-repeat-v1",
+        "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "block_id": "harbor",
+        "fps": 24,
+        "total_frames": 63,
+        "duration_seconds": 2.625,
+        "transition": "crossfade",
+        "shots": [
+          {
+            "index": 0,
+            "source_length_index": 0,
+            "cycle": 0,
+            "start_frame": 0,
+            "end_frame": 12,
+            "frames": 12,
+            "measured_seconds": 0.5,
+            "actual_seconds": 0.5,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 0,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 1,
+            "source_length_index": 1,
+            "cycle": 0,
+            "start_frame": 12,
+            "end_frame": 30,
+            "frames": 18,
+            "measured_seconds": 0.75,
+            "actual_seconds": 0.75,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 2,
+            "source_length_index": 2,
+            "cycle": 0,
+            "start_frame": 30,
+            "end_frame": 42,
+            "frames": 12,
+            "measured_seconds": 0.5,
+            "actual_seconds": 0.5,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 3,
+            "source_length_index": 0,
+            "cycle": 1,
+            "start_frame": 42,
+            "end_frame": 54,
+            "frames": 12,
+            "measured_seconds": 0.5,
+            "actual_seconds": 0.5,
+            "quantization_seconds": 0,
+            "last_shortened": false,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 1
+          },
+          {
+            "index": 4,
+            "source_length_index": 1,
+            "cycle": 1,
+            "start_frame": 54,
+            "end_frame": 63,
+            "frames": 9,
+            "measured_seconds": 0.75,
+            "actual_seconds": 0.375,
+            "quantization_seconds": 0,
+            "last_shortened": true,
+            "transition_in_frames": 1,
+            "outgoing_handle_frames": 0
+          }
+        ],
+        "diff": {
+          "original_blocks": 1,
+          "result_blocks": 1,
+          "visual_shots": 5,
+          "additional_cycle_shots": 2,
+          "completed_cycles": 1,
+          "last_shortened": true,
+          "quantization_seconds": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "speech_changes": [],
+          "block_timing_changes": [],
+          "visual_handle_frames": 4
+        },
+        "digest": "75f02b7084d320d7f0cf4a46bc8cc06bb918ed8e091492085089e1b9d44dc0e9"
+      }
+    ],
+    "preserved": [
+      "authored_blocks",
+      "full_narration",
+      "block_duration",
+      "voice_cache",
+      "image_cache",
+      "motion_cache"
+    ],
+    "changes": [
+      "Повтор ритма внутри блока",
+      "Перезапуск выбранной камеры/готового клипа в каждом плане",
+      "Квантование границ по FPS; последний план может стать короче",
+      "Crossfade использует дополнительные visual handles без сокращения звуковой дорожки"
+    ],
+    "unsupported": [
+      "Автоматическое распознавание переходов",
+      "Восстановление EDL",
+      "Копирование художественной композиции"
+    ],
+    "conflicts": []
+  },
+  "config": {
+    "mode": "story",
+    "title": "Повтор измеренного ритма",
+    "input_mode": "script",
+    "script_source": "user",
+    "generation_policy": "allow",
+    "pipeline": {
+      "profile_id": "P6",
+      "mode": "manual",
+      "allowed_profiles": [
+        "P6"
+      ],
+      "constraints": {
+        "allowed_motion": [],
+        "locked_stages": [
+          "text",
+          "image",
+          "animation",
+          "tts"
+        ],
+        "min_image_pixels": null,
+        "min_animation_pixels": null,
+        "min_export_pixels": null,
+        "preserve_i2v_count": true,
+        "require_live_access_evidence": false
+      },
+      "template_id": null,
+      "template_version": null,
+      "snapshot": null
+    },
+    "creative_selection": {
+      "version": 1,
+      "policies": {},
+      "snapshot": null
+    },
+    "script_text": "Мара зажгла фонарь у тихой гавани.\n\nВорота открылись, и путник вернулся домой.",
+    "idea": "",
+    "adapt_script": false,
+    "target_duration_seconds": 12,
+    "duration_mode": "natural",
+    "duration_min_seconds": 1,
+    "duration_max_seconds": 7200,
+    "duration_tolerance_seconds": 0,
+    "min_speech_tempo": 0.8,
+    "max_speech_tempo": 1.2,
+    "story_blocks": [
+      {
+        "block_id": "harbor",
+        "text": "Мара зажгла фонарь у тихой гавани."
+      },
+      {
+        "block_id": "gate",
+        "text": "Ворота открылись, и путник вернулся домой."
+      }
+    ],
+    "generation_count": 2,
+    "animation_mode": "loop",
+    "animation_provider": "camera",
+    "camera": {
+      "enabled": false,
+      "apply_to_animation": false,
+      "preset": "auto",
+      "zoom_start": 1,
+      "zoom_end": 1.12,
+      "center_start": [
+        0.5,
+        0.5
+      ],
+      "center_end": [
+        0.5,
+        0.5
+      ],
+      "easing": "smooth",
+      "hold_start": 0,
+      "hold_end": 0,
+      "intensity": 1,
+      "protected_regions": []
+    },
+    "scene_camera": {},
+    "animated_scene_count": 0,
+    "animation_block_ids": null,
+    "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+    "animation_resolution": "480p",
+    "clip_seconds": 3,
+    "image_provider": "demo",
+    "local_image": {
+      "python": "",
+      "model_dir": "",
+      "model_fingerprint": "",
+      "runtime_fingerprint": "",
+      "device": "cpu",
+      "steps": 20,
+      "guidance_scale": 7.5,
+      "negative_prompt": "",
+      "cpu_threads": 4,
+      "timeout_seconds": 3600
+    },
+    "openai_image": {
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "quality": "high",
+      "background": "opaque",
+      "output_format": "png",
+      "key_env": "OPENAI_API_KEY",
+      "timeout_seconds": 300,
+      "request_cost_usd": null,
+      "full_cost_allowance_confirmed": false,
+      "allowance_scope": null,
+      "price_verified_at": "",
+      "price_source": "https://developers.openai.com/api/docs/pricing"
+    },
+    "image_model": "fal-ai/flux/schnell",
+    "image_size_mode": "custom",
+    "image_width": 320,
+    "image_height": 320,
+    "image_asset_ids": [],
+    "output_resolution": "480p",
+    "orientation": "square",
+    "fps": 24,
+    "fit": "pad",
+    "language": "ru",
+    "language_profile": {
+      "script_language": null,
+      "voice_locale": null,
+      "subtitle_language": null,
+      "packaging_language": null
+    },
+    "translations": {
+      "narration": {
+        "mode": "provided",
+        "segments": []
+      },
+      "subtitles": {
+        "mode": "provided",
+        "segments": []
+      },
+      "packaging": {
+        "mode": "provided",
+        "segments": []
+      },
+      "glossary": []
+    },
+    "voice": "ru",
+    "pronunciation": null,
+    "speech_speed": 160,
+    "speech_chars_per_second": 13,
+    "tts_provider": "local",
+    "tts_model": "fal-ai/inworld-tts",
+    "text_provider": "auto",
+    "gemini": {
+      "profile_id": "default",
+      "key_env": "GEMINI_API_KEY",
+      "project_id": "",
+      "model": "",
+      "spend_policy": "free_only",
+      "billing_tier": "unknown",
+      "tier_confirmed_at": "",
+      "tier_source": "https://aistudio.google.com/",
+      "model_free_tier_confirmed": false,
+      "price_confirmed_at": "",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null,
+      "paid_fallback_approved": false,
+      "data_use_accepted": false,
+      "max_output_tokens": 8192,
+      "requests_per_minute": 5,
+      "max_parallel": 1,
+      "timeout_seconds": 120
+    },
+    "openai_text": {
+      "model": "",
+      "key_env": "OPENAI_API_KEY",
+      "reservation_usd_per_call": 0.2,
+      "max_output_tokens": 8192
+    },
+    "local_text_endpoint": "http://127.0.0.1:11434/v1",
+    "local_text_model": "",
+    "text_model": "openai/gpt-4.1-mini",
+    "visual_style": "cozy cinematic illustration",
+    "characters": "Рыжий кот Феликс",
+    "character_mode": "auto",
+    "recurring_characters": [],
+    "style_profile": {},
+    "world_state": {
+      "schema_version": 1,
+      "id": "story-world",
+      "version": 1,
+      "entities": [],
+      "scenes": []
+    },
+    "reference_profiles": [
+      {
+        "profile_id": "69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2",
+        "revision": 1,
+        "digest": "32a6a6b208a7807206f2d9cf6a65329a42dcd6a2d5a75a389045072a8140fe80",
+        "fields": [
+          "rhythm"
+        ],
+        "block_ids": [],
+        "execution": {
+          "mode": "repeat_within_block",
+          "transition": "crossfade",
+          "transition_seconds": 0.05,
+          "accepted_mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07"
+        }
+      }
+    ],
+    "visual_references": [],
+    "character_lock": false,
+    "channel_id": "",
+    "episode_id": "",
+    "subtitle_style": null,
+    "hook": {
+      "mode": "off",
+      "type": "quote",
+      "duration": 3,
+      "variants": 3,
+      "executor": "rules",
+      "format": "text_overlay",
+      "duration_mode": "within",
+      "text": "",
+      "selected_id": null,
+      "candidates": [],
+      "allow_spoilers": false,
+      "intensity": 1,
+      "voice_provider": "none",
+      "voice_model": "fal-ai/inworld-tts",
+      "voice_id": "",
+      "source_volume": 1,
+      "music_volume": 0.18,
+      "provider": "openai",
+      "model": "",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "approved": false,
+      "budget_usd": 2,
+      "request_estimate": 0,
+      "generation": 0
+    },
+    "audio": {
+      "music_asset_id": null,
+      "music_volume": 0.18,
+      "ducking": true,
+      "commentary": []
+    },
+    "branding": {
+      "enabled": false,
+      "channel_name": "",
+      "template": "watermark",
+      "background_color": "#14241F",
+      "accent_color": "#E9AE94",
+      "text_color": "#F2F4EE",
+      "font": "DejaVu Sans",
+      "opacity": 0.7,
+      "position": "top_right",
+      "scale": 0.23,
+      "margin": 0.045,
+      "frame_width": 4,
+      "start": 0,
+      "end": null,
+      "show_play_symbol": false,
+      "tagline": ""
+    },
+    "thumbnail_style": {
+      "template_id": "cinematic",
+      "template_version": 1,
+      "title": "",
+      "subtitle": "",
+      "channel_name": "",
+      "font": "DejaVu Sans",
+      "title_size": 72,
+      "text_color": "#FFFFFF",
+      "accent_color": "#EAB092",
+      "background_color": "#14241F",
+      "text_position": "auto",
+      "image_focus": 0.5,
+      "source": "scene",
+      "source_asset_id": null,
+      "generation_prompt": "",
+      "opacity": 0.85
+    },
+    "seed": 42,
+    "max_video_budget_usd": 0,
+    "budget_override_approved": false,
+    "llm_reserve_usd": 0.2,
+    "safety_margin": 0.15,
+    "paid_generation_approved": false,
+    "subtitles": true,
+    "subtitle_font_size": 48,
+    "subtitle_color": "#FFFFFF",
+    "subtitle_position": "bottom",
+    "subtitle_cues": null,
+    "thumbnail": false,
+    "local_python": "",
+    "local_model_dir": "",
+    "local_device": "auto"
+  },
+  "job_id": "4a3c88cfae1c4330972fde905e73cca5",
+  "replay_id": "607dd0c7b4044ca99b629e8d423577a2",
+  "scenes": [
+    {
+      "block_id": "harbor",
+      "camera": {
+        "api_cost_usd": 0,
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "easing": "smooth",
+        "hold_end": 0,
+        "hold_start": 0,
+        "object_animation": false,
+        "preset": "zoom_in",
+        "reason": "explicit camera path",
+        "timeline": "whole_output_scene",
+        "zoom_end": 1.12,
+        "zoom_start": 1
+      },
+      "clip_asset_id": null,
+      "clips": [],
+      "duration": 2.0068125,
+      "end": 2.0068125,
+      "heading": "Сцена 1",
+      "id": "scene-001",
+      "image": {
+        "actual_provider": null,
+        "cache_key": "397e64ecc3617921490714de1f11abaa14b7c7f95e83fd55141a0c48923d5f5a",
+        "duration": 0,
+        "format": "PNG",
+        "has_audio": false,
+        "height": 320,
+        "path": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/image/397e64ecc3617921490714de1f11abaa14b7c7f95e83fd55141a0c48923d5f5a/image.png",
+        "reference_conditioning_applied": false,
+        "sha256": "09d085a7d669054667aef01782ae5f4bdd1c3dae969a55a084cc8cd0d01465e2",
+        "source_provider": "demo",
+        "source_quality": "original_cached_image",
+        "type": "image",
+        "width": 320
+      },
+      "image_asset_id": null,
+      "image_cache_key": "397e64ecc3617921490714de1f11abaa14b7c7f95e83fd55141a0c48923d5f5a",
+      "image_generation_seed": 42,
+      "image_revision": 0,
+      "image_seed": 42,
+      "motion_generation_seed": 42,
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "motion_revision": 0,
+      "motion_seed": 42,
+      "motion_validation_status": "explicit_camera",
+      "narration": "Мара зажгла фонарь у тихой гавани.",
+      "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Мара зажгла фонарь у тихой гавани.",
+      "reference_execution": {
+        "cache_key": "94839621440bfe137aeecf468bd6346e9fd3b50235a6355bd8842e01b203c464",
+        "cached": true,
+        "metadata": {
+          "audio_codec": null,
+          "audio_duration": null,
+          "audio_start_time": null,
+          "bytes": 1860298,
+          "color_primaries": null,
+          "color_space": null,
+          "color_transfer": null,
+          "decoded": true,
+          "duration": 2.041667,
+          "fps": "24/1",
+          "has_audio": false,
+          "height": 480,
+          "sample_rate": 0,
+          "signal_checks": {
+            "audio_rms_db": null,
+            "audio_silent": false,
+            "av_end_delta_seconds": null,
+            "av_start_delta_seconds": null,
+            "black_intervals": [],
+            "semantic_lip_sync_verified": false,
+            "warnings": []
+          },
+          "type": "video",
+          "verified": true,
+          "video_codec": "h264",
+          "video_duration": 2.041667,
+          "video_start_time": 0,
+          "width": 480
+        },
+        "new_generation_calls": 0,
+        "plan": {
+          "block_id": "harbor",
+          "diff": {
+            "additional_cycle_shots": 1,
+            "block_timing_changes": [],
+            "completed_cycles": 1,
+            "last_shortened": true,
+            "original_blocks": 1,
+            "quantization_seconds": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "result_blocks": 1,
+            "speech_changes": [],
+            "visual_handle_frames": 3,
+            "visual_shots": 4
+          },
+          "digest": "0bab016dccb67e43c8c7ac124476a34ac3b7b0e61d10a3176996c4ec16cdd1d7",
+          "duration_seconds": 2.0416666666666665,
+          "fps": 24,
+          "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+          "shots": [
+            {
+              "actual_seconds": 0.5,
+              "cycle": 0,
+              "end_frame": 12,
+              "frames": 12,
+              "index": 0,
+              "last_shortened": false,
+              "measured_seconds": 0.5,
+              "outgoing_handle_frames": 1,
+              "quantization_seconds": 0,
+              "source_length_index": 0,
+              "start_frame": 0,
+              "transition_in_frames": 0
+            },
+            {
+              "actual_seconds": 0.75,
+              "cycle": 0,
+              "end_frame": 30,
+              "frames": 18,
+              "index": 1,
+              "last_shortened": false,
+              "measured_seconds": 0.75,
+              "outgoing_handle_frames": 1,
+              "quantization_seconds": 0,
+              "source_length_index": 1,
+              "start_frame": 12,
+              "transition_in_frames": 1
+            },
+            {
+              "actual_seconds": 0.5,
+              "cycle": 0,
+              "end_frame": 42,
+              "frames": 12,
+              "index": 2,
+              "last_shortened": false,
+              "measured_seconds": 0.5,
+              "outgoing_handle_frames": 1,
+              "quantization_seconds": 0,
+              "source_length_index": 2,
+              "start_frame": 30,
+              "transition_in_frames": 1
+            },
+            {
+              "actual_seconds": 0.2916666666666667,
+              "cycle": 1,
+              "end_frame": 49,
+              "frames": 7,
+              "index": 3,
+              "last_shortened": true,
+              "measured_seconds": 0.5,
+              "outgoing_handle_frames": 0,
+              "quantization_seconds": 0,
+              "source_length_index": 0,
+              "start_frame": 42,
+              "transition_in_frames": 1
+            }
+          ],
+          "total_frames": 49,
+          "transition": "crossfade",
+          "version": "reference-rhythm-repeat-v1"
+        },
+        "sha256": "d47a220ae70f397de174293c5150c6a2be683b7b058c5ac54cd0a2917b22145d",
+        "source_audio_used": false,
+        "source_media_inserted": false
+      },
+      "reference_palette": [],
+      "reference_profile_application": {
+        "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "motion_fields": [],
+        "rhythm_execution": "repeat_within_block",
+        "source_media_inserted": false,
+        "visual_fields": []
+      },
+      "render_end": 2.0416666666666665,
+      "render_start": 0,
+      "rendered_segment": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/jobs/607dd0c7b4044ca99b629e8d423577a2/scene-001.mp4",
+      "requested_motion_mode": "camera",
+      "source_end": null,
+      "source_narration": "Мара зажгла фонарь у тихой гавани.",
+      "source_start": null,
+      "speech_segments": [
+        {
+          "block_id": "harbor",
+          "end": 2.0068125,
+          "id": "harbor",
+          "kind": "narration",
+          "source_sha256": "5354ef449cb10640640c6c0f112aa486cced3d73c2d1404cdcdefe7d6eac7706",
+          "source_text": "Мара зажгла фонарь у тихой гавани.",
+          "start": 0,
+          "text": "Мара зажгла фонарь у тихой гавани.",
+          "voice": {
+            "cache_key": "d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b",
+            "measured_seconds": 2.0068125,
+            "pronunciation": {
+              "capabilities": {
+                "method": "application_plain_text_alias",
+                "model": "fal-ai/inworld-tts",
+                "native_dictionary": false,
+                "native_ipa": false,
+                "native_ssml": false,
+                "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания.",
+                "plain_text_alias": true,
+                "provider": "local",
+                "quality_verified": false
+              },
+              "dictionary": null,
+              "effective_identity": null,
+              "locale": "ru",
+              "matches": [],
+              "source_text": "Мара зажгла фонарь у тихой гавани.",
+              "synthesis_text": "Мара зажгла фонарь у тихой гавани.",
+              "warnings": []
+            },
+            "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
+            "source": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav"
+          }
+        }
+      ],
+      "start": 0,
+      "status": "rendered",
+      "subtitle_file": "scene-001.ass",
+      "target_duration_seconds": null,
+      "text_version": "6b7aa4c90b4c082809d7e15b99c21246ba3fab83ea7714231a47aa39c7ea7f8c",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Мара зажгла фонарь у тихой гавани.",
+      "visual_references": [],
+      "voice": {
+        "cache_key": "d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b",
+        "measured_seconds": 2.0068125,
+        "padding_seconds": 0,
+        "render_seconds": 2.0068125,
+        "request_revision": null,
+        "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
+        "source": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav",
+        "tempo_ratio": 1
+      },
+      "voice_revision": 0,
+      "voice_revision_scope": null,
+      "world_state": {
+        "entry": {},
+        "events": [],
+        "exit": {},
+        "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "rendered": {},
+        "visual_identity_verified": false
+      }
+    },
+    {
+      "block_id": "gate",
+      "camera": {
+        "api_cost_usd": 0,
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "easing": "smooth",
+        "hold_end": 0,
+        "hold_start": 0,
+        "object_animation": false,
+        "preset": "zoom_in",
+        "reason": "explicit camera path",
+        "timeline": "whole_output_scene",
+        "zoom_end": 1.12,
+        "zoom_start": 1
+      },
+      "clip_asset_id": null,
+      "clips": [],
+      "duration": 2.708125,
+      "end": 4.7149375,
+      "heading": "Сцена 2",
+      "id": "scene-002",
+      "image": {
+        "actual_provider": null,
+        "cache_key": "43fe057bcf1075da93efa0e1c94bd500b60f5279d90b52c50181129005f9633e",
+        "duration": 0,
+        "format": "PNG",
+        "has_audio": false,
+        "height": 320,
+        "path": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/image/43fe057bcf1075da93efa0e1c94bd500b60f5279d90b52c50181129005f9633e/image.png",
+        "reference_conditioning_applied": false,
+        "sha256": "6707e17ee4f675b678753da09f14b38cc4d0b96a3f3e26a794a803b7b71f5c9a",
+        "source_provider": "demo",
+        "source_quality": "original_cached_image",
+        "type": "image",
+        "width": 320
+      },
+      "image_asset_id": null,
+      "image_cache_key": "43fe057bcf1075da93efa0e1c94bd500b60f5279d90b52c50181129005f9633e",
+      "image_generation_seed": 43,
+      "image_revision": 0,
+      "image_seed": 43,
+      "motion_generation_seed": 1042,
+      "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "motion_revision": 0,
+      "motion_seed": 1042,
+      "motion_validation_status": "explicit_camera",
+      "narration": "Ворота открылись, и путник вернулся домой.",
+      "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+      "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Ворота открылись, и путник вернулся домой.",
+      "reference_execution": {
+        "cache_key": "3d7c62bae92f0c1fbb08ef81b29b46b6cdeae3d720f6505a47ba72ac98ca650a",
+        "cached": true,
+        "metadata": {
+          "audio_codec": null,
+          "audio_duration": null,
+          "audio_start_time": null,
+          "bytes": 2428932,
+          "color_primaries": null,
+          "color_space": null,
+          "color_transfer": null,
+          "decoded": true,
+          "duration": 2.708333,
+          "fps": "24/1",
+          "has_audio": false,
+          "height": 480,
+          "sample_rate": 0,
+          "signal_checks": {
+            "audio_rms_db": null,
+            "audio_silent": false,
+            "av_end_delta_seconds": null,
+            "av_start_delta_seconds": null,
+            "black_intervals": [],
+            "semantic_lip_sync_verified": false,
+            "warnings": []
+          },
+          "type": "video",
+          "verified": true,
+          "video_codec": "h264",
+          "video_duration": 2.708333,
+          "video_start_time": 0,
+          "width": 480
+        },
+        "new_generation_calls": 0,
+        "plan": {
+          "block_id": "gate",
+          "diff": {
+            "additional_cycle_shots": 2,
+            "block_timing_changes": [],
+            "completed_cycles": 1,
+            "last_shortened": true,
+            "original_blocks": 1,
+            "quantization_seconds": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "result_blocks": 1,
+            "speech_changes": [],
+            "visual_handle_frames": 4,
+            "visual_shots": 5
+          },
+          "digest": "6a3d0ee21b857cab3ea564b0c40d6921c23e151992127155d532780e517958bc",
+          "duration_seconds": 2.7083333333333335,
+          "fps": 24,
+          "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+          "shots": [
+            {
+              "actual_seconds": 0.5,
+              "cycle": 0,
+              "end_frame": 12,
+              "frames": 12,
+              "index": 0,
+              "last_shortened": false,
+              "measured_seconds": 0.5,
+              "outgoing_handle_frames": 1,
+              "quantization_seconds": 0,
+              "source_length_index": 0,
+              "start_frame": 0,
+              "transition_in_frames": 0
+            },
+            {
+              "actual_seconds": 0.75,
+              "cycle": 0,
+              "end_frame": 30,
+              "frames": 18,
+              "index": 1,
+              "last_shortened": false,
+              "measured_seconds": 0.75,
+              "outgoing_handle_frames": 1,
+              "quantization_seconds": 0,
+              "source_length_index": 1,
+              "start_frame": 12,
+              "transition_in_frames": 1
+            },
+            {
+              "actual_seconds": 0.5,
+              "cycle": 0,
+              "end_frame": 42,
+              "frames": 12,
+              "index": 2,
+              "last_shortened": false,
+              "measured_seconds": 0.5,
+              "outgoing_handle_frames": 1,
+              "quantization_seconds": 0,
+              "source_length_index": 2,
+              "start_frame": 30,
+              "transition_in_frames": 1
+            },
+            {
+              "actual_seconds": 0.5,
+              "cycle": 1,
+              "end_frame": 54,
+              "frames": 12,
+              "index": 3,
+              "last_shortened": false,
+              "measured_seconds": 0.5,
+              "outgoing_handle_frames": 1,
+              "quantization_seconds": 0,
+              "source_length_index": 0,
+              "start_frame": 42,
+              "transition_in_frames": 1
+            },
+            {
+              "actual_seconds": 0.4583333333333333,
+              "cycle": 1,
+              "end_frame": 65,
+              "frames": 11,
+              "index": 4,
+              "last_shortened": true,
+              "measured_seconds": 0.75,
+              "outgoing_handle_frames": 0,
+              "quantization_seconds": 0,
+              "source_length_index": 1,
+              "start_frame": 54,
+              "transition_in_frames": 1
+            }
+          ],
+          "total_frames": 65,
+          "transition": "crossfade",
+          "version": "reference-rhythm-repeat-v1"
+        },
+        "sha256": "4c17efac28a23e62b01e3b432c375d8291ac0351a7b116a2615d7abdfa6bce88",
+        "source_audio_used": false,
+        "source_media_inserted": false
+      },
+      "reference_palette": [],
+      "reference_profile_application": {
+        "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "motion_fields": [],
+        "rhythm_execution": "repeat_within_block",
+        "source_media_inserted": false,
+        "visual_fields": []
+      },
+      "render_end": 4.75,
+      "render_start": 2.0416666666666665,
+      "rendered_segment": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/jobs/607dd0c7b4044ca99b629e8d423577a2/scene-002.mp4",
+      "requested_motion_mode": "camera",
+      "source_end": null,
+      "source_narration": "Ворота открылись, и путник вернулся домой.",
+      "source_start": null,
+      "speech_segments": [
+        {
+          "block_id": "gate",
+          "end": 4.7149375,
+          "id": "gate",
+          "kind": "narration",
+          "source_sha256": "c5bee2eca35bcffce88dd0ab029f23f07a1b65820a69f8def7104f928c7a78d6",
+          "source_text": "Ворота открылись, и путник вернулся домой.",
+          "start": 2.0068125,
+          "text": "Ворота открылись, и путник вернулся домой.",
+          "voice": {
+            "cache_key": "e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6",
+            "measured_seconds": 2.708125,
+            "pronunciation": {
+              "capabilities": {
+                "method": "application_plain_text_alias",
+                "model": "fal-ai/inworld-tts",
+                "native_dictionary": false,
+                "native_ipa": false,
+                "native_ssml": false,
+                "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания.",
+                "plain_text_alias": true,
+                "provider": "local",
+                "quality_verified": false
+              },
+              "dictionary": null,
+              "effective_identity": null,
+              "locale": "ru",
+              "matches": [],
+              "source_text": "Ворота открылись, и путник вернулся домой.",
+              "synthesis_text": "Ворота открылись, и путник вернулся домой.",
+              "warnings": []
+            },
+            "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
+            "source": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav"
+          }
+        }
+      ],
+      "start": 2.0068125,
+      "status": "rendered",
+      "subtitle_file": "scene-002.ass",
+      "target_duration_seconds": null,
+      "text_version": "ba21536c4f9db44f53db174d1aa5ae3f45ca9830220f51375c56a15a0a3bd9cf",
+      "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Ворота открылись, и путник вернулся домой.",
+      "visual_references": [],
+      "voice": {
+        "cache_key": "e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6",
+        "measured_seconds": 2.708125,
+        "padding_seconds": 0,
+        "render_seconds": 2.708125,
+        "request_revision": null,
+        "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
+        "source": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav",
+        "tempo_ratio": 1
+      },
+      "voice_revision": 0,
+      "voice_revision_scope": null,
+      "world_state": {
+        "entry": {},
+        "events": [],
+        "exit": {},
+        "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "rendered": {},
+        "visual_identity_verified": false
+      }
+    }
+  ],
+  "narration_sha256": "dba2c6585042f46dc00791bb18d3d86c979d9d2b56c1cf45ced2bd66ebd3fe0f",
+  "output_sha256": "7be91fbed6806803b1eb624adbef7cad344120f97948661c2289242c3adc5081"
+}

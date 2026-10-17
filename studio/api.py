@@ -464,6 +464,8 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     register_camera_api(app, directory, store)
     from .story_reference_api import register_story_reference_api
     register_story_reference_api(app, directory, store)
+    from .story_reference_execution import register_reference_execution_api
+    register_reference_execution_api(app, directory)
 
     @app.get("/api/connections")
     def connections():

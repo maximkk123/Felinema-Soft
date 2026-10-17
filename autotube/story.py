@@ -1418,6 +1418,19 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         render_brand_overlay((width,height),config.branding,brand_path)
     native_width, native_height = config.native_size()
     target_frames = math.ceil(total_duration * config.fps-1e-9)
+    # Resolve all measured edit boundaries before images/I2V are requested.
+    # Speech has already been measured in full; this stage never edits its PCM.
+    from studio.story_reference_execution import scene_mapping, block_shot_plan, render_shot_plan
+    reference_plans = {}
+    previous_reference_frame = 0
+    for index, timed in enumerate(plan_scenes):
+        end = target_frames if index == len(plan_scenes)-1 else round(timed["end"] / total_duration * target_frames)
+        if mapping:=scene_mapping(resolved_profiles,timed["block_id"]):
+            reference_plans[timed["block_id"]] = block_shot_plan(mapping,timed["block_id"],max(1,end-previous_reference_frame))
+        previous_reference_frame = end
+    if reference_plans:
+        atomic_json(output_dir/"reference-shot-plans.json", {"plans":reference_plans,"narration_sha256":_file_hash(output_dir/"narration.wav"),
+                    "voice_changed":False,"authored_blocks_changed":False,"source_media_inserted":False})
     rendered, image_paths, provenance = [], [], []
     local_identity=None
     if config.animation_provider=="local" and any(index in config.animation_indices() and not resolved_block_media.get(scene["block_id"],{}).get("clip") for index,scene in enumerate(scenes)):
@@ -1636,6 +1649,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         filters = _fit_filter(width, height, config.fit) + f",fps={config.fps}"
         from studio.camera import CameraTransform, effective_camera, camera_filter, camera_path
         selected_camera = effective_camera(config, scene["block_id"], index)
+        reference_plan = reference_plans.get(scene["block_id"])
         if scene_provider == "camera" and not selected_camera.enabled:
             # Preserve the existing explicit zoom mode for legacy projects.
             selected_camera = CameraTransform(enabled=True, preset="zoom_in")
@@ -1643,13 +1657,29 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             if selected_camera.preset == "auto":
                 from studio.camera import resolve_auto_camera
                 selected_camera,analysis=resolve_auto_camera(selected_camera,source=image_path,data_dir=Path(ctx.data_dir),
-                    width=width,height=height,fit=config.fit,duration=segment_end-segment_start,scene_index=index,
+                    width=width,height=height,fit=config.fit,duration=(min(s["frames"] for s in reference_plan["shots"])/config.fps if reference_plan else segment_end-segment_start),scene_index=index,
                     previous_path=plan_scenes[index-1].get("camera") if index else None,is_video=scene_provider!="camera",ctx=ctx)
                 timed["camera_analysis"]=analysis
                 if analysis.get("fit_blocked"):
                     raise ValueError(analysis["reason"])
             filters += "," + camera_filter(selected_camera, width, height, config.fps, frames, index)
             timed["camera"] = timed.get("camera_analysis",{}).get("path",camera_path(selected_camera, index))
+        if reference_plan:
+            path = camera_path(selected_camera,index)
+            if scene_provider=="camera" and len(reference_plan["shots"])>1 and path["zoom_start"]==path["zoom_end"] and path["center_start"]==path["center_end"]:
+                raise ValueError(f"{scene['block_id']}: защита композиции сохранила статичный кадр; исполняемый ритм требует видимой смены. Выберите другой материал или безопасное движение явно.")
+            def reference_filters(shot_frames):
+                value = _fit_filter(width,height,config.fit)+f",fps={config.fps}"
+                if selected_camera.enabled and (scene_provider=="camera" or selected_camera.apply_to_animation):
+                    value += ","+camera_filter(selected_camera,width,height,config.fps,shot_frames,index)
+                return value
+            source_identity = {"image_sha256":_file_hash(image_path),"clip_sha256":[_file_hash(path) for path in clips],
+                               "provider":scene_provider,"animation_mode":config.animation_mode}
+            montage, report = render_shot_plan(reference_plan,source_args=source_args,source_identity=source_identity,
+                                               filter_for_frames=reference_filters,cache=cache,ctx=ctx)
+            timed["reference_execution"] = report
+            source_args = ["-i",str(montage)]
+            filters = "null"
         if config.subtitles:
             # cwd keeps paths fixed ASCII; user text is only ever in a data file.
             filters += f",ass={scene_id}.ass:fontsdir='{fonts_dir}'"
