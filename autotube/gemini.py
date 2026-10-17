@@ -357,7 +357,7 @@ class GeminiTextClient:
             count_digest = hashlib.sha256(json.dumps({'project':self.config.project_id,'full_request':full,'method':'countTokens'},sort_keys=True).encode()).hexdigest()
             from studio.account_admission import explicit_reservation_basis
             count_model = self.config.model+':countTokens'
-            receipt = json.loads(self._execute_request(count_payload,count_digest,'gemini_count_tokens',scene_id,
+            receipt = json.loads(self._execute_request(count_payload,count_digest,stage+':count_tokens',scene_id,
                 self.config.count_tokens_reservation_usd,
                 explicit_reservation_basis(count_model,self.config.count_tokens_reservation_usd,'User-reviewed CountTokens allowance; not proof of free tokenization'),
                 method='countTokens', operation_model=count_model, json_mode=True))

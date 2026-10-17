@@ -1752,3 +1752,9 @@ author_cutout требует actual PNG alpha. Дизайн `docs/NATIVE_CUTOUT_
 font/subtitle paths. Следующий шаг: исполнение FFmpeg, UI, настоящие A/B MP4,
 worker/browser, audit partial. AI/video/object tracking остаётся неподдержанным.
 
+
+## CountTokens в расходах вызывающего этапа — 17 октября 2026
+
+Новые count-операции используют `<caller stage>:count_tokens`; неизменны hash полного запроса, общий project cache и identity. Старые generic rows остаются byte-equivalent, frozen basis генерации ссылается на исходный count_operation. Повтор между job не дублирует исходный расход. Оплаченный count без успешного резерва генерации виден в scope вызывающего этапа. Unknown старого точного запроса не обходит защиту через новое имя stage.
+
+Проверено60Python /20.88с, включая4новые регрессии с настоящим SQLite и синтетическим HTTP transport; внешних запросов нет. Evidence docs/demo/v7/gemini-count-scope-final.xml. Consumer старых generic count, cumulative world cap и guard смены thinking/profile при unknown выполняет audit_b2 отдельным checkpoint, не объявлены покрытыми одним stage fix. Следующий шаг — объединить producer/consumer и проверить реальный многоэтапный world расчёт. Все исходные финансовые строки и незавершённые изменения сохранены.
