@@ -1709,3 +1709,12 @@ found an ID replacement race after edit; fixed and regression-tested.59 release
 checks passed /1.07s, independent43 /0.84s; reports in release-recovery/.
 Actual old failure is still unknown; root owns diagnostic branch activation and
 retry authorization after concrete artifact receipt. No publication was run here.
+
+Actual diagnostic39078578496 reached publication_log; source run identity and
+jobs API were readable. Log retrieval failed with no recognized category. The
+next checkpoint preserves authenticated jobs/step outcomes even if log download
+is unavailable, records bounded stdout/stderr byte counts, and marks diagnostics
+partial. Independent artifact inspection may proceed, but retains every source
+check and default inspect-only authority.60 checks passed /1.90s; first test-only
+expected byte count typo was corrected53→49 without changing production logic.
+The original publication cause is still unknown until actual evidence arrives.

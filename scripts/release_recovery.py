@@ -35,12 +35,15 @@ def api(endpoint, *, binary=False):
     # environment is printed, even on transport failures.
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
         result = subprocess.run(['gh', 'api', endpoint], stdout=output, stderr=errors)
+        output_size, error_size = output.tell(), errors.tell()
         errors.seek(0)
         if result.returncode:
             output.seek(0)
             failure = CommandFailure(('gh', 'api'), errors.read(524288) + b'\n' + output.read(524288), result.returncode)
             failure.diagnostic['phase'] = ('publication_log' if endpoint.endswith('/logs') else
                 'source_jobs' if '/jobs?' in endpoint else 'source_run_identity')
+            failure.diagnostic['stdout_bytes'] = min(output_size, 1048577)
+            failure.diagnostic['stderr_bytes'] = min(error_size, 1048577)
             raise failure
         size = output.tell()
         if size > (1048576 if binary else 4194304):
@@ -85,13 +88,21 @@ def diagnose():
     selected = [job for job in rows if job.get('name') in ('source', 'publish-source')]
     if sorted(job['name'] for job in selected) != ['publish-source', 'source']:
         raise ValueError('Expected source and publication jobs are not unique')
-    result = {'jobs': [job_summary(job) for job in selected], 'publication_categories': []}
+    result = {'jobs': [job_summary(job) for job in selected], 'publication_categories': [], 'publication_log_state': 'not_needed'}
     publish = next(job for job in selected if job['name'] == 'publish-source')
     if publish.get('conclusion') == 'failure':
         job_id = str(publish.get('id', ''))
         if not re.fullmatch(r'[1-9][0-9]{0,29}', job_id):
             raise ValueError('Invalid publication job identity')
-        result['publication_categories'] = categories(api(f'repos/{REPO}/actions/jobs/{job_id}/logs', binary=True))
+        try:
+            result['publication_categories'] = categories(api(f'repos/{REPO}/actions/jobs/{job_id}/logs', binary=True))
+            result['publication_log_state'] = 'read'
+        except CommandFailure as exc:
+            result['publication_log_state'] = 'unavailable'
+            result['publication_log_error'] = exc.diagnostic
+        except (ValueError, OSError):
+            result['publication_log_state'] = 'unavailable'
+            result['publication_log_error'] = {'categories': ['log_response_invalid']}
     return result
 
 
@@ -106,14 +117,16 @@ def main():
         'run_url': f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}', 'status': 'failure'}
     try:
         receipt['diagnostic'] = diagnose()
-        receipt['status'] = 'success'
+        receipt['status'] = 'partial' if receipt['diagnostic']['publication_log_state'] == 'unavailable' else 'success'
     except CommandFailure as exc:
         receipt['diagnostic_error'] = exc.diagnostic
     except (ValueError, KeyError, TypeError):
         receipt['diagnostic_error'] = {'categories': ['diagnostic_identity_or_response_invalid']}
     append_receipt(ROOT, f'{TAG}/recovery-diagnostic-{run}-{attempt}.json', receipt)
     print('Saved bounded release diagnostic receipt; status=' + receipt['status'])
-    return 0 if receipt['status'] == 'success' else 1
+    # Unavailable logs do not erase authenticated source/job metadata. The next
+    # inspect-only step independently validates all original source evidence.
+    return 0 if receipt['status'] in ('success', 'partial') else 1
 
 
 if __name__ == '__main__':
