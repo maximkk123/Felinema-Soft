@@ -1067,3 +1067,16 @@ complete claim coverage и реальному long-form качеству ост�
 0.9.1 теперь явно включают production PTS fix и v3 analysis identity.
 Следующий обязательный шаг — полный повтор Ubuntu по этому объединённому HEAD
 с собранным frontend/dist, затем exact-tag Actions; push/tag пока не выполнены.
+
+### 2026-10-17 — 0.9.1 tag pushed, development preserved
+
+- Immutable v0.9.1 targets21e9a5bd36882016e64ff850d82dfa16c380fe42. Atomic push
+  advanced main from2a5e6a4 and created the new tag. Existing v0.9.0 was not moved.
+- Exact archived source plus its built frontend passed Ubuntu24.04/FFmpeg6.1.1:
+  1263 passed,0failed,2optional skips /440.52s. Headless API/worker/media discovery
+  passed with version0.9.1. Reports, Docker recipe and commit-bound receipt:
+  docs/demo/v7/release-0.9.1-final. No network was enabled during these checks.
+- Merged those release fixes and version metadata back into ongoing development
+  (7b0a3c5) without discarding the later features. Remote Release publication and
+  native Windows assets remain unconfirmed until their GitHub Actions receipts.
+- Continue remaining spec work; this pre-release is not full V7 completion.

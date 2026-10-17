@@ -1,0 +1,41 @@
+{
+  "tag": "v0.9.1",
+  "commit": "21e9a5bd36882016e64ff850d82dfa16c380fe42",
+  "tag_object": "4528fe4f15de6a3790e4a4c4e953350d37904594",
+  "environment": "Ubuntu24.04, Python3.12 locked dev/vision/asr extras, FFmpeg6.1.1, native eSpeak",
+  "network": "none during verification",
+  "source": "git archive of exact commit, with frontend/dist built from that commit",
+  "pytest": {
+    "passed": 1263,
+    "failed": 0,
+    "skipped": 2,
+    "duration_seconds": 440.52
+  },
+  "skip_reasons": [
+    "Optional installed Matplotlib photo/OpenCV fixture unavailable; no download",
+    "Optional isolated Diffusers runtime unavailable; no automatic model/package download"
+  ],
+  "headless": {
+    "ok": true,
+    "version": "0.9.1",
+    "worker": {
+      "active_job": null,
+      "active_jobs": [],
+      "alive": true,
+      "at": 1792275342.5529451,
+      "concurrency": 1,
+      "pid": 9
+    },
+    "ffmpeg": true,
+    "ffprobe": true
+  },
+  "pushed_main_and_tag": true,
+  "publication": "Pending remote GitHub Actions receipt; local test pass is not publication confirmation",
+  "full_v7_acceptance": false,
+  "evidence": {
+    "ubuntu-tests.xml": "0767e5a0f47656be4a57529e2aaa48a75b83365c399e7a2828cffa639112fb4e",
+    "Dockerfile": "f7dc13df44422fcbbeced6d9997d2ba84c9dd0fc85d28e87dd5c9e5ea7fc4302",
+    "ubuntu-tests.log": "e2e8bc6b963406f04d08251774a3c9d10450916588f7e1ff151ace5bd7c74091",
+    "headless.json": "eef949ed2c593987bc3e20aa7cc22c59818bff7a796b20f877e07b72fd3d0aea"
+  }
+}
