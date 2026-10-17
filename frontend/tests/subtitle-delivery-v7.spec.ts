@@ -95,3 +95,50 @@ test('channel delivery choices persist independently of the voice and translatio
     const restored=await request.put('/api/autotube/config',{headers,data:{config:original}});expect(restored.ok(),await restored.text()).toBeTruthy();
   }
 });
+
+test('short and long delivery overrides preview and persist as separate v2 profiles',async({page,request})=>{
+  test.skip(!process.env.FELINEMA_SUBTITLE_DELIVERY_DATA,'Requires isolated real API data directory.');
+  const original=await(await request.get('/api/autotube/config')).json();const config=structuredClone(original);
+  const sample=JSON.parse(readFileSync(resolve('../docs/demo/v7/content-languages/config.json'),'utf8'));
+  config.channels[0].production={...config.production,...config.channels[0].production,format:'story',story:sample,story_output_profiles:{}};
+  const headers={'X-Felinema':'1'};
+  const profiles={short:{spoken:{files:['vtt'],embed:true},display:{files:[],embed:false},default_track:'spoken'},
+    long:{spoken:{files:['srt'],embed:true},display:{files:['srt'],embed:true},default_track:'display'}};
+  try {
+    const seeded=await request.put('/api/autotube/config',{headers,data:{config}});expect(seeded.ok(),await seeded.text()).toBeTruthy();
+    await page.goto('/');await page.getByRole('button',{name:'AutoTube',exact:true}).click();
+    await page.getByRole('tab',{name:'Каналы и календарь',exact:true}).click();await page.getByRole('button',{name:'Стиль',exact:true}).click();
+    const panel=page.getByTestId('creative-output-profiles');await panel.locator('summary').click();
+    await panel.getByLabel('Свойство выпуска',{exact:true}).selectOption('subtitle_delivery');
+    for(const kind of ['short','long'] as const) {
+      await panel.getByLabel('Тип выпуска',{exact:true}).selectOption(kind);
+      await panel.getByLabel('Значение для типа выпуска',{exact:true}).fill(JSON.stringify(profiles[kind]));
+      await panel.getByRole('button',{name:'Сохранить свойство типа выпуска',exact:true}).click();
+      const pending=page.waitForResponse(r=>r.url().endsWith('/api/story/creative-policies/preview'));
+      await panel.getByRole('button',{name:'Проверить профиль типа выпуска',exact:true}).click();
+      const response=await pending;expect(response.ok(),await response.text()).toBeTruthy();
+      const result=await response.json();expect(result.no_generation).toBe(true);
+      expect(result.profile.version).toBe(2);expect(result.profile.values.subtitle_delivery).toEqual(profiles[kind]);
+      expect(result.config.translations).toEqual(sample.translations);
+    }
+    const saving=page.waitForResponse(r=>r.url().endsWith('/api/autotube/config') && r.request().method()==='PUT');
+    await page.getByRole('button',{name:'Сохранить канал',exact:true}).click();
+    const saved=await saving;expect(saved.ok(),await saved.text()).toBeTruthy();
+    const persisted=await(await request.get('/api/autotube/config')).json();
+    const production=persisted.channels[0].production;
+    for(const kind of ['short','long'] as const)expect(production.story_output_profiles[kind].values.subtitle_delivery).toEqual(profiles[kind]);
+    await page.reload();await page.getByRole('button',{name:'AutoTube',exact:true}).click();
+    await page.getByRole('tab',{name:'Каналы и календарь',exact:true}).click();await page.getByRole('button',{name:'Стиль',exact:true}).click();
+    await panel.locator('summary').click();await panel.getByLabel('Свойство выпуска',{exact:true}).selectOption('subtitle_delivery');
+    for(const kind of ['short','long'] as const) {
+      await panel.getByLabel('Тип выпуска',{exact:true}).selectOption(kind);
+      await expect.poll(async()=>JSON.parse(await panel.getByLabel('Значение для типа выпуска',{exact:true}).inputValue())).toEqual(profiles[kind]);
+    }
+    const folder=resolve(process.env.FELINEMA_SUBTITLE_PROFILE_EVIDENCE || '../docs/demo/v7/subtitle-output-profiles');mkdirSync(folder,{recursive:true});
+    await panel.scrollIntoViewIfNeeded();await page.screenshot({path:resolve(folder,'ui.png'),fullPage:true});
+    writeFileSync(resolve(folder,'browser-evidence.json'),JSON.stringify({real_api:true,profile_snapshot_version:2,profiles,
+      preview_without_generation:true,saved_and_reloaded:true,translations_preserved:true,paid_calls:0,published:false},null,2));
+  } finally {
+    const restored=await request.put('/api/autotube/config',{headers,data:{config:original}});expect(restored.ok(),await restored.text()).toBeTruthy();
+  }
+});

@@ -1,0 +1,102 @@
+{
+  "schema": "story-subtitle-delivery-v1",
+  "settings": {
+    "spoken": {
+      "files": [
+        "vtt"
+      ],
+      "embed": true
+    },
+    "display": {
+      "files": [],
+      "embed": false
+    },
+    "default_track": "spoken"
+  },
+  "duration_seconds": 4.25,
+  "burned_display": true,
+  "tracks": [
+    {
+      "id": "spoken",
+      "locale": "en-US",
+      "language": "eng",
+      "title": "en-US — Narration",
+      "files": [
+        {
+          "name": "captions-spoken.vtt",
+          "sha256": "4056f3e748b0d230af4d912f040d881a31f5bceae0b531385dc5353f73a4fcb6"
+        }
+      ],
+      "embedded": true,
+      "default": true,
+      "source_cues": [
+        {
+          "start": 0.0,
+          "end": 2.5252291666666666,
+          "text": "At dusk, the lighthouse lit the shore.",
+          "block_id": "block-1",
+          "words": []
+        },
+        {
+          "start": 2.5252291666666666,
+          "end": 4.242333333333333,
+          "text": "The boat returned home.",
+          "block_id": "block-2",
+          "words": []
+        }
+      ],
+      "export_cues": [
+        {
+          "start": 0.0,
+          "end": 2.5252291666666666,
+          "text": "At dusk, the lighthouse lit the shore.",
+          "words": [],
+          "accent": false,
+          "speaker": ""
+        },
+        {
+          "start": 2.5252291666666666,
+          "end": 4.242333333333333,
+          "text": "The boat returned home.",
+          "words": [],
+          "accent": false,
+          "speaker": ""
+        }
+      ],
+      "overlap_policy": "all_simultaneous_phrases",
+      "word_alignment": "measured_if_present_otherwise_phrase_fallback",
+      "subtitle_stream_index": 0
+    }
+  ],
+  "provenance": {
+    "original_script_language": "ru",
+    "original_script_sha256": "a084ed1be527fa943cea55564a50539a317501fb7e00f73d49e038b7de3e9a0e",
+    "original_script_source": "narration-translation.json.original_text",
+    "spoken_text_kind": "canonical_narration_and_audible_hook_before_pronunciation",
+    "synthesis_text_kind": "provider_input_after_pronunciation_not_asr_transcript",
+    "source_files": {
+      "narration-translation.json": "66c883662724e7990b976d68caa0a26d6b5be3df7832722ac9d1e954bfb44d08",
+      "pronunciation.json": "109be0ede6719648e9e08f18463edfba7a56bf1d827e02f3fe4a7fd5762fe4c1",
+      "subtitle-translation.json": "5bdc49065674f55151233700e9a32a549686eea21a5d4a04872a8024d12e6dc0",
+      "spoken-cues.json": "838703354e11def1c5776abd2d76a1c33a1d0dc92501afedbc74ea43bebed11a"
+    }
+  },
+  "format_limits": {
+    "srt": "plain_text_millisecond_timing",
+    "vtt": "plain_text_millisecond_timing",
+    "ass": "saved_style_libass_project",
+    "mov_text": "selectable_plain_text_no_ass_animation"
+  },
+  "new_translation_requests": 0,
+  "new_media_requests": 0,
+  "embedded_verification": [
+    {
+      "id": "spoken",
+      "packets_checked": 2,
+      "literal_utf8_text_match": true,
+      "timing_tolerance_seconds": 0.0011,
+      "language": "eng",
+      "default": true
+    }
+  ]
+}

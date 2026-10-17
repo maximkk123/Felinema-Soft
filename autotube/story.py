@@ -1069,7 +1069,6 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         assert_effective_snapshot(config)
         effective = config if config.creative_selection.snapshot else resolve_creative(config)
         output_dir.mkdir(parents=True, exist_ok=True)
-        atomic_json(output_dir/'creative-profile.json', effective.creative_selection.snapshot.model_dump(mode='json'))
         from .factual_spoken import check_preparation_binding
         check_preparation_binding(config,ctx)
         from studio.story_world_lineage import KEY,validate_job_lineage
@@ -1079,6 +1078,9 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         restored = _restore_completed_story(config, output_dir, ctx)
         if restored is not None:
             return restored
+        # A schema upgrade must not overwrite a hashed historical profile
+        # before the original completed result has been checked and reused.
+        atomic_json(output_dir/'creative-profile.json', effective.creative_selection.snapshot.model_dump(mode='json'))
         result = _run_story_impl(config, output_dir, ctx)
         if (getattr(ctx,"execution_context",{}) or {}).get(KEY):validate_job_lineage(config,ctx)
         if 'creative-profile.json' not in result['files']: result['files'].append('creative-profile.json')

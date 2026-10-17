@@ -1,0 +1,190 @@
+{
+  "scope": "short local technical fixtures for profile routing; not long-form content acceptance",
+  "profiles": {
+    "short": {
+      "delivery": {
+        "spoken": {
+          "files": [
+            "vtt"
+          ],
+          "embed": true
+        },
+        "display": {
+          "files": [],
+          "embed": false
+        },
+        "default_track": "spoken"
+      },
+      "snapshot_sha256": "bb51d034e8810609b6dbde79b99b86adb2f5d28532a2ed93fe13f9fa984a9876",
+      "streams": [
+        {
+          "index": 2,
+          "codec_name": "mov_text",
+          "codec_long_name": "MOV text",
+          "codec_type": "subtitle",
+          "codec_tag_string": "tx3g",
+          "codec_tag": "0x67337874",
+          "id": "0x3",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/1000000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 4242000,
+          "duration": "4.242000",
+          "bit_rate": "126",
+          "nb_frames": "3",
+          "extradata_size": 68,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "eng",
+            "handler_name": "en-US — Narration"
+          }
+        }
+      ],
+      "estimate_usd": 0.0,
+      "cache_hits": {
+        "audio": 0,
+        "images": 0,
+        "motion": 0
+      }
+    },
+    "long": {
+      "delivery": {
+        "spoken": {
+          "files": [
+            "srt"
+          ],
+          "embed": true
+        },
+        "display": {
+          "files": [
+            "srt"
+          ],
+          "embed": true
+        },
+        "default_track": "display"
+      },
+      "snapshot_sha256": "830480f9ef4a7439c7da843432096450734a396a1f33cf16b09111350de9993d",
+      "streams": [
+        {
+          "index": 2,
+          "codec_name": "mov_text",
+          "codec_long_name": "MOV text",
+          "codec_type": "subtitle",
+          "codec_tag_string": "tx3g",
+          "codec_tag": "0x67337874",
+          "id": "0x3",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/1000000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 4242000,
+          "duration": "4.242000",
+          "bit_rate": "126",
+          "nb_frames": "3",
+          "extradata_size": 68,
+          "disposition": {
+            "default": 0,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "eng",
+            "handler_name": "en-US — Narration"
+          }
+        },
+        {
+          "index": 3,
+          "codec_name": "mov_text",
+          "codec_long_name": "MOV text",
+          "codec_type": "subtitle",
+          "codec_tag_string": "tx3g",
+          "codec_tag": "0x67337874",
+          "id": "0x4",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/1000000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 4242000,
+          "duration": "4.242000",
+          "bit_rate": "198",
+          "nb_frames": "3",
+          "extradata_size": 68,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "ara",
+            "handler_name": "ar — Display captions"
+          }
+        }
+      ],
+      "estimate_usd": 0.0,
+      "cache_hits": {
+        "audio": 2,
+        "images": 2,
+        "motion": 2
+      }
+    }
+  },
+  "same_media_sha256": true,
+  "paid_calls": 0,
+  "published": false
+}

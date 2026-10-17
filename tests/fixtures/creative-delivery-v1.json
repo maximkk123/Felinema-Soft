@@ -1,0 +1,1224 @@
+{
+  "created_with_commit": "9a052f1",
+  "config": {
+    "mode": "story",
+    "title": "Свет маяка",
+    "input_mode": "script",
+    "script_source": "user",
+    "generation_policy": "allow",
+    "pipeline": {
+      "profile_id": "P6",
+      "mode": "manual",
+      "allowed_profiles": [
+        "P6"
+      ],
+      "constraints": {
+        "allowed_motion": [],
+        "locked_stages": [
+          "text",
+          "image",
+          "animation",
+          "tts"
+        ],
+        "min_image_pixels": null,
+        "min_animation_pixels": null,
+        "min_export_pixels": null,
+        "preserve_i2v_count": true,
+        "require_live_access_evidence": false
+      },
+      "template_id": null,
+      "template_version": null,
+      "snapshot": null
+    },
+    "creative_selection": {
+      "version": 1,
+      "policies": {},
+      "snapshot": {
+        "version": 1,
+        "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
+        "snapshot_sha256": "1829ba0f7e521cad283e6db48e9edbf765bbdef11db30106c2e24da8f3658cc0",
+        "values": {
+          "visual_style": "cinematic animation",
+          "style_profile": {},
+          "character_mode": "auto",
+          "characters": "",
+          "recurring_characters": [],
+          "character_lock": false,
+          "visual_references": [],
+          "image_asset_ids": [],
+          "input_mode": "script",
+          "script_text": "Вечером маяк зажёг свет.\n\nЛодка вернулась домой.",
+          "story_blocks": [
+            {
+              "block_id": "block-1",
+              "text": "Вечером маяк зажёг свет.",
+              "heading": "Начало",
+              "visual_prompt": "",
+              "motion_prompt": "",
+              "target_duration_seconds": null,
+              "image_revision": 0,
+              "motion_revision": 0,
+              "voice_revision": 0,
+              "visual_review": null,
+              "voice_revision_scope": null,
+              "image_asset_id": null,
+              "clip_asset_id": null,
+              "image_seed": null,
+              "motion_seed": null
+            },
+            {
+              "block_id": "block-2",
+              "text": "Лодка вернулась домой.",
+              "heading": "Домой",
+              "visual_prompt": "",
+              "motion_prompt": "",
+              "target_duration_seconds": null,
+              "image_revision": 0,
+              "motion_revision": 0,
+              "voice_revision": 0,
+              "visual_review": null,
+              "voice_revision_scope": null,
+              "image_asset_id": null,
+              "clip_asset_id": null,
+              "image_seed": null,
+              "motion_seed": null
+            }
+          ],
+          "idea": "",
+          "adapt_script": false,
+          "generation_count": 2,
+          "animated_scene_count": null,
+          "animation_block_ids": null,
+          "animation_mode": "loop",
+          "target_duration_seconds": 10.0,
+          "duration_mode": "natural",
+          "duration_min_seconds": 1.0,
+          "duration_max_seconds": 7200.0,
+          "duration_tolerance_seconds": 0.0,
+          "clip_seconds": 3.0,
+          "image_provider": "demo",
+          "image_model": "fal-ai/flux/schnell",
+          "openai_image.model": "gpt-image-2.5-sunburst-2026-09-08",
+          "openai_image.quality": "high",
+          "local_image.model_fingerprint": "",
+          "local_image.runtime_fingerprint": "",
+          "animation_provider": "demo",
+          "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+          "text_provider": "local_rules",
+          "text_model": "openai/gpt-4.1-mini",
+          "gemini.model": "",
+          "openai_text.model": "",
+          "local_text_model": "",
+          "tts_provider": "local",
+          "tts_model": "fal-ai/inworld-tts",
+          "voice": "en-us",
+          "speech_speed": 160,
+          "language": "ru",
+          "language_profile.script_language": "ru",
+          "language_profile.voice_locale": "en-US",
+          "language_profile.subtitle_language": "ar",
+          "language_profile.packaging_language": "de",
+          "audio.music_asset_id": null,
+          "audio.music_volume": 0.18,
+          "audio.ducking": true,
+          "audio.commentary": [],
+          "subtitles": true,
+          "subtitle_style": {
+            "enabled": false,
+            "export": false,
+            "source": "manual",
+            "cue_timing": "timeline",
+            "cue_asset_id": null,
+            "asset_id": null,
+            "cues": [],
+            "language": "auto",
+            "provider": "local",
+            "model_path": null,
+            "cloud_model": null,
+            "audio_channel": "mix",
+            "approved": false,
+            "budget_usd": 0.0,
+            "estimate_usd": 0.0,
+            "template_id": "clean",
+            "template_version": 1,
+            "selection_mode": "pinned",
+            "allowed_families": [],
+            "auto_keywords": false,
+            "style_locks": [],
+            "preset": "clean",
+            "word_mode": "highlight",
+            "keywords": [],
+            "show_speaker": false,
+            "exit_animation": "none",
+            "font": "DejaVu Sans",
+            "font_asset": null,
+            "size": 52,
+            "bold": true,
+            "italic": false,
+            "uppercase": false,
+            "spacing": 0.0,
+            "line_spacing": 1.15,
+            "color": "#ffffff",
+            "accent_color": "#e9b19b",
+            "outline_color": "#151716",
+            "outline": 2.0,
+            "shadow": 1.0,
+            "background": true,
+            "background_color": "#151716",
+            "background_opacity": 0.6,
+            "max_lines": 2,
+            "margin_horizontal": 55,
+            "animation_speed": 1.0,
+            "animation_intensity": 1.0,
+            "glow": 0.0,
+            "word_timing_fallback": "phrase",
+            "font_weight": 700,
+            "animation": "none",
+            "position": "bottom",
+            "max_words": 10,
+            "margin": 55
+          },
+          "image_size_mode": "auto",
+          "image_width": 1280,
+          "image_height": 720,
+          "animation_resolution": "480p",
+          "output_resolution": "720p",
+          "orientation": "landscape",
+          "fps": 24,
+          "fit": "pad",
+          "thumbnail": true,
+          "thumbnail_style": {
+            "template_id": "cinematic",
+            "template_version": 1,
+            "title": "",
+            "subtitle": "",
+            "channel_name": "",
+            "font": "DejaVu Sans",
+            "title_size": 72,
+            "text_color": "#FFFFFF",
+            "accent_color": "#EAB092",
+            "background_color": "#14241F",
+            "text_position": "auto",
+            "image_focus": 0.5,
+            "source": "scene",
+            "source_asset_id": null,
+            "generation_prompt": "",
+            "opacity": 0.85
+          },
+          "camera": {
+            "enabled": false,
+            "apply_to_animation": false,
+            "preset": "auto",
+            "zoom_start": 1.0,
+            "zoom_end": 1.12,
+            "center_start": [
+              0.5,
+              0.5
+            ],
+            "center_end": [
+              0.5,
+              0.5
+            ],
+            "easing": "smooth",
+            "hold_start": 0.0,
+            "hold_end": 0.0,
+            "intensity": 1.0,
+            "protected_regions": []
+          },
+          "scene_camera": {},
+          "seed": 42,
+          "pipeline.profile_id": "P6"
+        },
+        "decisions": [
+          {
+            "path": "visual_style",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "cinematic animation",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "style_profile",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": {},
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "character_mode",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "auto",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "characters",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "recurring_characters",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": [],
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "character_lock",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": false,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "visual_references",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": [],
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "image_asset_ids",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": [],
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "input_mode",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "script",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "script_text",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "Вечером маяк зажёг свет.\n\nЛодка вернулась домой.",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "story_blocks",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": [
+              {
+                "block_id": "block-1",
+                "text": "Вечером маяк зажёг свет.",
+                "heading": "Начало",
+                "visual_prompt": "",
+                "motion_prompt": "",
+                "target_duration_seconds": null,
+                "image_revision": 0,
+                "motion_revision": 0,
+                "voice_revision": 0,
+                "visual_review": null,
+                "voice_revision_scope": null,
+                "image_asset_id": null,
+                "clip_asset_id": null,
+                "image_seed": null,
+                "motion_seed": null
+              },
+              {
+                "block_id": "block-2",
+                "text": "Лодка вернулась домой.",
+                "heading": "Домой",
+                "visual_prompt": "",
+                "motion_prompt": "",
+                "target_duration_seconds": null,
+                "image_revision": 0,
+                "motion_revision": 0,
+                "voice_revision": 0,
+                "visual_review": null,
+                "voice_revision_scope": null,
+                "image_asset_id": null,
+                "clip_asset_id": null,
+                "image_seed": null,
+                "motion_seed": null
+              }
+            ],
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "idea",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "adapt_script",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": false,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "generation_count",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 2,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "animated_scene_count",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": null,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "animation_block_ids",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": null,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "animation_mode",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "loop",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "target_duration_seconds",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 10.0,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "duration_mode",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "natural",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "duration_min_seconds",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 1.0,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "duration_max_seconds",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 7200.0,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "duration_tolerance_seconds",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 0.0,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "clip_seconds",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 3.0,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "image_provider",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "demo",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "image_model",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "fal-ai/flux/schnell",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "openai_image.model",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "gpt-image-2.5-sunburst-2026-09-08",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "openai_image.quality",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "high",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "local_image.model_fingerprint",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "local_image.runtime_fingerprint",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "animation_provider",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "demo",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "animation_model",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "fal-ai/longcat-video/distilled/image-to-video/480p",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "text_provider",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "local_rules",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "text_model",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "openai/gpt-4.1-mini",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "gemini.model",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "openai_text.model",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "local_text_model",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "tts_provider",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "local",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "tts_model",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "fal-ai/inworld-tts",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "voice",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "en-us",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "speech_speed",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 160,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "language",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "ru",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "language_profile.script_language",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "ru",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "language_profile.voice_locale",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "en-US",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "language_profile.subtitle_language",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "ar",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "language_profile.packaging_language",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "de",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "audio.music_asset_id",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": null,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "audio.music_volume",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 0.18,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "audio.ducking",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": true,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "audio.commentary",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": [],
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "subtitles",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": true,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "subtitle_style",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": {
+              "enabled": false,
+              "export": false,
+              "source": "manual",
+              "cue_timing": "timeline",
+              "cue_asset_id": null,
+              "asset_id": null,
+              "cues": [],
+              "language": "auto",
+              "provider": "local",
+              "model_path": null,
+              "cloud_model": null,
+              "audio_channel": "mix",
+              "approved": false,
+              "budget_usd": 0.0,
+              "estimate_usd": 0.0,
+              "template_id": "clean",
+              "template_version": 1,
+              "selection_mode": "pinned",
+              "allowed_families": [],
+              "auto_keywords": false,
+              "style_locks": [],
+              "preset": "clean",
+              "word_mode": "highlight",
+              "keywords": [],
+              "show_speaker": false,
+              "exit_animation": "none",
+              "font": "DejaVu Sans",
+              "font_asset": null,
+              "size": 52,
+              "bold": true,
+              "italic": false,
+              "uppercase": false,
+              "spacing": 0.0,
+              "line_spacing": 1.15,
+              "color": "#ffffff",
+              "accent_color": "#e9b19b",
+              "outline_color": "#151716",
+              "outline": 2.0,
+              "shadow": 1.0,
+              "background": true,
+              "background_color": "#151716",
+              "background_opacity": 0.6,
+              "max_lines": 2,
+              "margin_horizontal": 55,
+              "animation_speed": 1.0,
+              "animation_intensity": 1.0,
+              "glow": 0.0,
+              "word_timing_fallback": "phrase",
+              "font_weight": 700,
+              "animation": "none",
+              "position": "bottom",
+              "max_words": 10,
+              "margin": 55
+            },
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "image_size_mode",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "auto",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "image_width",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 1280,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "image_height",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 720,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "animation_resolution",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "480p",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "output_resolution",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "720p",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "orientation",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "landscape",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "fps",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 24,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "fit",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "pad",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "thumbnail",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": true,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "thumbnail_style",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": {
+              "template_id": "cinematic",
+              "template_version": 1,
+              "title": "",
+              "subtitle": "",
+              "channel_name": "",
+              "font": "DejaVu Sans",
+              "title_size": 72,
+              "text_color": "#FFFFFF",
+              "accent_color": "#EAB092",
+              "background_color": "#14241F",
+              "text_position": "auto",
+              "image_focus": 0.5,
+              "source": "scene",
+              "source_asset_id": null,
+              "generation_prompt": "",
+              "opacity": 0.85
+            },
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "camera",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": {
+              "enabled": false,
+              "apply_to_animation": false,
+              "preset": "auto",
+              "zoom_start": 1.0,
+              "zoom_end": 1.12,
+              "center_start": [
+                0.5,
+                0.5
+              ],
+              "center_end": [
+                0.5,
+                0.5
+              ],
+              "easing": "smooth",
+              "hold_start": 0.0,
+              "hold_end": 0.0,
+              "intensity": 1.0,
+              "protected_regions": []
+            },
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "scene_camera",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": {},
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "seed",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": 42,
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          },
+          {
+            "path": "pipeline.profile_id",
+            "mode": "inherited",
+            "source": "saved_user_settings",
+            "effective": "P6",
+            "reason": "Сохранённое значение; нового автоматического предложения нет."
+          }
+        ],
+        "layers": [
+          "saved_user_settings"
+        ]
+      }
+    },
+    "script_text": "Вечером маяк зажёг свет.\n\nЛодка вернулась домой.",
+    "idea": "",
+    "adapt_script": false,
+    "target_duration_seconds": 10.0,
+    "duration_mode": "natural",
+    "duration_min_seconds": 1.0,
+    "duration_max_seconds": 7200.0,
+    "duration_tolerance_seconds": 0.0,
+    "min_speech_tempo": 0.8,
+    "max_speech_tempo": 1.2,
+    "story_blocks": [
+      {
+        "block_id": "block-1",
+        "text": "Вечером маяк зажёг свет.",
+        "heading": "Начало",
+        "visual_prompt": "",
+        "motion_prompt": "",
+        "target_duration_seconds": null,
+        "image_revision": 0,
+        "motion_revision": 0,
+        "voice_revision": 0,
+        "visual_review": null,
+        "voice_revision_scope": null,
+        "image_asset_id": null,
+        "clip_asset_id": null,
+        "image_seed": null,
+        "motion_seed": null
+      },
+      {
+        "block_id": "block-2",
+        "text": "Лодка вернулась домой.",
+        "heading": "Домой",
+        "visual_prompt": "",
+        "motion_prompt": "",
+        "target_duration_seconds": null,
+        "image_revision": 0,
+        "motion_revision": 0,
+        "voice_revision": 0,
+        "visual_review": null,
+        "voice_revision_scope": null,
+        "image_asset_id": null,
+        "clip_asset_id": null,
+        "image_seed": null,
+        "motion_seed": null
+      }
+    ],
+    "generation_count": 2,
+    "animation_mode": "loop",
+    "animation_provider": "demo",
+    "camera": {
+      "enabled": false,
+      "apply_to_animation": false,
+      "preset": "auto",
+      "zoom_start": 1.0,
+      "zoom_end": 1.12,
+      "center_start": [
+        0.5,
+        0.5
+      ],
+      "center_end": [
+        0.5,
+        0.5
+      ],
+      "easing": "smooth",
+      "hold_start": 0.0,
+      "hold_end": 0.0,
+      "intensity": 1.0,
+      "protected_regions": []
+    },
+    "scene_camera": {},
+    "animated_scene_count": null,
+    "animation_block_ids": null,
+    "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+    "animation_resolution": "480p",
+    "clip_seconds": 3.0,
+    "image_provider": "demo",
+    "local_image": {
+      "python": "",
+      "model_dir": "",
+      "model_fingerprint": "",
+      "runtime_fingerprint": "",
+      "device": "cpu",
+      "steps": 20,
+      "guidance_scale": 7.5,
+      "negative_prompt": "",
+      "cpu_threads": 4,
+      "timeout_seconds": 3600
+    },
+    "openai_image": {
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "quality": "high",
+      "background": "opaque",
+      "output_format": "png",
+      "key_env": "OPENAI_API_KEY",
+      "timeout_seconds": 300,
+      "request_cost_usd": null,
+      "full_cost_allowance_confirmed": false,
+      "allowance_scope": null,
+      "price_verified_at": "",
+      "price_source": "https://developers.openai.com/api/docs/pricing"
+    },
+    "image_model": "fal-ai/flux/schnell",
+    "image_size_mode": "auto",
+    "image_width": 1280,
+    "image_height": 720,
+    "image_asset_ids": [],
+    "output_resolution": "720p",
+    "orientation": "landscape",
+    "fps": 24,
+    "fit": "pad",
+    "language": "ru",
+    "language_profile": {
+      "script_language": "ru",
+      "voice_locale": "en-US",
+      "subtitle_language": "ar",
+      "packaging_language": "de"
+    },
+    "translations": {
+      "narration": {
+        "mode": "provided",
+        "segments": [
+          {
+            "source_id": "block-1",
+            "source_text": "Вечером маяк зажёг свет.",
+            "text": "At dusk, the lighthouse lit the shore.",
+            "revision": "authored-example-v1"
+          },
+          {
+            "source_id": "block-2",
+            "source_text": "Лодка вернулась домой.",
+            "text": "The boat returned home.",
+            "revision": "authored-example-v1"
+          }
+        ]
+      },
+      "subtitles": {
+        "mode": "provided",
+        "segments": [
+          {
+            "source_id": "cue-000001",
+            "source_text": "At dusk, the lighthouse lit the shore.",
+            "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+            "revision": "authored-example-v1"
+          },
+          {
+            "source_id": "cue-000002",
+            "source_text": "The boat returned home.",
+            "text": "عاد القارب إلى البيت.",
+            "revision": "authored-example-v1"
+          }
+        ]
+      },
+      "packaging": {
+        "mode": "provided",
+        "segments": [
+          {
+            "source_id": "title",
+            "source_text": "Свет маяка",
+            "text": "Das Licht des Leuchtturms",
+            "revision": "authored-example-v1"
+          },
+          {
+            "source_id": "description",
+            "source_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+            "text": "Am Abend erhellte der Leuchtturm die Küste.\n\nDas Boot kehrte nach Hause zurück.",
+            "revision": "authored-example-v1"
+          },
+          {
+            "source_id": "tag-001",
+            "source_text": "Felinema",
+            "text": "Felinema",
+            "revision": "authored-example-v1"
+          },
+          {
+            "source_id": "tag-002",
+            "source_text": "en-US",
+            "text": "en-US",
+            "revision": "authored-example-v1"
+          },
+          {
+            "source_id": "chapter-001",
+            "source_text": "Начало",
+            "text": "Am Abend",
+            "revision": "authored-example-v1"
+          },
+          {
+            "source_id": "chapter-002",
+            "source_text": "Домой",
+            "text": "Nach Hause",
+            "revision": "authored-example-v1"
+          }
+        ]
+      },
+      "glossary": []
+    },
+    "voice": "en-us",
+    "pronunciation": null,
+    "speech_speed": 160,
+    "speech_chars_per_second": 13.0,
+    "tts_provider": "local",
+    "tts_model": "fal-ai/inworld-tts",
+    "text_provider": "local_rules",
+    "gemini": {
+      "profile_id": "default",
+      "key_env": "GEMINI_API_KEY",
+      "project_id": "",
+      "model": "",
+      "spend_policy": "free_only",
+      "billing_tier": "unknown",
+      "tier_confirmed_at": "",
+      "tier_source": "https://aistudio.google.com/",
+      "model_free_tier_confirmed": false,
+      "price_confirmed_at": "",
+      "price_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null,
+      "paid_fallback_approved": false,
+      "data_use_accepted": false,
+      "max_output_tokens": 8192,
+      "requests_per_minute": 5,
+      "max_parallel": 1,
+      "timeout_seconds": 120
+    },
+    "openai_text": {
+      "model": "",
+      "key_env": "OPENAI_API_KEY",
+      "reservation_usd_per_call": 0.2,
+      "max_output_tokens": 8192
+    },
+    "local_text_endpoint": "http://127.0.0.1:11434/v1",
+    "local_text_model": "",
+    "text_model": "openai/gpt-4.1-mini",
+    "visual_style": "cinematic animation",
+    "characters": "",
+    "character_mode": "auto",
+    "recurring_characters": [],
+    "style_profile": {},
+    "world_state": {
+      "schema_version": 1,
+      "id": "story-world",
+      "version": 1,
+      "entities": [],
+      "scenes": []
+    },
+    "reference_profiles": [],
+    "visual_references": [],
+    "character_lock": false,
+    "channel_id": "",
+    "episode_id": "",
+    "subtitle_style": {
+      "enabled": false,
+      "export": false,
+      "source": "manual",
+      "cue_timing": "timeline",
+      "cue_asset_id": null,
+      "asset_id": null,
+      "cues": [],
+      "language": "auto",
+      "provider": "local",
+      "model_path": null,
+      "cloud_model": null,
+      "audio_channel": "mix",
+      "approved": false,
+      "budget_usd": 0.0,
+      "estimate_usd": 0.0,
+      "template_id": "clean",
+      "template_version": 1,
+      "selection_mode": "pinned",
+      "allowed_families": [],
+      "auto_keywords": false,
+      "style_locks": [],
+      "preset": "clean",
+      "word_mode": "highlight",
+      "keywords": [],
+      "show_speaker": false,
+      "exit_animation": "none",
+      "font": "DejaVu Sans",
+      "font_asset": null,
+      "size": 52,
+      "bold": true,
+      "italic": false,
+      "uppercase": false,
+      "spacing": 0.0,
+      "line_spacing": 1.15,
+      "color": "#ffffff",
+      "accent_color": "#e9b19b",
+      "outline_color": "#151716",
+      "outline": 2.0,
+      "shadow": 1.0,
+      "background": true,
+      "background_color": "#151716",
+      "background_opacity": 0.6,
+      "max_lines": 2,
+      "margin_horizontal": 55,
+      "animation_speed": 1.0,
+      "animation_intensity": 1.0,
+      "glow": 0.0,
+      "word_timing_fallback": "phrase",
+      "font_weight": 700,
+      "animation": "none",
+      "position": "bottom",
+      "max_words": 10,
+      "margin": 55
+    },
+    "hook": {
+      "mode": "off",
+      "type": "quote",
+      "duration": 3.0,
+      "variants": 3,
+      "executor": "rules",
+      "format": "text_overlay",
+      "duration_mode": "within",
+      "text": "",
+      "selected_id": null,
+      "candidates": [],
+      "allow_spoilers": false,
+      "intensity": 1.0,
+      "voice_provider": "none",
+      "voice_model": "fal-ai/inworld-tts",
+      "voice_id": "",
+      "source_volume": 1.0,
+      "music_volume": 0.18,
+      "provider": "openai",
+      "model": "",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "approved": false,
+      "budget_usd": 2.0,
+      "request_estimate": 0.0,
+      "generation": 0
+    },
+    "audio": {
+      "music_asset_id": null,
+      "music_volume": 0.18,
+      "ducking": true,
+      "commentary": []
+    },
+    "branding": {
+      "enabled": false,
+      "channel_name": "",
+      "template": "watermark",
+      "background_color": "#14241F",
+      "accent_color": "#E9AE94",
+      "text_color": "#F2F4EE",
+      "font": "DejaVu Sans",
+      "opacity": 0.7,
+      "position": "top_right",
+      "scale": 0.23,
+      "margin": 0.045,
+      "frame_width": 4,
+      "start": 0.0,
+      "end": null,
+      "show_play_symbol": false,
+      "tagline": ""
+    },
+    "thumbnail_style": {
+      "template_id": "cinematic",
+      "template_version": 1,
+      "title": "",
+      "subtitle": "",
+      "channel_name": "",
+      "font": "DejaVu Sans",
+      "title_size": 72,
+      "text_color": "#FFFFFF",
+      "accent_color": "#EAB092",
+      "background_color": "#14241F",
+      "text_position": "auto",
+      "image_focus": 0.5,
+      "source": "scene",
+      "source_asset_id": null,
+      "generation_prompt": "",
+      "opacity": 0.85
+    },
+    "seed": 42,
+    "max_video_budget_usd": 0.0,
+    "budget_override_approved": false,
+    "llm_reserve_usd": 0.2,
+    "safety_margin": 0.15,
+    "paid_generation_approved": false,
+    "subtitles": true,
+    "subtitle_font_size": 48,
+    "subtitle_color": "#FFFFFF",
+    "subtitle_position": "bottom",
+    "subtitle_cues": null,
+    "subtitle_delivery": {
+      "spoken": {
+        "files": [
+          "vtt"
+        ],
+        "embed": true
+      },
+      "display": {
+        "files": [
+          "srt"
+        ],
+        "embed": true
+      },
+      "default_track": "display"
+    },
+    "thumbnail": true,
+    "local_python": "",
+    "local_model_dir": "",
+    "local_device": "auto"
+  },
+  "completion_identity": "2cf1876c8ee6116bff5723ad7bf62a08d63f62f791828561469df2a4823a2a21"
+}
