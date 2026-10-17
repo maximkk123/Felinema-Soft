@@ -39,3 +39,9 @@ workspace/channel/video cash hard caps или консервативный ре�
 Прогноз не покупает тариф/пополнение. План: pure arithmetic и API conservation,
 несколько месяцев/истечение/cap/общие модели/перестановка каналов, UI save/reload и
 реальная browser projection. Тарифы явно синтетические, zero provider calls.
+
+Уточнение согласования: политика явно задаёт effective_from и effective_through
+либо ongoing=true. Null конца не означает бессрочность. Право определяется по
+дате начисления (1-е число billing month), не по дате расхода. Неполный период
+даёт unknown. Окончание entitlement не продлевает и не отзывает уже возникшие
+grants: их expiry/eligibility остаются исходными.

@@ -69,6 +69,24 @@
           }
         ],
         "unit_quota_flow": [],
+        "monthly_credit_flow": {
+          "opening_usd": "0.0",
+          "used_usd": null,
+          "expired_usd": null,
+          "remaining_usd": null,
+          "cap_forfeited_usd": null,
+          "available_on": "2026-10-01",
+          "expires_on": "2026-10-31",
+          "eligible_models": [],
+          "source": "Synthetic test, not provider settlement",
+          "rollover_declared": false,
+          "rollover_eligible": null,
+          "entitlement_effective_from": null,
+          "entitlement_effective_through": null,
+          "entitlement_ongoing": false,
+          "basis": "monthly_plan_forecast_not_provider_settlement",
+          "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
+        },
         "allocation_order": null,
         "opening_month": "2026-10",
         "legacy_prepaid_remaining_usd": null,
@@ -159,6 +177,24 @@
             "expires_on": "2026-10-31"
           }
         ],
+        "monthly_credit_flow": {
+          "opening_usd": "0.0",
+          "used_usd": "0",
+          "expired_usd": "0.0",
+          "remaining_usd": "0",
+          "cap_forfeited_usd": "0",
+          "available_on": "2026-10-01",
+          "expires_on": "2026-10-31",
+          "eligible_models": [],
+          "source": "Synthetic test, not provider settlement",
+          "rollover_declared": false,
+          "rollover_eligible": false,
+          "entitlement_effective_from": null,
+          "entitlement_effective_through": null,
+          "entitlement_ongoing": false,
+          "basis": "monthly_plan_forecast_not_provider_settlement",
+          "conservation": "opening = used + expired + remaining; cap_forfeited is included in expired"
+        },
         "allocation_order": [
           {
             "date": "2026-10-01",

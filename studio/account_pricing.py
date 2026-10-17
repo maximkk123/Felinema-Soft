@@ -5,6 +5,7 @@ reservation is discounted. Projection output is never settlement evidence.
 """
 from __future__ import annotations
 
+import calendar
 from datetime import date,datetime,time,timedelta,timezone
 from decimal import Decimal
 from typing import Literal
@@ -42,6 +43,24 @@ class GraduatedRate(PricingInput):
                 if index!=len(self.bands)-1:raise ValueError('Только последняя ступень может быть неограниченной.')
             elif band.up_to<=previous:raise ValueError('Границы ступеней должны строго возрастать.')
             else:previous=band.up_to
+        return self
+
+
+class MonthlyCreditRollover(PricingInput):
+    effective_from:date|None=None
+    effective_through:date|None=None
+    ongoing:bool=False
+    expires_after_months:int|None=Field(default=None,ge=1,le=24,strict=True)
+    max_per_grant_usd:Decimal|None=Field(default=None,ge=0,le=Decimal('1e9'))
+    no_carry_cap:bool=False
+    source:str=Field(default='',max_length=2000)
+
+    @model_validator(mode='after')
+    def exclusive_cap(self):
+        if self.effective_through and self.ongoing:raise ValueError('Период entitlement задаётся последней датой либо явно без окончания.')
+        if self.effective_from and self.effective_through and self.effective_through<self.effective_from:raise ValueError('Окончание entitlement раньше начала.')
+        if self.no_carry_cap and self.max_per_grant_usd is not None:
+            raise ValueError('Перенос задаётся cap на новое начисление либо явно без cap, не одновременно.')
         return self
 
 
@@ -125,9 +144,28 @@ def price_account(plan,usage,month_start,month_end):
         opening.append({'id':source.id,'origin':source.origin,'opening':source.amount_usd,'remaining':source.amount_usd,
             'used':Decimal(0),'expired':Decimal(0),'available':source.available_on,'expires':source.expires_on,
             'models':set(source.eligible_models),'basis':source.basis,'source':source.source})
+    rollover=plan.monthly_credit_rollover
+    monthly_expiry=min(plan.included_expires,month_end) if plan.included_expires else month_end
+    rollover_known=True;rollover_eligible=False
+    if rollover:
+        if (rollover.expires_after_months is None or not rollover.source.strip()
+                or rollover.max_per_grant_usd is None and not rollover.no_carry_cap
+                or rollover.effective_from is None or rollover.effective_through is None and not rollover.ongoing):
+            known=False;rollover_known=False
+            warnings.append('Условия переноса месячной квоты '+plan.account_id+' неполны: нужны период entitlement, срок, cap либо явное отсутствие cap и источник; неизвестное не переносится бесплатно.')
+        else:
+            rollover_eligible=rollover.effective_from<=month_start and (rollover.effective_through is None or month_start<=rollover.effective_through)
+            index=month_start.year*12+month_start.month-1+(rollover.expires_after_months if rollover_eligible else 0)
+            try:
+                year,month=index//12,index%12+1
+                monthly_expiry=date(year,month,calendar.monthrange(year,month)[1])
+                if plan.included_expires:monthly_expiry=min(monthly_expiry,plan.included_expires)
+            except ValueError:
+                known=False;rollover_known=False
+                warnings.append('Дата истечения переноса месячной квоты выходит за поддержанный календарь.')
     monthly={'id':'@monthly-included','origin':'included','opening':Decimal(str(plan.included_credit_usd)),
         'remaining':Decimal(str(plan.included_credit_usd)),'used':Decimal(0),'expired':Decimal(0),
-        'available':month_start,'expires':min(plan.included_expires,month_end) if plan.included_expires else month_end,
+        'available':month_start,'expires':monthly_expiry,
         'models':set(plan.eligible_models),'basis':'monthly_plan','source':plan.source}
     prepaid={'id':'@prepaid','origin':'prepaid','opening':Decimal(str(plan.prepaid_balance_usd)),
         'remaining':Decimal(str(plan.prepaid_balance_usd)),'used':Decimal(0),'expired':Decimal(0),
@@ -203,6 +241,20 @@ def price_account(plan,usage,month_start,month_end):
             'reservation_floor_usd':max(gross_charge,charge) if gross_charge is not None else None,
             'covered_units':covered_units,'priced_usd':charge,'metered_usd':net,'cash_before_topup_usd':cash})
     expire(month_end+timedelta(days=1))
+    cap_forfeited=Decimal(0)
+    if rollover and rollover_known and rollover_eligible and rollover.max_per_grant_usd is not None:
+        cap_forfeited=max(Decimal(0),monthly['remaining']-rollover.max_per_grant_usd)
+        monthly['remaining']-=cap_forfeited;monthly['expired']+=cap_forfeited
+    monthly_flow={'opening_usd':monthly['opening'],'used_usd':monthly['used'] if known else None,
+        'expired_usd':monthly['expired'] if known else None,'remaining_usd':monthly['remaining'] if known else None,
+        'cap_forfeited_usd':cap_forfeited if known else None,
+        'available_on':month_start.isoformat(),'expires_on':monthly_expiry.isoformat() if rollover_known else None,
+        'eligible_models':sorted(monthly['models']),'source':rollover.source if rollover else plan.source,
+        'rollover_declared':rollover is not None,'rollover_eligible':rollover_eligible if known else None,
+        'entitlement_effective_from':rollover.effective_from.isoformat() if rollover and rollover.effective_from else None,
+        'entitlement_effective_through':rollover.effective_through.isoformat() if rollover and rollover.effective_through else None,
+        'entitlement_ongoing':rollover.ongoing if rollover else False,'basis':'monthly_plan_forecast_not_provider_settlement',
+        'conservation':'opening = used + expired + remaining; cap_forfeited is included in expired'}
     flow=[{'id':b['id'],'origin':b['origin'],'basis':b['basis'],'opening_usd':b['opening'],
            'used_usd':b['used'] if known else None,'expired_usd':b['expired'] if known else None,
            'remaining_usd':b['remaining'] if known else None,'source':b['source'],
@@ -213,7 +265,7 @@ def price_account(plan,usage,month_start,month_end):
         'remaining_prepaid':sum((b['remaining'] for b in buckets if b['origin']=='prepaid'),Decimal(0)),
         'legacy_prepaid_remaining':prepaid['remaining'],'priced_after_unit_quota':priced,
         'unit_coverage':unit_coverage,'channel_metered':channel_metered,'channel_missing':channel_missing,
-        'credit_flow':flow,'tier_usage':band_details,'allocation_order':events,
+        'credit_flow':flow,'monthly_credit_flow':monthly_flow,'tier_usage':band_details,'allocation_order':events,
         'basis':'pure_forecast_not_provider_settlement','unit_quota_flow':[
             {'model_id':model,'unit':unit,'opening_units':initial_quota[(model,unit)],
              'used_units':initial_quota[(model,unit)]-remaining if known else None,

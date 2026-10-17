@@ -15,7 +15,7 @@ from .providers import ProviderError,get_model
 from .cloud import pricing_model,_money,BudgetLedger
 from .money_allocation import allocate_usd
 from .account_admission import AccountRequestLimits
-from .account_pricing import GraduatedRate,OpeningCredit,UnitQuota,price_account,decimal_report
+from .account_pricing import GraduatedRate,OpeningCredit,UnitQuota,MonthlyCreditRollover,price_account,decimal_report
 
 
 class Strict(BaseModel):
@@ -103,6 +103,7 @@ class AccountPlan(Strict):
     billing_timezone:str=Field(default='UTC',min_length=1,max_length=100)
     graduated_rates:list[GraduatedRate]=Field(default_factory=list,max_length=100)
     carryover_credits:list[OpeningCredit]=Field(default_factory=list,max_length=200)
+    monthly_credit_rollover:MonthlyCreditRollover|None=None
     monthly_fee_usd:float=Field(default=0,ge=0,le=1000000)
     annual_upfront_usd:float|None=Field(default=None,ge=0,le=12000000)
     annual_payment_due:bool=False
@@ -131,6 +132,7 @@ class AccountPlan(Strict):
         if len({credit.id for credit in self.carryover_credits})!=len(self.carryover_credits) or any(credit.id.startswith('@') for credit in self.carryover_credits):raise ValueError('Кредитные остатки должны иметь уникальные ID без служебного префикса @.')
         if any(not isinstance(q,(int,float)) or isinstance(q,bool) or not math.isfinite(q) or q<0 for q in self.included_units.values()):raise ValueError('Квоты должны быть конечными неотрицательными количествами.')
         if self.annual_upfront_usd is not None and self.monthly_fee_usd:raise ValueError('Укажите месячный либо годовой тариф, чтобы не учитывать подписку дважды.')
+        if self.monthly_credit_rollover is not None and (self.included_units or self.included_model_units):raise ValueError('Перенос monthly credit описан только для USD; квоты модели/единицы нельзя автоматически переводить в деньги.')
         if self.included_credit_usd and (self.included_units or self.included_model_units):raise ValueError('Опишите включённую квоту кредитами USD либо единицами моделей; одно включение нельзя считать дважды.')
         return self
 
@@ -522,7 +524,7 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_account
         metered=max(Decimal(0),subtotal-coverage)
         missing=max(Decimal(0),metered-prepaid)
         advanced=None
-        if plan and (plan.graduated_rates or plan.carryover_credits or plan.prepaid_balance_usd or plan.included_units or plan.included_model_units or _exact_account_projection):
+        if plan and (plan.graduated_rates or plan.carryover_credits or plan.prepaid_balance_usd or plan.included_units or plan.included_model_units or plan.monthly_credit_rollover or _exact_account_projection):
             advanced=price_account(plan,usage,month_start,month_end)
             known &= advanced['known'];warnings.extend(advanced['warnings'])
             coverage,prepaid,metered,missing=(advanced[key] for key in ('coverage','prepaid_used','metered','missing'))
@@ -579,7 +581,7 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_account
                 'rounding':'shared invoice rounded up once to micro-USD; exact Decimal balances retained in this report',
                 'allocation_order_rule':'billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit',
                 'credit_flow':advanced['credit_flow'],'tier_usage':advanced['tier_usage'],
-                'unit_quota_flow':advanced['unit_quota_flow'],
+                'unit_quota_flow':advanced['unit_quota_flow'],'monthly_credit_flow':advanced['monthly_credit_flow'],
                 'allocation_order':advanced['allocation_order'] if known else None,'opening_month':scenario.month,
                 'legacy_prepaid_remaining_usd':advanced['legacy_prepaid_remaining'] if known else None,
                 'forecast_topup_unused_usd':max(Decimal(0),topup-missing) if known else None,
@@ -702,6 +704,16 @@ def project_budget(scenario:BudgetScenario|dict,*,data_dir:Path,months:int=2):
                 plan.carryover_credits.append(OpeningCredit(id=ident,amount_usd=amount,opening_month=next_month,
                     available_on=month,expires_on=expires,never_expires=plan.prepaid_never_expires,origin='prepaid',
                     source='Forecast remainder from '+current.month+'; not a purchased or provider-confirmed balance',basis='forecast_projection'))
+            monthly_flow=detail['monthly_credit_flow']
+            remaining=Decimal(monthly_flow['remaining_usd'])
+            if plan.monthly_credit_rollover is not None and remaining:
+                ident='forecast:'+current.month+':monthly-included'
+                if any(bucket.id==ident for bucket in plan.carryover_credits):
+                    raise ProviderError('Служебный ID месячного переноса совпал с существующим кредитом: '+ident)
+                plan.carryover_credits.append(OpeningCredit(id=ident,amount_usd=remaining,opening_month=next_month,
+                    available_on=month,expires_on=date.fromisoformat(monthly_flow['expires_on']),never_expires=False,
+                    origin='included',eligible_models=monthly_flow['eligible_models'],
+                    source=monthly_flow['source'],basis='forecast_projection'))
             plan.prepaid_balance_usd=0
             plan.annual_payment_due=False
             if len(plan.carryover_credits)>200:
@@ -726,7 +738,7 @@ def project_budget(scenario:BudgetScenario|dict,*,data_dir:Path,months:int=2):
         'no_paid_requests':True,'source_balance_mutated':False,
         'limitations':['Открывающий остаток введён пользователем; последующие остатки рассчитаны по календарю, а не подтверждены провайдером.',
             'Прогнозные пополнения не покупаются. Неизвестный тариф или срок останавливает цепочку; денежный reserve исполнения не уменьшается.',
-            'Включённая месячная квота обновляется по плану; в следующие месяцы переносятся только явно заданные датированные остатки и прогнозная предоплата.',
+            'Месячная квота обновляется по плану. Её остаток переносится только по явно заданному USD entitlement; старые сроки/модели не продлеваются. Датированные остатки и прогнозная предоплата учитываются отдельно.',
             'Годовая предоплата, разовая настройка и тестовые выпуски не повторяются; готовый запас последовательно расходуется.']}
 
 

@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="13.712881">
+<testsuite name="account-dimensional-v7.spec.ts" timestamp="2026-10-17T23:08:31.645Z" hostname="" tests="1" failures="0" skipped="0" time="6.166" errors="0">
+<testcase name="model quotas preserve input and output token units through calculate save reload" classname="account-dimensional-v7.spec.ts" time="6.166">
+</testcase>
+</testsuite>
+<testsuite name="monthly-credit-rollover-v7.spec.ts" timestamp="2026-10-17T23:08:31.645Z" hostname="" tests="1" failures="0" skipped="0" time="5.687" errors="0">
+<testcase name="explicit monthly grant rollover retains terms and changes next-month cash without spending" classname="monthly-credit-rollover-v7.spec.ts" time="5.687">
+</testcase>
+</testsuite>
+</testsuites>
