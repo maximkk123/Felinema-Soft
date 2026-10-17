@@ -1,0 +1,27 @@
+name: Diagnose immutable v0.9.2 release publication
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/release-recovery-v092]
+permissions:
+  contents: read
+concurrency:
+  group: release-recovery-v092
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record finite failure categories from the original checked run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: python scripts/release_recovery.py

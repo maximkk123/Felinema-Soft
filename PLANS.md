@@ -1758,3 +1758,19 @@ worker/browser, audit partial. AI/video/object tracking остаётся неп�
 Новые count-операции используют `<caller stage>:count_tokens`; неизменны hash полного запроса, общий project cache и identity. Старые generic rows остаются byte-equivalent, frozen basis генерации ссылается на исходный count_operation. Повтор между job не дублирует исходный расход. Оплаченный count без успешного резерва генерации виден в scope вызывающего этапа. Unknown старого точного запроса не обходит защиту через новое имя stage.
 
 Проверено60Python /20.88с, включая4новые регрессии с настоящим SQLite и синтетическим HTTP transport; внешних запросов нет. Evidence docs/demo/v7/gemini-count-scope-final.xml. Consumer старых generic count, cumulative world cap и guard смены thinking/profile при unknown выполняет audit_b2 отдельным checkpoint, не объявлены покрытыми одним stage fix. Следующий шаг — объединить producer/consumer и проверить реальный многоэтапный world расчёт. Все исходные финансовые строки и незавершённые изменения сохранены.
+## 17 октября — безопасная диагностика публикации неизменяемого v0.9.2
+
+Source receipt run39077197940: 1278 tests, 2 skipped, 0 failures; checks success,
+publication failure. Причина ещё не установлена. Прямой Actions API в облачной
+среде запрещён сетевой политикой; обход не выполнялся. Отдельный workflow только
+для codex/release-recovery-v092 читает исходный run/attempt, проверяет exact
+tag/commit/workflow identity и сохраняет конечные категории ошибок/этапов в
+receipt branch. Свободные имена этапов, команды, логи и окружение не экспортируются.
+Diagnostic checkpoint не изменяет Release, assets или tag.
+
+34 release/receipt/diagnostic tests прошли за2.78с; отчёт
+docs/demo/v7/release-recovery/diagnostic-tests.xml. Исторический gh CLI поддерживает
+draft lookup, поэтому невозможность draft upload не объявляется причиной без
+фактического receipt. Следующий шаг: root активирует diagnostic branch; затем
+конкретное исправление и отдельный retry exact checked artifact после проверки
+исходного JUnit/manifest SHA. Полный проект и выпуск пока не объявлены готовыми.
