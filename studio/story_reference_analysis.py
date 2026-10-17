@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 import time
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -18,9 +19,32 @@ from .runtime import atomic_json, ffmpeg, ffprobe, stop_process, Cancelled
 from .store import Conflict
 from .story_reference_models import ReferenceAnalysisRequest, ProfileObservation
 
-VERSION = "story-reference-interval-v2"
+VERSION = "story-reference-interval-v3"
 ID = re.compile(r"^[a-f0-9]{64}$")
-PTS = re.compile(r"\bn:\s*\d+\s+pts:.*?pts_time:([-+\d.eE]+)")
+SHOWINFO = re.compile(r"\[(?P<filter>(?:Parsed_)?showinfo[^\]]*)\]\s*(?P<body>.*)")
+
+
+def _showinfo_times(log):
+    """Use integer PTS and its rational clock, never showinfo's rounded %g text."""
+    clocks = {}
+    times = []
+    for line in log.splitlines():
+        message = SHOWINFO.search(line)
+        if not message:
+            continue
+        identity, body = message.group("filter", "body")
+        clock = re.search(r"config in time_base:\s*(-?\d+)/(-?\d+)", body)
+        if clock:
+            numerator, denominator = map(int, clock.groups())
+            if numerator <= 0 or denominator <= 0:
+                raise ValueError("Некорректная шкала времени кадра референса.")
+            clocks[identity] = Fraction(numerator, denominator)
+        if re.search(r"\bn:\s*\d+\s+pts:", body):
+            stamp = re.search(r"\bpts:\s*(-?\d+)\s+pts_time:", body)
+            if stamp is None or identity not in clocks:
+                raise ValueError("Не удалось определить точное время кадра референса.")
+            times.append(float(int(stamp.group(1)) * clocks[identity]))
+    return times
 
 
 def digest(value):
@@ -116,7 +140,7 @@ def _frame(path, root, ident, requested, end, edge, session, origin=0):
     _, log = session.run(_input(path, requested, end)+["-map", "0:v:0", "-an", "-vf",
         f"scale=w='max(2,trunc(min({edge},{edge}*dar)/2)*2)':h='max(2,trunc(min({edge},{edge}/dar)/2)*2)',setsar=1,showinfo", "-frames:v", "1",
         "-fps_mode", "passthrough", "-y", str(output)])
-    raw_times = [float(value) for value in PTS.findall(log)]
+    raw_times = _showinfo_times(log)
     times = [value-origin for value in raw_times]
     if not output.is_file() or not times or not requested-1e-5 <= times[0] < end+1e-5:
         output.unlink(missing_ok=True)
@@ -215,7 +239,7 @@ def analyze_reference(path, directory, request: ReferenceAnalysisRequest, ctx=No
             session.progress("scene_changes", interval=[start,end])
             _,log=session.run(_input(path,start,end)+["-map","0:v:0","-an","-vf",
                 f"scale=160:-2,select='gt(scene,{request.scene_threshold})',showinfo", "-frames:v","2001","-fps_mode","passthrough","-f","null","-"])
-            cuts=sorted(set(round(float(t)-origin,6) for t in PTS.findall(log) if start<float(t)-origin<end))
+            cuts=sorted(set(round(t-origin,6) for t in _showinfo_times(log) if start<t-origin<end))
             full_scan=len(cuts)<2000
             boundaries=[start]+cuts+[end]
             midpoints=[(a+b)/2 for a,b in zip(boundaries,boundaries[1:])]

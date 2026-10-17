@@ -621,3 +621,17 @@ Helper приведён к настоящему production invocation, все п
 размеры/масштаб/тайминги не менялись. Отчёты docs/demo/v7/release-0.9.1/.
 Следующий шаг: объединить PTS commit b3806d4 и повторить весь Ubuntu набор по
 точному финальному HEAD; два optional model/photo skips явно остаются в отчёте.
+
+### 2026-10-17 — exact reference PTS on Ubuntu release runtime
+
+- Reproduced the release suite in Ubuntu 24.04 / FFmpeg 6.1.1: 1251 passed,
+  6 failed, 2 skipped. One missing-built-frontend setup failure was separately
+  corrected and passed; native zoom has a lossless regression fix on the release
+  branch. Two Arabic font-resolution failures are under review there.
+- Fixed both actual reference timestamp failures: integer PTS × rational input
+  time base replaces rounded `showinfo pts_time`; analysis identity advances to
+  v3 while old approved profiles remain immutable/readable.
+- Verified 24 tests on each FFmpeg 6 and 7, with actual CFR/VFR decoding, source
+  clock, cuts and Story cache reuse. Evidence: docs/demo/v7/REFERENCE_PTS_PRECISION.md.
+- Next: integrate completed Story transfer, resolve release runtime findings and
+  publish a new patch tag only after its checks; continue remaining V7 work.
