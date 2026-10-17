@@ -1,0 +1,133 @@
+{
+  "version": "six-concepts-v1",
+  "files": [
+    "avatar.png",
+    "avatar-circle.png",
+    "banner.png",
+    "banner.jpg",
+    "banner-no-text.png",
+    "banner-safe-area.png",
+    "preview-tv.jpg",
+    "preview-desktop.jpg",
+    "preview-mobile.jpg",
+    "thumbnail-example.jpg",
+    "video-background.jpg",
+    "subtitle-example.png",
+    "hook-example.jpg",
+    "branding.json"
+  ],
+  "avatar": {
+    "width": 800,
+    "height": 800
+  },
+  "banner": {
+    "width": 2560,
+    "height": 1440,
+    "safe_area": [
+      507,
+      509,
+      2053,
+      932
+    ],
+    "text_boxes": [
+      [
+        577,
+        638,
+        1978,
+        728
+      ],
+      [
+        577,
+        818,
+        1008,
+        858
+      ]
+    ],
+    "max_bytes": 6291456
+  },
+  "provider": "local_pillow",
+  "api_cost_usd": 0,
+  "api_cost_scope": "local_composition_only; source_generation_accounted_separately",
+  "youtube_changes_applied": false,
+  "platform_logo_used": false,
+  "config": {
+    "enabled": false,
+    "channel_name": "Берега и открытия · браузер",
+    "template": "watermark",
+    "background_color": "#F3F0E7",
+    "accent_color": "#D95842",
+    "text_color": "#202723",
+    "font": "DejaVu Sans",
+    "opacity": 0.7,
+    "position": "top_right",
+    "scale": 0.23,
+    "margin": 0.045,
+    "frame_width": 4,
+    "start": 0.0,
+    "end": null,
+    "show_play_symbol": false,
+    "tagline": "Берега и открытия"
+  },
+  "art": {
+    "concept": "editorial",
+    "background_asset_id": "29893355afba4ee68cf1802ef8b98d70",
+    "avatar_asset_id": null,
+    "image_strength": 0.64,
+    "image_focus_x": 0.5,
+    "image_focus_y": 0.5,
+    "title_alignment": "concept"
+  },
+  "sources": {
+    "background": {
+      "asset_id": "29893355afba4ee68cf1802ef8b98d70",
+      "sha256": "cab2f53ff233679933eb1eb19c2741c8913a48b8aefcafd93410d99cb34a60bf",
+      "provenance": {
+        "provider": null,
+        "model": null,
+        "ai_generated": null,
+        "source_project_id": null,
+        "request_id": null
+      }
+    }
+  },
+  "templates": {
+    "thumbnail": {
+      "style": "editorial",
+      "font": "DejaVu Sans",
+      "text_color": "#202723",
+      "accent_color": "#D95842"
+    },
+    "subtitles": {
+      "font_family": "DejaVu Sans",
+      "font_color": "#202723",
+      "background_color": "#F3F0E7"
+    },
+    "hook": {
+      "background_color": "#F3F0E7",
+      "text_color": "#202723",
+      "font": "DejaVu Sans"
+    },
+    "visual_style": "Асимметричные цветовые плоскости, крупная рамка и газетный ритм."
+  },
+  "guidance": {
+    "source": "https://support.google.com/youtube/answer/2972003",
+    "reference_date": "2026-10-14",
+    "current_live_verification": false,
+    "note": "2560×1440 export; central safe crop scaled from 1546×423. Device crops are illustrative; actual viewport varies."
+  },
+  "sha256": {
+    "avatar.png": "ead662acb82aa3ea42b38a3111168add25052065c9d7523e5bf0fc48f2a7aaea",
+    "avatar-circle.png": "2abe6827de971147b1f77da295ebe6cc6f3b91dd04a9db8745e7aaa44bc1f784",
+    "banner.png": "8cd86c9a253c373873c30635749d1f7ff3bd28d135ddb657107df621b1aff45c",
+    "banner.jpg": "fb122004832abea9f021600f16528accb2b3c949b13284ebbc243eed7dc54421",
+    "banner-no-text.png": "8ec74383211fc1688cf57598b604e231b14c7b2c913cd7a2fca240d8476409d1",
+    "banner-safe-area.png": "a8f2bc296d3ed1d8e5149fd97a2d6d97caa74fcb9a7bdcad774ab403a762c414",
+    "preview-tv.jpg": "ac4c0a5e5d868b5ca4a391a668706424521f10d262e56ed190669c540d2d17a8",
+    "preview-desktop.jpg": "dac24dde407e703d82592e95a81efc66e058b708ebf8e559520dccf263f5ef89",
+    "preview-mobile.jpg": "9ae71f3bb692974be2236798237b0110c296bb98be6111d6df9958566cf3b1ee",
+    "thumbnail-example.jpg": "04e16e415add78cf2f9c531bceee74cccb2bf1789aa3a80ed965c5cb035b9dc5",
+    "video-background.jpg": "6a0e64a005adaa51505fd9e37873d43883e8ecdf5224a086ffd1c07c50d63a32",
+    "subtitle-example.png": "7dd2bb9b1ad86699e97b7c6eca4b4b7b4f893699c8bbf00e5983568b8b95ee61",
+    "hook-example.jpg": "f3a7bb8e7d4a582113c61cd4e524d56814bb21d0163b3d743528f448954f0b6f"
+  }
+}

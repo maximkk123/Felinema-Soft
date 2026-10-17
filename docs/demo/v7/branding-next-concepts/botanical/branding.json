@@ -1,0 +1,121 @@
+{
+  "version": "six-concepts-v1",
+  "files": [
+    "avatar.png",
+    "avatar-circle.png",
+    "banner.png",
+    "banner.jpg",
+    "banner-no-text.png",
+    "banner-safe-area.png",
+    "preview-tv.jpg",
+    "preview-desktop.jpg",
+    "preview-mobile.jpg",
+    "thumbnail-example.jpg",
+    "video-background.jpg",
+    "subtitle-example.png",
+    "hook-example.jpg",
+    "branding.json"
+  ],
+  "avatar": {
+    "width": 800,
+    "height": 800
+  },
+  "banner": {
+    "width": 2560,
+    "height": 1440,
+    "safe_area": [
+      507,
+      509,
+      2053,
+      932
+    ],
+    "text_boxes": [
+      [
+        803.0,
+        634,
+        1755.0,
+        739
+      ],
+      [
+        1027.0,
+        816,
+        1533.0,
+        858
+      ]
+    ],
+    "max_bytes": 6291456
+  },
+  "provider": "local_pillow",
+  "api_cost_usd": 0,
+  "api_cost_scope": "local_composition_only; source_generation_accounted_separately",
+  "youtube_changes_applied": false,
+  "platform_logo_used": false,
+  "config": {
+    "enabled": false,
+    "channel_name": "Тихие открытия",
+    "template": "watermark",
+    "background_color": "#102F2A",
+    "accent_color": "#D5BC76",
+    "text_color": "#F8F3DE",
+    "font": "DejaVu Sans",
+    "opacity": 0.7,
+    "position": "top_right",
+    "scale": 0.23,
+    "margin": 0.045,
+    "frame_width": 4,
+    "start": 0.0,
+    "end": null,
+    "show_play_symbol": false,
+    "tagline": "Связи живой природы"
+  },
+  "art": {
+    "concept": "botanical",
+    "background_asset_id": null,
+    "avatar_asset_id": null,
+    "image_strength": 0.64,
+    "image_focus_x": 0.5,
+    "image_focus_y": 0.5,
+    "title_alignment": "concept"
+  },
+  "sources": {},
+  "templates": {
+    "thumbnail": {
+      "style": "cinematic",
+      "font": "DejaVu Sans",
+      "text_color": "#F8F3DE",
+      "accent_color": "#D5BC76"
+    },
+    "subtitles": {
+      "font_family": "DejaVu Sans",
+      "font_color": "#F8F3DE",
+      "background_color": "#102F2A"
+    },
+    "hook": {
+      "background_color": "#102F2A",
+      "text_color": "#F8F3DE",
+      "font": "DejaVu Sans"
+    },
+    "visual_style": "Слои ландшафта, органические листья и спокойная композиция."
+  },
+  "guidance": {
+    "source": "https://support.google.com/youtube/answer/2972003",
+    "reference_date": "2026-10-14",
+    "current_live_verification": false,
+    "note": "2560×1440 export; central safe crop scaled from 1546×423. Device crops are illustrative; actual viewport varies."
+  },
+  "sha256": {
+    "avatar.png": "48a638a2cf7bf730b5360008bd293d2df3b016505adc4395dce4b44d0edee639",
+    "avatar-circle.png": "d06f7a7f0b72816be52d3b0b793dc72c82b17270631e8ffd3289c393c31ccd42",
+    "banner.png": "f9e39d0bc7a7ef13f5e9851880aeae5cb55693ed600d12a2a6d3a7d8cff814df",
+    "banner.jpg": "88e111d76ffcd9d1cc0a62ccded93e6d121a2c45ffa9ea6b54868d10b2ffbd67",
+    "banner-no-text.png": "9512f3bcd6a35f42fb9e1e29eef45edb1f99179c197bdd35997ae02811848275",
+    "banner-safe-area.png": "d89bb47ee671b7beb51157c7074b1b958a6edc1d638ce5048b635ef7c51cac10",
+    "preview-tv.jpg": "da4b65c23ebad588f797fa576a61df81efbca178948a00193e9e325fa229df05",
+    "preview-desktop.jpg": "b278068ba01a7fb7905952c28b567258c6267a40bb1c5bf747b4d7a6c034e82d",
+    "preview-mobile.jpg": "26feb4f9b5825175e37cbb30cb5c4cd95e14975395ef15e01d138aef8dd47e69",
+    "thumbnail-example.jpg": "73adb4ee17c00cc49cd77e6369172270352f8a0660484d043e445b150a81e6b5",
+    "video-background.jpg": "9270de19a21c872f39615f28362079b11572ea76edcc9edce6fd28b14fc91371",
+    "subtitle-example.png": "c5301e7f049ccbf2f74b096f816bdd33312a27efdffa7e29aa8a6e1c48d185f2",
+    "hook-example.jpg": "af9eabe57dda3ab7bb6abd4afdf79443edbec1b1c09cf17a43634d7f6d1b8d6f"
+  }
+}

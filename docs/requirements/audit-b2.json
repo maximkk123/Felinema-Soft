@@ -2956,18 +2956,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -2987,18 +3012,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3049,18 +3099,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3080,18 +3155,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3113,9 +3213,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -3129,10 +3235,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "No live authorized YouTube OAuth/test account session; external read-back and official browser creation have not been run."
@@ -3156,9 +3281,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -3172,10 +3303,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "No live authorized YouTube OAuth/test account session; external read-back and official browser creation have not been run."
@@ -3197,18 +3347,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3259,18 +3434,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3290,18 +3490,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3321,18 +3546,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3352,18 +3602,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3383,18 +3658,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3414,18 +3714,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3445,18 +3770,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3476,18 +3826,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3507,18 +3882,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3538,18 +3938,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3569,18 +3994,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3600,18 +4050,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3631,18 +4106,44 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness.",
+        "Recheck current official YouTube image/safe-area limits online; capability metadata explicitly records current_live_verification=false."
       ],
       "blockers": []
     },
@@ -3662,18 +4163,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3693,18 +4219,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3786,18 +4337,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3817,18 +4393,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3848,18 +4449,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3879,18 +4505,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3910,18 +4561,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -3986,9 +4662,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -4002,10 +4684,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Verify the implemented supported-field read-back with an authorized test YouTube account; finish manual name/handle/avatar in the official UI. Confirm current live banner API behavior, platform normalization and permission errors."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "No live authorized YouTube OAuth/test account session; external read-back and official browser creation have not been run."
@@ -4325,9 +5026,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -4341,10 +5048,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "No live authorized YouTube OAuth/test account session; external read-back and official browser creation have not been run."
@@ -4368,9 +5094,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -4384,10 +5116,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "No live authorized YouTube OAuth/test account session; external read-back and official browser creation have not been run."
@@ -4411,9 +5162,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -4427,10 +5184,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "No live authorized YouTube OAuth/test account session; external read-back and official browser creation have not been run."
@@ -4452,18 +5228,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -4483,18 +5284,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -4514,18 +5340,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -4545,18 +5396,43 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
     },
@@ -4578,9 +5454,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -4594,10 +5476,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "No live authorized YouTube OAuth/test account session; external read-back and official browser creation have not been run."
@@ -4619,18 +5520,44 @@
         "autotube/publisher.py",
         "frontend/src/ChannelOnboarding.tsx",
         "studio/thumbnail.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and field-level read-back semantics; verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness.",
+        "Recheck current official YouTube image/safe-area limits online; capability metadata explicitly records current_live_verification=false."
       ],
       "blockers": []
     },
@@ -4652,9 +5579,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -4668,10 +5601,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "No live authorized YouTube OAuth/test account session; external read-back and official browser creation have not been run."
@@ -4695,9 +5647,15 @@
         "studio/thumbnail.py",
         "tests/test_channel_profiles.py",
         "tests/test_channel_setup_v7.py",
-        "tests/test_publisher_readback_v7.py"
+        "tests/test_publisher_readback_v7.py",
+        "autotube/onboarding_projects.py",
+        "studio/brand_kits.py",
+        "studio/brand_generation.py",
+        "studio/channel_quota.py",
+        "frontend/src/BrandProjects.tsx",
+        "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "Fresh local SQLite persistence/concurrency and synthetic HTTP contract checks passed; actual external YouTube/OAuth read-back remains unverified. See the evidence report for scope and perceptual thumbnail comparison limits.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -4711,10 +5669,29 @@
           "junit": "docs/demo/v7/b2-publisher-readback-tests.xml",
           "count": 99,
           "note": "Bound draft/account verification, partial result rejection, field-level metadata/banner checks, durable read-back recovery and actual local image decoding/comparison; HTTP responses are synthetic, not live platform evidence."
+        },
+        {
+          "kind": "focused_local_and_http_contract_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+          "note": "122 passed; HTTP fixtures are not live OAuth or paid-provider evidence."
+        },
+        {
+          "kind": "actual_chromium_local_workflow",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-next-browser-tests.xml",
+          "note": "2 passed; six layouts, uploaded real PNG, actual kit, reload, local promotion; no external mutations."
+        },
+        {
+          "kind": "actual_local_artifacts",
+          "status": "decoded_and_reviewed",
+          "path": "docs/demo/v7/branding-next-concepts/verification.json",
+          "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
         }
       ],
       "missing_work": [
-        "Complete full wizard/brand artifact persistence and verify official creation/OAuth/branding with a user-owned test account when authorized."
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
         "Live user-owned YouTube test account/OAuth consent and explicit authorization for platform mutations required."

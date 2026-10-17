@@ -299,3 +299,11 @@ world state, dated claims, ASR crash recovery и combined reference browser.
 ## B2 isolated branding checkpoint — work in progress
 
 User requested immediate persistence before resource limits. Branch `codex/v7-branding` (base `ba0d1f0`) contains six real art layouts, independent project drafts, initial content bundle and unverified new generation/quota/UI integration. 18 art/setup tests passed; typecheck and a final local create/propose/CAS/render/promote smoke passed. Browser and finance/OAuth concurrency regressions remain unrun. Do not call this full §22 completion or merge automatically. Exact continuation and blockers: `docs/BRANDING_WIP_CHECKPOINT_RU.md`; granular checkpoint audit: `docs/requirements/b2-branding-checkpoint.json`. No live paid requests or YouTube mutations performed.
+
+## Брендинг: продолжение сохранённой feature-ветки, 17 октября 2026
+
+- Завершён локальный независимый onboarding draft: typed API, stale CAS, проверка владения deterministic profile ID и crash reconciliation без перезаписи пользовательских изменений. История начатой генерации/создания профиля сохраняется при попытке удаления.
+- Проверены полный резерв партии до HTTP, keyless replay готового результата, неизвестный исход без повторного POST, понижение лимита, отмена и правильный channel scope. Дополнительно воспроизведён и исправлен race отмены до reserve; красное доказательство сохранено.
+- Общий OS lock берётся до OAuth exchange; контракты проверяют отказ 101-му различному проверенному ID, гонку последнего места, откат токена и безопасный bind существующего manual account. Локальные записи имеют отдельный предел 1000.
+- Настоящий Chromium прошёл создание → шесть layouts → импорт → kit → reload → локальный профиль и отдельный сценарий сметы без оплаты. Сохранены три реальные композиции, PNG/JPEG/JSON, screenshots. Ошибка повреждённого импорта теперь отображается в UI.
+- Инструкции/ограничения: docs/BRANDING_V7_RU.md. Далее root интегрирует ветку, проверяет общий regression и связывает разовый setup cost с итоговым бюджетом после promotion. Live OAuth/платная генерация/обученная модель остаются непроверенными; полная приёмка §22 не заявляется.

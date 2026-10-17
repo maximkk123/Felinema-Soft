@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.461" timestamp="2026-10-17T20:50:06.763320+00:00" hostname="289de4c015c2"><testcase classname="tests.test_brand_generation_v7" name="test_cancel_before_batch_reserve_does_not_leave_unspent_hold" time="0.095"><failure message="AssertionError: assert ('batch_reserved' == 'batch_released'&#10;  &#10;  - batch_released&#10;  ?         ---&#10;  + batch_reserved&#10;  ?           +++)">project = (&lt;autotube.service.AutoTubeService object at 0x7f86e1f65280&gt;, &lt;autotube.onboarding_projects.OnboardingProjects object ...e, ...}, 'description': '', ...}, 'id': 'brand-1610056e2a314defbac5434a', ...}, 'e942a556-fe79-4064-9c77-c12a403afc4e')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f86e1f65400&gt;
+
+    def test_cancel_before_batch_reserve_does_not_leave_unspent_hold(project,monkeypatch):
+        service,_,row,request=project
+        actual=BudgetLedger.reserve_batch
+        def reserve(ledger,*args,**kwargs):
+            bg.cancel_generation(service,row['id'],request)
+            return actual(ledger,*args,**kwargs)
+        monkeypatch.setattr(BudgetLedger,'reserve_batch',reserve)
+        transport(monkeypatch,lambda _:pytest.fail('Cancelled before any provider request'))
+        from studio.runtime import Cancelled
+        with pytest.raises(Cancelled):run(project)
+        hold=BudgetLedger(service.data_dir).get('brand-hold:'+bg._hash([row['id'],request]))
+&gt;       assert hold['status']=='batch_released' and hold['reservation_micros']==0
+E       AssertionError: assert ('batch_reserved' == 'batch_released'
+E
+E         - batch_released
+E         ?         ---
+E         + batch_reserved
+E         ?           +++)
+
+tests/test_brand_generation_v7.py:184: AssertionError</failure></testcase></testsuite></testsuites>

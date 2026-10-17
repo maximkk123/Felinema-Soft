@@ -58,7 +58,7 @@ def _prepare(service,row,probe_runtime=False):
     prompt=(settings.prompt.strip() or '. '.join(str(document.get(field) or '') for field in ['niche','idea','mood','audience']))
     prompt+='\nUser content restrictions: '+json.dumps(document.get('restrictions',[]),ensure_ascii=False)
     prompt+='\nCreate an original visual background only. No lettering, logos, watermarks or UI. Leave the central horizontal area calm for local typography.'
-    errors=[];warnings=[];provider='local' if settings.mode=='local' else settings.provider;model=settings.image_model;unit=None
+    errors=[];warnings=[];price_evidence={'status':'no_external_api_charge','resource_cost_known':False};provider='local' if settings.mode=='local' else settings.provider;model=settings.image_model;unit=None
     width,height=settings.width,settings.height
     if settings.mode=='template':provider='local_pillow';model='six-concepts-v1';unit=0.
     elif provider=='local':
@@ -69,11 +69,12 @@ def _prepare(service,row,probe_runtime=False):
         model=settings.openai_image.model
         quote=openai_image_estimate(settings.openai_image,width=width,height=height,reference_count=len(references),reference_sha256=identities)
         errors.extend(quote['errors']);errors.extend(image_allowance_scope_errors(settings.openai_image,width=width,height=height,reference_count=len(references),reference_sha256=identities,prompt_characters=len(prompt)))
-        unit=quote['estimated_usd']
+        unit=quote['estimated_usd'];price_evidence={key:quote.get(key) for key in ('price_status','source','checked_at','unit','schema_commit','allowance_scope')}
     else:
         model='fal-ai/nano-banana-pro/edit' if references else model
         if references and settings.image_model!='fal-ai/nano-banana-pro':errors.append('Гибрид с референсом требует Nano Banana Pro edit либо OpenAI Images.')
         info=pricing_model(service.data_dir,model)
+        price_evidence={key:info.get(key) for key in ('price','price_4k_usd','pricing_status','source','pricing_checked_at','pricing_evidence_sha256')}
         if not info.get('pricing_verified'):errors.append('Текущий тариф генератора не подтверждён.')
         if model=='fal-ai/flux/schnell':
             if width*height>info['max_pixels']:errors.append('Размер выше предела FLUX Schnell.')
@@ -86,9 +87,9 @@ def _prepare(service,row,probe_runtime=False):
     if total is not None and total+summary['total_accounted_usd']>settings.setup_budget_usd:errors.append('Вместе с уже учтёнными операциями партия превышает общий лимит настройки.')
     quote={'kind':'one_time_brand_setup','provider':provider,'model':model,'count':settings.count,'native_width':width,'native_height':height,'export_width':2560,'export_height':1440,
         'per_request_allowance_usd':unit,'total_allowance_usd':total,'setup_budget_usd':settings.setup_budget_usd,'workspace_monthly_limit_usd':configuration.budget.monthly_limit_usd,
-        'paid_permission_present':approved,'errors':errors,'warnings':warnings,'confirmed_cost_usd':None,'existing_setup_accounting':summary,
+        'price_evidence':price_evidence,'paid_permission_present':approved,'errors':errors,'warnings':warnings,'confirmed_cost_usd':None,'existing_setup_accounting':summary,
         'reference_count':len(references),'reference_sha256':identities,'no_generation':True,'billing_confirmed':False}
-    quote['input_sha256']=_hash({'project':row['id'],'revision':row['revision'],'settings':settings.model_dump(),'prompt':prompt,'references':identities})
+    quote['input_sha256']=_hash({'project':row['id'],'revision':row['revision'],'settings':settings.model_dump(),'prompt':prompt,'references':identities,'price_evidence':price_evidence,'allowance_usd':total})
     return settings,references,prompt,quote
 
 
@@ -100,7 +101,7 @@ def _register(service,ident,request_id,index,path,metadata):
     target=service.data_dir/'assets'/(asset_id+path.suffix)
     try:
         prior=store.asset(asset_id)
-        if prior['hash']!=digest or not Path(prior['path']).is_file():raise Conflict('Готовый фон изменился; перезапись запрещена.')
+        if prior['hash']!=digest or not Path(prior['path']).is_file() or hashlib.sha256(Path(prior['path']).read_bytes()).hexdigest()!=digest:raise Conflict('Готовый фон изменился; перезапись запрещена.')
         return prior
     except NotFound:pass
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -120,7 +121,10 @@ def public_generation(service,manifest):
     for row in manifest.get('variants',[]):
         item=dict(row)
         if item.get('asset_id'):
-            asset=store.asset(item['asset_id']);path=Path(asset['path'])
+            try:asset=store.asset(item['asset_id'])
+            except NotFound:
+                item.update(status='unavailable',error='Фон удалён из медиатеки; генерация не запускалась.');result['variants'].append(item);continue
+            path=Path(asset['path'])
             if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=asset['hash']:item.update(status='unavailable',error='Фон отсутствует или изменён; генерация не запускалась.')
             item['url']=f"/api/assets/{asset['id']}/file"
         result['variants'].append(item)
@@ -133,13 +137,21 @@ def list_generations(service,ident):
 
 
 def generate_backgrounds(service,row,request_id,expected_revision,expected_quote):
-    folder=_folder(service,row['id'],request_id);folder.mkdir(parents=True,exist_ok=True)
+    # Serialize initial acceptance against draft deletion/promotion. Keep the
+    # directory as a durable request-history marker even if validation fails.
+    # No project lock is held while a provider runs, so edits/cancellation work.
+    with FileLock(str(service.directory/(row['id']+'.lock')),timeout=0):
+        with service.db() as db:
+            current=db.execute('SELECT * FROM onboarding_projects WHERE id=?',(row['id'],)).fetchone()
+        if not current:raise NotFound('Проект канала не найден; генерация не отправлена.')
+        row={**dict(current),'document':json.loads(current['document'])}
+        folder=_folder(service,row['id'],request_id);folder.mkdir(parents=True,exist_ok=True)
     with FileLock(str(folder/'.lock'),timeout=0):
         manifest_file=folder/'manifest.json';existing=json.loads(manifest_file.read_text()) if manifest_file.exists() else None
         if existing and len(existing.get('variants',[]))==existing['quote']['count'] and all(item.get('asset_id') for item in existing['variants']):
             existing['status']='completed';atomic_json(manifest_file,existing)
             ledger=BudgetLedger(service.data_dir);hold='brand-hold:'+_hash([row['id'],request_id])
-            if ledger.get(hold):ledger.release_batch_credit(hold,job_id=_job(row['id']))
+            if saved_hold:=ledger.get(hold):ledger.release_batch_credit(hold,job_id=_job(row['id']),channel_id=saved_hold['channel_id'])
             return public_generation(service,existing)
         if existing and existing['status']=='cancelled':raise Conflict('Эта партия отменена. Для новой генерации выберите новый UUID.')
         if not existing and row['revision']!=expected_revision:raise Conflict('Проект изменился после сметы. Пересчитайте её.')
@@ -156,6 +168,7 @@ def generate_backgrounds(service,row,request_id,expected_revision,expected_quote
         paid=quote['provider'] in {'fal','openai'}
         if paid and not existing and not service.config().budget.paid_operations_approved:raise ProviderError('Платные операции workspace не разрешены. Смета и локальное оформление доступны без оплаты.')
         if paid and not existing and not (get_key('openai',env_name=settings.openai_image.key_env) if quote['provider']=='openai' else get_key('fal')):raise ProviderError('Не подключён ключ выбранного API. Новая генерация не отправлена.')
+        effective_cap=min(settings.setup_budget_usd,BrandGenerationConfig.model_validate(row['document'].get('generator',{})).setup_budget_usd)
         job_id=_job(row['id']);ledger=BudgetLedger(service.data_dir)
         context=existing.get('context') if existing else {'workspace_monthly_limit_usd':service.config().budget.monthly_limit_usd,'local_batch_cancel_only':True}
         if not existing and row.get('channel_id'):
@@ -165,11 +178,15 @@ def generate_backgrounds(service,row,request_id,expected_revision,expected_quote
         manifest=existing or {'project_id':row['id'],'request_id':request_id,'revision':row['revision'],'document':row['document'],'context':context,'quote':quote,'status':'generating','variants':[],'kind':'one_time_brand_setup'}
         atomic_json(manifest_file,manifest)
         hold_hash='brand-hold:'+_hash([row['id'],request_id])
-        if paid:
-            hold,_=ledger.reserve_batch(request_hash=hold_hash,job_id=job_id,stage='setup_branding_hold',model=quote['model'],amount_usd=quote['total_allowance_usd'],budget_usd=settings.setup_budget_usd,
-                monthly_limit_usd=context['workspace_monthly_limit_usd'],channel_id=context.get('channel_id'),channel_daily_limit_usd=context.get('channel_daily_limit_usd'),channel_monthly_limit_usd=context.get('channel_monthly_limit_usd'),channel_timezone=context.get('channel_timezone','UTC'))
-            if hold['status']!='batch_reserved':raise Conflict('Резерв партии закрыт; новый запрос в этой партии не отправлен.')
-            ctx.execution_context['budget_batch_credit_hash']=hold_hash
+        try:
+            if paid:
+                hold,_=ledger.reserve_batch(request_hash=hold_hash,job_id=job_id,stage='setup_branding_hold',model=quote['model'],amount_usd=quote['total_allowance_usd'],budget_usd=effective_cap,
+                    monthly_limit_usd=context['workspace_monthly_limit_usd'],channel_id=context.get('channel_id'),channel_daily_limit_usd=context.get('channel_daily_limit_usd'),channel_monthly_limit_usd=context.get('channel_monthly_limit_usd'),channel_timezone=context.get('channel_timezone','UTC'))
+                if hold['status']!='batch_reserved':raise Conflict('Резерв партии закрыт; новый запрос в этой партии не отправлен.')
+                ctx.execution_context['budget_batch_credit_hash']=hold_hash
+        except Exception as exc:
+            manifest.update(status='interrupted',error=redact(str(exc))[:1500]);atomic_json(manifest_file,manifest)
+            raise
         try:
             for index in range(settings.count):
                 ctx.check_cancel()
@@ -178,11 +195,11 @@ def generate_backgrounds(service,row,request_id,expected_revision,expected_quote
                 scene=f'brand-{request_id}-{index}';seed=int(_hash(scene)[:8],16)%2147483648
                 output=folder/(f'background-{index}.'+(settings.openai_image.output_format if quote['provider']=='openai' else 'png'))
                 if quote['provider']=='fal':
-                    client=ProviderClient(service.data_dir,job_id,settings.setup_budget_usd,approved=service.config().budget.paid_operations_approved,ctx=ctx)
+                    client=ProviderClient(service.data_dir,job_id,effective_cap,approved=service.config().budget.paid_operations_approved,ctx=ctx)
                     try:metadata=client.generate_image(prompt,settings.image_model,settings.width,settings.height,output,references=references,scene_id=scene,seed=seed,operation_stage='setup_branding_image')
                     finally:client.close()
                 elif quote['provider']=='openai':
-                    metadata=generate_openai_image(settings.openai_image,prompt,output,ctx,width=settings.width,height=settings.height,references=references,budget_usd=settings.setup_budget_usd,paid_approved=service.config().budget.paid_operations_approved,scene_id=scene,operation_stage='setup_branding_image')
+                    metadata=generate_openai_image(settings.openai_image,prompt,output,ctx,width=settings.width,height=settings.height,references=references,budget_usd=effective_cap,paid_approved=service.config().budget.paid_operations_approved,scene_id=scene,operation_stage='setup_branding_image')
                 else:metadata=generate_local_image(settings.local_image,prompt,output,ctx,width=settings.width,height=settings.height,seed=seed,scene_id=scene,references=references)
                 metadata.update(provider=quote['provider'],model=quote['model'])
                 asset=_register(service,row['id'],request_id,index,output,metadata)
@@ -197,6 +214,12 @@ def generate_backgrounds(service,row,request_id,expected_revision,expected_quote
             raise
         finally:
             if (folder/'cancelled').exists():
+                # Cancellation can arrive after the manifest is visible but
+                # before reserve_batch commits. Its early release then sees no
+                # hold; the worker must release that subsequently created
+                # credit as well. Actual/unknown provider charges stay intact.
+                if paid:
+                    ledger.release_batch_credit(hold_hash,job_id=job_id,channel_id=context.get('channel_id'))
                 manifest['cancel_requested']=True
                 if manifest['status'] not in {'completed','outcome_unknown'}:manifest['status']='cancelled'
             atomic_json(manifest_file,manifest)
@@ -209,7 +232,7 @@ def cancel_generation(service,ident,request_id):
     if not path.is_file():raise NotFound('Партия фонов не найдена.')
     (folder/'cancelled').touch()
     ledger=BudgetLedger(service.data_dir);hold='brand-hold:'+_hash([ident,request_id])
-    if ledger.get(hold):ledger.release_batch_credit(hold,job_id=_job(ident))
+    if saved_hold:=ledger.get(hold):ledger.release_batch_credit(hold,job_id=_job(ident),channel_id=saved_hold['channel_id'])
     try:
         with FileLock(str(folder/'.lock'),timeout=0):
             manifest=json.loads(path.read_text());manifest['cancel_requested']=True

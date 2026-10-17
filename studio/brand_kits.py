@@ -174,7 +174,7 @@ def render_kit(output_dir:Path,config:BrandingConfig,art:BrandArtConfig|None=Non
         'visual_style':next(row['description'] for row in CONCEPTS if row['id']==art.concept)}
     files=['avatar.png','avatar-circle.png','banner.png','banner.jpg','banner-no-text.png','banner-safe-area.png','preview-tv.jpg','preview-desktop.jpg','preview-mobile.jpg','thumbnail-example.jpg','video-background.jpg','subtitle-example.png','hook-example.jpg','branding.json']
     metadata={'version':ART_VERSION,'files':files,'avatar':{'width':800,'height':800},'banner':{'width':2560,'height':1440,'safe_area':list(SAFE),'text_boxes':boxes,'max_bytes':6*1024*1024},
-        'provider':'local_pillow','api_cost_usd':0,'youtube_changes_applied':False,'platform_logo_used':False,'config':config.model_dump(),'art':art.model_dump(),'sources':source_identity or {},'templates':templates,
+        'provider':'local_pillow','api_cost_usd':0,'api_cost_scope':'local_composition_only; source_generation_accounted_separately','youtube_changes_applied':False,'platform_logo_used':False,'config':config.model_dump(),'art':art.model_dump(),'sources':source_identity or {},'templates':templates,
         'guidance':{'source':'https://support.google.com/youtube/answer/2972003','reference_date':'2026-10-14','current_live_verification':False,'note':'2560×1440 export; central safe crop scaled from 1546×423. Device crops are illustrative; actual viewport varies.'}}
     metadata['sha256']={name:hashlib.sha256((output_dir/name).read_bytes()).hexdigest() for name in files if name!='branding.json'}
     atomic_json(output_dir/'branding.json',metadata)
@@ -193,5 +193,5 @@ def resolve_art_sources(data_dir,art):
         digest=hashlib.sha256(path.read_bytes()).hexdigest()
         if digest!=asset['hash']:raise ValueError('Исходник оформления изменён; импортируйте его снова.')
         source_image(path)
-        paths[role]=path;identities[role]={'asset_id':ident,'sha256':digest}
+        paths[role]=path;identities[role]={'asset_id':ident,'sha256':digest,'provenance':{key:asset.get('metadata',{}).get(key) for key in ('provider','model','ai_generated','source_project_id','request_id')}}
     return paths,identities

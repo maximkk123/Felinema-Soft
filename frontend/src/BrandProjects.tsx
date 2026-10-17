@@ -7,6 +7,13 @@ import { OpenAIImageControls } from "./OpenAIImageControls";
 
 const steps: Record<string, string> = { draft: "Проект оформления", brand_ready: "Файлы подготовлены", awaiting_youtube_creation: "Ожидает официального шага YouTube", awaiting_oauth: "Ожидает OAuth", connected: "Подключён проверенный канал", branding_applied: "Поддерживаемые поля подтверждены", configured: "Настроен" };
 const formats: [string, string][] = [["story", "Story"], ["faceless", "Faceless"], ["edits", "Edits"], ["autocut", "AutoCut"], ["general", "General"]];
+function cleanDocument(value: Config): Config {
+  const result = { ...value };
+  for (const field of ["first_topics", "restrictions", "keywords"]) {
+    if (Array.isArray(result[field])) result[field] = result[field].map((text: string) => text.trim()).filter(Boolean);
+  }
+  return result;
+}
 export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: string) => Promise<void>; onClose: () => void }) {
   const [projects, setProjects] = useState<Config[]>([]);
   const [record, setRecord] = useState<Config | null>(null);
@@ -26,7 +33,7 @@ export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: 
   const change = (patch: Config) => { setDocument(value => ({ ...value, ...patch })); setDirty(true); setQuote(null); setRequestId(""); };
   const run = async (action: () => Promise<void>) => { setBusy(true); setError(""); try { await action(); } catch (e) { if (alive.current) setError((e as Error).message); } finally { if (alive.current) setBusy(false); } };
   const load = async (id: string) => { const value = await api<Config>(`/autotube/onboarding-projects/${id}`); const history = await api<Config>(`/autotube/onboarding-projects/${id}/generations`); if (!alive.current) return; accept(value); setBatches(history.batches); setQuote(null); setRequestId(""); };
-  const save = async () => { if (!record) throw new Error("Сначала создайте проект."); if (!dirty) return record; const value = await put(`/autotube/onboarding-projects/${record.id}`, { document, expected_revision: record.revision }); accept(value); await refreshList(); return value; };
+  const save = async () => { if (!record) throw new Error("Сначала создайте проект."); if (!dirty) return record; const value = await put(`/autotube/onboarding-projects/${record.id}`, { document: cleanDocument(document), expected_revision: record.revision }); accept(value); await refreshList(); return value; };
   const generate = async (id?: string) => {
     if (!record) return;
     const saved = await save();
@@ -40,7 +47,7 @@ export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: 
   const generator: Config = document.generator || {};
   return <section className="brand-projects" data-testid="brand-projects">
     <header className="channel-page-header"><div><span className="eyebrow">ПРОЕКТЫ КАНАЛОВ</span><h2>Идея, оформление и первый план</h2><p>Черновики не занимают лимит 100 подключённых YouTube-каналов. Шаблоны работают без API.</p></div><button className="button subtle" disabled={busy} onClick={() => run(async () => { if (record && dirty) await save(); onClose(); })}>К профилям каналов</button></header>
-    <div className="inline-actions"><button className="button primary" disabled={busy} onClick={() => run(async () => { accept(await post("/autotube/onboarding-projects", {})); setBatches([]); setQuote(null); await refreshList(); })}>Новый независимый проект</button>
+    <div className="inline-actions"><button className="button primary" disabled={busy} onClick={() => run(async () => { if (record && dirty) await save(); accept(await post("/autotube/onboarding-projects", {})); setRequestId(""); setBatches([]); setQuote(null); await refreshList(); })}>Новый независимый проект</button>
       <Select label="Сохранённый проект оформления" value={record?.id || ""} options={[["", "Выберите проект"], ...projects.map(value => [value.id, `${value.document.name} · v${value.revision}`] as [string, string])]} onChange={value => { if (value && !busy) void run(async () => { if (record && dirty) await save(); await load(value); }); }} /></div>
     {record && <fieldset disabled={busy} className="brand-project-editor">
       <p className="notice">{steps[record.state] || record.state} · версия {record.revision}{dirty ? " · есть несохранённые изменения" : ""}. YouTube-канал ещё не считается созданным по наличию этих файлов.</p>
@@ -52,8 +59,8 @@ export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: 
         <Field label="Настроение проекта"><input value={document.mood || ""} onChange={e => change({ mood: e.target.value })} /></Field>
         <Field label="Язык проекта"><input value={document.language || "ru"} onChange={e => change({ language: e.target.value })} /></Field>
         <Select label="Будущий формат" value={document.format || "story"} options={formats} onChange={value => change({ format: value })} />
-        <Field label="Ограничения проекта · по одному на строку"><textarea value={(document.restrictions || []).join("\n")} onChange={e => change({ restrictions: e.target.value.split("\n").filter(Boolean) })} /></Field>
-        <button className="button subtle" onClick={() => run(async () => { const value = await post("/autotube/onboarding-projects/propose", { document }); if (alive.current) change(value.document); })}>Предложить названия и первые темы · $0 API</button>
+        <Field label="Ограничения проекта · по одному на строку"><textarea value={(document.restrictions || []).join("\n")} onChange={e => change({ restrictions: e.target.value.split("\n") })} /></Field>
+        <button className="button subtle" onClick={() => run(async () => { const value = await post("/autotube/onboarding-projects/propose", { document: cleanDocument(document) }); if (alive.current) change(value.document); })}>Предложить названия и первые темы · $0 API</button>
         <p className="microcopy">Локальная редакционная заготовка. Не является исследованием спроса или проверкой доступности имени.</p>
         {!!document.name_options?.length && <Select label="Варианты названия" value={document.name_options.includes(document.name) ? document.name : ""} options={[["", "Собственное название"], ...document.name_options.map((name: string) => [name, name] as [string, string])]} onChange={value => { if (value) change({ name: value }); }} />}
         <Field label="Название проекта канала"><input value={document.name || ""} maxLength={100} onChange={e => change({ name: e.target.value })} /></Field>
@@ -61,10 +68,10 @@ export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: 
         <Field label="Желаемый handle проекта" hint="Доступность подтверждает YouTube."><input value={document.desired_handle || ""} onChange={e => change({ desired_handle: e.target.value })} /></Field>
         <Field label="Описание проекта канала"><textarea rows={4} value={document.description || ""} onChange={e => change({ description: e.target.value })} /></Field>
         <Field label="Краткая тема проекта"><input value={document.summary || ""} onChange={e => change({ summary: e.target.value })} /></Field>
-        <Field label="Ключевые слова проекта"><input value={(document.keywords || []).join(", ")} onChange={e => change({ keywords: e.target.value.split(",").map(value => value.trim()).filter(Boolean) })} /></Field>
+        <Field label="Ключевые слова проекта"><input value={(document.keywords || []).join(", ")} onChange={e => change({ keywords: e.target.value.split(",").map(value => value.trim()) })} /></Field>
       </section><section className="channel-card">
         <h3>Первый план работы</h3>
-        <Field label="Темы первых выпусков · по одной на строку"><textarea rows={5} value={(document.first_topics || []).join("\n")} onChange={e => change({ first_topics: e.target.value.split("\n").filter(Boolean) })} /></Field>
+        <Field label="Темы первых выпусков · по одной на строку"><textarea rows={5} value={(document.first_topics || []).join("\n")} onChange={e => change({ first_topics: e.target.value.split("\n") })} /></Field>
         <Field label="Концепция трейлера · необязательно"><textarea value={document.trailer_concept || ""} onChange={e => change({ trailer_concept: e.target.value })} /></Field><p className="microcopy">Это текстовый план. Генерация трейлера не запускается и требует отдельной сметы выпуска.</p>
         <Select label="Будущий режим проекта" value={document.operating_mode || "manual"} options={[["manual", "Ручная работа"], ["autotube", "AutoTube после отдельного включения"]]} onChange={value => change({ operating_mode: value })} />
         <Field label="Часовой пояс проекта"><input value={document.timezone || "Europe/Minsk"} onChange={e => change({ timezone: e.target.value })} /></Field>
@@ -101,6 +108,10 @@ export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: 
       </section>
     </fieldset>}
     {busy && <p role="status">Сохраняем или готовим материалы. Принятый запрос сохраняет свой идентификатор.</p>}
+    {busy && requestId && record && <button className="button subtle" onClick={async () => {
+      try { await post(`/autotube/onboarding-projects/${record.id}/generations/${requestId}/cancel`); }
+      catch (e) { if (alive.current) setError((e as Error).message); }
+    }}>Остановить оставшиеся варианты текущей партии</button>}
     {error && <p role="alert" className="notice error">{error}</p>}
   </section>;
 }

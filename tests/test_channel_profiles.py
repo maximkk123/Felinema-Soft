@@ -43,7 +43,14 @@ def test_one_hundred_profiles_and_isolated_edits(tmp_path):
     loaded=service.config();assert loaded.channels[73].production.master_prompt=='Changed only 73'
     assert all(not channel.production.master_prompt for channel in loaded.channels if channel.id!='c73')
     restarted,_=service_at(tmp_path);assert restarted.config().channels[73].production.resolution=='2160p'
-    with pytest.raises(ValueError,match='100'):service.save_channel({'id':'overflow'})
+    # Local drafts do not consume the distinct verified OAuth quota. That
+    # 100th/101st boundary, including cross-flow races, is tested separately in
+    # test_branding_quota_v7.py against credential-bound YouTube IDs.
+    service.save_channel({'id':'local-draft-101'})
+    assert len(service.config().channels)==101
+    config=service.config();config.channels.extend(Channel(id='draft-'+str(n)) for n in range(899))
+    service.save_config(config.model_dump())
+    with pytest.raises(ValueError,match='1000'):service.save_channel({'id':'overflow'})
 
 
 def test_new_manual_legacy_no_invented_approval(tmp_path):
@@ -454,7 +461,7 @@ def test_russian_source_snapshots_are_utf8_under_windows_default_encoding(tmp_pa
     service._verify_sources(episode)
 
 
-def test_manual_account_storage_supports_hundred_and_stops_101(tmp_path):
+def test_manual_pending_accounts_have_separate_storage_limit(tmp_path):
     from studio.publishing_api import PublishingService
     from studio.store import Store
     pub=YouTubePublisher(secrets_store=Secrets(),transport=httpx.MockTransport(lambda req:pytest.fail('No network request allowed')))
@@ -462,7 +469,12 @@ def test_manual_account_storage_supports_hundred_and_stops_101(tmp_path):
     with manual.db() as db:
         for index in range(100):db.execute('INSERT INTO accounts(id,name,status,created) VALUES(?,?,?,?)',(str(index),'Channel '+str(index),'disconnected','now'))
     assert len(manual.accounts())==100
-    with pytest.raises(ValueError,match='100'):manual.connect({},'http://127.0.0.1:8765/api/youtube/oauth/callback')
+    from autotube.publisher import AUTH_URL,TOKEN_URL
+    started=manual.connect({'client_json':{'installed':{'client_id':'fixture.apps.googleusercontent.com','client_secret':'fixture','auth_uri':AUTH_URL,'token_uri':TOKEN_URL}}},'http://127.0.0.1:8765/api/youtube/oauth/callback')
+    assert started['status']=='pending' and len(manual.accounts())==101
+    with manual.db() as db:
+        for index in range(101,1000):db.execute('INSERT INTO accounts(id,name,status,created) VALUES(?,?,?,?)',(str(index),'Draft '+str(index),'disconnected','now'))
+    with pytest.raises(ValueError,match='1000'):manual.connect({},'http://127.0.0.1:8765/api/youtube/oauth/callback')
 
 
 def test_actual_semantic_adapter_blocks_translation_and_renamed_retelling(tmp_path):

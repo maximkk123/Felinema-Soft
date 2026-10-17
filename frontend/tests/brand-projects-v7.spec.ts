@@ -1,0 +1,94 @@
+import { expect, test, type Page } from "@playwright/test";
+import { createHash, randomUUID } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+const evidence = "../docs/demo/v7/branding-next-browser";
+async function open(page: Page) {
+  await page.goto("/");
+  await page.getByRole("button", { name: "AutoTube", exact: true }).click();
+  await page.getByRole("tab", { name: "Каналы и календарь", exact: true }).click();
+  await page.getByRole("button", { name: "Создать новый канал", exact: true }).click();
+  return page.getByTestId("brand-projects");
+}
+test("independent draft to six layouts, imported source, real kit, restart and safe promotion", async ({ page, request }) => {
+  const config = await (await request.get("/api/autotube/config")).json();
+  const forbidden: string[] = [];
+  page.on("request", r => { if (r.method() === "POST" && /\/(connect|apply-branding|uploads|start|generations)$/.test(r.url())) forbidden.push(r.url()); });
+  const panel = await open(page);
+  await panel.getByRole("button", { name: "Новый независимый проект", exact: true }).click();
+  await panel.getByLabel("Ниша · можно оставить пустой", { exact: true }).fill("Берега и открытия");
+  await panel.getByRole("button", { name: "Предложить названия и первые темы · $0 API", exact: true }).click();
+  await panel.getByLabel("Название проекта канала", { exact: true }).fill("Берега и открытия · браузер");
+  await panel.getByLabel(/^Желаемый handle проекта/).fill("@coast-browser");
+  await panel.getByRole("textbox", { name: "Темы первых выпусков · по одной на строку", exact: true }).fill("Один маяк\nДва острова\nТри течения");
+  await panel.getByLabel("Время выпуска 1", { exact: true }).fill("15:45");
+  const previews = panel.locator(".brand-concept");
+  await expect(previews).toHaveCount(6);
+  const hashes = new Set<string>();
+  for (let index = 0; index < 6; index++) {
+    await previews.nth(index).click();
+    await expect(previews.nth(index)).toHaveAttribute("aria-pressed", "true");
+    const url = await previews.nth(index).locator("img").getAttribute("src");
+    hashes.add(createHash("sha256").update(await (await request.get(url!)).body()).digest("hex"));
+  }
+  expect(hashes.size).toBe(6);
+  await panel.getByLabel("Загрузить своё изображение", { exact: true }).setInputFiles({ name: "broken.png", mimeType: "image/png", buffer: Buffer.from("invalid image") });
+  await expect(panel.getByRole("alert")).toContainText("broken.png");
+  const sourceName = `browser-source-${randomUUID()}.png`;
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAIAAAAt/+nTAAAAuUlEQVR4nO3WyxGAIAwEUKUlO/JgT3ZhSZbiwYNfICGfHZEtgOyDMWM/THP35QR0AWkaAJ0GQKcB0BEBlnFVqlGecsDeHm4oBJx7Yw2//AaeVw58BDYg1hVl4AHSLSEGBoDSz99ABdCbORv+sYW4l+r5CHlAWRs3QwYg6eFjSAHkDRwMUYDWbGtDpVtI99pMH+EFYDHPznAH2E0yOvkCsP7gLM4/AD5rW31KLVvI8+9Fd1ZQP5ESxYkbqEVNUEo295wAAAAASUVORK5CYII=", "base64");
+  await panel.getByLabel("Загрузить своё изображение", { exact: true }).setInputFiles({ name: sourceName, mimeType: "image/png", buffer: png });
+  const source = panel.getByLabel("Собственное изображение для композиции", { exact: true });
+  await expect(source.locator("option").filter({ hasText: sourceName })).toHaveCount(1);
+  await source.selectOption({ label: sourceName });
+  await expect(panel.getByRole("alert")).toHaveCount(0);
+  await panel.getByRole("button", { name: "Сохранить черновик оформления", exact: true }).click();
+  const id = await panel.getByLabel("Сохранённый проект оформления", { exact: true }).inputValue();
+  expect((await (await request.get("/api/autotube/config")).json()).channels).toEqual(config.channels);
+  await panel.getByRole("button", { name: "Подготовить файлы шаблона · $0 API", exact: true }).click();
+  await expect(panel.getByAltText("Шапка на телефоне", { exact: true })).toBeVisible();
+  await expect.poll(() => panel.getByAltText("Шапка на телефоне", { exact: true }).evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1546);
+  const ready = await (await request.get(`/api/autotube/onboarding-projects/${id}`)).json();
+  expect(ready.kit_current).toBe(true);
+  expect(ready.kit.art.concept).toBe("editorial");
+  expect(ready.kit.sources.background.asset_id).toBeTruthy();
+  expect(ready.document.first_topics).toEqual(["Один маяк", "Два острова", "Три течения"]);
+  mkdirSync(evidence, { recursive: true });
+  for (const file of ["banner.png", "banner-no-text.png", "avatar-circle.png", "branding.json"]) {
+    const bytes = await (await request.get(ready.kit.urls[file])).body();
+    writeFileSync(`${evidence}/${file}`, bytes);
+    if (file !== "branding.json") expect(createHash("sha256").update(bytes).digest("hex")).toBe(ready.kit.sha256[file]);
+  }
+  await page.screenshot({ path: `${evidence}/draft-kit.png`, fullPage: true });
+  const reloaded = await open(page);
+  await reloaded.getByLabel("Сохранённый проект оформления", { exact: true }).selectOption(id);
+  await expect(reloaded.getByLabel("Название проекта канала", { exact: true })).toHaveValue("Берега и открытия · браузер");
+  await expect(reloaded.getByAltText("Шапка на телефоне", { exact: true })).toBeVisible();
+  await reloaded.getByRole("button", { name: "Настроить и проверить контент", exact: true }).click();
+  await expect(page.getByTestId("channel-onboarding")).toBeVisible();
+  const promoted = await (await request.get(`/api/autotube/onboarding-projects/${id}`)).json();
+  const after = await (await request.get("/api/autotube/config")).json();
+  const channel = after.channels.find((row: any) => row.id === promoted.channel_id);
+  expect(channel.scheduler_enabled).toBe(false);
+  expect(channel.publishing.enabled).toBe(false);
+  expect(channel.schedule[0].time).toBe("15:45");
+  expect(channel.youtube_channel_id).toBeFalsy();
+  const setup = await (await request.get(`/api/autotube/channels/${channel.id}/setup`)).json();
+  expect(setup.draft.banner_asset_id).toBe(ready.kit.assets.banner_asset_id);
+  expect(setup.branding_api_verified).toBe(false);
+  expect(forbidden).toEqual([]);
+  await page.screenshot({ path: `${evidence}/promoted-local-profile.png`, fullPage: true });
+  writeFileSync(`${evidence}/result.json`, JSON.stringify({ project_id: id, channel_id: channel.id, layout_count: hashes.size, uploaded_source_sha256: createHash("sha256").update(png).digest("hex"), kit_id: ready.kit.kit_id, scheduler_enabled: false, publishing_enabled: false, external_mutation_requests: forbidden, api_generation_requests: 0, live_oauth_verified: false }, null, 2));
+});
+test("API quote cannot grant payment and editing invalidates the visible quote", async ({ page, request }) => {
+  const before = await (await request.get("/api/autotube/config")).json();
+  expect(before.budget.paid_operations_approved).toBe(false);
+  const panel = await open(page);
+  await panel.getByRole("button", { name: "Новый независимый проект", exact: true }).click();
+  await panel.locator("summary").filter({ hasText: "Локальная модель, API или гибридный фон" }).click();
+  await panel.getByLabel("Способ подготовки фона", { exact: true }).selectOption("api");
+  await panel.getByRole("button", { name: "Рассчитать и проверить фон", exact: true }).click();
+  const generate = panel.getByRole("button", { name: "Создать указанные варианты фона", exact: true });
+  await expect(generate).toBeDisabled();
+  await panel.getByLabel("Промпт фона", { exact: true }).fill("A different background");
+  await expect(generate).toHaveCount(0);
+  expect((await (await request.get("/api/autotube/config")).json()).budget).toEqual(before.budget);
+});

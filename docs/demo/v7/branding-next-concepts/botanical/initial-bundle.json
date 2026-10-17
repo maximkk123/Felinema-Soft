@@ -1,0 +1,113 @@
+{
+  "idea": "",
+  "niche": "Связи живой природы",
+  "audience": "",
+  "mood": "",
+  "language": "ru",
+  "format": "story",
+  "restrictions": [],
+  "name": "Тихие открытия",
+  "name_options": [
+    "Новый взгляд · Связи живой природы",
+    "Истории рядом",
+    "Атлас открытий"
+  ],
+  "desired_handle": "@stories-66665b",
+  "handle_options": [
+    "@stories-66665b",
+    "@stories-66665b-studio",
+    "@stories-66665b-stories"
+  ],
+  "description": "Наблюдения и истории о Связи живой природы. Смотрите новые истории и наблюдения.",
+  "summary": "Связи живой природы",
+  "keywords": [
+    "Связи живой природы"
+  ],
+  "first_topics": [
+    "Связи живой природы: Почему это устроено именно так?",
+    "Связи живой природы: Неожиданная связь",
+    "Связи живой природы: Путь одного открытия"
+  ],
+  "trailer_concept": "Наблюдения и истории о Связи живой природы. Смотрите новые истории и наблюдения. Почему это устроено именно так?",
+  "schedule": [
+    {
+      "weekday": 0,
+      "time": "12:00",
+      "kind": "short"
+    }
+  ],
+  "timezone": "Europe/Minsk",
+  "operating_mode": "manual",
+  "network_profile_id": null,
+  "network_profile_version": null,
+  "branding": {
+    "enabled": false,
+    "channel_name": "Тихие открытия",
+    "template": "watermark",
+    "background_color": "#102F2A",
+    "accent_color": "#D5BC76",
+    "text_color": "#F8F3DE",
+    "font": "DejaVu Sans",
+    "opacity": 0.7,
+    "position": "top_right",
+    "scale": 0.23,
+    "margin": 0.045,
+    "frame_width": 4,
+    "start": 0.0,
+    "end": null,
+    "show_play_symbol": false,
+    "tagline": "Связи живой природы"
+  },
+  "art": {
+    "concept": "botanical",
+    "background_asset_id": null,
+    "avatar_asset_id": null,
+    "image_strength": 0.64,
+    "image_focus_x": 0.5,
+    "image_focus_y": 0.5,
+    "title_alignment": "concept"
+  },
+  "generator": {
+    "mode": "template",
+    "provider": "fal",
+    "image_model": "fal-ai/flux/schnell",
+    "local_image": {
+      "python": "",
+      "model_dir": "",
+      "model_fingerprint": "",
+      "runtime_fingerprint": "",
+      "device": "cpu",
+      "steps": 20,
+      "guidance_scale": 7.5,
+      "negative_prompt": "",
+      "cpu_threads": 4,
+      "timeout_seconds": 3600
+    },
+    "openai_image": {
+      "model": "gpt-image-2.5-sunburst-2026-09-08",
+      "quality": "high",
+      "background": "opaque",
+      "output_format": "png",
+      "key_env": "OPENAI_API_KEY",
+      "timeout_seconds": 300,
+      "request_cost_usd": null,
+      "full_cost_allowance_confirmed": false,
+      "allowance_scope": null,
+      "price_verified_at": "",
+      "price_source": "https://developers.openai.com/api/docs/pricing"
+    },
+    "count": 1,
+    "prompt": "",
+    "width": 1280,
+    "height": 720,
+    "setup_budget_usd": 2.0
+  },
+  "starter_production": null,
+  "source": {
+    "method": "local_editorial_template",
+    "model": null,
+    "api_cost_usd": 0,
+    "name_availability_verified": false,
+    "market_research_performed": false
+  }
+}

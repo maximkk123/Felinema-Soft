@@ -1,0 +1,121 @@
+{
+  "version": "six-concepts-v1",
+  "files": [
+    "avatar.png",
+    "avatar-circle.png",
+    "banner.png",
+    "banner.jpg",
+    "banner-no-text.png",
+    "banner-safe-area.png",
+    "preview-tv.jpg",
+    "preview-desktop.jpg",
+    "preview-mobile.jpg",
+    "thumbnail-example.jpg",
+    "video-background.jpg",
+    "subtitle-example.png",
+    "hook-example.jpg",
+    "branding.json"
+  ],
+  "avatar": {
+    "width": 800,
+    "height": 800
+  },
+  "banner": {
+    "width": 2560,
+    "height": 1440,
+    "safe_area": [
+      507,
+      509,
+      2053,
+      932
+    ],
+    "text_boxes": [
+      [
+        802.0,
+        629,
+        1758.0,
+        718
+      ],
+      [
+        961.0,
+        816,
+        1599.0,
+        858
+      ]
+    ],
+    "max_bytes": 6291456
+  },
+  "provider": "local_pillow",
+  "api_cost_usd": 0,
+  "api_cost_scope": "local_composition_only; source_generation_accounted_separately",
+  "youtube_changes_applied": false,
+  "platform_logo_used": false,
+  "config": {
+    "enabled": false,
+    "channel_name": "Система знаний",
+    "template": "watermark",
+    "background_color": "#071D30",
+    "accent_color": "#54D8DC",
+    "text_color": "#EDF9FF",
+    "font": "DejaVu Sans",
+    "opacity": 0.7,
+    "position": "top_right",
+    "scale": 0.23,
+    "margin": 0.045,
+    "frame_width": 4,
+    "start": 0.0,
+    "end": null,
+    "show_play_symbol": false,
+    "tagline": "Наука повседневных вещей"
+  },
+  "art": {
+    "concept": "technology",
+    "background_asset_id": null,
+    "avatar_asset_id": null,
+    "image_strength": 0.64,
+    "image_focus_x": 0.5,
+    "image_focus_y": 0.5,
+    "title_alignment": "concept"
+  },
+  "sources": {},
+  "templates": {
+    "thumbnail": {
+      "style": "cinematic",
+      "font": "DejaVu Sans",
+      "text_color": "#EDF9FF",
+      "accent_color": "#54D8DC"
+    },
+    "subtitles": {
+      "font_family": "DejaVu Sans",
+      "font_color": "#EDF9FF",
+      "background_color": "#071D30"
+    },
+    "hook": {
+      "background_color": "#071D30",
+      "text_color": "#EDF9FF",
+      "font": "DejaVu Sans"
+    },
+    "visual_style": "Чертёжная сетка, связанные узлы и орбитальная геометрия."
+  },
+  "guidance": {
+    "source": "https://support.google.com/youtube/answer/2972003",
+    "reference_date": "2026-10-14",
+    "current_live_verification": false,
+    "note": "2560×1440 export; central safe crop scaled from 1546×423. Device crops are illustrative; actual viewport varies."
+  },
+  "sha256": {
+    "avatar.png": "a929d6191359e620945c29a4a8de7643d8b552b45503509efda823e9e35ee948",
+    "avatar-circle.png": "49fe9eea07fdd6b6970a07d45ec69e290106b3839eb59c71fc46ba6a4d39d943",
+    "banner.png": "6eec19cfe04b64fcb54ada4dd40ec6117cec15443b9fa48be2586056a0157204",
+    "banner.jpg": "f901ddde0918d6f1e1584a63658208d9bf0d7d0abfbb5b98bd6cf4ebc7d2d55a",
+    "banner-no-text.png": "d988ce372c2228f4bdc23fdad751afe6aae446251f24a9114cd922b3535bc800",
+    "banner-safe-area.png": "5d750cc35ef8278d6451a93195fac30d26535875d6f795e529151d2db9dc1a7b",
+    "preview-tv.jpg": "f5aa8cb9d176490a01c403c4ac4800e8e7183c326edbcf6050f7e3a4dad14219",
+    "preview-desktop.jpg": "4056d4bb3cfaf981604453a80e5a979d652985c2a681df2d04e4ad28bc1ef747",
+    "preview-mobile.jpg": "e80f75eb277c61e5507d535271ba6ae4356ed1757cd16848a3ef895afee42a67",
+    "thumbnail-example.jpg": "b1675ebf39ac91df19f740ef6f4ad3f664c1e68337030ab664ccd1cc4f0fd66a",
+    "video-background.jpg": "7d54cd504b4dca51ba1ae2de4dd9c3e013ab18309e7862ee604f51ac364b1b64",
+    "subtitle-example.png": "b2fb58529f72759fe4929dbff910b670e285b426ad3c6399217f2654ba69234e",
+    "hook-example.jpg": "3108f7a5f242f90303a6ee14e7cccdddf1bb65dd66b15ccfc9f881f2af60e633"
+  }
+}

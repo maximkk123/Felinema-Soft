@@ -1,0 +1,30 @@
+{
+  "kind": "actual_local_compositions",
+  "packages": [
+    {
+      "concept": "botanical",
+      "folder": "docs/demo/v7/branding-next-concepts/botanical",
+      "kit_version": "six-concepts-v1",
+      "files_decoded": 13,
+      "api_cost_usd": 0,
+      "external_changes_applied": false
+    },
+    {
+      "concept": "technology",
+      "folder": "docs/demo/v7/branding-next-concepts/technology",
+      "kit_version": "six-concepts-v1",
+      "files_decoded": 13,
+      "api_cost_usd": 0,
+      "external_changes_applied": false
+    },
+    {
+      "concept": "atlas",
+      "folder": "docs/demo/v7/branding-next-concepts/atlas",
+      "kit_version": "six-concepts-v1",
+      "files_decoded": 13,
+      "api_cost_usd": 0,
+      "external_changes_applied": false
+    }
+  ],
+  "no_live_model_or_oauth_claim": true
+}

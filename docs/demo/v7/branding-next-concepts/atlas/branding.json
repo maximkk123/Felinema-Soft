@@ -1,0 +1,121 @@
+{
+  "version": "six-concepts-v1",
+  "files": [
+    "avatar.png",
+    "avatar-circle.png",
+    "banner.png",
+    "banner.jpg",
+    "banner-no-text.png",
+    "banner-safe-area.png",
+    "preview-tv.jpg",
+    "preview-desktop.jpg",
+    "preview-mobile.jpg",
+    "thumbnail-example.jpg",
+    "video-background.jpg",
+    "subtitle-example.png",
+    "hook-example.jpg",
+    "branding.json"
+  ],
+  "avatar": {
+    "width": 800,
+    "height": 800
+  },
+  "banner": {
+    "width": 2560,
+    "height": 1440,
+    "safe_area": [
+      507,
+      509,
+      2053,
+      932
+    ],
+    "text_boxes": [
+      [
+        577,
+        632,
+        1450,
+        718
+      ],
+      [
+        577,
+        816,
+        1294,
+        858
+      ]
+    ],
+    "max_bytes": 6291456
+  },
+  "provider": "local_pillow",
+  "api_cost_usd": 0,
+  "api_cost_scope": "local_composition_only; source_generation_accounted_separately",
+  "youtube_changes_applied": false,
+  "platform_logo_used": false,
+  "config": {
+    "enabled": false,
+    "channel_name": "Полевой атлас",
+    "template": "watermark",
+    "background_color": "#E8DFC5",
+    "accent_color": "#B75C38",
+    "text_color": "#263A34",
+    "font": "DejaVu Serif",
+    "opacity": 0.7,
+    "position": "top_right",
+    "scale": 0.23,
+    "margin": 0.045,
+    "frame_width": 4,
+    "start": 0.0,
+    "end": null,
+    "show_play_symbol": false,
+    "tagline": "География забытых маршрутов"
+  },
+  "art": {
+    "concept": "atlas",
+    "background_asset_id": null,
+    "avatar_asset_id": null,
+    "image_strength": 0.64,
+    "image_focus_x": 0.5,
+    "image_focus_y": 0.5,
+    "title_alignment": "concept"
+  },
+  "sources": {},
+  "templates": {
+    "thumbnail": {
+      "style": "editorial",
+      "font": "DejaVu Serif",
+      "text_color": "#263A34",
+      "accent_color": "#B75C38"
+    },
+    "subtitles": {
+      "font_family": "DejaVu Serif",
+      "font_color": "#263A34",
+      "background_color": "#E8DFC5"
+    },
+    "hook": {
+      "background_color": "#E8DFC5",
+      "text_color": "#263A34",
+      "font": "DejaVu Serif"
+    },
+    "visual_style": "Картографические линии, компас и бумажная редакционная карточка."
+  },
+  "guidance": {
+    "source": "https://support.google.com/youtube/answer/2972003",
+    "reference_date": "2026-10-14",
+    "current_live_verification": false,
+    "note": "2560×1440 export; central safe crop scaled from 1546×423. Device crops are illustrative; actual viewport varies."
+  },
+  "sha256": {
+    "avatar.png": "3439d34e5cd41c08e7095ca3c820a0817b2b3de5c34e90f679eb2c9d7af52acc",
+    "avatar-circle.png": "bc48f9a3a5f0ef4b926400cddcbb4f155be1429d2f5eb796cb74ae20b05af094",
+    "banner.png": "dda6b603feb1d722217185194c413325f71f82de222beb9f24883dfe553f2591",
+    "banner.jpg": "2d3cde2ca0977ea0babdbab59d7711b6ec8944f389b0361f9a3abdc66763395b",
+    "banner-no-text.png": "06b6ab2d53abe28226dd1e488fc4829b4db1175d0f4caef8fa70d9f060fdcb34",
+    "banner-safe-area.png": "88623819a915468906424609c9e55c413ad70460b7cfda3da5637b527300d84b",
+    "preview-tv.jpg": "54e8b7859b18ec02c181470ac9979ae11ec575973c005074c52d7350dd397534",
+    "preview-desktop.jpg": "9ac9feb80496e513c6f7adb930d977dfd9ee8ba497e3cb6df1fffda8e9ffa55e",
+    "preview-mobile.jpg": "fb895263158ab077530023e07e6c42533a186116ae60c5daedb54e6a0cd0160e",
+    "thumbnail-example.jpg": "9cdd72a43f30393f59fb83858ea979e685fb836eda368176ec328f1f3146c50f",
+    "video-background.jpg": "b37ac3e98e4127ba39f0f9f26203d53dec825f2969a7b45163ac3c7f4f7a222a",
+    "subtitle-example.png": "f24b57ab013060de6fce06a0c378ce0a2816d0a47e63d9c3fbaf5eff7f04e0d9",
+    "hook-example.jpg": "10d623302ae0a8d2bcb6b8c472825900a79d9ea08ed398a95dfada64fbd0ca29"
+  }
+}

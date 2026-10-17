@@ -9,8 +9,9 @@ import uuid
 from datetime import datetime,timezone
 from typing import Literal
 
-from fastapi import APIRouter,Body
+from fastapi import APIRouter,Body,Query
 from pydantic import BaseModel,ConfigDict,Field,field_validator
+from filelock import FileLock
 
 from studio.branding import BrandingConfig
 from studio.brand_generation import BrandGenerationConfig
@@ -60,7 +61,9 @@ class BrandProject(BaseModel):
     @classmethod
     def valid_zone(cls,value):
         from zoneinfo import ZoneInfo
-        ZoneInfo(value);return value
+        try:ZoneInfo(value)
+        except (KeyError,ValueError):raise ValueError('Неизвестный часовой пояс.') from None
+        return value
 
     @field_validator('name_options','handle_options','keywords','first_topics','restrictions')
     @classmethod
@@ -109,6 +112,8 @@ class OnboardingProjects:
         with service.db() as db:
             db.executescript('''CREATE TABLE IF NOT EXISTS onboarding_projects(id TEXT PRIMARY KEY,revision INTEGER NOT NULL,document TEXT NOT NULL,kit TEXT,channel_id TEXT,step TEXT NOT NULL DEFAULT 'draft',created TEXT NOT NULL,updated TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS onboarding_project_versions(project_id TEXT NOT NULL,revision INTEGER NOT NULL,document TEXT NOT NULL,created TEXT NOT NULL,PRIMARY KEY(project_id,revision));''')
+            if 'promotion_document' not in {row[1] for row in db.execute('PRAGMA table_info(onboarding_projects)')}:
+                db.execute('ALTER TABLE onboarding_projects ADD COLUMN promotion_document TEXT')
 
     @staticmethod
     def ident(value):
@@ -116,7 +121,7 @@ class OnboardingProjects:
         return value
 
     def _public(self,row):
-        value=dict(row);value['document']=json.loads(value['document']);value['kit']=json.loads(value['kit']) if value['kit'] else None
+        value=dict(row);value.pop('promotion_document',None);value['document']=json.loads(value['document']);value['kit']=json.loads(value['kit']) if value['kit'] else None
         value['youtube_channel_id']=None;value['oauth_verified']=False;value['state']=value['step']
         value['unfinished_steps']=['official_youtube_creation','oauth_binding','branding_application','schedule_activation']
         expected_brand={**value['document']['branding'],'channel_name':value['document']['name']}
@@ -158,6 +163,10 @@ class OnboardingProjects:
         return self.get(ident)
 
     def save(self,ident,document,expected_revision):
+        with FileLock(str(self.service.directory/(self.ident(ident)+'.lock')),timeout=0):
+            return self._save(ident,document,expected_revision)
+
+    def _save(self,ident,document,expected_revision):
         project=BrandProject.model_validate(document);ident=self.ident(ident)
         from studio.brand_kits import resolve_art_sources
         resolve_art_sources(self.directory,project.art)
@@ -209,6 +218,12 @@ class OnboardingProjects:
             project=BrandProject.model_validate(row['document']);channel_id=ident
             # A stable ID reconciles the crash after save_channel before link.
             existing=next((c for c in self.service.config().channels if c.id==channel_id),None)
+            with self.service.db() as db:
+                intent=db.execute('SELECT promotion_document FROM onboarding_projects WHERE id=?',(ident,)).fetchone()[0]
+            if existing is not None and not intent:
+                raise Conflict('Этот ID уже занят другим локальным профилем. Проект не присвоен и профиль не изменён.')
+            if intent and json.loads(intent)!=row['document']:
+                raise Conflict('Создание профиля было начато по другой версии. Сначала восстановите сохранённую версию проекта.')
             if existing is None:
                 production=project.starter_production or self.service.config().production.model_copy(deep=True)
                 production.format=project.format
@@ -225,6 +240,8 @@ class OnboardingProjects:
                     'network_profile_id':project.network_profile_id,'network_profile_version':project.network_profile_version,
                     'production':production.model_dump(),'branding':project.branding.model_dump()|{'channel_name':project.name},
                     'niche':{'mode':'references' if project.niche or project.idea else 'auto','text':project.niche or project.idea}}
+                with self.service.db() as db:
+                    db.execute('UPDATE onboarding_projects SET promotion_document=? WHERE id=?',(json.dumps(row['document'],ensure_ascii=False),ident))
                 channel=self.service.save_channel(value)
             else:channel=existing.model_dump(mode='json')
             draft={'name':project.name,'desired_handle':project.desired_handle,'description':project.description,'keywords':project.keywords,'language':project.language}
@@ -238,13 +255,53 @@ class OnboardingProjects:
             return {'project':self.get(ident),'channel':channel}
 
     def delete(self,ident,expected_revision):
+        with FileLock(str(self.service.directory/(self.ident(ident)+'.lock')),timeout=0):
+            return self._delete(ident,expected_revision)
+
+    def _delete(self,ident,expected_revision):
         with self.service.db() as db:
             row=db.execute('SELECT * FROM onboarding_projects WHERE id=?',(self.ident(ident),)).fetchone()
             if not row:raise NotFound('Проект не найден.')
             if row['revision']!=expected_revision:raise Conflict('Версия проекта изменилась.')
             if row['channel_id']:raise ValueError('Проект уже связан с локальным профилем. Его история сохраняется.')
+            if row['promotion_document']:raise ValueError('Начато создание локального профиля. Восстановите его перед изменением истории проекта.')
+            if any((self.directory/'brand-generations'/ident).glob('*')):
+                raise ValueError('Для проекта уже начата партия фонов. История запросов и расходов сохраняется.')
             db.execute('DELETE FROM onboarding_projects WHERE id=?',(ident,));db.execute('DELETE FROM onboarding_project_versions WHERE project_id=?',(ident,))
         return {'deleted':ident,'youtube_deleted':False}
+
+
+class CreateProjectRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    document:BrandProject=Field(default_factory=BrandProject)
+
+
+class DocumentRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    document:BrandProject
+
+
+class RevisionRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    expected_revision:int=Field(ge=1,strict=True)
+
+
+class SaveProjectRequest(RevisionRequest):
+    document:BrandProject
+
+
+class StepRequest(RevisionRequest):
+    step:Literal['draft','awaiting_youtube_creation','awaiting_oauth']
+
+
+class QuoteRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    probe_runtime:bool=False
+
+
+class GenerationRequest(RevisionRequest):
+    request_id:uuid.UUID
+    expected_quote:str=Field(pattern=r'^[0-9a-f]{64}$')
 
 
 def create_router(service):
@@ -252,35 +309,35 @@ def create_router(service):
     @router.get('')
     def listing():return {'projects':projects.list(),'connected_limit':100,'draft_limit':1000,'drafts_use_connected_quota':False,'concepts':CONCEPTS}
     @router.post('')
-    def create(body:dict=Body(default={})):return projects.create(body.get('document',{}))
+    def create(body:CreateProjectRequest=Body(default=CreateProjectRequest())):return projects.create(body.document.model_dump(mode='json'))
     @router.post('/propose')
-    def propose(body:dict=Body(...)):return {'document':propose_bundle(body['document']),'external_requests':0}
+    def propose(body:DocumentRequest):return {'document':propose_bundle(body.document.model_dump(mode='json')),'external_requests':0}
     @router.get('/{ident}')
     def get(ident:str):return projects.get(ident)
     @router.put('/{ident}')
-    def save(ident:str,body:dict=Body(...)):return projects.save(ident,body['document'],body['expected_revision'])
+    def save(ident:str,body:SaveProjectRequest):return projects.save(ident,body.document.model_dump(mode='json'),body.expected_revision)
     @router.post('/{ident}/prepare')
-    def prepare(ident:str,body:dict=Body(...)):return projects.prepare(ident,body['expected_revision'])
+    def prepare(ident:str,body:RevisionRequest):return projects.prepare(ident,body.expected_revision)
     @router.post('/{ident}/step')
-    def step(ident:str,body:dict=Body(...)):return projects.step(ident,body['step'],body['expected_revision'])
+    def step(ident:str,body:StepRequest):return projects.step(ident,body.step,body.expected_revision)
     @router.post('/{ident}/promote')
-    def promote(ident:str,body:dict=Body(...)):return projects.promote(ident,body['expected_revision'])
+    def promote(ident:str,body:RevisionRequest):return projects.promote(ident,body.expected_revision)
     @router.post('/{ident}/generation-quote')
-    def generation_quote(ident:str,body:dict=Body(default={})):
+    def generation_quote(ident:str,body:QuoteRequest=Body(default=QuoteRequest())):
         from studio.brand_generation import quote_generation
-        return quote_generation(service,projects.get(ident),probe_runtime=body.get('probe_runtime') is True)
+        return quote_generation(service,projects.get(ident),probe_runtime=body.probe_runtime)
     @router.get('/{ident}/generations')
     def generations(ident:str):
         from studio.brand_generation import list_generations
         projects.get(ident);return {'batches':list_generations(service,ident)}
     @router.post('/{ident}/generations')
-    def generate(ident:str,body:dict=Body(...)):
+    def generate(ident:str,body:GenerationRequest):
         from studio.brand_generation import generate_backgrounds
-        return generate_backgrounds(service,projects.get(ident),body['request_id'],body['expected_revision'],body['expected_quote'])
+        return generate_backgrounds(service,projects.get(ident),str(body.request_id),body.expected_revision,body.expected_quote)
     @router.post('/{ident}/generations/{request_id}/cancel')
-    def cancel(ident:str,request_id:str):
+    def cancel(ident:str,request_id:uuid.UUID):
         from studio.brand_generation import cancel_generation
-        projects.get(ident);return cancel_generation(service,ident,request_id)
+        projects.get(ident);return cancel_generation(service,ident,str(request_id))
     @router.delete('/{ident}')
-    def delete(ident:str,expected_revision:int):return projects.delete(ident,expected_revision)
+    def delete(ident:str,expected_revision:int=Query(ge=1)):return projects.delete(ident,expected_revision)
     return router

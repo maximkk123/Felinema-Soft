@@ -4,7 +4,7 @@
     4601,
     4820
   ],
-  "checkpoint_kind": "work_in_progress",
+  "checkpoint_kind": "local_scope_validated",
   "branch": "codex/v7-branding",
   "base": "ba0d1f0",
   "completion_claim": false,
@@ -37,25 +37,29 @@
   "status": "partial",
   "evidence": [
     {
-      "kind": "local_art_and_prior_setup_regressions",
-      "path": "docs/demo/v7/branding-next-art-tests.xml",
-      "result": "18 passed; before final generation/quota/UI integration"
+      "kind": "focused_local_and_http_contract_regression",
+      "path": "docs/demo/v7/branding-next-boundaries-tests.xml",
+      "result": "122 passed; no live API/OAuth calls"
     },
     {
-      "kind": "typecheck",
-      "result": "passed; CSS import added afterward"
+      "kind": "actual_chromium_local_workflow",
+      "path": "docs/demo/v7/branding-next-browser-tests.xml",
+      "result": "2 passed; local preparation/reload/promotion and no-payment quote"
     },
     {
-      "kind": "actual_local_smoke",
-      "result": "create/propose/CAS/save/render/promote passed; no external calls"
+      "kind": "actual_local_artifacts",
+      "path": "docs/demo/v7/branding-next-concepts/verification.json",
+      "result": "Three kits decoded and contact sheet reviewed"
+    },
+    {
+      "kind": "build",
+      "result": "npm run build passed"
     }
   ],
-  "continuation": "docs/BRANDING_WIP_CHECKPOINT_RU.md",
+  "continuation": "docs/BRANDING_V7_RU.md",
   "unverified": [
-    "New generation finance/retry/cancellation paths",
-    "Shared verified OAuth quota and bind concurrency",
-    "Browser end-to-end workflow",
-    "Three final demo packages",
-    "Live API/local trained model/OAuth/YouTube changes"
+    "Live API/local trained model/OAuth/YouTube changes",
+    "Current official image/safe-area limits online",
+    "Integrated setup-cost attribution and full wizard-to-test-video workflow"
   ]
 }

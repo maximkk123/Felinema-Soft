@@ -11,10 +11,23 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+from functools import lru_cache
 
 from filelock import FileLock
 
 LIMIT=100
+
+
+@lru_cache(maxsize=32)
+def _lock(path):
+    return FileLock(path,timeout=30)
+
+
+def connection_lock(directory):
+    directory=Path(directory).resolve();directory.mkdir(parents=True,exist_ok=True)
+    # One reentrant object per workspace permits the callback to hold the lock
+    # before finish_connect changes a token, then run acceptance inside it.
+    return _lock(str(directory/'.connected-channels.lock'))
 
 
 def _rows(path,query):
@@ -53,7 +66,7 @@ def quota_status(directory,*,stores=None):
 def accept_connection(directory,kind,ident,youtube_channel_id,*,stores=None):
     if kind not in {'manual','autotube'} or not re.fullmatch(r'UC[A-Za-z0-9_-]{22}',youtube_channel_id):raise ValueError('Нужен проверенный идентификатор YouTube.')
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
-    with FileLock(str(directory/'.connected-channels.lock'),timeout=30):
+    with connection_lock(directory):
         values=verified_bindings(directory,stores=stores,exclude=(kind,ident))
         ids={row['youtube_channel_id'] for row in values}
         if youtube_channel_id not in ids and len(ids)>=LIMIT:

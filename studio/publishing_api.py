@@ -147,6 +147,11 @@ class PublishingService:
         return {'id':ident,'account_id':ident,'status':'pending',**result}
 
     def callback(self,state,code):
+        from .channel_quota import connection_lock
+        with connection_lock(self.directory):
+            return self._callback_locked(state,code)
+
+    def _callback_locked(self,state,code):
         publisher=next((p for p in [self.publisher,*self._publishers.values()] if state in p.pending),None)
         if not publisher:raise ValueError('OAuth state is invalid or expired')
         pending=publisher.pending.get(state)

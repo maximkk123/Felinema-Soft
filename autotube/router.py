@@ -232,9 +232,9 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
             account=dict(found);real_id=account['youtube_channel_id'];token=source_secrets.get('token:'+account['id']);client=source_secrets.get('client:'+account['id'])
             if account['status']!='connected' or not token or token.get('youtube_channel_id')!=real_id or not client:raise ValueError('Для этого аккаунта нет подтверждённого OAuth.')
             if body.get('expected_youtube_channel_id')!=real_id:raise ValueError('Выбранный аккаунт изменился; проверьте channelId.')
-            if any(c.id!=channel_id and c.youtube_channel_id==real_id for c in service.config().channels):raise ValueError('Этот канал уже связан с другим профилем AutoTube.')
             target=service.publisher_for(channel);previous_token=target.secrets.get('token:'+channel_id);previous_client=target.secrets.get('client:'+channel_id)
             with accept_connection(service.data_dir,'autotube',channel_id,real_id,stores={'autotube':target.secrets,'manual':source_secrets}):
+                if any(c.id!=channel_id and c.youtube_channel_id==real_id for c in service.config().channels):raise ValueError('Этот канал уже связан с другим профилем AutoTube.')
                 try:
                     target.secrets.set('client:'+channel_id,client)
                     target.secrets.set('token:'+channel_id,token)
@@ -383,6 +383,11 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
 
     @router.get('/oauth/callback')
     def callback(state:str='',code:str=''):
+        from studio.channel_quota import connection_lock
+        with connection_lock(service.data_dir):
+            return finish_callback(state,code)
+
+    def finish_callback(state,code):
         try:
             publisher=next((p for p in [service.publisher,*service._publishers.values()] if state in p.pending),None)
             if not publisher:raise ValueError('OAuth state expired; restart connection')
