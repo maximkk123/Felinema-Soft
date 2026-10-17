@@ -1484,3 +1484,12 @@ guard — перед aerender. Доказательства: `docs/demo/v7/ae-pr
 Native layer/mask контракт с реальным видео A/B и контролами; real Adobe
 inventory/quality остаётся внешней проверкой.
 
+# Checkpoint 2026-10-17: Native keyed author cutout
+
+Approved bounded design от root `513beba`: существующий Overlay получает
+typed numeric keyframes и явный before/after subtitles compositing; роль
+author_cutout требует actual PNG alpha. Дизайн `docs/NATIVE_CUTOUT_LAYERS_V7_RU.md`.
+Сохраняются legacy defaults, source fragment cache identity и актуальные
+font/subtitle paths. Следующий шаг: исполнение FFmpeg, UI, настоящие A/B MP4,
+worker/browser, audit partial. AI/video/object tracking остаётся неподдержанным.
+
