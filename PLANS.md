@@ -603,3 +603,21 @@ production execute с единственным тестовым codec override C
 Обе проверки сохраняют visible motion, peak area >35% и duration, не пропускаются.
 Ubuntu2passed/3.03s; red/green JUnit и точные измерения сохранены рядом с eSpeak
 доказательствами. Полный Ubuntu/Windows/точный новый тег пока проверяются отдельно.
+
+Продолжение Ubuntu-проверки 0.9.1: полный snapshot ac474de получил1251passed,
+6failed,2skipped/453.77s; исходный неуспешный JUnit сохранён. Один boundary failure
+от отсутствующего frontend/dist в ручном snapshot: после добавления проверенного
+build точный test1passed, отчёт сохранён. Помимо уже разобранного zoom, выявлены
+2PTS failure (отдельный production fix root) и2Arabic bounds failure.
+
+Arabic trace доказал test-only расхождение: пиксельный helper не передавал fontsdir,
+libass подменял Noto Sans Arabic на системный DejaVuSans-Bold, хотя измерение
+использовало bundled Noto. Production preview/export уже указывают assets/fonts.
+Helper приведён к настоящему production invocation, все прежние строгие размеры,
+границы и2строки сохранены; дополнительно проверяется фактически выбранный font.
+Поздний fallback пунктуации допустим (Noto Hebrew не содержит U+002E), отсутствие
+шрифта для glyph запрещено. Финальные Ubuntu15passed/20.90s включают7pixel tests,
+5реальныхpreview и3полныхlocalmultilingualvideo; local7passed/1.49s. Production
+размеры/масштаб/тайминги не менялись. Отчёты docs/demo/v7/release-0.9.1/.
+Следующий шаг: объединить PTS commit b3806d4 и повторить весь Ubuntu набор по
+точному финальному HEAD; два optional model/photo skips явно остаются в отчёте.

@@ -85,3 +85,44 @@ python -m pytest tests/test_native_zoom_motion.py -q \
 The two temporary directories retain the complete production H.264 outputs.
 The CRF0 override is local to the lossless test and never changes application
 export quality, video/audio duration, or the production cache implementation.
+
+## First complete Ubuntu pass and bundled subtitle fonts
+
+The complete Ubuntu snapshot at `ac474de` returned **1251 passed, 6 failed,
+2 skipped / 453.77 s**, retained as `ubuntu-full-before-tests.xml`. This is a
+failed run, not a full-release verification. One failure was the manually
+assembled snapshot's initially missing `frontend/dist`; after adding the built
+frontend, its exact boundary test passed (`ubuntu-boundary-built-frontend-tests.xml`).
+One was the old lossy zoom assertion documented above. Two concerned rounded
+reference timestamps; their separate production fix is documented in
+`../REFERENCE_PTS_PRECISION.md`. The remaining two were Arabic pixel bounds.
+
+The subtitle test's FFmpeg invocation omitted `fontsdir`, although production
+preview/export already supply `assets/fonts`. Ubuntu has no system Noto package;
+libass's actual diagnostic showed:
+
+```text
+fontselect: (Noto Sans Arabic, 700, 0) -> /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf, 0, DejaVuSans-Bold
+```
+
+The test measured bundled Noto but rendered another font using Noto's font-cell
+correction. Production rendering did not have that mismatch. The corrected test
+passes the same bundled directory and quoted paths as production, retaining
+**every** original pixel-bound, visible-height, line-spacing and line-count
+assertion. It additionally requires the first actual font selection for the
+requested Arabic/CJK/Hebrew/Devanagari family to match and forbids unresolved
+fallback. A later fallback for punctuation is valid: Noto Hebrew does not cover
+U+002E, which libass resolves using DejaVu. An intermediate overly broad guard
+incorrectly disallowed that valid punctuation fallback; its failed report is
+retained as `ubuntu-font-guard-punctuation-before-tests.xml`.
+
+Final checks: **15 passed / 20.90 s / 0 skips** on Ubuntu, including all seven
+strict pixel tests, five real multilingual production style previews and three
+complete multilingual local videos. Local FFmpeg 7: **7 passed / 1.49 s**.
+The corresponding `*-subtitle-fonts-after-tests.xml` files preserve the results.
+No production font sizes, wrapping thresholds or subtitle text were changed.
+
+The first full run's two optional skips were recorded, not suppressed:
+installed Matplotlib photo/OpenCV fixture unavailable; isolated Diffusers runtime
+unavailable. Neither authorizes a model download nor establishes neural quality.
+A fresh complete run on the combined final release commit is still required.
