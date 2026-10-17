@@ -1,0 +1,259 @@
+{
+  "video_sha256": "09a1376df8aeadcabc60e66b5da468e34d835c05d88760fd95f93687f1cbddf0",
+  "script": "The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+  "script_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+  "blocks": {
+    "status": "rendered_and_decoded",
+    "semantic_visual_review": false,
+    "scenes": [
+      {
+        "id": "scene-001",
+        "block_id": "scene-001",
+        "text_version": "39580a8da134014582988a0ec416dbb756d89a587af0213de2c76c2a350eb47b",
+        "source_start": 0,
+        "source_end": 122,
+        "narration": "The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+        "heading": "Scene 1",
+        "target_duration_seconds": null,
+        "image_revision": 0,
+        "motion_revision": 0,
+        "voice_revision": 0,
+        "voice_revision_scope": null,
+        "image_asset_id": null,
+        "clip_asset_id": null,
+        "image_seed": 42,
+        "motion_seed": 42,
+        "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+        "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+        "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+        "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
+        "reference_profile_application": {
+          "visual_fields": [],
+          "motion_fields": [],
+          "source_media_inserted": false,
+          "rhythm_execution": null
+        },
+        "reference_palette": [],
+        "source_narration": "The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+        "speech_segments": [
+          {
+            "id": "scene-001",
+            "block_id": "scene-001",
+            "kind": "narration",
+            "text": "The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+            "source_text": "The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+            "source_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+            "start": 0.0,
+            "end": 7.171645833333334,
+            "voice": {
+              "source": "/tmp/pytest-of-agent/pytest-30/test_real_local_render_and_dur0/cache/story/voice/751c34a00346a83315be2457f55e59df9ec4d73535c4bb3d4aebff19b02d2f08/voice.wav",
+              "sha256": "65da86bd4570e1298450ea3eb1062087aa9c4c1ca99dc5c1916ef9c54692a387",
+              "cache_key": "751c34a00346a83315be2457f55e59df9ec4d73535c4bb3d4aebff19b02d2f08",
+              "measured_seconds": 7.171645833333334,
+              "pronunciation": {
+                "source_text": "The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+                "synthesis_text": "The measured box has three sides in this drawing. The image is a synthetic illustration of the supplied classroom example.",
+                "locale": "en",
+                "dictionary": null,
+                "matches": [],
+                "warnings": [],
+                "capabilities": {
+                  "provider": "local",
+                  "model": "fal-ai/inworld-tts",
+                  "plain_text_alias": true,
+                  "native_ipa": false,
+                  "native_ssml": false,
+                  "native_dictionary": false,
+                  "method": "application_plain_text_alias",
+                  "quality_verified": false,
+                  "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+                },
+                "effective_identity": null
+              }
+            }
+          }
+        ],
+        "start": 0.0,
+        "end": 7.171645833333334,
+        "duration": 7.171645833333334,
+        "voice": {
+          "cache_key": "751c34a00346a83315be2457f55e59df9ec4d73535c4bb3d4aebff19b02d2f08",
+          "source": "/tmp/pytest-of-agent/pytest-30/test_real_local_render_and_dur0/cache/story/voice/751c34a00346a83315be2457f55e59df9ec4d73535c4bb3d4aebff19b02d2f08/voice.wav",
+          "sha256": "65da86bd4570e1298450ea3eb1062087aa9c4c1ca99dc5c1916ef9c54692a387",
+          "measured_seconds": 7.171645833333334,
+          "render_seconds": 7.171645833333334,
+          "tempo_ratio": 1,
+          "padding_seconds": 0,
+          "request_revision": null
+        },
+        "image_generation_seed": 42,
+        "motion_generation_seed": 42,
+        "visual_references": [],
+        "image": {
+          "path": "/tmp/pytest-of-agent/pytest-30/test_real_local_render_and_dur0/cache/story/image/503c49e62bba133324b7f738f4fd3d5cd0339ce70603eeb342217e2599ffdb7b/image.png",
+          "sha256": "8c27a795d91baf817353d0428d45de5ac3784a353aca121874149b4483830d9c",
+          "type": "image",
+          "width": 1280,
+          "height": 720,
+          "duration": 0,
+          "has_audio": false,
+          "format": "PNG",
+          "cache_key": "503c49e62bba133324b7f738f4fd3d5cd0339ce70603eeb342217e2599ffdb7b",
+          "source_provider": "demo",
+          "actual_provider": null,
+          "source_quality": "original_cached_image",
+          "reference_conditioning_applied": false
+        },
+        "requested_motion_mode": "demo",
+        "motion_validation_status": "procedural_demo",
+        "clips": [
+          {
+            "path": "/tmp/pytest-of-agent/pytest-30/test_real_local_render_and_dur0/cache/story/motion/5c3f292c5a75c92253bd27a16055a6f5fc27cb95dc4d952c3d64cde391df8b99/motion.mp4",
+            "sha256": "8ab5bcc6b6382b468e54187164bd65f6ad03d066e397072ffc0fec9ff9f531e3",
+            "metadata": {
+              "type": "video",
+              "duration": 3.0,
+              "width": 854,
+              "height": 480,
+              "has_audio": false,
+              "video_codec": "h264",
+              "audio_codec": null,
+              "fps": "15/1",
+              "color_transfer": null,
+              "color_primaries": null,
+              "color_space": null,
+              "sample_rate": 0,
+              "bytes": 40929,
+              "video_start_time": 0.0,
+              "video_duration": 3.0,
+              "audio_start_time": null,
+              "audio_duration": null,
+              "decoded": true,
+              "verified": true,
+              "signal_checks": {
+                "black_intervals": [],
+                "audio_rms_db": null,
+                "audio_silent": false,
+                "av_start_delta_seconds": null,
+                "av_end_delta_seconds": null,
+                "warnings": [],
+                "semantic_lip_sync_verified": false
+              }
+            },
+            "actual_provider": {
+              "provider": "local_procedural_demo",
+              "model": "pillow-cloud-and-light-v1",
+              "ai_generated": false,
+              "motion": "independently moving clouds and glowing objects",
+              "native_width": 854,
+              "native_height": 480
+            },
+            "requested_motion_mode": "demo",
+            "motion_check": {
+              "status": "procedural_demo",
+              "visual_reviewed": false
+            },
+            "cache_key": "5c3f292c5a75c92253bd27a16055a6f5fc27cb95dc4d952c3d64cde391df8b99",
+            "cached": false,
+            "cycle_path": "/tmp/pytest-of-agent/pytest-30/test_real_local_render_and_dur0/cache/story/motion/5c3f292c5a75c92253bd27a16055a6f5fc27cb95dc4d952c3d64cde391df8b99/motion.mp4",
+            "cycle_sha256": "8ab5bcc6b6382b468e54187164bd65f6ad03d066e397072ffc0fec9ff9f531e3",
+            "measured_cycle_seconds": 3.0,
+            "repeats": 3
+          }
+        ],
+        "render_start": 0.0,
+        "render_end": 7.208333333333333,
+        "image_cache_key": "503c49e62bba133324b7f738f4fd3d5cd0339ce70603eeb342217e2599ffdb7b",
+        "rendered_segment": "/tmp/pytest-of-agent/pytest-30/test_real_local_render_and_dur0/render/scene-001.mp4",
+        "subtitle_file": "scene-001.ass",
+        "status": "rendered"
+      }
+    ],
+    "output": {
+      "width": 854,
+      "height": 480,
+      "fps": 24,
+      "codec": "h264",
+      "fit": "pad"
+    },
+    "duration": 7.208333333333333,
+    "config_snapshot": {
+      "file": "story-config-62c6e28b19b5c301fcab70cd01bbac2c3f8f1ad48792fd0cc036f70a710aaffd.json",
+      "sha256": "62c6e28b19b5c301fcab70cd01bbac2c3f8f1ad48792fd0cc036f70a710aaffd"
+    }
+  },
+  "metadata": {
+    "title": "Classroom evidence fixture",
+    "description": "Technical local demonstration.\n\nSynthetic illustrations; not documentary footage.\nSources (capture date is not the date of the underlying data):\nS1: Authored classroom example — https://example.org/classroom; data as of 2026-09-01; captured 2026-10-16T15:00:00+00:00",
+    "editorial_review": {
+      "enabled": true,
+      "status": "automated_review_passed",
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Authored classroom example",
+          "url": "https://example.org/classroom",
+          "asset_id": null,
+          "asset_sha256": null,
+          "excerpt": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing.",
+          "excerpt_sha256": "303aa9dbf4df5250cb2c3e9a20ad446e8d9a12a33fb585f5ec4f4e91450892e9",
+          "observed_at": "2026-10-16T15:00:00+00:00",
+          "data_as_of": "2026-09-01",
+          "date_basis": "dated 2026-09-01",
+          "method": "user_supplied",
+          "content": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing."
+        }
+      ],
+      "supported_points": [
+        {
+          "text": "Drawing has three sides",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "issues": [],
+      "script_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+      "request_sha256": "96259f064deaa8ab05d84922ede2bcd62dbbb56af20a1f97c177e29318e2a5be",
+      "sources_sha256": "951877e24f6531b8565e239319525908f26435ef22bb82989ef3f283abfc474e",
+      "truth_guarantee": false,
+      "claim_ledger": {
+        "schema_version": 1,
+        "script_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+        "sources_sha256": "951877e24f6531b8565e239319525908f26435ef22bb82989ef3f283abfc474e",
+        "claims": [
+          {
+            "id": "C1",
+            "kind": "fact",
+            "quote": "The measured box has three sides in this drawing.",
+            "script_start": 0,
+            "script_end": 49,
+            "scene_index": 0,
+            "support": "supported",
+            "citations": [
+              {
+                "source_id": "S1",
+                "quote": "The measured box has three sides in this drawing.",
+                "excerpt_start": 33,
+                "excerpt_end": 82
+              }
+            ],
+            "qualification": ""
+          }
+        ],
+        "unsupported_claim_ids": [],
+        "integrity_checked": true,
+        "truth_guarantee": false,
+        "coverage": "Declared important claims; reviewer must assess omissions across the full script"
+      }
+    },
+    "factual_disclosure": {
+      "kind": "synthetic_illustration",
+      "text": "Synthetic illustrations; not documentary footage.",
+      "truth_guarantee": false
+    }
+  },
+  "decoded": true,
+  "external_api_calls": 0,
+  "scope": "Actual local eSpeak/FFmpeg MP4, synthetic local graphics; editorial HTTP contract fixtures only, not factual truth or live model quality."
+}

@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="2.8936119999999996">
+<testsuite name="factual-claims-v7.spec.ts" timestamp="2026-10-17T21:00:28.063Z" hostname="" tests="1" failures="0" skipped="0" time="2.098" errors="0">
+<testcase name="factual source snapshots and distinct dates survive real UI save/reload and sensitive preflight blocks" classname="factual-claims-v7.spec.ts" time="2.098">
+</testcase>
+</testsuite>
+</testsuites>

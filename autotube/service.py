@@ -364,18 +364,19 @@ class AutoTubeService:
                 hostname=urlsplit(profile.base_url).hostname
                 provider='local' if hostname in {'localhost','127.0.0.1','::1'} else 'openai' if hostname=='api.openai.com' else 'openai_compatible'
             editorial_stages.append({'stage':'autotube_'+role,'provider':provider,'model':profile.model,'units':count,'unit':'reserved_call','estimated_usd':cost,'price_verified':True,'price_status':'local_no_external_api_cost' if profile.provider=='local_model' else 'conservative_workflow_reservation','source':profile.gemini.price_source if provider=='gemini' else profile.base_url})
-        if config.editorial_review.enabled:
+        if config.editorial_review.enabled and production.factual.source_mode=='search':
             editorial_stages.append({'stage':'autotube_research_search','provider':'tavily','model':'search/basic','units':1,'unit':'reserved_call','estimated_usd':max(.05,config.llm.reservation_usd_per_call),'price_verified':True,'price_status':'conservative_workflow_reservation','source':'https://docs.tavily.com/documentation/api-credits'})
         editorial=sum(stage['estimated_usd'] for stage in editorial_stages)
         amount+=editorial
-        readiness_errors=[]
-        if not production.fiction and not config.editorial_review.enabled:
-            readiness_errors.append('Factual AutoTube requires enabled source and script review before generation')
+        from .factual import factual_readiness
+        factual=factual_readiness(production,config.editorial_review,data_dir=self.data_dir)
+        readiness_errors=factual['errors']
         return {'effective_story':effective_story,'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,
+
                 'editorial_profiles':{role:effective_llm_config(config,role).model_dump() for role in set(roles) if effective_llm_config(config,role).model},
                 'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,
                 'within_budget':not readiness_errors and estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,
-                'readiness_errors':readiness_errors,'story':estimate,'publishing':'never','scheduler_started':False}
+                'readiness_errors':readiness_errors,'factual_readiness':factual,'story':estimate,'publishing':'never','scheduler_started':False}
 
     def _forecast_schedule_groups(self,channel,month):
         from zoneinfo import ZoneInfo
@@ -767,7 +768,9 @@ class AutoTubeService:
                         raise ValueError('Generated story does not match the selected scene count; no visual generation was started')
                     blocks=[{'block_id':f'scene-{index+1:03d}','text':scene.narration,'heading':scene.heading,'visual_prompt':scene.visual_query,'motion_prompt':scene.motion_prompt} for index,scene in enumerate(script.scenes)]
                     story=type(story).model_validate(story.model_dump()|{'input_mode':'script','script_source':'generated','script_text':narration,'adapt_script':False,'title':script.title,'story_blocks':blocks})
-                elif story.script_text: workflow.review(story.script_text)
+                elif story.script_text:
+                    claim_scenes=[{'narration':block.text,'heading':block.heading} for block in story.story_blocks] if story.story_blocks else None
+                    workflow.review(story.script_text,scenes=claim_scenes)
                 from studio.cloud import budget_summary
                 editorial_cost=budget_summary(self.data_dir,'autotube:'+episode['id'])['total_accounted_usd']
                 if editorial_cost:
@@ -1025,10 +1028,13 @@ class AutoTubeService:
             if not channel.enabled: continue
             effective,channel=self.channel_config(channel.id,config)
             production=effective.production
+            from .factual import factual_readiness
+            factual=factual_readiness(production,effective.editorial_review,data_dir=self.data_dir)
+            checks.append({'name':channel.id+':factual_readiness','ok':factual['ready'],'detail':factual})
             if effective.editorial_review.enabled:
                 from .agents import secret_present
                 from .config import effective_llm_config
-                checks.append({'name':channel.id+':editorial_review','ok':secret_present('tavily') and bool(effective_llm_config(effective,'researcher').model) and bool(effective_llm_config(effective,'quality').model) and effective.budget.paid_operations_approved,'detail':'Enabled review requires Tavily, researcher/quality models and paid approval; no request sent'})
+                checks.append({'name':channel.id+':editorial_review','ok':(production.factual.source_mode=='provided' or secret_present('tavily')) and all(bool(effective_llm_config(effective,role).model) and (effective_llm_config(effective,role).provider=='local_model' or effective.budget.paid_operations_approved) for role in ('researcher','quality')),'detail':'Enabled review requires supplied snapshots or Tavily, researcher/quality models and paid approval for remote roles; no request sent'})
             if production.format in {'story','faceless'}:
                 try:
                     from .story import preflight_story
@@ -1279,7 +1285,7 @@ class AutoTubeService:
             slot=next_available_slot(channel,channel.timezone,now,occupied,episode['kind'],config.scheduler.min_lead_minutes)
             self._update(episode['id'],slot=slot); episode['slot']=slot
         video=self.video_file(episode['id']); journal=self.directory/'episodes'/episode['id']/'upload_state.json'
-        result=publisher.upload(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video=video,metadata=json.loads(episode['metadata']),journal=journal,publishing_enabled=config.publishing.enabled,publish_at=episode['slot'],made_for_kids=config.publishing.made_for_kids,contains_synthetic_media=config.publishing.contains_synthetic_media,category_id=config.publishing.category_id)
+        result=publisher.upload(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video=video,metadata=json.loads(episode['metadata']),journal=journal,publishing_enabled=config.publishing.enabled,publish_at=episode['slot'],made_for_kids=config.publishing.made_for_kids,contains_synthetic_media=config.publishing.contains_synthetic_media or bool(json.loads(episode['metadata']).get('factual_disclosure',{}).get('kind') in {'synthetic_illustration','reconstruction'}),category_id=config.publishing.category_id)
         self._update(episode['id'],state=result['state'],video_id=result['video_id'],next_attempt_at=0,error=None)
         try:
             thumbnail=self.thumbnail_file(episode['id'])

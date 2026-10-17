@@ -1,0 +1,19 @@
+{
+  "source": {
+    "id": "S-e0bd1873-6d49-4dda-9976-f11956720720",
+    "title": "Учебная заметка",
+    "url": "https://example.org/classroom",
+    "asset_id": null,
+    "asset_sha256": null,
+    "excerpt": "Заметка от 2026-09-01. На учебном рисунке три стороны.",
+    "excerpt_sha256": "2b4daaa2589d57bcbcb0b625c8c347e554960fea36599009388c45b0f873a44a",
+    "observed_at": "2026-10-17T21:00:29.750000+00:00",
+    "data_as_of": "2026-09-01",
+    "date_basis": "от 2026-09-01",
+    "method": "user_supplied"
+  },
+  "other_channels_preserved": true,
+  "medical_blocked": true,
+  "external_requests": 0,
+  "scope": "Actual Chromium/API config save/reload and read-only preflight; no live factual-source verification."
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CreativePolicyControls } from "./CreativePolicyControls";
 import { CreativeOutputProfiles } from "./CreativeOutputProfiles";
+import { FactualControls, FactualEvidenceReport } from "./FactualControls";
 import {
   Check,
   Heart,
@@ -802,6 +803,7 @@ export function ChannelWorkspace({
             <div className="channel-two-columns">
               <section className="channel-card">
                 <h3>Формат и исходники</h3>
+                <FactualControls key={selectedId} production={production} onChange={prod} channelId={selectedId} />
                 <Select
                   label="Формат канала"
                   value={production.format}
@@ -1690,6 +1692,7 @@ export function ChannelWorkspace({
                 </button>
                 <hr />
                 <h3>Тестовый выпуск этого канала — без публикации</h3>
+                {episodes.filter(item=>item.channel===selectedId).map(item=>{let metadata:Config={};try{metadata=typeof item.metadata==='string'?JSON.parse(item.metadata):item.metadata||{}}catch{return null}return <FactualEvidenceReport key={item.id} metadata={metadata}/>})}
                 <Toggle
                   label="Короткий предварительный образец"
                   value={testPreview}

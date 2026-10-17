@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="13" skipped="0" tests="31" time="1.123" timestamp="2026-10-17T20:55:45.103572+00:00" hostname="289de4c015c2"><testcase classname="tests.test_factual_claims_v7" name="test_dates_are_distinct_and_unknown_is_never_filled_from_capture" time="0.001" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change0-timezone]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change1-day is out of range]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change2-date-basis]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change3-digest]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change4-without credentials]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change5-attributed URL]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change6-together]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change7-Extra inputs]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_actual_imported_asset_bytes_checked_not_database_hash" time="0.005" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-entire current script]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-script quote]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-actual narration scene]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-unknown source]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-evidence quote]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-actual spoken quote]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_scene_assignment_requires_complete_narration_and_preserves_unicode_offsets" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[children]" time="0.052"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415ccfd370&gt;
+category = 'children'
+
+    @pytest.mark.parametrize('category',['children','medical','financial','legal','political','news','other_sensitive'])
+    def test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor(tmp_path,monkeypatch,category):
+&gt;       service,config,_,workflow=factual_setup(tmp_path,category=category)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block0')
+manual_claims = True, policy_changes = {'category': 'children'}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415ccfd340&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415d139520&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'category': 'children', 'provided_claims': {'claims': ({'citations': ({...}...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[medical]" time="0.026"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cdb2f90&gt;
+category = 'medical'
+
+    @pytest.mark.parametrize('category',['children','medical','financial','legal','political','news','other_sensitive'])
+    def test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor(tmp_path,monkeypatch,category):
+&gt;       service,config,_,workflow=factual_setup(tmp_path,category=category)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block1')
+manual_claims = True, policy_changes = {'category': 'medical'}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdb2960&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cdaf320&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'category': 'medical', 'provided_claims': {'claims': ({'citations': ({...},...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[financial]" time="0.026"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cdb34a0&gt;
+category = 'financial'
+
+    @pytest.mark.parametrize('category',['children','medical','financial','legal','political','news','other_sensitive'])
+    def test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor(tmp_path,monkeypatch,category):
+&gt;       service,config,_,workflow=factual_setup(tmp_path,category=category)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block2')
+manual_claims = True, policy_changes = {'category': 'financial'}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdb33e0&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cdb2a80&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'category': 'financial', 'provided_claims': {'claims': ({'citations': ({......: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[legal]" time="0.026"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cdbc1d0&gt;
+category = 'legal'
+
+    @pytest.mark.parametrize('category',['children','medical','financial','legal','political','news','other_sensitive'])
+    def test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor(tmp_path,monkeypatch,category):
+&gt;       service,config,_,workflow=factual_setup(tmp_path,category=category)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block3')
+manual_claims = True, policy_changes = {'category': 'legal'}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdbc200&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cdb2660&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'category': 'legal', 'provided_claims': {'claims': ({'citations': ({...},),...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[political]" time="0.029"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cdbcc20&gt;
+category = 'political'
+
+    @pytest.mark.parametrize('category',['children','medical','financial','legal','political','news','other_sensitive'])
+    def test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor(tmp_path,monkeypatch,category):
+&gt;       service,config,_,workflow=factual_setup(tmp_path,category=category)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block4')
+manual_claims = True, policy_changes = {'category': 'political'}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdbc1a0&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415eedcd40&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'category': 'political', 'provided_claims': {'claims': ({'citations': ({......: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[news]" time="0.030"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block5')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cdb2d20&gt;
+category = 'news'
+
+    @pytest.mark.parametrize('category',['children','medical','financial','legal','political','news','other_sensitive'])
+    def test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor(tmp_path,monkeypatch,category):
+&gt;       service,config,_,workflow=factual_setup(tmp_path,category=category)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block5')
+manual_claims = True, policy_changes = {'category': 'news'}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdb0a40&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cdaf320&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'category': 'news', 'provided_claims': {'claims': ({'citations': ({...},), ...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[other_sensitive]" time="0.026"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block6')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cdb2660&gt;
+category = 'other_sensitive'
+
+    @pytest.mark.parametrize('category',['children','medical','financial','legal','political','news','other_sensitive'])
+    def test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor(tmp_path,monkeypatch,category):
+&gt;       service,config,_,workflow=factual_setup(tmp_path,category=category)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_sensitive_candidate_block6')
+manual_claims = True, policy_changes = {'category': 'other_sensitive'}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdb33e0&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cdb2360&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'category': 'other_sensitive', 'provided_claims': {'claims': ({'citations':...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label[change0-adapted after]" time="0.027"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_review_cannot_be_bypassed0')
+change = {'story': {'adapt_script': True}}, message = 'adapted after'
+
+    @pytest.mark.parametrize('change,message',[
+        ({'story':{'adapt_script':True}},'adapted after'),
+        ({'factual':{'visual_disclosure':'documentary_sources'}},'documentary source footage'),
+    ])
+    def test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label(tmp_path,change,message):
+&gt;       _,config,_,_=factual_setup(tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_review_cannot_be_bypassed0')
+manual_claims = True, policy_changes = {}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdbd520&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cdbeea0&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'provided_claims': {'claims': ({'citations': ({...},), 'id': 'C1', 'kind': ...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label[change1-documentary source footage]" time="0.025"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_review_cannot_be_bypassed1')
+change = {'factual': {'visual_disclosure': 'documentary_sources'}}
+message = 'documentary source footage'
+
+    @pytest.mark.parametrize('change,message',[
+        ({'story':{'adapt_script':True}},'adapted after'),
+        ({'factual':{'visual_disclosure':'documentary_sources'}},'documentary source footage'),
+    ])
+    def test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label(tmp_path,change,message):
+&gt;       _,config,_,_=factual_setup(tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_review_cannot_be_bypassed1')
+manual_claims = True, policy_changes = {}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdbc980&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cdbd790&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'provided_claims': {'claims': ({'citations': ({...},), 'id': 'C1', 'kind': ...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_manual_bundle_quotes_no_search_fee_and_keeps_two_review_roles" time="0.026"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_manual_bundle_quotes_no_s0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cc43c20&gt;
+
+    def test_manual_bundle_quotes_no_search_fee_and_keeps_two_review_roles(tmp_path,monkeypatch):
+&gt;       service,config,_,workflow=factual_setup(tmp_path)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_manual_bundle_quotes_no_s0')
+manual_claims = True, policy_changes = {}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cc42a80&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cdbe720&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'provided_claims': {'claims': ({'citations': ({...},), 'id': 'C1', 'kind': ...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_changed_policy_source_dates_cannot_reuse_acceptance" time="0.031"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_changed_policy_source_dat0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cc42420&gt;
+
+    def test_changed_policy_source_dates_cannot_reuse_acceptance(tmp_path,monkeypatch):
+&gt;       service,config,episode,workflow=factual_setup(tmp_path)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_changed_policy_source_dat0')
+manual_claims = True, policy_changes = {}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cc41d00&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415ea30290&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'provided_claims': {'claims': ({'citations': ({...},), 'id': 'C1', 'kind': ...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_missing_and_unsupported_claims_cannot_reach_media_generation" time="0.026"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_missing_and_unsupported_c0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415cdbd790&gt;
+
+    def test_missing_and_unsupported_claims_cannot_reach_media_generation(tmp_path,monkeypatch):
+&gt;       _,_,_,workflow=factual_setup(tmp_path,manual_claims=False)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_missing_and_unsupported_c0')
+manual_claims = False, policy_changes = {}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415cdbf4d0&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415ccfd250&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'provided_claims': None, 'source_mode': 'provided', 'sources': [{'asset_id'...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase><testcase classname="tests.test_factual_claims_v7" name="test_actual_api_reports_sensitive_block_without_mutation_or_calls" time="0.137" /><testcase classname="tests.test_factual_claims_v7" name="test_real_local_render_and_durable_claim_report" time="0.027"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for Production&#10;story.script_source&#10;  Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_real_local_render_and_dur0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f415c9f3200&gt;
+
+    def test_real_local_render_and_durable_claim_report(tmp_path,monkeypatch):
+&gt;       service,config,episode,workflow=factual_setup(tmp_path)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-15/test_real_local_render_and_dur0')
+manual_claims = True, policy_changes = {}
+service = &lt;autotube.service.AutoTubeService object at 0x7f415c9e5ca0&gt;
+config = AutoTubeConfig(version=2, mode='live', language='en', timezone='Europe/Minsk', production=Production(format='story', m...=None, key_ref='shared', reservation_usd_per_call=None, max_output_tokens=None, timeout_seconds=None, json_mode=None)})
+_ = &lt;autotube.workflows.Workflow object at 0x7f415cc4f0b0&gt;
+raw = {'aspect_ratio': 'horizontal', 'factual': {'provided_claims': {'claims': ({'citations': ({...},), 'id': 'C1', 'kind': ...: None, 'data_as_of': '2026-09-01', 'date_basis': 'dated 2026-09-01', ...}]}, 'fiction': False, 'format': 'story', ...}
+
+    def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
+        service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+        raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'provided','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
+        raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
+                        'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
+&gt;       config.production=Production.model_validate(raw);config.channels[0].production=config.production
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for Production
+E       story.script_source
+E         Input should be 'user' or 'generated' [type=literal_error, input_value='provided', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_factual_claims_v7.py:47: ValidationError</failure></testcase></testsuite></testsuites>

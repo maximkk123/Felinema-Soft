@@ -3486,9 +3486,12 @@
         "autotube/illustrations.py",
         "autotube/story.py",
         "autotube/writer_plan.py",
-        "frontend/src/AutoTube.tsx"
+        "frontend/src/AutoTube.tsx",
+        "autotube/factual.py",
+        "autotube/router.py",
+        "frontend/src/FactualControls.tsx"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" XDG_CACHE_HOME=/workspace/.cache .venv/bin/python -m pytest -q tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autopilot_v7.py tests/test_autotube.py tests/test_budget_providers_v7.py tests/test_pipelines_v7.py tests/test_pipeline_review_v7.py tests/test_budget_alternatives_review_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
         "docs/demo/v7/python-regression.xml",
@@ -3496,12 +3499,16 @@
         "docs/demo/v7/bounded-writer/README.md",
         "docs/demo/v7/bounded-writer/python-tests.xml",
         "docs/demo/v7/bounded-writer/browser-tests.xml",
-        "docs/demo/v7/bounded-writer/verification.json"
+        "docs/demo/v7/bounded-writer/verification.json",
+        "docs/FACTUAL_CLAIMS_RU.md",
+        "docs/demo/v7/factual-claims/backend-tests.xml",
+        "docs/demo/v7/factual-claims/browser-tests.xml",
+        "docs/demo/v7/factual-claims/render-evidence.json"
       ],
-      "missing_work": "Need explicit sensitive-content category/capability gating and dated/hash-bound claim-level fact/estimate/hypothesis provenance. The new guard does not detect sensitive content labeled fiction and does not verify factual truth or experts.",
+      "missing_work": "Automatic reliable classification of arbitrary topics, specialized verification routes, and autonomous selection of another eligible candidate remain. The explicit general category cannot by itself prove an arbitrary topic is non-sensitive.",
       "blockers": [],
-      "current_state": "Production.fiction=False cannot bypass source/script review by disabling it: generated/direct review paths fail before requests, and the quote records a readiness blocker. Existing supported-source review remains an automated judgment, not a truth guarantee.",
-      "last_reconciled": "2026-10-15"
+      "current_state": "Explicit sensitive categories share a pre-spend blocker in estimate, doctor and Workflow; supplied snapshots and an automated reviewer cannot impersonate a specialized verifier. No requests are sent for the seven declared sensitive categories.",
+      "last_reconciled": "2026-10-17"
     },
     {
       "id": "A-L01776",
@@ -3736,9 +3743,12 @@
         "autotube/story.py",
         "autotube/writer_plan.py",
         "autotube/service.py",
-        "frontend/src/AutoTube.tsx"
+        "frontend/src/AutoTube.tsx",
+        "autotube/factual.py",
+        "autotube/router.py",
+        "frontend/src/FactualControls.tsx"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" XDG_CACHE_HOME=/workspace/.cache .venv/bin/python -m pytest -q tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autopilot_v7.py tests/test_autotube.py tests/test_budget_providers_v7.py tests/test_pipelines_v7.py tests/test_pipeline_review_v7.py tests/test_budget_alternatives_review_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -3746,12 +3756,16 @@
         "docs/demo/v7/bounded-writer/README.md",
         "docs/demo/v7/bounded-writer/python-tests.xml",
         "docs/demo/v7/bounded-writer/browser-tests.xml",
-        "docs/demo/v7/bounded-writer/verification.json"
+        "docs/demo/v7/bounded-writer/verification.json",
+        "docs/FACTUAL_CLAIMS_RU.md",
+        "docs/demo/v7/factual-claims/backend-tests.xml",
+        "docs/demo/v7/factual-claims/browser-tests.xml",
+        "docs/demo/v7/factual-claims/render-evidence.json"
       ],
-      "missing_work": "Need explicit sensitive-content category/capability gating and dated/hash-bound claim-level fact/estimate/hypothesis provenance. The new guard does not detect sensitive content labeled fiction and does not verify factual truth or experts.",
+      "missing_work": "Full final-spoken and packaging review, automatic coverage of every important assertion, live sources/model quality and real long-form factual acceptance remain. Hook/commentary/translation/pronunciation additions are temporarily blocked in factual production until their final text can be bound and reviewed; fiction remains unchanged.",
       "blockers": [],
-      "current_state": "Production.fiction=False cannot bypass source/script review by disabling it: generated/direct review paths fail before requests, and the quote records a readiness blocker. Existing supported-source review remains an automated judgment, not a truth guarantee.",
-      "last_reconciled": "2026-10-15"
+      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth.",
+      "last_reconciled": "2026-10-17"
     },
     {
       "id": "A-L01821",
@@ -5981,18 +5995,26 @@
         "autotube/originality.py",
         "autotube/workflows.py",
         "autotube/courses.py",
-        "autotube/story.py"
+        "autotube/story.py",
+        "autotube/factual.py",
+        "autotube/service.py",
+        "autotube/router.py",
+        "frontend/src/FactualControls.tsx"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py tests/test_channel_profiles.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
-        "docs/verification/autopilot-v7.json"
+        "docs/verification/autopilot-v7.json",
+        "docs/FACTUAL_CLAIMS_RU.md",
+        "docs/demo/v7/factual-claims/backend-tests.xml",
+        "docs/demo/v7/factual-claims/browser-tests.xml",
+        "docs/demo/v7/factual-claims/render-evidence.json"
       ],
-      "missing_work": "Genre-specific creative quality, factual claim provenance and semantic novelty on real long-form produced episodes remain unverified; finite prior-history comparison is not a universal originality guarantee.",
+      "missing_work": "Independent assessment of truth and fabricated personal experience, final generated metadata/thumbnail review, full final-spoken ledger and live long-form factual quality remain unverified. Model acceptance and source attribution are not expert certification.",
       "blockers": [],
-      "current_state": "Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
-      "last_reconciled": "2026-10-15"
+      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text.",
+      "last_reconciled": "2026-10-17"
     },
     {
       "id": "A-L02039",

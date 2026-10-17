@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from .gemini import GeminiTextConfig
+from .factual import FactualPolicy
 from studio.language_profiles import LanguageProfile
 from studio.pronunciation import PronunciationDictionary
 from studio.creative_policies import CreativeLayer
@@ -117,6 +118,7 @@ class Production(ConfigModel):
     visual_analysis: bool = False
     transcription: Transcription = Field(default_factory=Transcription)
     fiction: bool = True
+    factual: FactualPolicy = Field(default_factory=FactualPolicy)
     transcript_asset_ids: list[str] = Field(default_factory=list, max_length=100)
     story: dict = Field(default_factory=dict)
     story_output_profiles: dict[Literal['short','long'], CreativeLayer] = Field(default_factory=dict)

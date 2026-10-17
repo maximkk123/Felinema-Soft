@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="31" time="1.885" timestamp="2026-10-17T20:55:59.056491+00:00" hostname="289de4c015c2"><testcase classname="tests.test_factual_claims_v7" name="test_dates_are_distinct_and_unknown_is_never_filled_from_capture" time="0.001" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change0-timezone]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change1-day is out of range]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change2-date-basis]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change3-digest]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change4-without credentials]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change5-attributed URL]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change6-together]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change7-Extra inputs]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_actual_imported_asset_bytes_checked_not_database_hash" time="0.005" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-entire current script]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-script quote]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-actual narration scene]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-unknown source]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-evidence quote]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-actual spoken quote]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_scene_assignment_requires_complete_narration_and_preserves_unicode_offsets" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[children]" time="0.121" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[medical]" time="0.113" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[financial]" time="0.076" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[legal]" time="0.069" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[political]" time="0.084" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[news]" time="0.098" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[other_sensitive]" time="0.081" /><testcase classname="tests.test_factual_claims_v7" name="test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label[change0-adapted after]" time="0.047" /><testcase classname="tests.test_factual_claims_v7" name="test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label[change1-documentary source footage]" time="0.048" /><testcase classname="tests.test_factual_claims_v7" name="test_manual_bundle_quotes_no_search_fee_and_keeps_two_review_roles" time="0.095" /><testcase classname="tests.test_factual_claims_v7" name="test_changed_policy_source_dates_cannot_reuse_acceptance" time="0.064" /><testcase classname="tests.test_factual_claims_v7" name="test_missing_and_unsupported_claims_cannot_reach_media_generation" time="0.059" /><testcase classname="tests.test_factual_claims_v7" name="test_actual_api_reports_sensitive_block_without_mutation_or_calls" time="0.165" /><testcase classname="tests.test_factual_claims_v7" name="test_real_local_render_and_durable_claim_report" time="0.208"><failure message="studio.providers.ProviderError: Локальный голос для ru не установлен. Выберите совместимый движок/голос; язык не меняется автоматически.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-16/test_real_local_render_and_dur0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fed473be4e0&gt;
+
+    def test_real_local_render_and_durable_claim_report(tmp_path,monkeypatch):
+        service,config,episode,workflow=factual_setup(tmp_path)
+        calls=response_transport(monkeypatch,respondent)
+        payload=service._payload(episode)
+        assert payload['config']['script_text']==TEXT and len(calls)==2
+        # The publisher role is disabled for this fixture; metadata still carries evidence.
+        config.llm.model=''
+        metadata=workflow.metadata([],{'title':'Classroom evidence fixture','description':'Technical local demonstration.'})
+        assert metadata['editorial_review']['claim_ledger']['script_sha256']==digest(TEXT)
+        job_dir=tmp_path/'render';job_dir.mkdir()
+&gt;       result=run_story(StoryConfig.model_validate(payload['config']),job_dir,JobContext(tmp_path,'claims-render',lambda _:None,lambda:False,lambda *args:None))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_claims_v7.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/story.py:1035: in run_story
+    result = _run_story_impl(config, output_dir, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/story.py:1100: in _run_story_impl
+    preflight = preflight_story(config, data_dir=ctx.data_dir)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/story.py:364: in preflight_story
+    validate_voice("local", "espeak-ng", resolve_languages(config.language_profile,config.language)["voice_locale"], config.voice)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+provider = 'local', model = 'espeak-ng', language = 'ru', voice = 'en-us'
+
+    def validate_voice(provider,model,language,voice,*,require_installed=True):
+        locale=normalize_locale(language);base=base_language(locale)
+        if provider=='local':
+            choices=local_voices()
+            if not require_installed:
+                return {'compatible':True,'verification':'runtime_check_required','locale':locale}
+            matches=[v for v in choices if v['id']==voice and base_language(v['locale'])==base]
+            # Let generic language IDs choose an installed matching regional voice,
+            # but never change the primary language.
+            if not matches and voice in (locale,base):
+                matches=[v for v in choices if base_language(v['locale'])==base]
+                preferred=[locale,{'en':'en-GB','pt':'pt-PT','zh':'zh'}.get(base,base)]
+                matches.sort(key=lambda item:preferred.index(item['locale']) if item['locale'] in preferred else 100)
+            if not matches:
+&gt;               raise ProviderError('Локальный голос для '+locale+' не установлен. Выберите совместимый движок/голос; язык не меняется автоматически.')
+E               studio.providers.ProviderError: Локальный голос для ru не установлен. Выберите совместимый движок/голос; язык не меняется автоматически.
+
+studio/languages.py:108: ProviderError</failure></testcase></testsuite></testsuites>

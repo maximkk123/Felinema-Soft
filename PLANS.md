@@ -387,3 +387,38 @@ Production frontend build прошёл, прежнее предупрежден�
 `semantic_visual_review` и `visual_identity_verified` остаются false.
 Промежуточный релиз не означает выполнение полного ТЗ. Следующий шаг —
 общая проверка вместе с factual provenance, брендингом и прогнозами.
+## 17 октября — factual provenance core в отдельной ветке
+
+Продолжено от `3ec0eb3` в существующем writer worktree. Реализованы immutable
+SourceSnapshot и ClaimBundle под Production.factual: точные UTF-8 hashes,
+source/script/scene spans по Unicode code points с явными bounds, отдельные
+observed_at и nullable data_as_of, виды fact/estimate/hypothesis. Supplied sources
+не вызывают Tavily и не оплачивают поиск, но factual researcher/quality остаются
+обязательными. Estimate, doctor и Workflow используют общий pre-spend gate;
+семь явно чувствительных категорий блокируются без специализированной проверки.
+
+Новые источники/даты/сценарий не получают прежнее cached acceptance. Перед final
+metadata повторно проверяются hashes и spans; обязательные раскрытия и полные
+источники сохраняются без тихого обрезания. UI добавляет выдержки, различает даты,
+сохраняет/перезагружает профиль и показывает ledger. Неиспользуемое default factual
+поле не инвалидирует старые fiction writer/review checkpoints.
+
+Проверки: целевой Python **83 passed**, без skip; `docs/demo/v7/factual-claims/backend-tests.xml`.
+Настоящий локальный eSpeak/FFmpeg MP4 декодирован, весь исходный текст совпал
+с блоками; видео, SHA256, metadata, ledger находятся в той же папке. Два HTTP
+ответа researcher/quality — явно synthetic contract fixtures, не live quality.
+Chromium/API **1 passed / 2.9 с**: source add→save→reload, дата/хэш, прежние каналы,
+запрет чувствительной категории. Production build прошёл с прежним предупреждением
+размера bundle. Initial failed отчёты сохранены: test-only script_source/locale/
+accessibility selector исправлены. Смежный before-root отчёт сохраняет два известных
+старых snapshot assertions; здесь требования и production guards не ослаблялись.
+
+Статус V3-43.6 / A-L01815, V3-42.6 / A-L01769, V3-A39 / A-L02037 остаётся partial.
+Следующий этап: общий final-spoken ledger/review для hook, commentary, переводов
+и произносительных подстановок, затем содержательная проверка packaging и
+автоматическая sensitive classification/следующий кандидат. Сейчас конкретные
+post-review текстовые добавления factual route закрыты до расходов; это временный
+предел core, не полная реализация функций. Живой фактчекинг/достоверность/длинный
+factual выпуск не проверены без соответствующих ресурсов и разрешённого бюджета.
+Интеграцию, общий regression и GitHub Release выполняет root; эта ветка не пушится.
+Подробности и команды: `docs/FACTUAL_CLAIMS_RU.md`.

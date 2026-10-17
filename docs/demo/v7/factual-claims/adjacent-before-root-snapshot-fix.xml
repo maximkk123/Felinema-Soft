@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="62" time="11.026" timestamp="2026-10-17T20:56:10.366862+00:00" hostname="289de4c015c2"><testcase classname="tests.test_writer_repair_v7" name="test_all_compatible_models_share_bounded_plan_and_restore_only_missing_parts[fixture-compatible-one-768]" time="0.131" /><testcase classname="tests.test_writer_repair_v7" name="test_all_compatible_models_share_bounded_plan_and_restore_only_missing_parts[fixture-compatible-two-2000]" time="0.073" /><testcase classname="tests.test_writer_repair_v7" name="test_small_output_limit_pages_outline_and_gemini_keeps_existing_partition" time="0.001" /><testcase classname="tests.test_writer_repair_v7" name="test_real_adapter_repairs_only_rejected_scene_and_replays_accepted_version" time="0.089" /><testcase classname="tests.test_writer_repair_v7" name="test_repair_budget_exhaustion_preserves_rejected_material_without_another_request" time="0.057" /><testcase classname="tests.test_writer_repair_v7" name="test_zero_retries_rejects_without_new_writer_and_invalid_scene_indices_are_not_trusted" time="0.067" /><testcase classname="tests.test_writer_repair_v7" name="test_repair_rechecks_current_paid_permission_and_lowered_channel_cap[permission]" time="0.073" /><testcase classname="tests.test_writer_repair_v7" name="test_repair_rechecks_current_paid_permission_and_lowered_channel_cap[cap]" time="0.070" /><testcase classname="tests.test_writer_repair_v7" name="test_quality_feedback_is_not_silently_truncated_and_parts_cannot_be_blank" time="0.000" /><testcase classname="tests.test_writer_repair_v7" name="test_raising_retry_count_cannot_reopen_exhausted_frozen_attempt" time="0.055" /><testcase classname="tests.test_writer_repair_v7" name="test_provider_truncation_keeps_unknown_receipt_and_never_auto_repays" time="0.049" /><testcase classname="tests.test_writer_repair_v7" name="test_factual_route_cannot_disable_source_review_before_any_request" time="0.053" /><testcase classname="tests.test_writer_repair_v7" name="test_direct_review_cannot_stamp_cached_acceptance_onto_changed_script" time="0.039" /><testcase classname="tests.test_writer_repair_v7" name="test_direct_review_rejects_changed_source_bytes_and_unbound_legacy_cache" time="0.040" /><testcase classname="tests.test_writer_repair_v7" name="test_estimate_quotes_every_authorized_writer_and_review_attempt" time="0.046" /><testcase classname="tests.test_writer_repair_v7" name="test_unchanged_repair_has_new_attempt_identity_and_stops_at_limit" time="0.072" /><testcase classname="tests.test_writer_repair_v7" name="test_partial_repair_resume_quotes_only_unfinished_parts_and_preserves_other_scenes" time="0.130" /><testcase classname="tests.test_writer_repair_v7" name="test_accepted_checkpoint_hash_and_frozen_input_cannot_be_changed_silently" time="0.073" /><testcase classname="tests.test_writer_repair_v7" name="test_rejected_plot_gets_new_versioned_topic_before_any_direction_or_media" time="0.079" /><testcase classname="tests.test_writer_repair_v7" name="test_accepted_repair_becomes_real_full_speech_and_captioned_mp4" time="6.373" /><testcase classname="tests.test_gemini_episode_resume" name="test_manual_quota_wait_survives_restart_without_attempt_or_profile_change" time="0.064" /><testcase classname="tests.test_gemini_episode_resume" name="test_scheduled_quota_wait_obeys_stop_and_waits_do_not_exhaust_retries" time="0.038" /><testcase classname="tests.test_gemini_episode_resume" name="test_metadata_quota_wait_cannot_publish_or_regenerate_video" time="0.027" /><testcase classname="tests.test_gemini_episode_resume" name="test_long_gemini_writer_resumes_only_unfinished_parts" time="0.068" /><testcase classname="tests.test_gemini_roles" name="test_gemini_role_resolution_is_explicit_and_preserves_other_roles" time="0.001" /><testcase classname="tests.test_gemini_roles" name="test_free_gemini_workflow_runs_without_paid_permission_and_research_stays_separate" time="0.014" /><testcase classname="tests.test_gemini_roles" name="test_unknown_or_paid_gemini_role_is_never_zero_cost" time="0.001" /><testcase classname="tests.test_gemini_roles" name="test_free_project_shared_by_different_explicit_role_keys" time="0.006" /><testcase classname="tests.test_autopilot_v7" name="test_writer_receives_scene_count_duration_and_speech_rate" time="0.022" /><testcase classname="tests.test_autopilot_v7" name="test_writer_cannot_silently_reduce_or_increase_selected_images[1]" time="0.019" /><testcase classname="tests.test_autopilot_v7" name="test_writer_cannot_silently_reduce_or_increase_selected_images[2]" time="0.017" /><testcase classname="tests.test_autopilot_v7" name="test_writer_cannot_silently_reduce_or_increase_selected_images[4]" time="0.017" /><testcase classname="tests.test_autopilot_v7" name="test_director_missing_motion_is_rejected_before_visual_generation" time="0.020" /><testcase classname="tests.test_autopilot_v7" name="test_autotube_payload_preserves_selected_blocks_and_director_data" time="0.083" /><testcase classname="tests.test_autopilot_v7" name="test_explicit_trust_bootstraps_each_channel_once_and_survives_restart" time="0.116" /><testcase classname="tests.test_autopilot_v7" name="test_initial_approval_or_absent_trust_never_creates_or_approves_courses[True-True]" time="0.025" /><testcase classname="tests.test_autopilot_v7" name="test_initial_approval_or_absent_trust_never_creates_or_approves_courses[False-False]" time="0.025" /><testcase classname="tests.test_autopilot_v7" name="test_initial_approval_or_absent_trust_never_creates_or_approves_courses[True-False]" time="0.028" /><testcase classname="tests.test_autopilot_v7" name="test_course_bootstrap_failure_does_not_block_other_channels" time="0.046" /><testcase classname="tests.test_autopilot_v7" name="test_api_auto_course_without_paid_approval_sends_no_role_request" time="0.066" /><testcase classname="tests.test_autopilot_v7" name="test_unapproved_candidate_preview_is_frozen_never_publish_and_not_approval" time="0.048" /><testcase classname="tests.test_autopilot_v7" name="test_short_preview_preserves_whole_selected_blocks_and_full_profile[channel_languages0-story_languages0-ru-expected_languages0]" time="0.059"><failure message="AssertionError: assert {'adapt_scrip...: 'loop', ...} == {'adapt_scrip...: 'loop', ...}&#10;  &#10;  Omitting 84 identical items, use -vv to show&#10;  Differing items:&#10;  {'creative_selection': {'policies': {}, 'snapshot': {'decisions': [{'effective': 'cozy cinematic illustration', 'mode'...guage:main'], 'policy_sha256': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', ...}, 'version': 1}} != {'creative_selection': {'policies': {}, 'snapshot': None, 'version': 1}}&#10;  Use -v to get more diff">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-17/test_short_preview_preserves_w0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f5cccf4ad80&gt;
+channel_languages = {}, story_languages = {}, voice = 'ru'
+expected_languages = {'packaging_language': 'ru', 'script_language': 'ru', 'subtitle_language': 'ru', 'voice_locale': 'ru'}
+
+    @pytest.mark.parametrize('channel_languages,story_languages,voice,expected_languages',[
+        ({},{},'ru',{'script_language':'ru','voice_locale':'ru','subtitle_language':'ru','packaging_language':'ru'}),
+        ({'script_language':'en','voice_locale':'en-US','subtitle_language':'de','packaging_language':'de'},
+         {'voice_locale':'en-GB','subtitle_language':'fr'},'en-GB',
+         {'script_language':'en','voice_locale':'en-GB','subtitle_language':'fr','packaging_language':'de'}),
+    ])
+    def test_short_preview_preserves_whole_selected_blocks_and_full_profile(tmp_path,monkeypatch,channel_languages,story_languages,voice,expected_languages):
+        service,_=service_at(tmp_path)
+        blocks=[{'block_id':f'b{n}','text':f'Complete spoken causal story block {n}.'} for n in range(6)]
+        text='\n\n'.join(block['text'] for block in blocks)
+        story=demo_config().model_dump()|{'generation_count':6,'story_blocks':blocks,'script_text':text,'target_duration_seconds':720,
+                                       'language_profile':story_languages,'voice':voice}
+        service.save_channel({'production':Production(format='story',story=story).model_dump(),'language_profile':channel_languages},'main')
+        original=json.loads(json.dumps(service.config().channels[0].production.story))
+        monkeypatch.setattr(service,'test_estimate',lambda *a,**kw:{'requires_paid_approval':False,'estimated_usd':0})
+        monkeypatch.setattr(service,'_dispatch',lambda episode:{'episode_id':episode['id']})
+        result=service.test_episode('main',preview=True)
+        frozen=json.loads(service.episode(result['episode_id'])['config'])['production']['story']
+        assert frozen['generation_count']==result['preview_scene_count']==4
+        assert [block['block_id'] for block in frozen['story_blocks']]==['b0','b1','b2','b3']
+        assert frozen['script_text']=='\n\n'.join(block['text'] for block in blocks[:4])
+        assert frozen['language_profile']==expected_languages
+        actual=service.config().channels[0].production.story
+        assert json.loads(json.dumps(actual))==original
+        assert actual['generation_count']==6 and len(actual['story_blocks'])==6
+        assert actual['script_text']==text and actual['target_duration_seconds']==720
+        full=service.test_episode('main',preview=False)
+        frozen_full=json.loads(service.episode(full['episode_id'])['config'])['production']['story']
+        # Only the nullable language preferences are resolved for the immutable
+        # episode. Compare the entire profile so no unrelated field can disappear.
+        expected=json.loads(json.dumps(actual))
+        expected['language_profile']=expected_languages
+&gt;       assert frozen_full==expected
+E       AssertionError: assert {'adapt_scrip...: 'loop', ...} == {'adapt_scrip...: 'loop', ...}
+E         
+E         Omitting 84 identical items, use -vv to show
+E         Differing items:
+E         {'creative_selection': {'policies': {}, 'snapshot': {'decisions': [{'effective': 'cozy cinematic illustration', 'mode'...guage:main'], 'policy_sha256': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', ...}, 'version': 1}} != {'creative_selection': {'policies': {}, 'snapshot': None, 'version': 1}}
+E         Use -v to get more diff
+
+tests/test_autopilot_v7.py:228: AssertionError</failure></testcase><testcase classname="tests.test_autopilot_v7" name="test_short_preview_preserves_whole_selected_blocks_and_full_profile[channel_languages1-story_languages1-en-GB-expected_languages1]" time="0.069"><failure message="AssertionError: assert {'adapt_scrip...: 'loop', ...} == {'adapt_scrip...: 'loop', ...}&#10;  &#10;  Omitting 84 identical items, use -vv to show&#10;  Differing items:&#10;  {'creative_selection': {'policies': {}, 'snapshot': {'decisions': [{'effective': 'cozy cinematic illustration', 'mode'...guage:main'], 'policy_sha256': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', ...}, 'version': 1}} != {'creative_selection': {'policies': {}, 'snapshot': None, 'version': 1}}&#10;  Use -v to get more diff">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-17/test_short_preview_preserves_w1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f5cbdabf4a0&gt;
+channel_languages = {'packaging_language': 'de', 'script_language': 'en', 'subtitle_language': 'de', 'voice_locale': 'en-US'}
+story_languages = {'subtitle_language': 'fr', 'voice_locale': 'en-GB'}
+voice = 'en-GB'
+expected_languages = {'packaging_language': 'de', 'script_language': 'en', 'subtitle_language': 'fr', 'voice_locale': 'en-GB'}
+
+    @pytest.mark.parametrize('channel_languages,story_languages,voice,expected_languages',[
+        ({},{},'ru',{'script_language':'ru','voice_locale':'ru','subtitle_language':'ru','packaging_language':'ru'}),
+        ({'script_language':'en','voice_locale':'en-US','subtitle_language':'de','packaging_language':'de'},
+         {'voice_locale':'en-GB','subtitle_language':'fr'},'en-GB',
+         {'script_language':'en','voice_locale':'en-GB','subtitle_language':'fr','packaging_language':'de'}),
+    ])
+    def test_short_preview_preserves_whole_selected_blocks_and_full_profile(tmp_path,monkeypatch,channel_languages,story_languages,voice,expected_languages):
+        service,_=service_at(tmp_path)
+        blocks=[{'block_id':f'b{n}','text':f'Complete spoken causal story block {n}.'} for n in range(6)]
+        text='\n\n'.join(block['text'] for block in blocks)
+        story=demo_config().model_dump()|{'generation_count':6,'story_blocks':blocks,'script_text':text,'target_duration_seconds':720,
+                                       'language_profile':story_languages,'voice':voice}
+        service.save_channel({'production':Production(format='story',story=story).model_dump(),'language_profile':channel_languages},'main')
+        original=json.loads(json.dumps(service.config().channels[0].production.story))
+        monkeypatch.setattr(service,'test_estimate',lambda *a,**kw:{'requires_paid_approval':False,'estimated_usd':0})
+        monkeypatch.setattr(service,'_dispatch',lambda episode:{'episode_id':episode['id']})
+        result=service.test_episode('main',preview=True)
+        frozen=json.loads(service.episode(result['episode_id'])['config'])['production']['story']
+        assert frozen['generation_count']==result['preview_scene_count']==4
+        assert [block['block_id'] for block in frozen['story_blocks']]==['b0','b1','b2','b3']
+        assert frozen['script_text']=='\n\n'.join(block['text'] for block in blocks[:4])
+        assert frozen['language_profile']==expected_languages
+        actual=service.config().channels[0].production.story
+        assert json.loads(json.dumps(actual))==original
+        assert actual['generation_count']==6 and len(actual['story_blocks'])==6
+        assert actual['script_text']==text and actual['target_duration_seconds']==720
+        full=service.test_episode('main',preview=False)
+        frozen_full=json.loads(service.episode(full['episode_id'])['config'])['production']['story']
+        # Only the nullable language preferences are resolved for the immutable
+        # episode. Compare the entire profile so no unrelated field can disappear.
+        expected=json.loads(json.dumps(actual))
+        expected['language_profile']=expected_languages
+&gt;       assert frozen_full==expected
+E       AssertionError: assert {'adapt_scrip...: 'loop', ...} == {'adapt_scrip...: 'loop', ...}
+E         
+E         Omitting 84 identical items, use -vv to show
+E         Differing items:
+E         {'creative_selection': {'policies': {}, 'snapshot': {'decisions': [{'effective': 'cozy cinematic illustration', 'mode'...guage:main'], 'policy_sha256': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a', ...}, 'version': 1}} != {'creative_selection': {'policies': {}, 'snapshot': None, 'version': 1}}
+E         Use -v to get more diff
+
+tests/test_autopilot_v7.py:228: AssertionError</failure></testcase><testcase classname="tests.test_autotube" name="test_defaults_and_strict_validation" time="0.001" /><testcase classname="tests.test_autotube" name="test_role_inheritance" time="0.000" /><testcase classname="tests.test_autotube" name="test_minsk_utc_and_missed_slot" time="0.000" /><testcase classname="tests.test_autotube" name="test_short_and_measured_chapters" time="0.000" /><testcase classname="tests.test_autotube" name="test_metadata_byte_limits_keep_attribution" time="0.000" /><testcase classname="tests.test_autotube" name="test_canonical_actual_output" time="0.001" /><testcase classname="tests.test_autotube" name="test_budget_caps_and_idempotent_reservation" time="0.041" /><testcase classname="tests.test_autotube" name="test_calendar_no_duplicates_and_stop_is_not_cancel" time="0.131" /><testcase classname="tests.test_autotube" name="test_source_intervals_remain_reserved_after_failure" time="0.016" /><testcase classname="tests.test_autotube" name="test_resumable_upload_and_no_duplicate_after_thumbnail_failure" time="0.010" /><testcase classname="tests.test_autotube" name="test_final_chunk_lost_response_blocks_new_upload" time="0.002" /><testcase classname="tests.test_autotube" name="test_publication_requires_optin_before_any_http" time="0.000" /><testcase classname="tests.test_autotube" name="test_oauth_pkce_and_channel_mismatch" time="0.001" /><testcase classname="tests.test_autotube" name="test_workflow_roles_review_off_no_search" time="0.030" /><testcase classname="tests.test_autotube" name="test_optin_review_validates_source_ids" time="0.017" /><testcase classname="tests.test_autotube" name="test_real_source_episode_preview_endpoint" time="1.776" /><testcase classname="tests.test_autotube" name="test_autotube_nested_story_4k_and_orientation_are_preserved" time="0.042" /><testcase classname="tests.test_autotube" name="test_semantic_source_plan_uses_transcript_and_rejects_fabricated_interval" time="0.026" /><testcase classname="tests.test_autotube" name="test_duplicate_source_bytes_do_not_bypass_interval_reservation" time="0.014" /></testsuite></testsuites>

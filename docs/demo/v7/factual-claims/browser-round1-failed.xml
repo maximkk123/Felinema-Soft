@@ -1,0 +1,54 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="7.314114000000001">
+<testsuite name="factual-claims-v7.spec.ts" timestamp="2026-10-17T20:59:54.700Z" hostname="" tests="1" failures="1" skipped="0" time="6.49" errors="0">
+<testcase name="factual source snapshots and distinct dates survive real UI save/reload and sensitive preflight blocks" classname="factual-claims-v7.spec.ts" time="6.49">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../../tmp/felinema-factual-playwright2/factual-claims-v7-factual--010a1--sensitive-preflight-blocks/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-factual-playwright2/factual-claims-v7-factual--010a1--sensitive-preflight-blocks/error-context.md]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-factual-playwright2/factual-claims-v7-factual--010a1--sensitive-preflight-blocks/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  factual-claims-v7.spec.ts:7:1 › factual source snapshots and distinct dates survive real UI save/reload and sensitive preflight blocks 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Сохранено', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Сохранено', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Сохранено', exact: true })
+
+
+      26 |   await expect(panel.getByRole('status')).toContainText('Проверка структуры пройдена');
+      27 |   await page.getByRole('button',{name:'Сохранить канал',exact:true}).click();
+    > 28 |   await expect(page.getByRole('button',{name:'Сохранено',exact:true})).toBeVisible();
+         |                                                                        ^
+      29 |   const current=await(await request.get('/api/autotube/config')).json();
+      30 |   const source=current.channels.find((item:any)=>item.id===id).production.factual.sources[0];
+      31 |   expect(source.excerpt_sha256).toBe(createHash('sha256').update(excerpt).digest('hex'));
+        at /workspace/felinema-next-writer/frontend/tests/factual-claims-v7.spec.ts:28:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-factual-playwright2/factual-claims-v7-factual--010a1--sensitive-preflight-blocks/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-factual-playwright2/factual-claims-v7-factual--010a1--sensitive-preflight-blocks/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-factual-playwright2/factual-claims-v7-factual--010a1--sensitive-preflight-blocks/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-factual-playwright2/factual-claims-v7-factual--010a1--sensitive-preflight-blocks/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

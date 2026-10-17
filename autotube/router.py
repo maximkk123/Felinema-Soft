@@ -279,6 +279,16 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
     @router.get('/status')
     def status(): return service.status()
 
+    @router.post('/channels/{channel_id}/factual/readiness')
+    def factual_readiness_report(channel_id:str,body:dict=Body(default={})):
+        try:
+            from .config import Production
+            from .factual import factual_readiness
+            config,_=service.channel_config(channel_id)
+            production=Production.model_validate(body['production']) if 'production' in body else config.production
+            return factual_readiness(production,config.editorial_review,data_dir=service.data_dir)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
     @router.post('/doctor')
     def doctor(): return service.doctor()
 
