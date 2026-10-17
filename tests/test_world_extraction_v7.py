@@ -401,7 +401,11 @@ def test_disabled_extraction_preserves_preexisting_completed_recipe_identity():
     from types import SimpleNamespace
     from autotube.story import _completed_story_identity
     cfg=config().model_copy(update={'world_extraction':config().world_extraction.model_copy(update={'mode':'off'})})
-    legacy=SimpleNamespace(model_dump=lambda **kwargs:{key:value for key,value in cfg.model_dump(**kwargs).items() if key!='world_extraction'})
+    legacy=SimpleNamespace(
+        model_dump=lambda **kwargs:{key:value for key,value in cfg.model_dump(**kwargs).items() if key!='world_extraction'},
+        model_dump_json=lambda:cfg.model_dump_json(exclude={'world_extraction'}))
+    from studio.story_completion import legacy_identity
+    assert legacy_identity(cfg)==legacy_identity(legacy)
     assert _completed_story_identity(cfg)==_completed_story_identity(legacy)
     modified=cfg.model_copy(update={'world_extraction':cfg.world_extraction.model_copy(update={'max_cost_usd':10,'max_source_characters':60000})})
     assert _completed_story_identity(modified)==_completed_story_identity(legacy)

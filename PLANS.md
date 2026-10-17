@@ -1610,3 +1610,36 @@ failures, текущие tests, настоящий ZIP/MP4 и browser report; sy
 Следующие миграции: approved courses, редактированные revisions и human approvals,
 world-extraction lineage, внешние Story assets/fonts/world refs. Текущие 4 audit rows
 остаются partial; полный ТЗ и перенос любых проектов не объявлены готовыми.
+
+## 17 октября — completion identity без повторного рендера из-за 1/1.0
+
+На c1eabad воспроизведён numeric defect отдельно от добавленных полей: равные
+model_dump config дали разные SHA после JSON roundtrip. Снят реальный MP44.25с
+и original completion/production до исправления. Completion v4 нормализует
+только declared numeric serialization; общий paid cache hash не меняется.
+Добавлен hash-named original requested config, отдельно от effective world
+production. Для старого v3 нужны неизменные байты полного config, их SHA в
+completion и точный исходный v3 hash; только после этого разрешено canonical
+равенство. Missing/unknown/corrupt proof блокируется до новых запросов. Native
+ZIP использует тот же validator и сохраняет original SHA/foreign authority.
+Original font identity отделён от нового выбранного шрифта, old imported font
+proof читается только из уже проверенного captions artifact.
+
+Историческое видео действительно восстановлено по загруженному config с
+запрещённым media implementation: production/completion/video SHA неизменны.
+Targeted9 прошли; после font distinction final4 прошли, actual imported-font
+node1 прошёл. Independent world reviewer не нашёл blocker в узком archive/proof
+scope. Combined suite завершился:146 passed,2 failed/740.79с. Сохранён исходный
+JUnit (gzip). Найдены два устаревших fixture: frozen delivery мутировался
+напрямую, а fake legacy config не имел model_dump_json. Первый теперь явно
+пересчитывает профиль как UI (повтор1 passed/22.40с); второй дополняет
+serializer, сохраняя отдельную прежнюю проверку legacy hash. Guards не
+ослаблялись. Final recheck:6 passed/20.89с, новый numeric/proof набор и оба
+прежних failures. Actual browser3
+passed/35.0с на чистой базе после scoped summary locators; frontend build прошёл.
+Evidence: docs/demo/v7/completion-numbers. Полное ТЗ остаётся partial; API,
+покупки, публикации и semantic/artistic verification этим этапом не выполнены.
+
+Следующий шаг: передать root checkpoint, объединить новые font-helper и
+sealed re-export изменения, затем
+продолжить оставшиеся программные пункты фактического Story без снятия guards.

@@ -1015,25 +1015,28 @@ def _cycle(clip: Path, output: Path, ctx):
 
 
 def _completed_story_identity(config, font_bundle=None):
-    """Execution permission/billing cannot invalidate an already saved video."""
-    value = config.model_dump(exclude={"generation_policy", "paid_generation_approved", "budget_override_approved", "max_video_budget_usd", "llm_reserve_usd", "safety_margin"})
-    extraction=value.pop("world_extraction", {"mode":"off"})
-    if extraction["mode"]!="off":
-        from studio.story_world_extraction import semantic_settings
-        value["world_extraction"]=semantic_settings(config.world_extraction)
-    # Disabled extraction preserves completion identities predating this field.
-    # Legacy completions predate independent track delivery. An unset option
-    # preserves their exact identity; an explicit change requires local export.
-    if value.get("subtitle_delivery") is None:
-        value.pop("subtitle_delivery", None)
-    if config.subtitle_style and config.subtitle_style.font_asset:
-        value['subtitle_font_identity']=font_bundle.identity if font_bundle else 'unresolved-imported-font'
-    value["gemini"] = {key:value["gemini"][key] for key in ("model", "max_output_tokens")}
-    value["openai_text"] = {key:value["openai_text"][key] for key in ("model", "max_output_tokens")}
-    value["openai_image"] = {key:value["openai_image"][key] for key in ("model", "quality", "background", "output_format")}
-    for key in ("approved", "budget_usd", "request_estimate"):
-        value["hook"].pop(key, None)
-    return _hash({"completion_version":"verified-story-v7-3-hook-sample-clock", "config":value})
+    from studio.story_completion import identity
+    return identity(config,font_bundle)
+
+
+def _completed_story_config_matches(config,completed,output_dir,font_bundle=None):
+    from studio.story_completion import VERSION,matches
+    original_font=None
+    if 'captions.json' in completed['files']:
+        original_font=(_read_json(output_dir/'captions.json').get('imported_font') or {}).get('bundle_identity')
+    if completed.get('identity_version')==VERSION:
+        names=[completed.get('config_file')]
+    else:
+        names=['config.json','production.json']
+    last=None
+    for name in names:
+        if not isinstance(name,str) or Path(name).name!=name or name not in completed['files']:continue
+        try:
+            raw=_read_json(output_dir/name)
+            if name=='config.json':raw=raw['config']
+            return matches(config,completed,raw,font_bundle,original_font_identity=original_font)
+        except (KeyError,ValueError) as exc:last=exc
+    raise ValueError('Нет неизменной конфигурации, связанной с готовым результатом; автоматическая генерация заблокирована.') from last
 
 
 def _restore_completed_story(config, output_dir, ctx):
@@ -1043,14 +1046,14 @@ def _restore_completed_story(config, output_dir, ctx):
         return None
     try:
         completed = _read_json(path)
-        if completed["identity"] != _completed_story_identity(config,getattr(ctx,'_subtitle_font_bundle',None)):
-            return None
         for filename, digest in completed["files"].items():
             ctx.check_cancel()
             if Path(filename).name != filename or _file_hash(output_dir/filename) != digest:
                 raise ValueError("checksum")
         if "output.mp4" not in completed["files"]:
             raise ValueError("missing output")
+        if not _completed_story_config_matches(config,completed,output_dir,getattr(ctx,'_subtitle_font_bundle',None)):
+            return None
         verify_video(output_dir/"output.mp4", ctx=ctx)
     except (OSError, KeyError, ValueError) as exc:
         raise ValueError("Готовый результат не прошёл проверку сохранённых файлов. Повторная генерация и новая оплата не запускаются; восстановите файлы или создайте новую версию проекта.") from exc
@@ -1089,8 +1092,20 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         from studio.runtime import atomic_json
         atomic_json(output_dir/'cache-inputs.json',capture.document())
         result['files'].append('cache-inputs.json')
+        from studio.story_completion import VERSION
+        # Bind the original requested recipe, before world extraction/effective
+        # configuration, independently of mutable worker config/production files.
+        snapshot=config.model_dump(mode='json')
+        raw=(json.dumps(snapshot,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode('utf-8')
+        config_file='completion-config-'+hashlib.sha256(raw).hexdigest()+'.json'
+        if (output_dir/config_file).exists():
+            if (output_dir/config_file).read_bytes()!=raw:raise ValueError('Неизменная конфигурация completion повреждена.')
+        else:atomic_json(output_dir/config_file,snapshot)
+        result['files'].append(config_file)
         files = {name:_file_hash(output_dir/name) for name in result["files"] if name not in {"completion.json", "failure.json"}}
-        atomic_json(output_dir/"completion.json", {"identity":_completed_story_identity(config,getattr(ctx,'_subtitle_font_bundle',None)), "files":files, "result":result})
+        atomic_json(output_dir/"completion.json", {"identity_version":VERSION,"config_file":config_file,
+            "font_bundle_identity":getattr(getattr(ctx,'_subtitle_font_bundle',None),'identity',None),
+            "identity":_completed_story_identity(config,getattr(ctx,'_subtitle_font_bundle',None)), "files":files, "result":result})
         return result
     except Exception as exc:
         from studio.runtime import atomic_json, redact, Paused

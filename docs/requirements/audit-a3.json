@@ -1597,9 +1597,11 @@
         "frontend/src/Story.tsx",
         "frontend/tests/subtitle-delivery-v7.spec.ts",
         "studio/creative_policies.py",
+        "studio/story_completion.py",
         "studio/story_subtitle_delivery.py",
         "studio/subtitle_styles.py",
         "studio/subtitles.py",
+        "tests/test_story_completion_identity_v7.py",
         "tests/test_story_subtitle_delivery_v7.py",
         "tests/test_subtitle_output_profiles_v7.py"
       ],
@@ -1614,13 +1616,15 @@
         "docs/demo/v7/subtitle-output-profiles/README.md",
         "docs/demo/v7/subtitle-output-profiles/integrated-tests.xml",
         "docs/demo/v7/subtitle-output-profiles/verification.json",
-        "docs/demo/v7/subtitle-output-profiles/browser-evidence.json"
+        "docs/demo/v7/subtitle-output-profiles/browser-evidence.json",
+        "docs/demo/v7/completion-numbers/README.md",
+        "docs/demo/v7/completion-numbers/after.json"
       ],
       "missing_work": [
         "additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ],
       "blockers": [],
-      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed. Separate long/Shorts subtitle_delivery resolves through creative v2 into matching quote and actual payload. v1 exact field projection, old completion/profile bytes and native ZIP remain intact; explicit new revision creates v2. Actual 1 vs 2 EN/AR MP4 tracks, saved/reloaded UI values and 2/2/2 unchanged media cache hits verified."
+      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed. Separate long/Shorts subtitle_delivery resolves through creative v2 into matching quote and actual payload. v1 exact field projection, old completion/profile bytes and native ZIP remain intact; explicit new revision creates v2. Actual 1 vs 2 EN/AR MP4 tracks, saved/reloaded UI values and 2/2/2 unchanged media cache hits verified. Numeric completion spelling after JSON roundtrip no longer triggers reassembly: original bound v3 proof is reused without changing its bytes or paid cache identities."
     },
     {
       "id": "A-56.1",

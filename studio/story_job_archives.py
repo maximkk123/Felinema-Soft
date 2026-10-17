@@ -352,11 +352,12 @@ def _stage_job_contents(store,path,staging):
         _check_tokens(closure.model_dump(),set())
     elif manifest.portable.factual_history:raise ValueError('Factual origin history has no proof closure')
     if source['id']!=manifest.job_id or source['revision']!=manifest.revision:raise ValueError('Revision ZIP относится к другому исходному заданию.')
-    from autotube.story import _completed_story_identity
+    from studio.story_completion import VERSION,matches
     completion=documents['completion.json']
     if manifest.portable.source_completion_sha256!=native['completion.json'].original_sha256:
         raise ValueError('Исходный completion SHA не соответствует описанию архива.')
-    if completion['identity']!=_completed_story_identity(config):raise ValueError('Настройки не соответствуют завершённому Story.')
+    original=documents.get(completion.get('config_file')) if completion.get('identity_version')==VERSION else source['config']
+    if not matches(config,completion,original):raise ValueError('Настройки не соответствуют завершённому Story.')
     expected_files={name for name in completion['files'] if not name.endswith('.ffconcat')}
     if set(native)!=expected_files|{'completion.json','revision-config.json'}:raise ValueError('Состав готового Story неполон или содержит посторонние документы.')
     if any(native[name].original_sha256!=sha for name,sha in completion['files'].items() if name in native):raise ValueError('Original completion SHA не совпадают с историей преобразования.')

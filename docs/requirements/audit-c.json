@@ -580,18 +580,21 @@
         "autotube/motion_validation.py",
         "autotube/story.py",
         "scripts/validate_story_blocks.py",
+        "studio/story_completion.py",
+        "studio/story_job_archives.py",
         "studio/story_visual_review.py",
         "tests/test_story_blocks_v7.py",
+        "tests/test_story_completion_identity_v7.py",
         "tests/test_story_features.py",
         "tests/test_story_generation.py",
         "tests/test_story_visual_guard_v7.py"
       ],
-      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.",
+      "validation": "Run focused automated tests, real media export and direct inspection required by this item; distinguish mocks/native/live/AE/GPU/Windows.; python -m pytest tests/test_story_completion_identity_v7.py",
       "evidence": {
         "kind": "scoped_offline_media_and_contract_validation",
         "fresh_validation": true,
         "historical_artifacts": [],
-        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts. Actual local 2-scene Story now verifies changed source/commentary/provided spoken translation against immutable prior media/text proof. Retained visual requires explicit user confirmation before any generation; approved text edit reused both images/motion with generators poisoned, changed only one voice. Approval metadata does not invalidate prepared cache, actual rendered SHA must match reviewed media. Integer 5 / float 5.0 duration cache spelling regression found and fixed without changing global identities. Each partial/final blocks document now binds an immutable content-hashed source config. Actual same-job early failure changed mutable production.json while old blocks and their source snapshot remained unchanged, preventing a newer draft from falsely approving older visual media.",
+        "finding": "Changed text rekeys dependent voice/cues; image/motion versions and per-block seeds isolate targeted regeneration; UUID-scoped same-text voice revision has distinct idempotent provider identity. Explicit cache_only reassembles changed delivery with all generators forbidden and fails on missing materials; completed receipt fully validates artifacts. Actual local 2-scene Story now verifies changed source/commentary/provided spoken translation against immutable prior media/text proof. Retained visual requires explicit user confirmation before any generation; approved text edit reused both images/motion with generators poisoned, changed only one voice. Approval metadata does not invalidate prepared cache, actual rendered SHA must match reviewed media. Integer 5 / float 5.0 duration cache spelling regression found and fixed without changing global identities. Each partial/final blocks document now binds an immutable content-hashed source config. Actual same-job early failure changed mutable production.json while old blocks and their source snapshot remained unchanged, preventing a newer draft from falsely approving older visual media. Completion v4 now normalizes declared numeric types without changing paid cache hashes. Exact prior v3 completion/config/media bytes replay after JSON roundtrip only through bound raw-config SHA and original v3 hash; unknown/missing/corrupt proof blocks before generation. New completion binds original requested config separately from effective world production; native ZIP uses the same validator.",
         "fresh_local_validation": true,
         "fresh_evidence": [
           "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
@@ -605,7 +608,11 @@
           "docs/validation/v7/story/resumed-blocks.json",
           "docs/validation/v7/story/twenty-blocks.json",
           "docs/validation/v7/story/visual-guard-audio-tests.xml",
-          "docs/validation/v7/story/voice-revision-tests.xml"
+          "docs/validation/v7/story/voice-revision-tests.xml",
+          "docs/demo/v7/completion-numbers/README.md",
+          "docs/demo/v7/completion-numbers/before.json",
+          "docs/demo/v7/completion-numbers/after.json",
+          "docs/demo/v7/completion-numbers/targeted.xml"
         ]
       },
       "missing_work": "Manual source/media-bound review is implemented and mechanically tested, not an automatic semantic AI evaluator. Human artistic judgement of chosen neural results and live-provider all-scene acceptance remain unverified; new source materials honestly remain unreviewed.",
