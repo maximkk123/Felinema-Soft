@@ -42,6 +42,7 @@ import { OpenAIImageControls } from "./OpenAIImageControls";
 import { LocalImageControls } from "./LocalImageControls";
 import { ChannelAgentProviders } from "./ChannelAgentProviders";
 import { CreativePresetTools } from "./CreativePresetTools";
+import { CourseCandidatePreview } from "./CourseCandidatePreview";
 
 const sections = [
   ["overview", "Обзор"],
@@ -688,6 +689,9 @@ export function ChannelWorkspace({
                             })
                           }
                         />
+                        <Field label="Первые темы курса · по одной на строке">
+                          <textarea aria-label="Первые темы курса · по одной на строке" rows={5} value={(courseDraft.first_topics || []).join("\n")} onChange={e => setCourseDraft({ ...courseDraft, first_topics: e.target.value.split("\n") })} />
+                        </Field>
                         {candidate.evidence?.discovery_id && <>
                           <Field label="ID карточки исследования"><input value={courseDraft.research_card_id || ""} onChange={e => setCourseDraft({ ...courseDraft, research_card_id: e.target.value || null })} /></Field>
                           <Select label="Материалы для предложенного курса" value={courseDraft.production_requirements?.media_origin || "generated"}
@@ -708,7 +712,7 @@ export function ChannelWorkspace({
                                   candidate_id:
                                     candidate.id || candidate.candidate_id,
                                   version: candidate.version,
-                                  profile: courseDraft,
+                                  profile: { ...courseDraft, first_topics: (courseDraft.first_topics || []).map((topic: string) => topic.trim()).filter(Boolean) },
                                 },
                               );
                               await refreshCourse();
@@ -722,6 +726,7 @@ export function ChannelWorkspace({
                     ) : (
                       <>
                         <CourseSummary profile={cp} />
+                        <CourseCandidatePreview channelId={selectedId} candidate={candidate} assets={assets} config={c} busy={busy} action={action} onJob={onJob} />
                         <div className="inline-actions">
                           <button
                             className="button primary"
@@ -1817,6 +1822,8 @@ function CourseSummary({ profile }: { profile: Config }) {
                 topic: "Тематика",
                 audience: "Аудитория",
                 genre: "Жанр",
+                brief: "Направление и подача",
+                story_structure: "Структура историй",
                 tone: "Подача",
                 visual_style: "Визуальный стиль",
                 language: "Язык",
@@ -1824,9 +1831,15 @@ function CourseSummary({ profile }: { profile: Config }) {
               } as Record<string, string>
             )[key] || key}
           </span>
-          <p>{String(value)}</p>
+          <p>{key === "character_policy" ? characters.find(([id]) => id === value)?.[1] || String(value) : String(value)}</p>
         </div>
       ))}
+      {profile.visual_style && <div><span>Визуальный стиль</span><p>{profile.visual_style.name}</p><p>{profile.visual_style.description}</p>
+        <div aria-label="Палитра курса" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{(profile.visual_style.palette || []).map((color: string) => <span key={color} style={{ borderBottom: `12px solid ${/^#[a-fA-F0-9]{6}$/.test(color) ? color : "transparent"}`, padding: 4 }}>{color}</span>)}</div>
+        {profile.visual_style.lighting && <p>Свет: {profile.visual_style.lighting}</p>}
+        {profile.visual_style.composition && <p>Композиция: {profile.visual_style.composition}</p>}
+      </div>}
+      <div><span>Первые возможные темы</span>{profile.first_topics?.length ? <ol>{profile.first_topics.map((topic: string, index: number) => <li key={`${index}:${topic}`}>{topic}</li>)}</ol> : <p>В этой сохранённой версии темы ещё не заданы. Добавьте их через «Изменить».</p>}</div>
       <details>
         <summary>Полный профиль и происхождение</summary>
         <pre className="json-readout">{JSON.stringify(profile, null, 2)}</pre>

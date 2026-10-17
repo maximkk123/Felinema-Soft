@@ -1,0 +1,55 @@
+<testsuites id="" name="" tests="2" failures="1" skipped="0" errors="0" time="23.498324">
+<testsuite name="course-card-v7.spec.ts" timestamp="2026-10-17T21:32:50.786Z" hostname="" tests="1" failures="1" skipped="0" time="10.625" errors="0">
+<testcase name="candidate card topics references later reload and exact unapproved local MP4" classname="course-card-v7.spec.ts" time="10.625">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<failure message="Plot is too similar to an existing or reserved episode; choose a new event sequence before image generation" type="expect.toBe">
+<![CDATA[  course-card-v7.spec.ts:7:1 › candidate card topics references later reload and exact unapproved local MP4 
+
+    Error: Plot is too similar to an existing or reserved episode; choose a new event sequence before image generation
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "completed"
+    Received: "failed"
+
+      83 |   execFileSync(python, ["-m", "studio.worker", "--data-dir", data!, "--once"], { cwd: root, env: process.env, timeout: 120_000 });
+      84 |   const job = await (await request.get(`/api/jobs/${queued.id}`)).json();
+    > 85 |   expect(job.status, job.error).toBe("completed"); expect(job.result.paid_api_calls).toBe(0);
+         |                                 ^
+      86 |   const retry = await request.post("/api/autotube/channels/main/course/test", { headers, data: { candidate_id: candidate.id, version: candidate.version, quote_sha256: quote.quote_sha256 } });
+      87 |   expect(retry.ok(), await retry.text()).toBe(true);
+      88 |   const repeated = await retry.json(); expect(repeated.id).toBe(queued.id); expect(repeated.episode_id).toBe(queued.episode_id);
+        at /workspace/felinema-next-branding/frontend/tests/course-card-v7.spec.ts:85:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-course-card-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-course-card-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-course-card-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-course-card-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="creative-presets-v7.spec.ts" timestamp="2026-10-17T21:32:50.786Z" hostname="" tests="1" failures="0" skipped="0" time="8.628" errors="0">
+<testcase name="creative course presets export, import and pin through the existing editor without granting publication" classname="creative-presets-v7.spec.ts" time="8.628">
+</testcase>
+</testsuite>
+</testsuites>

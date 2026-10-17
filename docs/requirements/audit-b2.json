@@ -10866,12 +10866,17 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/courses.py",
+        "autotube/course_preview.py",
+        "autotube/course_feasibility.py",
+        "autotube/router.py",
         "autotube/service.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "autotube/models.py",
-        "tests/test_channel_profiles.py"
+        "frontend/src/CourseCandidatePreview.tsx",
+        "tests/test_course_card_v7.py",
+        "frontend/tests/course-card-v7.spec.ts",
+        "docs/COURSE_CARD_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "Read full section 28; test the persisted candidate card and exact-version quote/run guards, then run a real browser and local worker with decoded media. Local preview and synthetic tariff guards do not establish live paid-model artistic quality.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -10884,12 +10889,33 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "fresh_tests",
+          "command": ".venv/bin/python -m pytest tests/test_course_card_v7.py tests/test_course_candidate_regressions.py tests/test_course_feasibility_v7.py tests/test_creative_presets_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py -q",
+          "result": "92 passed in 23.73s; 23 focused tests passed in 5.24s after final API cache schema version update",
+          "artifact": "docs/demo/v7/course-card-regressions.xml",
+          "scope": "Persisted topics and portable presets, exact candidate/config CAS before insertion, immutable references, real local readiness and $0 quote; isolated synthetic OpenAI price tests never call a provider."
+        },
+        {
+          "kind": "fresh_browser_and_media",
+          "command": "FELINEMA_TEST_URL=http://127.0.0.1:8925 FELINEMA_COURSE_VIDEO_DATA=/workspace/felinema-v7-evidence/course-card-final-20261017 npx playwright test course-card-v7.spec.ts creative-presets-v7.spec.ts",
+          "result": "2 passed in 27.4s; actual eSpeak/FFmpeg worker MP4 854x480, 8.791667 seconds, complete provided narration and audio, full decode/browser playback, 0 paid API calls",
+          "artifact": "docs/demo/v7/course-card-browser-final.xml",
+          "scope": "Candidate edit/later/reload without generation, exact candidate reference SHA and $0 estimate, unapproved nonpublishing test preserving active course, identical retry same job; current preset import/export UI."
+        },
+        {
+          "kind": "saved_media_and_snapshot",
+          "artifact": "docs/demo/v7/course-card/worker-snapshot.json",
+          "scope": "Actual job course_snapshot equals reviewed candidate; output MP4 SHA and decoded frame saved beside result.json. Owned still/camera animation verifies the pipeline, not live AI style or object motion."
         }
       ],
       "missing_work": [
-        "Fix rejected candidate regeneration and persist approval method; verify exact-version acceptance, later/restart/concurrency and characterless/new-character/recurring real examples."
+        "Run an explicitly authorized live generated image/video sample with the selected paid/local trained model; assess its actual match to the proposed visual style and keep provider access, cost and artistic-quality evidence. Full section 28 acceptance (multiple different generated episodes/character options) remains outside this card checkpoint."
       ],
-      "blockers": []
+      "blockers": [
+        "No approved paid-provider budget/usable live credentials for an artistic sample in this checkpoint; synthetic tariff checks are not live provider evidence."
+      ]
     },
     {
       "id": "B-L005563",

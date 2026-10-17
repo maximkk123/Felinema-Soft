@@ -695,10 +695,10 @@ class AutoTubeService:
                 if daily+amount>selected.budget.daily_limit_usd+1e-9: raise ValueError('Daily channel budget exhausted')
             db.execute('INSERT INTO budget(month,channel,amount,label,created) VALUES(?,?,?,?,?)',(month,channel,amount,label,now_iso()))
 
-    def _insert_episode(self,channel,slot,kind,config,production,*,payload=None,course_override=None):
+    def _insert_episode(self,channel,slot,kind,config,production,*,payload=None,course_override=None,expected_candidate=None):
         with self.db() as db:
             existing=db.execute('SELECT * FROM episodes WHERE channel=? AND slot=?',(channel,slot)).fetchone()
-        if existing and (existing['state'] not in {'queued','superseded'} or existing['job_id'] is not None or existing['attempts']>0 or existing['started_at']):
+        if expected_candidate is None and existing and (existing['state'] not in {'queued','superseded'} or existing['job_id'] is not None or existing['attempts']>0 or existing['started_at']):
             return dict(existing)
         ident=uuid.uuid4().hex
         production=self._output_production(production,kind)
@@ -724,6 +724,13 @@ class AutoTubeService:
             from studio.network_profiles import NetworkProfileService
             snapshot['network_profile']=NetworkProfileService(self.data_dir).snapshot(selected.network_profile_id,selected.network_profile_version)
         with self.db() as db:
+            if expected_candidate is not None:
+                db.execute('BEGIN IMMEDIATE')
+                candidate_id,version,settings_json=expected_candidate
+                row=db.execute("SELECT id FROM courses WHERE id=? AND channel=? AND version=? AND state='candidate'",(candidate_id,channel,version)).fetchone()
+                current_settings=db.execute("SELECT value FROM settings WHERE key='config'").fetchone()[0]
+                if not row or current_settings!=settings_json:
+                    raise ValueError('Candidate or production changed; calculate a new candidate estimate before starting')
             db.execute('INSERT OR IGNORE INTO episodes(id,channel,slot,kind,format,state,config,payload,created,updated) VALUES(?,?,?,?,?,?,?,?,?,?)',(ident,channel,slot,kind,production.format,'queued',json.dumps(snapshot,ensure_ascii=False),json.dumps(payload) if payload else None,now_iso(),now_iso()))
             # Future calendar entries have not incurred work yet. Refresh those
             # on the next tick; a started/retried job always retains its snapshot.

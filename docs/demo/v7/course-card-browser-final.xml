@@ -1,0 +1,12 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="27.374279">
+<testsuite name="course-card-v7.spec.ts" timestamp="2026-10-17T21:35:03.344Z" hostname="" tests="1" failures="0" skipped="0" time="17.546" errors="0">
+<testcase name="candidate card topics references later reload and exact unapproved local MP4" classname="course-card-v7.spec.ts" time="17.546">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="creative-presets-v7.spec.ts" timestamp="2026-10-17T21:35:03.344Z" hostname="" tests="1" failures="0" skipped="0" time="7.323" errors="0">
+<testcase name="creative course presets export, import and pin through the existing editor without granting publication" classname="creative-presets-v7.spec.ts" time="7.323">
+</testcase>
+</testsuite>
+</testsuites>

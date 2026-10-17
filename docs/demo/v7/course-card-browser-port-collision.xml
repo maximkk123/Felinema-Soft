@@ -1,0 +1,54 @@
+<testsuites id="" name="" tests="2" failures="1" skipped="0" errors="0" time="9.062066999999999">
+<testsuite name="course-card-v7.spec.ts" timestamp="2026-10-17T21:34:05.526Z" hostname="" tests="1" failures="1" skipped="0" time="1.253" errors="0">
+<testcase name="candidate card topics references later reload and exact unapproved local MP4" classname="course-card-v7.spec.ts" time="1.253">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-clean-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-clean-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-clean-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<failure message="{&quot;detail&quot;:&quot;2 validation errors for AutoTubeConfig\nproduction.story.world_state\n  Extra inputs are not permitted [type=extra_forbidden, input_value={&apos;schema_version&apos;: 1, &apos;id...ties&apos;: [], &apos;scenes&apos;: []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\nchannels.0.production.story.world_state\n  Extra inputs are not permitted [type=extra_forbidden, input_value={&apos;schema_version&apos;: 1, &apos;id...ties&apos;: [], &apos;scenes&apos;: []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden&quot;}" type="expect.toBeTruthy">
+<![CDATA[  course-card-v7.spec.ts:7:1 › candidate card topics references later reload and exact unapproved local MP4 
+
+    Error: {"detail":"2 validation errors for AutoTubeConfig\nproduction.story.world_state\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'schema_version': 1, 'id...ties': [], 'scenes': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\nchannels.0.production.story.world_state\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'schema_version': 1, 'id...ties': [], 'scenes': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"}
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      31 |   channel.niche = { ...channel.niche, mode: "references", text: "Истории морского берега", reference_asset_ids: [asset.id], proposal_method: "local", require_initial_approval: true, trust_auto_selection: false };
+      32 |   const saved = await request.put("/api/autotube/config", { headers, data: { config } });
+    > 33 |   expect(saved.ok(), await saved.text()).toBeTruthy();
+         |                                          ^
+      34 |   const baseline = await (await request.post("/api/autotube/channels/main/niche/propose", { headers, data: { method: "local" } })).json();
+      35 |   const active = baseline.candidate;
+      36 |   expect((await request.post("/api/autotube/channels/main/course/approve", { headers, data: { candidate_id: active.id, version: active.version } })).ok()).toBe(true);
+        at /workspace/felinema-next-branding/frontend/tests/course-card-v7.spec.ts:33:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-course-card-clean-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-course-card-clean-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-course-card-clean-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-course-card-clean-final/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="creative-presets-v7.spec.ts" timestamp="2026-10-17T21:34:05.526Z" hostname="" tests="1" failures="0" skipped="0" time="5.969" errors="0">
+<testcase name="creative course presets export, import and pin through the existing editor without granting publication" classname="creative-presets-v7.spec.ts" time="5.969">
+</testcase>
+</testsuite>
+</testsuites>
