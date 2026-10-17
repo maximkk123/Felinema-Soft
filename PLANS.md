@@ -1823,3 +1823,16 @@ per-operation rounding plus receipt nonnegative count validation, both applied.
 No live provider call, account settlement or semantic/artistic claim.
 Next: root integration; independently review managed-group novelty across the
 whole catalog (current semantic window last40), preserving finite paid bounds.
+
+Общий money/native scope6af9b69:163 passed /27.83s. Отдельный Git archive
+и SHA сохранены в integrated-money-native-6af9b69. Проверены реальные
+SQLite init/concurrency, account units+USD rollover, Gemini CountTokens and
+unknown-profile guards, PNG layer/4K/alpha/audio. Native A/B PNG просмотрены
+root: текст закрыт лишь непрозрачной окружностью, отверстие и внешняя область
+сохраняют символы. Художественное качество/AE/real invoice этим не заявлены.
+
+Fresh native+brand браузер запущен с собственными API data. Recovery8323380
+установил фазу ошибки: publication_log, исходные run/jobs доступны. Подготовлен
+независимый exact-artifact inspect; полное исходное ТЗ не менялось.
+
+Fresh browser6af9b69 finished:3 passed,0 failed,0 skipped. Brand prepare completes before preview assertions; keyed PNG UI→worker→two decoded MP4 and cache reuse passed on independent data. Reports:docs/demo/v7/integrated-native-brand-6af9b69. Source/main V0.9.2 checked artifact inspect now passed in Actions39078877519; publication not yet requested by recovery.

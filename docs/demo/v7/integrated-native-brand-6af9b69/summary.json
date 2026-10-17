@@ -1,0 +1,47 @@
+{
+  "code_commit": "6af9b699fb4528e6cd6519e1723d6fa912764084",
+  "tracked_changes": [
+    "scripts/verify_browser_groups.py"
+  ],
+  "max_parallel": 3,
+  "groups": {
+    "general": {
+      "files": [
+        "brand-projects-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-native-brand-6af9b69/general/data",
+      "url": "http://127.0.0.1:42833",
+      "permanent_worker": true,
+      "report": "/workspace/felinema-v7-evidence/browser-native-brand-6af9b69/general/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 2
+    },
+    "native-cutout-layers-v7": {
+      "files": [
+        "native-cutout-layers-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-native-brand-6af9b69/native-cutout-layers-v7/native-cutout-browser-data",
+      "url": "http://127.0.0.1:56841",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-native-brand-6af9b69/native-cutout-layers-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

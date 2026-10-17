@@ -1,0 +1,5 @@
+{
+  "commit": "6af9b699fb4528e6cd6519e1723d6fa912764084",
+  "archive_sha256": "e01645ed13cd71c563585e8aea93570f5799feac9c34d24c863713c72a5bf035",
+  "scope": "separate Git archive for real Python integration; no root code mutations affect this process"
+}
