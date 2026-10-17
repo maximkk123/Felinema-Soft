@@ -21,11 +21,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from desktop.install import write_manifest
 
-VERSION = "0.8.0"
+from studio.version import __version__ as VERSION
 PROJECT_DIRS = ("studio", "autotube", "desktop", "frontend", "scripts", "tests", "docs", "assets", "examples", ".github")
 PROJECT_FILES = ("pyproject.toml", "uv.lock", "requirements.lock.txt", "README.md", "README_RU.md", "README_DESKTOP.md", "THIRD_PARTY_NOTICES.md", "LICENSE", ".gitignore", ".gitattributes", ".python-version", "run.py")
 EXCLUDED = {".git", ".venv", ".bootstrap", ".aws", ".ssh", ".gnupg", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".cache", "node_modules", "dist", "build", "outputs", "data", "logs", ".idea", ".vscode", "test-results", "playwright-report", ".vite"}
-START_NOTES = """Felinema 0.8.0 — настольная студия
+START_NOTES = f"""Felinema {VERSION} — настольная студия
 
 Готовый Windows-пакет: распакуйте архив целиком. Запустите Felinema.exe.
 Для установки и ярлыков откройте Install-Felinema.vbs.
@@ -85,8 +85,17 @@ def source_archive(output: Path) -> Path:
                 continue
             if path.name in {".DS_Store", "credentials.json", "secrets.json", "id_rsa", "id_ed25519"}:
                 continue
-            archive.write(path, Path(f"Felinema-{VERSION}") / relative)
-        archive.writestr(f"Felinema-{VERSION}/START-HERE-RU.txt", START_NOTES)
+            # Checkout mtimes differ between runners. Fixed ZIP timestamps and
+            # modes keep identical source commits byte-for-byte reproducible.
+            info = zipfile.ZipInfo((Path(f"Felinema-{VERSION}") / relative).as_posix())
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = (0o100755 if path.stat().st_mode & 0o111 else 0o100644) << 16
+            with path.open('rb') as source, archive.open(info, 'w') as target:
+                shutil.copyfileobj(source, target)
+        info = zipfile.ZipInfo(f"Felinema-{VERSION}/START-HERE-RU.txt")
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o100644 << 16
+        archive.writestr(info, START_NOTES)
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     output.with_name(output.name + ".sha256").write_text(f"{digest}  {output.name}\n", encoding="utf-8")
     return output
@@ -205,6 +214,9 @@ def main(argv: list[str] | None = None) -> int:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         release_id = VERSION + "-" + hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()[:12]
         subprocess.run([compiler, f"/DReleaseId={release_id}", str(ROOT / "desktop" / "installer.iss")], cwd=ROOT, check=True)
+        installer = ROOT / 'dist' / f'Felinema-{VERSION}-Windows-x64-Setup.exe'
+        digest = hashlib.sha256(installer.read_bytes()).hexdigest()
+        installer.with_name(installer.name + '.sha256').write_text(f'{digest}  {installer.name}\n', encoding='utf-8')
     return 0
 
 

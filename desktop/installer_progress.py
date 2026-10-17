@@ -6,6 +6,8 @@ import queue
 import threading
 from typing import Callable
 
+from studio.version import __version__ as VERSION
+
 
 class InstallProgress:
     def __init__(self, callback: Callable[[int, str, str], None] | None = None):
@@ -56,7 +58,7 @@ class ProgressWindow:
             user.SetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPCWSTR]
             user.DestroyWindow.argtypes = [wintypes.HWND]
             ctypes.windll.comctl32.InitCommonControls()
-            window = user.CreateWindowExW(0, "STATIC", "Установка Felinema 0.8.0", 0x10C00000,
+            window = user.CreateWindowExW(0, "STATIC", f"Установка Felinema {VERSION}", 0x10C00000,
                 240, 240, 540, 145, None, None, None, None)
             if not window:
                 return

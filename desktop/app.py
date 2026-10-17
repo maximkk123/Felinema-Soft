@@ -18,7 +18,7 @@ import time
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
 
-VERSION = "0.8.0"
+from studio.version import __version__ as VERSION
 LOG = logging.getLogger("felinema.desktop")
 
 
