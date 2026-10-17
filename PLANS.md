@@ -1952,3 +1952,11 @@ inspect/null to prevent incidental repeat mutation on future branch pushes.
 17 selection/diagnostic checks passed /0.08s. Original publication error remains
 unknown because the old log is unavailable. Windows is not claimed ready;
 next read-only diagnostic will retain its finite job/step outcomes.
+
+Read-only Windows diagnostic extension: the same pinned original run now includes
+finite windows/publish-windows/receipt-windows job outcomes, known step categories,
+numeric job IDs and validated UTC start/end times. It does not infer a cancellation
+cause or publish Windows packages. Source inspection gates are unchanged and the
+request remains inspect/null.63 focused release tests passed; exact timing is in
+windows-metadata-tests.xml. Root owns activation and interpretation of actual
+Windows metadata; no native Windows acceptance is claimed locally.
