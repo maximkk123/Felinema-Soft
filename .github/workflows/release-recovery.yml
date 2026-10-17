@@ -33,16 +33,20 @@ jobs:
       actions: read
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - id: tools_checkout
+        uses: actions/checkout@v4
+      - id: python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Fetch the original immutable source tree
+        id: source_checkout
         uses: actions/checkout@v4
         with:
           ref: dbd4ae1340d77613c17225e2f4ffa805ed0facb1
           path: verified-source
       - name: Download the original checked source artifact without rebuilding
+        id: download_artifact
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -50,6 +54,7 @@ jobs:
           name: release-source-39077197940
           path: checked-source-artifact
       - name: Inspect checksums or explicitly resume the inspected artifact
+        id: inspect
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONUTF8: '1'
@@ -58,3 +63,13 @@ jobs:
           --request .github/release-recovery-v092.json
           --source-root verified-source
           --manifest checked-source-artifact/Felinema-0.9.2-source-manifest.json
+      - name: Always preserve finite recovery stage outcomes
+        if: always() && steps.tools_checkout.outcome == 'success'
+        env:
+          FELINEMA_RECOVERY_TOOLS_CHECKOUT: ${{ steps.tools_checkout.outcome }}
+          FELINEMA_RECOVERY_PYTHON: ${{ steps.python.outcome }}
+          FELINEMA_RECOVERY_SOURCE_CHECKOUT: ${{ steps.source_checkout.outcome }}
+          FELINEMA_RECOVERY_DOWNLOAD_ARTIFACT: ${{ steps.download_artifact.outcome }}
+          FELINEMA_RECOVERY_INSPECT: ${{ steps.inspect.outcome }}
+          PYTHONUTF8: '1'
+        run: python scripts/release_recovery.py --current-stages

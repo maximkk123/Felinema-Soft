@@ -139,3 +139,32 @@ def test_unavailable_publication_log_preserves_authenticated_steps_and_allows_in
     assert result['diagnostic']['publication_log_state'] == 'unavailable'
     assert result['diagnostic']['publication_log_error']['phase'] == 'publication_log'
     assert 'private' not in json.dumps(result)
+
+
+def test_preinspection_failure_receipt_has_only_finite_current_stage_outcomes(monkeypatch):
+    monkeypatch.setenv('GITHUB_REPOSITORY', recovery.REPO)
+    monkeypatch.setenv('GITHUB_RUN_ID', '1234')
+    monkeypatch.setenv('GITHUB_RUN_ATTEMPT', '2')
+    for name in recovery.RECOVERY_STAGES:
+        monkeypatch.delenv('FELINEMA_RECOVERY_' + name.upper(), raising=False)
+    monkeypatch.setenv('FELINEMA_RECOVERY_TOOLS_CHECKOUT', 'success')
+    monkeypatch.setenv('FELINEMA_RECOVERY_PYTHON', 'success')
+    monkeypatch.setenv('FELINEMA_RECOVERY_SOURCE_CHECKOUT', 'success')
+    monkeypatch.setenv('FELINEMA_RECOVERY_DOWNLOAD_ARTIFACT', 'failure')
+    monkeypatch.setenv('FELINEMA_RECOVERY_INSPECT', 'skipped')
+    monkeypatch.setenv('FELINEMA_RECOVERY_EXTRA_SECRET', 'private secret token')
+    receipts = []
+    monkeypatch.setattr(recovery, 'append_receipt', lambda root, path, value: receipts.append((path, value)))
+    monkeypatch.setattr(recovery, 'api', lambda *a, **k: pytest.fail('Stage receipt needs no API/logs'))
+    assert recovery.save_current_stages() == 0
+    path, value = receipts[0]
+    assert path == 'v0.9.2/recovery-progress-1234-2.json'
+    assert value['stages'] == {'tools_checkout': 'success', 'python': 'success', 'source_checkout': 'success',
+                               'download_artifact': 'failure', 'inspect': 'skipped'}
+    assert 'private' not in json.dumps(value) and 'EXTRA_SECRET' not in json.dumps(value)
+    monkeypatch.setenv('FELINEMA_RECOVERY_DOWNLOAD_ARTIFACT', 'untrusted error with secret')
+    monkeypatch.delenv('FELINEMA_RECOVERY_INSPECT')
+    recovery.save_current_stages()
+    value = receipts[-1][1]
+    assert value['stages']['download_artifact'] == 'unknown' and value['stages']['inspect'] == 'not_reached'
+    assert 'secret' not in json.dumps(value)

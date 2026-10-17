@@ -1718,3 +1718,17 @@ partial. Independent artifact inspection may proceed, but retains every source
 check and default inspect-only authority.60 checks passed /1.90s; first test-only
 expected byte count typo was corrected53→49 without changing production logic.
 The original publication cause is still unknown until actual evidence arrives.
+
+Actual39078877519 inspect succeeded: original source ZIP22401871B SHA
+cbcec8fe2391baf5594ae6e91cfe29e481be7cb7d4d4b93dcb536119ef19b1fa; manifest
+f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1; original
+JUnit exact1278/2/0. GitHub diagnostic proves source success and old publish-source
+step4 failure after successful checkout/download; original log remains unavailable
+(stderr99B, no finite category), so old failure cause is not guessed.
+
+Added always finite current stage receipt for checkout/Python/source checkout/
+artifact download/inspect, including failures before inspection Python runs.
+No arbitrary environment/step outputs are included; authority gates unchanged.
+61 checks passed /1.16s. Actual receipts and stage test report are saved under
+release-recovery/. Root independently reviewed this exact artifact and authorized
+a separate tracked retry selection; activation stays a separate commit and root push.
