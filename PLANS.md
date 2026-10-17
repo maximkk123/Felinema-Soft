@@ -635,3 +635,10 @@ Helper приведён к настоящему production invocation, все п
   clock, cuts and Story cache reuse. Evidence: docs/demo/v7/REFERENCE_PTS_PRECISION.md.
 - Next: integrate completed Story transfer, resolve release runtime findings and
   publish a new patch tag only after its checks; continue remaining V7 work.
+
+Объединение release checkpoint: subtitle fix98d9b0e и PTS b3806d4 перенесённый
+как0969265 находятся на отдельной release-ветке от v0.9.0. PLANS сохраняет обе
+новые записи; пострелизные feature-ветки root не подтягивались. Release notes
+0.9.1 теперь явно включают production PTS fix и v3 analysis identity.
+Следующий обязательный шаг — полный повтор Ubuntu по этому объединённому HEAD
+с собранным frontend/dist, затем exact-tag Actions; push/tag пока не выполнены.

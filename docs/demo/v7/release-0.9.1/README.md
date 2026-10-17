@@ -1,8 +1,8 @@
 # Release 0.9.1 — local regression evidence
 
 Base: immutable `v0.9.0`, commit `2a5e6a4b57d2d2f93bb428774c4380f66e73c2e7`.
-This patch changes release checks/metadata, not the Story product features from
-newer development branches. These reports do not prove GitHub Actions success.
+This patch fixes release checks/metadata and exact reference PTS decoding. It
+does not incorporate Story product features from newer development branches. These reports do not prove GitHub Actions success.
 
 ## Reproduction
 
