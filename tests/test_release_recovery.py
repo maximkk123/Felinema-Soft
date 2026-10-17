@@ -168,3 +168,17 @@ def test_preinspection_failure_receipt_has_only_finite_current_stage_outcomes(mo
     value = receipts[-1][1]
     assert value['stages']['download_artifact'] == 'unknown' and value['stages']['inspect'] == 'not_reached'
     assert 'secret' not in json.dumps(value)
+
+
+def test_tracked_retry_selects_only_the_actual_successfully_inspected_artifact():
+    from scripts import release_retry as retry
+    selected = retry.request(recovery.ROOT / '.github/release-recovery-v092.json')
+    if selected['mode'] == 'inspect':
+        assert selected['approved_manifest_sha256'] is None
+        return
+    proof = json.loads((recovery.ROOT / 'docs/demo/v7/release-recovery/actual-artifact-39078877519.json').read_text(encoding='utf-8'))
+    assert proof['status'] == 'success' and proof['mode'] == 'inspect' and proof['publication'] == 'not_requested'
+    assert (proof['tag'], proof['commit'], proof['source_run'], proof['source_attempt']) == (
+        recovery.TAG, recovery.COMMIT, recovery.SOURCE_RUN, recovery.SOURCE_ATTEMPT)
+    assert proof['report_sha256'] == recovery.REPORT_SHA
+    assert selected['approved_manifest_sha256'] == proof['manifest_sha256']

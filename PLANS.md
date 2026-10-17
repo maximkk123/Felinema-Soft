@@ -1732,3 +1732,11 @@ No arbitrary environment/step outputs are included; authority gates unchanged.
 61 checks passed /1.16s. Actual receipts and stage test report are saved under
 release-recovery/. Root independently reviewed this exact artifact and authorized
 a separate tracked retry selection; activation stays a separate commit and root push.
+
+Separate activation selection: root confirmed the user's explicit Release
+authorization after independently reading actual inspection39078877519. Tracked
+request now selects retry only for manifest
+f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1.62 checks
+passed /1.30s, including binding this selection to the recorded successful
+inspection. Root owns push; this agent performed no publication, retag, rebuild
+or overwrite. Actual publication remains unconfirmed pending the new receipt.

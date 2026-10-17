@@ -19,12 +19,19 @@ clean original checkout and current remote tag. A source manifest copied from
 another checkout, a changed report, unknown permission or a moved tag refuses
 before publication.
 
-`.github/release-recovery-v092.json` defaults to `inspect`. The resulting
+The initial `.github/release-recovery-v092.json` selection was `inspect`. The resulting
 `v0.9.2/recovery-artifact-<run>-<attempt>.json` receipt reports the actual checked
 manifest SHA. Only a subsequent explicitly committed request with `mode=retry`
 and that exact `approved_manifest_sha256` can resume publication. Inspection
 and every original evidence check run again before that retry. Existing assets
 must match byte-for-byte; they are never overwritten. No tag is created or moved.
+
+Actual inspection run `39078877519` succeeded (see the adjacent actual artifact
+receipt). After independent root review and the user's Release instruction, the
+current tracked selection authorizes only its manifest
+`f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1` for retry.
+This selection is not evidence of successful publication; an actual receipt is
+still required. Root owns activation of the recovery branch.
 
 After upload, the publisher confirms the same release ID is visible as a
 prerelease, rereads all expected assets with exact size/digest/state, and checks
