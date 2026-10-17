@@ -1995,3 +1995,21 @@ cause or publish Windows packages. Source inspection gates are unchanged and the
 request remains inspect/null.63 focused release tests passed; exact timing is in
 windows-metadata-tests.xml. Root owns activation and interpretation of actual
 Windows metadata; no native Windows acceptance is claimed locally.
+## 17 октября — следующий этап: перенос импортированного шрифта Story
+
+После coherent re-export5104bc8 в том же checkout создана ветка
+codex/v7-story-font-transfer. Root одобрил bounded контракт
+docs/STORY_FONT_TRANSFER_CONTRACT.md до реализации. Изучены реальные native
+prepare_imported_font/FontBundle, Store assets, Story restore и оба gallery preview
+endpoint. Сейчас font metadata не хранит отдельный license файл: перенос должен
+сохранить exact embedded OpenType license records и bundled licenses, явно отметить
+отсутствующие сведения и не придумывать права. Original font ID/config/baseline
+не переписываются; нужен server-owned map→новый local asset, локальная проверка
+source/fallback bundle и запрет borrowed public context.
+
+Реализация ещё не начата, готовность не заявлена. Numeric completion matcher
+claims_finish остаётся отдельным checkpoint; перед интеграцией архив передаст
+ему original raw config и actual verified font bundle. Следующий шаг: strict
+font closure/validator + baseline refusal test, затем native resolver/lineage,
+fresh cache-only и gallery browser verification. World extraction ZIP guard
+сохранён; multipart extraction f678d3c требует отдельного будущего resolver.
