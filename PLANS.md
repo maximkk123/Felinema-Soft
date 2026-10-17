@@ -706,3 +706,23 @@ Actual browser/API/worker: **1 passed / 18.1 с**, полный preview→явн
 Документация: `docs/STORY_REFERENCE_RHYTHM_RU.md`. Обновлены шесть соответствующих исходных audit-a1 записей, requirements-index и TASKS через build_tasks.py: 1862 требований/332 именованных критерия, SHA полного TXT прежний. Статус этих требований остаётся partial. Предыдущие missing-work записи сохранены как historical evidence.
 
 Осталось: автоматическое распознавание source transition type, semantic speech/visual ratio, платный VLM в общем production budget, обученная VLM/I2V и художественная приёмка selected properties/полного фильма/4K. Платные операции и публикации видео не выполнялись. Следующий шаг: объединить scoped commit с архивами reference profiles и final-spoken factual ledger, проверить их общий конфигурационный контракт; затем продолжать перечисленные программные пробелы, отдельно от текущего промежуточного релиза0.9.0.
+
+## AccountPlan и исполняемый ритм: объединённая проверка
+
+AccountPlan runtime admission648970a и measured rhythm b81e83e объединены.
+46 account/course Python passed, затем44 rhythm/archive/final-spoken Python
+passed; ещё2fresh Chromium scenarios passed (account save/reload/apply и
+реальный crossfade/full speech/cache-only). Frontend build passed. Наборы
+пересекаются с прежними, их числа не складываются в уникальный total.
+Доказательства: account-course-integration.xml, rhythm-archive-spoken-integration.xml,
+{account-admission,reference-rhythm}-merged-browser.xml. Исходные immutable profile
+и общий выбранный AccountPlan сохранены; старые unknown операции занимают слот.
+
+GitHub Source CI для v0.9.0 завершился failure:1257 tests,73failures,6skipped;
+publication skipped. Exact receipt: docs/demo/v7/release-receipts/
+v0.9.0-source-39072022122-1.json. Наличие push/tag не означает Release.
+Проверяется подтверждённая утечка test fixture ESPEAK_DATA_PATH при отсутствии
+исходной env переменной; облачный wrapper маскировал её локально. Исправление
+в отдельной ветке codex/release-portability-fix от опубликованного тега, новый
+выпуск0.9.1. Tag0.9.0 не переписывать. Native zoom failure исследуется отдельно
+на Ubuntu/FFmpeg6; проверки не ослаблять ради зелёного результата.

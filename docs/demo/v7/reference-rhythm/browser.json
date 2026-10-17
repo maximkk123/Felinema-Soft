@@ -223,22 +223,23 @@
     "cost": {
       "api_usd": 0,
       "paid_requests": 0,
-      "local_compute_seconds": 0.522
+      "local_compute_seconds": 0.907
     },
     "limitations": [
       "Bounded sample, not exhaustive semantic review.",
       "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
       "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
     ],
-    "digest": "4fa97ec3bf6a90bc97943f664c4fe4e80e94b8298efd04b5c188a8c0d1695fa0",
-    "cache_hit": false
+    "digest": "577d43d57275664da60aef8b0ad8565371b8091edd379b31c667cff2651d3cd2",
+    "cache_hit": false,
+    "archive_origin": []
   },
   "profile": {
     "id": "69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2",
     "revision": 1,
     "title": "Измеренный ритм",
     "analysis_id": "69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2",
-    "analysis_digest": "4fa97ec3bf6a90bc97943f664c4fe4e80e94b8298efd04b5c188a8c0d1695fa0",
+    "analysis_digest": "577d43d57275664da60aef8b0ad8565371b8091edd379b31c667cff2651d3cd2",
     "source_sha256": "16dba6bf2ed79fd0a436b268b2cd890f6cd98348118c2dd4bd794e384ae88d2e",
     "interval": [
       0,
@@ -280,16 +281,17 @@
     "cost": {
       "api_usd": 0,
       "paid_requests": 0,
-      "local_compute_seconds": 0.522
+      "local_compute_seconds": 0.907
     },
-    "digest": "32a6a6b208a7807206f2d9cf6a65329a42dcd6a2d5a75a389045072a8140fe80"
+    "digest": "6709001b2ae104093afefd362fdf8a903930240fabcf25bbceef6c2d8a6aab89",
+    "archive_origin": []
   },
   "preview": {
     "mappings": [
       {
         "version": "reference-rhythm-repeat-v1",
-        "analysis_digest": "4fa97ec3bf6a90bc97943f664c4fe4e80e94b8298efd04b5c188a8c0d1695fa0",
-        "profile_digest": "32a6a6b208a7807206f2d9cf6a65329a42dcd6a2d5a75a389045072a8140fe80",
+        "analysis_digest": "577d43d57275664da60aef8b0ad8565371b8091edd379b31c667cff2651d3cd2",
+        "profile_digest": "6709001b2ae104093afefd362fdf8a903930240fabcf25bbceef6c2d8a6aab89",
         "block_ids": [
           "gate",
           "harbor"
@@ -309,7 +311,7 @@
         "visual_policy": "restart_existing_media_and_selected_camera_per_shot",
         "source_media_inserted": false,
         "voice_policy": "unchanged_complete_pcm",
-        "digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "digest": "b6b532a9ef2930cb5eb5780305967cb3b795e76ae64ed698cbad62d3fd325e7b",
         "binding_index": 0
       }
     ],
@@ -319,7 +321,7 @@
         "estimated": true,
         "timing_source": "text_length_or_requested_duration_not_measured_voice",
         "version": "reference-rhythm-repeat-v1",
-        "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "mapping_digest": "b6b532a9ef2930cb5eb5780305967cb3b795e76ae64ed698cbad62d3fd325e7b",
         "block_id": "gate",
         "fps": 24,
         "total_frames": 78,
@@ -430,13 +432,13 @@
           "block_timing_changes": [],
           "visual_handle_frames": 5
         },
-        "digest": "9f16c85bd3c57b3b9d1899863f61e6199e82b18377435a78a37948dea1f11036"
+        "digest": "2d0803988d8613da153e4b73c9745d5acb2465934b85eb033215ad176fc99160"
       },
       {
         "estimated": true,
         "timing_source": "text_length_or_requested_duration_not_measured_voice",
         "version": "reference-rhythm-repeat-v1",
-        "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "mapping_digest": "b6b532a9ef2930cb5eb5780305967cb3b795e76ae64ed698cbad62d3fd325e7b",
         "block_id": "harbor",
         "fps": 24,
         "total_frames": 63,
@@ -532,7 +534,7 @@
           "block_timing_changes": [],
           "visual_handle_frames": 4
         },
-        "digest": "75f02b7084d320d7f0cf4a46bc8cc06bb918ed8e091492085089e1b9d44dc0e9"
+        "digest": "c168dc991b97b64d2d38d76771b82622af0b04b4ecd1f9160bdda36759c5620b"
       }
     ],
     "preserved": [
@@ -750,7 +752,7 @@
       {
         "profile_id": "69a5d3ce0b1725a140a3998249867afe1b2b98d28c0001915db2a1a746d183e2",
         "revision": 1,
-        "digest": "32a6a6b208a7807206f2d9cf6a65329a42dcd6a2d5a75a389045072a8140fe80",
+        "digest": "6709001b2ae104093afefd362fdf8a903930240fabcf25bbceef6c2d8a6aab89",
         "fields": [
           "rhythm"
         ],
@@ -759,7 +761,7 @@
           "mode": "repeat_within_block",
           "transition": "crossfade",
           "transition_seconds": 0.05,
-          "accepted_mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07"
+          "accepted_mapping_digest": "b6b532a9ef2930cb5eb5780305967cb3b795e76ae64ed698cbad62d3fd325e7b"
         }
       }
     ],
@@ -852,8 +854,8 @@
     "local_model_dir": "",
     "local_device": "auto"
   },
-  "job_id": "4a3c88cfae1c4330972fde905e73cca5",
-  "replay_id": "607dd0c7b4044ca99b629e8d423577a2",
+  "job_id": "0ba057fce16d459597ec5974f72516b8",
+  "replay_id": "2c030b3ce3914b62939108696cf3bbaa",
   "scenes": [
     {
       "block_id": "harbor",
@@ -890,7 +892,7 @@
         "format": "PNG",
         "has_audio": false,
         "height": 320,
-        "path": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/image/397e64ecc3617921490714de1f11abaa14b7c7f95e83fd55141a0c48923d5f5a/image.png",
+        "path": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data/cache/story/image/397e64ecc3617921490714de1f11abaa14b7c7f95e83fd55141a0c48923d5f5a/image.png",
         "reference_conditioning_applied": false,
         "sha256": "09d085a7d669054667aef01782ae5f4bdd1c3dae969a55a084cc8cd0d01465e2",
         "source_provider": "demo",
@@ -912,7 +914,7 @@
       "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
       "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Мара зажгла фонарь у тихой гавани.",
       "reference_execution": {
-        "cache_key": "94839621440bfe137aeecf468bd6346e9fd3b50235a6355bd8842e01b203c464",
+        "cache_key": "d14699213356480f609acc866f168ce73e93f9d63eeeb5c76aeb3e1c0a67cd55",
         "cached": true,
         "metadata": {
           "audio_codec": null,
@@ -964,10 +966,10 @@
             "visual_handle_frames": 3,
             "visual_shots": 4
           },
-          "digest": "0bab016dccb67e43c8c7ac124476a34ac3b7b0e61d10a3176996c4ec16cdd1d7",
+          "digest": "d2bfa43cd734c59501b1d6cb462847f03473e7940716e3e993a4e85e0dcc94c8",
           "duration_seconds": 2.0416666666666665,
           "fps": 24,
-          "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+          "mapping_digest": "b6b532a9ef2930cb5eb5780305967cb3b795e76ae64ed698cbad62d3fd325e7b",
           "shots": [
             {
               "actual_seconds": 0.5,
@@ -1036,7 +1038,7 @@
       },
       "reference_palette": [],
       "reference_profile_application": {
-        "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "mapping_digest": "b6b532a9ef2930cb5eb5780305967cb3b795e76ae64ed698cbad62d3fd325e7b",
         "motion_fields": [],
         "rhythm_execution": "repeat_within_block",
         "source_media_inserted": false,
@@ -1044,7 +1046,7 @@
       },
       "render_end": 2.0416666666666665,
       "render_start": 0,
-      "rendered_segment": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/jobs/607dd0c7b4044ca99b629e8d423577a2/scene-001.mp4",
+      "rendered_segment": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data/jobs/2c030b3ce3914b62939108696cf3bbaa/scene-001.mp4",
       "requested_motion_mode": "camera",
       "source_end": null,
       "source_narration": "Мара зажгла фонарь у тихой гавани.",
@@ -1083,7 +1085,7 @@
               "warnings": []
             },
             "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
-            "source": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav"
           }
         }
       ],
@@ -1101,7 +1103,7 @@
         "render_seconds": 2.0068125,
         "request_revision": null,
         "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
-        "source": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav",
+        "source": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav",
         "tempo_ratio": 1
       },
       "voice_revision": 0,
@@ -1150,7 +1152,7 @@
         "format": "PNG",
         "has_audio": false,
         "height": 320,
-        "path": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/image/43fe057bcf1075da93efa0e1c94bd500b60f5279d90b52c50181129005f9633e/image.png",
+        "path": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data/cache/story/image/43fe057bcf1075da93efa0e1c94bd500b60f5279d90b52c50181129005f9633e/image.png",
         "reference_conditioning_applied": false,
         "sha256": "6707e17ee4f675b678753da09f14b38cc4d0b96a3f3e26a794a803b7b71f5c9a",
         "source_provider": "demo",
@@ -1172,7 +1174,7 @@
       "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
       "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Ворота открылись, и путник вернулся домой.",
       "reference_execution": {
-        "cache_key": "3d7c62bae92f0c1fbb08ef81b29b46b6cdeae3d720f6505a47ba72ac98ca650a",
+        "cache_key": "916f3a17e7c7164396751648820776d46f1e96375c7196ec6120b48f50428ddd",
         "cached": true,
         "metadata": {
           "audio_codec": null,
@@ -1225,10 +1227,10 @@
             "visual_handle_frames": 4,
             "visual_shots": 5
           },
-          "digest": "6a3d0ee21b857cab3ea564b0c40d6921c23e151992127155d532780e517958bc",
+          "digest": "dc94ba053639a55c8a4152d4474e641ef502f5c945dc9a6d5fc601c25e867e97",
           "duration_seconds": 2.7083333333333335,
           "fps": 24,
-          "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+          "mapping_digest": "b6b532a9ef2930cb5eb5780305967cb3b795e76ae64ed698cbad62d3fd325e7b",
           "shots": [
             {
               "actual_seconds": 0.5,
@@ -1311,7 +1313,7 @@
       },
       "reference_palette": [],
       "reference_profile_application": {
-        "mapping_digest": "212c0bce9abadde68de359b815eecd333a1640e71292c212690ec3a247313e07",
+        "mapping_digest": "b6b532a9ef2930cb5eb5780305967cb3b795e76ae64ed698cbad62d3fd325e7b",
         "motion_fields": [],
         "rhythm_execution": "repeat_within_block",
         "source_media_inserted": false,
@@ -1319,7 +1321,7 @@
       },
       "render_end": 4.75,
       "render_start": 2.0416666666666665,
-      "rendered_segment": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/jobs/607dd0c7b4044ca99b629e8d423577a2/scene-002.mp4",
+      "rendered_segment": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data/jobs/2c030b3ce3914b62939108696cf3bbaa/scene-002.mp4",
       "requested_motion_mode": "camera",
       "source_end": null,
       "source_narration": "Ворота открылись, и путник вернулся домой.",
@@ -1358,7 +1360,7 @@
               "warnings": []
             },
             "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
-            "source": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav"
           }
         }
       ],
@@ -1376,7 +1378,7 @@
         "render_seconds": 2.708125,
         "request_revision": null,
         "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
-        "source": "/workspace/felinema-v7-evidence/reference-rhythm-execution-final-review/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav",
+        "source": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav",
         "tempo_ratio": 1
       },
       "voice_revision": 0,
