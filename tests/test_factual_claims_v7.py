@@ -54,12 +54,13 @@ def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
 def respondent(prompt):
     data=json.loads(prompt.split('\n',1)[1])
     if prompt.startswith('Return JSON {usable_source_ids'):
-        assert data['script_sha256']==digest(TEXT)
+        assert data['script_sha256']==digest(data['script'])
+        assert data['script']==TEXT or data.get('final_spoken_provenance')
         assert data['sources'][0]['data_as_of']=='2026-09-01'
         return {'usable_source_ids':['S1'],'supported_points':[{'text':'Drawing has three sides','source_ids':['S1']}],
-                'claim_bundle':claims().model_dump()}
+                'claim_bundle':claims(data['script']).model_dump()}
     assert 'accepted:boolean' in prompt
-    assert data['claim_ledger']['script_sha256']==digest(TEXT)
+    assert data['claim_ledger']['script_sha256']==digest(data['script'])
     assert data['mandatory_checks'] and data['sources']
     return {'accepted':True,'issues':[]}
 
@@ -135,9 +136,6 @@ def test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_docto
 @pytest.mark.parametrize('change,message',[
     ({'story':{'adapt_script':True}},'adapted after'),
     ({'story':{'input_mode':'idea','idea':'Generate a different episode'}},'exact final script'),
-    ({'story':{'hook':{'mode':'manual','text':'Invented personal experience'}}},'post-review additions'),
-    ({'story':{'audio':{'commentary':[{'id':'comment','after_block_id':'scene-001','text':'An unreviewed factual assertion.'}]}}},'post-review additions'),
-    ({'story':{'language_profile':{'script_language':'en','voice_locale':'de'}}},'final-language review'),
     ({'factual':{'visual_disclosure':'documentary_sources'}},'documentary source footage'),
 ])
 def test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label(tmp_path,change,message):
@@ -154,7 +152,7 @@ def test_manual_bundle_quotes_no_search_fee_and_keeps_two_review_roles(tmp_path,
     quote=service.test_estimate('main')
     rows={row['stage']:row for row in quote['editorial_stages']}
     assert 'autotube_research_search' not in rows
-    assert rows['autotube_researcher']['units']==rows['autotube_quality']['units']==1
+    assert rows['autotube_researcher']['units']==rows['autotube_quality']['units']==2
     calls=response_transport(monkeypatch,respondent)
     monkeypatch.setattr(workflow,'search',lambda *a,**kw:pytest.fail('Provided snapshots must never start Tavily'))
     report=workflow.review(TEXT)
@@ -209,16 +207,19 @@ def test_real_local_render_and_durable_claim_report(tmp_path,monkeypatch):
     assert payload['config']['script_text']==TEXT and len(calls)==2
     # The publisher role is disabled for this fixture; metadata still carries evidence.
     config.llm.model=''
-    metadata=workflow.metadata([],{'title':'Classroom evidence fixture','description':'Technical local demonstration.'})
-    assert metadata['editorial_review']['claim_ledger']['script_sha256']==digest(TEXT)
+    with pytest.raises(WorkflowError,match='Final spoken factual review is not accepted'):
+        workflow.metadata([],{'title':'Classroom evidence fixture','description':'Technical local demonstration.'})
     job_dir=tmp_path/'render';job_dir.mkdir()
-    result=run_story(StoryConfig.model_validate(payload['config']),job_dir,JobContext(tmp_path,'claims-render',lambda _:None,lambda:False,lambda *args:None))
+    result=run_story(StoryConfig.model_validate(payload['config']),job_dir,JobContext(tmp_path,'claims-render',lambda _:None,lambda:False,lambda *args:None,execution_context=payload['execution_context']))
+    metadata=workflow.metadata([],json.loads((job_dir/'metadata.json').read_text()))
+    assert metadata['editorial_review']['claim_ledger']['script_sha256']==digest(TEXT)
+    assert metadata['final_spoken_review']['accepted']['spoken_sha256']==digest(TEXT)
     mp4=Path(result['output_path']) if 'output_path' in result else job_dir/'output.mp4'
     assert mp4.is_file(),result
     subprocess.run([ffmpeg(),'-v','error','-i',str(mp4),'-f','null','-'],capture_output=True,check=True,timeout=60)
     blocks=json.loads((job_dir/'blocks.json').read_text())
     assert ' '.join((scene.get('source_narration') or scene['narration']) for scene in blocks['scenes']).split()==TEXT.split()
-    assert len(calls)==2
+    assert len(calls)==4
     target=os.environ.get('FELINEMA_FACTUAL_EVIDENCE')
     if target:
         folder=Path(target);folder.mkdir(parents=True,exist_ok=True)
@@ -228,3 +229,20 @@ def test_real_local_render_and_durable_claim_report(tmp_path,monkeypatch):
         (folder/'render-evidence.json').write_text(json.dumps({'video_sha256':hashlib.sha256(mp4.read_bytes()).hexdigest(),'script':TEXT,
             'script_sha256':digest(TEXT),'blocks':blocks,'metadata':metadata,'decoded':True,'external_api_calls':0,
             'scope':'Actual local eSpeak/FFmpeg MP4, synthetic local graphics; editorial HTTP contract fixtures only, not factual truth or live model quality.'},ensure_ascii=False,indent=2))
+
+
+def test_real_api_loads_factual_evidence_lazily_without_spending(tmp_path,monkeypatch):
+    service,_,episode,workflow=factual_setup(tmp_path)
+    calls=response_transport(monkeypatch,respondent);report=workflow.review(TEXT)
+    metadata=workflow.evidence_metadata({'title':'Evidence','description':'Classroom fixture.'})
+    service._update(episode['id'],state='blocked',metadata=json.dumps(metadata))
+    router=create_router(tmp_path,lambda _:None,lambda:[],lambda _:None)
+    app=FastAPI();app.include_router(router)
+    with TestClient(app) as client:
+        status=client.get('/api/autotube/status').json()
+        item=next(row for row in status['jobs'] if row['id']==episode['id'])
+        assert item['factual_evidence_available'] and 'metadata' not in item
+        result=client.get('/api/autotube/jobs/'+episode['id']+'/evidence')
+        assert result.status_code==200 and result.json()['editorial_review']==report
+        assert client.get('/api/autotube/jobs/missing/evidence').status_code==404
+    assert len(calls)==2 and BudgetLedger(tmp_path).summary()['operation_count']==2

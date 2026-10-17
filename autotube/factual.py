@@ -154,16 +154,6 @@ def factual_readiness(production, review, *, data_dir=None) -> dict:
             # separate Story adapter may otherwise replace narration afterward.
             if production.story.get('adapt_script'):
                 errors.append('Factual narration cannot be adapted after its source review; supply final text or use the reviewed AutoTube writer')
-        if production.format in {'story','faceless'} and production.mode!='sources':
-            story=production.story
-            if story.get('hook',{}).get('mode','off')!='off' or story.get('audio',{}).get('commentary'):
-                errors.append('Factual hook/commentary must be included in the reviewed final script; separate post-review additions are not supported yet')
-            from studio.language_profiles import resolve_languages, needs_translation
-            languages=resolve_languages(story.get('language_profile',{}),story.get('language','ru'))
-            if any(needs_translation(languages['script_language'],languages[key]) for key in ('voice_locale','subtitle_language','packaging_language')) or any(story.get('translations',{}).get(key,{}).get('segments') for key in ('narration','subtitles','packaging')):
-                errors.append('Factual translated narration/captions/packaging need their own final-language review; provide the reviewed script in its final language')
-            if (story.get('pronunciation') or {}).get('entries'):
-                errors.append('Factual pronunciation substitutions require a review of the effective spoken text; move that text into the reviewed script first')
         if policy.source_mode == 'provided':
             if not policy.sources:
                 errors.append('Provided factual mode needs at least one attributed source snapshot')

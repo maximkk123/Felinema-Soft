@@ -307,6 +307,13 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
         try: return service.demo(kind,body.get('config'))
         except (ValueError,RuntimeError) as exc: raise error(exc) from None
 
+    @router.get('/jobs/{ident}/evidence')
+    def episode_evidence(ident:str):
+        try:episode=service.episode(ident)
+        except ValueError as exc:raise HTTPException(404,str(exc)) from exc
+        metadata=json.loads(episode['metadata']) if episode.get('metadata') else {}
+        return {key:metadata[key] for key in ('editorial_review','final_spoken_review','factual_disclosure','metadata_policy') if key in metadata}
+
     @router.get('/jobs/{ident}/video')
     def video(ident:str):
         try: path=service.video_file(ident)
