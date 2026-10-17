@@ -94,6 +94,10 @@ def probe(path: Path) -> dict:
                 "color_primaries": (video or {}).get("color_primaries"),
                 "color_space": (video or {}).get("color_space"),
                 "sample_rate": int((audio or {}).get("sample_rate", 0)), "bytes": path.stat().st_size}
+    try:
+        metadata['format_start_time'] = float(data.get('format', {}).get('start_time') or 0)
+    except (TypeError, ValueError):
+        metadata['format_start_time'] = None
     for label, stream in (("video", video), ("audio", audio)):
         for field in ("start_time", "duration"):
             raw = (stream or {}).get(field)

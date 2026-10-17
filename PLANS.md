@@ -1870,3 +1870,42 @@ The original publication cause is still unknown until actual evidence arrives.
 Проверено **163 Python /14.19 с**, **3 настоящих Chromium /15.9 с**, production frontend build; независимый review **14 tests** и повтор исходного precision repro. Свежий API data `/workspace/felinema-v7-evidence/release-0.9/unit-rollover`, браузер без route mocks: unknown→явные условия→два месяца→cap→открывающие0.25единицы→save/reload. Синтетические input/output квоты дают ноябрьский cash $6.10 вместо $7.40; cap5input даёт $6.50, conservative API остаётся $9. Старые dimensional/USD UI сценарии также проходят. Evidence `docs/demo/v7/unit-rollover-*`, просмотрены screenshots. Первые focused/browser проверки тоже прошли; guards не ослаблялись. Внешних provider requests/покупок/публикаций нет.
 
 Audit B-L005196/B-L005395 остаются partial, исходное ТЗ не изменено; TASKS/index пересобирает root после интеграции. Остаются software: общий cap всех переносимых грантов, автоматическая последовательная переоценка сохранённой версии бюджета scheduler, другие provider-specific units. Официальные entitlement/balance/invoices требуют отдельной разрешённой проверки. Следующий шаг — root integration и следующий bounded финансовый пункт; это не завершение полного проекта. Push/release агент не выполнял.
+# Контрольная точка: ограниченные наблюдения выбранных сцен Edits
+
+- Ветка `codex/v7-film-observations` от `513beba`; release `codex/release-0.9.2`
+  / `dbd4ae1` сохранён неизменным. Push/tag в этом этапе не выполнялись.
+- Прочитаны A-L0696–0724 и A1-E03/E04/E10, текущий индекс/аудит и предыдущий
+  `2de9df8`: строгие cached quote/scene/order/coverage guards сохранены.
+- Добавлены actual integer PTS/time-base, source/pixel SHA, индекс v5, отдельный
+  per-frame model cache, opt-in cap 24 кадров/6 сцен, автоматический выбор по
+  существующим сигналам с временным разнообразием, registry появлений/событий
+  с unresolved связями и отчёт непросмотренных промежутков/ошибок.
+- Runtime проверяет source bytes до/после анализа, frame receipts и кэш перед
+  повтором, сохраняет каждый завершённый кадр. Бюджет остаётся в существующем
+  ProviderClient/ledger; никакие реальные платные запросы не выполнялись.
+- Actual FFprobe/FFmpeg выявили необходимость общей контейнерной шкалы при
+  video start=5 и audio start=0. `probe` теперь сообщает `format_start_time`;
+  старые assets получают этот факт через ffprobe. Полный технический проход
+  сохраняет исходную длительность, границы video stream сообщаются отдельно.
+- Финальные 71 backend/editor tests passed на FFmpeg7 (79,95 с) и Ubuntu24.04/FFmpeg6
+  без сети (64,53 с). Расширенная provider regression:77 passed (94,70 с),
+  перед последними уточнениями container duration/shot clock; затем 71 повторён.
+- Actual red двух кадров показал старый shot boundary0,0416667 вместо1/24.
+  Общий analyse_asset использует прежний проверенный integer PTS helper, чтобы
+  кадр на границе не связывался с предыдущей сценой. Red XML сохранён.
+- Реальный Chromium upload→UI/refinement→worker index→persist/reload→2 MP4→decode:
+  1 passed /18,0 с. 6 управляемых VLM HTTP-ответов; повторный экспорт не добавил
+  запросов. Это транспортный fixture, не обученная модель. `npm run build` прошёл.
+- Фактический просмотр decoded contact: оба 1-секундных MP4 относятся к близким
+  моментам одной реплики. Они доказывают экспорт/кэш, не самостоятельность,
+  разнообразие или художественную пригодность эдитов. Это записано в evidence.
+- `TASKS.md` и 9 точных A1 записей обновлены, все остаются partial. Неизменность
+  полного ТЗ/1862 записей/332 критериев проверена `scripts/build_tasks.py`.
+  Из generated diff исключены посторонние уже существовавшие расхождения
+  AE/тарифных записей; root может регенерировать объединённый актуальный реестр.
+- Код/тесты/доказательства/инструкции: `docs/FILM_OBSERVATIONS_RU.md`,
+  `docs/demo/v7/film-observations/README.md`. Следующий шаг: интеграция root и
+  продолжение непрерывного event/identity evidence, sparse/VFR misses и удержания
+  нужного героя. Новый полный фильм, обученная VLM/LLM и художественная приёмка
+  пока не проверены; этот checkpoint не завершает полное ТЗ.
+

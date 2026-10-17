@@ -10914,9 +10914,13 @@
       "implementation_paths": [
         "studio/film_index.py",
         "studio/analysis.py",
-        "tests/test_film_semantic_selection.py"
+        "tests/test_film_semantic_selection.py",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -10929,10 +10933,14 @@
         },
         "current_reconciliation": "studio/film_index.py; docs/requirements/evidence/a1-focused-tests-final.xml; docs/requirements/evidence/a1-current-software-gaps.md",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "numbered_id": "A1-21.1",
       "source_lines": [
@@ -10940,9 +10948,9 @@
         700
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {
@@ -10960,9 +10968,13 @@
       "implementation_paths": [
         "studio/film_index.py",
         "studio/analysis.py",
-        "tests/test_film_semantic_selection.py"
+        "tests/test_film_semantic_selection.py",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -10975,10 +10987,14 @@
         },
         "current_reconciliation": "studio/film_index.py; docs/requirements/evidence/a1-focused-tests-final.xml; docs/requirements/evidence/a1-current-software-gaps.md",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "numbered_id": "A1-21.2",
       "source_lines": [
@@ -10986,9 +11002,9 @@
         705
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {
@@ -11005,9 +11021,13 @@
       "status": "partial",
       "implementation_paths": [
         "studio/film_index.py",
-        "studio/analysis.py"
+        "studio/analysis.py",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -11017,10 +11037,14 @@
         "current_verification": null,
         "current_reconciliation": "studio/film_index.py; docs/requirements/evidence/a1-focused-tests-final.xml; docs/requirements/evidence/a1-current-software-gaps.md",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "numbered_id": "A1-21.3",
       "source_lines": [
@@ -11028,9 +11052,9 @@
         711
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_editor_features.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {
@@ -11047,9 +11071,13 @@
       "status": "partial",
       "implementation_paths": [
         "studio/film_index.py",
-        "studio/analysis.py"
+        "studio/analysis.py",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -11059,10 +11087,14 @@
         "current_verification": null,
         "current_reconciliation": "studio/film_index.py; docs/requirements/evidence/a1-focused-tests-final.xml; docs/requirements/evidence/a1-current-software-gaps.md",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "numbered_id": "A1-21.4",
       "source_lines": [
@@ -11070,9 +11102,9 @@
         717
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_editor_features.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {
@@ -11091,9 +11123,13 @@
         "studio/film_index.py",
         "studio/analysis.py",
         "tests/test_film_semantic_selection.py",
-        "docs/FILM_CACHE_GUARDS_RU.md"
+        "docs/FILM_CACHE_GUARDS_RU.md",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Source contract inspection 2026-10-15; execution pending for this requirement.",
         "historical_only": [
@@ -11112,10 +11148,14 @@
           "after": "docs/demo/v7/film-cache-guards-final.xml",
           "result": "32 passed /19.33s; six damaged-cache regressions fail before and pass after; no repeated model calls",
           "scope": "Source consistency only; real excerpt and synthetic edit exports, not full-film semantic or artistic acceptance"
+        },
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
         }
       },
       "missing_work_or_blockers": [
-        "Реализованы кэш по параметрам отбора и отчёт общего/выборочного/семантического покрытия. Требуется проверка на доступном новом полном фильме с живой локальной моделью."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "numbered_id": "A1-21.5",
       "source_lines": [
@@ -11123,9 +11163,9 @@
         722
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Реализованы кэш по параметрам отбора и отчёт общего/выборочного/семантического покрытия. Требуется проверка на доступном новом полном фильме с живой локальной моделью."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {
@@ -11143,9 +11183,13 @@
       "implementation_paths": [
         "studio/film_index.py",
         "studio/analysis.py",
-        "tests/test_film_semantic_selection.py"
+        "tests/test_film_semantic_selection.py",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Source contract inspection 2026-10-15; execution pending for this requirement.",
         "historical_only": [
@@ -11157,10 +11201,14 @@
           "scope": "13 targeted tests; includes actual excerpt decode and scripted-model contract checks. No complete film or real inference acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Реализованы кэш по параметрам отбора и отчёт общего/выборочного/семантического покрытия. Требуется проверка на доступном новом полном фильме с живой локальной моделью."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "numbered_id": "A1-21.6",
       "source_lines": [
@@ -11168,9 +11216,9 @@
         727
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Реализованы кэш по параметрам отбора и отчёт общего/выборочного/семантического покрытия. Требуется проверка на доступном новом полном фильме с живой локальной моделью."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {
@@ -14001,9 +14049,13 @@
       "implementation_paths": [
         "studio/film_index.py",
         "studio/edits_pipeline.py",
-        "studio/render.py"
+        "studio/render.py",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -14013,10 +14065,14 @@
         "current_verification": null,
         "current_reconciliation": "docs/requirements/evidence/a1-focused-tests-final.xml; docs/requirements/evidence/a1-excerpt-automatic/; docs/requirements/evidence/a1-visual-automatic/",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлены семантический cache identity, bounded контекстные проходы по исходным наблюдениям и строгие цитаты/closure; текущие contracts прошли. Полный новый фильм с живой LLM/VLM недоступен; excerpt-only результаты и старый failed Sintel не доказывают завершённые сюжетные эдиты."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "acceptance_id": "A1-E03",
       "source_lines": [
@@ -14024,9 +14080,9 @@
         1047
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Добавлены семантический cache identity, bounded контекстные проходы по исходным наблюдениям и строгие цитаты/closure; текущие contracts прошли. Полный новый фильм с живой LLM/VLM недоступен; excerpt-only результаты и старый failed Sintel не доказывают завершённые сюжетные эдиты."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {
@@ -14044,9 +14100,13 @@
       "implementation_paths": [
         "studio/film_index.py",
         "studio/analysis.py",
-        "tests/test_film_semantic_selection.py"
+        "tests/test_film_semantic_selection.py",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -14059,10 +14119,14 @@
         },
         "current_reconciliation": "studio/film_index.py; docs/requirements/evidence/a1-focused-tests-final.xml; docs/requirements/evidence/a1-current-software-gaps.md",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "acceptance_id": "A1-E04",
       "source_lines": [
@@ -14070,9 +14134,9 @@
         1049
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Coverage, исходные цитаты, семантические эпизоды и ограниченное углубление кандидатов реализованы/проверены контрактами. Сквозная идентичность персонажа и события между sparse frames неполны; живое обобщение на полном новом фильме не проверено."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {
@@ -14299,9 +14363,13 @@
       "status": "partial",
       "implementation_paths": [
         "studio/film_index.py",
-        "studio/timeline.py"
+        "studio/timeline.py",
+        "studio/film_observations.py",
+        "tests/test_film_observations_v7.py",
+        "frontend/tests/film-observations-v7.spec.ts",
+        "docs/FILM_OBSERVATIONS_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -14311,10 +14379,14 @@
         "current_verification": null,
         "current_reconciliation": "studio/film_index.py; docs/requirements/evidence/a1-focused-tests-final.xml; docs/requirements/evidence/a1-visual-automatic/",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "film_observations": {
+          "file": "docs/demo/v7/film-observations/README.md",
+          "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Ограниченные дополнительные проходы теперь связывают соседние/связанные исходные сцены, сохраняя unknown без доказательств. Нет текущего живого подтверждения трёх разных завершённых арок из целого нового фильма; визуальные excerpt-only клипы не являются такой приёмкой."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ],
       "acceptance_id": "A1-E10",
       "source_lines": [
@@ -14322,9 +14394,9 @@
         1061
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
       "remaining": [
-        "Ограниченные дополнительные проходы теперь связывают соседние/связанные исходные сцены, сохраняя unknown без доказательств. Нет текущего живого подтверждения трёх разных завершённых арок из целого нового фильма; визуальные excerpt-only клипы не являются такой приёмкой."
+        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
       ]
     },
     {

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="2.048" timestamp="2026-10-17T23:13:02.241904+00:00" hostname="289de4c015c2"><testcase classname="tests.test_film_observations_v7" name="test_real_vfr_nonzero_pts_matches_independent_ffprobe[False]" time="0.798"><failure message="RuntimeError: ffmpeg: код 234. Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/tmp/pytest-of-agent/pytest-269/test_real_vfr_nonzero_pts_matc0/variable-timestamps.mp4':&#10;  Metadata:&#10;    major_brand     : isom&#10;    minor_version   : 512&#10;    compatible_brands: isomiso2avc1mp41&#10;    encoder         : Lavf61.7.103&#10;  Duration: 00:00:02.70, start: 5.000000, bitrate: 50 kb/s&#10;  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 160x90 [SAR 1:1 DAR 16:9], 47 kb/s, 3.70 fps, 3.33 tbr, 10240 tbn (default)&#10;      Metadata:&#10;        handler_name    : VideoHandler&#10;        vendor_id       : [0][0][0][0]&#10;        encoder         : Lavc61.19.101 libx264&#10;Stream mapping:&#10;  Stream #0:0 -&gt; #0:0 (h264 (native) -&gt; mjpeg (native))&#10;[Parsed_showinfo_2 @ 0x7fb2ec00ee80] config in time_base: 1/10240, frame_rate: 10/3&#10;[Parsed_showinfo_2 @ 0x7fb2ec00ee80] config out time_base: 0/0, frame_rate: 0/0&#10;[vf#0:0 @ 0x557406915080] No filtered frames for output stream, trying to initialize anyway.&#10;[mjpeg @ 0x557406911700] Non full-range YUV is non-standard, set strict_std_compliance to at most unofficial to use it.&#10;[vost#0:0/mjpeg @ 0x557406912c40] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.&#10;[vf#0:0 @ 0x5574069a10c0] Task finished with error code: -22 (Invalid argument)&#10;[vf#0:0 @ 0x5574069a10c0] Terminating thread with return code -22 (Invalid argument)&#10;[vost#0:0/mjpeg @ 0x557406912c40] Could not open encoder before EOF&#10;[vost#0:0/mjpeg @ 0x557406912c40] Task finished with error code: -22 (Invalid argument)&#10;[vost#0:0/mjpeg @ 0x557406912c40] Terminating thread with return code -22 (Invalid argument)&#10;[out#0/image2 @ 0x557406913dc0] Nothing was written into output file, because at least one of its streams received no packets.&#10;frame=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A    &#10;Conversion failed!">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-269/test_real_vfr_nonzero_pts_matc0')
+early_audio = False
+
+    @pytest.mark.parametrize('early_audio',[False,True])
+    def test_real_vfr_nonzero_pts_matches_independent_ffprobe(tmp_path,early_audio):
+        source=tmp_path/'variable-timestamps.mp4'
+        subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-y','-f','lavfi','-i',
+            'testsrc2=size=160x90:rate=10:duration=3',
+            *(['-f','lavfi','-i','sine=frequency=440:duration=8','-c:a','aac'] if early_audio else []),'-vf',
+            "select='not(mod(n,3))',setpts=PTS+5/TB",'-fps_mode','vfr','-c:v','libx264','-threads','1',str(source)],check=True)
+        measured=probe(source)
+        asset={'id':'video','path':str(source),'metadata':measured,'hash':file_hash(source),'name':source.name}
+        ctx=JobContext(tmp_path/'data','vfr-pts',lambda _:asset,lambda:False,lambda *args:None)
+        folder=tmp_path/'frames';folder.mkdir()
+&gt;       frame=extract_frame(asset,folder,'actual',.41,2.7,ctx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_film_observations_v7.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+studio/film_observations.py:57: in extract_frame
+    return _extract_frame(asset, folder, ident, requested, end, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/film_observations.py:84: in _extract_frame
+    process = ctx.run([ffmpeg(), '-hide_banner', '-nostdin', '-threads', '1', '-filter_threads', '1',
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;studio.runtime.JobContext object at 0x7f3bb2b9ee70&gt;
+command = ['/usr/bin/ffmpeg', '-hide_banner', '-nostdin', '-threads', '1', '-filter_threads', ...]
+
+    def run(self, command: list[str], *, timeout: float | None = None,
+            cwd: Path | None = None, capture_output: bool = True,
+            inherited_fds: tuple[int, ...] = ()) -&gt; subprocess.CompletedProcess:
+        self.check_cancel()
+        if not isinstance(inherited_fds, tuple) or any(type(fd) is not int or fd &lt; 3 for fd in inherited_fds):
+            raise ValueError("Передавать дочернему процессу можно только внутренние файловые дескрипторы.")
+        if inherited_fds and os.name != "posix":
+            raise ValueError("Передача блокировки локальной модели дочернему процессу поддерживается только на POSIX.")
+        cmd = [str(arg) for arg in command]
+        started = time.monotonic()
+        is_encoder = Path(cmd[0]).name.lower().startswith("ffmpeg")
+        with tempfile.TemporaryDirectory(prefix="process-", dir=self.data_dir / "cache") as temp:
+            directory = Path(temp)
+            progress_path = directory / "ffmpeg-progress.txt"
+            if is_encoder and "-progress" not in cmd:
+                cmd = [cmd[0], "-progress", str(progress_path), "-nostats", *cmd[1:]]
+            with (directory / "stdout").open("w+b") as out, (directory / "stderr").open("w+b") as err:
+                process = subprocess.Popen(
+                    cmd, stdin=subprocess.DEVNULL, stdout=out, stderr=err, cwd=cwd,
+                    start_new_session=os.name != "nt",
+                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+                    **({"pass_fds": inherited_fds} if inherited_fds else {}),
+                )
+                last_progress = 0.0
+                try:
+                    while process.poll() is None:
+                        self.check_cancel()
+                        elapsed = time.monotonic() - started
+                        if timeout is not None and elapsed &gt; timeout:
+                            raise TimeoutError(f"Процесс превысил заданное время ожидания ({timeout:g} сек.).")
+                        if is_encoder and elapsed - last_progress &gt; 1.0 and progress_path.exists():
+                            pairs = dict(line.split("=", 1) for line in progress_path.read_text(encoding="utf-8", errors="replace").splitlines()[-24:] if "=" in line)
+                            if pairs.get("out_time"):
+                                self.log(self._stage, f"FFmpeg · {pairs['out_time']} · кадр {pairs.get('frame', '?')} · {pairs.get('speed', '?')}")
+                            last_progress = elapsed
+                        time.sleep(0.1)
+                except BaseException:
+                    stop_process(process)
+                    raise
+                out.seek(0)
+                err.seek(0)
+                stdout = out.read() if capture_output else b""
+                stderr = err.read() if capture_output or process.returncode else b""
+                if process.returncode:
+                    detail = redact(stderr.decode("utf-8", errors="replace")[-8000:])
+&gt;                   raise RuntimeError(f"{Path(cmd[0]).name}: код {process.returncode}. {detail}")
+E                   RuntimeError: ffmpeg: код 234. Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/tmp/pytest-of-agent/pytest-269/test_real_vfr_nonzero_pts_matc0/variable-timestamps.mp4':
+E                     Metadata:
+E                       major_brand     : isom
+E                       minor_version   : 512
+E                       compatible_brands: isomiso2avc1mp41
+E                       encoder         : Lavf61.7.103
+E                     Duration: 00:00:02.70, start: 5.000000, bitrate: 50 kb/s
+E                     Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 160x90 [SAR 1:1 DAR 16:9], 47 kb/s, 3.70 fps, 3.33 tbr, 10240 tbn (default)
+E                         Metadata:
+E                           handler_name    : VideoHandler
+E                           vendor_id       : [0][0][0][0]
+E                           encoder         : Lavc61.19.101 libx264
+E                   Stream mapping:
+E                     Stream #0:0 -&gt; #0:0 (h264 (native) -&gt; mjpeg (native))
+E                   [Parsed_showinfo_2 @ 0x7fb2ec00ee80] config in time_base: 1/10240, frame_rate: 10/3
+E                   [Parsed_showinfo_2 @ 0x7fb2ec00ee80] config out time_base: 0/0, frame_rate: 0/0
+E                   [vf#0:0 @ 0x557406915080] No filtered frames for output stream, trying to initialize anyway.
+E                   [mjpeg @ 0x557406911700] Non full-range YUV is non-standard, set strict_std_compliance to at most unofficial to use it.
+E                   [vost#0:0/mjpeg @ 0x557406912c40] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
+E                   [vf#0:0 @ 0x5574069a10c0] Task finished with error code: -22 (Invalid argument)
+E                   [vf#0:0 @ 0x5574069a10c0] Terminating thread with return code -22 (Invalid argument)
+E                   [vost#0:0/mjpeg @ 0x557406912c40] Could not open encoder before EOF
+E                   [vost#0:0/mjpeg @ 0x557406912c40] Task finished with error code: -22 (Invalid argument)
+E                   [vost#0:0/mjpeg @ 0x557406912c40] Terminating thread with return code -22 (Invalid argument)
+E                   [out#0/image2 @ 0x557406913dc0] Nothing was written into output file, because at least one of its streams received no packets.
+E                   frame=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A    
+E                   Conversion failed!
+
+studio/runtime.py:194: RuntimeError</failure></testcase><testcase classname="tests.test_film_observations_v7" name="test_real_vfr_nonzero_pts_matches_independent_ffprobe[True]" time="0.915" /></testsuite></testsuites>

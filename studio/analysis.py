@@ -80,7 +80,10 @@ def analyse_asset(asset: dict, ctx, start=0., end=None,scene_threshold=.30,minim
     if asset['metadata'].get('width'):
         command=[ffmpeg(),'-hide_banner','-nostdin','-ss',str(start),'-i',str(asset['path']),'-t',str(end-start),'-vf',f"scale=160:-2,select='gt(scene,{scene_threshold})',showinfo",'-an','-f','null','-']
         result=ctx.run(command);log=result.stderr.decode('utf-8','replace')
-    boundaries=[start]+[start+float(x) for x in re.findall(r'pts_time:([\d.]+)',log) if 0<float(x)<end-start]+[end]
+    # Observations and cuts must use the same clock. Rounded showinfo pts_time
+    # can put an actual boundary frame into the preceding scene.
+    from .story_reference_analysis import _showinfo_times
+    boundaries=[start]+[start+x for x in _showinfo_times(log) if 0<x<end-start]+[end]
     ordered=sorted(set(boundaries));boundaries=[ordered[0]]
     for value in ordered[1:-1]:
         if value-boundaries[-1]>=minimum_scene_seconds and end-value>=minimum_scene_seconds:boundaries.append(value)

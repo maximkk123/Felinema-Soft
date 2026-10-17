@@ -1,0 +1,72 @@
+[
+  {
+    "file": "clip-01/output.mp4",
+    "sha256": "b504b617872e7f43b7b2323dbd97cc7b0c9bc2b0161db2e679b61d4ca5f915f2",
+    "verification": {
+      "type": "video",
+      "duration": 1.0,
+      "width": 640,
+      "height": 360,
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "fps": "24/1",
+      "color_transfer": null,
+      "color_primaries": null,
+      "color_space": "bt709",
+      "sample_rate": 48000,
+      "bytes": 122922,
+      "format_start_time": 0.0,
+      "video_start_time": 0.0,
+      "video_duration": 1.0,
+      "audio_start_time": 0.0,
+      "audio_duration": 1.0,
+      "decoded": true,
+      "verified": true,
+      "signal_checks": {
+        "black_intervals": [],
+        "audio_rms_db": -16.951665,
+        "audio_silent": false,
+        "av_start_delta_seconds": 0.0,
+        "av_end_delta_seconds": 0.0,
+        "warnings": [],
+        "semantic_lip_sync_verified": false
+      }
+    }
+  },
+  {
+    "file": "clip-02/output.mp4",
+    "sha256": "607b95e68bc72f38be69a568ca83c477e1be9255e7ab039a10187e8f9eb7bb05",
+    "verification": {
+      "type": "video",
+      "duration": 1.0,
+      "width": 640,
+      "height": 360,
+      "has_audio": true,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "fps": "24/1",
+      "color_transfer": null,
+      "color_primaries": null,
+      "color_space": "bt709",
+      "sample_rate": 48000,
+      "bytes": 132467,
+      "format_start_time": 0.0,
+      "video_start_time": 0.0,
+      "video_duration": 1.0,
+      "audio_start_time": 0.0,
+      "audio_duration": 1.0,
+      "decoded": true,
+      "verified": true,
+      "signal_checks": {
+        "black_intervals": [],
+        "audio_rms_db": -18.488259,
+        "audio_silent": false,
+        "av_start_delta_seconds": 0.0,
+        "av_end_delta_seconds": 0.0,
+        "warnings": [],
+        "semantic_lip_sync_verified": false
+      }
+    }
+  }
+]

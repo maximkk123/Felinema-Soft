@@ -322,6 +322,9 @@ class Automation(StrictModel):
     visual_endpoint: str = 'http://127.0.0.1:11435/v1'
     visual_provider: str = 'openai'
     max_index_frames: int = Field(24,ge=0,le=120)
+    max_refinement_frames: int = Field(0,ge=0,le=24)
+    max_refinement_scenes: int = Field(3,ge=1,le=6)
+    refinement_sample_interval: float = Field(1,ge=.25,le=10)
     context_seconds: float = Field(3,ge=0,le=30)
     transcript_required: bool = False
     style_id: str = ''
@@ -341,6 +344,12 @@ class Automation(StrictModel):
     budget_usd: float = Field(0, ge=0)
     approved_estimate_usd: float = Field(0, ge=0)
     request_estimate: float = Field(0, ge=0)
+
+    @model_validator(mode='after')
+    def refinement_limit(self):
+        if self.max_refinement_frames == 1:
+            raise ValueError('Для углубления нужны минимум 2 кадра; 0 выключает дополнительный анализ.')
+        return self
 
 class AutoCut(StrictModel):
     target_duration: float | None = Field(None,gt=0,le=14400)

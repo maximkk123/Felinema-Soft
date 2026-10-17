@@ -281,6 +281,32 @@ export function FilmControls({
           max={120}
           onChange={(n) => automation({ max_index_frames: n })}
         />
+        <NumberField
+          label="Дополнительных кадров для углубления (0 — выключено)"
+          value={a.max_refinement_frames ?? 0}
+          min={0}
+          max={24}
+          step={2}
+          onChange={(n) => automation({ max_refinement_frames: n === 1 ? 2 : n, approved: false })}
+        />
+        {!!a.max_refinement_frames && (
+          <>
+            <div className="fields-row">
+              <NumberField label="Сцен для углубления максимум"
+                value={a.max_refinement_scenes ?? 3} min={1} max={6}
+                onChange={(n) => automation({ max_refinement_scenes: n, approved: false })} />
+              <NumberField label="Желаемый шаг наблюдения, с"
+                value={a.refinement_sample_interval ?? 1} min={0.25} max={10} step={0.25}
+                onChange={(n) => automation({ refinement_sample_interval: n, approved: false })} />
+            </div>
+            <p className="microcopy">
+              Программа сама выбирает сцены. Не более {a.max_refinement_frames} дополнительных
+              запросов выбранной VLM; для API действует разрешённый бюджет. Лимит кадров
+              может увеличить фактический шаг. Промежутки между наблюдениями остаются
+              неизвестными. Совпадение описаний персонажей не подтверждает личность.
+            </p>
+          </>
+        )}
         <div className="inline-actions">
           <button
             className="button subtle"

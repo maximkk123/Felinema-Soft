@@ -1,0 +1,1441 @@
+{
+  "asset_id": "3031153fbbd54c49b2bc59abb8482267",
+  "cache_hit": false,
+  "coverage": {
+    "container_duration_seconds": 36.833333,
+    "duration_seconds": 36.833333,
+    "failed_intervals": [],
+    "limitations": [
+      "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+    ],
+    "measured_intervals": [
+      {
+        "end": 36.833333,
+        "operations": [
+          "shot_boundaries",
+          "audio_energy"
+        ],
+        "start": 0
+      }
+    ],
+    "refined_intervals": [
+      {
+        "actual_frame_times": [
+          3.3333333333333335,
+          9.583333333333334
+        ],
+        "cap_limited": true,
+        "end": 12.708333333333334,
+        "maximum_unsampled_gap_seconds": 6.25,
+        "requested_step_seconds": 0.5,
+        "requested_times": [
+          3.3333333333333335,
+          9.583333333333334
+        ],
+        "scene_id": "s00001",
+        "selection_method": "query/visible-label/onset retrieval with temporal diversity; not semantic proof",
+        "start": 0.20833333333333334,
+        "status": "sampled_not_continuously_observed"
+      },
+      {
+        "actual_frame_times": [
+          34.833333333333336,
+          35
+        ],
+        "cap_limited": false,
+        "end": 35.041666666666664,
+        "maximum_unsampled_gap_seconds": 0.1666666666666643,
+        "requested_step_seconds": 0.5,
+        "requested_times": [
+          34.822916666666664,
+          34.96875
+        ],
+        "scene_id": "s00024",
+        "selection_method": "query/visible-label/onset retrieval with temporal diversity; not semantic proof",
+        "start": 34.75,
+        "status": "sampled_not_continuously_observed"
+      }
+    ],
+    "sampled_frame_times": [
+      9.208333333333334,
+      27.625
+    ],
+    "semantic_scene_ids": [],
+    "transcript_intervals": [],
+    "unobserved_visual_intervals": [
+      {
+        "boundary_samples_excluded": true,
+        "end": 3.3333333333333335,
+        "start": 0
+      },
+      {
+        "boundary_samples_excluded": true,
+        "end": 9.208333333333334,
+        "start": 3.3333333333333335
+      },
+      {
+        "boundary_samples_excluded": true,
+        "end": 9.583333333333334,
+        "start": 9.208333333333334
+      },
+      {
+        "boundary_samples_excluded": true,
+        "end": 27.625,
+        "start": 9.583333333333334
+      },
+      {
+        "boundary_samples_excluded": true,
+        "end": 34.833333333333336,
+        "start": 27.625
+      },
+      {
+        "boundary_samples_excluded": true,
+        "end": 35,
+        "start": 34.833333333333336
+      },
+      {
+        "boundary_samples_excluded": true,
+        "end": 36.833333,
+        "start": 35
+      }
+    ],
+    "video_stream_interval": {
+      "end": 36.833333,
+      "start": 0
+    },
+    "visual_interval_semantics": "Only listed frame instants were observed. Open gaps between them remain unknown, including inside refined intervals.",
+    "visual_observations": [
+      {
+        "frame_id": "frame-000",
+        "human_verified": false,
+        "id": "1bc221e3ce182b59bd979e429ad8350440c9b58b8a1c4cbf27d360de063b93d0",
+        "image_sha256": "f28481a245d843f089208ddcc3a5193cde9f7884b643761cc73e2728cde4dccf",
+        "scene_id": "s00001",
+        "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+        "time": 9.208333333333334
+      },
+      {
+        "frame_id": "frame-001",
+        "human_verified": false,
+        "id": "de1ef86470683cebebb9d165d0123f40e67ecaa322aa37a4095a1337200d969a",
+        "image_sha256": "350500c70f63244808d076556d8b3d23616e9d7fbd5d79c1617f6c2a346df0d5",
+        "scene_id": "s00014",
+        "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+        "time": 27.625
+      },
+      {
+        "frame_id": "detail-5ce7ce896ca5f45fe4cf",
+        "human_verified": false,
+        "id": "ff882d696cd278baed627eae1cab5dd3f4fc533a3cf33537b4c8e4abcd5d9e6e",
+        "image_sha256": "bb002192c0385bbc993a3fe33ddf10cdf3dbb95f10e3626c1beb18127c39f959",
+        "scene_id": "s00001",
+        "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+        "time": 3.3333333333333335
+      },
+      {
+        "frame_id": "detail-a961e709483d71f6eb21",
+        "human_verified": false,
+        "id": "6386e9f7cfe8f6ab91cf6f15ce9f5a99ee3526a3ce142f50322fae913b23d0da",
+        "image_sha256": "afc929f58b39a0f3fc7fce6738cdfda5808d4e634a8fef50ebfd53212573f44b",
+        "scene_id": "s00001",
+        "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+        "time": 9.583333333333334
+      },
+      {
+        "frame_id": "detail-1ec129407584ba3a4ef3",
+        "human_verified": false,
+        "id": "258e3c49d80daf8e465ec4a777551ffbfda8945b0cbed1646bbafacfb4b4f147",
+        "image_sha256": "fb99422236f4ef7b012c9ff695b075ffdd00a23e4c2c2f3b6a5c58cde81ba038",
+        "scene_id": "s00024",
+        "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+        "time": 34.833333333333336
+      },
+      {
+        "frame_id": "detail-a5258876de6c6a9d8fbe",
+        "human_verified": false,
+        "id": "538a4c1a4516e7b6bbe0ae92a803f225b6eeefc3109ad92a5828087997126b7d",
+        "image_sha256": "6830bc10027b2f4e001983d1535c47c9d7147c84a7213f7393587f2ba5778f04",
+        "scene_id": "s00024",
+        "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+        "time": 35
+      }
+    ],
+    "visually_unobserved_scene_ids": [
+      "s00000",
+      "s00002",
+      "s00003",
+      "s00004",
+      "s00005",
+      "s00006",
+      "s00007",
+      "s00008",
+      "s00009",
+      "s00010",
+      "s00011",
+      "s00012",
+      "s00013",
+      "s00015",
+      "s00016",
+      "s00017",
+      "s00018",
+      "s00019",
+      "s00020",
+      "s00021",
+      "s00022",
+      "s00023",
+      "s00025",
+      "s00026",
+      "s00027",
+      "s00028",
+      "s00029",
+      "s00030",
+      "s00031"
+    ]
+  },
+  "cues": [],
+  "duration": 36.833333,
+  "frames": [
+    {
+      "at": 9.208333333333334,
+      "description_status": "model_observation_unreviewed",
+      "file": "frame-000.jpg",
+      "height": 682,
+      "id": "frame-000",
+      "luminance": 30.8,
+      "requested_seconds": 9.20833325,
+      "rgb_mean": [
+        53.7,
+        25.3,
+        17.8
+      ],
+      "sha256": "f28481a245d843f089208ddcc3a5193cde9f7884b643761cc73e2728cde4dccf",
+      "source_pts": 113152,
+      "source_pts_seconds": 9.208333333333334,
+      "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+      "time_base": "1/12288",
+      "timestamp_origin_seconds": 0,
+      "visual_description": "Controlled test observation of a decoded licensed excerpt frame.",
+      "width": 384
+    },
+    {
+      "at": 27.625,
+      "description_status": "model_observation_unreviewed",
+      "file": "frame-001.jpg",
+      "height": 682,
+      "id": "frame-001",
+      "luminance": 13.2,
+      "requested_seconds": 27.62499975,
+      "rgb_mean": [
+        37.8,
+        6.8,
+        3.6
+      ],
+      "sha256": "350500c70f63244808d076556d8b3d23616e9d7fbd5d79c1617f6c2a346df0d5",
+      "source_pts": 339456,
+      "source_pts_seconds": 27.625,
+      "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+      "time_base": "1/12288",
+      "timestamp_origin_seconds": 0,
+      "visual_description": "Controlled test observation of a decoded licensed excerpt frame.",
+      "width": 384
+    },
+    {
+      "at": 3.3333333333333335,
+      "description_status": "model_observation_unreviewed",
+      "file": "detail-5ce7ce896ca5f45fe4cf.jpg",
+      "height": 682,
+      "id": "detail-5ce7ce896ca5f45fe4cf",
+      "luminance": 14.8,
+      "requested_seconds": 3.3333333333333335,
+      "rgb_mean": [
+        28.2,
+        11.6,
+        7
+      ],
+      "sha256": "bb002192c0385bbc993a3fe33ddf10cdf3dbb95f10e3626c1beb18127c39f959",
+      "source_pts": 40960,
+      "source_pts_seconds": 3.3333333333333335,
+      "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+      "time_base": "1/12288",
+      "timestamp_origin_seconds": 0,
+      "visual_description": "Controlled test observation of a decoded licensed excerpt frame.",
+      "width": 384
+    },
+    {
+      "at": 9.583333333333334,
+      "description_status": "model_observation_unreviewed",
+      "file": "detail-a961e709483d71f6eb21.jpg",
+      "height": 682,
+      "id": "detail-a961e709483d71f6eb21",
+      "luminance": 31.1,
+      "requested_seconds": 9.583333333333334,
+      "rgb_mean": [
+        54.3,
+        25.5,
+        18.3
+      ],
+      "sha256": "afc929f58b39a0f3fc7fce6738cdfda5808d4e634a8fef50ebfd53212573f44b",
+      "source_pts": 117760,
+      "source_pts_seconds": 9.583333333333334,
+      "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+      "time_base": "1/12288",
+      "timestamp_origin_seconds": 0,
+      "visual_description": "Controlled test observation of a decoded licensed excerpt frame.",
+      "width": 384
+    },
+    {
+      "at": 34.833333333333336,
+      "description_status": "model_observation_unreviewed",
+      "file": "detail-1ec129407584ba3a4ef3.jpg",
+      "height": 682,
+      "id": "detail-1ec129407584ba3a4ef3",
+      "luminance": 149.5,
+      "requested_seconds": 34.822916666666664,
+      "rgb_mean": [
+        164,
+        147.1,
+        130.3
+      ],
+      "sha256": "fb99422236f4ef7b012c9ff695b075ffdd00a23e4c2c2f3b6a5c58cde81ba038",
+      "source_pts": 428032,
+      "source_pts_seconds": 34.833333333333336,
+      "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+      "time_base": "1/12288",
+      "timestamp_origin_seconds": 0,
+      "visual_description": "Controlled test observation of a decoded licensed excerpt frame.",
+      "width": 384
+    },
+    {
+      "at": 35,
+      "description_status": "model_observation_unreviewed",
+      "file": "detail-a5258876de6c6a9d8fbe.jpg",
+      "height": 682,
+      "id": "detail-a5258876de6c6a9d8fbe",
+      "luminance": 147.4,
+      "requested_seconds": 34.96875,
+      "rgb_mean": [
+        161.9,
+        145,
+        127.9
+      ],
+      "sha256": "6830bc10027b2f4e001983d1535c47c9d7147c84a7213f7393587f2ba5778f04",
+      "source_pts": 430080,
+      "source_pts_seconds": 35,
+      "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+      "time_base": "1/12288",
+      "timestamp_origin_seconds": 0,
+      "visual_description": "Controlled test observation of a decoded licensed excerpt frame.",
+      "width": 384
+    }
+  ],
+  "id": "9cf10275cd2806eeec0d6b6451f586fc0797ed36362b45875783546adb26ca34",
+  "media": {
+    "audio_codec": "aac",
+    "audio_duration": 36.833,
+    "audio_start_time": 0,
+    "bytes": 9456952,
+    "color_primaries": null,
+    "color_space": "bt709",
+    "color_transfer": null,
+    "duration": 36.833333,
+    "format_start_time": 0,
+    "fps": "24/1",
+    "has_audio": true,
+    "height": 1280,
+    "role": "media",
+    "sample_rate": 48000,
+    "type": "video",
+    "video_codec": "h264",
+    "video_duration": 36.833333,
+    "video_start_time": 0,
+    "width": 720
+  },
+  "method": "local-measured-index",
+  "observation_registry": {
+    "appearances": [
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "frame-000",
+          "id": "1bc221e3ce182b59bd979e429ad8350440c9b58b8a1c4cbf27d360de063b93d0",
+          "image_sha256": "f28481a245d843f089208ddcc3a5193cde9f7884b643761cc73e2728cde4dccf",
+          "scene_id": "s00001",
+          "source_pts": 113152,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 9.208333333333334,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "appearance-c39de7807505c23bf8a2d4c9",
+        "identity_status": "unresolved",
+        "label": "unverified visual test label"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "frame-001",
+          "id": "de1ef86470683cebebb9d165d0123f40e67ecaa322aa37a4095a1337200d969a",
+          "image_sha256": "350500c70f63244808d076556d8b3d23616e9d7fbd5d79c1617f6c2a346df0d5",
+          "scene_id": "s00014",
+          "source_pts": 339456,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 27.625,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "appearance-8464fd5a1dbfb277c1d7dc2e",
+        "identity_status": "unresolved",
+        "label": "unverified visual test label"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "detail-5ce7ce896ca5f45fe4cf",
+          "id": "ff882d696cd278baed627eae1cab5dd3f4fc533a3cf33537b4c8e4abcd5d9e6e",
+          "image_sha256": "bb002192c0385bbc993a3fe33ddf10cdf3dbb95f10e3626c1beb18127c39f959",
+          "scene_id": "s00001",
+          "source_pts": 40960,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 3.3333333333333335,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "appearance-35a4ecea498198af683b5d7f",
+        "identity_status": "unresolved",
+        "label": "unverified visual test label"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "detail-a961e709483d71f6eb21",
+          "id": "6386e9f7cfe8f6ab91cf6f15ce9f5a99ee3526a3ce142f50322fae913b23d0da",
+          "image_sha256": "afc929f58b39a0f3fc7fce6738cdfda5808d4e634a8fef50ebfd53212573f44b",
+          "scene_id": "s00001",
+          "source_pts": 117760,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 9.583333333333334,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "appearance-ca201df982ca594304fa38fb",
+        "identity_status": "unresolved",
+        "label": "unverified visual test label"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "detail-1ec129407584ba3a4ef3",
+          "id": "258e3c49d80daf8e465ec4a777551ffbfda8945b0cbed1646bbafacfb4b4f147",
+          "image_sha256": "fb99422236f4ef7b012c9ff695b075ffdd00a23e4c2c2f3b6a5c58cde81ba038",
+          "scene_id": "s00024",
+          "source_pts": 428032,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 34.833333333333336,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "appearance-0bdd96dc49ee8b88d656ecd9",
+        "identity_status": "unresolved",
+        "label": "unverified visual test label"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "detail-a5258876de6c6a9d8fbe",
+          "id": "538a4c1a4516e7b6bbe0ae92a803f225b6eeefc3109ad92a5828087997126b7d",
+          "image_sha256": "6830bc10027b2f4e001983d1535c47c9d7147c84a7213f7393587f2ba5778f04",
+          "scene_id": "s00024",
+          "source_pts": 430080,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 35,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "appearance-cb550b120dce0bfb35a2d37a",
+        "identity_status": "unresolved",
+        "label": "unverified visual test label"
+      }
+    ],
+    "events": [
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "frame-000",
+          "id": "1bc221e3ce182b59bd979e429ad8350440c9b58b8a1c4cbf27d360de063b93d0",
+          "image_sha256": "f28481a245d843f089208ddcc3a5193cde9f7884b643761cc73e2728cde4dccf",
+          "scene_id": "s00001",
+          "source_pts": 113152,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 9.208333333333334,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "event-c39de7807505c23bf8a2d4c9",
+        "label": "visible frame only",
+        "temporal_extent": "sample_instant_only"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "frame-001",
+          "id": "de1ef86470683cebebb9d165d0123f40e67ecaa322aa37a4095a1337200d969a",
+          "image_sha256": "350500c70f63244808d076556d8b3d23616e9d7fbd5d79c1617f6c2a346df0d5",
+          "scene_id": "s00014",
+          "source_pts": 339456,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 27.625,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "event-8464fd5a1dbfb277c1d7dc2e",
+        "label": "visible frame only",
+        "temporal_extent": "sample_instant_only"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "detail-5ce7ce896ca5f45fe4cf",
+          "id": "ff882d696cd278baed627eae1cab5dd3f4fc533a3cf33537b4c8e4abcd5d9e6e",
+          "image_sha256": "bb002192c0385bbc993a3fe33ddf10cdf3dbb95f10e3626c1beb18127c39f959",
+          "scene_id": "s00001",
+          "source_pts": 40960,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 3.3333333333333335,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "event-35a4ecea498198af683b5d7f",
+        "label": "visible frame only",
+        "temporal_extent": "sample_instant_only"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "detail-a961e709483d71f6eb21",
+          "id": "6386e9f7cfe8f6ab91cf6f15ce9f5a99ee3526a3ce142f50322fae913b23d0da",
+          "image_sha256": "afc929f58b39a0f3fc7fce6738cdfda5808d4e634a8fef50ebfd53212573f44b",
+          "scene_id": "s00001",
+          "source_pts": 117760,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 9.583333333333334,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "event-ca201df982ca594304fa38fb",
+        "label": "visible frame only",
+        "temporal_extent": "sample_instant_only"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "detail-1ec129407584ba3a4ef3",
+          "id": "258e3c49d80daf8e465ec4a777551ffbfda8945b0cbed1646bbafacfb4b4f147",
+          "image_sha256": "fb99422236f4ef7b012c9ff695b075ffdd00a23e4c2c2f3b6a5c58cde81ba038",
+          "scene_id": "s00024",
+          "source_pts": 428032,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 34.833333333333336,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "event-0bdd96dc49ee8b88d656ecd9",
+        "label": "visible frame only",
+        "temporal_extent": "sample_instant_only"
+      },
+      {
+        "confidence": 0.5,
+        "evidence": {
+          "frame_id": "detail-a5258876de6c6a9d8fbe",
+          "id": "538a4c1a4516e7b6bbe0ae92a803f225b6eeefc3109ad92a5828087997126b7d",
+          "image_sha256": "6830bc10027b2f4e001983d1535c47c9d7147c84a7213f7393587f2ba5778f04",
+          "scene_id": "s00024",
+          "source_pts": 430080,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 35,
+          "time_base": "1/12288"
+        },
+        "human_verified": false,
+        "id": "event-cb550b120dce0bfb35a2d37a",
+        "label": "visible frame only",
+        "temporal_extent": "sample_instant_only"
+      }
+    ],
+    "identity_verified": false,
+    "limitation": "Appearance IDs are source evidence, not face identity, actor names or continuous tracks.",
+    "possible_same_character": [
+      {
+        "appearance_ids": [
+          "appearance-c39de7807505c23bf8a2d4c9",
+          "appearance-8464fd5a1dbfb277c1d7dc2e",
+          "appearance-35a4ecea498198af683b5d7f",
+          "appearance-ca201df982ca594304fa38fb",
+          "appearance-0bdd96dc49ee8b88d656ecd9",
+          "appearance-cb550b120dce0bfb35a2d37a"
+        ],
+        "basis": "same model label only",
+        "status": "unresolved_not_identity"
+      }
+    ]
+  },
+  "onsets": [
+    3.7,
+    4,
+    6.5,
+    7,
+    7.5,
+    8,
+    8.5,
+    9,
+    9.3,
+    10,
+    10.3,
+    11,
+    11.3,
+    14.5,
+    14.9,
+    15.5,
+    16,
+    16.5,
+    16.9,
+    19.2,
+    21,
+    21.4,
+    22,
+    23,
+    23.5,
+    24,
+    24.5,
+    24.8,
+    26,
+    26.5,
+    27,
+    30.5,
+    31.6,
+    34.3,
+    34.8
+  ],
+  "scenes": [
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 0.20833333333333334,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00000",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 0,
+      "text": ""
+    },
+    {
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "appearance_ids": [
+        "appearance-c39de7807505c23bf8a2d4c9",
+        "appearance-35a4ecea498198af683b5d7f",
+        "appearance-ca201df982ca594304fa38fb"
+      ],
+      "characters": [
+        "unverified visual test label"
+      ],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 12.708333333333334,
+      "event_ids": [
+        "event-c39de7807505c23bf8a2d4c9",
+        "event-35a4ecea498198af683b5d7f",
+        "event-ca201df982ca594304fa38fb"
+      ],
+      "event_summary": "Controlled test observation of a decoded licensed excerpt frame. Controlled test observation of a decoded licensed excerpt frame. Controlled test observation of a decoded licensed excerpt frame.",
+      "frame_ids": [
+        "frame-000"
+      ],
+      "id": "s00001",
+      "keywords": [],
+      "location": "unknown",
+      "onsets": [
+        3.7,
+        4,
+        6.5,
+        7,
+        7.5,
+        8,
+        8.5,
+        9,
+        9.3,
+        10,
+        10.3,
+        11,
+        11.3
+      ],
+      "start": 0.20833333333333334,
+      "text": "",
+      "visual_observations": [
+        {
+          "characters": [
+            "unverified visual test label"
+          ],
+          "confidence": 0.5,
+          "description": "Controlled test observation of a decoded licensed excerpt frame.",
+          "events": [
+            "visible frame only"
+          ],
+          "frame_id": "detail-5ce7ce896ca5f45fe4cf",
+          "human_verified": false,
+          "id": "ff882d696cd278baed627eae1cab5dd3f4fc533a3cf33537b4c8e4abcd5d9e6e",
+          "image_sha256": "bb002192c0385bbc993a3fe33ddf10cdf3dbb95f10e3626c1beb18127c39f959",
+          "location": "unknown",
+          "method": "local_model/controlled-browser-fixture",
+          "scene_id": "s00001",
+          "source_pts": 40960,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 3.3333333333333335,
+          "time_base": "1/12288"
+        },
+        {
+          "characters": [
+            "unverified visual test label"
+          ],
+          "confidence": 0.5,
+          "description": "Controlled test observation of a decoded licensed excerpt frame.",
+          "events": [
+            "visible frame only"
+          ],
+          "frame_id": "frame-000",
+          "human_verified": false,
+          "id": "1bc221e3ce182b59bd979e429ad8350440c9b58b8a1c4cbf27d360de063b93d0",
+          "image_sha256": "f28481a245d843f089208ddcc3a5193cde9f7884b643761cc73e2728cde4dccf",
+          "location": "unknown",
+          "method": "local_model/controlled-browser-fixture",
+          "scene_id": "s00001",
+          "source_pts": 113152,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 9.208333333333334,
+          "time_base": "1/12288"
+        },
+        {
+          "characters": [
+            "unverified visual test label"
+          ],
+          "confidence": 0.5,
+          "description": "Controlled test observation of a decoded licensed excerpt frame.",
+          "events": [
+            "visible frame only"
+          ],
+          "frame_id": "detail-a961e709483d71f6eb21",
+          "human_verified": false,
+          "id": "6386e9f7cfe8f6ab91cf6f15ce9f5a99ee3526a3ce142f50322fae913b23d0da",
+          "image_sha256": "afc929f58b39a0f3fc7fce6738cdfda5808d4e634a8fef50ebfd53212573f44b",
+          "location": "unknown",
+          "method": "local_model/controlled-browser-fixture",
+          "scene_id": "s00001",
+          "source_pts": 117760,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 9.583333333333334,
+          "time_base": "1/12288"
+        }
+      ]
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 15.625,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00002",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        14.5,
+        14.9,
+        15.5
+      ],
+      "start": 12.708333333333334,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 19.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00003",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        16,
+        16.5,
+        16.9,
+        19.2
+      ],
+      "start": 15.625,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 19.666666666666668,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00004",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 19.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 20.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00005",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 19.666666666666668,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 21.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00006",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        21
+      ],
+      "start": 20.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 22.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00007",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        21.4,
+        22
+      ],
+      "start": 21.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 22.541666666666668,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00008",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 22.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 23.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00009",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        23
+      ],
+      "start": 22.541666666666668,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 24.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00010",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        23.5,
+        24
+      ],
+      "start": 23.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 25.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00011",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        24.5,
+        24.8
+      ],
+      "start": 24.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 26.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00012",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        26
+      ],
+      "start": 25.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 27.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00013",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        26.5,
+        27
+      ],
+      "start": 26.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "appearance_ids": [
+        "appearance-8464fd5a1dbfb277c1d7dc2e"
+      ],
+      "characters": [
+        "unverified visual test label"
+      ],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 28.25,
+      "event_ids": [
+        "event-8464fd5a1dbfb277c1d7dc2e"
+      ],
+      "event_summary": "Controlled test observation of a decoded licensed excerpt frame.",
+      "frame_ids": [
+        "frame-001"
+      ],
+      "id": "s00014",
+      "keywords": [],
+      "location": "unknown",
+      "onsets": [],
+      "start": 27.25,
+      "text": "",
+      "visual_observations": [
+        {
+          "characters": [
+            "unverified visual test label"
+          ],
+          "confidence": 0.5,
+          "description": "Controlled test observation of a decoded licensed excerpt frame.",
+          "events": [
+            "visible frame only"
+          ],
+          "frame_id": "frame-001",
+          "human_verified": false,
+          "id": "de1ef86470683cebebb9d165d0123f40e67ecaa322aa37a4095a1337200d969a",
+          "image_sha256": "350500c70f63244808d076556d8b3d23616e9d7fbd5d79c1617f6c2a346df0d5",
+          "location": "unknown",
+          "method": "local_model/controlled-browser-fixture",
+          "scene_id": "s00014",
+          "source_pts": 339456,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 27.625,
+          "time_base": "1/12288"
+        }
+      ]
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 29.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00015",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 28.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 30.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00016",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 29.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 31.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00017",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        30.5
+      ],
+      "start": 30.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 32.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00018",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        31.6
+      ],
+      "start": 31.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 32.541666666666664,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00019",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 32.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 33.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00020",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 32.541666666666664,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 34.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00021",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 33.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 34.541666666666664,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00022",
+      "keywords": [],
+      "location": null,
+      "onsets": [
+        34.3
+      ],
+      "start": 34.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 34.75,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00023",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 34.541666666666664,
+      "text": ""
+    },
+    {
+      "annotation_status": "sampled_frame_vlm_unreviewed",
+      "appearance_ids": [
+        "appearance-0bdd96dc49ee8b88d656ecd9",
+        "appearance-cb550b120dce0bfb35a2d37a"
+      ],
+      "characters": [
+        "unverified visual test label"
+      ],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 35.041666666666664,
+      "event_ids": [
+        "event-0bdd96dc49ee8b88d656ecd9",
+        "event-cb550b120dce0bfb35a2d37a"
+      ],
+      "event_summary": "Controlled test observation of a decoded licensed excerpt frame. Controlled test observation of a decoded licensed excerpt frame.",
+      "frame_ids": [],
+      "id": "s00024",
+      "keywords": [],
+      "location": "unknown",
+      "onsets": [
+        34.8
+      ],
+      "start": 34.75,
+      "text": "",
+      "visual_observations": [
+        {
+          "characters": [
+            "unverified visual test label"
+          ],
+          "confidence": 0.5,
+          "description": "Controlled test observation of a decoded licensed excerpt frame.",
+          "events": [
+            "visible frame only"
+          ],
+          "frame_id": "detail-1ec129407584ba3a4ef3",
+          "human_verified": false,
+          "id": "258e3c49d80daf8e465ec4a777551ffbfda8945b0cbed1646bbafacfb4b4f147",
+          "image_sha256": "fb99422236f4ef7b012c9ff695b075ffdd00a23e4c2c2f3b6a5c58cde81ba038",
+          "location": "unknown",
+          "method": "local_model/controlled-browser-fixture",
+          "scene_id": "s00024",
+          "source_pts": 428032,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 34.833333333333336,
+          "time_base": "1/12288"
+        },
+        {
+          "characters": [
+            "unverified visual test label"
+          ],
+          "confidence": 0.5,
+          "description": "Controlled test observation of a decoded licensed excerpt frame.",
+          "events": [
+            "visible frame only"
+          ],
+          "frame_id": "detail-a5258876de6c6a9d8fbe",
+          "human_verified": false,
+          "id": "538a4c1a4516e7b6bbe0ae92a803f225b6eeefc3109ad92a5828087997126b7d",
+          "image_sha256": "6830bc10027b2f4e001983d1535c47c9d7147c84a7213f7393587f2ba5778f04",
+          "location": "unknown",
+          "method": "local_model/controlled-browser-fixture",
+          "scene_id": "s00024",
+          "source_pts": 430080,
+          "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+          "time": 35,
+          "time_base": "1/12288"
+        }
+      ]
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 35.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00025",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 35.041666666666664,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 35.541666666666664,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00026",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 35.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 35.75,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00027",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 35.541666666666664,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 36.041666666666664,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00028",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 35.75,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 36.25,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00029",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 36.041666666666664,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 36.541666666666664,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00030",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 36.25,
+      "text": ""
+    },
+    {
+      "annotation_status": "measured_only",
+      "appearance_ids": [],
+      "characters": [],
+      "context_after": "",
+      "context_before": "",
+      "cue_ids": [],
+      "end": 36.833333,
+      "event_ids": [],
+      "event_summary": null,
+      "frame_ids": [],
+      "id": "s00031",
+      "keywords": [],
+      "location": null,
+      "onsets": [],
+      "start": 36.541666666666664,
+      "text": ""
+    }
+  ],
+  "semantic_annotations": null,
+  "source_hash": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+  "source_name": "Sintel-CC-BY-3.0-previously-edited-excerpt.mp4",
+  "source_sha256": "88a96cc1ee18b3583638d9093501ebf089697ff64a83db1950c4488a810f6b68",
+  "speaker_diarization": "not_available",
+  "transcript_provenance": {
+    "asset_id": null,
+    "language": "auto",
+    "model": null,
+    "provider": "local",
+    "source": "manual",
+    "timing": "timeline"
+  },
+  "version": 5,
+  "visual_annotations": {
+    "executor": "local_model",
+    "human_verified": false,
+    "image_binding": "one frame per request",
+    "model": "controlled-browser-fixture",
+    "observation_ids": [
+      "1bc221e3ce182b59bd979e429ad8350440c9b58b8a1c4cbf27d360de063b93d0",
+      "de1ef86470683cebebb9d165d0123f40e67ecaa322aa37a4095a1337200d969a",
+      "ff882d696cd278baed627eae1cab5dd3f4fc533a3cf33537b4c8e4abcd5d9e6e",
+      "6386e9f7cfe8f6ab91cf6f15ce9f5a99ee3526a3ce142f50322fae913b23d0da",
+      "258e3c49d80daf8e465ec4a777551ffbfda8945b0cbed1646bbafacfb4b4f147",
+      "538a4c1a4516e7b6bbe0ae92a803f225b6eeefc3109ad92a5828087997126b7d"
+    ],
+    "observed_frames": 6,
+    "observed_scenes": 3,
+    "registry_digest": "81f2e7efcffcc64b81eadd28c9827b4801711adbd238650f4d9743ffeff01ef3",
+    "sampling_limitation": "Unobserved scenes and open gaps between sample instants remain unknown.",
+    "total_scenes": 32,
+    "version": 1
+  },
+  "warnings": [
+    "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+  ]
+}

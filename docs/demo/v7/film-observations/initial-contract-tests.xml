@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="12" time="17.387" timestamp="2026-10-17T23:06:23.390766+00:00" hostname="289de4c015c2"><testcase classname="tests.test_film_observations_v7" name="test_real_decode_refinement_registry_coverage_and_no_extra_model_calls" time="2.085" /><testcase classname="tests.test_film_observations_v7" name="test_cache_and_source_tampering_cannot_trigger_repurchase[confidence]" time="2.103" /><testcase classname="tests.test_film_observations_v7" name="test_cache_and_source_tampering_cannot_trigger_repurchase[identity]" time="1.574" /><testcase classname="tests.test_film_observations_v7" name="test_cache_and_source_tampering_cannot_trigger_repurchase[image]" time="1.552" /><testcase classname="tests.test_film_observations_v7" name="test_cache_and_source_tampering_cannot_trigger_repurchase[source]" time="1.196" /><testcase classname="tests.test_film_observations_v7" name="test_cache_and_source_tampering_cannot_trigger_repurchase[fields]" time="1.207" /><testcase classname="tests.test_film_observations_v7" name="test_partial_observations_resume_without_repeating_completed_frames" time="0.846" /><testcase classname="tests.test_film_observations_v7" name="test_refinement_is_automatic_bounded_and_not_confined_to_opening" time="0.001" /><testcase classname="tests.test_film_observations_v7" name="test_integer_pts_is_not_ffmpeg_rounded_display_time" time="0.000" /><testcase classname="tests.test_film_observations_v7" name="test_real_vfr_nonzero_pts_matches_independent_ffprobe" time="0.320" /><testcase classname="tests.test_film_observations_v7" name="test_real_excerpt_without_transcript_keeps_unobserved_events_unknown" time="4.491" /><testcase classname="tests.test_film_observations_v7" name="test_real_provider_admission_does_not_send_unapproved_or_over_budget_frames" time="1.278"><failure message="studio.providers.ProviderError: Адрес API не разрешается в публичный IP; локальные и служебные адреса запрещены.">media = (PosixPath('/tmp/pytest-of-agent/pytest-254/test_real_provider_admission_d0'), {'ad': {'category': 'image', 'hash': 'a...tion': 2.0, 'audio_start_time': 0.0, 'bytes': 77126, ...}, ...}}, &lt;studio.runtime.JobContext object at 0x7f32532ff770&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f32532fd760&gt;
+
+    def test_real_provider_admission_does_not_send_unapproved_or_over_budget_frames(media,monkeypatch):
+        from studio.cloud import semantic_json as actual_semantic_json, BudgetExceeded
+        from studio.providers import ProviderError
+        _,_,ctx=media
+        cfg=configuration(execution_mode='hybrid',visual_analyzer='api',max_refinement_frames=0,
+                          approved=False,budget_usd=.01,request_estimate=.02)
+        index=ensure_film_index(cfg,ctx,'video');requests=[]
+        def transport(request):
+            requests.append(request)
+            raise AssertionError('Budget-denied request reached HTTP transport')
+        def actual(prompt,**kwargs):
+            return actual_semantic_json(prompt,**kwargs,transport=httpx.MockTransport(transport))
+        monkeypatch.setattr('studio.cloud.semantic_json',actual)
+        monkeypatch.setenv('OPENAI_API_KEY','synthetic-fixture-key')
+        with pytest.raises(ProviderError,match='подтвер|разреш|одобр'):
+            visual_annotations(index,cfg,ctx)
+        cfg.automation.approved=True
+&gt;       with pytest.raises(BudgetExceeded):visual_annotations(index,cfg,ctx)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_film_observations_v7.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+studio/film_index.py:142: in visual_annotations
+    analyze(frame)
+studio/film_index.py:133: in analyze
+    try:observation=observe(frame,scene,index,folder,config,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/film_observations.py:142: in observe
+    answer = semantic_json(prompt, executor=a.visual_analyzer, provider=a.visual_provider, model=a.visual_model,
+tests/test_film_observations_v7.py:193: in actual
+    return actual_semantic_json(prompt,**kwargs,transport=httpx.MockTransport(transport))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/cloud.py:1471: in semantic_json
+    text=client.generate_compatible_vision(prompt,image_paths,model,**arguments) if image_paths is not None else client.generate_compatible_text(prompt,model,**arguments)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/cloud.py:926: in generate_compatible_vision
+    return self._compatible_request(content,model,base_url=base_url,api_key_env=api_key_env,
+studio/cloud.py:938: in _compatible_request
+    validate_public_api_url(base_url)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+url = 'https://api.openai.com/v1'
+
+    def validate_public_api_url(url):
+        parsed=urlsplit(url)
+        host=parsed.hostname
+        if parsed.scheme!='https' or not host or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.port not in (None,443):
+            raise ProviderError('Внешний API должен использовать HTTPS без логина, query и нестандартного порта.')
+        try:
+            addresses={x[4][0] for x in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)}
+            if not addresses or any(not ipaddress.ip_address(x).is_global for x in addresses):
+                raise ValueError
+        except (OSError,ValueError):
+&gt;           raise ProviderError('Адрес API не разрешается в публичный IP; локальные и служебные адреса запрещены.') from None
+E           studio.providers.ProviderError: Адрес API не разрешается в публичный IP; локальные и служебные адреса запрещены.
+
+studio/cloud.py:1016: ProviderError</failure></testcase></testsuite></testsuites>

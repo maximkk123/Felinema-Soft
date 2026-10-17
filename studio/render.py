@@ -75,6 +75,9 @@ def preflight(config: ProjectConfig,kind,ctx):
     if kind in ('automatic','plan','autocut','film_index') and config.automation.visual_analyzer!='none':
         if not config.automation.visual_model:errors.append('Выберите модель визуального анализа кадров')
         if config.automation.visual_analyzer=='api' and config.automation.execution_mode=='local':errors.append('Локальный профиль запрещает платный визуальный анализ')
+        if not config.automation.max_index_frames:errors.append('Для визуального анализа включите выборочные кадры фильма')
+    if kind in ('automatic','plan','autocut','film_index') and config.automation.max_refinement_frames and config.automation.visual_analyzer=='none':
+        errors.append('Для углублённого анализа выберите визуальную модель')
     if kind in ('automatic','plan','autocut','film_index') and config.automation.planner=='cloud':
         if config.automation.execution_mode=='local':errors.append('Локальный профиль запрещает облачное планирование')
         if not config.automation.approved:errors.append('Подтвердите отправку данных и бюджет облачного плана')

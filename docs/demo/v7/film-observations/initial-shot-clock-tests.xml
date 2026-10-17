@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.547" timestamp="2026-10-17T23:22:06.620831+00:00" hostname="289de4c015c2"><testcase classname="tests.test_film_observations_v7" name="test_actual_short_shot_boundary_uses_same_integer_clock_as_observations" time="0.273"><failure message="assert 0.0416667 == 0.041666666666666664 ± 1.0e-12&#10;  &#10;  comparison failed&#10;  Obtained: 0.0416667&#10;  Expected: 0.041666666666666664 ± 1.0e-12">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-293/test_actual_short_shot_boundar0')
+
+    def test_actual_short_shot_boundary_uses_same_integer_clock_as_observations(tmp_path):
+        from studio.analysis import analyse_asset
+        for number,color in enumerate(('red','blue')):Image.new('RGB',(160,90),color).save(tmp_path/f'frame-{number}.png')
+        source=tmp_path/'two-shots.mp4'
+        subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-y','-framerate','24','-i',
+                        str(tmp_path/'frame-%d.png'),'-frames:v','2','-c:v','libx264','-threads','1',str(source)],check=True)
+        asset={'id':'video','path':str(source),'metadata':probe(source),'hash':file_hash(source),'name':source.name}
+        ctx=JobContext(tmp_path/'data','exact-shot-boundary',lambda _:asset,lambda:False,lambda *args:None)
+        measured=analyse_asset(asset,ctx,scene_threshold=.12,minimum_scene_seconds=.04)
+        assert len(measured['shots'])==2
+&gt;       assert measured['shots'][0]['end']==pytest.approx(1/24,abs=1e-12)
+E       assert 0.0416667 == 0.041666666666666664 ± 1.0e-12
+E         
+E         comparison failed
+E         Obtained: 0.0416667
+E         Expected: 0.041666666666666664 ± 1.0e-12
+
+tests/test_film_observations_v7.py:158: AssertionError</failure></testcase></testsuite></testsuites>
