@@ -1,0 +1,124 @@
+{
+  "scope": "Actual ZIP export, fresh store inspect/explicit accept, exact old approval digests, local asset mapping, new local Story and later cache-only. Existing production media are not transported by this archive.",
+  "exported": {
+    "archive_id": "a13af73e24c34e5a89981d711b841a38",
+    "sha256": "744b6bf5a7a751d799d9669d0ad0c169d3b3f38b6ce118c8e9d8831e3917362d",
+    "bytes": 6741,
+    "manifest_digest": "2e2e091e8a06f576fed8a4285f8426ac28e7b10f1c7d2aba309cffa3b9950a3a",
+    "profiles": 1,
+    "revisions": 2,
+    "source_media_included": 1,
+    "paid_calls": 0,
+    "url": "/api/story/references/archives/exports/a13af73e24c34e5a89981d711b841a38"
+  },
+  "inspected": {
+    "archive_sha256": "744b6bf5a7a751d799d9669d0ad0c169d3b3f38b6ce118c8e9d8831e3917362d",
+    "manifest_digest": "2e2e091e8a06f576fed8a4285f8426ac28e7b10f1c7d2aba309cffa3b9950a3a",
+    "profile_count": 1,
+    "profiles": [
+      {
+        "id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "revisions": 2,
+        "title": "Гавань — вторая версия",
+        "source_sha256": "fd2c78290a59dc96c56f28e1662ca0ed443cd6dc59d7f7b893f1ae4a886cfc49"
+      }
+    ],
+    "bindings": [
+      {
+        "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "revision": 1,
+        "digest": "92f74c028a4864843dcbd1da94f6962234ae07365523089a5ad002152c2029d4",
+        "fields": [
+          "palette"
+        ],
+        "block_ids": [
+          "first"
+        ]
+      },
+      {
+        "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "revision": 2,
+        "digest": "a80eec0171d1965d4aae5145f8b315ba97087ea7b852b3948f3551bc94813c4b",
+        "fields": [
+          "palette"
+        ],
+        "block_ids": [
+          "second"
+        ]
+      }
+    ],
+    "source_media_count": 1,
+    "evidence_frames": 1,
+    "authentication": "external_history_not_authenticated",
+    "requires_explicit_acceptance": true,
+    "paid_calls": 0,
+    "story_media_cache_included": false,
+    "upload_id": "aa54aad73d2f4eef837d40b5718c2867"
+  },
+  "imported": {
+    "archive_sha256": "744b6bf5a7a751d799d9669d0ad0c169d3b3f38b6ce118c8e9d8831e3917362d",
+    "manifest_digest": "2e2e091e8a06f576fed8a4285f8426ac28e7b10f1c7d2aba309cffa3b9950a3a",
+    "accepted_at": "2026-10-17T21:26:49.500805+00:00",
+    "authentication": "external_history_not_authenticated",
+    "bindings": [
+      {
+        "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "revision": 1,
+        "digest": "92f74c028a4864843dcbd1da94f6962234ae07365523089a5ad002152c2029d4",
+        "fields": [
+          "palette"
+        ],
+        "block_ids": [
+          "first"
+        ]
+      },
+      {
+        "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "revision": 2,
+        "digest": "a80eec0171d1965d4aae5145f8b315ba97087ea7b852b3948f3551bc94813c4b",
+        "fields": [
+          "palette"
+        ],
+        "block_ids": [
+          "second"
+        ]
+      }
+    ],
+    "source_asset_ids_by_sha256": {
+      "fd2c78290a59dc96c56f28e1662ca0ed443cd6dc59d7f7b893f1ae4a886cfc49": "fd2d1bf7b4dd4663ad818c6e232c85f8"
+    },
+    "profile_count": 1,
+    "paid_calls": 0,
+    "story_media_cache_included": false
+  },
+  "bindings": [
+    {
+      "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+      "revision": 1,
+      "digest": "92f74c028a4864843dcbd1da94f6962234ae07365523089a5ad002152c2029d4",
+      "fields": [
+        "palette"
+      ],
+      "block_ids": [
+        "first"
+      ]
+    },
+    {
+      "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+      "revision": 2,
+      "digest": "a80eec0171d1965d4aae5145f8b315ba97087ea7b852b3948f3551bc94813c4b",
+      "fields": [
+        "palette"
+      ],
+      "block_ids": [
+        "second"
+      ]
+    }
+  ],
+  "cache_hits": {
+    "audio": 2,
+    "images": 2,
+    "motion": 0
+  },
+  "output_sha256": "8ff728ed15252147c2bc67366c42474fccc4fb2d31ce38c8ceba0f7060ba2926"
+}

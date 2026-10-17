@@ -595,3 +595,40 @@ build прошёл с прежним предупреждением размер
 Следующий шаг: сохранить проверенный commit, root объединяет; затем отдельно
 вернуть publisher через существующий лимит и общий final review. Sensitive/live
 quality/thumbnail/long-form требования сохраняют partial, исходное ТЗ не менялось.
+## 17 октября — перенос полной истории профилей Story
+
+В существующем checkout от b1662a0 создана ветка codex/v7-reference-archives.
+Добавлен versioned ZIP с точными approved bindings, всеми revisions, analysis
+manifest и PNG evidence. Оригиналы включаются только отдельной настройкой;
+импорт создаёт локальную SHA→asset ID карту и сохраняет внешнее происхождение
+без притворного локального утверждения. UI/API используют прежние модели и
+каталоги. Импорт не переносит jobs, ключи, filesystem paths или paid permission
+и не вызывает анализ/генераторы. Все SHA и конфликты проверяются до переноса;
+сохранённые новые локальные версии и пользовательские файлы не заменяются.
+
+Проверено: 64 backend-теста / 89.68 с, 1 настоящий Chromium / 35.3 с,
+production TypeScript/Vite build. Две пустые независимые базы: экспорт двух
+версий → preview → explicit accept → local source IDs → применение/reload →
+новый Story → cache-only 2 image/2 audio hits. MP4 4.75 с H.264/AAC полностью
+декодирован; SHA совпал. Подмены SHA, пути, symlink, дубликаты, foreign jobs,
+fake measured provenance, HLS под видом MP4, блокировка и три crash failpoints
+проверены. External origin публикуется раньше любой imported revision.
+Последний review нашёл потерю отметки в POST analyze/approve responses;
+failing API regression сохранён, все ответы теперь показывают sidecar origin.
+Финальные 39 archive/native analysis тестов прошли за 53.80 с, включая перенос
+через третью базу с прежней внешней и новой локальной версией.
+Импорт атомарен по файлам и сходится при повторе, не является общей транзакцией.
+Initial failed JUnit сохранён; исправлены разные historical JSON defaults
+int/float при точном hash, старые IDs не изменялись. Доказательства:
+`docs/requirements/evidence/reference-archives/`; инструкция:
+`docs/STORY_REFERENCE_ARCHIVES_RU.md`. ТЗ не изменялось, шесть exact audit rows
+остаются partial. TASKS/index пересоберёт root после общей интеграции.
+
+Осталось: root review/интеграция/общий regression; отдельный completed-render
+bundle с voice/image/motion для настоящего fresh-data cache-only, перенос
+world-card assets/bindings вместе с проектом, Windows-проверка; платный VLM и
+общий production budget, точный rhythm executor, художественная проверка
+обученных image/I2V. Profile ZIP не содержит готовых Story media: fresh-data
+cache-only до локальной генерации правильно блокируется. Это проверенная
+частичная контрольная точка, не выполнение полного ТЗ и не основание закончить
+разработку после промежуточного Release.

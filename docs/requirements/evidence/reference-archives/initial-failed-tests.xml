@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="14" skipped="0" tests="15" time="3.283" timestamp="2026-10-17T21:15:48.593219+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_reference_archives_v7" name="test_roundtrip_all_revisions_binding_digests_source_mapping_and_reimport" time="0.125"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_roundtrip_all_revisions_b0/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_roundtrip_all_revisions_b0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f7a50ededb0&gt;
+
+    def test_roundtrip_all_revisions_binding_digests_source_mapping_and_reimport(archive_source,tmp_path,monkeypatch):
+&gt;       path,export=exported(archive_source);destination=tmp_path/'restored';store=Store(destination)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...mpute_seconds': 0.1}, 'digest': '6e28240cca04071104ae78215f79b41a6ca5bc09a0ee635e6206041b18dbac90'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_sources_are_excluded_unless_explicit_and_newer_local_history_is_preserved" time="0.107"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_sources_are_excluded_unle0/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_sources_are_excluded_unle0')
+
+    def test_sources_are_excluded_unless_explicit_and_newer_local_history_is_preserved(archive_source,tmp_path):
+&gt;       path,export=exported(archive_source,include=False);destination=tmp_path/'restored';store=Store(destination)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.084}, 'digest': 'b0c82c6427dc09502d6f216a56cec884912cf21fc84ebfd403f5bff599e140c9'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets[blob_sha]" time="0.159"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel0/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel0')
+kind = 'blob_sha'
+
+    @pytest.mark.parametrize('kind',['blob_sha','traversal','foreign_job','manifest_digest','revision_digest','fake_provenance','extra_secret','missing_revision'])
+    def test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets(archive_source,tmp_path,kind):
+&gt;       path,_=exported(archive_source);entries=unpack(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.133}, 'digest': 'ffa4c849fedf079e741857eb9c5cb47c2ee2c0ad3cee0ce4ffa2d6bc73562783'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets[traversal]" time="0.221"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel1/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel1')
+kind = 'traversal'
+
+    @pytest.mark.parametrize('kind',['blob_sha','traversal','foreign_job','manifest_digest','revision_digest','fake_provenance','extra_secret','missing_revision'])
+    def test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets(archive_source,tmp_path,kind):
+&gt;       path,_=exported(archive_source);entries=unpack(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.197}, 'digest': '5b1983544d893609e40e42a409545700eaafdf46a37b333e2253a515c32acad9'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets[foreign_job]" time="0.182"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel2/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel2')
+kind = 'foreign_job'
+
+    @pytest.mark.parametrize('kind',['blob_sha','traversal','foreign_job','manifest_digest','revision_digest','fake_provenance','extra_secret','missing_revision'])
+    def test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets(archive_source,tmp_path,kind):
+&gt;       path,_=exported(archive_source);entries=unpack(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.169}, 'digest': '70947aee2f78854208eb62caf52b9bb27e73cdde68bc7ecadfc1b5051a132f6f'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets[manifest_digest]" time="0.154"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel3/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel3')
+kind = 'manifest_digest'
+
+    @pytest.mark.parametrize('kind',['blob_sha','traversal','foreign_job','manifest_digest','revision_digest','fake_provenance','extra_secret','missing_revision'])
+    def test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets(archive_source,tmp_path,kind):
+&gt;       path,_=exported(archive_source);entries=unpack(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...pute_seconds': 0.14}, 'digest': 'eb9067698517a4a1d87e6caee9794740886d4910ed00f039da75e4bfc31f4422'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets[revision_digest]" time="0.188"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel4/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel4')
+kind = 'revision_digest'
+
+    @pytest.mark.parametrize('kind',['blob_sha','traversal','foreign_job','manifest_digest','revision_digest','fake_provenance','extra_secret','missing_revision'])
+    def test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets(archive_source,tmp_path,kind):
+&gt;       path,_=exported(archive_source);entries=unpack(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.171}, 'digest': 'e295a8d51366de8e48e45904f18b7a69b4e576af75cb6de32402ceeee8e923b3'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets[fake_provenance]" time="0.181"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel5/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel5')
+kind = 'fake_provenance'
+
+    @pytest.mark.parametrize('kind',['blob_sha','traversal','foreign_job','manifest_digest','revision_digest','fake_provenance','extra_secret','missing_revision'])
+    def test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets(archive_source,tmp_path,kind):
+&gt;       path,_=exported(archive_source);entries=unpack(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.172}, 'digest': 'dc9572e2b2a2967abd03c06ab998451e95f16260df8b0f16ba3513efd46e9f0e'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets[extra_secret]" time="0.122"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel6/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel6')
+kind = 'extra_secret'
+
+    @pytest.mark.parametrize('kind',['blob_sha','traversal','foreign_job','manifest_digest','revision_digest','fake_provenance','extra_secret','missing_revision'])
+    def test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets(archive_source,tmp_path,kind):
+&gt;       path,_=exported(archive_source);entries=unpack(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.112}, 'digest': '542e14fb9065cb6ab63889ac240535123962588d177ced9cbebd54d61b0ff45a'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets[missing_revision]" time="0.140"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel7/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_rejects_tampered_or_unrel7')
+kind = 'missing_revision'
+
+    @pytest.mark.parametrize('kind',['blob_sha','traversal','foreign_job','manifest_digest','revision_digest','fake_provenance','extra_secret','missing_revision'])
+    def test_rejects_tampered_or_unrelated_archive_before_promoting_any_assets(archive_source,tmp_path,kind):
+&gt;       path,_=exported(archive_source);entries=unpack(path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.128}, 'digest': '79218f3747d8b4ab9a5cb58668ca559ecbf5af6e1977e312b8c57f2769d3790a'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_duplicate_symlink_and_wrong_selected_archive_are_rejected" time="0.176"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_duplicate_symlink_and_wro0/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_duplicate_symlink_and_wro0')
+
+    def test_duplicate_symlink_and_wrong_selected_archive_are_rejected(archive_source,tmp_path):
+&gt;       path,export=exported(archive_source);entries=unpack(path);destination=tmp_path/'target';store=Store(destination)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.167}, 'digest': 'ada9aea41e4e8c6242b6c07c2ed2a82b9257246728cb5e7fdab53ce28a218741'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_conflicting_profile_or_broken_existing_frame_never_gets_overwritten" time="0.103"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_conflicting_profile_or_br0/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_conflicting_profile_or_br0')
+
+    def test_conflicting_profile_or_broken_existing_frame_never_gets_overwritten(archive_source,tmp_path):
+&gt;       path,export=exported(archive_source);destination=tmp_path/'target';store=Store(destination)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.085}, 'digest': 'a5fa199453f40554eacfdbb6ee038e8afab99930c9ba2d3bec4deb10621d3769'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_playlist_named_as_video_cannot_resolve_external_sources" time="0.097" /><testcase classname="tests.test_story_reference_archives_v7" name="test_fresh_import_actual_story_then_cache_only_preserves_exact_approved_versions" time="0.272"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_fresh_import_actual_story0/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_fresh_import_actual_story0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f7a50b3c710&gt;
+
+    @pytest.mark.integration
+    def test_fresh_import_actual_story_then_cache_only_preserves_exact_approved_versions(archive_source,tmp_path,monkeypatch):
+        from autotube.models import StoryConfig
+        from autotube import story,illustrations
+        from studio.runtime import JobContext
+        from studio.media import probe
+&gt;       path,export=exported(archive_source);destination=tmp_path/'fresh';store=Store(destination)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.084}, 'digest': 'b0c82c6427dc09502d6f216a56cec884912cf21fc84ebfd403f5bff599e140c9'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase><testcase classname="tests.test_story_reference_archives_v7" name="test_api_inspection_requires_explicit_acceptance_and_exposes_import_origin" time="0.110"><failure message="ValueError: ID анализа не соответствует источнику, настройкам и версии.">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-42/test_api_inspection_requires_e0/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-42/test_api_inspection_requires_e0')
+
+    def test_api_inspection_requires_explicit_acceptance_and_exposes_import_origin(archive_source,tmp_path):
+        from fastapi.testclient import TestClient
+        from studio.api import create_app
+&gt;       path,export=exported(archive_source);app=create_app(tmp_path/'api');client=TestClient(app);headers={'X-Felinema':'1'}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_archives_v7.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_story_reference_archives_v7.py:37: in exported
+    report=export_archive(directory,store,ArchiveRequest(bindings=bindings,include_source_media=include))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/story_reference_archives.py:212: in export_archive
+    for frame in _check_history(history):paths[frame['sha256']]=contained_file(analysis_root(directory,ident),frame['file'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+history = ProfileHistory(profile_id='a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f', analysis={'id': 'a2d0045...ute_seconds': 0.086}, 'digest': '4c94941956f4da5608c0ac302bd1d0ce177f1d4367a8a903a174fbbec50b2d86'}], prior_imports=[])
+
+    def _check_history(history):
+        analysis=history.analysis
+        required={'id','status','version','source_sha256','source','settings','interval','frames','motion_frames','observations','unknown_fields','measurements','coverage','cost','limitations','digest'}
+        if set(analysis)!=required or analysis['id']!=history.profile_id or analysis['status']!='completed' or analysis['version']!=VERSION:
+            raise ValueError('Архив требует завершённого анализа поддерживаемой версии.')
+        if digest({k:v for k,v in analysis.items() if k!='digest'})!=analysis['digest']:
+            raise ValueError('Контрольная сумма анализа не совпадает.')
+        _data_guard(analysis)
+        request=ReferenceAnalysisRequest(asset_id='archive-source',expected_sha256=analysis['source_sha256'],**analysis['settings'])
+        if analysis_identity(request)!=history.profile_id:
+&gt;           raise ValueError('ID анализа не соответствует источнику, настройкам и версии.')
+E           ValueError: ID анализа не соответствует источнику, настройкам и версии.
+
+studio/story_reference_archives.py:124: ValueError</failure></testcase></testsuite></testsuites>

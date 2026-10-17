@@ -32,14 +32,14 @@ npm --prefix frontend run build
 .venv/bin/python -m studio.api --data-dir /tmp/felinema-reference-check --port 8907
 ```
 
-Для браузера из `frontend/`: `FELINEMA_STORY_EDITOR_DATA=/tmp/felinema-reference-check FELINEMA_TEST_URL=http://127.0.0.1:8907 node_modules/.bin/playwright test tests/story-video-references-v7.spec.ts`. Нужны локальные FFmpeg, eSpeak и Chromium. Каждый сохранённый профиль требует каталога данных `reference-profiles`; один JSON проекта не содержит весь архив доказательств.
+Для браузера из `frontend/`: `FELINEMA_STORY_EDITOR_DATA=/tmp/felinema-reference-check FELINEMA_TEST_URL=http://127.0.0.1:8907 node_modules/.bin/playwright test tests/story-video-references-v7.spec.ts`. Нужны локальные FFmpeg, eSpeak и Chromium. Один JSON проекта не содержит архив доказательств; для переноса полной истории профилей, анализа, кадров и выбранных оригиналов теперь есть отдельный ZIP: [инструкция и проверка](STORY_REFERENCE_ARCHIVES_RU.md).
 
 ## Не выполнено / продолжение
 
 1. Интеграция C2.9 с выбранными свойствами выполнена и проверена ниже. Проверка полного набора требований к видеореференсам остаётся открытой.
 2. Выполнить общий release regression; отдельно проверить два независимых канала и nested AutoTube/Faceless с bindings. Импорт actual scene cards → cache_only проверен вместе с creative/pronunciation ниже. Palette-only variants входят в scoped Python; отдельного combined browser для вариантов и каналов пока нет.
 3. Платный VLM-анализ с атомарным общим production budget identity для анализа и последующего выпуска — **программный пробел**. Нельзя создавать второй per-job cap и считать лимит выпуска соблюдённым.
-4. Исполнение точного ритма/переходов, семантическое speech/visual ratio, автоматическая регистрация выбранного кадра как conditioning asset, возобновление отдельных локальных стадий после crash и экспорт всей истории approved profile вместе с проектом ещё не реализованы. Сейчас retry локального анализа явный; платных повторов нет.
+4. Исполнение точного ритма/переходов, семантическое speech/visual ratio, автоматическая регистрация выбранного кадра как conditioning asset и возобновление отдельных локальных стадий анализа после crash ещё не реализованы. Отдельный ZIP полной истории approved profiles/анализа/кадров с явным включением оригиналов реализован и проверен; перенос всего проекта и готового Story cache остаётся отдельным пунктом. Сейчас retry локального анализа явный; платных повторов нет.
 5. Живая установленная VLM, художественное применение новых profile свойств cloud/local neural image/I2V и постоянство персонажей требуют доступных моделей/ключей и отдельной фактической проверки. Ни transport fixture, ни новый procedural MP4 этого не доказывают.
 
 ## Проверка актуальности изображений после изменения текста
