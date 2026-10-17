@@ -1,0 +1,46 @@
+{
+  "project": "ad683d40da09435e9c70f3f8a70d590f",
+  "jobs": [
+    "e51e2aadd7944ee59e8e76e558cb0492",
+    "9e2aa419358c44febc3290661a4cc440"
+  ],
+  "saved": {
+    "animation": "none",
+    "animation_intensity": 1,
+    "asset_id": "d2294d1c46f14bbabbd945fdc7a7868e",
+    "background": true,
+    "background_color": "#151716",
+    "color": "#ffffff",
+    "compositing": "after_subtitles",
+    "end": 2,
+    "font_size": 40,
+    "keyframes": [
+      {
+        "at": 0,
+        "easing": "smoothstep",
+        "opacity": 1,
+        "width": 0.2,
+        "x": 0.1,
+        "y": 0.1
+      },
+      {
+        "at": 2,
+        "easing": "linear",
+        "opacity": 0.5,
+        "width": 0.3,
+        "x": 0.6,
+        "y": 0.2
+      }
+    ],
+    "opacity": 1,
+    "role": "author_cutout",
+    "start": 0,
+    "text": "",
+    "width": 0.3,
+    "x": 0.05,
+    "y": 0.05
+  },
+  "source_cache_reused": true,
+  "full_decode": true,
+  "api_calls": 0
+}

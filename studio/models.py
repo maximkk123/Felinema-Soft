@@ -221,6 +221,21 @@ class Banners(StrictModel):
             raise ValueError('Webcam and main heights must leave at least 10% for gameplay')
         return self
 
+class OverlayKeyframe(StrictModel):
+    at: float = Field(ge=0)
+    x: float = Field(ge=0, le=1)
+    y: float = Field(ge=0, le=1)
+    width: float = Field(gt=0, le=1)
+    opacity: float = Field(ge=0, le=1)
+    easing: Literal['linear','smoothstep','hold'] = 'linear'
+
+    @model_validator(mode='after')
+    def inside(self):
+        if self.x+self.width>1.00000001:
+            raise ValueError('Overlay keyframe lies outside frame')
+        return self
+
+
 class Overlay(StrictModel):
     asset_id: str | None = None
     text: str = Field('', max_length=2000)
@@ -236,10 +251,24 @@ class Overlay(StrictModel):
     color: str = '#ffffff'
     background: bool = True
     background_color: str = '#151716'
+    role: Literal['decoration','author_cutout'] = 'decoration'
+    compositing: Literal['before_subtitles','after_subtitles'] = 'before_subtitles'
+    keyframes: list[OverlayKeyframe] = Field(default_factory=list, max_length=16)
     @model_validator(mode='after')
     def interval(self):
         if self.end<=self.start: raise ValueError('Overlay end must follow start')
         if self.x+self.width>1.00000001: raise ValueError('Overlay lies outside frame')
+        if self.role=='author_cutout' and not self.asset_id:
+            raise ValueError('Author cutout requires a PNG asset with nonconstant alpha')
+        if self.keyframes:
+            if not self.asset_id or self.text.strip():
+                raise ValueError('Keyed overlay requires an image asset without text')
+            if self.animation!='none':
+                raise ValueError('Keyed overlay uses keyframes instead of text animation')
+            if len(self.keyframes)<2 or self.keyframes[0].at!=0 or abs(self.keyframes[-1].at-(self.end-self.start))>1e-7:
+                raise ValueError('Overlay keys must cover 0 and the layer duration with 2–16 points')
+            if any(a.at>=b.at for a,b in zip(self.keyframes,self.keyframes[1:])):
+                raise ValueError('Overlay keyframe times must increase strictly')
         return self
     _colors = field_validator('color','background_color')(Subtitles.color_valid.__func__)
 

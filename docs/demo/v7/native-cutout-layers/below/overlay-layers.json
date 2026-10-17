@@ -1,0 +1,54 @@
+{
+  "layers": [
+    {
+      "index": 0,
+      "asset_id": "cutout",
+      "contract": "felinema-native-image-layer-v1",
+      "role": "author_cutout",
+      "source_sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+      "source_format": "PNG",
+      "source_width": 200,
+      "source_height": 200,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_verified": true,
+      "compositing": "before_subtitles",
+      "start": 0.25,
+      "end": 2.25,
+      "static_pose": {
+        "x": 0.05,
+        "y": 0.05,
+        "width": 0.3,
+        "opacity": 1.0
+      },
+      "keyframes": [
+        {
+          "at": 0.0,
+          "x": 0.1,
+          "y": 0.2,
+          "width": 0.25,
+          "opacity": 1.0,
+          "easing": "smoothstep"
+        },
+        {
+          "at": 1.0,
+          "x": 0.3,
+          "y": 0.1,
+          "width": 0.4,
+          "opacity": 1.0,
+          "easing": "linear"
+        },
+        {
+          "at": 2.0,
+          "x": 0.4,
+          "y": 0.2,
+          "width": 0.25,
+          "opacity": 0.2,
+          "easing": "linear"
+        }
+      ]
+    }
+  ]
+}

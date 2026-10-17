@@ -6377,7 +6377,12 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6406,12 +6411,25 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
         "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
-        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "numbered_id": "A1-23.1"
     },
@@ -6746,7 +6764,12 @@
         "studio/render.py",
         "studio/analysis.py",
         "studio/reference_profiles.py",
-        "tests/test_native_zoom_motion.py"
+        "tests/test_native_zoom_motion.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6758,10 +6781,23 @@
         "current_verification": null,
         "native_zoom_current": "docs/requirements/evidence/a1-native-zoom/comparison.json and contact.png: actual5s Sintel excerpt AB, animated zoom, same duration5s and identical decoded audio SHA256. Focused69 tests passed: a1-focused-tests-final.xml. Not fullfilm, AE or artistic-reference acceptance.",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ]
     },
     {
@@ -6824,7 +6860,12 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6835,10 +6876,23 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ]
     },
     {
@@ -6908,7 +6962,12 @@
         "studio/ae_recipes.py",
         "studio/after_effects.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6927,11 +6986,24 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ]
     },
     {
@@ -6989,7 +7061,12 @@
         "tests/test_ae_vignette_v7.py",
         "docs/AE_VIGNETTE_V7_RU.md",
         "tests/test_ae_property_readback_v7.py",
-        "docs/AE_PROPERTY_READBACK_V7_RU.md"
+        "docs/AE_PROPERTY_READBACK_V7_RU.md",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -7025,12 +7102,25 @@
           "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
           "junit": "docs/demo/v7/ae-property-readback/round1.xml",
           "evidence": "docs/demo/v7/ae-property-readback/README.md"
+        },
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
         "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
-        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "numbered_id": "A1-24.3"
     },
@@ -7115,7 +7205,12 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -7126,10 +7221,23 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "numbered_id": "A1-24.6"
     },
@@ -8731,7 +8839,12 @@
         "studio/ae_recipes.py",
         "studio/after_effects.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -8750,11 +8863,24 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "acceptance_id": "A1-E14"
     },
@@ -8806,7 +8932,12 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -8817,10 +8948,23 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "acceptance_id": "A1-E16"
     },
@@ -8839,7 +8983,12 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -8850,10 +8999,23 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "acceptance_id": "A1-E17"
     },

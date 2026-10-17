@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="2.259" timestamp="2026-10-17T23:08:43.273056+00:00" hostname="289de4c015c2"><testcase classname="tests.test_native_cutout_layers_v7" name="test_plain_retry_does_not_reuse_old_mask_report" time="1.968" /></testsuite></testsuites>

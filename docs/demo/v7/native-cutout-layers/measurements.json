@@ -1,0 +1,121 @@
+{
+  "hidden_caption_pixels": 2263,
+  "hole_caption_pixels": 347,
+  "outside_caption_pixels": 2943,
+  "motion": [
+    {
+      "at": 0.25,
+      "x": 143.98008658008658,
+      "y": 151.99338280766852,
+      "width": 154,
+      "red": 234.31243042671613
+    },
+    {
+      "at": 0.5,
+      "x": 172.00358312858313,
+      "y": 154.00711506961508,
+      "width": 170,
+      "red": 235.06756756756758
+    },
+    {
+      "at": 0.75,
+      "x": 231.9845046230311,
+      "y": 157.99141176040638,
+      "width": 201,
+      "red": 234.98940174688448
+    },
+    {
+      "at": 1.25,
+      "x": 320.1644609737249,
+      "y": 164.12951603554868,
+      "width": 248,
+      "red": 235.77296657650695
+    },
+    {
+      "at": 1.75,
+      "x": 328.11411467241766,
+      "y": 157.78995314940136,
+      "width": 200,
+      "red": 149.49613296646092
+    },
+    {
+      "at": 2.125,
+      "x": 334.0921360446284,
+      "y": 160.3816807630016,
+      "width": 164,
+      "red": 74.278387619219
+    }
+  ],
+  "cache_reused": true,
+  "audio_present": true,
+  "verification": {
+    "type": "video",
+    "duration": 2.5,
+    "width": 640,
+    "height": 360,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": "bt709",
+    "sample_rate": 48000,
+    "bytes": 117985,
+    "video_start_time": 0.0,
+    "video_duration": 2.5,
+    "audio_start_time": 0.0,
+    "audio_duration": 2.5,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -24.101596,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": 0.0,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "checks": [
+      "ffprobe",
+      "full_decode",
+      "duration",
+      "H264_AAC",
+      "resolution",
+      "fps"
+    ],
+    "actual_seconds": 2.5,
+    "content_seconds": 2.5,
+    "final_seconds": 2.5,
+    "preview": false,
+    "source_time_map": [
+      {
+        "asset_id": "source",
+        "src_in": 0.0,
+        "src_out": 2.5,
+        "out_in": 0.0,
+        "out_out": 2.5,
+        "speed": 1.0,
+        "crop": {
+          "x": 0.0,
+          "y": 0.0,
+          "w": 1.0,
+          "h": 1.0
+        },
+        "speed_curve": [],
+        "effect": "",
+        "reason": "manual"
+      }
+    ],
+    "warnings": [],
+    "render_performance": {
+      "total_seconds": 2.329356681002537,
+      "cache_hits": 1,
+      "segment_count": 1,
+      "final_video_reencoded": true,
+      "stages": []
+    },
+    "human_artistic_review": false
+  }
+}

@@ -129,6 +129,12 @@ def preflight(config: ProjectConfig,kind,ctx):
     for asset_id in filter(None,references):
         try: ctx.asset(asset_id)
         except Exception as exc: errors.append(str(exc))
+    from .overlay_layers import inspect_layer
+    layer_width,layer_height=dimensions(config.resolution,config.format)
+    for number,overlay in enumerate(config.overlays,1):
+        if overlay.keyframes or overlay.role=='author_cutout':
+            try: inspect_layer(overlay,ctx.asset(overlay.asset_id),layer_width,layer_height)
+            except Exception as exc: errors.append(f'Слой {number}: {exc}')
     if config.mode=='faceless':
         f=config.faceless
         if f.script_mode!='manual' or f.image_mode!='own' or f.voice_mode not in ('own','none','flite'): errors.append('Faceless рендерит собственные сцены и озвучку офлайн. Генеративные истории доступны в Story')
@@ -359,31 +365,52 @@ def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None,hook
         cmd+=['-ss',str(b.ad.source_start),'-i',str(advert['path'])]
         filters.append(f'[{index}:v]setpts=PTS-STARTPTS+{timeline.ad_start}/TB,scale={max(2,round(width*b.ad.width/2)*2)}:-2,setsar=1[continued_ad]');index+=1
         filters.append(f"[{v}][continued_ad]overlay={round(width*b.ad.x)}:{round(height*b.ad.y)}:enable='between(t,{timeline.ad_start},{timeline.ad_start+timeline.ad_duration})':eof_action=pass[continued_ad_layout]");v='continued_ad_layout'
+    from .overlay_layers import inspect_layer
+    layer_reports=[]
     for i,overlay in enumerate(config.overlays):
-        label=f'ov{i}'
-        if overlay.asset_id:
-            asset=ctx.asset(overlay.asset_id)
-            if _image(asset): cmd+=['-loop','1','-framerate',str(config.fps)]
-            else: cmd+=['-stream_loop','-1']
-            cmd+=['-i',str(asset['path'])]
-            filters.append(f'[{index}:v]setpts=PTS-STARTPTS+{overlay.start}/TB,scale={max(2,round(width*overlay.width/2)*2)}:-2,format=rgba,colorchannelmixer=aa={overlay.opacity}[layer{i}]')
-            filters.append(f'[{v}][layer{i}]overlay=x={round(width*overlay.x)}:y={round(height*overlay.y)}:enable=\'between(t,{overlay.start},{overlay.end})\':eof_action=pass[{label}]');index+=1
-        elif overlay.text:
-            from .subtitles import measure_font,_wrap,fallback_font
-            font_size=max(8,round(overlay.font_size*min(width,height)/1080));font=measure_font(fallback_font(overlay.text),font_size)
-            wrapped='\n'.join(line for paragraph in overlay.text.splitlines() for line in _wrap(paragraph,font,max(20,width*overlay.width-16)))
-            textfile=output.parent/f'overlay-{i}.txt';textfile.write_text(wrapped,encoding='utf-8')
-            alpha='1';pos_y=str(round(height*overlay.y))
-            if overlay.animation!='none':alpha=f'min(1,max(0,(t-{overlay.start})/.15))*min(1,max(0,({overlay.end}-t)/.15))'
-            if overlay.animation=='pop':pos_y+=f'+{round(12*overlay.animation_intensity*height/1080)}*exp(-10*(t-{overlay.start}))'
-            filters.append(f"[{v}]drawtext=textfile='{_quote_filter(textfile)}':fontfile='{_quote_filter(font.path)}':expansion=none:fontsize={font_size}:fontcolor={overlay.color}@{overlay.opacity}:alpha='{alpha}':x={round(width*overlay.x)}:y='{pos_y}':box={int(overlay.background)}:boxcolor={overlay.background_color}@{overlay.opacity}:boxborderw=8:enable='between(t,{overlay.start},{overlay.end})'[{label}]")
-        else: continue
-        v=label;has_visual=True
+        if overlay.keyframes or overlay.role=='author_cutout':
+            layer_reports.append({'index':i,'asset_id':overlay.asset_id,
+                                  **inspect_layer(overlay,ctx.asset(overlay.asset_id),width,height)})
+    if layer_reports:
+        atomic_json(output.parent/'overlay-layers.json',{'layers':layer_reports})
+    else:
+        (output.parent/'overlay-layers.json').unlink(missing_ok=True)
+    def compose_layers(order):
+        nonlocal v,index,has_visual,cmd
+        for i,overlay in enumerate(config.overlays):
+            if overlay.compositing!=order: continue
+            label=f'ov{i}'
+            if overlay.asset_id:
+                asset=ctx.asset(overlay.asset_id)
+                if _image(asset): cmd+=['-loop','1','-framerate',str(config.fps)]
+                else: cmd+=['-stream_loop','-1']
+                cmd+=['-i',str(asset['path'])]
+                if overlay.keyframes:
+                    from .overlay_layers import image_filter,placement_filter
+                    filters.append(image_filter(overlay,index,f'layer{i}',width,config.fps))
+                    filters.append(placement_filter(overlay,v,f'layer{i}',label,width,height))
+                else:
+                    filters.append(f'[{index}:v]setpts=PTS-STARTPTS+{overlay.start}/TB,scale={max(2,round(width*overlay.width/2)*2)}:-2,format=rgba,colorchannelmixer=aa={overlay.opacity}[layer{i}]')
+                    filters.append(f'[{v}][layer{i}]overlay=x={round(width*overlay.x)}:y={round(height*overlay.y)}:enable=\'between(t,{overlay.start},{overlay.end})\':eof_action=pass[{label}]')
+                index+=1
+            elif overlay.text:
+                from .subtitles import measure_font,_wrap,fallback_font
+                font_size=max(8,round(overlay.font_size*min(width,height)/1080));font=measure_font(fallback_font(overlay.text),font_size)
+                wrapped='\n'.join(line for paragraph in overlay.text.splitlines() for line in _wrap(paragraph,font,max(20,width*overlay.width-16)))
+                textfile=output.parent/f'overlay-{i}.txt';textfile.write_text(wrapped,encoding='utf-8')
+                alpha='1';pos_y=str(round(height*overlay.y))
+                if overlay.animation!='none':alpha=f'min(1,max(0,(t-{overlay.start})/.15))*min(1,max(0,({overlay.end}-t)/.15))'
+                if overlay.animation=='pop':pos_y+=f'+{round(12*overlay.animation_intensity*height/1080)}*exp(-10*(t-{overlay.start}))'
+                filters.append(f"[{v}]drawtext=textfile='{_quote_filter(textfile)}':fontfile='{_quote_filter(font.path)}':expansion=none:fontsize={font_size}:fontcolor={overlay.color}@{overlay.opacity}:alpha='{alpha}':x={round(width*overlay.x)}:y='{pos_y}':box={int(overlay.background)}:boxcolor={overlay.background_color}@{overlay.opacity}:boxborderw=8:enable='between(t,{overlay.start},{overlay.end})'[{label}]")
+            else: continue
+            v=label;has_visual=True
+    compose_layers('before_subtitles')
     if config.subtitles.enabled and timeline.cues:
         from .paths import resource_root
         font_bundle=getattr(ctx,'_subtitle_font_bundle',None)
         fonts_dir=font_bundle.directory if font_bundle else resource_root()/'assets/fonts'
         filters.append(f"[{v}]ass=filename='{_quote_filter(output.parent/'captions.ass')}':fontsdir='{_quote_filter(fonts_dir)}'[captions]");v='captions';has_visual=True
+    compose_layers('after_subtitles')
     if voice:
         cmd+=['-i',str(voice['path'])];filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={config.source_volume}[voice]');a='voice';index+=1
     if hook_parameters:
@@ -586,6 +613,7 @@ def _render(config,output_dir,ctx,kind,plan=None):
     finish_started=time.monotonic();partial=output_dir/'output.partial.mp4';visual_pass=_finish(config,base,partial,ctx,timeline,width,height,preview,voice,hook_voice,hook_manifest.get('render_parameters') if hook_manifest else None)
     stage_times['finish']=time.monotonic()-finish_started
     ctx.progress(0,'verify','Полное декодирование результата')
+    if (output_dir/'overlay-layers.json').is_file(): files.append('overlay-layers.json')
     verification=verify_video(partial,ctx=ctx)
     actual=probe(partial);duration=float(actual['duration'])
     if abs(duration-timeline.final_duration)>max(1/config.fps+.025,.065): raise ValueError(f'Rendered duration {duration:.3f}s differs from timeline {timeline.final_duration:.3f}s')

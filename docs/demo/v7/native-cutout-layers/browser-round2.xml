@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="9.291271">
+<testsuite name="native-cutout-layers-v7.spec.ts" timestamp="2026-10-17T23:06:55.672Z" hostname="" tests="1" failures="0" skipped="0" time="8.29" errors="0">
+<testcase name="author PNG keyed foreground layer saves, reloads, exports and reuses source cache" classname="native-cutout-layers-v7.spec.ts" time="8.29">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>
