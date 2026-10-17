@@ -1508,7 +1508,8 @@
         "studio/network_budget.py",
         "studio/budget.py",
         "autotube/service.py",
-        "studio/cloud.py"
+        "studio/cloud.py",
+        "studio/money_allocation.py"
       ],
       "validation": "Controlled local HTTP CONNECT/SOCKS proxy logs with channel/OAuth identity, 100 interleaved jobs, strict failure and resume tests; verify no secrets in diagnostics/export.",
       "evidence": [
@@ -1533,7 +1534,9 @@
             "docs/demo/v7/operating-budget-browser-final.xml",
             "docs/OPERATING_BUDGET_RU.md"
           ]
-        }
+        },
+        "docs/demo/v7/operating-review-round4.xml: 87 targeted passed; shared invoice/tax micro-USD allocation, timezone expiry. Annual carryover verified after integration: docs/demo/v7/forecast-integration-round2.xml, 39 passed.",
+        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls."
       ],
       "missing_work": [
         "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
@@ -7422,7 +7425,8 @@
         "frontend/src/AccountPlans.tsx",
         "tests/test_provider_features.py",
         "studio/network_budget.py",
-        "studio/cloud.py"
+        "studio/cloud.py",
+        "studio/money_allocation.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -7440,7 +7444,9 @@
             "docs/demo/v7/operating-budget-browser-final.xml",
             "docs/OPERATING_BUDGET_RU.md"
           ]
-        }
+        },
+        "docs/demo/v7/operating-review-round4.xml: 87 targeted passed; shared invoice/tax micro-USD allocation, timezone expiry. Annual carryover verified after integration: docs/demo/v7/forecast-integration-round2.xml, 39 passed.",
+        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls."
       ],
       "missing_work": [
         "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
@@ -7466,7 +7472,8 @@
         "frontend/src/AccountPlans.tsx",
         "tests/test_provider_features.py",
         "studio/network_budget.py",
-        "studio/cloud.py"
+        "studio/cloud.py",
+        "studio/money_allocation.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -7484,7 +7491,9 @@
             "docs/demo/v7/operating-budget-browser-final.xml",
             "docs/OPERATING_BUDGET_RU.md"
           ]
-        }
+        },
+        "docs/demo/v7/operating-review-round4.xml: 87 targeted passed; shared invoice/tax micro-USD allocation, timezone expiry. Annual carryover verified after integration: docs/demo/v7/forecast-integration-round2.xml, 39 passed.",
+        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls."
       ],
       "missing_work": [
         "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
@@ -7894,7 +7903,8 @@
         "frontend/src/AccountPlans.tsx",
         "tests/test_provider_features.py",
         "studio/network_budget.py",
-        "studio/cloud.py"
+        "studio/cloud.py",
+        "studio/money_allocation.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
       "evidence": [
@@ -7912,7 +7922,9 @@
             "docs/demo/v7/operating-budget-browser-final.xml",
             "docs/OPERATING_BUDGET_RU.md"
           ]
-        }
+        },
+        "docs/demo/v7/operating-review-round4.xml: 87 targeted passed; shared invoice/tax micro-USD allocation, timezone expiry. Annual carryover verified after integration: docs/demo/v7/forecast-integration-round2.xml, 39 passed.",
+        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls."
       ],
       "missing_work": [
         "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
@@ -8532,7 +8544,8 @@
         "studio/pipeline_models.py",
         "studio/pipeline_api.py",
         "tests/test_pipelines_v7.py",
-        "studio/network_budget.py"
+        "studio/network_budget.py",
+        "studio/money_allocation.py"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
@@ -8578,7 +8591,9 @@
             "docs/demo/v7/operating-budget-browser-final.xml",
             "docs/OPERATING_BUDGET_RU.md"
           ]
-        }
+        },
+        "docs/demo/v7/operating-review-round4.xml: 87 targeted passed; shared invoice/tax micro-USD allocation, timezone expiry. Annual carryover verified after integration: docs/demo/v7/forecast-integration-round2.xml, 39 passed.",
+        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls."
       ],
       "missing_work": [
         "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
