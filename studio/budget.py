@@ -76,7 +76,7 @@ class ChannelForecast(Strict):
     timezone:str='UTC'
     scenario_id:str|None=Field(default=None,max_length=200)
     ready_episode_ids:list[str]=Field(default_factory=list,max_length=100000)
-    formats:list[ProductionPlan]=Field(default_factory=lambda:[ProductionPlan()],min_length=1,max_length=10)
+    formats:list[ProductionPlan]=Field(default_factory=lambda:[ProductionPlan()],min_length=1,max_length=32)
     billing_accounts:dict[str,str]=Field(default_factory=dict)
     monthly_budget_usd:float=Field(default=60,ge=0,le=10000000)
     budget_scope:Literal['api','operational','cash_payment']='api'

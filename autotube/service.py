@@ -22,6 +22,7 @@ from .scheduling import future_slots, next_available_slot
 from .gemini import GeminiDeferred
 
 UTC=timezone.utc
+_CURRENT_COURSE=object()
 
 
 def now_iso(): return datetime.now(UTC).isoformat(timespec='seconds')
@@ -264,15 +265,26 @@ class AutoTubeService:
         episode=self._insert_episode(channel_id,'test:'+uuid.uuid4().hex,'custom',config,production,course_override=test_course)
         return self._dispatch(episode)|{'test':True,'preview':preview,'publishing':'never','estimate':estimate,'course_id':test_course['id'] if test_course else None,'course_approved':bool(course_state['active']),'preview_scene_count':production.story.get('generation_count') if preview else None}
 
-    def _forecast_production(self,channel_id,production,*,scheduled=False):
+    def _output_production(self,production,kind):
+        """Apply the same optional output layer for forecasts and frozen jobs."""
+        if production.format not in {'story','faceless'} or production.mode=='sources' or kind not in production.story_output_profiles:
+            return production
+        from studio.creative_policies import resolve_layer
+        selected=resolve_layer(self._story(production),production.story_output_profiles[kind],source='output_profile:'+kind)
+        # This is one effective episode, not a new parent for its sibling layer.
+        # Retaining sibling overrides would revalidate long voice settings
+        # against the already-resolved short locale (or vice versa).
+        return production.model_copy(deep=True,update={'story':selected.model_dump(),'story_output_profiles':{}})
+
+    def _forecast_production(self,channel_id,production,*,scheduled=False,course=_CURRENT_COURSE,language=None):
         """Mirror scheduled course regeneration without changing saved user text."""
         if not scheduled or production.format not in {'story','faceless'} or production.mode=='sources':return production
-        course=self.courses.state(channel_id)['active']
+        if course is _CURRENT_COURSE:course=self.courses.state(channel_id)['active']
         if not course:return production
         result=production.model_copy(deep=True)
         story=self._story(production)
         from studio.creative_policies import apply_approved_course
-        result.story=apply_approved_course(story,course,scheduled=True,instruction=production.master_prompt).model_dump()
+        result.story=apply_approved_course(story,course,language=language,scheduled=True,instruction=production.master_prompt).model_dump()
         return result
 
     def _language_production(self,channel,production):
@@ -291,10 +303,11 @@ class AutoTubeService:
             source='channel_language:'+channel.id).model_dump()
         return result
 
-    def test_estimate(self,channel_id,production=None,config_override=None,scheduled=False,_pipeline_resolved=False):
+    def test_estimate(self,channel_id,production=None,config_override=None,scheduled=False,_pipeline_resolved=False,course=_CURRENT_COURSE):
         config,channel=self.channel_config(channel_id,config_override); production=production or config.production
         production=self._language_production(channel,production)
-        production=self._forecast_production(channel_id,production,scheduled=scheduled)
+        if scheduled and course is _CURRENT_COURSE:course=self.courses.state(channel_id)['active']
+        production=self._forecast_production(channel_id,production,scheduled=scheduled,course=course,language=channel.language)
         if not _pipeline_resolved and production.format in {'story','faceless'} and production.mode!='sources':
             choice=self._story(production)
             if choice.pipeline.mode=='cheapest' and choice.generation_policy!='cache_only':
@@ -303,18 +316,22 @@ class AutoTubeService:
                 writer=effective_llm_config(config,'writer')
                 def cost(candidate):
                     proposal=production.model_copy(deep=True);proposal.story=candidate.model_dump()
-                    return self.test_estimate(channel_id,production=proposal,config_override=config,scheduled=scheduled,_pipeline_resolved=True)
+                    return self.test_estimate(channel_id,production=proposal,config_override=config,scheduled=scheduled,_pipeline_resolved=True,course=course)
                 comparison=compare_pipelines(choice,self.data_dir,probe_runtime=True,estimate_fn=cost,
                     prepared_text_profile=writer if writer.model else None,prepared_text_paid_approved=config.budget.paid_operations_approved)
                 selected=next((row for row in comparison['candidates'] if row['id']==comparison['selected_id']),None)
-                raw=selected['quote'] if selected else self.test_estimate(channel_id,production=production,config_override=config,scheduled=scheduled,_pipeline_resolved=True)
+                raw=selected['quote'] if selected else self.test_estimate(channel_id,production=production,config_override=config,scheduled=scheduled,_pipeline_resolved=True,course=course)
                 from studio.pipelines import freeze_pipeline_comparison
-                effective_story=freeze_pipeline_comparison(choice,comparison).model_dump() if selected else None
+                from studio.creative_policies import resolve_creative
+                effective_story=resolve_creative(freeze_pipeline_comparison(choice,comparison)).model_dump() if selected else raw.get('effective_story')
                 return raw|{'within_budget':bool(selected) and raw['within_budget'],'pipeline_comparison':comparison,'effective_story':effective_story}
         estimate={'total':0,'within_budget':True,'warnings':[]}
+        effective_story=None
         if production.format in {'story','faceless'}:
             from .story import estimate_story
-            forecast_story=self._story(production).model_copy(update={'channel_id':channel_id})
+            from studio.creative_policies import resolve_creative
+            forecast_story=resolve_creative(self._story(production).model_copy(update={'channel_id':channel_id}))
+            effective_story=forecast_story.model_dump()
             estimate=estimate_story(forecast_story,data_dir=self.data_dir,for_channel=True)
         else:
             from studio.budget import video_estimate
@@ -354,11 +371,40 @@ class AutoTubeService:
         readiness_errors=[]
         if not production.fiction and not config.editorial_review.enabled:
             readiness_errors.append('Factual AutoTube requires enabled source and script review before generation')
-        return {'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,
+        return {'effective_story':effective_story,'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,
                 'editorial_profiles':{role:effective_llm_config(config,role).model_dump() for role in set(roles) if effective_llm_config(config,role).model},
                 'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,
                 'within_budget':not readiness_errors and estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,
                 'readiness_errors':readiness_errors,'story':estimate,'publishing':'never','scheduler_started':False}
+
+    def _forecast_schedule_groups(self,channel,month):
+        from zoneinfo import ZoneInfo
+        zone=ZoneInfo(channel.timezone)
+        execution=channel.schedule_execution
+        beginning=datetime.fromisoformat(month+'-01').replace(tzinfo=zone)
+        slots={item['slot']:item for item in future_slots(channel,channel.timezone,beginning-timedelta(minutes=1),32,0)
+               if datetime.fromisoformat(item['local']).strftime('%Y-%m')==month}
+        stock={}
+        if execution:
+            with self.db() as db:
+                for ident in execution.ready_episode_ids:
+                    row=db.execute('SELECT slot,kind FROM episodes WHERE id=? AND channel=?',(ident,channel.id)).fetchone()
+                    if row and row['slot'] in slots and slots[row['slot']]['kind']==row['kind']:
+                        day=datetime.fromisoformat(slots[row['slot']]['local']).weekday()
+                        key=(row['kind'],day);stock[key]=stock.get(key,0)+1
+        groups=[]
+        for kind in dict.fromkeys(rule.kind for rule in channel.schedule):
+            counts={day:sum(rule.weekday==day and rule.kind==kind for rule in channel.schedule) for day in range(7)}
+            for count in sorted(set(counts.values())-{0}):
+                weekdays=[day for day,total in counts.items() if total==count]
+                schedule={'videos_per_day':count,'weekdays':weekdays}
+                if execution:
+                    schedule.update(start_date=execution.start_date,stop_date=execution.stop_date,
+                        ready_stock=sum(stock.get((kind,day),0) for day in weekdays),
+                        test_videos=execution.test_videos if not groups and execution.scenario_month==month else 0)
+                groups.append({'kind':kind,'count':count,'schedule':schedule})
+        return groups
+
 
     def channel_forecast(self,channel_id,month=None):
         from .models import StoryConfig
@@ -366,25 +412,24 @@ class AutoTubeService:
         from zoneinfo import ZoneInfo
         config,channel=self.channel_config(channel_id)
         month=month or datetime.now(ZoneInfo(channel.timezone)).strftime('%Y-%m')
-        production=self._forecast_production(channel_id,config.production,scheduled=True)
-        per_video=self.test_estimate(channel_id,production=production,scheduled=True)
-        if per_video.get('effective_story'):
-            production=production.model_copy(deep=True);production.story=per_video['effective_story']
-        counts={day:sum(rule.weekday==day for rule in channel.schedule) for day in range(7)}
+        groups=self._forecast_schedule_groups(channel,month)
+        kinds=list(dict.fromkeys(group['kind'] for group in groups))
+        estimates={}
+        course=self.courses.state(channel_id)['active']
         formats=[]
-        for count in sorted(set(counts.values())-{0}):
-            formats.append({'id':'schedule-'+str(count),'format':production.format,'config':self._story(production).model_dump() if production.format in {'story','faceless'} else production.project_config,'planning_context':'autotube','supplementary_stages':per_video['editorial_stages'],'per_video_budget_usd':channel.budget.hard_per_video_usd,'schedule':{'videos_per_day':count,'weekdays':[day for day,total in counts.items() if total==count]}})
-        if channel.schedule_execution:
-            execution=channel.schedule_execution
-            stock_by_day={day:0 for day in range(7)}
-            with self.db() as db:
-                for ident in execution.ready_episode_ids:
-                    row=db.execute('SELECT slot FROM episodes WHERE id=? AND channel=?',(ident,channel_id)).fetchone()
-                    if row:
-                        local=datetime.fromisoformat(row['slot']).astimezone(ZoneInfo(channel.timezone))
-                        if local.strftime('%Y-%m')==month:stock_by_day[local.weekday()]+=1
-            for index,plan in enumerate(formats):
-                plan['schedule'].update({'start_date':execution.start_date,'stop_date':execution.stop_date,'ready_stock':sum(stock_by_day[day] for day in plan['schedule']['weekdays']),'test_videos':execution.test_videos if index==0 and execution.scenario_month==month else 0})
+        plan_kinds={}
+        for kind in kinds:
+            production=self._output_production(config.production,kind)
+            estimates[kind]=self.test_estimate(channel_id,production=production,scheduled=True,course=course)
+        for group in groups:
+            kind=group['kind'];production=self._output_production(config.production,kind)
+            quote=estimates[kind]
+            ident=('schedule-' if len(kinds)==1 else 'schedule-'+kind+'-')+str(group['count'])
+            plan_kinds[ident]=kind
+            formats.append({'id':ident,'format':production.format,
+                'config':quote['effective_story'] if quote.get('effective_story') else production.project_config,
+                'planning_context':'autotube','supplementary_stages':quote['editorial_stages'],
+                'per_video_budget_usd':channel.budget.hard_per_video_usd,'schedule':group['schedule']})
         scope={'api':'api','operating':'operational','payments':'cash_payment'}[channel.budget.limit_scope]
         scenario={'month':month,'channels':[{'channel_id':channel_id,'name':channel.name,'timezone':channel.timezone,'formats':formats,'monthly_budget_usd':channel.budget.monthly_limit_usd,'budget_scope':scope,'network_profile_id':channel.network_profile_id,'network_profile_version':channel.network_profile_version}],'workspace_monthly_limit_usd':config.budget.monthly_limit_usd}
         if channel.schedule_execution:
@@ -394,7 +439,7 @@ class AutoTubeService:
             saved=load_scenario(self.data_dir,channel.budget.selected_scenario_id)['scenario']
             selected=next((item for item in saved['channels'] if item['channel_id']==channel_id),None)
             if selected:
-                scenario['accounts']=saved.get('accounts',[])
+                scenario['accounts']=[account|{'annual_payment_due':bool(account.get('annual_payment_due')) and saved['month']==month} for account in saved.get('accounts',[])]
                 current=scenario['channels'][0]
                 for key in ('include_tax','tax_percent','available_production_hours','available_gpu_hours'):
                     if key in saved:scenario[key]=saved[key]
@@ -402,7 +447,7 @@ class AutoTubeService:
                     if key in selected:current[key]=selected[key]
                 current['include_setup']=bool(selected.get('include_setup')) and saved['month']==month
                 costs=('expected_paid_retries','production_minutes_per_video','gpu_hours_per_video','power_watts','electricity_usd_per_kwh','proxy_gb_per_video','proxy_usd_per_gb')
-                candidates=[item for item in selected['formats'] if item['format']==production.format]
+                candidates=[item for item in selected['formats'] if item['format']==config.production.format]
                 distinct={json.dumps({key:item[key] for key in costs if key in item},sort_keys=True) for item in candidates}
                 if len(distinct)>1:raise ValueError('Saved formats have different operating costs; select one execution format before forecasting this channel')
                 assumptions=json.loads(next(iter(distinct))) if distinct else {}
@@ -410,9 +455,20 @@ class AutoTubeService:
                 scenario['channels']=[current if item['channel_id']==channel_id else item|{'include_setup':bool(item.get('include_setup')) and saved['month']==month} for item in saved['channels']]
         forecast=calculate_budget(scenario,data_dir=self.data_dir)
         own=next(row for row in forecast['channels'] if row['channel_id']==channel_id)
-        count=own['new_productions'];extra=per_video['editorial_reservation_usd']*count
-        baseline={'per_video_usd':per_video['estimated_usd'],'monthly_usd':own['conservative_api_usd'],'operational_monthly_usd':own['operational_usd'],'cash_payment_monthly_usd':own['cash_payment_usd'],'setup_usd':own['setup_usd'],'month':month,'editorial_reservation_monthly_usd':round(extra,6),'prices_known':forecast['prices_known'],'profile_version':channel.profile_version}
-        digest=hashlib.sha256(json.dumps({'scenario':scenario,'baseline':baseline,'network':forecast['network']},sort_keys=True).encode()).hexdigest()
+        counts_by_kind={kind:0 for kind in kinds}
+        for plan in own['formats']:counts_by_kind[plan_kinds[plan['id']]]+=plan['schedule']['new_productions']
+        extra=sum(estimates[kind]['editorial_reservation_usd']*count for kind,count in counts_by_kind.items())
+        rates={kind:quote['estimated_usd'] for kind,quote in estimates.items()}
+        baseline={'per_video_usd':max(rates.values(),default=0),'per_kind_usd':rates,'new_productions_by_kind':counts_by_kind,'monthly_usd':own['conservative_api_usd'],'operational_monthly_usd':own['operational_usd'],'cash_payment_monthly_usd':own['cash_payment_usd'],'setup_usd':own['setup_usd'],'month':month,'editorial_reservation_monthly_usd':round(extra,6),'prices_known':forecast['prices_known'],'profile_version':channel.profile_version}
+        # A fresh local capability probe has a new observation time, not a new
+        # price/choice. Keep it in the report, but do not invalidate consent
+        # solely because the same deterministic selection was rechecked.
+        identity=json.loads(json.dumps(scenario))
+        for item in identity['channels']:
+            for plan in item['formats']:
+                snapshot=plan.get('config',{}).get('pipeline',{}).get('snapshot')
+                if snapshot:snapshot.pop('checked_at',None)
+        digest=hashlib.sha256(json.dumps({'scenario':identity,'baseline':baseline,'network':forecast['network']},sort_keys=True).encode()).hexdigest()
         return {'forecast':forecast,'baseline':baseline,'scenario':scenario,'forecast_hash':digest,'no_paid_requests':True}
 
     def apply_budget_scenario(self,channel_id,scenario_id):
@@ -481,7 +537,7 @@ class AutoTubeService:
         self.save_channel({'budget':channel.budget.model_dump()|{'baseline':baseline}},channel_id)
         return baseline
 
-    def _economy_preflight(self,channel,production,*,scheduled=False,config_override=None):
+    def _economy_preflight(self,channel,production,*,scheduled=False,config_override=None,kind=None,course=_CURRENT_COURSE):
         production=self._language_production(channel,production)
         pipeline_selection=None
         if production.format in {'story','faceless'} and production.mode!='sources':
@@ -491,7 +547,7 @@ class AutoTubeService:
             story=self._story(production)
             def quote(candidate):
                 projected=production.model_copy(deep=True);projected.story=candidate.model_dump()
-                return self.test_estimate(channel.id,production=projected,config_override=effective,scheduled=scheduled,_pipeline_resolved=True)
+                return self.test_estimate(channel.id,production=projected,config_override=effective,scheduled=scheduled,_pipeline_resolved=True,course=course)
             extras=[]
             if channel.budget.economy_policy=='approved_fallbacks' and story.pipeline.mode=='cheapest':
                 allowed={'image_provider','image_model','animation_provider','animation_model','tts_provider','tts_model','text_provider','text_model','voice'}
@@ -505,7 +561,9 @@ class AutoTubeService:
                 prepared_text_profile=writer if writer.model else None,prepared_text_paid_approved=effective.budget.paid_operations_approved,
                 reuse_snapshot=bool(story.pipeline.snapshot))
             production=production.model_copy(deep=True);production.story=selected.model_dump()
-        estimate=self.test_estimate(channel.id,production=production,config_override=config_override,scheduled=scheduled,_pipeline_resolved=True)
+        estimate=self.test_estimate(channel.id,production=production,config_override=config_override,scheduled=scheduled,_pipeline_resolved=True,course=course)
+        if estimate.get('effective_story'):
+            production=production.model_copy(deep=True);production.story=estimate['effective_story']
         baseline=channel.budget.baseline
         ceiling=channel.budget.hard_per_video_usd
         monthly_ceiling=None
@@ -513,14 +571,24 @@ class AutoTubeService:
             from zoneinfo import ZoneInfo
             from studio.budget import scheduled_dates,Schedule
             month=datetime.now(ZoneInfo(channel.timezone)).strftime('%Y-%m')
-            window=channel.schedule_execution
-            count=sum(scheduled_dates(month,Schedule(videos_per_day=1,weekdays=[rule.weekday],start_date=window.start_date if window else None,stop_date=window.stop_date if window else None))['new_productions'] for rule in channel.schedule)
-            if window and window.scenario_month==month:count=max(0,count-len(window.ready_episode_ids))+window.test_videos
+            groups=self._forecast_schedule_groups(channel,month)
+            counts={}
+            for group in groups:
+                counts[group['kind']]=counts.get(group['kind'],0)+scheduled_dates(month,Schedule.model_validate(group['schedule']))['new_productions']
             permitted=float(baseline['monthly_usd'])*(1+channel.budget.allowed_variance_pct/100)
-            monthly_ceiling=permitted/count if count else ceiling
+            rates=baseline.get('per_kind_usd')
+            if rates and kind is not None:
+                if kind not in rates or any(name not in rates for name,count in counts.items() if count):
+                    raise ValueError('Schedule output kinds changed; review and accept the current channel forecast before production')
+                weighted=sum(float(rates[name])*count for name,count in counts.items())
+                monthly_ceiling=permitted*float(rates[kind])/weighted if weighted else ceiling
+            else:
+                count=sum(counts.values())
+                monthly_ceiling=permitted/count if count else ceiling
             ceiling=min(ceiling,monthly_ceiling)
-        if baseline and baseline.get('per_video_usd') is not None:
-            ceiling=min(ceiling,float(baseline['per_video_usd'])*(1+channel.budget.allowed_variance_pct/100))
+        rate=(baseline.get('per_kind_usd',{}).get(kind) if baseline and kind is not None else None)
+        if rate is None and baseline:rate=baseline.get('per_video_usd')
+        if rate is not None:ceiling=min(ceiling,float(rate)*(1+channel.budget.allowed_variance_pct/100))
         if estimate['within_budget'] and estimate['estimated_usd']<=ceiling:
             if scheduled and estimate['requires_paid_approval'] and not baseline:raise ValueError('Accept a current channel budget forecast before recurring paid production')
             return production,estimate,('pipeline:'+pipeline_selection['selected_id']) if pipeline_selection else None
@@ -538,7 +606,7 @@ class AutoTubeService:
                     candidate_value=production.story|changes
                     candidate_value['pipeline']={**candidate_value.get('pipeline',{}),'profile_id':'P6','template_id':None,'template_version':None,'snapshot':None}
                     candidate.story=StoryConfig.model_validate(candidate_value).model_dump()
-                    price=self.test_estimate(channel.id,production=candidate,config_override=config_override,scheduled=scheduled)
+                    price=self.test_estimate(channel.id,production=candidate,config_override=config_override,scheduled=scheduled,course=course)
                 except (ValueError,RuntimeError):continue
                 if price['within_budget'] and price['estimated_usd']<=ceiling:options.append((price['estimated_usd'],candidate,price,fallback.get('id','approved')))
             if options:
@@ -592,10 +660,7 @@ class AutoTubeService:
         if existing and (existing['state'] not in {'queued','superseded'} or existing['job_id'] is not None or existing['attempts']>0 or existing['started_at']):
             return dict(existing)
         ident=uuid.uuid4().hex
-        if production.format in {'story','faceless'} and production.mode!='sources' and kind in production.story_output_profiles:
-            from studio.creative_policies import resolve_layer
-            production=production.model_copy(deep=True)
-            production.story=resolve_layer(self._story(production),production.story_output_profiles[kind],source='output_profile:'+kind).model_dump()
+        production=self._output_production(production,kind)
         if production.format in {'story','faceless'} and production.story.get('visual_references'):
             from studio.store import Store
             from studio.visual_references import snapshot_reference_bindings
@@ -670,7 +735,9 @@ class AutoTubeService:
             production.story=apply_approved_course(self._story(production),course,language=selected.language if selected else None,
                 scheduled=frozen.get('publish_policy')=='scheduled',instruction=original_instruction).model_dump()
         if config.mode=='live' and selected:
-            production,preflight,fallback=self._economy_preflight(selected,production,scheduled=frozen.get('publish_policy')=='scheduled',config_override=config)
+            # The frozen course was applied above. Never re-read today's active
+            # course or wrap its instruction again while estimating a retry.
+            production,preflight,fallback=self._economy_preflight(selected,production,scheduled=frozen.get('publish_policy')=='scheduled',config_override=config,kind=episode['kind'],course=None)
             if preflight['requires_paid_approval'] and (not config.budget.paid_operations_approved or not self.config().budget.paid_operations_approved):raise ValueError('Paid operations are not approved; no request sent')
             # Freeze the selected stages before the first editorial/provider request.
             # A technical retry reuses this choice while current caps still apply.
