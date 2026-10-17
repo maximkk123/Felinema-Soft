@@ -129,3 +129,10 @@ skip остаётся видимым и не означает готовност
 Текущие browser fixtures используют Linux-пути venv. Windows проверяется
 отдельным packaging workflow, API/worker/GUI и готовым Story MP4. Перед переносом
 отчётов в Git проверяйте завершение процесса и фактическое число тестов.
+
+
+Для повторной проверки затронутых сценариев без ненужного общего прогона:
+`python scripts/verify_browser_groups.py --output /workspace/felinema-v7-evidence/NEW-DIR --spec course-card-v7.spec.ts --spec story-reference-archives-v7.spec.ts`.
+Runner создаёт отдельную пустую историю для candidate и отдельный target API для
+archive roundtrip. Флаг --spec повторяется; отсутствующий spec является ошибкой.
+Пропущенные проверки делают итоговый passed=false, а не скрываются в общем успехе.

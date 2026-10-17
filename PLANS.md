@@ -662,3 +662,24 @@ docs/COURSE_CARD_V7_RU.md и docs/demo/v7/course-card*.xml / course-card/.
 и разрешённого бюджета это не проверялось; audit B-L005555 остаётся partial.
 Следующий шаг root: review/cherry-pick этого checkpoint после release freeze,
 обновить общий TASKS/index; не объявлять всё ТЗ выполненным.
+
+## Продолжение после отправки v0.9.0, 17 октября 2026
+
+Main fast-forward b19eff9→2a5e6a4 и новый annotated v0.9.0 атомарно отправлены
+в GitHub. Проверенный tag target 2a5e6a4, опубликованный тег не изменяется.
+Это подтверждение Git push; GitHub Release и Windows Assets ожидают фактического
+Actions receipt в codex/release-receipts. Разработка продолжена сразу.
+
+В work интегрированы final-spoken factual ledger d7fda41 (исходный362ada4),
+reference archives a254da5 (eb9a711), candidate course card2e963ba (6528ab2).
+Объединённые84Python passed/36.56s, frontend build passed. На свежих базах
+course candidate и двухсторонний reference archive прошли2реальных browser
+сценария, local MP4 и cache-only. Reports: post-release-integration-python.xml,
+{course-card-v7,story-reference-archives-v7}-merged-browser.xml.
+
+Runner теперь умеет --spec subset, отдельные пустые базы для candidate/factual,
+и второйAPI для reference archives; skipped case не считается успешным полным
+прогоном. Factual browser ожидает self-seeding fixture в следующем commit агента;
+пока не заявляем его объединённую проверку. Next: publisher до final review,
+account admission, measured rhythm, перенос completed Story cache closure.
+Зафиксированные частичные ограничения остаются в audit/TASKS; полное ТЗ открыто.

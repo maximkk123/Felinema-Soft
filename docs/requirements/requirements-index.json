@@ -3,8 +3,8 @@
   "sha256": "5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60",
   "line_count": 6074,
   "status_counts": {
-    "partial": 1122,
-    "implemented_unverified": 661,
+    "partial": 1125,
+    "implemented_unverified": 658,
     "external_blocker": 31,
     "verified": 8,
     "in_progress": 40
@@ -4987,9 +4987,14 @@
       "implementation_paths": [
         "studio/reference_profiles.py",
         "studio/film_index.py",
-        "frontend/src/StudioTools.tsx"
+        "frontend/src/StudioTools.tsx",
+        "studio/story_reference_archives.py",
+        "studio/story_reference_api.py",
+        "frontend/src/StoryReferenceArchives.tsx",
+        "tests/test_story_reference_archives_v7.py",
+        "frontend/tests/story-reference-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_reference_profiles.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -4998,20 +5003,29 @@
         ],
         "current_verification": null,
         "current_reconciliation": "studio/visual_references.py; autotube/models.py; studio/reference_profiles.py; docs/verification/openai-references-v7.json",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "reference_archive_checkpoint": {
+          "scope": "64 backend passed; 1 actual Chromium fresh-store import/new local render/later cache-only; full output MP4 decode. Exact immutable IDs retained; external unverified origin persisted before imported revisions. No paid/live artistic acceptance or completed Story cache transport.",
+          "instruction": "docs/STORY_REFERENCE_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/reference-archives/backend-tests.xml",
+          "browser": "docs/requirements/evidence/reference-archives/browser-tests.xml",
+          "media": "docs/requirements/evidence/reference-archives/media-verification.json",
+          "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
+          "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        }
       },
       "missing_work_or_blockers": [
-        "Image-conditioning связан сквозным контрактом ролей/версий/SHA и отдельных сцен. Видеоанализ Edits пока не связан с единым Story video-reference, интервалами, motion/rhythm ролями и кэшем такого анализа; это программная работа."
+        "Полная история approved profiles, evidence PNG и анализ переносятся exact-digest ZIP с явным внешним происхождением; real browser fresh import→новый local Story→cache-only проверен. Живой обученный VLM, художественная точность наблюдений и единый платный бюджет анализа/выпуска остаются открыты."
       ],
       "source_lines": [
         340,
         340
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_reference_profiles.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "remaining": [
-        "Image-conditioning связан сквозным контрактом ролей/версий/SHA и отдельных сцен. Видеоанализ Edits пока не связан с единым Story video-reference, интервалами, motion/rhythm ролями и кэшем такого анализа; это программная работа."
+        "Полная история approved profiles, evidence PNG и анализ переносятся exact-digest ZIP с явным внешним происхождением; real browser fresh import→новый local Story→cache-only проверен. Живой обученный VLM, художественная точность наблюдений и единый платный бюджет анализа/выпуска остаются открыты."
       ]
     },
     {
@@ -5029,9 +5043,14 @@
       "implementation_paths": [
         "studio/reference_profiles.py",
         "studio/film_index.py",
-        "frontend/src/StudioTools.tsx"
+        "frontend/src/StudioTools.tsx",
+        "studio/story_reference_archives.py",
+        "studio/story_reference_api.py",
+        "frontend/src/StoryReferenceArchives.tsx",
+        "tests/test_story_reference_archives_v7.py",
+        "frontend/tests/story-reference-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_reference_profiles.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5040,20 +5059,29 @@
         ],
         "current_verification": null,
         "current_reconciliation": "studio/visual_references.py; autotube/models.py; studio/reference_profiles.py; docs/verification/openai-references-v7.json",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "reference_archive_checkpoint": {
+          "scope": "64 backend passed; 1 actual Chromium fresh-store import/new local render/later cache-only; full output MP4 decode. Exact immutable IDs retained; external unverified origin persisted before imported revisions. No paid/live artistic acceptance or completed Story cache transport.",
+          "instruction": "docs/STORY_REFERENCE_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/reference-archives/backend-tests.xml",
+          "browser": "docs/requirements/evidence/reference-archives/browser-tests.xml",
+          "media": "docs/requirements/evidence/reference-archives/media-verification.json",
+          "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
+          "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        }
       },
       "missing_work_or_blockers": [
-        "Image-conditioning связан сквозным контрактом ролей/версий/SHA и отдельных сцен. Видеоанализ Edits пока не связан с единым Story video-reference, интервалами, motion/rhythm ролями и кэшем такого анализа; это программная работа."
+        "Локальный content/interval/settings/version cache и перенос прежних profile digest/frames проверены без повторного анализа. Платный VLM ещё не подключён к единому production budget; перенос готового Story media cache в новый data dir остаётся отдельной реализацией."
       ],
       "source_lines": [
         342,
         342
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_reference_profiles.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "remaining": [
-        "Image-conditioning связан сквозным контрактом ролей/версий/SHA и отдельных сцен. Видеоанализ Edits пока не связан с единым Story video-reference, интервалами, motion/rhythm ролями и кэшем такого анализа; это программная работа."
+        "Локальный content/interval/settings/version cache и перенос прежних profile digest/frames проверены без повторного анализа. Платный VLM ещё не подключён к единому production budget; перенос готового Story media cache в новый data dir остаётся отдельной реализацией."
       ]
     },
     {
@@ -8064,15 +8092,20 @@
       },
       "requirement": "Используй текущую архитектуру конфигураций и хранения",
       "source_text": "Используй текущую архитектуру конфигураций и хранения. Новые сущности — роли референсов, версии стиля, карточки персонажей/локаций, сцены и их зависимости, задания очереди, тарифные снимки и финансовые события — должны иметь согласованный контракт между UI, API и worker. Имена классов выбирай по репозиторию, не создавай второй конфликтующий источник настроек.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/store.py",
         "studio/media.py",
         "studio/providers.py",
         "studio/paths.py",
-        "autotube/models.py"
+        "autotube/models.py",
+        "studio/story_reference_archives.py",
+        "studio/story_reference_api.py",
+        "frontend/src/StoryReferenceArchives.tsx",
+        "tests/test_story_reference_archives_v7.py",
+        "frontend/tests/story-reference-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -8081,20 +8114,29 @@
         ],
         "current_verification": null,
         "current_reconciliation": "docs/requirements/evidence/a1-story-job-revisions/backend-tests.xml; tests/test_schema_migration.py; tests/test_story_scene_editor.py",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "reference_archive_checkpoint": {
+          "scope": "64 backend passed; 1 actual Chromium fresh-store import/new local render/later cache-only; full output MP4 decode. Exact immutable IDs retained; external unverified origin persisted before imported revisions. No paid/live artistic acceptance or completed Story cache transport.",
+          "instruction": "docs/STORY_REFERENCE_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/reference-archives/backend-tests.xml",
+          "browser": "docs/requirements/evidence/reference-archives/browser-tests.xml",
+          "media": "docs/requirements/evidence/reference-archives/media-verification.json",
+          "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
+          "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        }
       },
       "missing_work_or_blockers": [
-        "Референсы/сцены и миграция Store v5 реализованы; текущие тесты проверяют сохранение старых configs, CAS, безопасные пути и read-only media. Реальная Windows-установка/Unicode-длинные пути и полный внешний adversarial прогон отдельно не выполнены."
+        "Profile archive использует существующие typed bindings и native immutable analysis/profile IDs; UI/API/worker проверены actual local Story. Полный перенос world-card asset bindings и проекта, live-provider контракты и Windows-проверка остаются открыты."
       ],
       "source_lines": [
         517,
         517
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "remaining": [
-        "Референсы/сцены и миграция Store v5 реализованы; текущие тесты проверяют сохранение старых configs, CAS, безопасные пути и read-only media. Реальная Windows-установка/Unicode-длинные пути и полный внешний adversarial прогон отдельно не выполнены."
+        "Profile archive использует существующие typed bindings и native immutable analysis/profile IDs; UI/API/worker проверены actual local Story. Полный перенос world-card asset bindings и проекта, live-provider контракты и Windows-проверка остаются открыты."
       ]
     },
     {
@@ -8108,15 +8150,20 @@
       },
       "requirement": "Сделай версионирование и миграции старых проектов без потери исходников, настроек, оплаченных результатов и качества экспорта",
       "source_text": "Сделай версионирование и миграции старых проектов без потери исходников, настроек, оплаченных результатов и качества экспорта. Проверь открытие проекта, редактирование, сохранение, перезапуск и возобновление. Отдельная настройка Story не должна менять провайдера другого формата глобально.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/store.py",
         "studio/media.py",
         "studio/providers.py",
         "studio/paths.py",
-        "autotube/models.py"
+        "autotube/models.py",
+        "studio/story_reference_archives.py",
+        "studio/story_reference_api.py",
+        "frontend/src/StoryReferenceArchives.tsx",
+        "tests/test_story_reference_archives_v7.py",
+        "frontend/tests/story-reference-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -8125,20 +8172,29 @@
         ],
         "current_verification": null,
         "current_reconciliation": "docs/requirements/evidence/a1-story-job-revisions/backend-tests.xml; tests/test_schema_migration.py; tests/test_story_scene_editor.py",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "reference_archive_checkpoint": {
+          "scope": "64 backend passed; 1 actual Chromium fresh-store import/new local render/later cache-only; full output MP4 decode. Exact immutable IDs retained; external unverified origin persisted before imported revisions. No paid/live artistic acceptance or completed Story cache transport.",
+          "instruction": "docs/STORY_REFERENCE_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/reference-archives/backend-tests.xml",
+          "browser": "docs/requirements/evidence/reference-archives/browser-tests.xml",
+          "media": "docs/requirements/evidence/reference-archives/media-verification.json",
+          "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
+          "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        }
       },
       "missing_work_or_blockers": [
-        "Референсы/сцены и миграция Store v5 реализованы; текущие тесты проверяют сохранение старых configs, CAS, безопасные пути и read-only media. Реальная Windows-установка/Unicode-длинные пути и полный внешний adversarial прогон отдельно не выполнены."
+        "Все версии профиля, выбранные оригиналы и кадры сохраняются; повторный import не затирает более новую локальную работу, crash retry сохраняет external provenance. Перенос завершённого production cache и whole-project migration с оплаченной генерацией/4K, реальная Windows-проверка ещё не выполнены."
       ],
       "source_lines": [
         519,
         519
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "remaining": [
-        "Референсы/сцены и миграция Store v5 реализованы; текущие тесты проверяют сохранение старых configs, CAS, безопасные пути и read-only media. Реальная Windows-установка/Unicode-длинные пути и полный внешний adversarial прогон отдельно не выполнены."
+        "Все версии профиля, выбранные оригиналы и кадры сохраняются; повторный import не затирает более новую локальную работу, crash retry сохраняет external provenance. Перенос завершённого production cache и whole-project migration с оплаченной генерацией/4K, реальная Windows-проверка ещё не выполнены."
       ]
     },
     {
@@ -8160,9 +8216,14 @@
         "studio/paths.py",
         "autotube/models.py",
         "desktop/build.py",
-        "tests/test_desktop.py"
+        "tests/test_desktop.py",
+        "studio/story_reference_archives.py",
+        "studio/story_reference_api.py",
+        "frontend/src/StoryReferenceArchives.tsx",
+        "tests/test_story_reference_archives_v7.py",
+        "frontend/tests/story-reference-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py; .venv/bin/python -m pytest -q tests/test_desktop.py tests/test_release_version.py tests/test_release_publication.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py; .venv/bin/python -m pytest -q tests/test_desktop.py tests/test_release_version.py tests/test_release_publication.py; .venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -8173,19 +8234,30 @@
         "current_reconciliation": "docs/requirements/evidence/a1-story-job-revisions/backend-tests.xml; tests/test_schema_migration.py; tests/test_story_scene_editor.py",
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
-        "source_distribution": "docs/demo/v7/source-distribution-before.xml; docs/demo/v7/source-distribution-after.xml; docs/SOURCE_DISTRIBUTION_RU.md"
+        "source_distribution": "docs/demo/v7/source-distribution-before.xml; docs/demo/v7/source-distribution-after.xml; docs/SOURCE_DISTRIBUTION_RU.md",
+        "reference_archive_checkpoint": {
+          "scope": "64 backend passed; 1 actual Chromium fresh-store import/new local render/later cache-only; full output MP4 decode. Exact immutable IDs retained; external unverified origin persisted before imported revisions. No paid/live artistic acceptance or completed Story cache transport.",
+          "instruction": "docs/STORY_REFERENCE_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/reference-archives/backend-tests.xml",
+          "browser": "docs/requirements/evidence/reference-archives/browser-tests.xml",
+          "media": "docs/requirements/evidence/reference-archives/media-verification.json",
+          "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
+          "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        }
       },
       "missing_work_or_blockers": [
-        "Source packaging now excludes demonstration media, project archives, model payloads, private paths, credentials and untracked checkout files; reviewed runtime icons/fonts remain. The full requirement also needs end-to-end validation of every provider upload disclosure and key redaction across all export/log/report paths. No complete live-provider/security acceptance is claimed."
+        "Source packaging now excludes demonstration media, project archives, model payloads, private paths, credentials and untracked checkout files; reviewed runtime icons/fonts remain. The full requirement also needs end-to-end validation of every provider upload disclosure and key redaction across all export/log/report paths. No complete live-provider/security acceptance is claimed.",
+        "Reference profile ZIP additionally excludes runtime credentials/jobs/paths and includes originals only by explicit opt-in. Full cloud-consent and export/log redaction acceptance remains open."
       ],
       "source_lines": [
         521,
         521
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py; .venv/bin/python -m pytest -q tests/test_desktop.py tests/test_release_version.py tests/test_release_publication.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py; .venv/bin/python -m pytest -q tests/test_desktop.py tests/test_release_version.py tests/test_release_publication.py; .venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "remaining": [
-        "Source packaging now excludes demonstration media, project archives, model payloads, private paths, credentials and untracked checkout files; reviewed runtime icons/fonts remain. The full requirement also needs end-to-end validation of every provider upload disclosure and key redaction across all export/log/report paths. No complete live-provider/security acceptance is claimed."
+        "Source packaging now excludes demonstration media, project archives, model payloads, private paths, credentials and untracked checkout files; reviewed runtime icons/fonts remain. The full requirement also needs end-to-end validation of every provider upload disclosure and key redaction across all export/log/report paths. No complete live-provider/security acceptance is claimed.",
+        "Reference profile ZIP additionally excludes runtime credentials/jobs/paths and includes originals only by explicit opt-in. Full cloud-consent and export/log redaction acceptance remains open."
       ]
     },
     {
@@ -8199,15 +8271,20 @@
       },
       "requirement": "Проверяй размер, формат и декодируемость импортируемых файлов, безопасно запускай FFmpeg без небезопасной сборки shell-команд, корректно обрабатывай пробелы и Unicode в Windows-путях",
       "source_text": "Проверяй размер, формат и декодируемость импортируемых файлов, безопасно запускай FFmpeg без небезопасной сборки shell-команд, корректно обрабатывай пробелы и Unicode в Windows-путях. Для поддержанных URL нужны таймауты, ограничения загрузки, безопасные перенаправления и защита от обращений к внутренним адресам.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/store.py",
         "studio/media.py",
         "studio/providers.py",
         "studio/paths.py",
-        "autotube/models.py"
+        "autotube/models.py",
+        "studio/story_reference_archives.py",
+        "studio/story_reference_api.py",
+        "frontend/src/StoryReferenceArchives.tsx",
+        "tests/test_story_reference_archives_v7.py",
+        "frontend/tests/story-reference-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -8216,20 +8293,29 @@
         ],
         "current_verification": null,
         "current_reconciliation": "docs/requirements/evidence/a1-story-job-revisions/backend-tests.xml; tests/test_schema_migration.py; tests/test_story_scene_editor.py",
-        "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "reviewed_at": "2026-10-17",
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "reference_archive_checkpoint": {
+          "scope": "64 backend passed; 1 actual Chromium fresh-store import/new local render/later cache-only; full output MP4 decode. Exact immutable IDs retained; external unverified origin persisted before imported revisions. No paid/live artistic acceptance or completed Story cache transport.",
+          "instruction": "docs/STORY_REFERENCE_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/reference-archives/backend-tests.xml",
+          "browser": "docs/requirements/evidence/reference-archives/browser-tests.xml",
+          "media": "docs/requirements/evidence/reference-archives/media-verification.json",
+          "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
+          "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        }
       },
       "missing_work_or_blockers": [
-        "Референсы/сцены и миграция Store v5 реализованы; текущие тесты проверяют сохранение старых configs, CAS, безопасные пути и read-only media. Реальная Windows-установка/Unicode-длинные пути и полный внешний adversarial прогон отдельно не выполнены."
+        "Archive ZIP проверяет лимиты, состав/SHA/PNG, source container metadata, traversal/symlinks/duplicates/foreign jobs; probe timeout и forced demuxer блокируют HLS под видом MP4. Полная декодируемость каждого кадра всего оригинала не доказана probe; Windows paths и независимый adversarial/URL import прогон требуют дальнейшей проверки."
       ],
       "source_lines": [
         523,
         523
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_schema_migration.py tests/test_provider_api.py",
+      "validation": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
       "remaining": [
-        "Референсы/сцены и миграция Store v5 реализованы; текущие тесты проверяют сохранение старых configs, CAS, безопасные пути и read-only media. Реальная Windows-установка/Unicode-длинные пути и полный внешний adversarial прогон отдельно не выполнены."
+        "Archive ZIP проверяет лимиты, состав/SHA/PNG, source container metadata, traversal/symlinks/duplicates/foreign jobs; probe timeout и forced demuxer блокируют HLS под видом MP4. Полная декодируемость каждого кадра всего оригинала не доказана probe; Windows paths и независимый adversarial/URL import прогон требуют дальнейшей проверки."
       ]
     },
     {
@@ -19368,9 +19454,12 @@
         "frontend/src/AutoTube.tsx",
         "autotube/factual.py",
         "autotube/router.py",
-        "frontend/src/FactualControls.tsx"
+        "frontend/src/FactualControls.tsx",
+        "autotube/factual_spoken.py",
+        "tests/test_factual_spoken_v7.py",
+        "frontend/src/ChannelWorkspace.tsx"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
         "docs/demo/v7/python-regression.xml",
@@ -19382,7 +19471,13 @@
         "docs/FACTUAL_CLAIMS_RU.md",
         "docs/demo/v7/factual-claims/backend-tests.xml",
         "docs/demo/v7/factual-claims/browser-tests.xml",
-        "docs/demo/v7/factual-claims/render-evidence.json"
+        "docs/demo/v7/factual-claims/render-evidence.json",
+        "docs/demo/v7/factual-spoken/README.md",
+        "docs/demo/v7/factual-spoken/core-tests.xml",
+        "docs/demo/v7/factual-spoken/story-regression.xml",
+        "docs/demo/v7/factual-spoken/full-media-tests.xml",
+        "docs/demo/v7/factual-spoken/api-tests.xml",
+        "docs/demo/v7/factual-spoken/browser-tests.xml"
       ],
       "missing_work": "Automatic reliable classification of arbitrary topics, specialized verification routes, and autonomous selection of another eligible candidate remain. The explicit general category cannot by itself prove an arbitrary topic is non-sensitive.",
       "blockers": [],
@@ -19394,7 +19489,7 @@
       ],
       "source_text": "42.6. Для детских, медицинских, финансовых, правовых, политических, новостных\nи других чувствительных тем нужны соответствующие ограничения и достоверность.\nНаличие большого спроса не разрешает выдумывать утверждения или создавать\nопасные инструкции. Если текущий режим не обеспечивает нужной проверки,\nавтопилот пропускает такой кандидат, не требует обязательного участия пользователя\nв каждом выпуске и не имитирует экспертность рассказчика.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "remaining": "Automatic reliable classification of arbitrary topics, specialized verification routes, and autonomous selection of another eligible candidate remain. The explicit general category cannot by itself prove an arbitrary topic is non-sensitive."
     },
     {
@@ -19689,9 +19784,12 @@
         "frontend/src/AutoTube.tsx",
         "autotube/factual.py",
         "autotube/router.py",
-        "frontend/src/FactualControls.tsx"
+        "frontend/src/FactualControls.tsx",
+        "autotube/factual_spoken.py",
+        "tests/test_factual_spoken_v7.py",
+        "frontend/src/ChannelWorkspace.tsx"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -19703,11 +19801,17 @@
         "docs/FACTUAL_CLAIMS_RU.md",
         "docs/demo/v7/factual-claims/backend-tests.xml",
         "docs/demo/v7/factual-claims/browser-tests.xml",
-        "docs/demo/v7/factual-claims/render-evidence.json"
+        "docs/demo/v7/factual-claims/render-evidence.json",
+        "docs/demo/v7/factual-spoken/README.md",
+        "docs/demo/v7/factual-spoken/core-tests.xml",
+        "docs/demo/v7/factual-spoken/story-regression.xml",
+        "docs/demo/v7/factual-spoken/full-media-tests.xml",
+        "docs/demo/v7/factual-spoken/api-tests.xml",
+        "docs/demo/v7/factual-spoken/browser-tests.xml"
       ],
-      "missing_work": "Full final-spoken and packaging review, automatic coverage of every important assertion, live sources/model quality and real long-form factual acceptance remain. Hook/commentary/translation/pronunciation additions are temporarily blocked in factual production until their final text can be bound and reviewed; fiction remains unchanged.",
+      "missing_work": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. The late publisher is temporarily omitted and uncharged; moving it before the bounded final review remains. Sensitive capability classification is incomplete.",
       "blockers": [],
-      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth.",
+      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth. A distinct immutable final ledger now binds all prepared narration/commentary/hook/alias synthesis plus captions and packaging to the original proof before TTS; quoted bounded review, exact late checks and no-new-call replay are exercised with real local media.",
       "last_reconciled": "2026-10-17",
       "source_lines": [
         1815,
@@ -19715,8 +19819,8 @@
       ],
       "source_text": "43.6. Для фактических тем сохраняй происхождение важных утверждений, дату данных\nи отличай установленное, оценку и гипотезу. Для вымысла не требуй бессмысленного\nфактчекинга придуманного мира; но не маскируй сгенерированную сцену под реальную\nхронику. Запрет обязательного исследования любой Story не запрещает исследование\nниши и нужную проверку автоматически выбранной фактической темы.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
-      "remaining": "Full final-spoken and packaging review, automatic coverage of every important assertion, live sources/model quality and real long-form factual acceptance remain. Hook/commentary/translation/pronunciation additions are temporarily blocked in factual production until their final text can be bound and reviewed; fiction remains unchanged."
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "remaining": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. The late publisher is temporarily omitted and uncharged; moving it before the bounded final review remains. Sensitive capability classification is incomplete."
     },
     {
       "id": "A-L01821",
@@ -22462,9 +22566,12 @@
         "autotube/factual.py",
         "autotube/service.py",
         "autotube/router.py",
-        "frontend/src/FactualControls.tsx"
+        "frontend/src/FactualControls.tsx",
+        "autotube/factual_spoken.py",
+        "tests/test_factual_spoken_v7.py",
+        "frontend/src/ChannelWorkspace.tsx"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -22472,11 +22579,17 @@
         "docs/FACTUAL_CLAIMS_RU.md",
         "docs/demo/v7/factual-claims/backend-tests.xml",
         "docs/demo/v7/factual-claims/browser-tests.xml",
-        "docs/demo/v7/factual-claims/render-evidence.json"
+        "docs/demo/v7/factual-claims/render-evidence.json",
+        "docs/demo/v7/factual-spoken/README.md",
+        "docs/demo/v7/factual-spoken/core-tests.xml",
+        "docs/demo/v7/factual-spoken/story-regression.xml",
+        "docs/demo/v7/factual-spoken/full-media-tests.xml",
+        "docs/demo/v7/factual-spoken/api-tests.xml",
+        "docs/demo/v7/factual-spoken/browser-tests.xml"
       ],
-      "missing_work": "Independent assessment of truth and fabricated personal experience, final generated metadata/thumbnail review, full final-spoken ledger and live long-form factual quality remain unverified. Model acceptance and source attribution are not expert certification.",
+      "missing_work": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality, and restoring the separate publisher through prevoice bounded review remain. Automated acceptance is not expert certification.",
       "blockers": [],
-      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text.",
+      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text. Final source/display/synthesis provenance, full translated audio and hook/commentary reach the actual local MP4; late new packaging words and changed publication metadata are blocked. Original ledger remains separate.",
       "last_reconciled": "2026-10-17",
       "source_lines": [
         2037,
@@ -22484,8 +22597,8 @@
       ],
       "source_text": "A39. Нет выдуманных личных тестов, опыта, доходов, подтверждений источников;\nфактический формат не скрывает художественную реконструкцию под реальную хронику.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py tests/test_gemini_episode_resume.py tests/test_gemini_roles.py tests/test_autotube.py",
-      "remaining": "Independent assessment of truth and fabricated personal experience, final generated metadata/thumbnail review, full final-spoken ledger and live long-form factual quality remain unverified. Model acceptance and source attribution are not expert certification."
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "remaining": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality, and restoring the separate publisher through prevoice bounded review remain. Automated acceptance is not expert certification."
     },
     {
       "id": "A-L02039",
@@ -70884,12 +70997,17 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/courses.py",
+        "autotube/course_preview.py",
+        "autotube/course_feasibility.py",
+        "autotube/router.py",
         "autotube/service.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "autotube/models.py",
-        "tests/test_channel_profiles.py"
+        "frontend/src/CourseCandidatePreview.tsx",
+        "tests/test_course_card_v7.py",
+        "frontend/tests/course-card-v7.spec.ts",
+        "docs/COURSE_CARD_V7_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "Read full section 28; test the persisted candidate card and exact-version quote/run guards, then run a real browser and local worker with decoded media. Local preview and synthetic tariff guards do not establish live paid-model artistic quality.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -70902,12 +71020,33 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "fresh_tests",
+          "command": ".venv/bin/python -m pytest tests/test_course_card_v7.py tests/test_course_candidate_regressions.py tests/test_course_feasibility_v7.py tests/test_creative_presets_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py -q",
+          "result": "92 passed in 23.73s; 23 focused tests passed in 5.24s after final API cache schema version update",
+          "artifact": "docs/demo/v7/course-card-regressions.xml",
+          "scope": "Persisted topics and portable presets, exact candidate/config CAS before insertion, immutable references, real local readiness and $0 quote; isolated synthetic OpenAI price tests never call a provider."
+        },
+        {
+          "kind": "fresh_browser_and_media",
+          "command": "FELINEMA_TEST_URL=http://127.0.0.1:8925 FELINEMA_COURSE_VIDEO_DATA=/workspace/felinema-v7-evidence/course-card-final-20261017 npx playwright test course-card-v7.spec.ts creative-presets-v7.spec.ts",
+          "result": "2 passed in 27.4s; actual eSpeak/FFmpeg worker MP4 854x480, 8.791667 seconds, complete provided narration and audio, full decode/browser playback, 0 paid API calls",
+          "artifact": "docs/demo/v7/course-card-browser-final.xml",
+          "scope": "Candidate edit/later/reload without generation, exact candidate reference SHA and $0 estimate, unapproved nonpublishing test preserving active course, identical retry same job; current preset import/export UI."
+        },
+        {
+          "kind": "saved_media_and_snapshot",
+          "artifact": "docs/demo/v7/course-card/worker-snapshot.json",
+          "scope": "Actual job course_snapshot equals reviewed candidate; output MP4 SHA and decoded frame saved beside result.json. Owned still/camera animation verifies the pipeline, not live AI style or object motion."
         }
       ],
       "missing_work": [
-        "Fix rejected candidate regeneration and persist approval method; verify exact-version acceptance, later/restart/concurrency and characterless/new-character/recurring real examples."
+        "Run an explicitly authorized live generated image/video sample with the selected paid/local trained model; assess its actual match to the proposed visual style and keep provider access, cost and artistic-quality evidence. Full section 28 acceptance (multiple different generated episodes/character options) remains outside this card checkpoint."
       ],
-      "blockers": [],
+      "blockers": [
+        "No approved paid-provider budget/usable live credentials for an artistic sample in this checkpoint; synthetic tariff checks are not live provider evidence."
+      ],
       "source_lines": [
         5555,
         5561
@@ -70915,7 +71054,7 @@
       "source_text": "Перед первым запуском нового канала покажи карточку предлагаемого курса:\nниша и тематика, аудитория, жанр/подача, визуальная стилизация, язык,\nвариант использования персонажей, несколько возможных тем и смета.\nДля понимания стиля покажи доступные эталоны/референсы; по отдельной кнопке\nможно получить пробные изображения или короткий тестовый выпуск.\nПлатные образцы используют смету и разрешённый бюджет, а не запускаются\nнезаметно при каждом открытии карточки.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Fix rejected candidate regeneration and persist approval method; verify exact-version acceptance, later/restart/concurrency and characterless/new-character/recurring real examples."
+        "Run an explicitly authorized live generated image/video sample with the selected paid/local trained model; assess its actual match to the proposed visual style and keep provider access, cost and artistic-quality evidence. Full section 28 acceptance (multiple different generated episodes/character options) remains outside this card checkpoint."
       ]
     },
     {

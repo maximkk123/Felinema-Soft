@@ -22,8 +22,10 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 # This test writes a completed scene fixture directly, so it also owns its DB.
 ISOLATED_FIXTURES = {"story-variant-cancel-v7.spec.ts"}
+# These scenarios assert an empty initial history, or require two stores.
+DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts"}
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
-             "VISUAL_REVIEW", "CREATIVE", "WORLD", "BRAND_VIDEO")
+             "VISUAL_REVIEW", "CREATIVE", "WORLD", "BRAND_VIDEO", "COURSE_VIDEO", "SPOKEN_BROWSER")
 
 
 def free_port():
@@ -47,6 +49,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True,
                         help="New evidence directory; its private data subdirectories must not exist")
     parser.add_argument("--group", choices=("all", "general", "isolated"), default="all")
+    parser.add_argument("--spec", action="append", default=[],
+                        help="Run only this spec filename; repeat for an integration subset")
     args = parser.parse_args()
     output = args.output.resolve()
     if sys.platform != "linux":
@@ -55,11 +59,20 @@ def main():
         raise SystemExit("Build the current frontend before running browser verification.")
     output.mkdir(parents=True, exist_ok=True)
     files = sorted((ROOT / "frontend/tests").glob("*.spec.ts"))
+    if args.spec:
+        missing = set(args.spec) - {path.name for path in files}
+        if missing:
+            raise ValueError(f"Unknown browser spec files: {sorted(missing)}")
+        files = [path for path in files if path.name in args.spec]
     groups = {"general": [], "isolated": []}
     for path in files:
-        group = "isolated" if "--once" in path.read_text(encoding="utf-8") or path.name in ISOLATED_FIXTURES else "general"
-        groups[group].append(path)
-    selected = groups if args.group == "all" else {args.group: groups[args.group]}
+        group = path.name.removesuffix('.spec.ts') if path.name in DEDICATED_FIXTURES else (
+            "isolated" if "--once" in path.read_text(encoding="utf-8") or path.name in ISOLATED_FIXTURES else "general")
+        groups.setdefault(group, []).append(path)
+    selected = {name: paths for name, paths in groups.items() if paths and (
+        args.group == "all" or (name == "general") == (args.group == "general"))}
+    if not selected:
+        raise ValueError("No specs match the selected group")
     processes, logs, runners = [], [], {}
     summary = {"code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                "tracked_changes": subprocess.check_output(["git", "diff", "--name-only", "HEAD"], cwd=ROOT, text=True).splitlines(),
@@ -71,6 +84,23 @@ def main():
         processes.append(process)
         return process
 
+    def start_api(data, directory, env):
+        port = free_port(); url = f"http://127.0.0.1:{port}"
+        api = launch([sys.executable, "-m", "studio.api", "--data-dir", str(data), "--port", str(port)], directory / "api.log", env)
+        deadline = time.monotonic() + 45
+        while True:
+            if api.poll() is not None:
+                raise RuntimeError(f"API exited; see {directory / 'api.log'}")
+            try:
+                with urllib.request.urlopen(url + "/api/health", timeout=2) as response:
+                    if json.load(response).get("ok"):
+                        return url
+            except OSError:
+                pass
+            if time.monotonic() >= deadline:
+                raise TimeoutError(f"API readiness timed out; see {directory / 'api.log'}")
+            time.sleep(.1)
+
     try:
         for group, paths in selected.items():
             directory = output / group; directory.mkdir(exist_ok=True)
@@ -79,26 +109,17 @@ def main():
                 raise ValueError(f"Refusing to reuse previous jobs or user data: {data}")
             data.mkdir()
             env = os.environ.copy()
-            port = free_port(); url = f"http://127.0.0.1:{port}"
-            env["FELINEMA_TEST_URL"] = url
             for key in DATA_KEYS:
                 env[f"FELINEMA_{key}_DATA"] = str(data)
             report = directory / "tests.xml"
             env["PLAYWRIGHT_JUNIT_OUTPUT_FILE"] = str(report)
-            api = launch([sys.executable, "-m", "studio.api", "--data-dir", str(data), "--port", str(port)], directory / "api.log", env)
-            deadline = time.monotonic() + 45
-            while True:
-                if api.poll() is not None:
-                    raise RuntimeError(f"API exited; see {directory / 'api.log'}")
-                try:
-                    with urllib.request.urlopen(url + "/api/health", timeout=2) as response:
-                        if json.load(response).get("ok"):
-                            break
-                except OSError:
-                    pass
-                if time.monotonic() >= deadline:
-                    raise TimeoutError(f"API readiness timed out; see {directory / 'api.log'}")
-                time.sleep(.1)
+            url = start_api(data, directory, env)
+            env["FELINEMA_TEST_URL"] = url
+            if group == "story-reference-archives-v7":
+                target = directory / "target"; target.mkdir()
+                target_data = target / "data"; target_data.mkdir()
+                env["FELINEMA_ARCHIVE_TARGET_URL"] = start_api(target_data, target, env)
+                env["FELINEMA_ARCHIVE_TARGET_DATA"] = str(target_data)
             if group == "general":
                 launch([sys.executable, "-m", "studio.worker", "--data-dir", str(data)], directory / "worker.log", env)
             test = launch(["node", "node_modules/@playwright/test/cli.js", "test", *["tests/" + p.name for p in paths],
@@ -116,7 +137,7 @@ def main():
                 xml = ET.parse(report).getroot()
                 row["result"] = {key: int(xml.get(key, "0")) for key in ("tests", "failures", "errors", "skipped")}
                 row["passed"] = row["result"]["tests"] - sum(row["result"][key] for key in ("failures", "errors", "skipped"))
-                success &= process.returncode == 0 and row["result"]["tests"] > 0 and not (row["result"]["failures"] or row["result"]["errors"])
+                success &= process.returncode == 0 and row["result"]["tests"] > 0 and not any(row["result"][key] for key in ("failures", "errors", "skipped"))
             else:
                 row["error"] = "JUnit report missing"; success = False
             print(json.dumps({group: row}, ensure_ascii=False), flush=True)
