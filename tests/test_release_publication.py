@@ -98,6 +98,8 @@ def publisher(monkeypatch, checked, *, published=None, remote_commit=None, missi
             asset = Path(args[4])
             state['assets'].append({'id': 1000 + len(state['assets']), 'name': asset.name, 'state': 'uploaded',
                 'size': asset.stat().st_size, 'digest': 'sha256:' + ('0' * 64 if corrupt_upload else release.sha(asset))})
+        if args[:3] == ('gh', 'release', 'edit'):
+            response['draft'] = False
         return b''
     monkeypatch.setattr(release, 'run', run)
     return path, commands
@@ -165,6 +167,101 @@ def test_manifest_cannot_add_arbitrary_files(checked):
     path.write_text(json.dumps(value))
     with pytest.raises(ValueError, match='exact required artifacts'):
         release.verify_manifest(path, TAG)
+
+
+def test_publication_requires_actual_visibility_after_successful_cli(checked, monkeypatch):
+    path, commands = publisher(monkeypatch, checked)
+    recording = release.run
+    def no_visibility_change(*args, **kwargs):
+        if args[:3] == ('gh', 'release', 'edit'):
+            return b''
+        return recording(*args, **kwargs)
+    monkeypatch.setattr(release, 'run', no_visibility_change)
+    with pytest.raises(ValueError, match='visibility was not confirmed'):
+        release.publish(path, TAG, 'owner/repository')
+
+
+def test_deleted_and_recreated_release_cannot_claim_verified_original_assets(checked, monkeypatch):
+    path, _ = publisher(monkeypatch, checked)
+    real_find = release.find_release
+    calls = []
+    def replaced_release(repo, tag):
+        result = dict(real_find(repo, tag))
+        calls.append(result)
+        if len(calls) > 1: result['id'] = 999
+        return result
+    monkeypatch.setattr(release, 'find_release', replaced_release)
+    with pytest.raises(ValueError, match='identity changed'):
+        release.publish(path, TAG, 'owner/repository')
+
+
+def test_publication_rejects_changed_tracked_source_before_any_api(checked, monkeypatch):
+    root, _, _ = checked
+    path, commands = publisher(monkeypatch, checked)
+    (root / 'source.txt').write_text('modified source')
+    monkeypatch.setattr(release, 'api', lambda _: pytest.fail('No API before clean original checkout'))
+    with pytest.raises(ValueError, match='Tracked files changed'):
+        release.publish(path, TAG, 'owner/repository')
+    assert commands == []
+
+
+def test_real_failed_subprocess_exports_only_finite_categories():
+    import sys
+    from scripts.release_diagnostics import CommandFailure
+    with pytest.raises(CommandFailure) as error:
+        release.run(sys.executable, '-c', "import sys;sys.stderr.write('HTTP 403 secret-token');sys.exit(1)")
+    assert error.value.diagnostic == {'operation': 'subprocess', 'categories': ['http_403'], 'returncode': 1}
+    assert 'secret-token' not in str(error.value)
+
+
+@pytest.fixture
+def recovery_artifact(checked, monkeypatch):
+    from scripts import release_retry as retry
+    root, report, path = checked
+    if TAG != retry.TAG: git(root, 'tag', retry.TAG)
+    (root / 'dist' / 'Felinema-0.9.2-source.zip').write_bytes(b'original checked archive fixture')
+    monkeypatch.setattr(release, 'check_version', lambda *_, **__: '0.9.2')
+    report.write_text('<testsuite>' + '<testcase/>'*1276 + '<testcase><skipped/></testcase>'*2 + '</testsuite>', encoding='utf-8')
+    path = release.prepare('source', retry.TAG, report, path.parent, root)
+    monkeypatch.setattr(retry, 'COMMIT', git(root, 'rev-parse', 'HEAD'))
+    monkeypatch.setattr(retry, 'REPORT_SHA', release.sha(report))
+    # Fixed report filename in this scoped v0.9.2 workflow matches the production
+    # pin. Future version changes do not silently repoint this recovery fixture.
+    monkeypatch.setattr(retry, 'source_jobs', lambda: [{'name': 'source', 'conclusion': 'success', 'status': 'completed'}])
+    monkeypatch.setattr(release, 'assert_remote_tag', lambda repo, tag, commit: None)
+    return root, path, retry
+
+
+def test_recovery_inspection_binds_original_report_manifest_and_never_publishes(recovery_artifact, monkeypatch):
+    root, path, retry = recovery_artifact
+    monkeypatch.setattr(release, 'publish', lambda *a, **k: pytest.fail('Inspection cannot mutate a release'))
+    result = retry.recover(root, path, {'mode': 'inspect', 'approved_manifest_sha256': None})
+    assert result['publication'] == 'not_requested'
+    assert result['manifest_sha256'] == release.sha(path)
+    assert result['report_sha256'] == retry.REPORT_SHA
+
+
+def test_exact_approved_artifact_passes_explicit_original_root_to_publisher(recovery_artifact, monkeypatch):
+    root, path, retry = recovery_artifact
+    observed = []
+    monkeypatch.setattr(release, 'publish', lambda *args, **kwargs: observed.append((args, kwargs)))
+    result = retry.recover(root, path, {'mode': 'retry', 'approved_manifest_sha256': release.sha(path)})
+    assert result['publication'] == 'success'
+    assert observed == [((path, retry.TAG, retry.REPO), {'root': root})]
+
+
+@pytest.mark.parametrize('tamper', ['approval', 'job_failure', 'job_running', 'report', 'checkout'])
+def test_recovery_refuses_unapproved_or_changed_evidence_before_publication(recovery_artifact, monkeypatch, tamper):
+    root, path, retry = recovery_artifact
+    digest = release.sha(path)
+    if tamper == 'approval': digest = '0'*64
+    if tamper == 'job_failure': monkeypatch.setattr(retry, 'source_jobs', lambda: [{'name': 'source', 'conclusion': 'failure', 'status': 'completed'}])
+    if tamper == 'job_running': monkeypatch.setattr(retry, 'source_jobs', lambda: [{'name': 'source', 'conclusion': 'success', 'status': 'in_progress'}])
+    if tamper == 'report': monkeypatch.setattr(retry, 'REPORT_SHA', '0'*64)
+    if tamper == 'checkout': (root / 'source.txt').write_text('changed source')
+    monkeypatch.setattr(release, 'publish', lambda *a, **k: pytest.fail('Invalid evidence must not publish'))
+    with pytest.raises(ValueError):
+        retry.recover(root, path, {'mode': 'retry', 'approved_manifest_sha256': digest})
 
 
 def test_receipt_summarizes_failure_without_copying_exception_body(tmp_path):
