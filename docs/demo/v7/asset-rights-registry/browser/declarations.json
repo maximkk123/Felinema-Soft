@@ -1,0 +1,143 @@
+{
+  "first": {
+    "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+    "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+    "revision": 1,
+    "current": {
+      "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+      "revision": 1,
+      "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+      "declaration": {
+        "attribution": "Автор тестового PNG",
+        "author": "Автор тестового PNG",
+        "basis": "own_work",
+        "commercial_use": null,
+        "modification": true,
+        "no_expiry": true,
+        "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+        "source": "Локальный рисунок для проверки; внешних лицензий не заявлено",
+        "state": "active",
+        "terms": "Тестовое заявление: разрешена переработка и публикация рисунка",
+        "valid_from": "2026-01-01",
+        "valid_through": null,
+        "youtube_publication": true
+      },
+      "created": "2026-10-17T23:35:04.865340+00:00"
+    },
+    "assessment": {
+      "status": "declared_permitted",
+      "reasons": [],
+      "on": "2026-10-17",
+      "commercial_use_required": false,
+      "legal_verification": false,
+      "basis": "local_user_declaration"
+    },
+    "history": [
+      {
+        "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+        "revision": 1,
+        "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+        "declaration": {
+          "attribution": "Автор тестового PNG",
+          "author": "Автор тестового PNG",
+          "basis": "own_work",
+          "commercial_use": null,
+          "modification": true,
+          "no_expiry": true,
+          "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+          "source": "Локальный рисунок для проверки; внешних лицензий не заявлено",
+          "state": "active",
+          "terms": "Тестовое заявление: разрешена переработка и публикация рисунка",
+          "valid_from": "2026-01-01",
+          "valid_through": null,
+          "youtube_publication": true
+        },
+        "created": "2026-10-17T23:35:04.865340+00:00"
+      }
+    ],
+    "history_total": 1,
+    "next_offset": null
+  },
+  "revoked": {
+    "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+    "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+    "revision": 2,
+    "current": {
+      "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+      "revision": 2,
+      "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+      "declaration": {
+        "attribution": "Автор тестового PNG",
+        "author": "Автор тестового PNG",
+        "basis": "own_work",
+        "commercial_use": null,
+        "modification": true,
+        "no_expiry": true,
+        "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+        "source": "Локальный рисунок для проверки; внешних лицензий не заявлено",
+        "state": "revoked",
+        "terms": "Тестовое заявление: разрешена переработка и публикация рисунка",
+        "valid_from": "2026-01-01",
+        "valid_through": null,
+        "youtube_publication": true
+      },
+      "created": "2026-10-17T23:35:05.366561+00:00"
+    },
+    "assessment": {
+      "status": "unresolved",
+      "reasons": [
+        "revoked"
+      ],
+      "on": "2026-10-17",
+      "commercial_use_required": false,
+      "legal_verification": false,
+      "basis": "local_user_declaration"
+    },
+    "history": [
+      {
+        "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+        "revision": 2,
+        "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+        "declaration": {
+          "attribution": "Автор тестового PNG",
+          "author": "Автор тестового PNG",
+          "basis": "own_work",
+          "commercial_use": null,
+          "modification": true,
+          "no_expiry": true,
+          "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+          "source": "Локальный рисунок для проверки; внешних лицензий не заявлено",
+          "state": "revoked",
+          "terms": "Тестовое заявление: разрешена переработка и публикация рисунка",
+          "valid_from": "2026-01-01",
+          "valid_through": null,
+          "youtube_publication": true
+        },
+        "created": "2026-10-17T23:35:05.366561+00:00"
+      },
+      {
+        "asset_id": "b07f5b2643dd43a9bfd657d191c55875",
+        "revision": 1,
+        "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+        "declaration": {
+          "attribution": "Автор тестового PNG",
+          "author": "Автор тестового PNG",
+          "basis": "own_work",
+          "commercial_use": null,
+          "modification": true,
+          "no_expiry": true,
+          "sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+          "source": "Локальный рисунок для проверки; внешних лицензий не заявлено",
+          "state": "active",
+          "terms": "Тестовое заявление: разрешена переработка и публикация рисунка",
+          "valid_from": "2026-01-01",
+          "valid_through": null,
+          "youtube_publication": true
+        },
+        "created": "2026-10-17T23:35:04.865340+00:00"
+      }
+    ],
+    "history_total": 2,
+    "next_offset": null
+  }
+}

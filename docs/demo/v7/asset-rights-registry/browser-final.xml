@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="2.900557">
+<testsuite name="asset-rights-v7.spec.ts" timestamp="2026-10-17T23:35:02.959Z" hostname="" tests="1" failures="0" skipped="0" time="2.164" errors="0">
+<testcase name="actual media declaration persists, rejects stale edits and preserves revoked history" classname="asset-rights-v7.spec.ts" time="2.164">
+</testcase>
+</testsuite>
+</testsuites>

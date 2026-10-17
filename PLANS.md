@@ -1554,3 +1554,6 @@ author_cutout требует actual PNG alpha. Дизайн `docs/NATIVE_CUTOUT_
 font/subtitle paths. Следующий шаг: исполнение FFmpeg, UI, настоящие A/B MP4,
 worker/browser, audit partial. AI/video/object tracking остаётся неподдержанным.
 
+## Точные основания материалов — реестр и медиатека
+
+Root0064e85:добавлен AssetRights registry с реальным SHA файла, append-only CAS history/revoke, явными действиями/периодом/source/author/terms/attribution, отдельной SQLite и fresh-store separation.5 Python passed /1.52s,1 Chromium passed после исправления доступного имени предзаполненного textarea; первый failing report сохранён. Рестарт/отзыв/stale edit/изменённые байты проверены, production build прошёл. Evidence docs/demo/v7/asset-rights-registry. Реестр не объявлен автоматической юридической проверкой или готовой upload-защитой: следующий checkpoint связывает его с реально использованными Native компонентами и отправкой. Старые конфиги/платные hashes не изменены; локальный рендер не блокируется новой декларацией.

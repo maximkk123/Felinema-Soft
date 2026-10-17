@@ -29,6 +29,7 @@ from .runtime import ffmpeg, ffprobe, redact, JobContext
 from .store import Store, Conflict, NotFound, new_id
 from .version import __version__
 from .providers import ProviderError
+from .asset_rights import AssetRights, RightsDeclaration
 from . import media
 
 
@@ -301,6 +302,14 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     def delete_asset(ident: str):
         store.delete_asset(ident)
         return {"ok": True, "bytes_preserved": True}
+
+    @app.get("/api/assets/{ident}/rights")
+    def asset_rights(ident: str, offset: int = 0, limit: int = 25):
+        return AssetRights(directory).view(store.asset(ident), offset=offset, limit=limit)
+
+    @app.put("/api/assets/{ident}/rights")
+    def save_asset_rights(ident: str, declaration: RightsDeclaration):
+        return AssetRights(directory).save(store.asset(ident), declaration)
 
     @app.get("/api/fonts")
     def fonts():

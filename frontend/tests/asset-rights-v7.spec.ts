@@ -1,0 +1,38 @@
+import {test,expect} from '@playwright/test';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+
+test('actual media declaration persists, rejects stale edits and preserves revoked history',async({page,request})=>{
+  const headers={'X-Felinema':'1'}, evidence=resolve('../docs/demo/v7/asset-rights-registry/browser');mkdirSync(evidence,{recursive:true});
+  const response=await request.post('/api/assets',{headers,multipart:{file:{name:'author-rights-browser.png',mimeType:'image/png',buffer:readFileSync(resolve('../docs/demo/v7/native-cutout-layers/author-cutout.png'))}}});
+  expect(response.ok(),await response.text()).toBeTruthy();const asset=(await response.json()).assets[0];
+  const url=`/api/assets/${asset.id}/rights`;
+  await page.goto('/');await page.getByRole('button',{name:'Медиатека',exact:true}).click();
+  const card=page.getByLabel('Основания использования author-rights-browser.png',{exact:true});
+  await card.getByRole('button',{name:'Основания использования',exact:true}).click();
+  await expect(card.getByText(/Основание публикации не установлено/)).toBeVisible();
+  await card.getByLabel('Основание',{exact:true}).selectOption('own_work');
+  await card.getByLabel('Автор / правообладатель',{exact:true}).fill('Автор тестового PNG');
+  await card.getByLabel('Источник основания',{exact:true}).fill('Локальный рисунок для проверки; внешних лицензий не заявлено');
+  await card.getByLabel('Условия использования',{exact:true}).fill('Тестовое заявление: разрешена переработка и публикация рисунка');
+  await card.getByLabel('Требуемая атрибуция',{exact:true}).fill('Автор тестового PNG');
+  await card.getByLabel('Переработка',{exact:true}).selectOption('yes');
+  await card.getByLabel('Публикация на YouTube',{exact:true}).selectOption('yes');
+  await card.getByLabel('Действует с',{exact:true}).fill('2026-01-01');
+  await card.getByLabel('Условия явно не ограничивают срок',{exact:true}).check();
+  await card.getByRole('button',{name:'Сохранить основание',exact:true}).click();
+  await expect(card.getByText(/Публикация заявлена разрешённой · версия 1/)).toBeVisible();
+  const first=await(await request.get(url)).json();expect(first.assessment.legal_verification).toBe(false);
+  expect(first.current.declaration.commercial_use).toBeNull();
+  const stale=await request.put(url,{headers,data:{...first.current.declaration,expected_revision:0}});expect(stale.status()).toBe(409);
+  await page.reload();await page.getByRole('button',{name:'Медиатека',exact:true}).click();
+  await card.getByRole('button',{name:'Основания использования',exact:true}).click();
+  await expect(card.getByLabel('Требуемая атрибуция',{exact:true})).toHaveValue('Автор тестового PNG');
+  await card.getByLabel('Состояние основания',{exact:true}).selectOption('revoked');
+  await card.getByRole('button',{name:'Сохранить основание',exact:true}).click();
+  await expect(card.getByText(/Основание публикации не установлено · версия 2/)).toBeVisible();
+  const revoked=await(await request.get(url)).json();expect(revoked.assessment.reasons).toContain('revoked');expect(revoked.history_total).toBe(2);
+  expect(revoked.history[1].declaration.state).toBe('active');
+  await card.screenshot({path:resolve(evidence,'revoked.png')});
+  writeFileSync(resolve(evidence,'declarations.json'),JSON.stringify({first,revoked},null,2));
+});
