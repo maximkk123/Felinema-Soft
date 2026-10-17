@@ -65,6 +65,20 @@ unit quota rollover и tiny monetary rounding: последние 15 tests пр�
 
 ## Источник и правила учёта
 
+## 2026-10-17 — actual-use rights closure, дизайн следующего этапа
+
+После mask 7bb0f1e в existing checkout создана codex/v7-native-rights-closure;
+подключён registry a05907e как fd6a2e3, предыдущая ветка сохранена. Согласованы
+operation receipts actual Native graph, exact cache segment/source hashes без
+смены cache key, server-side final job/output binding и pre-upload актуальная
+проверка оснований/attribution. Старые receipts, Story, AE и неподдержанное
+license provenance не получают complete; неизвестные права не мешают локальному
+рендеру. Подробный дизайн docs/NATIVE_RIGHTS_CLOSURE_V7_RU.md.
+Следующий шаг — код receipts/binding, сохранение upload recovery semantics,
+реальный MP4/HTTP/browser и independent review. Это ещё не upload enforcement.
+
+## Источник и правила учёта (продолжение)
+
 - Полный неизменённый TXT: `docs/requirements/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt`, 6074 строки, SHA-256 `5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60`.
 - Инструкция исполнения сохранена отдельно: `docs/requirements/Felinema_Codex_Work_Until_Verified_Result.txt`.
 - Более поздние явные уточнения пользователя и часть C дополняют части A/B. Номера разных частей не смешиваются. Исторические отчёты 0.8 сохраняют свою дату и область проверки.
