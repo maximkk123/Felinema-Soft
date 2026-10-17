@@ -111,3 +111,8 @@ Chromium из настроенной среды, фоновый worker для э
 ```sh
 FELINEMA_TEST_URL=http://127.0.0.1:8933 FELINEMA_ARCHIVE_TARGET_URL=http://127.0.0.1:8934 FELINEMA_ARCHIVE_TARGET_DATA=/tmp/felinema-archive-target-new node_modules/.bin/playwright test tests/story-reference-archives-v7.spec.ts
 ```
+
+Отдельный архив профилей по-прежнему не содержит готовых Story media. Для переноса
+завершённого standalone Story вместе с точным native cache доступно расширение
+существующего ZIP версии: [Перенос готового Story](STORY_JOB_ARCHIVES_RU.md).
+Ограничения factual/AutoTube, edited history, external asset ID и Windows указаны там.

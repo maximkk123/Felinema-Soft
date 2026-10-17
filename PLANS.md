@@ -855,3 +855,44 @@ Factual/AutoTube execution context, asset ID remap, local weight identity,
 Следующий шаг — finished ZIP→fresh data→сразу cache-only, без анализа/TTS/image/
 I2V; затем полный перенос sealed factual proof. Этот раздел — checkpoint
 незавершённой работы, не утверждение готовности переноса проектов.
+
+## 17 октября — проверенный standalone Story revision ZIP
+
+После checkpoint 93bc03c завершено расширение существующего `_snapshot(portable=True)`:
+source revision ZIP включает точный native cache closure, все media результата,
+подготовленный сценарий и вложенный архив выбранных профилей. Реальные API/UI доступны
+без выбранного задания: export/download → fresh inspect → explicit acceptance → import
+в новый completed source job → немедленный обычный cache_only rebuild. Чужие completion
+и revision-config сохраняются как inert evidence; artifact-bound baseline переносится
+побайтно. Ни очередь, ни оплату, ни публикацию импорт не запускает.
+
+Проверено: 76 backend / 126.18 с; Chromium 1 / 15.9 с (16.8 с полный запуск), production
+TypeScript/Vite build / 2.75 с. Две новые независимые API базы/реальные worker: 2 audio /
+2 image / 2 motion hits, исходные narration/image/voice/clip SHA совпали. H.264/AAC MP4
+полностью декодирован с video+audio, SHA
+ab54489ae2dbc073f0420c08498c3acc485950a71db65b248e28bfd48a8b8787.
+Финальный скриншот показывает готовый результат после worker poll, а не состояние очереди.
+Ни demo motion, ни перенесённый профиль не объявлены AI/художественной приёмкой.
+
+Независимый read-only review claims_finish нашёл и помог закрыть: Windows separator
+prefix, crash после mkdir до origin, повтор без SHA проверки inert source evidence.
+Все три покрыты тестами. Дополнительно проверены tamper/traversal/credentials/foreign
+context, четыре crash failpoint, запрет перезаписи локальной работы, exact immutable
+baseline и C2.9 при изменении текста с сохранёнными промптами. Initial failed JUnit
+сохранены: тестовые fixtures сначала ошиблись в native media schema и изменяли implicit
+prompts вместе с текстом; исправлены fixtures, production visual guard не ослаблялся.
+
+Инструкция: docs/STORY_JOB_ARCHIVES_RU.md. Доказательства:
+docs/requirements/evidence/story-transfer/. A-L0342/A-L0517/A-L0519/A-L0523 обновлены как
+partial; A-L0521 оставлен root. TASKS/index пересоберёт root после объединения. Native
+pause/edit ZIP и старые сценарии проходят прежнюю регрессию.
+
+Осталось и следующий шаг: sealed factual/AutoTube evidence resolver (frozen episode,
+config/production, original sources/claim ledger, final spoken/publisher proof, отдельная
+origin→local карта без изменения хешированных оригиналов); WorldCards/external assets,
+edited revision history, прежние C2.9 approvals и local model identities. Текущий архив
+явно отказывает неподдержанному до продвижения, не удаляет контекст и не подделывает
+проверку. История transfer повторяется с durable origin и сохраняет локальные изменения;
+это атомарность по файлам/retry, не общая транзакция. Windows end-to-end, paid API/4K
+остаются непроверенными. Полный проект по ТЗ не объявляется готовым; root объединяет
+scoped commits после freeze и продолжает остальные обязательные пункты.

@@ -1148,9 +1148,16 @@
         "studio/story_reference_api.py",
         "frontend/src/StoryReferenceArchives.tsx",
         "tests/test_story_reference_archives_v7.py",
-        "frontend/tests/story-reference-archives-v7.spec.ts"
+        "frontend/tests/story-reference-archives-v7.spec.ts",
+        "studio/story_cache_dependencies.py",
+        "studio/story_job_archives.py",
+        "studio/job_revisions.py",
+        "studio/story_editor.py",
+        "frontend/src/StoryJobArchives.tsx",
+        "tests/test_story_job_archives_v7.py",
+        "frontend/tests/story-job-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -1169,10 +1176,18 @@
           "media": "docs/requirements/evidence/reference-archives/media-verification.json",
           "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
           "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        },
+        "story_transfer_checkpoint": {
+          "scope": "76 backend passed / 126.18s; actual Chromium / 15.9s: existing revision ZIP extension, standalone completed Story -> fresh data import -> immediate native cache_only, 2 audio/2 image/2 motion hits; original narration/media SHA retained. No AI visual quality, paid API, full-project/factual migration or native Windows acceptance.",
+          "instruction": "docs/STORY_JOB_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/story-transfer/backend-tests.xml",
+          "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
+          "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
+          "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
         }
       },
       "missing_work_or_blockers": [
-        "Локальный content/interval/settings/version cache и перенос прежних profile digest/frames проверены без повторного анализа. Платный VLM ещё не подключён к единому production budget; перенос готового Story media cache в новый data dir остаётся отдельной реализацией."
+        "Standalone prepared/image/voice/motion cache переносится без повторного анализа и генерации; exact profile IDs/digests сохранены. Live VLM, единый paid budget и cache/proof перенос AutoTube/factual остаются открыты."
       ]
     },
     {
@@ -3599,9 +3614,16 @@
         "studio/story_reference_api.py",
         "frontend/src/StoryReferenceArchives.tsx",
         "tests/test_story_reference_archives_v7.py",
-        "frontend/tests/story-reference-archives-v7.spec.ts"
+        "frontend/tests/story-reference-archives-v7.spec.ts",
+        "studio/story_cache_dependencies.py",
+        "studio/story_job_archives.py",
+        "studio/job_revisions.py",
+        "studio/story_editor.py",
+        "frontend/src/StoryJobArchives.tsx",
+        "tests/test_story_job_archives_v7.py",
+        "frontend/tests/story-job-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -3620,10 +3642,18 @@
           "media": "docs/requirements/evidence/reference-archives/media-verification.json",
           "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
           "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        },
+        "story_transfer_checkpoint": {
+          "scope": "76 backend passed / 126.18s; actual Chromium / 15.9s: existing revision ZIP extension, standalone completed Story -> fresh data import -> immediate native cache_only, 2 audio/2 image/2 motion hits; original narration/media SHA retained. No AI visual quality, paid API, full-project/factual migration or native Windows acceptance.",
+          "instruction": "docs/STORY_JOB_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/story-transfer/backend-tests.xml",
+          "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
+          "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
+          "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
         }
       },
       "missing_work_or_blockers": [
-        "Profile archive использует существующие typed bindings и native immutable analysis/profile IDs; UI/API/worker проверены actual local Story. Полный перенос world-card asset bindings и проекта, live-provider контракты и Windows-проверка остаются открыты."
+        "Существующий revision ZIP/UI/API/native worker связаны точным cache receipt; новый локальный ID без чужих полномочий. Внешние asset IDs/WorldCards, sealed factual evidence resolver и весь контракт edited history ещё не перенесены."
       ]
     },
     {
@@ -3648,9 +3678,16 @@
         "studio/story_reference_api.py",
         "frontend/src/StoryReferenceArchives.tsx",
         "tests/test_story_reference_archives_v7.py",
-        "frontend/tests/story-reference-archives-v7.spec.ts"
+        "frontend/tests/story-reference-archives-v7.spec.ts",
+        "studio/story_cache_dependencies.py",
+        "studio/story_job_archives.py",
+        "studio/job_revisions.py",
+        "studio/story_editor.py",
+        "frontend/src/StoryJobArchives.tsx",
+        "tests/test_story_job_archives_v7.py",
+        "frontend/tests/story-job-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -3669,10 +3706,18 @@
           "media": "docs/requirements/evidence/reference-archives/media-verification.json",
           "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
           "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        },
+        "story_transfer_checkpoint": {
+          "scope": "76 backend passed / 126.18s; actual Chromium / 15.9s: existing revision ZIP extension, standalone completed Story -> fresh data import -> immediate native cache_only, 2 audio/2 image/2 motion hits; original narration/media SHA retained. No AI visual quality, paid API, full-project/factual migration or native Windows acceptance.",
+          "instruction": "docs/STORY_JOB_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/story-transfer/backend-tests.xml",
+          "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
+          "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
+          "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
         }
       },
       "missing_work_or_blockers": [
-        "Все версии профиля, выбранные оригиналы и кадры сохраняются; повторный import не затирает более новую локальную работу, crash retry сохраняет external provenance. Перенос завершённого production cache и whole-project migration с оплаченной генерацией/4K, реальная Windows-проверка ещё не выполнены."
+        "Standalone Story fresh import и немедленная cache-only пересборка с полным сохранением проверенных media SHA, baseline C2.9 и crash retry проверены. Whole-project migration: AutoTube/factual, edited history, прежние human approvals, external assets, платные результаты/4K и реальный Windows ещё требуют реализации/проверки."
       ]
     },
     {
@@ -3750,9 +3795,16 @@
         "studio/story_reference_api.py",
         "frontend/src/StoryReferenceArchives.tsx",
         "tests/test_story_reference_archives_v7.py",
-        "frontend/tests/story-reference-archives-v7.spec.ts"
+        "frontend/tests/story-reference-archives-v7.spec.ts",
+        "studio/story_cache_dependencies.py",
+        "studio/story_job_archives.py",
+        "studio/job_revisions.py",
+        "studio/story_editor.py",
+        "frontend/src/StoryJobArchives.tsx",
+        "tests/test_story_job_archives_v7.py",
+        "frontend/tests/story-job-archives-v7.spec.ts"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_reference_archives_v7.py tests/test_story_video_references_v7.py tests/test_story_reference_review_v7.py tests/test_story_world_v7.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -3771,10 +3823,18 @@
           "media": "docs/requirements/evidence/reference-archives/media-verification.json",
           "initial_failure_retained": "docs/requirements/evidence/reference-archives/initial-failed-tests.xml",
           "final_api_and_reexport": "docs/requirements/evidence/reference-archives/archive-final-tests.xml; 39 passed after POST replay provenance fix"
+        },
+        "story_transfer_checkpoint": {
+          "scope": "76 backend passed / 126.18s; actual Chromium / 15.9s: existing revision ZIP extension, standalone completed Story -> fresh data import -> immediate native cache_only, 2 audio/2 image/2 motion hits; original narration/media SHA retained. No AI visual quality, paid API, full-project/factual migration or native Windows acceptance.",
+          "instruction": "docs/STORY_JOB_ARCHIVES_RU.md",
+          "backend": "docs/requirements/evidence/story-transfer/backend-tests.xml",
+          "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
+          "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
+          "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
         }
       },
       "missing_work_or_blockers": [
-        "Archive ZIP проверяет лимиты, состав/SHA/PNG, source container metadata, traversal/symlinks/duplicates/foreign jobs; probe timeout и forced demuxer блокируют HLS под видом MP4. Полная декодируемость каждого кадра всего оригинала не доказана probe; Windows paths и независимый adversarial/URL import прогон требуют дальнейшей проверки."
+        "Story ZIP проверяет состав/SHA/размеры и фактическое декодирование native media; Windows path flavour проверен контрактным тестом, runtime Windows ещё не выполнен. Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами."
       ]
     },
     {

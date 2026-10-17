@@ -279,6 +279,8 @@ def scene_cards(directory, store, ident):
 def register_story_editor(app, directory, store, enqueue, preflight):
     from .story_visual_review import register_visual_review_api, bind_existing_sources
     register_visual_review_api(app, directory)
+    from .story_job_archives import register_job_archives
+    register_job_archives(app,directory,store)
 
     def controlled_config(source, draft, *, cache_only=False):
         from autotube.models import StoryConfig

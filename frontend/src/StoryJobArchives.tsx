@@ -1,0 +1,40 @@
+import { useState } from 'react';
+import { api, post } from './api';
+import type { Config, Job } from './api';
+import { Section, Toggle } from './StudioTools';
+import { isStoryJob, storyConfigOfJob } from './storyJobs';
+
+export function StoryJobArchives({job,onJob,change}:{job?:Job;onJob:(job:Job)=>void;change:(config:Config)=>void}) {
+  const [includeSources,setIncludeSources]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [exported,setExported]=useState<Config|null>(null),[preview,setPreview]=useState<Config|null>(null),[accepted,setAccepted]=useState(false),[receipt,setReceipt]=useState<Config|null>(null);
+  const exportStory=async()=>{
+    if(!isStoryJob(job))return;setBusy(true);setError('');setExported(null);
+    try{setExported(await post(`/story/jobs/${encodeURIComponent(job.id)}/history/${job.revision||0}/export`,{include_reference_sources:includeSources}));}
+    catch(e){setError((e as Error).message);}finally{setBusy(false);}
+  };
+  const inspect=async(file:File|undefined)=>{
+    if(!file)return;setBusy(true);setError('');setPreview(null);setReceipt(null);setAccepted(false);
+    try{const form=new FormData();form.set('archive',file);setPreview(await api('/story/archives/inspect',{method:'POST',body:form}));}
+    catch(e){setError((e as Error).message);}finally{setBusy(false);}
+  };
+  const restore=async()=>{
+    if(!preview)return;setBusy(true);setError('');
+    try{const result=await post<Config>('/story/archives/import',{upload_id:preview.upload_id,expected_sha256:preview.archive_sha256,accept_external_history:accepted});setReceipt(result);setPreview(null);change(storyConfigOfJob(result.job));onJob(result.job);window.dispatchEvent(new Event('felinema-assets-changed'));}
+    catch(e){setError((e as Error).message);}finally{setBusy(false);}
+  };
+  return <Section title="Перенос готового Story" open={false}>
+    <p className="microcopy">ZIP сохраняет готовое видео, озвучку, изображения, клипы, выбранные профили и материалы их анализа. После импорта можно сразу пересобрать видео из этих материалов без повторной генерации.</p>
+    <p className="microcopy">Пока поддерживается отдельный Story с исходной версией настроек и без загруженных внешних материалов. AutoTube, factual proof, старые ручные подтверждения и редактировавшаяся история требуют следующего этапа переноса: архив сообщит конкретную причину, сохранив исходное задание.</p>
+    <Toggle label="Добавить оригиналы референсов в архив Story" value={includeSources} onChange={setIncludeSources}/>
+    <button disabled={busy||!isStoryJob(job)||job.status!=='completed'} onClick={exportStory}>Подготовить перенос готового Story</button>
+    {exported&&<p><a href={exported.url} download>Скачать готовый Story ZIP</a> · {exported.cache_entries} групп материалов · SHA {exported.sha256.slice(0,12)}</p>}
+    <label className="field"><span>Импорт готового Story ZIP</span><input type="file" accept=".zip,application/zip" disabled={busy} onChange={e=>inspect(e.target.files?.[0])}/></label>
+    {preview&&<div data-testid="story-archive-preview"><p>Проверен архив «{preview.title}»: {preview.cache_entries} групп материалов. Импорт ещё не выполнен.</p>
+      <p className="notice">SHA подтверждает целостность, но не автора и не художественное качество. Внешнее происхождение сохраняется; импорт не разрешает оплату или публикацию.</p>
+      <Toggle label="Принимаю внешнюю историю этого Story" value={accepted} onChange={setAccepted}/>
+      <button disabled={busy||!accepted} onClick={restore}>Импортировать готовый Story</button>
+    </div>}
+    {receipt&&<p data-testid="story-archive-imported">Story перенесён в отдельное локальное задание {receipt.job.id.slice(0,8)}. Генерация не запускалась. Откройте сцены и нажмите «Пересобрать из готовых материалов».</p>}
+    {error&&<p role="alert" className="notice">{error}</p>}
+  </Section>;
+}

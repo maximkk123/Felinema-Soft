@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="17" time="76.335" timestamp="2026-10-17T21:59:14.334882+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_job_archives_v7" name="test_native_portable_export_inspection_keeps_exact_bound_baseline_and_used_cache" time="5.817" /><testcase classname="tests.test_story_job_archives_v7" name="test_fresh_import_rebuild_uses_only_imported_media_and_retains_c29_baseline" time="8.365"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig&#10;  Value error, Сюжетные блоки должны сохранять весь сценарий в исходном порядке. [type=value_error, input_value={'mode': 'story', 'title'... 'local_device': 'auto'}, input_type=dict]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/value_error">completed_story = (&lt;studio.store.Store object at 0x7fd36bdf93d0&gt;, {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count'...itle_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto'))
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-117/test_fresh_import_rebuild_uses0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fd37ae01940&gt;
+
+    def test_fresh_import_rebuild_uses_only_imported_media_and_retains_c29_baseline(completed_story,tmp_path,monkeypatch):
+        from uuid import uuid4
+        from fastapi.testclient import TestClient
+        from studio.api import create_app
+        from studio.story_job_archives import import_job_archive
+        from studio.story_reference_profiles import read_profile
+        from autotube import story
+        source,job,config=completed_story
+        exported=export_job(source,job['id'],ExportRequest())
+        path=source.directory/'cache/story-archives/exports'/(exported['archive_id']+'.zip')
+        app=create_app(tmp_path/'fresh');destination=app.state.store
+        def forbidden(*_a,**_kw):pytest.fail('Fresh import generated or analyzed media')
+        monkeypatch.setattr(story,'_local_speech',forbidden)
+        monkeypatch.setattr('autotube.local_animation.procedural_animation',forbidden)
+        monkeypatch.setattr('autotube.illustrations.render_illustration',forbidden)
+        monkeypatch.setattr('studio.story_reference_analysis.analyze_reference',forbidden)
+        receipt=import_job_archive(destination,path,expected_sha256=exported['sha256'],accept_external_history=True)
+        imported=receipt['job'];root=destination.directory/'jobs'/imported['id']
+        assert imported['id']!=job['id'] and imported['status']=='completed'
+        assert imported['config']['generation_policy']=='cache_only' and not imported['config']['paid_generation_approved']
+        assert not (root/'completion.json').exists() and (root/'archive-evidence/completion.json').exists()
+        binding=config.reference_profiles[0]
+        assert read_profile(destination.directory,binding.profile_id,binding.revision)['digest']==binding.digest
+        client=TestClient(app,headers={'X-Felinema':'1'})
+        gallery=client.get('/api/story/jobs/'+imported['id']+'/scenes').json()
+        assert all(row['visual_review']['source_available'] for row in gallery['scenes']),gallery
+        baseline=json.loads((root/'blocks.json').read_text())['config_snapshot']
+        assert file_hash(root/baseline['file'])==baseline['sha256']
+        request={'config':imported['config'],'request_id':str(uuid4())}
+        response=client.post('/api/story/jobs/'+imported['id']+'/rebuild',json=request)
+        assert response.status_code==200,response.text
+        rebuilt=response.json();rebuilt_config=StoryConfig.model_validate(rebuilt['config'])
+        result=run_story(rebuilt_config,destination.directory/'jobs'/rebuilt['id'],JobContext(destination.directory,rebuilt['id'],destination.asset,lambda:False,lambda *_:None))
+        assert result['cache_hits']['images']==result['cache_hits']['motion']==result['cache_hits']['audio']==2
+        original=json.loads((source.directory/'jobs'/job['id']/'blocks.json').read_text())
+        after=json.loads((destination.directory/'jobs'/rebuilt['id']/'blocks.json').read_text())
+        assert [row['narration'] for row in original['scenes']]==[row['narration'] for row in after['scenes']]
+        for before,row in zip(original['scenes'],after['scenes']):
+            for kind,path_key in (('image','path'),('voice','source')):
+                assert file_hash(before[kind][path_key])==file_hash(row[kind][path_key])
+            assert [file_hash(part['path']) for part in before['clips']]==[file_hash(part['path']) for part in row['clips']]
+        edited=rebuilt_config.model_dump();edited['story_blocks'][0]['text']='An entirely different sea appears.'
+        from studio.story_visual_review import visual_review_report
+&gt;       report=visual_review_report(StoryConfig.model_validate(edited),destination.directory)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig
+E         Value error, Сюжетные блоки должны сохранять весь сценарий в исходном порядке. [type=value_error, input_value={'mode': 'story', 'title'... 'local_device': 'auto'}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.14/v/value_error
+
+tests/test_story_job_archives_v7.py:108: ValidationError</failure></testcase><testcase classname="tests.test_story_job_archives_v7" name="test_hostile_story_zip_rejected_before_job_cache_profile_promotion[traversal]" time="2.992" /><testcase classname="tests.test_story_job_archives_v7" name="test_hostile_story_zip_rejected_before_job_cache_profile_promotion[blob_sha]" time="3.078" /><testcase classname="tests.test_story_job_archives_v7" name="test_hostile_story_zip_rejected_before_job_cache_profile_promotion[missing_cache]" time="3.706" /><testcase classname="tests.test_story_job_archives_v7" name="test_hostile_story_zip_rejected_before_job_cache_profile_promotion[foreign_factual]" time="3.542" /><testcase classname="tests.test_story_job_archives_v7" name="test_hostile_story_zip_rejected_before_job_cache_profile_promotion[foreign_path]" time="3.416" /><testcase classname="tests.test_story_job_archives_v7" name="test_hostile_story_zip_rejected_before_job_cache_profile_promotion[baseline]" time="3.349" /><testcase classname="tests.test_story_job_archives_v7" name="test_hostile_story_zip_rejected_before_job_cache_profile_promotion[completion_sha]" time="3.525" /><testcase classname="tests.test_story_job_archives_v7" name="test_hostile_story_zip_rejected_before_job_cache_profile_promotion[completion_identity]" time="3.483" /><testcase classname="tests.test_story_job_archives_v7" name="test_import_crash_retry_keeps_origin_and_publishes_only_complete_job[empty_job_directory]" time="5.913" /><testcase classname="tests.test_story_job_archives_v7" name="test_import_crash_retry_keeps_origin_and_publishes_only_complete_job[cache_manifest]" time="5.913" /><testcase classname="tests.test_story_job_archives_v7" name="test_import_crash_retry_keeps_origin_and_publishes_only_complete_job[native_document]" time="5.547" /><testcase classname="tests.test_story_job_archives_v7" name="test_import_crash_retry_keeps_origin_and_publishes_only_complete_job[after_database]" time="5.657" /><testcase classname="tests.test_story_job_archives_v7" name="test_local_changes_are_not_overwritten_by_reimport" time="5.449" /><testcase classname="tests.test_story_job_archives_v7" name="test_windows_paths_map_to_portable_tokens_without_cross_drive_or_prefix_match" time="0.001" /><testcase classname="tests.test_story_job_archives_v7" name="test_existing_revision_api_exports_inspects_and_requires_explicit_acceptance" time="6.048" /></testsuite></testsuites>

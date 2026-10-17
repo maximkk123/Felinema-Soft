@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.163" timestamp="2026-10-17T21:49:05.450079+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_job_archives_v7" name="test_native_portable_export_inspection_keeps_exact_bound_baseline_and_used_cache" time="2.717"><failure message="ValueError: Нет проверенного completion исходного Story.">completed_story = (&lt;studio.store.Store object at 0x7fe660b356a0&gt;, {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count'...itle_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto'))
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-96/test_native_portable_export_in0')
+
+    def test_native_portable_export_inspection_keeps_exact_bound_baseline_and_used_cache(completed_story,tmp_path):
+        source,job,config=completed_story
+        private=source.directory/'cache/story/image'/('f'*64);private.mkdir(parents=True)
+        (private/'private-user-file.txt').write_text('unrelated bytes must never enter export')
+&gt;       exported=export_job(source,job['id'],ExportRequest())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_job_archives_v7.py:44:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = &lt;studio.store.Store object at 0x7fe660b356a0&gt;
+ident = '92f2089c075e4ca5a35ca7f70853a598'
+request = ExportRequest(include_reference_sources=False)
+
+    def export_job(store,ident,request:ExportRequest):
+        from .job_revisions import _edit_lock
+        from autotube.story import _restore_completed_story
+        directory=store.directory;job=store.job(ident);root=directory/'jobs'/ident
+        source={key:job[key] for key in ('id','mode','kind','revision','config','execution_context')}
+        config=_supported(source)
+        if job['status']!='completed':raise Conflict('Для переносимого архива нужен завершённый Story.')
+        with _edit_lock(root):
+            completed=_restore_completed_story(config,root,JobContext(directory,ident,store.asset,lambda:False,lambda *_:None))
+&gt;           if completed is None:raise ValueError('Нет проверенного completion исходного Story.')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ValueError: Нет проверенного completion исходного Story.
+
+studio/story_job_archives.py:146: ValueError</failure></testcase></testsuite></testsuites>

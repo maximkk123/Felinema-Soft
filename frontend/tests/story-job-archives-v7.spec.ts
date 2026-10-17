@@ -1,0 +1,47 @@
+import { test, expect } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+
+test('Native completed Story ZIP immediately rebuilds in a fresh store with the original media',async({page,request,playwright},testInfo)=>{
+  test.setTimeout(180_000);
+  const destination=process.env.FELINEMA_TRANSFER_TARGET_URL,sourceData=process.env.FELINEMA_TRANSFER_SOURCE_DATA,targetData=process.env.FELINEMA_TRANSFER_TARGET_DATA;
+  test.skip(!destination||!sourceData||!targetData,'Requires two isolated real API stores.');
+  const root=resolve('..'),headers={'X-Felinema':'1'},target=await playwright.request.newContext({baseURL:destination});
+  expect((await(await target.get('/api/jobs')).json()).length).toBe(0);
+  const image=testInfo.outputPath('palette.png');mkdirSync(resolve(image,'..'),{recursive:true});
+  execFileSync(resolve(root,'.venv/bin/python'),['-c',"from PIL import Image;import sys;im=Image.new('RGB',(96,64),'#304050');im.paste('#D2DCE6',(48,0,96,64));im.save(sys.argv[1])",image],{cwd:root});
+  const upload=await request.post('/api/assets',{headers,multipart:{file:{name:'Transfer palette.png',mimeType:'image/png',buffer:readFileSync(image)}}});expect(upload.ok(),await upload.text()).toBeTruthy();const asset=(await upload.json()).assets[0];
+  const analysisReply=await request.post('/api/story/references/analyze',{headers,data:{asset_id:asset.id,expected_sha256:asset.hash,roles:['style'],fields:['palette']}});expect(analysisReply.ok(),await analysisReply.text()).toBeTruthy();const analysis=await analysisReply.json();
+  const profileReply=await request.post('/api/story/references/profiles',{headers,data:{analysis_id:analysis.id,title:'Свет гавани',observations:analysis.observations}});expect(profileReply.ok(),await profileReply.text()).toBeTruthy();const profile=await profileReply.json();
+  const blocks=[{block_id:'first',text:'Мара зажгла фонарь у тихой гавани.'},{block_id:'second',text:'Ворота открылись, и путник вернулся домой.'}];
+  const config={...await(await request.get('/api/story/demo')).json(),title:'Перенос готового Story',script_text:blocks.map(row=>row.text).join('\n\n'),story_blocks:blocks,generation_count:2,
+    reference_profiles:[{profile_id:profile.id,revision:profile.revision,digest:profile.digest,fields:['palette'],block_ids:[]}],image_provider:'demo',animation_provider:'demo',animated_scene_count:2,clip_seconds:3,output_resolution:'480p',orientation:'square',image_size_mode:'custom',image_width:320,image_height:320,thumbnail:false,max_video_budget_usd:0};
+  await page.addInitScript(config=>{if(!localStorage.getItem('felinema-workspaces-v070'))localStorage.setItem('felinema-workspaces-v070',JSON.stringify({story:{config,name:config.title,revision:0,dirty:false}}));},config);
+  await page.goto('/');await page.getByRole('button',{name:'Story',exact:true}).click();
+  const queuedReply=page.waitForResponse(r=>r.url().endsWith('/api/story/run')&&r.request().method()==='POST');await page.getByRole('button',{name:'Создать Story бесплатно',exact:true}).click();const qr=await queuedReply;expect(qr.ok(),await qr.text()).toBeTruthy();const original=await qr.json();
+  const work=(data:string)=>execFileSync(resolve(root,'.venv/bin/python'),['-m','studio.worker','--data-dir',data,'--once'],{cwd:root,timeout:110_000,env:process.env});work(sourceData!);
+  const completed=await(await request.get(`/api/jobs/${original.id}`)).json();expect(completed.status,completed.error).toBe('completed');
+  const open=async()=>{const panel=page.locator('details').filter({has:page.locator('summary',{hasText:'Перенос готового Story'})}).first();if(!(await panel.evaluate(el=>(el as HTMLDetailsElement).open)))await panel.locator('summary').first().click();return panel;};
+  let area=await open();await expect(area.getByRole('button',{name:'Подготовить перенос готового Story',exact:true})).toBeEnabled();
+  const exportReply=page.waitForResponse(r=>r.url().endsWith(`/api/story/jobs/${original.id}/history/0/export`)&&r.request().method()==='POST');await area.getByRole('button',{name:'Подготовить перенос готового Story',exact:true}).click();const er=await exportReply;expect(er.ok(),await er.text()).toBeTruthy();const exported=await er.json();
+  const downloading=page.waitForEvent('download');await area.getByRole('link',{name:'Скачать готовый Story ZIP'}).click();const zip=testInfo.outputPath('completed-story.zip');await(await downloading).saveAs(zip);expect(createHash('sha256').update(readFileSync(zip)).digest('hex')).toBe(exported.sha256);
+  await page.goto(destination!);await page.getByRole('button',{name:'Story',exact:true}).click();area=await open();
+  const inspectReply=page.waitForResponse(r=>r.url().endsWith('/api/story/archives/inspect')&&r.request().method()==='POST');await area.getByLabel('Импорт готового Story ZIP',{exact:true}).setInputFiles(zip);const ir=await inspectReply;expect(ir.ok(),await ir.text()).toBeTruthy();const inspected=await ir.json();
+  expect((await(await target.get('/api/jobs')).json()).length).toBe(0);expect((await(await target.get('/api/assets')).json()).length).toBe(0);
+  await expect(area.getByRole('button',{name:'Импортировать готовый Story',exact:true})).toBeDisabled();await area.getByLabel('Принимаю внешнюю историю этого Story',{exact:true}).check();
+  const importReply=page.waitForResponse(r=>r.url().endsWith('/api/story/archives/import')&&r.request().method()==='POST');await area.getByRole('button',{name:'Импортировать готовый Story',exact:true}).click();const im=await importReply;expect(im.ok(),await im.text()).toBeTruthy();const imported=await im.json();
+  expect(imported.job.config.generation_policy).toBe('cache_only');expect(imported.job.id).not.toBe(original.id);expect(imported.generation_started).toBe(false);
+  const pinned=await(await target.get(`/api/story/references/profiles/${profile.id}/revisions/${profile.revision}`)).json();expect(pinned.digest).toBe(profile.digest);expect(pinned.archive_origin.length).toBeGreaterThan(0);
+  await expect(page.getByRole('button',{name:'Пересобрать из готовых материалов',exact:true})).toBeEnabled();
+  const rebuildReply=page.waitForResponse(r=>r.url().endsWith(`/api/story/jobs/${imported.job.id}/rebuild`)&&r.request().method()==='POST');await page.getByRole('button',{name:'Пересобрать из готовых материалов',exact:true}).click();const rr=await rebuildReply;expect(rr.ok(),await rr.text()).toBeTruthy();const queued=await rr.json();work(targetData!);
+  const rebuilt=await(await target.get(`/api/jobs/${queued.id}`)).json();expect(rebuilt.status,rebuilt.error).toBe('completed');expect(rebuilt.result.cache_hits.audio).toBe(2);expect(rebuilt.result.cache_hits.images).toBe(2);expect(rebuilt.result.cache_hits.motion).toBe(2);
+  const before=JSON.parse(readFileSync(resolve(sourceData!,'jobs',original.id,'blocks.json'),'utf8')),after=JSON.parse(readFileSync(resolve(targetData!,'jobs',queued.id,'blocks.json'),'utf8'));
+  const media=(doc:any)=>doc.scenes.map((row:any)=>({text:row.narration,image:row.image.sha256,voice:row.voice.sha256,clips:row.clips.map((part:any)=>part.sha256)}));expect(media(after)).toEqual(media(before));
+  const out=resolve(root,'docs/requirements/evidence/story-transfer');mkdirSync(out,{recursive:true});copyFileSync(zip,resolve(out,'completed-story.zip'));copyFileSync(resolve(targetData!,'jobs',queued.id,'output.mp4'),resolve(out,'fresh-immediate-cache-only.mp4'));
+  const video=resolve(out,'fresh-immediate-cache-only.mp4');execFileSync('ffmpeg',['-v','error','-xerror','-i',video,'-map','0:v:0','-map','0:a:0','-f','null','-'],{timeout:60_000});
+  await expect(page.getByRole('button',{name:'Пересобрать из готовых материалов',exact:true})).toBeEnabled();
+  await open();await page.screenshot({path:resolve(out,'imported-story-controls.png'),fullPage:true});
+  writeFileSync(resolve(out,'browser-report.json'),JSON.stringify({scope:'Standalone Story revision ZIP, fresh immediate cache_only. Procedural motion is not AI object motion or paid visual quality evidence.',exported,inspected,imported_job_id:imported.job.id,rebuilt_job_id:queued.id,reference_profile:{id:profile.id,revision:profile.revision,digest:profile.digest},cache_hits:rebuilt.result.cache_hits,identical_original_media:media(after),full_audio_video_decode:true,output_sha256:createHash('sha256').update(readFileSync(video)).digest('hex')},null,2));await target.dispose();
+});

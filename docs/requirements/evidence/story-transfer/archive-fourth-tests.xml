@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="12.316" timestamp="2026-10-17T21:55:02.046225+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_job_archives_v7" name="test_native_portable_export_inspection_keeps_exact_bound_baseline_and_used_cache" time="4.606" /><testcase classname="tests.test_story_job_archives_v7" name="test_fresh_import_rebuild_uses_only_imported_media_and_retains_c29_baseline" time="7.251"><failure message="TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'">completed_story = (&lt;studio.store.Store object at 0x7f65c7589460&gt;, {'cancel': 0, 'config': {'adapt_script': False, 'animated_scene_count'...itle_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto'))
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-108/test_fresh_import_rebuild_uses0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f65c75d6750&gt;
+
+    def test_fresh_import_rebuild_uses_only_imported_media_and_retains_c29_baseline(completed_story,tmp_path,monkeypatch):
+        from uuid import uuid4
+        from fastapi.testclient import TestClient
+        from studio.api import create_app
+        from studio.story_job_archives import import_job_archive
+        from studio.story_reference_profiles import read_profile
+        from autotube import story
+        source,job,config=completed_story
+        exported=export_job(source,job['id'],ExportRequest())
+        path=source.directory/'cache/story-archives/exports'/(exported['archive_id']+'.zip')
+        app=create_app(tmp_path/'fresh');destination=app.state.store
+        def forbidden(*_a,**_kw):pytest.fail('Fresh import generated or analyzed media')
+        monkeypatch.setattr(story,'_local_speech',forbidden)
+        monkeypatch.setattr('autotube.local_animation.procedural_animation',forbidden)
+        monkeypatch.setattr('autotube.illustrations.render_illustration',forbidden)
+        monkeypatch.setattr('studio.story_reference_analysis.analyze_reference',forbidden)
+        receipt=import_job_archive(destination,path,expected_sha256=exported['sha256'],accept_external_history=True)
+        imported=receipt['job'];root=destination.directory/'jobs'/imported['id']
+        assert imported['id']!=job['id'] and imported['status']=='completed'
+        assert imported['config']['generation_policy']=='cache_only' and not imported['config']['paid_generation_approved']
+        assert not (root/'completion.json').exists() and (root/'archive-evidence/completion.json').exists()
+        binding=config.reference_profiles[0]
+        assert read_profile(destination.directory,binding.profile_id,binding.revision)['digest']==binding.digest
+        client=TestClient(app,headers={'X-Felinema':'1'})
+        gallery=client.get('/api/story/jobs/'+imported['id']+'/scenes').json()
+        assert all(row['visual_review']['source_available'] for row in gallery['scenes']),gallery
+        baseline=json.loads((root/'blocks.json').read_text())['config_snapshot']
+        assert file_hash(root/baseline['file'])==baseline['sha256']
+        request={'config':imported['config'],'request_id':str(uuid4())}
+        response=client.post('/api/story/jobs/'+imported['id']+'/rebuild',json=request)
+        assert response.status_code==200,response.text
+        rebuilt=response.json();rebuilt_config=StoryConfig.model_validate(rebuilt['config'])
+        result=run_story(rebuilt_config,destination.directory/'jobs'/rebuilt['id'],JobContext(destination.directory,rebuilt['id'],destination.asset,lambda:False,lambda *_:None))
+        assert result['cache_hits']['images']==result['cache_hits']['motion']==result['cache_hits']['audio']==2
+        original=json.loads((source.directory/'jobs'/job['id']/'blocks.json').read_text())
+        after=json.loads((destination.directory/'jobs'/rebuilt['id']/'blocks.json').read_text())
+        assert [row['narration'] for row in original['scenes']]==[row['narration'] for row in after['scenes']]
+        for before,row in zip(original['scenes'],after['scenes']):
+&gt;           assert file_hash(before['image'])==file_hash(row['image'])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_job_archives_v7.py:103:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+studio/story_reference_analysis.py:32: in file_hash
+    with Path(path).open("rb") as stream:
+         ^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:1162: in __init__
+    super().__init__(*args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;[AttributeError("'PosixPath' object has no attribute '_raw_paths'") raised in repr()] PosixPath object at 0x7f65c6b88740&gt;
+args = ({'actual_provider': {'ai_generated': False, 'method': 'Pillow fixed-palette quantization; no reference image/video in...'cache_key': 'b12208a5752a0296c40341bdfd35b6cc3f97aeba5ea2f3d4c9727552b809419a', 'duration': 0, 'format': 'PNG', ...},)
+paths = []
+arg = {'actual_provider': {'ai_generated': False, 'method': 'Pillow fixed-palette quantization; no reference image/video ins..., 'cache_key': 'b12208a5752a0296c40341bdfd35b6cc3f97aeba5ea2f3d4c9727552b809419a', 'duration': 0, 'format': 'PNG', ...}
+path = {'actual_provider': {'ai_generated': False, 'method': 'Pillow fixed-palette quantization; no reference image/video ins..., 'cache_key': 'b12208a5752a0296c40341bdfd35b6cc3f97aeba5ea2f3d4c9727552b809419a', 'duration': 0, 'format': 'PNG', ...}
+
+    def __init__(self, *args):
+        paths = []
+        for arg in args:
+            if isinstance(arg, PurePath):
+                if arg._flavour is not self._flavour:
+                    # GH-103631: Convert separators for backwards compatibility.
+                    paths.append(arg.as_posix())
+                else:
+                    paths.extend(arg._raw_paths)
+            else:
+                try:
+                    path = os.fspath(arg)
+                except TypeError:
+                    path = arg
+                if not isinstance(path, str):
+&gt;                   raise TypeError(
+                        "argument should be a str or an os.PathLike "
+                        "object where __fspath__ returns a str, "
+                        f"not {type(path).__name__!r}")
+E                   TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'dict'
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py:373: TypeError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,14 @@
+
+Running 1 test using 1 worker
+
+(node:442322) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  1 tests/story-job-archives-v7.spec.ts:7:1 › Native completed Story ZIP immediately rebuilds in a fresh store with the original media (15.9s)
+
+  1 passed (16.8s)
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.0
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.0
+npm notice To update run: npm install -g npm@12.2.0
+npm notice
