@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image,ImageDraw
 import pytest
 
+from studio import render
 from studio.media import probe
 from studio.models import ProjectConfig
 from studio.render import execute
@@ -18,7 +19,17 @@ def frame(path,time):
     return np.frombuffer(result.stdout,dtype=np.uint8).reshape((360,640,3)).astype(float)
 
 
-def test_zoom_has_visible_motion_returns_to_start_and_preserves_duration(tmp_path):
+@pytest.mark.parametrize('lossless', [False, True], ids=['production-h264', 'exact-lossless-frames'])
+def test_zoom_has_visible_motion_returns_to_start_and_preserves_duration(tmp_path, monkeypatch, lossless):
+    if lossless:
+        codec = render._codec
+        def lossless_codec(config, preview=False):
+            args = codec(config, preview)
+            args[args.index('-crf') + 1] = '0'
+            return args
+        # Run the complete production graph with only quantization disabled.
+        # No rendering stage, timeline, motion filter or verification is mocked.
+        monkeypatch.setattr(render, '_codec', lossless_codec)
     image=Image.new('RGB',(640,360),'#20242c');draw=ImageDraw.Draw(image)
     for x in range(0,640,40):draw.line((x,0,x,359),fill='#d8b15c',width=4)
     for y in range(0,360,40):draw.line((0,y,639,y),fill='#5cbbd8',width=4)
@@ -43,8 +54,23 @@ def test_zoom_has_visible_motion_returns_to_start_and_preserves_duration(tmp_pat
     end_area,end_bounds=red_geometry(end)
     assert middle_area>start_area*1.35
     assert middle_bounds!=start_bounds
-    # H.264 compression changes individual pixels even when the raw first and
-    # last zoompan frames are identical. Require the actual marker to return
-    # to its original bounds and area rather than testing encoder noise.
-    assert end_bounds==start_bounds
-    assert end_area==pytest.approx(start_area,rel=.01)
+    if lossless:
+        # A changed endpoint anywhere in the full decoded frame is a failure.
+        assert np.array_equal(start, end)
+        assert end_bounds == start_bounds
+        assert end_area == start_area
+    else:
+        # FFmpeg 6's lossy H.264 loses 29 threshold-red boundary pixels here
+        # (1.75% area), although its CRF0 endpoints are byte-for-byte equal.
+        # Permit one boundary pixel, at most one edge's worth of area; require
+        # an intact 37x37 marker core and subpixel centroid return as well.
+        assert max(abs(a-b) for a,b in zip(start_bounds,end_bounds)) <= 1
+        edge = max(start_bounds[2]-start_bounds[0]+1, start_bounds[3]-start_bounds[1]+1)
+        assert abs(end_area-start_area) <= edge
+        centroids=[]
+        for value in (start,end):
+            mask=(value[:,:,0]>180)&(value[:,:,1]<80)&(value[:,:,2]<80)
+            assert mask[102:139,432:469].all()
+            y,x=np.where(mask)
+            centroids.append((x.mean(),y.mean()))
+        assert np.max(np.abs(np.array(centroids[0])-centroids[1])) <= .25

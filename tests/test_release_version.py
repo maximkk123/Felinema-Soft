@@ -36,7 +36,10 @@ def test_stale_native_version_is_rejected(tmp_path):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / relative, target)
     path = tmp_path / 'desktop/version_info.txt'
-    path.write_text(path.read_text().replace('filevers=(0, 9, 0, 0)', 'filevers=(0, 8, 0, 0)'))
+    current = 'filevers=' + str(tuple(map(int, __version__.split('.'))) + (0,))
+    original = path.read_text(encoding='utf-8')
+    assert original.count(current) == 1
+    path.write_text(original.replace(current, 'filevers=(0, 0, 0, 0)'), encoding='utf-8')
     with pytest.raises(ValueError, match='Native numeric'):
         check_version(tmp_path)
 

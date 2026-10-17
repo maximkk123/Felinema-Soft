@@ -16,7 +16,22 @@ BRANCH = 'codex/release-receipts'
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
-def summary(evidence: Path) -> dict:
+def failure_diagnostic(failure) -> str:
+    """Opt-in diagnostic for the workflow's synthetic test suite, never logs/env."""
+    from studio.runtime import redact
+    body = '\n'.join(filter(None, (failure.get('message', ''), failure.text or '')))
+    body = redact(body)
+    for name in ('GH_TOKEN', 'GITHUB_TOKEN'):
+        value = os.environ.get(name)
+        if value and len(value) > 6:
+            body = body.replace(value, '[REDACTED]')
+    body = re.sub(r'(?i)(https?://)[^/\s:@]+:[^/@\s]+@', r'\1[REDACTED]@', body)
+    body = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', body)
+    body = ''.join(char for char in body if char in '\n\t' or ord(char) >= 32)
+    return body[-2000:]
+
+
+def summary(evidence: Path, *, include_test_diagnostics=False) -> dict:
     result = {'reports': [], 'failures': []}
     for path in sorted(evidence.rglob('*tests.xml')):
         try: cases = list(ET.parse(path).getroot().iter('testcase'))
@@ -29,10 +44,11 @@ def summary(evidence: Path) -> dict:
             failure = case.find('failure')
             if failure is None: failure = case.find('error')
             if failure is not None:
-                # Test names identify the exact failing fixture without copying
-                # arbitrary exception text, environment, project text or logs.
-                result['failures'].append({'test': case.get('name', '')[:180], 'class': case.get('classname', '')[:180],
-                                           'artifact_path': path.relative_to(evidence).as_posix()})
+                row = {'test': case.get('name', '')[:180], 'class': case.get('classname', '')[:180],
+                       'artifact_path': path.relative_to(evidence).as_posix()}
+                if include_test_diagnostics:
+                    row['diagnostic'] = failure_diagnostic(failure)
+                result['failures'].append(row)
     result['failures'] = result['failures'][:20]
     return result
 
@@ -90,6 +106,8 @@ def main():
     parser.add_argument('--check-result', required=True)
     parser.add_argument('--publish-result', required=True)
     parser.add_argument('--evidence', type=Path, required=True)
+    parser.add_argument('--include-test-diagnostics', action='store_true',
+                        help='Include redacted bounded failures from this workflow synthetic test suite only')
     args = parser.parse_args()
     repo, tag = os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_REF_NAME']
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
@@ -100,7 +118,7 @@ def main():
     receipt = {'schema': 1, 'tag': tag, 'commit': commit, 'kind': args.kind,
         'checks': args.check_result, 'publication': args.publish_result,
         'run_url': f'https://github.com/{repo}/actions/runs/{run}/attempts/{attempt}',
-        'tests': summary(args.evidence), 'native_proofs': []}
+        'tests': summary(args.evidence, include_test_diagnostics=args.include_test_diagnostics), 'native_proofs': []}
     for name in ('desktop-smoke.json', 'packaged-story-verification.json'):
         for path in args.evidence.rglob(name):
             data = json.loads(path.read_text(encoding='utf-8'))

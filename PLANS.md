@@ -819,6 +819,64 @@ reserve показаны отдельно, не складываются в дв
 course-costs-account-publisher-integration.xml и course-costs-merged-browser.*.
 B-L005603 остаётся partial без live invoice и платного LLM proof.
 
+## Исправление релизных проверок 0.9.1, 17 октября 2026
+
+Source Actions для неизменяемого v0.9.0 (2a5e6a4) завершился 73 failures / 6 skips
+из 1257, публикация исходников пропущена. Создана отдельная ветка исправления от
+этого тега; новые feature-ветки в неё не включаются, существующий тег не переносится.
+Подтверждена утечка временного ESPEAK_DATA_PATH из desktop fixture: delenv при
+изначально отсутствующей переменной не регистрировал восстановление. Настоящий
+системный eSpeak наследовал несуществующие голосовые данные, ломая следующие
+проверки readiness/Story. Локальный setup wrapper эту утечку маскировал.
+
+На настоящем native eSpeak с сохранением унаследованного ESPEAK_DATA_PATH:
+до исправления 3 failed / 2 passed; после исправления 87 passed / 0 skipped,
+17.71 s, включая фактический локальный Story/Hook, readiness и release guards.
+Оба JUnit сохранены в docs/demo/v7/release-0.9.1/. Fixture теперь явно проверяет
+полное восстановление ранее отсутствующих и заданных переменных. Production
+readiness не ослаблялся. Native zoom проходит локально на FFmpeg 7.1; отдельное
+воспроизведение Ubuntu 24.04 / FFmpeg 6 ещё требуется для остальных CI-причин.
+
+Версия согласована как 0.9.1 во всех metadata/lockfiles без обновления зависимостей;
+check_version и frontend build прошли. В receipts добавлена только явная опция
+коротких очищенных ошибок собственного synthetic CI: не более 20 × 2000 символов,
+redact ключей/токенов/URL credentials, без stdout/stderr/env. Проверки публикации,
+неизменяемых assets и concurrent receipts сохранены; добавлены проверки очистки.
+Release notes docs/releases/v0.9.1.md сохраняют ограничения ТЗ и отдельные условия
+появления исходников/Windows assets. Следующий шаг: независимый полный Ubuntu
+прогон, необходимые точечные исправления, review родителем и новый тег v0.9.1
+только после проверок; затем получение фактических source/Windows receipts.
+Полная приёмка ТЗ и Windows/AE/API/объектное движение/4K не объявлены завершёнными.
+
+Дополнение 0.9.1: независимый Ubuntu 24.04 / FFmpeg 6.1.1 воспроизвёл отдельный
+zoom false failure. У lossy H.264 xMax красного порога 470→469, area1654→1625
+(−1.75%), centroidΔx−0.177px, всё внутреннее37×37 ядро сохранено. Тот же полный
+production execute с единственным тестовым codec override CRF0 дал побайтно
+одинаковые первый/последний RGB кадры SHA482d5548…; эффект и длительность не
+менялись. Добавлена отдельная точная lossless проверка и ограниченная геометрия
+обычного H.264: ≤1px границы, ≤одного ребра area, целое ядро, ≤0.25px centroid.
+Обе проверки сохраняют visible motion, peak area >35% и duration, не пропускаются.
+Ubuntu2passed/3.03s; red/green JUnit и точные измерения сохранены рядом с eSpeak
+доказательствами. Полный Ubuntu/Windows/точный новый тег пока проверяются отдельно.
+
+Продолжение Ubuntu-проверки 0.9.1: полный snapshot ac474de получил1251passed,
+6failed,2skipped/453.77s; исходный неуспешный JUnit сохранён. Один boundary failure
+от отсутствующего frontend/dist в ручном snapshot: после добавления проверенного
+build точный test1passed, отчёт сохранён. Помимо уже разобранного zoom, выявлены
+2PTS failure (отдельный production fix root) и2Arabic bounds failure.
+
+Arabic trace доказал test-only расхождение: пиксельный helper не передавал fontsdir,
+libass подменял Noto Sans Arabic на системный DejaVuSans-Bold, хотя измерение
+использовало bundled Noto. Production preview/export уже указывают assets/fonts.
+Helper приведён к настоящему production invocation, все прежние строгие размеры,
+границы и2строки сохранены; дополнительно проверяется фактически выбранный font.
+Поздний fallback пунктуации допустим (Noto Hebrew не содержит U+002E), отсутствие
+шрифта для glyph запрещено. Финальные Ubuntu15passed/20.90s включают7pixel tests,
+5реальныхpreview и3полныхlocalmultilingualvideo; local7passed/1.49s. Production
+размеры/масштаб/тайминги не менялись. Отчёты docs/demo/v7/release-0.9.1/.
+Следующий шаг: объединить PTS commit b3806d4 и повторить весь Ubuntu набор по
+точному финальному HEAD; два optional model/photo skips явно остаются в отчёте.
+
 ### 2026-10-17 — exact reference PTS on Ubuntu release runtime
 
 - Reproduced the release suite in Ubuntu 24.04 / FFmpeg 6.1.1: 1251 passed,
@@ -1003,3 +1061,9 @@ complete claim coverage и реальному long-form качеству ост�
 - Release 0.9.1 exact source21e9a5b finished Ubuntu24.04 verification:1263 passed,
   2 explicit optional skips /440.52s; native API/worker headless check passed.
   New immutable tag sent for remote CI/publication, whose result remains pending.
+Объединение release checkpoint: subtitle fix98d9b0e и PTS b3806d4 перенесённый
+как0969265 находятся на отдельной release-ветке от v0.9.0. PLANS сохраняет обе
+новые записи; пострелизные feature-ветки root не подтягивались. Release notes
+0.9.1 теперь явно включают production PTS fix и v3 analysis identity.
+Следующий обязательный шаг — полный повтор Ubuntu по этому объединённому HEAD
+с собранным frontend/dist, затем exact-tag Actions; push/tag пока не выполнены.

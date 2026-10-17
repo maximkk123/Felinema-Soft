@@ -193,19 +193,31 @@ def test_packaged_voice_requires_complete_data_and_license(tmp_path):
     assert (str(data), 'desktop/bin/espeak-ng-data') in datas
 
 
-def test_packaged_voice_environment_uses_bundled_data(monkeypatch, tmp_path):
+@pytest.mark.parametrize('parent_voice_configured', [False, True])
+def test_packaged_voice_environment_uses_bundled_data(monkeypatch, tmp_path, parent_voice_configured):
     voice = tmp_path / 'desktop/bin/espeak-ng.exe'
     voice.parent.mkdir(parents=True)
     voice.write_bytes(b'fixture')
-    monkeypatch.setattr(app, 'resource_root', lambda: tmp_path)
-    monkeypatch.delenv('FELINEMA_ESPEAK', raising=False)
-    monkeypatch.delenv('ESPEAK_DATA_PATH', raising=False)
-    # Restore all environment mutations through pytest's monkeypatch.
-    for name in ('FELINEMA_DATA', 'PYTHONUTF8', 'PYTHONIOENCODING', 'PATH', 'QT_API'):
-        monkeypatch.setenv(name, app.os.environ.get(name, ''))
-    app.configure_environment(tmp_path / 'data')
-    assert app.os.environ['FELINEMA_ESPEAK'] == str(voice)
-    assert app.os.environ['ESPEAK_DATA_PATH'] == str(voice.parent)
+    voice_names = ('FELINEMA_ESPEAK', 'ESPEAK_DATA_PATH')
+    for name in voice_names:
+        if parent_voice_configured:
+            monkeypatch.setenv(name, 'parent-voice-configuration')
+        else:
+            monkeypatch.delenv(name, raising=False)
+    names = (*voice_names, 'FELINEMA_DATA', 'PYTHONUTF8', 'PYTHONIOENCODING', 'PATH', 'QT_API')
+    before = {name: app.os.environ.get(name) for name in names}
+    with monkeypatch.context() as isolated:
+        isolated.setattr(app, 'resource_root', lambda: tmp_path)
+        # delenv does not register undo when a key was absent. Register every
+        # production mutation first, then exercise real missing-key discovery.
+        for name in names:
+            isolated.setenv(name, app.os.environ.get(name, ''))
+        for name in voice_names:
+            isolated.delenv(name)
+        app.configure_environment(tmp_path / 'data')
+        assert app.os.environ['FELINEMA_ESPEAK'] == str(voice)
+        assert app.os.environ['ESPEAK_DATA_PATH'] == str(voice.parent)
+    assert {name: app.os.environ.get(name) for name in names} == before
 
 
 def test_windowed_engine_initializes_streams_before_uvicorn(tmp_path, monkeypatch):
