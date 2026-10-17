@@ -3,8 +3,8 @@
   "sha256": "5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60",
   "line_count": 6074,
   "status_counts": {
-    "partial": 1126,
-    "implemented_unverified": 657,
+    "partial": 1128,
+    "implemented_unverified": 655,
     "external_blocker": 31,
     "verified": 8,
     "in_progress": 40
@@ -19589,9 +19589,12 @@
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_factual_publisher_v7.py"
+        "tests/test_factual_publisher_v7.py",
+        "autotube/metadata.py",
+        "autotube/publisher.py",
+        "tests/test_factual_publication_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
         "docs/demo/v7/python-regression.xml",
@@ -19614,7 +19617,10 @@
         "docs/demo/v7/factual-publisher/contracts.xml",
         "docs/demo/v7/factual-publisher/ascii-media.xml",
         "docs/demo/v7/factual-publisher/browser.xml",
-        "docs/demo/v7/factual-publisher/language-regression.xml"
+        "docs/demo/v7/factual-publisher/language-regression.xml",
+        "docs/demo/v7/factual-publication/README.md",
+        "docs/demo/v7/factual-publication/regression.xml",
+        "docs/demo/v7/factual-publication/ownership.xml"
       ],
       "missing_work": "Automatic reliable classification of arbitrary topics, specialized verification routes, and autonomous selection of another eligible candidate remain. The explicit general category cannot by itself prove an arbitrary topic is non-sensitive.",
       "blockers": [],
@@ -19626,7 +19632,7 @@
       ],
       "source_text": "42.6. Для детских, медицинских, финансовых, правовых, политических, новостных\nи других чувствительных тем нужны соответствующие ограничения и достоверность.\nНаличие большого спроса не разрешает выдумывать утверждения или создавать\nопасные инструкции. Если текущий режим не обеспечивает нужной проверки,\nавтопилот пропускает такой кандидат, не требует обязательного участия пользователя\nв каждом выпуске и не имитирует экспертность рассказчика.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "remaining": "Automatic reliable classification of arbitrary topics, specialized verification routes, and autonomous selection of another eligible candidate remain. The explicit general category cannot by itself prove an arbitrary topic is non-sensitive."
     },
     {
@@ -19925,9 +19931,12 @@
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_factual_publisher_v7.py"
+        "tests/test_factual_publisher_v7.py",
+        "autotube/metadata.py",
+        "autotube/publisher.py",
+        "tests/test_factual_publication_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -19950,11 +19959,14 @@
         "docs/demo/v7/factual-publisher/contracts.xml",
         "docs/demo/v7/factual-publisher/ascii-media.xml",
         "docs/demo/v7/factual-publisher/browser.xml",
-        "docs/demo/v7/factual-publisher/language-regression.xml"
+        "docs/demo/v7/factual-publisher/language-regression.xml",
+        "docs/demo/v7/factual-publication/README.md",
+        "docs/demo/v7/factual-publication/regression.xml",
+        "docs/demo/v7/factual-publication/ownership.xml"
       ],
       "missing_work": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. Sensitive capability classification is incomplete.",
       "blockers": [],
-      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth. A distinct immutable final ledger now binds all prepared narration/commentary/hook/alias synthesis plus captions and packaging to the original proof before TTS; quoted bounded review, exact late checks and no-new-call replay are exercised with real local media. The configured publisher is restored before the same final pair: one quoted frozen request, locked supplied variants, strict export limits, exact renderer/reconcile metadata, no late generation. Existing v1 bindings retain their original quote. Real ASCII-default-codec media and self-seeding real-API Chromium proofs pass.",
+      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth. A distinct immutable final ledger now binds all prepared narration/commentary/hook/alias synthesis plus captions and packaging to the original proof before TTS; quoted bounded review, exact late checks and no-new-call replay are exercised with real local media. The configured publisher is restored before the same final pair: one quoted frozen request, locked supplied variants, strict export limits, exact renderer/reconcile metadata, no late generation. Existing v1 bindings retain their original quote. Real ASCII-default-codec media and self-seeding real-API Chromium proofs pass. Accepted hashtag tokens now become the exact HTTP description footer; a prevoice UTF-8 envelope and strict measured metadata prevent late truncation. The accepted final input/review binds the complete publication fields; actual localhost upload/readback preserves the full MP4 and snippet, while tampering and invalid export sizes send no requests.",
       "last_reconciled": "2026-10-17",
       "source_lines": [
         1815,
@@ -19962,7 +19974,7 @@
       ],
       "source_text": "43.6. Для фактических тем сохраняй происхождение важных утверждений, дату данных\nи отличай установленное, оценку и гипотезу. Для вымысла не требуй бессмысленного\nфактчекинга придуманного мира; но не маскируй сгенерированную сцену под реальную\nхронику. Запрет обязательного исследования любой Story не запрещает исследование\nниши и нужную проверку автоматически выбранной фактической темы.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "remaining": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. Sensitive capability classification is incomplete."
     },
     {
@@ -22713,9 +22725,12 @@
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_factual_publisher_v7.py"
+        "tests/test_factual_publisher_v7.py",
+        "autotube/metadata.py",
+        "autotube/publisher.py",
+        "tests/test_factual_publication_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -22734,11 +22749,14 @@
         "docs/demo/v7/factual-publisher/contracts.xml",
         "docs/demo/v7/factual-publisher/ascii-media.xml",
         "docs/demo/v7/factual-publisher/browser.xml",
-        "docs/demo/v7/factual-publisher/language-regression.xml"
+        "docs/demo/v7/factual-publisher/language-regression.xml",
+        "docs/demo/v7/factual-publication/README.md",
+        "docs/demo/v7/factual-publication/regression.xml",
+        "docs/demo/v7/factual-publication/ownership.xml"
       ],
       "missing_work": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality and reliable sensitive-topic routing remain. Automated acceptance is not expert certification.",
       "blockers": [],
-      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text. Final source/display/synthesis provenance, full translated audio and hook/commentary reach the actual local MP4; late new packaging words and changed publication metadata are blocked. Original ledger remains separate. Publisher-generated description/hashtags now enter the same bound final review and actual finalized metadata; stale response or new post-review packaging is blocked before completion/publication.",
+      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text. Final source/display/synthesis provenance, full translated audio and hook/commentary reach the actual local MP4; late new packaging words and changed publication metadata are blocked. Original ledger remains separate. Publisher-generated description/hashtags now enter the same bound final review and actual finalized metadata; stale response or new post-review packaging is blocked before completion/publication. Accepted hashtag tokens now become the exact HTTP description footer; a prevoice UTF-8 envelope and strict measured metadata prevent late truncation. The accepted final input/review binds the complete publication fields; actual localhost upload/readback preserves the full MP4 and snippet, while tampering and invalid export sizes send no requests.",
       "last_reconciled": "2026-10-17",
       "source_lines": [
         2037,
@@ -22746,7 +22764,7 @@
       ],
       "source_text": "A39. Нет выдуманных личных тестов, опыта, доходов, подтверждений источников;\nфактический формат не скрывает художественную реконструкцию под реальную хронику.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "remaining": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality and reliable sensitive-topic routing remain. Automated acceptance is not expert certification."
     },
     {
@@ -70391,14 +70409,18 @@
         "end": 5406
       },
       "requirement": "Изменение курса создаёт новую версию для будущей работы. Уже начатые jobs\nсохраняют свои снимки. Уже понесённые расходы, неопределённые платные запросы\nи резервы не обнуляются при смене ниши, модели, API-ключа или пресета бюджета.\nДля Edits/AutoCut/General необходимость пополнять исходники сохраняется;\nStory/Faceless по настроенному курсу работают без такого участия.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
         "autotube/courses.py",
         "studio/budget.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/router.py",
+        "frontend/src/CourseApproval.tsx",
+        "tests/test_active_course_revision_v7.py",
+        "frontend/tests/course-revision-v7.spec.ts"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -70406,10 +70428,23 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "fresh_tests",
+          "artifact": "docs/demo/v7/course-revision-final.xml",
+          "result": "38 Python passed in 5.35s",
+          "scope": "Explicit active-course candidate copy, exact identity/concurrency, pending draft and historical evidence preserved; immutable financial and episode snapshots retained. No new model permission or approval copied."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-revision-browser-final.xml",
+          "result": "1 Chromium passed in 3.3s",
+          "details": "docs/ACTIVE_COURSE_REVISION_V7_RU.md",
+          "scope": "Real local active-course revision, exact stored reference/topics, edit/later/reload/approve; no generation on revision/reload and no new paid/publishing/scheduler permission. No artistic quality or external billing claim."
         }
       ],
       "missing_work": [
-        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication."
+        "Full scheduled multi-episode/new-month acceptance, API-key/model/budget-preset changes and actual publication destination remain separate from the verified course-revision snapshot/financial preservation path."
       ],
       "blockers": [],
       "source_lines": [
@@ -70419,7 +70454,7 @@
       "source_text": "Изменение курса создаёт новую версию для будущей работы. Уже начатые jobs\nсохраняют свои снимки. Уже понесённые расходы, неопределённые платные запросы\nи резервы не обнуляются при смене ниши, модели, API-ключа или пресета бюджета.\nДля Edits/AutoCut/General необходимость пополнять исходники сохраняется;\nStory/Faceless по настроенному курсу работают без такого участия.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication."
+        "Full scheduled multi-episode/new-month acceptance, API-key/model/budget-preset changes and actual publication destination remain separate from the verified course-revision snapshot/financial preservation path."
       ]
     },
     {
@@ -70673,13 +70708,18 @@
         "end": 5464
       },
       "requirement": "Менять профиль можно явным действием пользователя «Изменить стиль» или\n«Выбрать направление заново» с просмотром результата и новой версией.\nАвтоанализ очередного сюжета, смена месяца или перезапуск не меняют его сами.\nПри переключении модели/исполнителя сохраняй стиль и проверяй совместимость.\nЕсли доступный fallback не выдерживает профиль, не объявляй его равноценным\nи не применяй скрыто только потому, что он дешевле.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/courses.py",
         "autotube/originality.py",
         "autotube/workflows.py",
         "autotube/story.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/router.py",
+        "frontend/src/CourseApproval.tsx",
+        "frontend/src/ChannelWorkspace.tsx",
+        "tests/test_active_course_revision_v7.py",
+        "frontend/tests/course-revision-v7.spec.ts"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -70687,10 +70727,23 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "fresh_tests",
+          "artifact": "docs/demo/v7/course-revision-final.xml",
+          "result": "38 Python passed in 5.35s",
+          "scope": "Explicit active-course candidate copy, exact identity/concurrency, pending draft and historical evidence preserved; immutable financial and episode snapshots retained. No new model permission or approval copied."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-revision-browser-final.xml",
+          "result": "1 Chromium passed in 3.3s",
+          "details": "docs/ACTIVE_COURSE_REVISION_V7_RU.md",
+          "scope": "Real local active-course revision, exact stored reference/topics, edit/later/reload/approve; no generation on revision/reload and no new paid/publishing/scheduler permission. No artistic quality or external billing claim."
         }
       ],
       "missing_work": [
-        "Produce six different stories across two similar-topic channels, inspect stable style and content novelty; exercise semantic duplicates/translations/concurrency/fallback, distinguishing mocks from real renders."
+        "Live generated style correspondence and compatible fallback across models; multi-episode artistic acceptance of section 27 remains separate from the verified explicit revision workflow."
       ],
       "blockers": [],
       "source_lines": [
@@ -70700,7 +70753,7 @@
       "source_text": "Менять профиль можно явным действием пользователя «Изменить стиль» или\n«Выбрать направление заново» с просмотром результата и новой версией.\nАвтоанализ очередного сюжета, смена месяца или перезапуск не меняют его сами.\nПри переключении модели/исполнителя сохраняй стиль и проверяй совместимость.\nЕсли доступный fallback не выдерживает профиль, не объявляй его равноценным\nи не применяй скрыто только потому, что он дешевле.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Produce six different stories across two similar-topic channels, inspect stable style and content novelty; exercise semantic duplicates/translations/concurrency/fallback, distinguishing mocks from real renders."
+        "Live generated style correspondence and compatible fallback across models; multi-episode artistic acceptance of section 27 remains separate from the verified explicit revision workflow."
       ]
     },
     {
@@ -71521,7 +71574,11 @@
         "autotube/service.py",
         "frontend/src/ChannelWorkspace.tsx",
         "autotube/models.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/router.py",
+        "frontend/src/CourseApproval.tsx",
+        "tests/test_active_course_revision_v7.py",
+        "frontend/tests/course-revision-v7.spec.ts"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -71536,10 +71593,23 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "fresh_tests",
+          "artifact": "docs/demo/v7/course-revision-final.xml",
+          "result": "38 Python passed in 5.35s",
+          "scope": "Explicit active-course candidate copy, exact identity/concurrency, pending draft and historical evidence preserved; immutable financial and episode snapshots retained. No new model permission or approval copied."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-revision-browser-final.xml",
+          "result": "1 Chromium passed in 3.3s",
+          "details": "docs/ACTIVE_COURSE_REVISION_V7_RU.md",
+          "scope": "Real local active-course revision, exact stored reference/topics, edit/later/reload/approve; no generation on revision/reload and no new paid/publishing/scheduler permission. No artistic quality or external billing claim."
         }
       ],
       "missing_work": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Full automatic production acceptance after explicit trust; browser proved explicit-user revision provenance, existing focused contracts cover saved trust and legacy unknown authority."
       ],
       "blockers": [],
       "source_lines": [
@@ -71549,7 +71619,7 @@
       "source_text": "Если пользователь явно выбирает полностью доверить первоначальный выбор\nсофту, сохрани это отдельной настройкой. Не трактуй отсутствие референсов,\nпустую нишу или закрытие карточки как такое разрешение. В отчёте различай\nпрофиль, одобренный пользователем, и профиль, принятый по его явному\nразрешению на автовыбор. Возможность просмотра и изменения остаётся.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Full automatic production acceptance after explicit trust; browser proved explicit-user revision provenance, existing focused contracts cover saved trust and legacy unknown authority."
       ]
     },
     {
@@ -71662,7 +71732,11 @@
         "autotube/service.py",
         "frontend/src/ChannelWorkspace.tsx",
         "autotube/models.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/router.py",
+        "frontend/src/CourseApproval.tsx",
+        "tests/test_active_course_revision_v7.py",
+        "frontend/tests/course-revision-v7.spec.ts"
       ],
       "validation": "Run relevant behavioral tests and create the requested real local/API artifact where available; inspect frames, audio, subtitles and saved configuration, recording external blockers explicitly.",
       "evidence": [
@@ -71677,10 +71751,23 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "fresh_tests",
+          "artifact": "docs/demo/v7/course-revision-final.xml",
+          "result": "38 Python passed in 5.35s",
+          "scope": "Explicit active-course candidate copy, exact identity/concurrency, pending draft and historical evidence preserved; immutable financial and episode snapshots retained. No new model permission or approval copied."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-revision-browser-final.xml",
+          "result": "1 Chromium passed in 3.3s",
+          "details": "docs/ACTIVE_COURSE_REVISION_V7_RU.md",
+          "scope": "Real local active-course revision, exact stored reference/topics, edit/later/reload/approve; no generation on revision/reload and no new paid/publishing/scheduler permission. No artistic quality or external billing claim."
         }
       ],
       "missing_work": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Full multi-month automatic production acceptance and historical migration across all deployed versions; explicit active revision and retained financial/job snapshots are freshly verified."
       ],
       "blockers": [],
       "source_lines": [
@@ -71690,7 +71777,7 @@
       "source_text": "Отклонение нового кандидата не удаляет прежний действующий профиль канала,\nего историю, бюджет и готовые видео. Если пользователь пересматривает нишу\nдействующего канала, старый курс сохраняется до явного принятия замены\nили выбранной им остановки расписания. Старые одобрения не сбрасываются\nпри обновлении приложения или начале нового месяца. Не приписывай\nисторическим автопрофилям одобрение, которого пользователь не давал.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Full multi-month automatic production acceptance and historical migration across all deployed versions; explicit active revision and retained financial/job snapshots are freshly verified."
       ]
     },
     {

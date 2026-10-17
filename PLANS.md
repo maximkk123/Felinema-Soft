@@ -969,3 +969,22 @@ revision-config/completion на retry были переданы автору и 
 отдельная local mapping, cache-only/no-publication, никакого переноса paid authority.
 Следующий шаг: интеграция root и общий regression; работа по sensitive routing,
 complete claim coverage и реальному long-form качеству остаётся открытой.
+
+### 2026-10-17 — active-course revision and exact factual publication integration
+
+- Integrated explicit active-course → editable candidate → separate approval.
+  Frozen episodes, existing active version, evidence dates and pending edits stay
+  preserved; no model call or new spending authority accompanies this action.
+- Integrated the complete reviewed hashtag/source/chapter UTF-8 envelope before
+  voice generation and exact final publication metadata binding. The actual
+  network adapter validates it before OAuth/HTTP; external publishing was not run.
+- Combined course/cost/factual regression: 87 passed /41.87 s. Two Chromium
+  scenarios passed without skips from fresh stores: saved active-course revision
+  and final-spoken evidence browser. Runner owns separate data for both.
+- Evidence: docs/demo/v7/course-publication-merged.xml and
+  docs/demo/v7/course-publication-integration. The agent's separate real localhost
+  MP4 upload/readback proof remains in docs/demo/v7/factual-publication.
+- Remaining work: exact graduated account pricing and carry projection, sealed
+  factual project transfer, automatic world extraction, imported font fallback,
+  other outstanding spec rows and external acceptance blockers. A release or
+  checkpoint does not imply complete V7 acceptance.

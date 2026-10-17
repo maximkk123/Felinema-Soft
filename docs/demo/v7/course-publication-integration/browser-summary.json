@@ -1,0 +1,44 @@
+{
+  "code_commit": "a79e804f211c145cd8fabaacbcae44d6194c338f",
+  "tracked_changes": [
+    "scripts/verify_browser_groups.py"
+  ],
+  "groups": {
+    "course-revision-v7": {
+      "files": [
+        "course-revision-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-course-publication-merged-20261017/course-revision-v7/data",
+      "url": "http://127.0.0.1:52897",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-course-publication-merged-20261017/course-revision-v7/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "factual-spoken-v7": {
+      "files": [
+        "factual-spoken-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-course-publication-merged-20261017/factual-spoken-v7/data",
+      "url": "http://127.0.0.1:47605",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-course-publication-merged-20261017/factual-spoken-v7/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}
