@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="9.307" timestamp="2026-10-17T22:46:49.467315+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_subtitle_font_delivery_v7" name="test_two_track_imported_font_export_reproduces_pixels_and_reuses_voice" time="8.637"><failure message="ValueError: Импортированный шрифт должен быть разрешён по исходным байтам выбранного материала до рендера.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-206/test_two_track_imported_font_e0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f80249f62a0&gt;
+
+    def test_two_track_imported_font_export_reproduces_pixels_and_reuses_voice(tmp_path, monkeypatch):
+        asset = imported_font(tmp_path/'selected.ttf')
+        ctx = context(tmp_path/'data', {asset['id']:asset})
+        raw = settings().model_dump()
+        raw['thumbnail'] = False
+        raw['subtitle_style'].update(font_asset=asset['id'], animation='none', word_mode='phrase',
+                                     bold=False, outline=0, shadow=0, size=54)
+        # Author-supplied mixed-script display text exercises both fallback fonts.
+        # This checks byte/glyph preservation, not the meaning of a translation.
+        for row, text in zip(raw['translations']['subtitles']['segments'],
+                             ['猫回家 — مرحبا بالعالم', '灯照路 — عاد القارب']):
+            row['text'] = text
+        original = run_story(StoryConfig.model_validate(raw), tmp_path/'original', ctx)
+        voice = sha(tmp_path/'original/narration.wav')
+        images = [row['image']['sha256'] for row in original['plan']['scenes']]
+        def forbidden(*args, **kwargs):
+            pytest.fail('Changing subtitle delivery must not generate new media')
+        monkeypatch.setattr('autotube.story._local_speech', forbidden)
+        monkeypatch.setattr('autotube.illustrations.render_illustration', forbidden)
+        monkeypatch.setattr('autotube.local_animation.procedural_animation', forbidden)
+        raw.update(generation_policy='cache_only', subtitles=False, subtitle_delivery={
+            'spoken':{'files':['ass'],'embed':True},
+            'display':{'files':['ass'],'embed':True},'default_track':'none'})
+        config = StoryConfig.model_validate(raw)
+        output = tmp_path/'delivery'
+&gt;       result = run_story(config, output, ctx)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_subtitle_font_delivery_v7.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/story.py:1082: in run_story
+    result = _run_story_impl(config, output_dir, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/story.py:1842: in _run_story_impl
+    subtitle_delivery = deliver_story_subtitles(config, output_dir, temporary, final_duration, ctx,
+studio/story_subtitle_delivery.py:218: in deliver_story_subtitles
+    write_subtitles(cues, style, folder, *config.output_size())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cues = [Cue(start=0.0, end=2.5252291666666666, text='At dusk, the lighthouse lit the shore.', words=[], accent=False, speaker...e(start=2.5252291666666666, end=4.242333333333333, text='The boat returned home.', words=[], accent=False, speaker='')]
+config = Subtitles(enabled=False, export=False, source='manual', cue_timing='timeline', cue_asset_id=None, asset_id=None, cues=...glow=0.0, word_timing_fallback='phrase', font_weight=700, animation='none', position='bottom', max_words=10, margin=55)
+output_dir = PosixPath('/tmp/pytest-of-agent/pytest-206/test_two_track_imported_font_e0/delivery/subtitle-delivery-work/spoken')
+width = 1280, height = 720
+
+    def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width: int, height: int, *, selection_context=None, font_bundle=None, export_fonts=True):
+        from .subtitle_policy import select_subtitle_style
+        config,selection=select_subtitle_style(config,cues,width,height,selection_context)
+        config=_resolved(config)
+        if config.font_asset and (font_bundle is None or font_bundle.asset_id != config.font_asset):
+&gt;           raise ValueError('Импортированный шрифт должен быть разрешён по исходным байтам выбранного материала до рендера.')
+E           ValueError: Импортированный шрифт должен быть разрешён по исходным байтам выбранного материала до рендера.
+
+studio/subtitles.py:229: ValueError</failure></testcase></testsuite></testsuites>

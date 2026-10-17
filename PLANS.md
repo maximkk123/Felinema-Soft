@@ -1421,3 +1421,24 @@ missing controls. Actual Adobe не исполнялся. Следующий ш�
 Ветка codex/v7-dimensional-quotas от3620d9a: исправлен воспроизводимый денежный дефект legacy model-only quota, которая покрывала одновременно входные и выходные токены. Добавлены Decimal-квоты model+unit, запрет двойного задания одной модели, общий пул аккаунта и точная conservation. Неоднозначные legacy единицы теперь unknown, а денежный safety reserve с нулевым количеством сохраняется расходом. UI/API редактируют и сохраняют пары единиц, показывают opening/used/unused/expiry. Неподтверждённые скидки не уменьшают reserve, активные финансовые записи не меняются.
 
 Проверено 141 Python /13.20с, 1 настоящий Chromium /6.4с, production frontend build; независимый review34 Python. Evidence docs/demo/v7/account-dimensional-{final,browser-final,independent-review}.xml, браузерный JSON и просмотренный screenshot account-dimensional-browser/. Реальный browser без route mocks подтвердил unknown→точные квоты, $0.60 cash/$1.50 conservative, save/reload. Все тарифы синтетические, внешних API/публикаций нет. B-L005196 остаётся partial. Далее: настоящее Gemini input/output token basis с полным CountTokens preflight и явным thinking cap, затем описываемый перенос monthly unused quota. Официальный баланс/invoice остаются непроверенными; программные пробелы не отнесены к внешним блокерам.
+
+### 2026-10-17 — portable fonts and merged factual/world/account/AE checks
+
+- Reproduced real integration failure: independent ASS tracks did not receive
+  the imported-font resolver. Both tracks now use the same byte-bound bundle;
+  the root portable ZIP includes fallback families for both languages and its
+  checksum/source identity is recorded in subtitle-delivery.json. Config and
+  original font bytes are unchanged; mov_text still uses the player's fonts.
+-24 combined real-font/delivery tests passed /116.11s. Separate artifact run
+  passed /11.29s: imported Latin + CJK/Arabic ASS rendered from the downloaded
+  ZIP matches runtime RGB exactly, full PCM/image SHA preserved, cache hits2/2/2,
+  both MP4 text tracks verified and video decoded. Original failing report retained.
+  Shareable media and evidence:docs/demo/v7/subtitle-font-delivery/.
+-187 combined account/extraction-lineage/factual-archive/AE checks passed /184.03s.
+  Three fresh Chromium groups passed without skips: dimensional quotas, native
+  factual export→clean import→cache-only worker, imported-font UI/preview/export.
+  The runner builds and labels synthetic editorial seeds explicitly; it does not
+  claim live factual truth, trained image quality, Adobe or Windows acceptance.
+- Narrow immutable0.9.2 Ubuntu full validation is running separately. Next:
+  profile-v2 compatibility, numeric completion migration, sealed re-export,
+  long-source extraction, actual Gemini token accounting and pending requirements.
