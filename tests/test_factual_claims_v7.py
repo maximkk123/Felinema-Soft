@@ -53,6 +53,9 @@ def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
 
 def respondent(prompt):
     data=json.loads(prompt.split('\n',1)[1])
+    if data.get('factual_packaging_provenance'):
+        baseline=data['factual_packaging_provenance']['baseline']
+        return {key:baseline[key] for key in ('title','description','tags','hashtags')}|{'chapter_labels':[row['title'] for row in baseline['chapters']]}
     if prompt.startswith('Return JSON {usable_source_ids'):
         assert data['script_sha256']==digest(data['script'])
         assert data['script']==TEXT or data.get('final_spoken_provenance')
@@ -89,11 +92,11 @@ def test_source_integrity_rejects_invalid_material(change,message):
 
 
 def test_actual_imported_asset_bytes_checked_not_database_hash(tmp_path):
-    path=tmp_path/'note.txt';path.write_text(EXCERPT)
+    path=tmp_path/'note.txt';path.write_text(EXCERPT, encoding='utf-8')
     Store(tmp_path).add_asset({'id':'note','name':'note','path':str(path),'category':'text','hash':digest(EXCERPT),'metadata':{}})
     policy=FactualPolicy(source_mode='provided',sources=(source(url=None,asset_id='note',asset_sha256=digest(EXCERPT)),))
     assert source_rows(policy,tmp_path)[0]['content']==EXCERPT
-    path.write_text('Changed bytes, same database SHA')
+    path.write_text('Changed bytes, same database SHA', encoding='utf-8')
     with pytest.raises(ValueError,match='asset changed'):source_rows(policy,tmp_path)
 
 
@@ -184,7 +187,7 @@ def test_missing_and_unsupported_claims_cannot_reach_media_generation(tmp_path,m
     calls=response_transport(monkeypatch,unsupported)
     with pytest.raises(CreativeRejection,match='unsupported'):workflow.review(TEXT)
     assert len(calls)==1
-    report=json.loads((workflow.directory/'quality_report.json').read_text())
+    report=json.loads((workflow.directory/'quality_report.json').read_text(encoding='utf-8'))
     assert report['status']=='unsupported_claims' and report['claim_ledger']['unsupported_claim_ids']==['C1']
     with pytest.raises(WorkflowError,match='no accepted claim ledger'):workflow.evidence_metadata({'description':''})
 
@@ -205,21 +208,20 @@ def test_real_local_render_and_durable_claim_report(tmp_path,monkeypatch):
     calls=response_transport(monkeypatch,respondent)
     payload=service._payload(episode)
     assert payload['config']['script_text']==TEXT and len(calls)==2
-    # The publisher role is disabled for this fixture; metadata still carries evidence.
-    config.llm.model=''
+    # The configured publisher is reviewed before voice; no late rewrite is allowed.
     with pytest.raises(WorkflowError,match='Final spoken factual review is not accepted'):
         workflow.metadata([],{'title':'Classroom evidence fixture','description':'Technical local demonstration.'})
     job_dir=tmp_path/'render';job_dir.mkdir()
     result=run_story(StoryConfig.model_validate(payload['config']),job_dir,JobContext(tmp_path,'claims-render',lambda _:None,lambda:False,lambda *args:None,execution_context=payload['execution_context']))
-    metadata=workflow.metadata([],json.loads((job_dir/'metadata.json').read_text()))
+    metadata=workflow.metadata([],json.loads((job_dir/'metadata.json').read_text(encoding='utf-8')))
     assert metadata['editorial_review']['claim_ledger']['script_sha256']==digest(TEXT)
     assert metadata['final_spoken_review']['accepted']['spoken_sha256']==digest(TEXT)
     mp4=Path(result['output_path']) if 'output_path' in result else job_dir/'output.mp4'
     assert mp4.is_file(),result
     subprocess.run([ffmpeg(),'-v','error','-i',str(mp4),'-f','null','-'],capture_output=True,check=True,timeout=60)
-    blocks=json.loads((job_dir/'blocks.json').read_text())
+    blocks=json.loads((job_dir/'blocks.json').read_text(encoding='utf-8'))
     assert ' '.join((scene.get('source_narration') or scene['narration']) for scene in blocks['scenes']).split()==TEXT.split()
-    assert len(calls)==4
+    assert len(calls)==5
     target=os.environ.get('FELINEMA_FACTUAL_EVIDENCE')
     if target:
         folder=Path(target);folder.mkdir(parents=True,exist_ok=True)
@@ -228,7 +230,7 @@ def test_real_local_render_and_durable_claim_report(tmp_path,monkeypatch):
         shutil.copy2(workflow.directory/'quality_report.json',folder/'quality-report.json')
         (folder/'render-evidence.json').write_text(json.dumps({'video_sha256':hashlib.sha256(mp4.read_bytes()).hexdigest(),'script':TEXT,
             'script_sha256':digest(TEXT),'blocks':blocks,'metadata':metadata,'decoded':True,'external_api_calls':0,
-            'scope':'Actual local eSpeak/FFmpeg MP4, synthetic local graphics; editorial HTTP contract fixtures only, not factual truth or live model quality.'},ensure_ascii=False,indent=2))
+            'scope':'Actual local eSpeak/FFmpeg MP4, synthetic local graphics; editorial HTTP contract fixtures only, not factual truth or live model quality.'},ensure_ascii=False,indent=2), encoding='utf-8')
 
 
 def test_real_api_loads_factual_evidence_lazily_without_spending(tmp_path,monkeypatch):
