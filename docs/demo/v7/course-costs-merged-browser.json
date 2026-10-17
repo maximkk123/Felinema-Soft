@@ -1,0 +1,27 @@
+{
+  "code_commit": "465d2abaae3102ec3e71551d02af447d53e59c8a",
+  "tracked_changes": [
+    "scripts/verify_browser_groups.py"
+  ],
+  "groups": {
+    "course-costs-v7": {
+      "files": [
+        "course-costs-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/post-09/course-costs/course-costs-v7/data",
+      "url": "http://127.0.0.1:33433",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/post-09/course-costs/course-costs-v7/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

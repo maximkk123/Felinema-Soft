@@ -23,9 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # This test writes a completed scene fixture directly, so it also owns its DB.
 ISOLATED_FIXTURES = {"story-variant-cancel-v7.spec.ts"}
 # These scenarios assert an empty initial history, or require two stores.
-DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts"}
+DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts"}
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
-             "VISUAL_REVIEW", "CREATIVE", "WORLD", "BRAND_VIDEO", "COURSE_VIDEO", "SPOKEN_BROWSER")
+             "VISUAL_REVIEW", "CREATIVE", "WORLD", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "SPOKEN_BROWSER")
 
 
 def free_port():

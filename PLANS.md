@@ -806,3 +806,15 @@ docs/demo/v7/course-costs/. Исходное ТЗ и чужие изменени
 Следующий шаг: review/cherry-pick после helper a1fcf1b (эквивалент5219bd4),
 интеграционная проверка вместе с account admission. API текущей проверки:
 8925, data /workspace/felinema-v7-evidence/course-costs-final-20261017.
+
+## Настройка курса: расходы и неизвестные исходы
+
+Course setup accounting465d2ab (исходныйc9f79e9) объединён с AccountPlan и
+final publisher.62targeted Python passed/11.64s, frontend build passed,
+1fresh Chromium passed. Synthetic финансовые записи названы явно; реальные
+локальные propose/reject/reload не меняют журнал, не отправляют новый POST.
+Подтверждённая стоимость, неизвестный резерв провайдера и внутренний workflow
+reserve показаны отдельно, не складываются в двойной счёт. Отсутствие version
+после ошибки запроса не скрывает расход/unknown outcome. Доказательства:
+course-costs-account-publisher-integration.xml и course-costs-merged-browser.*.
+B-L005603 остаётся partial без live invoice и платного LLM proof.

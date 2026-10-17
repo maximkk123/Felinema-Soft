@@ -19528,9 +19528,10 @@
         "frontend/src/FactualControls.tsx",
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "tests/test_factual_publisher_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
         "docs/demo/v7/python-regression.xml",
@@ -19548,7 +19549,12 @@
         "docs/demo/v7/factual-spoken/story-regression.xml",
         "docs/demo/v7/factual-spoken/full-media-tests.xml",
         "docs/demo/v7/factual-spoken/api-tests.xml",
-        "docs/demo/v7/factual-spoken/browser-tests.xml"
+        "docs/demo/v7/factual-spoken/browser-tests.xml",
+        "docs/demo/v7/factual-publisher/README.md",
+        "docs/demo/v7/factual-publisher/contracts.xml",
+        "docs/demo/v7/factual-publisher/ascii-media.xml",
+        "docs/demo/v7/factual-publisher/browser.xml",
+        "docs/demo/v7/factual-publisher/language-regression.xml"
       ],
       "missing_work": "Automatic reliable classification of arbitrary topics, specialized verification routes, and autonomous selection of another eligible candidate remain. The explicit general category cannot by itself prove an arbitrary topic is non-sensitive.",
       "blockers": [],
@@ -19560,7 +19566,7 @@
       ],
       "source_text": "42.6. Для детских, медицинских, финансовых, правовых, политических, новостных\nи других чувствительных тем нужны соответствующие ограничения и достоверность.\nНаличие большого спроса не разрешает выдумывать утверждения или создавать\nопасные инструкции. Если текущий режим не обеспечивает нужной проверки,\nавтопилот пропускает такой кандидат, не требует обязательного участия пользователя\nв каждом выпуске и не имитирует экспертность рассказчика.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "remaining": "Automatic reliable classification of arbitrary topics, specialized verification routes, and autonomous selection of another eligible candidate remain. The explicit general category cannot by itself prove an arbitrary topic is non-sensitive."
     },
     {
@@ -19858,9 +19864,10 @@
         "frontend/src/FactualControls.tsx",
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "tests/test_factual_publisher_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -19878,11 +19885,16 @@
         "docs/demo/v7/factual-spoken/story-regression.xml",
         "docs/demo/v7/factual-spoken/full-media-tests.xml",
         "docs/demo/v7/factual-spoken/api-tests.xml",
-        "docs/demo/v7/factual-spoken/browser-tests.xml"
+        "docs/demo/v7/factual-spoken/browser-tests.xml",
+        "docs/demo/v7/factual-publisher/README.md",
+        "docs/demo/v7/factual-publisher/contracts.xml",
+        "docs/demo/v7/factual-publisher/ascii-media.xml",
+        "docs/demo/v7/factual-publisher/browser.xml",
+        "docs/demo/v7/factual-publisher/language-regression.xml"
       ],
-      "missing_work": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. The late publisher is temporarily omitted and uncharged; moving it before the bounded final review remains. Sensitive capability classification is incomplete.",
+      "missing_work": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. Sensitive capability classification is incomplete.",
       "blockers": [],
-      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth. A distinct immutable final ledger now binds all prepared narration/commentary/hook/alias synthesis plus captions and packaging to the original proof before TTS; quoted bounded review, exact late checks and no-new-call replay are exercised with real local media.",
+      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth. A distinct immutable final ledger now binds all prepared narration/commentary/hook/alias synthesis plus captions and packaging to the original proof before TTS; quoted bounded review, exact late checks and no-new-call replay are exercised with real local media. The configured publisher is restored before the same final pair: one quoted frozen request, locked supplied variants, strict export limits, exact renderer/reconcile metadata, no late generation. Existing v1 bindings retain their original quote. Real ASCII-default-codec media and self-seeding real-API Chromium proofs pass.",
       "last_reconciled": "2026-10-17",
       "source_lines": [
         1815,
@@ -19890,8 +19902,8 @@
       ],
       "source_text": "43.6. Для фактических тем сохраняй происхождение важных утверждений, дату данных\nи отличай установленное, оценку и гипотезу. Для вымысла не требуй бессмысленного\nфактчекинга придуманного мира; но не маскируй сгенерированную сцену под реальную\nхронику. Запрет обязательного исследования любой Story не запрещает исследование\nниши и нужную проверку автоматически выбранной фактической темы.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
-      "remaining": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. The late publisher is temporarily omitted and uncharged; moving it before the bounded final review remains. Sensitive capability classification is incomplete."
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "remaining": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. Sensitive capability classification is incomplete."
     },
     {
       "id": "A-L01821",
@@ -22640,9 +22652,10 @@
         "frontend/src/FactualControls.tsx",
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "frontend/src/ChannelWorkspace.tsx",
+        "tests/test_factual_publisher_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -22656,11 +22669,16 @@
         "docs/demo/v7/factual-spoken/story-regression.xml",
         "docs/demo/v7/factual-spoken/full-media-tests.xml",
         "docs/demo/v7/factual-spoken/api-tests.xml",
-        "docs/demo/v7/factual-spoken/browser-tests.xml"
+        "docs/demo/v7/factual-spoken/browser-tests.xml",
+        "docs/demo/v7/factual-publisher/README.md",
+        "docs/demo/v7/factual-publisher/contracts.xml",
+        "docs/demo/v7/factual-publisher/ascii-media.xml",
+        "docs/demo/v7/factual-publisher/browser.xml",
+        "docs/demo/v7/factual-publisher/language-regression.xml"
       ],
-      "missing_work": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality, and restoring the separate publisher through prevoice bounded review remain. Automated acceptance is not expert certification.",
+      "missing_work": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality and reliable sensitive-topic routing remain. Automated acceptance is not expert certification.",
       "blockers": [],
-      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text. Final source/display/synthesis provenance, full translated audio and hook/commentary reach the actual local MP4; late new packaging words and changed publication metadata are blocked. Original ledger remains separate.",
+      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text. Final source/display/synthesis provenance, full translated audio and hook/commentary reach the actual local MP4; late new packaging words and changed publication metadata are blocked. Original ledger remains separate. Publisher-generated description/hashtags now enter the same bound final review and actual finalized metadata; stale response or new post-review packaging is blocked before completion/publication.",
       "last_reconciled": "2026-10-17",
       "source_lines": [
         2037,
@@ -22668,8 +22686,8 @@
       ],
       "source_text": "A39. Нет выдуманных личных тестов, опыта, доходов, подтверждений источников;\nфактический формат не скрывает художественную реконструкцию под реальную хронику.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
-      "remaining": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality, and restoring the separate publisher through prevoice bounded review remain. Automated acceptance is not expert certification."
+      "validation": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "remaining": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality and reliable sensitive-topic routing remain. Automated acceptance is not expert certification."
     },
     {
       "id": "A-L02039",
@@ -71627,13 +71645,18 @@
       "requirement": "Подбор другого кандидата тоже может использовать платный LLM: учитывай\nего в расходах настройки канала и показывай статус. Отклонение ниши\nне означает разрешение на неограниченный платный перебор вариантов.",
       "status": "partial",
       "implementation_paths": [
+        "autotube/course_costs.py",
         "autotube/courses.py",
-        "autotube/service.py",
+        "autotube/router.py",
+        "autotube/workflows.py",
+        "studio/cost_attribution.py",
+        "studio/cloud.py",
+        "frontend/src/CourseSetupCosts.tsx",
         "frontend/src/ChannelWorkspace.tsx",
-        "autotube/models.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_course_setup_costs_v7.py",
+        "frontend/tests/course-costs-v7.spec.ts"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "Read-only persisted expense view, exact proposal identity, failed/unknown attempt without candidate, no duplicate charge or provider call on retry/reload, rejection preserves immutable money rows; external billing still requires authorized live verification.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -71646,12 +71669,27 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "fresh_tests",
+          "command": ".venv/bin/python -m pytest tests/test_course_setup_costs_v7.py tests/test_course_candidate_regressions.py tests/test_course_feasibility_v7.py tests/test_autotube_local_roles_v7.py tests/test_setup_cost_attribution_v7.py -q",
+          "result": "40 passed in 9.01s",
+          "artifact": "docs/demo/v7/course-costs-final.xml",
+          "scope": "Persisted accounting integration and synthetic provider HTTP/timeout; no live external billing claim."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-costs-browser-final.xml",
+          "details": "docs/COURSE_SETUP_COSTS_V7_RU.md",
+          "scope": "Real Chromium/API and local proposals; persisted synthetic financial receipts; rejected/reloaded amounts and unknown outcome visible; zero POST on refresh/reload; immutable money rows unchanged."
         }
       ],
       "missing_work": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Authorized live paid course alternative and provider invoice reconciliation; historical courses without proposal_job_id remain unlinked rather than inventing provenance."
       ],
-      "blockers": [],
+      "blockers": [
+        "No live paid-provider credentials and authorized external-spend budget for billing acceptance."
+      ],
       "source_lines": [
         5603,
         5605
@@ -71659,7 +71697,7 @@
       "source_text": "Подбор другого кандидата тоже может использовать платный LLM: учитывай\nего в расходах настройки канала и показывай статус. Отклонение ниши\nне означает разрешение на неограниченный платный перебор вариантов.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Authorized live paid course alternative and provider invoice reconciliation; historical courses without proposal_job_id remain unlinked rather than inventing provenance."
       ]
     },
     {
