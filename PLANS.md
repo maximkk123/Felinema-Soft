@@ -1135,3 +1135,19 @@ Evidence: docs/demo/v7/world-extraction*/; инструкции docs/STORY_WORLD
   SQLite WAL-initialization failure; release publication was skipped. Receipt:
   release-receipts/v0.9.1-source.json. Local full pass alone was insufficient.
   Fixing initialization across threads/processes; old tags will remain unchanged.
+
+### 2026-10-17 — serialize real ledger initialization after GitHub CI failure
+
+- Actual v0.9.1 source CI found `database is locked` while four provider clients
+  enabled SQLite WAL concurrently. Added an OS file lock around WAL/schema
+  initialization across threads and processes; ordinary connections retain FULL
+  synchronous durability without repeating the journal-mode transition. Initializer
+  connections close explicitly, including failure. Reservations/caps/retry rules
+  remain unchanged. The existing filelock dependency is reused.
+- 128 ledger/provider/account tests passed /18.32s, including six spawned processes
+  and twelve rounds of eight first-use threads; all reservations, WAL/FULL and
+  SQLite integrity are checked. Reports:ledger-initialization-final.xml. The two
+  earlier local stress reports passed even before the fix; they are not a local
+  reproduction of the race. The failed GitHub receipt is the actual failure evidence.
+- Next: Ubuntu reproduction and exact narrow 0.9.2 full-source/package checks,
+  immutable new tag, remote CI and release receipt. Full V7 remains unfinished.

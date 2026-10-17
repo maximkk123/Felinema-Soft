@@ -16,6 +16,7 @@ import sqlite3
 import time
 import threading
 import uuid
+from contextlib import closing
 from zoneinfo import ZoneInfo
 from datetime import date, datetime, timezone, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_CEILING
@@ -23,6 +24,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
+from filelock import FileLock
 
 from .providers import ProviderError, MissingKey, UnsupportedModel, get_key, get_model, redact, PROVIDERS
 
@@ -106,7 +108,15 @@ class BudgetLedger:
         self.root = Path(data_dir)
         self.root.mkdir(parents=True, exist_ok=True)
         self.path = self.root / 'provider-ledger.sqlite3'
-        with self.connect() as db:
+        # WAL transitions and schema migrations must have a single initializer,
+        # including when separate API/worker processes open a new workspace.
+        with FileLock(str(self.path) + '.init.lock', timeout=60):
+            self._initialize()
+
+    def _initialize(self):
+        with closing(self.connect()) as db, db:
+            if db.execute('PRAGMA journal_mode=WAL').fetchone()[0] != 'wal':
+                raise ProviderError('Не удалось включить WAL для журнала платных операций.')
             db.executescript('''
                 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value INTEGER NOT NULL);
                 INSERT OR IGNORE INTO settings VALUES ('monthly_limit_micros',20000000);
@@ -148,8 +158,11 @@ class BudgetLedger:
     def connect(self):
         db = sqlite3.connect(self.path, timeout=30)
         db.row_factory = sqlite3.Row
-        db.execute('PRAGMA journal_mode=WAL')
-        db.execute('PRAGMA synchronous=FULL')
+        try:
+            db.execute('PRAGMA synchronous=FULL')
+        except BaseException:
+            db.close()
+            raise
         return db
 
     def get(self, request_hash):
