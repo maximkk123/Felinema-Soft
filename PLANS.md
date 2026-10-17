@@ -1774,3 +1774,10 @@ draft lookup, поэтому невозможность draft upload не объ
 фактического receipt. Следующий шаг: root активирует diagnostic branch; затем
 конкретное исправление и отдельный retry exact checked artifact после проверки
 исходного JUnit/manifest SHA. Полный проект и выпуск пока не объявлены готовыми.
+
+Первая реальная diagnostic run39078431576 дала gh_api failure без совпадения
+категории; причины исходной публикации пока нет. Следующий checkpoint добавляет
+строго конечную phase (source_run_identity/source_jobs/publication_log), обычные
+Forbidden/Not Found/network/auth CLI варианты и классификацию ограниченного
+stdout при error exit. Исходный текст не публикуется.8 tests passed /0.09с;
+diagnostic-phase-tests.xml. Retry не активирован, тег и assets неизменны.
