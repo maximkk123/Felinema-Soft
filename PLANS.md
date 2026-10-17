@@ -1080,3 +1080,6 @@ complete claim coverage и реальному long-form качеству ост�
   (7b0a3c5) without discarding the later features. Remote Release publication and
   native Windows assets remain unconfirmed until their GitHub Actions receipts.
 - Continue remaining spec work; this pre-release is not full V7 completion.
+## B2 world extraction — design checkpoint (2026-10-17)
+
+Создана ветка codex/v7-world-extraction от b81e83e в существующем felinema-next-video; предыдущая video-reference ветка сохранена. Read-only review подтвердил отсутствие автоматического извлечения мира: три авторских блока со сменой одежды/передачей ключа дают пустые карточки/переходы. Зафиксирован контракт docs/STORY_WORLD_EXTRACTION_DESIGN_RU.md: полный frozen prepared source, bounded same-job ledger, candidate evidence для initial+transitions, explicit CAS review и продолжение до media. Далее реализация authored пути, проверки HTTP/real render, затем idea/adapt. Live модели/API и публикации не вызываются; готовность не заявлена.
