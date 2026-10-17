@@ -405,16 +405,20 @@ def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
 def _cache_manifest(directory: Path, filenames: list[str], data: dict):
     from studio.runtime import atomic_json
     atomic_json(directory / "manifest.json", {**data, "files": {name: _file_hash(directory / name) for name in filenames}})
+    from studio.story_cache_dependencies import record
+    record(directory)
 
 
 def _cached(directory: Path, filenames: list[str]) -> dict | None:
     try:
         manifest = _read_json(directory / "manifest.json")
-        if all((directory / name).is_file() and _file_hash(directory / name) == manifest["files"].get(name) for name in filenames):
-            return manifest
+        if not all((directory / name).is_file() and _file_hash(directory / name) == manifest["files"].get(name) for name in filenames):
+            return None
     except (OSError, ValueError, KeyError):
-        pass
-    return None
+        return None
+    from studio.story_cache_dependencies import record
+    record(directory)
+    return manifest
 
 
 def _motion_cache_directory(root: Path, params: dict) -> Path:
@@ -1041,6 +1045,9 @@ def _restore_completed_story(config, output_dir, ctx):
 
 
 def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
+    from studio.story_cache_dependencies import Capture
+    capture=Capture(ctx.data_dir)
+    capture.__enter__()
     try:
         output_dir = Path(output_dir)
         ctx.check_cancel()
@@ -1058,6 +1065,8 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         result = _run_story_impl(config, output_dir, ctx)
         if 'creative-profile.json' not in result['files']: result['files'].append('creative-profile.json')
         from studio.runtime import atomic_json
+        atomic_json(output_dir/'cache-inputs.json',capture.document())
+        result['files'].append('cache-inputs.json')
         files = {name:_file_hash(output_dir/name) for name in result["files"] if name not in {"completion.json", "failure.json"}}
         atomic_json(output_dir/"completion.json", {"identity":_completed_story_identity(config), "files":files, "result":result})
         return result
@@ -1067,6 +1076,7 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         atomic_json(Path(output_dir)/"failure.json", {"status":"paused" if isinstance(exc,Paused) else "incomplete", "error":redact(str(exc)), "cache_preserved":True, "paid_retry_automatic":False})
         raise
     finally:
+        capture.__exit__(None,None,None)
         text_client = getattr(ctx, "_story_text_client", None)
         if text_client is not None:
             text_client.close()

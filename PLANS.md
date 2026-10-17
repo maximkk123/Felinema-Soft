@@ -832,3 +832,26 @@ B-L005603 остаётся partial без live invoice и платного LLM p
   clock, cuts and Story cache reuse. Evidence: docs/demo/v7/REFERENCE_PTS_PRECISION.md.
 - Next: integrate completed Story transfer, resolve release runtime findings and
   publish a new patch tag only after its checks; continue remaining V7 work.
+
+## 17 октября — перенос готового Story, работа продолжается
+
+После eb9a711 в том же checkout создана codex/v7-story-transfer. Root одобрил
+расширение существующего revision ZIP, без второго общего формата проектов.
+Native _cached/_cache_manifest теперь фиксируют точный список реально
+использованных/созданных cache entries с SHA в cache-inputs.json, включённом в
+completion checksum. ContextVar изолирует параллельные/вложенные рендеры;
+посторонний cache не сканируется. Три теста прошли с реальными image, voice и
+procedural motion: cache-only повторяет 2 audio/2 image/2 motion. Initial failed
+отчёты сохранены: тест исправил минимальную длительность клипа и место импорта
+procedural_animation; production ограничения не ослаблялись.
+
+Portable export/import пока НЕ завершён: написан непроверенный builder
+revision ZIP, продолжается строгая валидация и импорт в свежую базу. Legacy
+snapshot/export/verification не менялись. Первый подтверждаемый scope —
+standalone Story с полной prepared/image/voice/motion зависимостью и profiles.
+Factual/AutoTube execution context, asset ID remap, local weight identity,
+прежнее human approval и полная edited history требуют отдельных контрактов;
+для неподдержанного будет явный отказ до переноса, без удаления/подделки proof.
+Следующий шаг — finished ZIP→fresh data→сразу cache-only, без анализа/TTS/image/
+I2V; затем полный перенос sealed factual proof. Этот раздел — checkpoint
+незавершённой работы, не утверждение готовности переноса проектов.
