@@ -1,4 +1,4 @@
-name: Diagnose immutable v0.9.2 release publication
+name: Recover immutable v0.9.2 release publication
 on:
   workflow_dispatch:
   push:
@@ -25,3 +25,36 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONUTF8: '1'
         run: python scripts/release_recovery.py
+  checked-artifact:
+    needs: diagnose
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the original immutable source tree
+        uses: actions/checkout@v4
+        with:
+          ref: dbd4ae1340d77613c17225e2f4ffa805ed0facb1
+          path: verified-source
+      - name: Download the original checked source artifact without rebuilding
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '39077197940'
+          name: release-source-39077197940
+          path: checked-source-artifact
+      - name: Inspect checksums or explicitly resume the inspected artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: >-
+          python scripts/release_retry.py
+          --request .github/release-recovery-v092.json
+          --source-root verified-source
+          --manifest checked-source-artifact/Felinema-0.9.2-source-manifest.json

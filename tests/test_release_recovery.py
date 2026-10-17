@@ -93,3 +93,24 @@ def test_plain_proxy_error_on_stdout_has_finite_phase_without_raw_text(monkeypat
     assert error.value.diagnostic == {'operation': 'gh_api', 'returncode': 1,
         'phase': phase, 'categories': ['forbidden', 'network_connect']}
     assert 'private' not in json.dumps(error.value.diagnostic)
+
+
+@pytest.mark.parametrize('value', [
+    {'mode': 'retry', 'approved_manifest_sha256': None},
+    {'mode': 'retry', 'approved_manifest_sha256': 'unsafe'},
+    {'mode': 'inspect', 'approved_manifest_sha256': 'a'*64},
+    {'mode': 'retry', 'approved_manifest_sha256': 'a'*64, 'skip_checks': True},
+    {'mode': 'unknown', 'approved_manifest_sha256': None}])
+def test_recovery_request_rejects_incomplete_or_extra_authority(tmp_path, value):
+    from scripts import release_retry as retry
+    path = tmp_path / 'request.json'
+    path.write_text(json.dumps(value), encoding='utf-8')
+    with pytest.raises(ValueError):
+        retry.request(path)
+
+
+def test_recovery_target_is_the_original_passed_receipt():
+    assert recovery.TAG == 'v0.9.2'
+    assert recovery.COMMIT == 'dbd4ae1340d77613c17225e2f4ffa805ed0facb1'
+    assert recovery.SOURCE_RUN == '39077197940' and recovery.SOURCE_ATTEMPT == '1'
+    assert recovery.REPORT_SHA == '08cf350b6df5c039d674e302ae3cb1a748a5b86b1788770e0440e715455c094a'

@@ -15,10 +15,18 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.check_version import check_version
+from scripts.release_diagnostics import CommandFailure
 
 
 def run(*args, **kwargs):
-    return subprocess.run(args, check=True, capture_output=True, **kwargs).stdout
+    try:
+        return subprocess.run(args, check=True, capture_output=True, **kwargs).stdout
+    except subprocess.CalledProcessError as exc:
+        # Captured provider text/argv can contain credentials. Emit only finite
+        # categories, retaining useful HTTP/operation evidence for recovery.
+        diagnostic = '\n'.join(value[-524288:].decode('utf-8', errors='replace') if isinstance(value, bytes)
+                               else value[-524288:] for value in (exc.stderr, exc.stdout) if value)
+        raise CommandFailure(args, diagnostic, exc.returncode) from None
 
 
 def sha(path: Path) -> str:
@@ -60,9 +68,9 @@ def prepare(kind: str, tag: str, report: Path, output: Path, root: Path = ROOT) 
     return target
 
 
-def verify_manifest(path: Path, tag: str) -> dict:
+def verify_manifest(path: Path, tag: str, *, root: Path | None = None) -> dict:
     manifest = json.loads(path.read_text(encoding='utf-8'))
-    version = check_version(tag=tag)
+    version = check_version(root or ROOT, tag=tag)
     if manifest.get('schema') != 1 or manifest.get('version') != version or manifest.get('tag') != tag or not manifest.get('prerelease'):
         raise ValueError('Invalid release manifest identity')
     if not re.fullmatch(r'[0-9a-f]{40}', manifest.get('commit', '')): raise ValueError('Invalid release commit')
@@ -78,7 +86,7 @@ def verify_manifest(path: Path, tag: str) -> dict:
         if asset.is_symlink() or not asset.is_file() or asset.stat().st_size != item['bytes'] or sha(asset) != item['sha256']:
             raise ValueError('Release asset changed: ' + item['name'])
     for name in names:
-        if (path.parent / (name + '.sha256')).read_text().strip() != sha(path.parent / name) + '  ' + name:
+        if (path.parent / (name + '.sha256')).read_text(encoding='utf-8').strip() != sha(path.parent / name) + '  ' + name:
             raise ValueError('Invalid checksum receipt: ' + name)
     report = checked_junit(path.parent / f'Felinema-{version}-{kind}-tests.xml')
     if report != manifest['tests']: raise ValueError('Test summary differs from its report')
@@ -124,10 +132,13 @@ def assert_published_asset(repo: str, saved: dict, asset: Path):
     if digest != 'sha256:' + sha(asset): raise ValueError('Published bytes are immutable: ' + asset.name)
 
 
-def publish(path: Path, tag: str, repo: str):
-    manifest = verify_manifest(path, tag)
-    if run('git', 'rev-parse', 'HEAD', cwd=ROOT, text=True).strip() != manifest['commit']:
+def publish(path: Path, tag: str, repo: str, *, root: Path | None = None):
+    root = root or ROOT
+    manifest = verify_manifest(path, tag, root=root)
+    if run('git', 'rev-parse', 'HEAD', cwd=root, text=True).strip() != manifest['commit']:
         raise ValueError('Publication checkout differs from the tested commit')
+    if run('git', 'status', '--porcelain', '--untracked-files=no', cwd=root, text=True).strip():
+        raise ValueError('Tracked files changed after checkout; refusing a mixed release')
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo): raise ValueError('Invalid repository')
     assert_remote_tag(repo, tag, manifest['commit'])
     release = find_release(repo, tag)
@@ -135,7 +146,7 @@ def publish(path: Path, tag: str, repo: str):
         if manifest['kind'] != 'source': raise ValueError('Checked source release does not exist')
         run('gh', 'release', 'create', tag, '--repo', repo, '--verify-tag', '--target', manifest['commit'],
             '--draft', '--prerelease', '--title', 'Felinema ' + manifest['version'] + ' — preview',
-            '--notes-file', str(ROOT / 'docs/releases' / (tag + '.md')))
+            '--notes-file', str(root / 'docs/releases' / (tag + '.md')))
         release = find_release(repo, tag)
         if release is None: raise ValueError('Created draft is not readable; publication remains incomplete')
     if not release['prerelease']: raise ValueError('Refusing to modify a non-preview release')
@@ -155,6 +166,17 @@ def publish(path: Path, tag: str, repo: str):
     assert_remote_tag(repo, tag, manifest['commit'])
     if manifest['kind'] == 'source' and release['draft']:
         run('gh', 'release', 'edit', tag, '--repo', repo, '--draft=false', '--prerelease')
+    published = find_release(repo, tag)
+    if published is None or published.get('draft') is not False or published.get('prerelease') is not True:
+        raise ValueError('Release visibility was not confirmed after publication')
+    if published.get('id') != release['id']:
+        raise ValueError('Release identity changed during publication')
+    final_assets = {asset['name']: asset for asset in pages(endpoint)}
+    for asset in assets:
+        if asset.name not in final_assets:
+            raise ValueError('Uploaded release asset was not found: ' + asset.name)
+        assert_published_asset(repo, final_assets[asset.name], asset)
+    assert_remote_tag(repo, tag, manifest['commit'])
     print(f'Published verified {manifest["kind"]} assets for {tag} at {manifest["commit"]}')
 
 
@@ -170,6 +192,7 @@ if __name__ == '__main__':
     send.add_argument('--manifest', type=Path, required=True)
     send.add_argument('--tag', required=True)
     send.add_argument('--repo', default=os.environ.get('GITHUB_REPOSITORY', ''))
+    send.add_argument('--source-root', type=Path)
     args = parser.parse_args()
     if args.command == 'prepare': print(prepare(args.kind, args.tag, args.report, args.output))
-    else: publish(args.manifest, args.tag, args.repo)
+    else: publish(args.manifest, args.tag, args.repo, root=args.source_root)

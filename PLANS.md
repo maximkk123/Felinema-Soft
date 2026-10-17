@@ -1693,3 +1693,19 @@ draft lookup, поэтому невозможность draft upload не объ
 Forbidden/Not Found/network/auth CLI варианты и классификацию ограниченного
 stdout при error exit. Исходный текст не публикуется.8 tests passed /0.09с;
 diagnostic-phase-tests.xml. Retry не активирован, тег и assets неизменны.
+
+Artifact recovery checkpoint: fixed source run39077197940 attempt1 and
+dbd4ae1340d77613c17225e2f4ffa805ed0facb1; workflow downloads original artifact
+and exact source checkout without rebuilding. Default request is inspect only.
+Before an explicit retry, source job must remain completed/success, original
+JUnit SHA08cf350b…/1278tests/2skips, all artifact SHA/size, checkout and current
+remote tag must match. A separate tracked retry selection requires the actual
+previously inspected manifest SHA. No clobber, deletion, retag or unchecked
+Windows upload is available through this scoped workflow.
+
+Publisher captures finite stderr/stdout failure categories and confirms final
+visible prerelease identity, exact asset bytes and remote tag. Independent review
+found an ID replacement race after edit; fixed and regression-tested.59 release
+checks passed /1.07s, independent43 /0.84s; reports in release-recovery/.
+Actual old failure is still unknown; root owns diagnostic branch activation and
+retry authorization after concrete artifact receipt. No publication was run here.

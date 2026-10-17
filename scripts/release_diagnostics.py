@@ -52,6 +52,7 @@ def categories(value: str | bytes | None) -> list[str]:
         'asset_digest_changed': 'Published bytes are immutable:',
         'uploaded_asset_missing': 'Uploaded release asset was not found:',
         'publication_unconfirmed': 'Release visibility was not confirmed after publication',
+        'release_identity_changed': 'Release identity changed during publication',
         'module_tomllib_missing': "No module named 'tomllib'",
         'module_scripts_missing': "No module named 'scripts'",
         'executable_gh_missing': "No such file or directory: 'gh'",
