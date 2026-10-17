@@ -14,7 +14,7 @@ function cleanDocument(value: Config): Config {
   }
   return result;
 }
-export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: string) => Promise<void>; onClose: () => void }) {
+export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: string, section?: "publishing" | "history") => Promise<void>; onClose: () => void }) {
   const [projects, setProjects] = useState<Config[]>([]);
   const [record, setRecord] = useState<Config | null>(null);
   const [document, setDocument] = useState<Config>({});
@@ -45,6 +45,7 @@ export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: 
     const history = await api<Config>(`/autotube/onboarding-projects/${record.id}/generations`); if (alive.current) { setBatches(history.batches); setRequestId(""); }
   };
   const generator: Config = document.generator || {};
+  const starterStory: Config = document.starter_production?.story || {};
   return <section className="brand-projects" data-testid="brand-projects">
     <header className="channel-page-header"><div><span className="eyebrow">ПРОЕКТЫ КАНАЛОВ</span><h2>Идея, оформление и первый план</h2><p>Черновики не занимают лимит 100 подключённых YouTube-каналов. Шаблоны работают без API.</p></div><button className="button subtle" disabled={busy} onClick={() => run(async () => { if (record && dirty) await save(); onClose(); })}>К профилям каналов</button></header>
     <div className="inline-actions"><button className="button primary" disabled={busy} onClick={() => run(async () => { if (record && dirty) await save(); accept(await post("/autotube/onboarding-projects", {})); setRequestId(""); setBatches([]); setQuote(null); await refreshList(); })}>Новый независимый проект</button>
@@ -82,6 +83,18 @@ export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: 
         </div>)}
         <button className="text-button" disabled={(document.schedule || []).length >= 28} onClick={() => change({ schedule: [...document.schedule, { weekday: (document.schedule.length + 1) % 7, time: "18:00", kind: "long" }] })}>Добавить время</button>
         <p className="notice">Расписание сохраняется выключенным. Темы, Story, голос, субтитры, API, сеть и пробный выпуск доступны после действия «Настроить и проверить контент» в собственном локальном профиле.</p>
+        {!record.channel_id && ["story", "faceless"].includes(document.format) && <details>
+          <summary>Исходный сценарий и локальная проба</summary>
+          <Field label="Сценарий пробного выпуска проекта"><textarea rows={5} value={starterStory.script_text || ""} onChange={e => change({ starter_production: { ...(document.starter_production || {}), format: document.format, story: { ...starterStory, script_text: e.target.value, input_mode: "script", script_source: "user", adapt_script: false, story_blocks: [] } } })} /></Field>
+          <p className="microcopy">Сохранённый текст используется целиком; он не заменяется новым сценарием. Свои API и остальные параметры можно настроить в профиле канала перед сметой.</p>
+          <button className="button subtle" disabled={!starterStory.script_text?.trim()} onClick={() => run(async () => {
+            const sample = await api<Config>("/story/demo");
+            const text = starterStory.script_text;
+            const blocks = text.trim().split(/\n\s*\n/).filter(Boolean);
+            change({ starter_production: { ...(document.starter_production || {}), format: document.format, mode: "prompt", master_prompt: "", resolution: "480p", story: { ...sample, title: document.name, script_text: text, input_mode: "script", script_source: "user", adapt_script: false, story_blocks: [], generation_count: Math.min(4, Math.max(1, blocks.length)), output_resolution: "480p", duration_mode: "natural", characters: "" } } });
+          })}>Выбрать локальную пробу · без API</button>
+          <p className="microcopy">Этот выбор задаёт процедурные изображения и движение, локальный голос и экспорт 480p. Это проверка сборки с вашим текстом; качество нейросетевой генерации проверяется отдельно. Настроенный профиль меняется только по этой кнопке.</p>
+        </details>}
       </section></div>
       <section className="channel-card"><BrandArtControls key={record.id} branding={document.branding || {}} art={document.art || {}} onChange={change} /></section>
       <div className="inline-actions"><button className="button subtle" onClick={() => run(async () => { await save(); })}>Сохранить черновик оформления</button><button className="button primary" onClick={() => run(async () => { const value = await save(); accept(await post(`/autotube/onboarding-projects/${value.id}/prepare`, { expected_revision: value.revision })); await refreshList(); })}>Подготовить файлы шаблона · $0 API</button></div>
@@ -104,6 +117,7 @@ export function BrandProjects({ onOpenChannel, onClose }: { onOpenChannel: (id: 
       <section className="channel-card"><h3>Официальный канал и пробный контент</h3><p>Подготовка файлов не создаёт канал на YouTube. Имя, handle и аватар переносятся в официальный интерфейс; OAuth подтвердит точный channelId.</p>
         <div className="inline-actions"><button className="button subtle" onClick={() => run(async () => { const value = await save(); accept(await post(`/autotube/onboarding-projects/${value.id}/step`, { expected_revision: value.revision, step: "awaiting_youtube_creation" })); })}>Сохранить шаг: ожидаю создания YouTube</button><a className="button subtle" href="https://www.youtube.com/channel_switcher" target="_blank" rel="noreferrer">Открыть официальный YouTube</a>
           <button className="button primary" onClick={() => run(async () => { const value = await save(); const result = await post(`/autotube/onboarding-projects/${value.id}/promote`, { expected_revision: value.revision }); if (alive.current) { accept(result.project); await onOpenChannel(result.channel.id); } })}>Настроить и проверить контент</button></div>
+        <button className="button subtle" onClick={() => run(async () => { const value = await save(); const result = await post(`/autotube/onboarding-projects/${value.id}/promote`, { expected_revision: value.revision }); if (alive.current) { accept(result.project); await onOpenChannel(result.channel.id, "history"); } })}>Открыть смету и пробный выпуск</button>
         <p className="microcopy">Создаётся только локальный профиль с выключенными производством и публикацией. Отдельный тест можно выполнить до OAuth; регулярная работа включается в планировщике.</p>
       </section>
     </fieldset>}

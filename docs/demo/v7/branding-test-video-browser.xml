@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="9.413024000000002">
+<testsuite name="brand-test-video-v7.spec.ts" timestamp="2026-10-17T20:59:04.263Z" hostname="" tests="1" failures="0" skipped="0" time="8.456" errors="0">
+<testcase name="brand draft to own-script estimate and decoded test video survives reload" classname="brand-test-video-v7.spec.ts" time="8.456">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

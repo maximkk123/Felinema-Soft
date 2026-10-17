@@ -70,7 +70,7 @@
   },
   "art": {
     "concept": "editorial",
-    "background_asset_id": "29893355afba4ee68cf1802ef8b98d70",
+    "background_asset_id": "7109a007608545948ca174ac47b9ba9b",
     "avatar_asset_id": null,
     "image_strength": 0.64,
     "image_focus_x": 0.5,
@@ -79,7 +79,7 @@
   },
   "sources": {
     "background": {
-      "asset_id": "29893355afba4ee68cf1802ef8b98d70",
+      "asset_id": "7109a007608545948ca174ac47b9ba9b",
       "sha256": "cab2f53ff233679933eb1eb19c2741c8913a48b8aefcafd93410d99cb34a60bf",
       "provenance": {
         "provider": null,

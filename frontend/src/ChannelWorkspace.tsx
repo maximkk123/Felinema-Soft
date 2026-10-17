@@ -291,8 +291,8 @@ export function ChannelWorkspace({
   const candidate: Config | undefined = course.candidate;
   const activeCourse = course.active;
   const cp = candidate?.profile || candidate?.course || candidate || {};
-  if (showBrandProjects) return <BrandProjects onClose={() => setShowBrandProjects(false)} onOpenChannel={async id => {
-    const value = await api<Config>("/autotube/config"); change(value); setSelected(id); setSection("publishing"); setShowBrandProjects(false);
+  if (showBrandProjects) return <BrandProjects onClose={() => setShowBrandProjects(false)} onOpenChannel={async (id, destination = "publishing") => {
+    const value = await api<Config>("/autotube/config"); change(value); setSelected(id); setSection(destination); setShowBrandProjects(false);
   }} />;
   if (!channel)
     return (
@@ -1766,7 +1766,7 @@ export function ChannelWorkspace({
                 <h3>История именно этого канала</h3>
                 {!currentEpisodes.length && <p>Выпусков пока нет.</p>}
                 {currentEpisodes.map((e) => (
-                  <article className="episode" key={e.id}>
+                  <article className="episode" key={e.id} data-episode-id={e.id}>
                     <span className="badge">
                       {statuses[e.state] || e.state}
                     </span>

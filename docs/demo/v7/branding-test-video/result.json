@@ -1,0 +1,371 @@
+{
+  "project_id": "brand-a03897866fc24d3a93c31a1f",
+  "episode_id": "63ffdc87c65b4c1894f83a2a04c3ca3c",
+  "job_id": "1469beda3b4940a288112f4110405a11",
+  "source_text": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
+  "original_script": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
+  "narration_script": "На берегу стоял старый маяк. Смотритель зажёг фонарь.\n\nЛодка увидела свет и вернулась в тихую гавань.",
+  "quote": {
+    "estimated_usd": 0,
+    "editorial_reservation_usd": 0,
+    "editorial_stages": [],
+    "hard_cap_usd": 2,
+    "requires_paid_approval": false,
+    "within_budget": true,
+    "story": {
+      "stages": [
+        {
+          "stage": "script",
+          "units": 0,
+          "unit": "request",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "storyboard",
+          "units": 0,
+          "unit": "request",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "metadata",
+          "units": 0,
+          "unit": "request",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "novelty",
+          "units": 0,
+          "unit": "request",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "narration_translation",
+          "units": 0,
+          "unit": "request",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "subtitles_translation",
+          "units": 0,
+          "unit": "request",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "packaging_translation",
+          "units": 0,
+          "unit": "request",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "local_camera",
+          "units": 2,
+          "unit": "local_scene",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "images",
+          "units": 2,
+          "unit": "rounded_megapixel",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "animation",
+          "units": 6,
+          "unit": "second",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "tts",
+          "units": 0.101,
+          "unit": "1000_characters",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "alignment",
+          "units": 1,
+          "unit": "local_operation",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "thumbnail",
+          "units": 1,
+          "unit": "local_operation",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        },
+        {
+          "stage": "render",
+          "units": 1,
+          "unit": "local_operation",
+          "estimated_usd": 0,
+          "price_status": "local_no_api_charge",
+          "model": null,
+          "source": null
+        }
+      ],
+      "subtotal": 0,
+      "reserve": 0,
+      "total": 0,
+      "budget": 2,
+      "within_budget": true,
+      "historical_within_budget": true,
+      "prices_verified": true,
+      "requires_keys": [],
+      "unknown_components": [],
+      "warnings": [
+        "Бесплатное процедурное демо: рисованные сцены и движение объектов; это не AI image-to-video.",
+        "Длина определяется вашим озвученным текстом; целевая длительность без адаптации не гарантируется."
+      ],
+      "scene_count": 2,
+      "animated_scene_count": 2,
+      "image_count": 2,
+      "generated_animation_seconds": 6,
+      "imported_image_scene_count": 0,
+      "imported_clip_scene_count": 0,
+      "commentary_characters": 0,
+      "translation": {
+        "roles": {
+          "narration": {
+            "auto_calls": 0,
+            "estimated_segments": 2,
+            "source_language": "ru",
+            "target_language": "ru",
+            "mode": "provided"
+          },
+          "subtitles": {
+            "auto_calls": 0,
+            "estimated_segments": 3,
+            "source_language": "ru",
+            "target_language": "ru",
+            "mode": "provided"
+          },
+          "packaging": {
+            "auto_calls": 0,
+            "estimated_segments": 24,
+            "source_language": "ru",
+            "target_language": "ru",
+            "mode": "provided"
+          }
+        },
+        "auto_calls": 0,
+        "conservative_voice_characters": 101,
+        "conservative_hook_characters": 0,
+        "limits": [
+          "Counts are conservative estimates; guarded provider operations enforce the actual shared budget."
+        ]
+      },
+      "duration_plan": {
+        "applies_to_generated_text": false,
+        "target_episode_seconds": 12,
+        "hook_prefix_seconds": 0,
+        "commentary_seconds": 0,
+        "source_narration_seconds": 12,
+        "commentary": [],
+        "timing_basis": "estimated_before_speech; measured full speech is validated before visuals"
+      },
+      "configuration_errors": [],
+      "estimated_duration_seconds": 7.769,
+      "target_duration_seconds": 12,
+      "output_width": 854,
+      "output_height": 480,
+      "image_width": 1280,
+      "image_height": 720,
+      "native_animation_resolution": "480p",
+      "billing_confirmed_usd": null,
+      "local_api_cost_usd": 0,
+      "currency": "USD",
+      "text_provider": "local_rules",
+      "text_credential_profile": null,
+      "text_requires_key": null,
+      "text_project_limits": null,
+      "image_requires_key": null
+    },
+    "publishing": "never",
+    "scheduler_started": false
+  },
+  "measured": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 854,
+        "height": 480,
+        "coded_width": 854,
+        "coded_height": 480,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "427:240",
+        "pix_fmt": "yuv420p",
+        "level": 30,
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 75264,
+        "duration": "6.125000",
+        "bit_rate": "93592",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "147",
+        "extradata_size": 46,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.19.101 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 1,
+        "channel_layout": "mono",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 294000,
+        "duration": "6.125000",
+        "bit_rate": "170264",
+        "nb_frames": "289",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/workspace/felinema-next-branding/docs/demo/v7/branding-test-video/local-project-test.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "6.125000",
+      "size": "208177",
+      "bit_rate": "271904",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.7.103"
+      }
+    }
+  },
+  "paid_api_calls": 0,
+  "full_ffmpeg_decode": true,
+  "browser_playback": true,
+  "same_episode_after_reload": true,
+  "scheduler_enabled": false,
+  "publishing_enabled": false,
+  "external_requests": [],
+  "visual_quality_scope": "procedural local preview; no trained model or live OAuth claim"
+}

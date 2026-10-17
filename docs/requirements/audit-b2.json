@@ -3221,7 +3221,7 @@
         "frontend/src/BrandProjects.tsx",
         "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified. Wizard-to-own-script local video additionally passed in actual Chromium/worker, docs/demo/v7/branding-test-video-browser.xml; original text and narration preserved.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -3253,10 +3253,16 @@
           "status": "decoded_and_reviewed",
           "path": "docs/demo/v7/branding-next-concepts/verification.json",
           "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
+        },
+        {
+          "kind": "actual_wizard_to_worker_video",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-test-video/result.json",
+          "note": "Actual Chromium: saved own script, branded kit, profile promotion, $0 estimate, real eSpeak/FFmpeg worker, full MP4 decode and playback, same single episode after reload; 6.125s 480p procedural preview. No AI-quality or OAuth claim."
         }
       ],
       "missing_work": [
-        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify the official OAuth and live-provider branch of the complete wizard after integration.",
         "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [
@@ -3890,7 +3896,7 @@
         "frontend/src/BrandProjects.tsx",
         "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified. Wizard-to-own-script local video additionally passed in actual Chromium/worker, docs/demo/v7/branding-test-video-browser.xml; original text and narration preserved.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -3914,10 +3920,16 @@
           "status": "decoded_and_reviewed",
           "path": "docs/demo/v7/branding-next-concepts/verification.json",
           "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
+        },
+        {
+          "kind": "actual_wizard_to_worker_video",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-test-video/result.json",
+          "note": "Actual Chromium: saved own script, branded kit, profile promotion, $0 estimate, real eSpeak/FFmpeg worker, full MP4 decode and playback, same single episode after reload; 6.125s 480p procedural preview. No AI-quality or OAuth claim."
         }
       ],
       "missing_work": [
-        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify the official OAuth and live-provider branch of the complete wizard after integration.",
         "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
@@ -5236,7 +5248,7 @@
         "frontend/src/BrandProjects.tsx",
         "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified. Wizard-to-own-script local video additionally passed in actual Chromium/worker, docs/demo/v7/branding-test-video-browser.xml; original text and narration preserved.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -5260,10 +5272,16 @@
           "status": "decoded_and_reviewed",
           "path": "docs/demo/v7/branding-next-concepts/verification.json",
           "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
+        },
+        {
+          "kind": "actual_wizard_to_worker_video",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-test-video/result.json",
+          "note": "Actual Chromium: saved own script, branded kit, profile promotion, $0 estimate, real eSpeak/FFmpeg worker, full MP4 decode and playback, same single episode after reload; 6.125s 480p procedural preview. No AI-quality or OAuth claim."
         }
       ],
       "missing_work": [
-        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify the official OAuth and live-provider branch of the complete wizard after integration.",
         "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": []
@@ -5528,7 +5546,7 @@
         "frontend/src/BrandProjects.tsx",
         "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified. Wizard-to-own-script local video additionally passed in actual Chromium/worker, docs/demo/v7/branding-test-video-browser.xml; original text and narration preserved.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -5552,10 +5570,16 @@
           "status": "decoded_and_reviewed",
           "path": "docs/demo/v7/branding-next-concepts/verification.json",
           "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
+        },
+        {
+          "kind": "actual_wizard_to_worker_video",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-test-video/result.json",
+          "note": "Actual Chromium: saved own script, branded kit, profile promotion, $0 estimate, real eSpeak/FFmpeg worker, full MP4 decode and playback, same single episode after reload; 6.125s 480p procedural preview. No AI-quality or OAuth claim."
         }
       ],
       "missing_work": [
-        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify the official OAuth and live-provider branch of the complete wizard after integration.",
         "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness.",
         "Recheck current official YouTube image/safe-area limits online; capability metadata explicitly records current_live_verification=false."
       ],
@@ -5587,7 +5611,7 @@
         "frontend/src/BrandProjects.tsx",
         "docs/BRANDING_V7_RU.md"
       ],
-      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified.",
+      "validation": "122 focused Python tests passed on real SQLite/Pillow and HTTP contract fixtures; 2 actual Chromium local workflow tests passed; see exact reports. Live OAuth/paid-model quality and the complete official browser-to-published channel path remain unverified. Wizard-to-own-script local video additionally passed in actual Chromium/worker, docs/demo/v7/branding-test-video-browser.xml; original text and narration preserved.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -5619,10 +5643,16 @@
           "status": "decoded_and_reviewed",
           "path": "docs/demo/v7/branding-next-concepts/verification.json",
           "note": "Three distinct locally composed PNG/JPEG kits and editable initial settings; not AI quality proof."
+        },
+        {
+          "kind": "actual_wizard_to_worker_video",
+          "status": "passed",
+          "path": "docs/demo/v7/branding-test-video/result.json",
+          "note": "Actual Chromium: saved own script, branded kit, profile promotion, $0 estimate, real eSpeak/FFmpeg worker, full MP4 decode and playback, same single episode after reload; 6.125s 480p procedural preview. No AI-quality or OAuth claim."
         }
       ],
       "missing_work": [
-        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify complete wizard-to-test-video workflow after integration.",
+        "Complete official browser/OAuth and field read-back acceptance on an authorized user-owned test account; verify the official OAuth and live-provider branch of the complete wizard after integration.",
         "Confirm setup-cost attribution in integrated budget forecasts; live generated-image/model quality remains separate from fixture correctness."
       ],
       "blockers": [

@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="7.319679">
+<testsuite name="brand-projects-v7.spec.ts" timestamp="2026-10-17T21:00:11.478Z" hostname="" tests="2" failures="0" skipped="0" time="6.448" errors="0">
+<testcase name="independent draft to six layouts, imported source, real kit, restart and safe promotion" classname="brand-projects-v7.spec.ts" time="5.076">
+</testcase>
+<testcase name="API quote cannot grant payment and editing invalidates the visible quote" classname="brand-projects-v7.spec.ts" time="1.372">
+</testcase>
+</testsuite>
+</testsuites>
