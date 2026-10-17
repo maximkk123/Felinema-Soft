@@ -135,6 +135,22 @@ def _text_layer(base,config,art,title,tagline,*,safe=SAFE):
     return image,boxes
 
 
+def render_concept_preview(output:Path,config:BrandingConfig,art:BrandArtConfig):
+    """Render the same catalog image as a kit without creating unused exports."""
+    import tempfile
+    output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
+    base=_canvas(config,art,(2560,1440))
+    preview,_=_text_layer(base,config,art,config.channel_name.strip() or 'Felinema',
+                          config.tagline or 'Felinema',safe=(260,410,2300,1030))
+    with tempfile.NamedTemporaryFile(dir=output.parent,suffix='.jpg',delete=False) as stream:
+        temporary=Path(stream.name)
+    try:
+        preview.resize((1280,720),Image.Resampling.LANCZOS).save(temporary,quality=94)
+        temporary.replace(output)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def render_kit(output_dir:Path,config:BrandingConfig,art:BrandArtConfig|None=None,*,background=None,avatar=None,source_identity=None):
     output_dir=Path(output_dir);output_dir.mkdir(parents=True,exist_ok=True)
     art=art or BrandArtConfig();title=config.channel_name.strip() or 'Felinema'

@@ -1669,3 +1669,24 @@ receipts-browser/README.md and adjacent three XML reports. Images are procedural
 demonstrations; this does not establish semantic image quality or live provider
 acceptance. Next: finish the separate Gemini/chunk budget integration review;
 remaining full-spec requirements are unchanged.
+
+## 2026-10-17 — merged Story and account changes; cold branding catalog
+
+Объединены bounded world chunks, repeated sealed factual transfer, numeric v4
+completion proof, Gemini input/output CountTokens basis, explicit monthly USD
+credit rollover и nested Faceless receipt fix. При конфликте completion сохранён
+semantic world identity (resource limits не меняют готовый результат); cache-only
+world quote не требует нового provider access. Реальный общий regression запущен.
+
+Cold branding catalog прежде синхронно создавал6 полных комплектов, включая
+неиспользуемые2560px PNG/avatar/device files. Теперь создаёт только те же JPEG
+предпросмотры, атомарно под прежним lock. Pixel/byte equality для всех6 композиций
+проверяется против полного комплекта; готовые пользовательские комплекты не меняются.
+Browser fixture ждёт actual prepare response; budget fixture задаёт срок внесённого
+баланса; pronunciation ждёт окончание фоновой сметы перед строгой проверкой
+«favorite не делает POST». Проверки не удалены. Общий browser runner ограничивает
+число одновременных групп3, включая реальный повторный factual re-export и chunks.
+
+GitHub exact0.9.2 source checks теперь success:1276passed/2optional skips.
+Publication failed; причина отсутствует в старом receipt. Отдельный безопасный
+диагностический/retry workflow готовится; tag неизменен, Release не объявлен готовым.

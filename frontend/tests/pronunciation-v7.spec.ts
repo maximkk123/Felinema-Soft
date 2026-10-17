@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
 const evidence=process.env.FELINEMA_PRONUNCIATION_EVIDENCE||'/workspace/felinema-v7-evidence/pronunciation-browser-evidence';
-async function open(page:any){await page.goto('/');await page.getByRole('button',{name:'Story',exact:true}).click();const language=page.getByLabel('Язык голоса',{exact:true});if(!await language.isVisible())await page.getByText('Озвучка и субтитры',{exact:true}).click();await expect(language.locator("option[value='en-US']")).toHaveCount(1);await language.selectOption('en-US');await expect(page.getByLabel('Голос',{exact:true})).toHaveValue('en-us');}
+async function open(page:any){await page.goto('/');await page.getByRole('button',{name:'Story',exact:true}).click();const language=page.getByLabel('Язык голоса',{exact:true});if(!await language.isVisible())await page.getByText('Озвучка и субтитры',{exact:true}).click();await expect(language.locator("option[value='en-US']")).toHaveCount(1);// Wait for the debounced read-only estimate caused by selecting the voice.
+ // The following assertion can then attribute POSTs to the preference action.
+ const estimate=page.waitForResponse((r:any)=>r.url().endsWith('/api/story/estimate')&&r.request().method()==='POST'&&r.request().postDataJSON()?.voice==='en-us'&&r.request().postDataJSON()?.language_profile?.voice_locale==='en-US');
+ await language.selectOption('en-US');await expect(page.getByLabel('Голос',{exact:true})).toHaveValue('en-us');await estimate;}
 test('real local dictionary preview persists canonical text, version and cached audio; preferences never generate',async({page,request})=>{
  fs.mkdirSync(evidence,{recursive:true});await open(page);
  const posts:string[]=[];page.on('request',r=>{if(r.method()==='POST')posts.push(r.url());});

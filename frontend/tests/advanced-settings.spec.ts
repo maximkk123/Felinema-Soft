@@ -79,6 +79,8 @@ test("shared subscription and model quotas save, reload and bill once across two
       .selectOption("fal-ai/flux/schnell");
     await dialog.getByLabel("Количество единиц квоты 1").fill("1000");
     await dialog.getByLabel("Уже оплаченный баланс, USD").fill("5");
+    // A known balance requires explicit expiry terms; an omitted date is unknown.
+    await dialog.getByLabel("Баланс действует до", { exact: true }).fill("2030-12-31");
     await dialog.getByLabel("Минимальное пополнение, USD").fill("10");
     await dialog.getByLabel("Шаг пополнения, USD").fill("5");
     await dialog

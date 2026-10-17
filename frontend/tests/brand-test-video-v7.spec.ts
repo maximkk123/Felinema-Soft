@@ -26,7 +26,10 @@ test("brand draft to own-script estimate and decoded test video survives reload"
   await panel.locator("summary").filter({ hasText: "Исходный сценарий и локальная проба" }).click();
   await panel.getByLabel("Сценарий пробного выпуска проекта", { exact: true }).fill(text);
   await panel.getByRole("button", { name: "Выбрать локальную пробу · без API", exact: true }).click();
+  const preparedResponse = page.waitForResponse(r => /\/onboarding-projects\/[^/]+\/prepare$/.test(r.url()) && r.request().method() === "POST");
   await panel.getByRole("button", { name: "Подготовить файлы шаблона · $0 API", exact: true }).click();
+  const prepared = await preparedResponse;
+  expect(prepared.ok(), await prepared.text()).toBeTruthy();
   await expect(panel.getByAltText("Шапка на телефоне", { exact: true })).toBeVisible();
   const projectId = await panel.getByLabel("Сохранённый проект оформления", { exact: true }).inputValue();
   const project = await (await request.get(`/api/autotube/onboarding-projects/${projectId}`)).json();

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # This test writes a completed scene fixture directly, so it also owns its DB.
 ISOLATED_FIXTURES = {"story-variant-cancel-v7.spec.ts"}
 # These scenarios assert an empty initial history, or require two stores.
-DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "course-revision-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts", "story-world-extraction-v7.spec.ts", "subtitle-delivery-v7.spec.ts", "factual-story-archives-v7.spec.ts", "imported-subtitle-fonts.spec.ts"}
+DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "course-revision-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts", "story-world-extraction-v7.spec.ts", "story-world-chunks-v7.spec.ts", "subtitle-delivery-v7.spec.ts", "factual-story-archives-v7.spec.ts", "imported-subtitle-fonts.spec.ts"}
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
              "VISUAL_REVIEW", "CREATIVE", "WORLD", "WORLD_EXTRACTION", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "COURSE_REVISION", "SPOKEN_BROWSER", "TRANSFER_SOURCE", "SUBTITLE_DELIVERY")
 
@@ -51,7 +51,11 @@ def main():
     parser.add_argument("--group", choices=("all", "general", "isolated"), default="all")
     parser.add_argument("--spec", action="append", default=[],
                         help="Run only this spec filename; repeat for an integration subset")
+    parser.add_argument("--max-parallel", type=int, default=3,
+                        help="Maximum simultaneous browser groups; each runs real media workers")
     args = parser.parse_args()
+    if args.max_parallel < 1:
+        raise ValueError("--max-parallel must be positive")
     output = args.output.resolve()
     if sys.platform != "linux":
         raise SystemExit("These existing browser fixtures use Linux venv paths; use Linux for this suite.")
@@ -69,6 +73,8 @@ def main():
         group = path.name.removesuffix('.spec.ts') if path.name in DEDICATED_FIXTURES else (
             "isolated" if "--once" in path.read_text(encoding="utf-8") or path.name in ISOLATED_FIXTURES else "general")
         groups.setdefault(group, []).append(path)
+        if path.name == "factual-story-archives-v7.spec.ts":
+            groups["factual-story-reexport-v7"] = [path]
     selected = {name: paths for name, paths in groups.items() if paths and (
         args.group == "all" or (name == "general") == (args.group == "general"))}
     if not selected:
@@ -76,6 +82,7 @@ def main():
     processes, logs, runners = [], [], {}
     summary = {"code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                "tracked_changes": subprocess.check_output(["git", "diff", "--name-only", "HEAD"], cwd=ROOT, text=True).splitlines(),
+               "max_parallel": args.max_parallel,
                "groups": {}, "scope": "Actual local browser/API/worker, no live provider-quality claim"}
 
     def launch(command, log_path, env, cwd=ROOT):
@@ -105,8 +112,10 @@ def main():
 
     try:
         for group, paths in selected.items():
+            while sum(process.poll() is None for process, _ in runners.values()) >= args.max_parallel:
+                time.sleep(.25)
             directory = output / group; directory.mkdir(exist_ok=True)
-            factual_fixture = group == "factual-story-archives-v7"
+            factual_fixture = group in {"factual-story-archives-v7", "factual-story-reexport-v7"}
             imported_font_fixture = group == "imported-subtitle-fonts"
             data = directory / ("fixture/source" if factual_fixture else
                                 "imported-font-browser-data" if imported_font_fixture else "data")
@@ -115,10 +124,14 @@ def main():
             env = os.environ.copy()
             if factual_fixture:
                 fixture = directory / "fixture"
+                command = [sys.executable, "tests/support/factual_story_archive_fixture.py", "--directory", str(fixture)]
+                if group == "factual-story-reexport-v7": command.append("--reexport")
                 with (directory / "fixture.log").open("w", encoding="utf-8") as log:
-                    subprocess.run([sys.executable, "tests/support/factual_story_archive_fixture.py",
-                                    "--directory", str(fixture)], cwd=ROOT, env=env,
+                    subprocess.run(command, cwd=ROOT, env=env,
                                    stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
+                info = json.loads((fixture / "source-info.json").read_text(encoding="utf-8"))
+                data = Path(info["source_data"]).resolve()
+                data.relative_to(fixture.resolve())
                 env["FELINEMA_FACTUAL_BROWSER_FIXTURE"] = str(fixture)
             else:
                 data.mkdir()
@@ -129,10 +142,10 @@ def main():
                 env["FELINEMA_TEST_EVIDENCE"] = str(directory / "evidence")
             report = directory / "tests.xml"
             env["PLAYWRIGHT_JUNIT_OUTPUT_FILE"] = str(report)
-            synthetic_world = group == "story-world-extraction-v7"
+            synthetic_world = group in {"story-world-extraction-v7", "story-world-chunks-v7"}
             url = start_api(data, directory, env, synthetic_world=synthetic_world)
             env["FELINEMA_TEST_URL"] = url
-            if group in {"story-reference-archives-v7", "story-job-archives-v7", "factual-story-archives-v7"}:
+            if group in {"story-reference-archives-v7", "story-job-archives-v7", "factual-story-archives-v7", "factual-story-reexport-v7"}:
                 target = directory / "target"; target.mkdir()
                 target_data = target / "data"; target_data.mkdir()
                 env["FELINEMA_ARCHIVE_TARGET_URL"] = start_api(target_data, target, env)

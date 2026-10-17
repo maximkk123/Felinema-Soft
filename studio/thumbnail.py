@@ -215,15 +215,15 @@ def create_router(data_dir:Path,asset_lookup=None):
         return FileResponse(Path(data_dir)/'thumbnail-previews'/ident/filename)
     @router.get('/brand-concepts')
     def brand_concepts():
-        from .brand_kits import CONCEPTS,ART_VERSION,BrandArtConfig,concept_defaults
+        from .brand_kits import CONCEPTS,ART_VERSION,BrandArtConfig,concept_defaults,render_concept_preview
         from filelock import FileLock
         values=[]
         for concept in CONCEPTS:
-            key=hashlib.sha256((ART_VERSION+':catalog:'+concept['id']).encode()).hexdigest()[:32]
+            key=hashlib.sha256((ART_VERSION+':catalog-preview-v1:'+concept['id']).encode()).hexdigest()[:32]
             folder=Path(data_dir)/'thumbnail-previews'/key;folder.parent.mkdir(parents=True,exist_ok=True)
             with FileLock(str(folder)+'.lock'):
-                if not (folder/'branding.json').is_file():
-                    render_brand_kit(folder,BrandingConfig(channel_name=concept['name'],tagline=concept['mood'],**concept_defaults(concept['id'])),BrandArtConfig(concept=concept['id']))
+                if not (folder/'thumbnail-example.jpg').is_file():
+                    render_concept_preview(folder/'thumbnail-example.jpg',BrandingConfig(channel_name=concept['name'],tagline=concept['mood'],**concept_defaults(concept['id'])),BrandArtConfig(concept=concept['id']))
             values.append({**concept,'defaults':concept_defaults(concept['id']),'preview_url':f'/api/thumbnail-templates/files/{key}/thumbnail-example.jpg'})
         return {'concepts':values,'api_cost_usd':0}
     @router.post('/brand-kit')
