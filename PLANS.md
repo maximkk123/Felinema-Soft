@@ -918,3 +918,27 @@ scoped commits после freeze и продолжает остальные об
   Main/release publication is separate and still awaits all release checks.
 - Next: active-course editing, reviewed publisher export and sealed factual
   transfer; final Ubuntu release rerun is in progress. Full V7 remains incomplete.
+## Явная редакция действующего курса — B-L005459
+
+Добавлено «Изменить действующий курс»: typed request exact active ID/version,
+атомарная candidate-копия целого профиля/evidence без LLM/расходов/одобрения.
+Pending draft не перезаписывается; stale/другой/удалённый канал отклонён.
+Две параллельные попытки создают одну запись. Редактор сохраняет новую
+версию, применяет её отдельное одобрение; старый active, snapshots/jobs,
+money/unknown rows и разрешения до этого сохраняются. Копия не обновляет
+даты/expired discovery. UI различает explicit user, saved trust и legacy
+unknown approval; после смены канала поздний ответ не открывает чужой draft.
+
+Проверено: 38 Python passed / 5.35 с, build, настоящий Chromium/API:
+1 passed / 3.3 с. Собственная PNG/reference SHA, first_topics, edit/later/reload
+и новая точная версия проверены; новый render не создавался, scheduler,
+publishing и paid permission остались false. Первый browser report сохранён:
+его GET обогнал асинхронное сохранение; ожидание реального /edit исправлено.
+Доказательства docs/ACTIVE_COURSE_REVISION_V7_RU.md и course-revision*.xml,
+docs/demo/v7/course-revision/. Source-linked audit обновлён в узком объёме.
+
+Осталось: реальное художественное соответствие/fallback и несколько новых
+выпусков §27; это не доказывается редактором курса. Текущий API8925 PID453020,
+data /workspace/felinema-v7-evidence/course-revision-final-20261017. Предыдущие
+data/failed reports сохранены. Следующий шаг root: интегрировать после
+c9f79e9, общий regression/матрица; не объявлять full spec выполненным.

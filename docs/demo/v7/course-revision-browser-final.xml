@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="3.2837969999999994">
+<testsuite name="course-revision-v7.spec.ts" timestamp="2026-10-17T22:06:00.764Z" hostname="" tests="1" failures="0" skipped="0" time="2.462" errors="0">
+<testcase name="edit an active course through a separate candidate and preserve reference and permission state" classname="course-revision-v7.spec.ts" time="2.462">
+</testcase>
+</testsuite>
+</testsuites>

@@ -10279,14 +10279,18 @@
         "end": 5406
       },
       "requirement": "Изменение курса создаёт новую версию для будущей работы. Уже начатые jobs\nсохраняют свои снимки. Уже понесённые расходы, неопределённые платные запросы\nи резервы не обнуляются при смене ниши, модели, API-ключа или пресета бюджета.\nДля Edits/AutoCut/General необходимость пополнять исходники сохраняется;\nStory/Faceless по настроенному курсу работают без такого участия.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
         "autotube/courses.py",
         "studio/budget.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/router.py",
+        "frontend/src/CourseApproval.tsx",
+        "tests/test_active_course_revision_v7.py",
+        "frontend/tests/course-revision-v7.spec.ts"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -10294,10 +10298,23 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "fresh_tests",
+          "artifact": "docs/demo/v7/course-revision-final.xml",
+          "result": "38 Python passed in 5.35s",
+          "scope": "Explicit active-course candidate copy, exact identity/concurrency, pending draft and historical evidence preserved; immutable financial and episode snapshots retained. No new model permission or approval copied."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-revision-browser-final.xml",
+          "result": "1 Chromium passed in 3.3s",
+          "details": "docs/ACTIVE_COURSE_REVISION_V7_RU.md",
+          "scope": "Real local active-course revision, exact stored reference/topics, edit/later/reload/approve; no generation on revision/reload and no new paid/publishing/scheduler permission. No artistic quality or external billing claim."
         }
       ],
       "missing_work": [
-        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication."
+        "Full scheduled multi-episode/new-month acceptance, API-key/model/budget-preset changes and actual publication destination remain separate from the verified course-revision snapshot/financial preservation path."
       ],
       "blockers": []
     },
@@ -10498,13 +10515,18 @@
         "end": 5464
       },
       "requirement": "Менять профиль можно явным действием пользователя «Изменить стиль» или\n«Выбрать направление заново» с просмотром результата и новой версией.\nАвтоанализ очередного сюжета, смена месяца или перезапуск не меняют его сами.\nПри переключении модели/исполнителя сохраняй стиль и проверяй совместимость.\nЕсли доступный fallback не выдерживает профиль, не объявляй его равноценным\nи не применяй скрыто только потому, что он дешевле.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/courses.py",
         "autotube/originality.py",
         "autotube/workflows.py",
         "autotube/story.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/router.py",
+        "frontend/src/CourseApproval.tsx",
+        "frontend/src/ChannelWorkspace.tsx",
+        "tests/test_active_course_revision_v7.py",
+        "frontend/tests/course-revision-v7.spec.ts"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -10512,10 +10534,23 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "fresh_tests",
+          "artifact": "docs/demo/v7/course-revision-final.xml",
+          "result": "38 Python passed in 5.35s",
+          "scope": "Explicit active-course candidate copy, exact identity/concurrency, pending draft and historical evidence preserved; immutable financial and episode snapshots retained. No new model permission or approval copied."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-revision-browser-final.xml",
+          "result": "1 Chromium passed in 3.3s",
+          "details": "docs/ACTIVE_COURSE_REVISION_V7_RU.md",
+          "scope": "Real local active-course revision, exact stored reference/topics, edit/later/reload/approve; no generation on revision/reload and no new paid/publishing/scheduler permission. No artistic quality or external billing claim."
         }
       ],
       "missing_work": [
-        "Produce six different stories across two similar-topic channels, inspect stable style and content novelty; exercise semantic duplicates/translations/concurrency/fallback, distinguishing mocks from real renders."
+        "Live generated style correspondence and compatible fallback across models; multi-episode artistic acceptance of section 27 remains separate from the verified explicit revision workflow."
       ],
       "blockers": []
     },
@@ -11175,7 +11210,11 @@
         "autotube/service.py",
         "frontend/src/ChannelWorkspace.tsx",
         "autotube/models.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/router.py",
+        "frontend/src/CourseApproval.tsx",
+        "tests/test_active_course_revision_v7.py",
+        "frontend/tests/course-revision-v7.spec.ts"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -11190,10 +11229,23 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "fresh_tests",
+          "artifact": "docs/demo/v7/course-revision-final.xml",
+          "result": "38 Python passed in 5.35s",
+          "scope": "Explicit active-course candidate copy, exact identity/concurrency, pending draft and historical evidence preserved; immutable financial and episode snapshots retained. No new model permission or approval copied."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-revision-browser-final.xml",
+          "result": "1 Chromium passed in 3.3s",
+          "details": "docs/ACTIVE_COURSE_REVISION_V7_RU.md",
+          "scope": "Real local active-course revision, exact stored reference/topics, edit/later/reload/approve; no generation on revision/reload and no new paid/publishing/scheduler permission. No artistic quality or external billing claim."
         }
       ],
       "missing_work": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Full automatic production acceptance after explicit trust; browser proved explicit-user revision provenance, existing focused contracts cover saved trust and legacy unknown authority."
       ],
       "blockers": []
     },
@@ -11289,7 +11341,11 @@
         "autotube/service.py",
         "frontend/src/ChannelWorkspace.tsx",
         "autotube/models.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/router.py",
+        "frontend/src/CourseApproval.tsx",
+        "tests/test_active_course_revision_v7.py",
+        "frontend/tests/course-revision-v7.spec.ts"
       ],
       "validation": "Run relevant behavioral tests and create the requested real local/API artifact where available; inspect frames, audio, subtitles and saved configuration, recording external blockers explicitly.",
       "evidence": [
@@ -11304,10 +11360,23 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "fresh_tests",
+          "artifact": "docs/demo/v7/course-revision-final.xml",
+          "result": "38 Python passed in 5.35s",
+          "scope": "Explicit active-course candidate copy, exact identity/concurrency, pending draft and historical evidence preserved; immutable financial and episode snapshots retained. No new model permission or approval copied."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-revision-browser-final.xml",
+          "result": "1 Chromium passed in 3.3s",
+          "details": "docs/ACTIVE_COURSE_REVISION_V7_RU.md",
+          "scope": "Real local active-course revision, exact stored reference/topics, edit/later/reload/approve; no generation on revision/reload and no new paid/publishing/scheduler permission. No artistic quality or external billing claim."
         }
       ],
       "missing_work": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Full multi-month automatic production acceptance and historical migration across all deployed versions; explicit active revision and retained financial/job snapshots are freshly verified."
       ],
       "blockers": []
     },

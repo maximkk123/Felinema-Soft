@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CourseApproval } from "./CourseApproval";
 import { CreativePolicyControls } from "./CreativePolicyControls";
 import { CreativeOutputProfiles } from "./CreativeOutputProfiles";
 import { FactualControls, FactualEpisodeEvidence } from "./FactualControls";
@@ -116,6 +117,8 @@ export function ChannelWorkspace({
   const isStory = ["story", "faceless"].includes(production.format);
   const activeIds: string[] = c.scheduler?.active_channel_ids || [];
   const selectedId = channel?.id;
+  const selectedChannelRef = useRef(selectedId);
+  selectedChannelRef.current = selectedId;
   const bodyRef = useRef<HTMLFieldSetElement>(null);
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: 0 });
@@ -622,6 +625,7 @@ export function ChannelWorkspace({
                     <span className="badge">
                       {candidate.state} · версия {candidate.version}
                     </span>
+                    <CourseApproval course={candidate} />
                     {candidate.evidence?.production_feasibility && <div className="notice">
                       <p>Проверка производства: {candidate.evidence.production_feasibility.status}.</p>
                       {[...(candidate.evidence.production_feasibility.reasons || []), ...(candidate.evidence.production_feasibility.unknowns || [])].map((reason: string) => <p key={reason}>{reason}</p>)}
@@ -800,6 +804,16 @@ export function ChannelWorkspace({
                     <CourseSummary
                       profile={activeCourse.profile || activeCourse}
                     />
+                    <CourseApproval course={activeCourse} />
+                    <button className="button subtle" disabled={busy || Boolean(candidate)}
+                      onClick={() => action(async () => {
+                        const next = await post<Config>(`/autotube/channels/${selectedId}/course/revise-active`, { active_id: activeCourse.id, version: activeCourse.version });
+                        if (selectedChannelRef.current !== selectedId) return;
+                        setCourse(next);
+                        setCourseDraft(structuredClone(next.candidate.profile));
+                        setEditingCourse(true);
+                      }, false)}>Изменить действующий курс</button>
+                    {candidate && <p className="microcopy">Сначала завершите решение по существующему предложению или отредактируйте его. Незавершённые правки сохраняются.</p>}
                   </details>
                 )}
                 <CreativePresetTools key={selectedId} channelId={selectedId} course={course} beforeWrite={save} onChange={setCourse} />

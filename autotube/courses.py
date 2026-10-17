@@ -54,6 +54,12 @@ class CourseProfile(BaseModel):
         return cleaned
 
 
+class ActiveCourseRevisionRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',strict=True)
+    active_id: str=Field(min_length=1,max_length=64)
+    version: int=Field(ge=1)
+
+
 class CourseRepository:
     def __init__(self,service):
         self.service=service
@@ -242,6 +248,24 @@ class CourseRepository:
             next_version=db.execute('SELECT MAX(version)+1 FROM courses WHERE channel=?',(channel_id,)).fetchone()[0]
             db.execute("UPDATE courses SET state='superseded' WHERE id=?",(candidate_id,))
             db.execute('INSERT INTO courses(id,channel,version,state,profile,evidence,method,created,approved) VALUES(?,?,?,?,?,?,?,?,?)',(uuid.uuid4().hex,channel_id,next_version,'candidate',json.dumps(profile,ensure_ascii=False),row['evidence'],'manual_edit',stamp(),None))
+        return self.state(channel_id)
+
+    def revise_active(self,channel_id,active_id,version):
+        """Copy the exact active profile into a new, unapproved editing candidate."""
+        with self.service.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            settings=json.loads(db.execute("SELECT value FROM settings WHERE key='config'").fetchone()[0])
+            if not any(channel['id']==channel_id for channel in settings['channels']):
+                raise ValueError('Channel no longer exists; its historical course cannot be revised')
+            row=db.execute("SELECT c.* FROM courses c JOIN course_active a ON a.course_id=c.id AND a.channel=c.channel WHERE c.channel=? AND c.id=? AND c.version=? AND c.state='active'",(channel_id,active_id,version)).fetchone()
+            if not row:raise ValueError('Active course changed; reload its exact version before creating a revision')
+            if db.execute("SELECT 1 FROM courses WHERE channel=? AND state='candidate'",(channel_id,)).fetchone():
+                raise ValueError('An unfinished candidate already exists; edit or decide that version before revising the active course')
+            next_version=db.execute('SELECT MAX(version)+1 FROM courses WHERE channel=?',(channel_id,)).fetchone()[0]
+            evidence=json.loads(row['evidence'])
+            evidence['revision_of']={'id':row['id'],'version':row['version'],'method':'explicit_user_revision'}
+            db.execute('INSERT INTO courses(id,channel,version,state,profile,evidence,method,created,approved,approval_method) VALUES(?,?,?,?,?,?,?,?,?,?)',
+                       (uuid.uuid4().hex,channel_id,next_version,'candidate',row['profile'],json.dumps(evidence,ensure_ascii=False),'manual_revision',stamp(),None,None))
         return self.state(channel_id)
 
     def import_profile(self,channel_id,profile,*,expected_latest_id,expected_latest_state,preset_id):

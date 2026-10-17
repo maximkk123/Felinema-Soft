@@ -1,0 +1,47 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="3.878072999999999">
+<testsuite name="course-revision-v7.spec.ts" timestamp="2026-10-17T22:04:45.827Z" hostname="" tests="1" failures="1" skipped="0" time="2.52" errors="0">
+<testcase name="edit an active course through a separate candidate and preserve reference and permission state" classname="course-revision-v7.spec.ts" time="2.52">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-course-revision-browser-first/course-revision-v7-edit-an-5b349-erence-and-permission-state/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-course-revision-browser-first/course-revision-v7-edit-an-5b349-erence-and-permission-state/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-course-revision-browser-first/course-revision-v7-edit-an-5b349-erence-and-permission-state/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  course-revision-v7.spec.ts:5:1 › edit an active course through a separate candidate and preserve reference and permission state 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Мягкая рисованная акварель: тёплый свет маяка и спокойные морские оттенки."
+    Received: "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts."
+
+      44 |   await page.getByRole("button", { name: "Сохранить новую версию", exact: true }).click();
+      45 |   const edited = (await (await request.get(url)).json()).candidate;
+    > 46 |   expect(edited.profile.visual_style.description).toBe(style);
+         |                                                   ^
+      47 |   expect(edited.profile.first_topics).toEqual(active.profile.first_topics);
+      48 |   expect(edited.evidence.references).toEqual(active.evidence.references);
+      49 |   const duplicate = await request.post(`${url}/revise-active`, { headers, data: { active_id: active.id, version: active.version } });
+        at /workspace/felinema-next-branding/frontend/tests/course-revision-v7.spec.ts:46:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-course-revision-browser-first/course-revision-v7-edit-an-5b349-erence-and-permission-state/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-course-revision-browser-first/course-revision-v7-edit-an-5b349-erence-and-permission-state/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-course-revision-browser-first/course-revision-v7-edit-an-5b349-erence-and-permission-state/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-course-revision-browser-first/course-revision-v7-edit-an-5b349-erence-and-permission-state/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>
