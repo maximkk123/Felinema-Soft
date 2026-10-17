@@ -173,6 +173,9 @@ def prepare_display(config,scenes,speech,hook,ctx,text_client,text_identity,cach
     packaging_record=None
     if ctx.execution_context['factual_review']['version']>=2:
         localized_packaging,packaging_record=prepare_publisher(config,scenes,speech,localized,localized_packaging,translation,ctx)
+    workflow,original=bound_workflow(ctx)
+    from .factual import evidence_appendix, evidence_disclosure
+    check_packaging_export_budget(metadata_from_segments(localized_packaging),evidence_appendix(evidence_disclosure(workflow.production.factual),original['sources']))
     result=[]
     for kind,values in [('caption',localized),('packaging',localized_packaging)]:
         for item in values:
@@ -200,6 +203,25 @@ def metadata_from_segments(segments):
             'tags':[text for ident,text in values.items() if ident.startswith('tag-')],
             'hashtags':[text for ident,text in values.items() if ident.startswith('hashtag-')],
             'chapters':[{'title':text} for ident,text in values.items() if ident.startswith('chapter-')]}
+
+
+def check_packaging_export_budget(content,appendix):
+    """Reserve all possible chapter labels before voice, without invented times."""
+    from .metadata import hashtag_footer, video_metadata_fields
+    video_metadata_fields(content)
+    footer=hashtag_footer(content.get('hashtags',[]))
+    labels=[row['title'] for row in content.get('chapters',[])]
+    import re
+    if any(not label or label!=label.strip() or len(label)>80 or re.search(r'[\x00-\x1f]',label) for label in labels):
+        raise ValueError('Reviewed chapter labels cannot be silently trimmed or rewritten during export')
+    # Measured YouTube chapters require at least three labels. Twelve ASCII
+    # timestamp positions per label cover even a 999999-hour final video.
+    chapter_bytes=sum(13+len(label.encode('utf-8')) for label in labels)+max(0,len(labels)-1) if len(labels)>=3 else 0
+    parts=[len(content['description'].encode('utf-8')),chapter_bytes,len(footer.encode('utf-8')),len(appendix.encode('utf-8'))]
+    total=sum(parts)+2*(sum(bool(part) for part in parts)-1)
+    if total>5000:
+        raise ValueError(f'Reviewed description, full disclosure, hashtags and conservative chapter envelope require {total} UTF-8 bytes; limit is 5000. Shorten packaging explicitly before media; no source or words were dropped')
+    return total
 
 
 def prepare_publisher(config,scenes,speech,captions,baseline,translation,ctx):
@@ -279,7 +301,7 @@ def verify_packaging_metadata(final_input,metadata,appendix):
     hashtags=[text for ident,text in rows.items() if ident.startswith('hashtag-')]
     labels=[text for ident,text in rows.items() if ident.startswith('chapter-')]
     chapters=metadata.get('chapters',[])
-    from .metadata import time_label
+    from .metadata import time_label, hashtag_footer
     if any(chapter.get('title') not in labels or chapter.get('time',time_label(chapter['start']))!=time_label(chapter['start']) for chapter in chapters):
         raise ValueError('Factual chapter labels differ from reviewed packaging; a new bounded review is required')
     # Measured chapter rules may omit short sections, but never reorder or duplicate them.
@@ -290,9 +312,46 @@ def verify_packaging_metadata(final_input,metadata,appendix):
     body=rows.get('description','').strip()
     chapter_text='\n'.join(time_label(chapter['start'])+' '+chapter['title'] for chapter in chapters)
     bodies={body,body+'\n\n'+chapter_text} if chapter_text else {body}
+    footer=hashtag_footer(hashtags)
+    if footer:bodies|={value+'\n\n'+footer for value in list(bodies)}
     descriptions=bodies|{(value+'\n\n'+appendix).strip() for value in bodies}
-    if metadata.get('title')!=rows.get('title') or metadata.get('tags',[])!=tags or metadata.get('description','').strip() not in descriptions or metadata.get('hashtags',[])!=hashtags or metadata.get('attributions'):
+    packaging_languages={row['voice_language'] for row in final_input['segments'] if row['kind']=='packaging' and row.get('voice_language')}
+    voice_languages={row['voice_language'] for row in final_input['segments'] if row.get('voiced') and row.get('voice_language')}
+    changed_language=(bool(packaging_languages) and metadata.get('language') not in packaging_languages) or (metadata.get('audio_language') and bool(voice_languages) and metadata['audio_language'] not in voice_languages)
+    if metadata.get('title')!=rows.get('title') or metadata.get('tags',[])!=tags or metadata.get('description','').strip() not in descriptions or metadata.get('hashtags',[])!=hashtags or metadata.get('attributions') or changed_language:
         raise ValueError('Factual packaging words changed after final-text review; metadata/publication remain blocked')
+    # The measured metadata assembler decides whether YouTube chapter rules are
+    # met. Raw Story timings alone must not invent a one-chapter description.
+    base=body+'\n\n'+chapter_text if chapter_text and metadata.get('description','').startswith(body+'\n\n'+chapter_text) else body
+    return '\n\n'.join(part for part in (base,footer,appendix) if part)
+
+
+def bind_publication_metadata(metadata):
+    """Bind exported fields to the immutable accepted text; not publication authority."""
+    from .metadata import video_metadata_fields
+    report=metadata['final_spoken_review'];accepted=report['accepted']
+    fields=video_metadata_fields(metadata)
+    return {'version':1,'input_sha256':accepted['input_sha256'],'review_sha256':accepted['review_sha256'],
+            'fields':fields,'fields_sha256':digest(fields),'truth_guarantee':False}
+
+
+def verify_publication_metadata(metadata):
+    """Validate the exact HTTP text again before credentials or upload requests."""
+    from .metadata import video_metadata_fields
+    fields=video_metadata_fields(metadata)
+    report=metadata.get('final_spoken_review')
+    if not report:
+        if metadata.get('publication_metadata'):raise ValueError('Factual publication snapshot lost its original final-review ownership')
+        return fields
+    accepted=report['accepted'];original=metadata['editorial_review']
+    if digest(report['input'])!=accepted['input_sha256'] or digest(report['review'])!=accepted['review_sha256'] or report['review'].get('status')!='automated_review_passed' or digest(original)!=report['input']['original_review_sha256']:
+        raise ValueError('Factual publication proof changed before HTTP request')
+    from .factual import evidence_appendix
+    appendix=evidence_appendix(metadata['factual_disclosure']['text'],original['sources'])
+    expected=verify_packaging_metadata(report['input'],metadata,appendix)
+    if metadata['description']!=expected or metadata.get('publication_metadata')!=bind_publication_metadata(metadata):
+        raise ValueError('Actual publication metadata differs from the frozen factual packaging snapshot')
+    return fields
 
 
 def check_preparation_allowance(config,ctx,stage):

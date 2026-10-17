@@ -232,18 +232,22 @@ class YouTubePublisher:
     def upload(self, *, channel:str,youtube_channel_id:str,video:Path,metadata:dict,journal:Path,publishing_enabled:bool,publish_at:str|None=None,made_for_kids:bool=False,contains_synthetic_media:bool=True,category_id:str='22',chunk_size:int=8*1024*1024)->dict:
         if not publishing_enabled: raise PublicationBlocked('Publication is disabled')
         if not video.is_file(): raise PublicationBlocked('The rendered video is unavailable')
+        from .factual_spoken import verify_publication_metadata
+        try:snippet=verify_publication_metadata(metadata)|{'categoryId':category_id}
+        except (ValueError,KeyError,TypeError) as exc:raise PublicationBlocked('Video metadata failed exact export validation: '+str(exc)) from exc
         size=video.stat().st_size; digest=file_hash(video)
         state=json.loads(journal.read_text(encoding='utf-8')) if journal.exists() else None
         if state:
+            if state.get('snippet',snippet)!=snippet:raise PublicationBlocked('Publication snippet changed after upload started; restore the frozen metadata')
             if state.get('sha256')!=digest or state.get('size')!=size or state.get('metadata')!=metadata or state.get('channel')!=channel or state.get('youtube_channel_id')!=youtube_channel_id:
                 raise PublicationBlocked('Video or metadata changed after upload started; restore the frozen files')
             if state.get('state') in {'upload_uncertain','upload_blocked'}:
                 raise UploadUncertain('Upload outcome is uncertain. Check YouTube Studio; ordinary retry cannot create another upload')
         token=self._token(channel,youtube_channel_id); headers={'Authorization':'Bearer '+token}
         if not state:
-            state={'channel':channel,'youtube_channel_id':youtube_channel_id,'sha256':digest,'size':size,'metadata':metadata,'requested_publish_at':publish_at,'created_at':datetime.now(timezone.utc).isoformat(),'uploaded_bytes':0,'state':'initializing','video_id':None,'thumbnail_status':'pending','thumbnail_attempts':0}
+            state={'channel':channel,'youtube_channel_id':youtube_channel_id,'sha256':digest,'size':size,'metadata':metadata,'snippet':snippet,'requested_publish_at':publish_at,'created_at':datetime.now(timezone.utc).isoformat(),'uploaded_bytes':0,'state':'initializing','video_id':None,'thumbnail_status':'pending','thumbnail_attempts':0}
             _atomic(journal,state)
-            body={'snippet':{'title':metadata['title'],'description':metadata.get('description',''),'tags':metadata.get('tags',[]),'categoryId':category_id,'defaultLanguage':metadata.get('language','ru')},'status':{'privacyStatus':'private','selfDeclaredMadeForKids':made_for_kids,'containsSyntheticMedia':contains_synthetic_media}}
+            body={'snippet':snippet,'status':{'privacyStatus':'private','selfDeclaredMadeForKids':made_for_kids,'containsSyntheticMedia':contains_synthetic_media}}
             if metadata.get('audio_language'):body['snippet']['defaultAudioLanguage']=metadata['audio_language']
             try:
                 response=self.client.post(UPLOAD+'/videos',params={'uploadType':'resumable','part':'snippet,status'},headers={**headers,'X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(size)},json=body)

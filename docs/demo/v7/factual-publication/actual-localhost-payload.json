@@ -1,0 +1,18 @@
+{
+  "snippet": {
+    "title": "Unterricht",
+    "description": "Ein illustriertes Unterrichtsbeispiel. Die Box hat drei Seiten in dieser Zeichnung. Das Bild ist eine künstliche Illustration des Unterrichtsbeispiels.\n\nDies ist eine künstliche Unterrichtsillustration.\n\n#Unterricht\n\nSynthetic illustrations; not documentary footage.\nSources (capture date is not the date of the underlying data):\nS1: Authored classroom example — https://example.org/classroom; data as of 2026-09-01; captured 2026-10-16T15:00:00+00:00",
+    "tags": [
+      "Felinema",
+      "de"
+    ],
+    "defaultLanguage": "de",
+    "defaultAudioLanguage": "de",
+    "categoryId": "22"
+  },
+  "status": {
+    "privacyStatus": "private",
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  }
+}

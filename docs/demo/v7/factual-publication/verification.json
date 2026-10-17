@@ -1,0 +1,33 @@
+{
+  "transport": "actual loopback HTTP socket",
+  "external_publication": false,
+  "external_api_calls": 0,
+  "editorial_contract_calls": 5,
+  "actual_video_bytes_equal": true,
+  "video_sha256": "dd37b3276f9aeb2283d5496970d0e361ca04e3874f0ce02cfad02bedcec11d06",
+  "full_snippet_equal": true,
+  "late_tamper_new_requests": 0,
+  "retry_session_posts": 1,
+  "requests": [
+    [
+      "POST",
+      "/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus"
+    ],
+    [
+      "PUT",
+      "/upload/session/local-contract"
+    ],
+    [
+      "PUT",
+      "/upload/session/local-contract"
+    ],
+    [
+      "GET",
+      "/youtube/v3/videos?part=snippet%2Cstatus%2CprocessingDetails&id=localhost-contract"
+    ],
+    [
+      "GET",
+      "/youtube/v3/videos?part=snippet%2Cstatus%2CprocessingDetails&id=localhost-contract"
+    ]
+  ]
+}
