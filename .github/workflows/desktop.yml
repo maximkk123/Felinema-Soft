@@ -281,7 +281,7 @@ jobs:
         env:
           CHECK_RESULT: ${{ needs.source.result }}
           PUBLISH_RESULT: ${{ needs.publish-source.result }}
-        run: python scripts/release_receipt.py --kind source --check-result "$CHECK_RESULT" --publish-result "$PUBLISH_RESULT" --evidence evidence
+        run: python scripts/release_receipt.py --kind source --check-result "$CHECK_RESULT" --publish-result "$PUBLISH_RESULT" --evidence evidence --include-test-diagnostics
 
   receipt-windows:
     if: always() && startsWith(github.ref, 'refs/tags/v')
@@ -305,4 +305,4 @@ jobs:
         env:
           CHECK_RESULT: ${{ needs.windows.result }}
           PUBLISH_RESULT: ${{ needs.publish-windows.result }}
-        run: python scripts/release_receipt.py --kind windows --check-result "$CHECK_RESULT" --publish-result "$PUBLISH_RESULT" --evidence evidence
+        run: python scripts/release_receipt.py --kind windows --check-result "$CHECK_RESULT" --publish-result "$PUBLISH_RESULT" --evidence evidence --include-test-diagnostics

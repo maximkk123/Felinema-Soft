@@ -176,6 +176,33 @@ def test_receipt_summarizes_failure_without_copying_exception_body(tmp_path):
     assert 'SECRET_VALUE' not in json.dumps(result)
 
 
+def test_explicit_ci_diagnostics_are_redacted_bounded_and_exclude_captured_logs(tmp_path,monkeypatch):
+    import xml.etree.ElementTree as ET
+    monkeypatch.setenv('OPENAI_API_KEY','synthetic-key-to-redact')
+    monkeypatch.setenv('GITHUB_TOKEN','synthetic-ci-token-to-redact')
+    root=ET.Element('testsuite')
+    for i in range(25):
+        case=ET.SubElement(root,'testcase',name='fixture-'+str(i),classname='tests.synthetic')
+        failure=ET.SubElement(case,'failure',message='voice catalogue failed')
+        failure.text=('long fixture detail '*200+'\nValueError: catalogue unavailable; '
+            'api_key=SECRET_VALUE Bearer BEARER_VALUE synthetic-key-to-redact '
+            'synthetic-ci-token-to-redact https://user:password@proxy.example.invalid')
+        ET.SubElement(case,'system-out').text='CAPTURED_ENV_MUST_NOT_APPEAR'
+        ET.SubElement(case,'system-err').text='CAPTURED_LOG_MUST_NOT_APPEAR'
+    ET.ElementTree(root).write(tmp_path/'source-tests.xml',encoding='unicode')
+    result=receipts.summary(tmp_path,include_test_diagnostics=True)
+    assert result['reports'][0]['failures']==25 and len(result['failures'])==20
+    assert all(len(row['diagnostic'])<=2000 and 'ValueError: catalogue unavailable' in row['diagnostic'] for row in result['failures'])
+    text=json.dumps(result)
+    for forbidden in ('SECRET_VALUE','BEARER_VALUE','synthetic-key-to-redact','synthetic-ci-token-to-redact','user:password','CAPTURED_ENV_MUST_NOT_APPEAR','CAPTURED_LOG_MUST_NOT_APPEAR','\\u001b'):
+        assert forbidden not in text
+    assert '[REDACTED]' in text
+    # ANSI cannot occur in valid XML 1.0, but callers may supply an in-memory element.
+    failure = ET.Element('failure')
+    failure.text = '\x1b[31mValueError: fixture failure\x1b[0m'
+    assert receipts.failure_diagnostic(failure) == 'ValueError: fixture failure'
+
+
 def test_receipts_distinguish_failed_and_successful_attempt_reports(tmp_path):
     failed = tmp_path / 'source-evidence-123-1/source-tests.xml'; failed.parent.mkdir()
     failed.write_text('<testsuite><testcase name="fixed-later"><failure>old failure</failure></testcase></testsuite>')
