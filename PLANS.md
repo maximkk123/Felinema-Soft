@@ -2130,3 +2130,16 @@ This checkpoint is design only. Next: shared snapshot/planner, regressions,
 Workflow+forecast integration, actual local render proof with synthetic semantic
 fixtures clearly distinguished from live quality. Root approved exact module
 ownership; no other current writer in these regions.
+
+Managed novelty catalog checkpoint: new unused planner now takes a deterministic
+union of all owned semantic/reserved episodes, with server-owned group ID,
+versioned source changes/deletes, exact content manifests, explicit bounded
+pages and source limits. Changed or truncated old sources do not borrow an old
+canonical decision. Separate data directories and inert external_history stay
+outside this catalog. Five SQLite checks passed /0.10с, including101 owned
+episodes across three pages, paused/retired records, foreign scope, incomplete
+legacy text, changed final source and concurrent insert/delete CAS invalidation.
+Evidence: docs/demo/v7/managed-novelty-catalog-checkpoint.xml.
+This helper is not yet wired to production review; old last40 runtime remains
+until the next checkpoint. Next: bounded semantic executor + durable complete
+coverage/unknown safeguards, then shared Workflow and forecast integration.
