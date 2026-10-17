@@ -6255,7 +6255,11 @@
         "studio/edits_pipeline.py",
         "studio/analysis.py",
         "studio/render.py",
-        "studio/subtitles.py"
+        "studio/subtitles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6266,10 +6270,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-23.1"
     },
@@ -6425,7 +6438,11 @@
         "studio/edits_pipeline.py",
         "studio/analysis.py",
         "studio/render.py",
-        "studio/subtitles.py"
+        "studio/subtitles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6436,10 +6453,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-23.6"
     },
@@ -6624,7 +6650,11 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6635,10 +6665,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -6720,7 +6759,11 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6731,10 +6774,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -6784,7 +6836,11 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6795,10 +6851,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-24.3"
     },
@@ -7057,7 +7122,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7071,10 +7139,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-25.4"
     },
@@ -7093,7 +7170,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7107,10 +7187,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-25.5"
     },
@@ -7129,7 +7218,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7143,10 +7235,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-25.6"
     },
@@ -7165,7 +7266,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7179,10 +7283,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-25.7"
     },
@@ -8368,7 +8481,11 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -8379,10 +8496,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "acceptance_id": "A1-E14"
     },
@@ -8530,11 +8656,14 @@
       },
       "requirement": "Если есть совместимый AE, другой полный путь самостоятельно создаёт проект, импортирует выбранное, применяет эффекты и выдаёт видео без ручного монтажа/Render",
       "source_text": "E19. Если есть совместимый AE, другой полный путь самостоятельно создаёт\nпроект, импортирует выбранное, применяет эффекты и выдаёт видео без ручного\nмонтажа/Render. Просто создание JSX или рендер готового .aep не достаточно.",
-      "status": "external_blocker",
+      "status": "partial",
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -8548,10 +8677,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "acceptance_id": "A1-E19"
     },
@@ -8570,7 +8708,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -8584,10 +8725,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "acceptance_id": "A1-E20"
     },

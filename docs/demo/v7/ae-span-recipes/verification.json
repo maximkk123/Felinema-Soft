@@ -1,0 +1,16 @@
+{
+  "adobe_executed": false,
+  "scope": "executed synthetic Adobe API contract; procedural source media",
+  "source_sha256": "896f6638f906a635d586cc662fbef0d5fd1b3e271d3c357df817b3cc30263288",
+  "audio_sha256": "d97620d6cd57dcfe590a6844042f6dc7f92504a5138846e3909f6d06f86bed8a",
+  "source_layers": 7,
+  "accent_layers": 3,
+  "flash_layers": 2,
+  "caption_texts": [
+    "Кавычки \"; app.quit(); // — данные",
+    "Вторая реплика"
+  ],
+  "aep_created": false,
+  "actual_adobe_render": null,
+  "external_requests": 0
+}

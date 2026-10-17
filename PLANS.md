@@ -1226,3 +1226,34 @@ LUT/color/RGB/grain/vignette/overlays/masks/остальные пресеты п
 На этом checkpoint код рецептов ещё не реализован. Следующий шаг — код,
 строго исполняемый JSX fixture, regression и artifact. Adobe на Linux нет,
 поэтому live render/совместимость/визуальная приёмка остаются внешним блокером.
+
+## Контрольная точка: per-span DROP и фразовая кинетика source AE
+
+17 октября 2026. Реализованы `studio/ae_recipes.py` и source-spec2:
+маркеры/происхождение DROP, `effect_tag`, эффективные per-span эффекты, отдельные
+ADD-white flash layers с opacity keys; clean phrase none/fade/pop/rise и fade exit.
+Ключи — числа на глобальных output frames плюс точные границы фаз. Импорт
+исходников/crop/remap/mix и template bridge сохранены. Остальные mappings
+остаются явно неподдержанными. Импортированный font_asset блокируется для
+source AE по согласованию с владельцем Native font bundle; aliases не
+объявлены установленными Adobe шрифтами.
+
+Независимый review нашёл смещённую sampling-сетку и возможное скрытое обрезание
+paragraph box. Исправлены global frame grid и point text с sourceRect/safe-area
+проверкой фактических bounds, обводки и движения. Полный caption path также
+выявил внутреннее transform_keys как лишнее поле Cue; отделены данные рецепта
+от общего контракта реплики. Реальный auto-style selector повторно проверяется
+до AfterFX, shared font fitting сохраняется.
+
+Финально **47 tests passed**, `docs/demo/v7/ae-span-recipes/final.xml`.
+Строгий Node fixture исполнил реальный JSX:7source layers/3accents/2flash,
+точные2реплики, imports и числовые ключи; missing font/effect/property,
+oversized text и occupied user project fail closed. Сохранены42passed,
+42passed/2failed и45passed/1failed промежуточные отчёты с объяснением.
+Процедурный source.mp4/WAV — действительные входы, не Adobe output; AEP
+не создавался, Adobe не запускался, внешних запросов0. Обновлены docs и только
+связанные source IDs audit-a1; полная приёмка E19/E20 не заявлена.
+
+Следующий шаг: интеграционный regression root; отдельные mappings LUT/color,
+RGB/grain/vignette/overlays/другие caption presets и настоящая Windows/AE
+проверка. Ни JSX fixture, ни наличие source MP4 не заменяют Adobe render.

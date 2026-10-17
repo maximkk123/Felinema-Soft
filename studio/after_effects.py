@@ -196,14 +196,24 @@ def source_capabilities():
             'implemented':['source import','per-span precomposition/crop','frame-sampled time remapping',
                            'fit/fill without stretch','cut/fade transitions','zoom keyframes','damped shake',
                            'Adobe transform motion blur','Gaussian blur','Glow','static subtitles',
+                           'per-span DROP accents','ADD-white flash keys',
+                           'clean phrase caption fade/pop/rise; optional fade exit',
                            'final mixed audio import'],
             'effects':[{'match_name':'ADBE Gaussian Blur 2','parameters':['ADBE Gaussian Blur 2-0001'],
                         'units':['pixels'],'status':'contract_only; runtime checks matchName'},
                        {'match_name':'ADBE Glo2','parameters':['ADBE Glo2-0003','ADBE Glo2-0004'],
                         'units':['pixels','intensity'],'status':'contract_only; runtime checks matchName'}],
             'unsupported':['third-party plugin recipes','object segmentation/tracking','3D/particles',
-                           'LUT/color grading','RGB split','vignette/grain','kinetic subtitle presets',
-                           'advertisements/overlays/brand layouts','DROP accent recipes'],
+                           'LUT/color grading','RGB split','vignette/grain','other kinetic subtitle presets/word effects',
+                           'advertisements/overlays/brand layouts'],
+            'recipe_limits':['DROP uses the existing measured-onset/BPM-grid markers; musical meaning is not inferred by this mapping.',
+                             'ADD-white flash differs from Native luma brightness; caption layout and compositing need live Adobe visual review.'],
+            'recipes':[{'id':'drop_span_effects_v1','target':'original source span','parameters':{'marker_time':'composition seconds','effect_tag':'accent | accent-flash','dynamic_accents':'boolean'},
+                        'dependency':'existing measured timeline; no new analysis or plugin','status':'contract_only'},
+                       {'id':'additive_white_decay_v1','target':'separate white solid; ADD blend','parameters':{'opacity_keys':'percent','times':'composition seconds','peak':'fixed 70 percent','decay':'fixed 30 per second'},
+                        'dependency':'built-in layer Transform/Opacity and ADD blending','status':'contract_only; differs from Native luma brightness'},
+                       {'id':'clean_phrase_transforms_v1','target':'point text with shared phrase breaks','parameters':{'entry':'none | fade | pop | rise','exit':'none | fade','speed':'multiplier','intensity':'multiplier','scale':'percent','offset':'pixels'},
+                        'dependency':'installed Adobe font inventory; actual sourceRect safe-area check','status':'contract_only; no object masks/word animation'}],
             'audio':'Measured Native mix is imported as WAV; source video is rebuilt from original footage.'}
 
 
@@ -213,17 +223,18 @@ def validate_source_config(config):
     config=config if isinstance(config,ProjectConfig) else ProjectConfig.model_validate(config)
     missing=[];effects=config.effects
     if config.transition not in ('cut','fade'):missing.append('переход '+config.transition)
-    for name in ('lut_id','rgb_split','vignette','grain','flash','dynamic_accents'):
+    for name in ('lut_id','rgb_split','vignette','grain'):
         if getattr(effects,name):missing.append(name)
     if effects.contrast!=1 or effects.saturation!=1 or effects.brightness:missing.append('цветокоррекция')
     if config.edits.face_tracking:missing.append('face tracking')
-    if config.edits.drop.enabled:missing.append('DROP')
+    if (effects.dynamic_accents or effects.flash) and not config.edits.drop.enabled:missing.append('акценты без DROP-маркеров')
     if config.banners.template!='one' or config.banners.ad.enabled:missing.append('баннер/рекламный layout')
     if config.overlays:missing.append('overlay')
     if config.hook.mode!='off':missing.append('hook layout')
     if config.subtitles.enabled:
         style=config.subtitles
-        if style.animation!='none' or style.exit_animation!='none' or style.preset!='clean' or style.word_mode!='phrase':missing.append('кинетический стиль субтитров')
+        if style.font_asset:missing.append('импортированный шрифт: source AE требует установленный и проверенный Adobe font, локальный font bundle не является установкой')
+        if style.animation not in ('none','fade','pop','rise') or style.exit_animation not in ('none','fade') or style.preset!='clean' or style.word_mode!='phrase':missing.append('кинетический стиль субтитров')
         if style.shadow or style.background or style.glow:missing.append('тень/фон/glow субтитров')
         if style.keywords or any(cue.accent for cue in style.cues):missing.append('выделение слов/фраз цветом')
     if config.mode=='faceless':missing.append('Faceless camera/scene transformations')
@@ -235,6 +246,7 @@ def build_source_spec(timeline,ctx,*,audio_path,prepared_path,status_path):
     """Convert a validated common timeline into data for a trusted JSX recipe."""
     from .models import TimelineSpec
     from .timeline import dimensions,output_to_source
+    from .ae_recipes import span_effects,flash_keys,caption_keys
     timeline=TimelineSpec.model_validate(timeline)
     config=validate_source_config(timeline.config)
     if not timeline.spans or timeline.final_duration<=0:raise ValueError('Пустой исходный timeline для After Effects')
@@ -243,6 +255,11 @@ def build_source_spec(timeline,ctx,*,audio_path,prepared_path,status_path):
         raise ValueError('Source-режим AE пока не имеет adapter для цветового акцента исходной реплики')
     width,height=dimensions(config.resolution,config.format)
     sources={};layers=[]
+    for marker in timeline.drop_plan:
+        if not isinstance(marker.get('time'),(int,float)) or not math.isfinite(marker['time']) or not 0<=marker['time']<=timeline.final_duration:
+            raise ValueError('DROP marker is outside the measured AE timeline')
+        if marker.get('kind') not in ('measured_onset','bpm_grid'):
+            raise ValueError('Unknown DROP marker provenance')
     for number,span in enumerate(timeline.spans):
         asset=ctx.asset(span.asset_id);path=Path(asset['path']).absolute();meta=asset['metadata']
         if not _regular(path):raise ValueError('Исходный материал AE должен быть обычным файлом')
@@ -256,28 +273,34 @@ def build_source_spec(timeline,ctx,*,audio_path,prepared_path,status_path):
                                'still':still,'sha256':asset.get('hash'),
                                'size':path.stat().st_size,'mtime_ns':path.stat().st_mtime_ns}
         duration=span.out_out-span.out_in
+        effective=span_effects(config.effects,span.effect)
+        if span.effect and (not config.edits.drop.enabled or not any(marker['time']<=span.out_in<marker['time']+config.effects.accent_duration for marker in timeline.drop_plan)):
+            raise ValueError('AE accent span has no matching measured timeline marker')
         times=[0.,duration]
         if span.speed_curve:
             times=[frame/timeline.fps for frame in range(math.ceil(duration*timeline.fps))]+[duration]
         values=[output_to_source(span,span.out_in+at) for at in times]
         fade_in=max(0,layers[-1]['end']-span.out_in) if layers else 0
         zoom_times=[];zoom_multipliers=[]
-        if config.effects.zoom:
+        if effective['zoom']:
             frames=max(2,round(duration*timeline.fps))
-            zoom_times=[span.out_in+frame/timeline.fps for frame in range(frames)]
-            zoom_multipliers=[1+config.effects.zoom*math.sin(math.pi*frame/(frames-1))**2 for frame in range(frames)]
+            zoom_times=[min(span.out_out,span.out_in+frame/timeline.fps) for frame in range(frames)]
+            zoom_multipliers=[1+effective['zoom']*math.sin(math.pi*frame/(frames-1))**2 for frame in range(frames)]
         layers.append({'name':f'Felinema shot {number+1}','source_id':span.asset_id,
                        'start':span.out_in,'end':span.out_out,'duration':duration,
                        'crop':span.crop.model_dump(),'remap_times':times,'remap_values':values,
                        'fade_in':fade_in,'seed':number+1,
+                       'effect_tag':span.effect,'effects':effective,
+                       'flash_keys':flash_keys(span.out_in,span.out_out,timeline.fps) if effective['flash'] else None,
                        'zoom_times':zoom_times,'zoom_multipliers':zoom_multipliers})
     required=[]
-    if config.effects.blur:required.append('ADBE Gaussian Blur 2')
-    if config.effects.glow:required.append('ADBE Glo2')
+    if any(layer['effects']['blur'] for layer in layers):required.append('ADBE Gaussian Blur 2')
+    if any(layer['effects']['glow'] for layer in layers):required.append('ADBE Glo2')
     captions=[cue.model_dump() for cue in timeline.cues] if config.subtitles.enabled else []
-    return {'schema':1,'mode':'source_layers','name':config.name,'width':width,'height':height,
+    for cue in captions:cue['transform_keys']=caption_keys(cue,config.subtitles,width,height,timeline.fps)
+    return {'schema':2,'mode':'source_layers','name':config.name,'width':width,'height':height,
             'fps':timeline.fps,'duration':timeline.final_duration,'sources':list(sources.values()),
-            'layers':layers,'effects':config.effects.model_dump(),'fit':config.fit,'captions':captions,
+            'layers':layers,'effects':config.effects.model_dump(),'drop_plan':timeline.drop_plan,'fit':config.fit,'captions':captions,
             'subtitle_style':config.subtitles.model_dump(exclude={'cues'}),'required_effects':required,
             'minimum_version':'24.0','audio':str(Path(audio_path).resolve()),
             'prepared':str(Path(prepared_path).resolve()),'status':str(Path(status_path).resolve()),
@@ -306,6 +329,11 @@ def build_source_jsx(spec):
             if (!property) { throw new Error("Missing effect parameter matchName: " + key); }
             property.setValue(parameters[key]);
         }
+    }
+    function numericKeys(property, times, values) {
+        if (!property || times.length !== values.length || !times.length) { throw new Error("Invalid numeric recipe keys"); }
+        property.setValuesAtTimes(times, values);
+        for (var k=1;k<=property.numKeys;k++) { property.setInterpolationTypeAtKey(k,KeyframeInterpolationType.LINEAR,KeyframeInterpolationType.LINEAR); }
     }
     function versionAtLeast(current, required) {
         var a=String(current).split('.'), b=String(required).split('.');
@@ -343,9 +371,9 @@ def build_source_jsx(spec):
             if (footage["source:"+source.id].footageMissing) { throw new Error("Missing imported source: "+source.id); }
         }
         var comp=project.items.addComp(spec.comp,spec.width,spec.height,1,spec.duration,spec.fps);
-        comp.motionBlur=!!spec.effects.motion_blur; comp.shutterAngle=180;
+        comp.motionBlur=false; comp.shutterAngle=180;
         for (var n=0;n<spec.layers.length;n++) {
-            var item=spec.layers[n], src=sources["source:"+item.source_id], crop=item.crop;
+            var item=spec.layers[n], src=sources["source:"+item.source_id], crop=item.crop, effects=item.effects||spec.effects;
             var cw=Math.max(2,Math.round(src.width*crop.w)), ch=Math.max(2,Math.round(src.height*crop.h));
             var shot=project.items.addComp(item.name,cw,ch,1,item.duration,spec.fps);
             var video=shot.layers.add(footage["source:"+item.source_id]); video.audioEnabled=false;
@@ -361,7 +389,8 @@ def build_source_jsx(spec):
             }
             video.inPoint=0;video.outPoint=item.duration;
             var layer=comp.layers.add(shot); layer.startTime=item.start;layer.inPoint=item.start;layer.outPoint=item.end;
-            layer.motionBlur=!!spec.effects.motion_blur;
+            layer.motionBlur=!!effects.motion_blur;
+            if(layer.motionBlur) { comp.motionBlur=true; }
             var scale=(spec.fit==="fill"?Math.max(spec.width/cw,spec.height/ch):Math.min(spec.width/cw,spec.height/ch))*100;
             var transform=layer.property("ADBE Transform Group"), scaling=transform.property("ADBE Scale");
             scaling.setValue([scale,scale]);
@@ -371,22 +400,30 @@ def build_source_jsx(spec):
                 scaling.setValuesAtTimes(item.zoom_times,zoomValues);
                 for(var zk=1;zk<=scaling.numKeys;zk++) { scaling.setInterpolationTypeAtKey(zk,KeyframeInterpolationType.LINEAR,KeyframeInterpolationType.LINEAR); }
             }
-            if(spec.effects.shake) {
-                var amount=spec.effects.shake*spec.width*.012;
+            if(effects.shake) {
+                var amount=effects.shake*spec.width*.012;
                 transform.property("ADBE Position").expression="var t=Math.max(0,time-inPoint);var d=Math.max(.001,outPoint-inPoint);var a="+amount+"*Math.exp(-4*t/d);value+[Math.sin(t*47+"+item.seed+")*a,Math.sin(t*61+"+item.seed+")*a];";
             }
             if(item.fade_in>0) { transform.property("ADBE Opacity").setValuesAtTimes([item.start,item.start+item.fade_in],[0,100]); }
-            if(spec.effects.blur) { setEffect(layer,"ADBE Gaussian Blur 2",{"ADBE Gaussian Blur 2-0001":spec.effects.blur}); }
-            if(spec.effects.glow) { setEffect(layer,"ADBE Glo2",{"ADBE Glo2-0003":12,"ADBE Glo2-0004":spec.effects.glow}); }
+            if(effects.blur) { setEffect(layer,"ADBE Gaussian Blur 2",{"ADBE Gaussian Blur 2-0001":effects.blur}); }
+            if(effects.glow) { setEffect(layer,"ADBE Glo2",{"ADBE Glo2-0003":12,"ADBE Glo2-0004":effects.glow}); }
+            if(item.flash_keys) {
+                var flash=comp.layers.addSolid([1,1,1],item.name+" DROP flash",spec.width,spec.height,1,item.duration);
+                flash.startTime=item.start;flash.inPoint=item.start;flash.outPoint=item.end;
+                flash.blendingMode=BlendingMode.ADD;
+                numericKeys(flash.property("ADBE Transform Group").property("ADBE Opacity"),item.flash_keys.times,item.flash_keys.values);
+            }
         }
         if(spec.captions.length) {
             var style=spec.subtitle_style, hex=style.color.substring(1), textScale=Math.min(spec.width,spec.height)/1080;
             var color=[parseInt(hex.substring(0,2),16)/255,parseInt(hex.substring(2,4),16)/255,parseInt(hex.substring(4,6),16)/255];
             for(var c=0;c<spec.captions.length;c++) {
                 var cue=spec.captions[c], padding=Math.min(spec.width*.20,Math.max(spec.width*.035,style.margin_horizontal*textScale));
-                var caption=comp.layers.addBoxText([spec.width-2*padding,spec.height*.25],style.uppercase?cue.text.toUpperCase():cue.text);
+                // Point text preserves the shared renderer's explicit wrapped
+                // lines without a paragraph box silently hiding overflow.
+                var caption=comp.layers.addText(style.uppercase?cue.text.toUpperCase():cue.text);
                 var textProperty=caption.property("ADBE Text Properties").property("ADBE Text Document"), document=textProperty.value;
-                document.font=resolveFont(cue.font||style.font);document.fontSize=Math.max(8,style.size*textScale);document.fillColor=color;document.applyFill=true;
+                document.font=resolveFont(cue.font||style.font);document.fontSize=cue.font_size||Math.max(8,style.size*textScale);document.fillColor=color;document.applyFill=true;
                 document.justification=ParagraphJustification.CENTER_JUSTIFY;document.fauxBold=!!style.bold&&style.font_weight>=600;document.fauxItalic=!!style.italic;
                 document.autoLeading=false;document.leading=document.fontSize*style.line_spacing;
                 document.tracking=style.spacing*textScale*1000/Math.max(1,document.fontSize);
@@ -395,8 +432,28 @@ def build_source_jsx(spec):
                 document.strokeColor=[parseInt(outline.substring(0,2),16)/255,parseInt(outline.substring(2,4),16)/255,parseInt(outline.substring(4,6),16)/255];
                 textProperty.setValue(document);
                 var margin=Math.min(spec.height*.3,Math.max(spec.height*.05,style.margin*textScale));
-                var y=style.position==="top"?margin:style.position==="center"?spec.height*.375:spec.height*.75-margin;
-                caption.property("ADBE Transform Group").property("ADBE Position").setValue([padding,y]);
+                var bounds=caption.sourceRectAtTime(cue.start,false), minOffset=0,maxOffset=0;
+                if(cue.transform_keys) {
+                    for(var o=0;o<cue.transform_keys.position_offset.length;o++) {
+                        minOffset=Math.min(minOffset,cue.transform_keys.position_offset[o][1]);
+                        maxOffset=Math.max(maxOffset,cue.transform_keys.position_offset[o][1]);
+                    }
+                }
+                var stroke=style.outline*textScale;
+                if(bounds.width+2*stroke>spec.width-2*padding || bounds.height+2*stroke+maxOffset-minOffset>spec.height-2*margin) {
+                    throw new Error("Caption exceeds Adobe safe area; adjust size/wrapping explicitly, no words were clipped");
+                }
+                var y=style.position==="top"?margin+stroke+bounds.height/2-minOffset:style.position==="center"?(spec.height-minOffset-maxOffset)/2:spec.height-margin-stroke-bounds.height/2-maxOffset;
+                var captionTransform=caption.property("ADBE Transform Group");
+                captionTransform.property("ADBE Anchor Point").setValue([bounds.left+bounds.width/2,bounds.top+bounds.height/2]);
+                captionTransform.property("ADBE Position").setValue([spec.width/2,y]);
+                if(cue.transform_keys) {
+                    var keys=cue.transform_keys, positions=[];
+                    for(var p=0;p<keys.times.length;p++) { positions.push([spec.width/2+keys.position_offset[p][0],y+keys.position_offset[p][1]]); }
+                    numericKeys(captionTransform.property("ADBE Opacity"),keys.times,keys.opacity);
+                    numericKeys(captionTransform.property("ADBE Scale"),keys.times,keys.scale);
+                    numericKeys(captionTransform.property("ADBE Position"),keys.times,positions);
+                }
                 caption.inPoint=cue.start;caption.outPoint=cue.end;
             }
         }
@@ -427,9 +484,18 @@ def render_source_configured(settings,native_video,timeline,output_dir,ctx):
         from .models import Cue,Subtitles
         from .subtitles import write_subtitles
         caption_dir=work/'source-captions'
-        write_subtitles([Cue.model_validate(cue) for cue in spec['captions']],Subtitles.model_validate(spec['subtitle_style']),caption_dir,spec['width'],spec['height'])
+        write_subtitles([Cue.model_validate({key:value for key,value in cue.items() if key!='transform_keys'}) for cue in spec['captions']],Subtitles.model_validate(spec['subtitle_style']),caption_dir,spec['width'],spec['height'])
         caption_report=json.loads((caption_dir/'captions.json').read_text(encoding='utf-8'))
-        spec['captions']=caption_report['renderer_cues'];spec['caption_warnings']=caption_report['warnings']
+        # Automatic template selection and font fitting are actual renderer
+        # outputs. Validate the resolved style before Adobe; never silently
+        # replace a selected unsupported preset with the simple source recipe.
+        resolved=Subtitles.model_validate(caption_report['style'])
+        timeline_value=timeline.model_dump() if hasattr(timeline,'model_dump') else timeline
+        validate_source_config({**timeline_value['config'],'subtitles':resolved.model_dump()})
+        from .ae_recipes import caption_keys
+        spec['subtitle_style']=resolved.model_dump(exclude={'cues'})
+        spec['captions']=[{**cue,'transform_keys':caption_keys(cue,resolved,spec['width'],spec['height'],spec['fps'])} for cue in caption_report['renderer_cues']]
+        spec['caption_warnings']=caption_report['warnings']
     verify_video(Path(native_video),ctx=ctx)
     ctx.run([ffmpeg(),'-y','-hide_banner','-loglevel','error','-i',str(native_video),'-vn','-c:a','pcm_s16le','-ar','48000',spec['audio']])
     script=work/'Felinema-sources.jsx';script.write_text(build_source_jsx(spec),encoding='utf-8')
