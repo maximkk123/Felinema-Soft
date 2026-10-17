@@ -1,0 +1,55 @@
+{
+  "version": "source-bound-translation-v1",
+  "role": "narration",
+  "source_language": "ru",
+  "target_language": "en-US",
+  "mode": "provided",
+  "original_text": "Вечером маяк зажёг свет.\n\nЛодка вернулась домой.",
+  "translated_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+  "segments": [
+    {
+      "source_id": "block-1",
+      "source_text": "Вечером маяк зажёг свет.",
+      "source_sha256": "2cdb621190fe4a11f7ccd95175d5dee5cbf69caa1641c937438bb7d0bfe49a25",
+      "source_language": "ru",
+      "text": "At dusk, the lighthouse lit the shore.",
+      "text_sha256": "70f22f0cd3ea96af5b6dd152fde372a05b99a9e76e7320df9401cda8c1f30935",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    },
+    {
+      "source_id": "block-2",
+      "source_text": "Лодка вернулась домой.",
+      "source_sha256": "276a4eac64b284351563fac753151dc466022b39f614cbc2b6cb80e36891dbf5",
+      "source_language": "ru",
+      "text": "The boat returned home.",
+      "text_sha256": "6f5b77957e89ab6faa5f52ae47a47190d92d1882a0559513ba3b1014b66dd507",
+      "method": "provided",
+      "revision": "authored-example-v1"
+    }
+  ],
+  "glossary": [],
+  "semantic_fidelity_verified": false,
+  "checks": [
+    "stable source IDs and order",
+    "written numbers unchanged",
+    "explicit glossary preserved"
+  ],
+  "limits": [
+    "Structural checks and model instructions do not prove absence of all added or omitted meaning.",
+    "No translation output changes permissions or provider budgets."
+  ],
+  "effective_languages": {
+    "script_language": "ru",
+    "voice_locale": "en-US",
+    "voice_language": "en",
+    "subtitle_language": "ar",
+    "packaging_language": "de"
+  },
+  "spoken_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+  "narration_track_text": "At dusk, the lighthouse lit the shore.\n\nThe boat returned home.",
+  "hook": {
+    "text": null,
+    "spoken": false
+  }
+}

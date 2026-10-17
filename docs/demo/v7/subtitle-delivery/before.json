@@ -1,0 +1,23 @@
+{
+  "root": "/tmp/felinema-track-gap-r8h2sx9r",
+  "languages": {
+    "script_language": "ru",
+    "voice_locale": "en-US",
+    "subtitle_language": "ar",
+    "packaging_language": "de"
+  },
+  "subtitle_files": [
+    "captions.ass",
+    "captions.srt",
+    "captions.vtt",
+    "scene-001.ass",
+    "scene-001.srt",
+    "scene-002.ass",
+    "scene-002.srt"
+  ],
+  "caption_languages": [
+    "عند الغروب، أضاءت المنارة الشاطئ."
+  ],
+  "subtitle_streams": [],
+  "paid_api_calls": 0
+}

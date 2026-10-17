@@ -1281,3 +1281,36 @@ RGB/grain/vignette/overlays/другие caption presets и настоящая W
 - Rebuilt TASKS/index from source-linked audits; full V7 is still partial. Next:
   integrate subtitle delivery and imported fonts, sealed factual native-dispatch
   and server-lineage fixes, then fresh merged browser/media verification.
+## 17 октября — независимые Story subtitle tracks и проверенный mux
+
+A-55.5 / A-52.10 / A-55.8: реальный исходный multilingual fixture подтвердил
+единственный AR captions.* и отсутствие subtitle streams. Добавлен nullable typed
+subtitle_delivery: канонические слова речи и выбранный перевод независимо
+SRT/VTT/ASS/MP4, язык/название/default. Legacy completion identity сохраняется;
+слова source/display/synthesis различены. Экспорт использует финальные интервалы
+hook/commentary, не вызывает перевод/review/TTS/I2V заново. MP4 literal UTF8
+packets/timing/default проверяются; FFmpeg first-default исправлен bounded tkhd
+flag update без сдвига sample offsets. Старый voiced-within guard сохранён.
+
+Проверено: 67 Python passed / 178.97 с (actual tracks, factual, languages, native
+ZIP, Story/audio); build; два настоящих Chromium/API сценария / 15.5 с:
+select/reload/render/six downloads/playback и channel save/reload. Cache-only
+сохраняет 2/2/2 source media SHA; factual tracks не добавляют шестой role request.
+Дополнительный actual tamper node passed / 14.01 с: altered packet/reviewed words
+отклонены, неправильный track count не меняет ни байта перед отказом.
+Один editorial fixture синтетический, TTS/FFmpeg/audio/video настоящие; платных
+вызовов/публикации не было. Initial failures сохранены в evidence.
+
+Доказательства docs/demo/v7/subtitle-delivery; три audit-a3 строки остаются partial.
+Осталось: совместимые long/Shorts overrides (новое поле нельзя просто добавить
+в FIELDS и инвалидировать старые snapshots), больше переводных языков, остальные
+render modes и живое long/neural/Windows качество. Независимый read-only mux review и два заново выполненных теста не выявили новых
+подтверждённых blockers. Следующий шаг: интеграция root и отдельная миграция
+creative snapshot для output overrides.
+
+Параллельно read-only review sealed factual ZIP: native immutable validators,
+no-network Workflow, current permission prohibition и local lineage проверены,
+нового подтверждённого authority bypass не найдено в просмотренном scope. AE
+review передал автору off-frame sampling и text-box overflow; он исправил на
+composition-frame grid и measured text bounds с fail-closed safe area. Это
+contract review, не подтверждение настоящего Adobe рендера.

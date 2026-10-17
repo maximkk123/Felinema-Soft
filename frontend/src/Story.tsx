@@ -412,9 +412,10 @@ export function Story({
               <div className="artifact-links">
                 {job.result.files
                   .filter((name: string) =>
-                    /\.(mp4|srt|ass|json|jpg)$/.test(name),
+                    /\.(mp4|srt|vtt|ass|json|jpg)$/.test(name),
                   )
-                  .slice(0, 9)
+                  .sort((a: string,b: string) => Number(/^(output\.mp4|captions-|subtitle-delivery\.json)/.test(b))-Number(/^(output\.mp4|captions-|subtitle-delivery\.json)/.test(a)))
+                  .slice(0, 16)
                   .map((name: string) => (
                     <a
                       key={name}

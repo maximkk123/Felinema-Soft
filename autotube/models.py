@@ -18,6 +18,7 @@ from studio.pronunciation import PronunciationDictionary
 from studio.story_world import StoryWorld
 from studio.story_world_extraction import WorldExtractionConfig
 from studio.story_reference_models import StoryReferenceBinding
+from studio.story_subtitle_delivery import StorySubtitleDelivery
 from .gemini import GeminiTextConfig
 from .openai_text import OpenAITextConfig
 
@@ -146,6 +147,7 @@ class StoryConfig(BaseModel):
     subtitle_color: str = Field(default="#FFFFFF", pattern=r"^#[0-9A-Fa-f]{6}$")
     subtitle_position: Literal["bottom", "center", "top"] = "bottom"
     subtitle_cues: list[dict] | None = None
+    subtitle_delivery: StorySubtitleDelivery | None = None
     thumbnail: bool = Field(default=True, strict=True)
     local_python: str = ""
     local_model_dir: str = ""

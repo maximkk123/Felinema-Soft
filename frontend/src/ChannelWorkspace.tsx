@@ -24,7 +24,7 @@ import {
 } from "./StudioTools";
 import { LanguageVoice } from "./LanguageVoice";
 import { PronunciationControls } from "./PronunciationControls";
-import { ContentLanguageProfile, effectiveContentLanguages } from "./ContentLanguages";
+import { ContentLanguageProfile, effectiveContentLanguages, SubtitleDelivery } from "./ContentLanguages";
 import { NicheResearchPanel } from "./NicheResearchPanel";
 import { SubtitleGallery } from "./SubtitleGallery";
 import { HookControls } from "./HookControls";
@@ -1142,6 +1142,7 @@ export function ChannelWorkspace({
               </section>
               <section className="channel-card">
                 <h3>Хук и субтитры канала</h3>
+                {isStory && <SubtitleDelivery value={story} onChange={storyChange} />}
                 <SubtitleGallery
                   selectionContext={{ course_snapshot: course.active || course.candidate }}
                   value={

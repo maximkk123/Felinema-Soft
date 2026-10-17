@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="24.016" timestamp="2026-10-17T22:26:11.975011+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_delivery_validation_and_complete_overlap" time="0.001" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_unset_delivery_preserves_legacy_completion_identity" time="0.001" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_actual_spoken_and_arabic_soft_tracks_cache_only_and_independent_files" time="9.117" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_actual_hook_is_retained_in_appropriate_tracks[within]" time="0.002"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig&#10;hook.format&#10;  Input should be 'text_overlay', 'scene_text', 'voice_scene' or 'montage' [type=literal_error, input_value='text', input_type=str]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/literal_error">tmp_path = PosixPath('/tmp/felinema-subtitle-delivery-tests-v4/test_actual_hook_is_retained_i0')
+mode = 'within'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('mode',['within','extend'])
+    def test_actual_hook_is_retained_in_appropriate_tracks(tmp_path, mode):
+        raw=settings().model_dump()
+        raw['hook']={'mode':'manual','text':'Слушай сейчас.','type':'question','duration':3,
+                     'duration_mode':mode,'voice_provider':'local' if mode=='extend' else 'none',
+                     'voice_id':'en-us','format':'voice_scene' if mode=='extend' else 'text'}
+        raw['translations']['narration']['segments'].append(variant('hook','Слушай сейчас.','Listen now.'))
+        raw['translations']['subtitles']['segments'].append(variant('hook','Listen now.','استمع الآن.'))
+        raw['subtitle_delivery']={'spoken':{'files':['srt'],'embed':True},'display':{'files':['srt'],'embed':True},'default_track':'none'}
+&gt;       result=run_story(StoryConfig.model_validate(raw), tmp_path/'output', JobContext(tmp_path/'data','hook-tracks',lambda _:None,lambda:False,lambda *_:None))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig
+E       hook.format
+E         Input should be 'text_overlay', 'scene_text', 'voice_scene' or 'montage' [type=literal_error, input_value='text', input_type=str]
+E           For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+
+tests/test_story_subtitle_delivery_v7.py:130: ValidationError</failure></testcase><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_actual_hook_is_retained_in_appropriate_tracks[extend]" time="5.600" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_factual_review_and_pronunciation_proof_are_not_repaid_for_track_delivery" time="8.873" /></testsuite></testsuites>

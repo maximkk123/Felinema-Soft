@@ -814,17 +814,30 @@
       "status": "partial",
       "implementation_paths": [
         "autotube/config.py",
+        "autotube/models.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "autotube/story.py",
+        "frontend/src/ChannelWorkspace.tsx",
+        "frontend/src/ContentLanguages.tsx",
+        "frontend/src/Story.tsx",
+        "frontend/tests/subtitle-delivery-v7.spec.ts",
+        "studio/story_subtitle_delivery.py",
+        "tests/test_story_subtitle_delivery_v7.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "python -m pytest tests/test_story_subtitle_delivery_v7.py tests/test_content_language_story.py tests/test_factual_spoken_v7.py tests/test_story_job_archives_v7.py tests/test_story_generation.py tests/test_story_audio_v7.py -q; isolated real API + frontend/tests/subtitle-delivery-v7.spec.ts; npm run build",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/subtitle-delivery/README.md",
+        "docs/demo/v7/subtitle-delivery/tests.xml",
+        "docs/demo/v7/subtitle-delivery/local-verification.json",
+        "docs/demo/v7/subtitle-delivery/browser-verification.json",
+        "docs/demo/v7/subtitle-delivery/output.mp4"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Compatible long/Shorts delivery override migration of frozen creative snapshots; additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ],
-      "blockers": []
+      "blockers": [],
+      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed."
     },
     {
       "id": "A-52.11",
@@ -1470,19 +1483,31 @@
       "requirement": "55.5. Отдельно настрой исходные и переводные дорожки, встроенные субтитры и\nэкспорт файлов. SRT не выдавай за сохранение всей сложной анимации: для нужного\nоформления сохраняй проектный пресет/поддержанный формат и проверенный рендер.\nНе скрывай необходимость повторного локального рендера при изменении внешнего вида.",
       "status": "partial",
       "implementation_paths": [
-        "studio/subtitles.py",
-        "studio/subtitle_styles.py",
+        "autotube/models.py",
         "autotube/story.py",
-        "autotube/models.py"
+        "frontend/src/ChannelWorkspace.tsx",
+        "frontend/src/ContentLanguages.tsx",
+        "frontend/src/Story.tsx",
+        "frontend/tests/subtitle-delivery-v7.spec.ts",
+        "studio/story_subtitle_delivery.py",
+        "studio/subtitle_styles.py",
+        "studio/subtitles.py",
+        "tests/test_story_subtitle_delivery_v7.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "python -m pytest tests/test_story_subtitle_delivery_v7.py tests/test_content_language_story.py tests/test_factual_spoken_v7.py tests/test_story_job_archives_v7.py tests/test_story_generation.py tests/test_story_audio_v7.py -q; isolated real API + frontend/tests/subtitle-delivery-v7.spec.ts; npm run build",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/subtitle-delivery/README.md",
+        "docs/demo/v7/subtitle-delivery/tests.xml",
+        "docs/demo/v7/subtitle-delivery/local-verification.json",
+        "docs/demo/v7/subtitle-delivery/browser-verification.json",
+        "docs/demo/v7/subtitle-delivery/output.mp4"
       ],
       "missing_work": [
-        "Source supports subtitle presets/rendering; independent translation language, final-voice alignment and per-output profiles require full verification."
+        "Compatible long/Shorts delivery override migration of frozen creative snapshots; additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ],
-      "blockers": []
+      "blockers": [],
+      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed."
     },
     {
       "id": "A-55.6",
@@ -1542,19 +1567,31 @@
       "requirement": "55.8. Изменение только шрифта/пресета/позиции субтитров запускает лишь нужные\nлокальные этапы. Изменение языка субтитров может потребовать перевода/выравнивания,\nно не новых картинок и I2V. Смена озвучки/её языка может изменить длительности:\nобнови зависимые тайминги и монтаж, не оплачивая неизменный визуальный материал.",
       "status": "partial",
       "implementation_paths": [
-        "studio/subtitles.py",
-        "studio/subtitle_styles.py",
+        "autotube/models.py",
         "autotube/story.py",
-        "autotube/models.py"
+        "frontend/src/ChannelWorkspace.tsx",
+        "frontend/src/ContentLanguages.tsx",
+        "frontend/src/Story.tsx",
+        "frontend/tests/subtitle-delivery-v7.spec.ts",
+        "studio/story_subtitle_delivery.py",
+        "studio/subtitle_styles.py",
+        "studio/subtitles.py",
+        "tests/test_story_subtitle_delivery_v7.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "python -m pytest tests/test_story_subtitle_delivery_v7.py tests/test_content_language_story.py tests/test_factual_spoken_v7.py tests/test_story_job_archives_v7.py tests/test_story_generation.py tests/test_story_audio_v7.py -q; isolated real API + frontend/tests/subtitle-delivery-v7.spec.ts; npm run build",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/subtitle-delivery/README.md",
+        "docs/demo/v7/subtitle-delivery/tests.xml",
+        "docs/demo/v7/subtitle-delivery/local-verification.json",
+        "docs/demo/v7/subtitle-delivery/browser-verification.json",
+        "docs/demo/v7/subtitle-delivery/output.mp4"
       ],
       "missing_work": [
-        "Source supports subtitle presets/rendering; independent translation language, final-voice alignment and per-output profiles require full verification."
+        "Compatible long/Shorts delivery override migration of frozen creative snapshots; additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ],
-      "blockers": []
+      "blockers": [],
+      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed."
     },
     {
       "id": "A-56.1",
