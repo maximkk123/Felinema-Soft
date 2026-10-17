@@ -1,0 +1,219 @@
+{
+  "before": [
+    {
+      "account_id": "shared",
+      "provider": "gemini",
+      "name": "Синтетические токены",
+      "known": false,
+      "usage_equivalent_usd": null,
+      "subscription_monthly_equivalent_usd": 0,
+      "included_used_usd": null,
+      "metered_consumption_usd": null,
+      "prepaid_used_usd": null,
+      "cash_payment_usd": null,
+      "remaining_prepaid_usd": null,
+      "allocated_to_channels": {
+        "main": {
+          "subscription_usd": 0,
+          "metered_usd": 1.5,
+          "cash_payment_usd": 1.5,
+          "operational_usd": 1.5
+        }
+      },
+      "source": "Synthetic test, not provider settlement",
+      "checked_at": null,
+      "request_limits": {
+        "requests_per_minute": null,
+        "max_parallel": null
+      },
+      "request_limit_basis": "user_entered_applied_account_ceiling",
+      "tariff_status": "user_estimate",
+      "plan_pricing": {
+        "basis": "pure_forecast_not_provider_settlement",
+        "known": false,
+        "billing_timezone": "UTC",
+        "provider_settlement_verified": false,
+        "rounding": "shared invoice rounded up once to micro-USD; exact Decimal balances retained in this report",
+        "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
+        "credit_flow": [],
+        "tier_usage": [
+          {
+            "model": "gemini-synthetic-dimensional",
+            "unit": "input_token",
+            "channel_id": "main",
+            "date": "2026-10-01",
+            "start_units": "0",
+            "charged_units": "50.00",
+            "bands": [
+              {
+                "band": 0,
+                "units": "50.00",
+                "amount_usd": "0.5000"
+              }
+            ]
+          },
+          {
+            "model": "gemini-synthetic-dimensional",
+            "unit": "output_token",
+            "channel_id": "main",
+            "date": "2026-10-01",
+            "start_units": "0",
+            "charged_units": "50.00",
+            "bands": [
+              {
+                "band": 0,
+                "units": "50.00",
+                "amount_usd": "1.0000"
+              }
+            ]
+          }
+        ],
+        "unit_quota_flow": [],
+        "allocation_order": null,
+        "opening_month": "2026-10",
+        "legacy_prepaid_remaining_usd": null,
+        "forecast_topup_unused_usd": null,
+        "priced_after_unit_quota_usd": null,
+        "tariff_adjustment_usd": null
+      }
+    }
+  ],
+  "after": [
+    {
+      "account_id": "shared",
+      "provider": "gemini",
+      "name": "Синтетические токены",
+      "known": true,
+      "usage_equivalent_usd": 1.5,
+      "subscription_monthly_equivalent_usd": 0,
+      "included_used_usd": 0.9,
+      "metered_consumption_usd": 0.6,
+      "prepaid_used_usd": 0,
+      "cash_payment_usd": 0.6,
+      "remaining_prepaid_usd": 0,
+      "allocated_to_channels": {
+        "main": {
+          "subscription_usd": 0,
+          "metered_usd": 0.6,
+          "cash_payment_usd": 0.6,
+          "operational_usd": 0.6
+        }
+      },
+      "source": "Synthetic test, not provider settlement",
+      "checked_at": null,
+      "request_limits": {
+        "requests_per_minute": null,
+        "max_parallel": null
+      },
+      "request_limit_basis": "user_entered_applied_account_ceiling",
+      "tariff_status": "user_estimate",
+      "plan_pricing": {
+        "basis": "pure_forecast_not_provider_settlement",
+        "known": true,
+        "billing_timezone": "UTC",
+        "provider_settlement_verified": false,
+        "rounding": "shared invoice rounded up once to micro-USD; exact Decimal balances retained in this report",
+        "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
+        "credit_flow": [],
+        "tier_usage": [
+          {
+            "model": "gemini-synthetic-dimensional",
+            "unit": "input_token",
+            "channel_id": "main",
+            "date": "2026-10-01",
+            "start_units": "0",
+            "charged_units": "0.00",
+            "bands": []
+          },
+          {
+            "model": "gemini-synthetic-dimensional",
+            "unit": "output_token",
+            "channel_id": "main",
+            "date": "2026-10-01",
+            "start_units": "0",
+            "charged_units": "30.00",
+            "bands": [
+              {
+                "band": 0,
+                "units": "30.00",
+                "amount_usd": "0.6000"
+              }
+            ]
+          }
+        ],
+        "unit_quota_flow": [
+          {
+            "model_id": "gemini-synthetic-dimensional",
+            "unit": "input_token",
+            "opening_units": "50",
+            "used_units": "50.00",
+            "unused_units": "0.00",
+            "expires_on": "2026-10-31"
+          },
+          {
+            "model_id": "gemini-synthetic-dimensional",
+            "unit": "output_token",
+            "opening_units": "20",
+            "used_units": "20",
+            "unused_units": "0",
+            "expires_on": "2026-10-31"
+          }
+        ],
+        "allocation_order": [
+          {
+            "date": "2026-10-01",
+            "channel_id": "main",
+            "format": "main",
+            "stage": "fixture_input_token",
+            "model": "gemini-synthetic-dimensional",
+            "unit": "input_token",
+            "production_index": 0,
+            "catalog_usd": "0.50",
+            "uncredited_plan_usd": "0.5000",
+            "reservation_floor_usd": "0.5000",
+            "covered_units": "50.00",
+            "priced_usd": "0",
+            "metered_usd": "0",
+            "cash_before_topup_usd": "0"
+          },
+          {
+            "date": "2026-10-01",
+            "channel_id": "main",
+            "format": "main",
+            "stage": "fixture_output_token",
+            "model": "gemini-synthetic-dimensional",
+            "unit": "output_token",
+            "production_index": 0,
+            "catalog_usd": "1.00",
+            "uncredited_plan_usd": "1.0000",
+            "reservation_floor_usd": "1.0000",
+            "covered_units": "20",
+            "priced_usd": "0.6000",
+            "metered_usd": "0.6000",
+            "cash_before_topup_usd": "0.6000"
+          }
+        ],
+        "opening_month": "2026-10",
+        "legacy_prepaid_remaining_usd": "0.0",
+        "forecast_topup_unused_usd": "0",
+        "priced_after_unit_quota_usd": "0.6000",
+        "tariff_adjustment_usd": "0.0000"
+      }
+    }
+  ],
+  "conservative": 1.5,
+  "saved_quota": [
+    {
+      "model_id": "gemini-synthetic-dimensional",
+      "unit": "input_token",
+      "units": "50"
+    },
+    {
+      "model_id": "gemini-synthetic-dimensional",
+      "unit": "output_token",
+      "units": "20"
+    }
+  ],
+  "paid_requests": 0,
+  "live_provider_verified": false
+}

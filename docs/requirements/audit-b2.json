@@ -8677,9 +8677,12 @@
         "frontend/src/AccountTariffs.tsx",
         "frontend/src/MonthlyBudget.tsx",
         "tests/test_account_pricing_v7.py",
-        "frontend/tests/account-pricing-v7.spec.ts"
+        "frontend/tests/account-pricing-v7.spec.ts",
+        "tests/test_account_dimensional_v7.py",
+        "frontend/tests/account-dimensional-v7.spec.ts",
+        "docs/ACCOUNT_DIMENSIONAL_QUOTAS_RU.md"
       ],
-      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim.",
+      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review.",
       "evidence": [
         {
           "kind": "local_process_http_and_financial_regression",
@@ -8710,13 +8713,32 @@
           "status": "passed",
           "path": "docs/demo/v7/account-pricing-independent-recheck.xml",
           "note": "11 independent targeted rechecks; original adapter/SQLite race repeated separately in account-pricing-toctou-recheck.json."
+        },
+        {
+          "kind": "financial_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/account-dimensional-final.xml",
+          "note": "141 Python passed; synthetic tariffs, no provider calls."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/account-dimensional-browser-final.xml",
+          "note": "1 real Chromium production UI/API; exact input/output quotas save/reload, unknown legacy no free coverage."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/account-dimensional-independent-review.xml",
+          "note": "34 focused tests passed; no confirmed blockers in bounded dimensional scope."
         }
       ],
       "missing_work": [
         "Verify current official account tariffs, eligible balances, expirations, provider-side request limits and invoices on authorized real accounts; current proofs use explicitly synthetic plans.",
         "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
-        "Implicit unused monthly quota is not automatically minted into next-month credit: explicitly dated opening buckets and projected prepaid remainders carry according to their stated terms.",
-        "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented."
+        "Software gap: explicit entitlement for carrying unused monthly credits into later periods is not yet implemented; current dated opening and prepaid buckets preserve only their declared terms.",
+        "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
+        "Software gap: genuine Gemini input/output pricing basis with full-request token preflight and supported thinking bounds; generic reserved_call is not interchangeable with tokens/search/image units."
       ],
       "blockers": [
         "No authorized provider account balance/invoice evidence available for live settlement verification."

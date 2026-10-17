@@ -1416,3 +1416,8 @@ source-spec и исполняемый JSX с проверкой документ
 missing controls. Actual Adobe не исполнялся. Следующий шаг: следующие
 проверяемые mappings color/RGB/grain/LUT; неподтверждённые остаются blocked.
 
+## Точные единицы общих квот — 17 октября 2026
+
+Ветка codex/v7-dimensional-quotas от3620d9a: исправлен воспроизводимый денежный дефект legacy model-only quota, которая покрывала одновременно входные и выходные токены. Добавлены Decimal-квоты model+unit, запрет двойного задания одной модели, общий пул аккаунта и точная conservation. Неоднозначные legacy единицы теперь unknown, а денежный safety reserve с нулевым количеством сохраняется расходом. UI/API редактируют и сохраняют пары единиц, показывают opening/used/unused/expiry. Неподтверждённые скидки не уменьшают reserve, активные финансовые записи не меняются.
+
+Проверено 141 Python /13.20с, 1 настоящий Chromium /6.4с, production frontend build; независимый review34 Python. Evidence docs/demo/v7/account-dimensional-{final,browser-final,independent-review}.xml, браузерный JSON и просмотренный screenshot account-dimensional-browser/. Реальный browser без route mocks подтвердил unknown→точные квоты, $0.60 cash/$1.50 conservative, save/reload. Все тарифы синтетические, внешних API/публикаций нет. B-L005196 остаётся partial. Далее: настоящее Gemini input/output token basis с полным CountTokens preflight и явным thinking cap, затем описываемый перенос monthly unused quota. Официальный баланс/invoice остаются непроверенными; программные пробелы не отнесены к внешним блокерам.

@@ -15,7 +15,7 @@ from .providers import ProviderError,get_model
 from .cloud import pricing_model,_money,BudgetLedger
 from .money_allocation import allocate_usd
 from .account_admission import AccountRequestLimits
-from .account_pricing import GraduatedRate,OpeningCredit,price_account,decimal_report
+from .account_pricing import GraduatedRate,OpeningCredit,UnitQuota,price_account,decimal_report
 
 
 class Strict(BaseModel):
@@ -108,6 +108,7 @@ class AccountPlan(Strict):
     annual_payment_due:bool=False
     included_credit_usd:float=Field(default=0,ge=0,le=10000000)
     included_units:dict[str,float]=Field(default_factory=dict)
+    included_model_units:list[UnitQuota]=Field(default_factory=list,max_length=100)
     eligible_models:list[str]=Field(default_factory=list,max_length=100)
     included_expires:date|None=None
     prepaid_balance_usd:float=Field(default=0,ge=0,le=10000000)
@@ -125,10 +126,12 @@ class AccountPlan(Strict):
         except (KeyError,ValueError) as exc:raise ValueError('Неизвестный часовой пояс платёжного аккаунта.') from exc
         if self.prepaid_expires and self.prepaid_never_expires:raise ValueError('Оплаченный баланс не может одновременно иметь срок и быть бессрочным.')
         if len({(rate.model_id,rate.unit) for rate in self.graduated_rates})!=len(self.graduated_rates):raise ValueError('Ступенчатый тариф модели/единицы задаётся один раз.')
+        if len({(quota.model_id,quota.unit) for quota in self.included_model_units})!=len(self.included_model_units):raise ValueError('Включённая квота модели/единицы задаётся один раз.')
+        if any(quota.model_id in self.included_units for quota in self.included_model_units):raise ValueError('Квота модели не задаётся одновременно без единицы и с явной единицей.')
         if len({credit.id for credit in self.carryover_credits})!=len(self.carryover_credits) or any(credit.id.startswith('@') for credit in self.carryover_credits):raise ValueError('Кредитные остатки должны иметь уникальные ID без служебного префикса @.')
         if any(not isinstance(q,(int,float)) or isinstance(q,bool) or not math.isfinite(q) or q<0 for q in self.included_units.values()):raise ValueError('Квоты должны быть конечными неотрицательными количествами.')
         if self.annual_upfront_usd is not None and self.monthly_fee_usd:raise ValueError('Укажите месячный либо годовой тариф, чтобы не учитывать подписку дважды.')
-        if self.included_credit_usd and self.included_units:raise ValueError('Опишите включённую квоту кредитами USD либо единицами моделей; одно включение нельзя считать дважды.')
+        if self.included_credit_usd and (self.included_units or self.included_model_units):raise ValueError('Опишите включённую квоту кредитами USD либо единицами моделей; одно включение нельзя считать дважды.')
         return self
 
 
@@ -519,7 +522,7 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_account
         metered=max(Decimal(0),subtotal-coverage)
         missing=max(Decimal(0),metered-prepaid)
         advanced=None
-        if plan and (plan.graduated_rates or plan.carryover_credits or plan.prepaid_balance_usd or _exact_account_projection):
+        if plan and (plan.graduated_rates or plan.carryover_credits or plan.prepaid_balance_usd or plan.included_units or plan.included_model_units or _exact_account_projection):
             advanced=price_account(plan,usage,month_start,month_end)
             known &= advanced['known'];warnings.extend(advanced['warnings'])
             coverage,prepaid,metered,missing=(advanced[key] for key in ('coverage','prepaid_used','metered','missing'))
@@ -576,6 +579,7 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_account
                 'rounding':'shared invoice rounded up once to micro-USD; exact Decimal balances retained in this report',
                 'allocation_order_rule':'billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit',
                 'credit_flow':advanced['credit_flow'],'tier_usage':advanced['tier_usage'],
+                'unit_quota_flow':advanced['unit_quota_flow'],
                 'allocation_order':advanced['allocation_order'] if known else None,'opening_month':scenario.month,
                 'legacy_prepaid_remaining_usd':advanced['legacy_prepaid_remaining'] if known else None,
                 'forecast_topup_unused_usd':max(Decimal(0),topup-missing) if known else None,

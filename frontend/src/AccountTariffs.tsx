@@ -82,6 +82,9 @@ export function AccountPricingSummary({value}:{value:Config}) {
   return <section aria-label="Ступенчатая цена и перенос кредитов">
     <p className="microcopy">Прогноз условий аккаунта · {value.billing_timezone}. Это не выписка провайдера.
       Цена после квоты единиц: {amount(value.priced_after_unit_quota_usd)}.</p>
+    {value.unit_quota_flow?.length>0&&<table aria-label="Квоты по точным единицам"><thead><tr><th>Модель · единица</th><th>Включено</th><th>Использовано</th><th>Не использовано</th></tr></thead>
+      <tbody>{value.unit_quota_flow.map((q:Config)=><tr key={`${q.model_id}:${q.unit}`}><td>{q.model_id} · {q.unit}<small> · до {q.expires_on}</small></td>
+        <td>{q.opening_units}</td><td>{q.used_units??"Неизвестно"}</td><td>{q.unused_units??"Неизвестно"}</td></tr>)}</tbody></table>}
     {value.credit_flow?.length>0&&<table><thead><tr><th>Остаток</th><th>В начале</th><th>Использовано</th><th>Истекло</th><th>Осталось</th></tr></thead>
       <tbody>{value.credit_flow.map((c:Config)=><tr key={c.id}><td>{c.source}<small>{c.basis==="forecast_projection"?" · прогнозный":" · введённый"}</small></td>
         <td>{amount(c.opening_usd)}</td><td>{amount(c.used_usd)}</td><td>{amount(c.expired_usd)}</td><td>{amount(c.remaining_usd)}</td></tr>)}</tbody></table>}

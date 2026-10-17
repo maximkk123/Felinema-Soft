@@ -49,3 +49,22 @@ CountTokens/generateContent запросов при разработке не в
 в последовательной проекции; исходный баланс не меняется. Этот пробел не
 помечается внешним блокером. Проверка реального баланса, invoice и текущих
 официальных условий конкретного аккаунта остаётся отдельной внешней работой.
+
+## Проверенный checkpoint: точные квоты (17 октября 2026)
+
+Реализованы `included_model_units` с model_id/unit/Decimal units, API-валидация
+дубликатов и смешанных форм, общий расход по паре model+unit, UI редактор и
+таблица opening/used/unused/expiry. Legacy квота сохраняется при ровно одной
+известной единице; mixed/unknown блокирует известную смету. Нулевое количество
+денежного safety reserve не создаёт фиктивную размерность и остаётся расходом.
+Остаток месячной квоты показан как unused, не как автоматически переносимый.
+
+Проверки: 141 Python passed (`account-dimensional-final.xml`), 1 настоящий
+Chromium (`account-dimensional-browser-final.xml`), production frontend build;
+независимо 34 Python passed (`account-dimensional-independent-review.xml`).
+Browser через production UI/API доказал unknown для старой смешанной квоты,
+переход на input/output, $0.60 cash против $1.50 conservative, сохранение и
+повторную загрузку. Скриншот и JSON: `docs/demo/v7/account-dimensional-browser/`.
+Денежный ledger/активные операции не изменялись, внешних платных вызовов нет.
+Gemini token preflight и явное monthly rollover entitlement ещё не реализованы;
+они остаются следующими программными этапами, а не внешними блокерами.

@@ -22,6 +22,12 @@ class GraduatedBand(PricingInput):
     price_usd:Decimal=Field(ge=0,le=Decimal('1e9'))
 
 
+class UnitQuota(PricingInput):
+    model_id:str=Field(min_length=1,max_length=200)
+    unit:str=Field(min_length=1,max_length=100)
+    units:Decimal=Field(ge=0,le=Decimal('1e15'))
+
+
 class GraduatedRate(PricingInput):
     model_id:str=Field(min_length=1,max_length=200)
     unit:str=Field(min_length=1,max_length=100)
@@ -95,7 +101,21 @@ def price_account(plan,usage,month_start,month_end):
     rates={(r.model_id,r.unit):r for r in plan.graduated_rates}
     rated_models={r.model_id for r in plan.graduated_rates}
     counters={};gross_counters={};band_details=[]
-    quota={model:Decimal(str(units)) for model,units in plan.included_units.items()}
+    quota={(item.model_id,item.unit):item.units for item in plan.included_model_units}
+    explicit_models={item.model_id for item in plan.included_model_units if item.units}
+    if any(event['model'] in explicit_models and event['units']!=0 and not event.get('unit') for event in usage):
+        known=False;warnings.append('Единица расхода модели с включённой квотой неизвестна; бесплатное покрытие не рассчитано.')
+    for model,units in plan.included_units.items():
+        # A zero-quantity money-only safety reserve is not a second provider
+        # unit and must not consume the subscription's generation quota.
+        events=[event for event in usage if event['model']==model and event['units']!=0]
+        observed={event.get('unit') for event in events}
+        tariff_units={rate.unit for rate in plan.graduated_rates if rate.model_id==model}
+        if events and units and (len(observed|tariff_units)>1 or None in observed or '' in observed or any(event['units'] is None for event in events)):
+            known=False;warnings.append('Единица включённой квоты '+model+' не определена однозначно; укажите отдельные квоты model+unit. Бесплатное покрытие не рассчитано.')
+        elif events:
+            quota[(model,next(iter(observed)))]=Decimal(str(units))
+    initial_quota=dict(quota)
     opening=[]
     for source in plan.carryover_credits:
         if source.opening_month!=month_start.strftime('%Y-%m'):
@@ -141,20 +161,21 @@ def price_account(plan,usage,month_start,month_end):
             known=False;warnings.append('Календарная дата '+event['date'].isoformat()+' пересекает границу месяца платёжного аккаунта; точный расход по его периоду неизвестен.')
         expire(first)
         amount=event['amount'];units=event['units'];covered_units=Decimal(0)
-        if quota.get(event['model'],Decimal(0)) and plan.included_expires and first<=plan.included_expires<last:
+        quota_key=(event['model'],event.get('unit'))
+        if quota.get(quota_key,Decimal(0)) and plan.included_expires and first<=plan.included_expires<last:
             known=False;warnings.append('Срок включённой квоты '+event['model']+' неоднозначен между часовыми поясами.')
         eligible=(not plan.eligible_models or event['model'] in plan.eligible_models) and (not plan.included_expires or last<=plan.included_expires)
         if amount is None:known=False;amount=Decimal(0)
-        if eligible and quota.get(event['model'],Decimal(0)):
+        if eligible and quota.get(quota_key,Decimal(0)):
             if units is None:
                 known=False;warnings.append('Количество единиц '+event['model']+' неизвестно; включённая квота не оценена как бесплатная.')
             elif units:
-                covered_units=min(Decimal(str(units)),quota[event['model']]);quota[event['model']]-=covered_units
+                covered_units=min(Decimal(str(units)),quota[quota_key]);quota[quota_key]-=covered_units
         unit_value=amount*covered_units/Decimal(str(units)) if units else Decimal(0)
         unit_coverage+=unit_value
         charge=amount-unit_value;gross_charge=amount
         rate=rates.get((event['model'],event.get('unit')))
-        if event['model'] in rated_models:
+        if event['model'] in rated_models and units!=0:
             if rate is None or units is None:
                 known=False;warnings.append('Неизвестна или не совпадает единица ступенчатого тарифа '+event['model']+'.')
             else:
@@ -193,7 +214,12 @@ def price_account(plan,usage,month_start,month_end):
         'legacy_prepaid_remaining':prepaid['remaining'],'priced_after_unit_quota':priced,
         'unit_coverage':unit_coverage,'channel_metered':channel_metered,'channel_missing':channel_missing,
         'credit_flow':flow,'tier_usage':band_details,'allocation_order':events,
-        'basis':'pure_forecast_not_provider_settlement','remaining_included_units':quota}
+        'basis':'pure_forecast_not_provider_settlement','unit_quota_flow':[
+            {'model_id':model,'unit':unit,'opening_units':initial_quota[(model,unit)],
+             'used_units':initial_quota[(model,unit)]-remaining if known else None,
+             'unused_units':remaining if known else None,
+             'expires_on':min(plan.included_expires,month_end).isoformat() if plan.included_expires else month_end.isoformat()}
+            for (model,unit),remaining in sorted(quota.items())]}
 
 
 def decimal_report(value):
