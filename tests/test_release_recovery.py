@@ -91,7 +91,8 @@ def test_plain_proxy_error_on_stdout_has_finite_phase_without_raw_text(monkeypat
     with pytest.raises(diagnostics.CommandFailure) as error:
         recovery.api(endpoint)
     assert error.value.diagnostic == {'operation': 'gh_api', 'returncode': 1,
-        'phase': phase, 'categories': ['forbidden', 'network_connect']}
+        'phase': phase, 'categories': ['forbidden', 'network_connect'],
+        'stdout_bytes': 31, 'stderr_bytes': 49}
     assert 'private' not in json.dumps(error.value.diagnostic)
 
 
@@ -114,3 +115,27 @@ def test_recovery_target_is_the_original_passed_receipt():
     assert recovery.COMMIT == 'dbd4ae1340d77613c17225e2f4ffa805ed0facb1'
     assert recovery.SOURCE_RUN == '39077197940' and recovery.SOURCE_ATTEMPT == '1'
     assert recovery.REPORT_SHA == '08cf350b6df5c039d674e302ae3cb1a748a5b86b1788770e0440e715455c094a'
+
+
+def test_unavailable_publication_log_preserves_authenticated_steps_and_allows_independent_inspection(monkeypatch):
+    fixture_api(monkeypatch)
+    recorded_api = recovery.api
+    def missing_log(endpoint, *, binary=False):
+        if binary:
+            failure = diagnostics.CommandFailure(('gh', 'api'), 'unknown private transport failure', 1)
+            failure.diagnostic['phase'] = 'publication_log'
+            raise failure
+        return recorded_api(endpoint, binary=binary)
+    monkeypatch.setattr(recovery, 'api', missing_log)
+    monkeypatch.setenv('GITHUB_REPOSITORY', recovery.REPO)
+    monkeypatch.setenv('GITHUB_RUN_ID', '1234')
+    monkeypatch.setenv('GITHUB_RUN_ATTEMPT', '1')
+    receipts = []
+    monkeypatch.setattr(recovery, 'append_receipt', lambda root, path, payload: receipts.append(payload))
+    assert recovery.main() == 0
+    result = receipts[0]
+    assert result['status'] == 'partial'
+    assert result['diagnostic']['jobs'][1]['steps'][1] == {'number': 2, 'stage': 'publish', 'conclusion': 'failure'}
+    assert result['diagnostic']['publication_log_state'] == 'unavailable'
+    assert result['diagnostic']['publication_log_error']['phase'] == 'publication_log'
+    assert 'private' not in json.dumps(result)
