@@ -1,0 +1,61 @@
+{
+  "code_commit": "bdcdbbc5bc1eb98fc78d52880bba2258afc7d0f7",
+  "tracked_changes": [
+    "scripts/verify_browser_groups.py"
+  ],
+  "groups": {
+    "isolated": {
+      "files": [
+        "story-reference-execution-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data",
+      "url": "http://127.0.0.1:45445",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "story-job-archives-v7": {
+      "files": [
+        "story-job-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/story-job-archives-v7/data",
+      "url": "http://127.0.0.1:53475",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/story-job-archives-v7/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "story-reference-archives-v7": {
+      "files": [
+        "story-reference-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/story-reference-archives-v7/data",
+      "url": "http://127.0.0.1:52687",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/story-reference-archives-v7/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

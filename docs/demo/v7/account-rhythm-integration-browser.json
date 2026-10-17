@@ -1,0 +1,42 @@
+{
+  "code_commit": "b81e83e2626a1d6ad24c56e260249456b8dfa67a",
+  "tracked_changes": [],
+  "groups": {
+    "general": {
+      "files": [
+        "account-admission-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/post-09/account-rhythm/general/data",
+      "url": "http://127.0.0.1:46453",
+      "permanent_worker": true,
+      "report": "/workspace/felinema-v7-evidence/post-09/account-rhythm/general/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "isolated": {
+      "files": [
+        "story-reference-execution-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/data",
+      "url": "http://127.0.0.1:49409",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/post-09/account-rhythm/isolated/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

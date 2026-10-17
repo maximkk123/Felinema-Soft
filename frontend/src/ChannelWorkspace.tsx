@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CourseApproval } from "./CourseApproval";
 import { CreativePolicyControls } from "./CreativePolicyControls";
 import { CreativeOutputProfiles } from "./CreativeOutputProfiles";
 import { FactualControls, FactualEpisodeEvidence } from "./FactualControls";
@@ -42,6 +43,8 @@ import { OpenAIImageControls } from "./OpenAIImageControls";
 import { LocalImageControls } from "./LocalImageControls";
 import { ChannelAgentProviders } from "./ChannelAgentProviders";
 import { CreativePresetTools } from "./CreativePresetTools";
+import { CourseCandidatePreview } from "./CourseCandidatePreview";
+import { CourseSetupCosts } from "./CourseSetupCosts";
 
 const sections = [
   ["overview", "Обзор"],
@@ -114,6 +117,8 @@ export function ChannelWorkspace({
   const isStory = ["story", "faceless"].includes(production.format);
   const activeIds: string[] = c.scheduler?.active_channel_ids || [];
   const selectedId = channel?.id;
+  const selectedChannelRef = useRef(selectedId);
+  selectedChannelRef.current = selectedId;
   const bodyRef = useRef<HTMLFieldSetElement>(null);
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: 0 });
@@ -517,6 +522,7 @@ export function ChannelWorkspace({
           {section === "niche" && (
             <div className="channel-two-columns">
               <NicheResearchPanel key={channel.id} channelId={channel.id} language={channel.language || "ru"} niche={channel.niche || {}} onChange={nicheChange} />
+              <CourseSetupCosts key={`course-costs:${channel.id}`} channelId={channel.id} busy={busy} />
               <section className="channel-card">
                 <h3>Задать нишу</h3>
                 <Select
@@ -619,6 +625,7 @@ export function ChannelWorkspace({
                     <span className="badge">
                       {candidate.state} · версия {candidate.version}
                     </span>
+                    <CourseApproval course={candidate} />
                     {candidate.evidence?.production_feasibility && <div className="notice">
                       <p>Проверка производства: {candidate.evidence.production_feasibility.status}.</p>
                       {[...(candidate.evidence.production_feasibility.reasons || []), ...(candidate.evidence.production_feasibility.unknowns || [])].map((reason: string) => <p key={reason}>{reason}</p>)}
@@ -688,6 +695,9 @@ export function ChannelWorkspace({
                             })
                           }
                         />
+                        <Field label="Первые темы курса · по одной на строке">
+                          <textarea aria-label="Первые темы курса · по одной на строке" rows={5} value={(courseDraft.first_topics || []).join("\n")} onChange={e => setCourseDraft({ ...courseDraft, first_topics: e.target.value.split("\n") })} />
+                        </Field>
                         {candidate.evidence?.discovery_id && <>
                           <Field label="ID карточки исследования"><input value={courseDraft.research_card_id || ""} onChange={e => setCourseDraft({ ...courseDraft, research_card_id: e.target.value || null })} /></Field>
                           <Select label="Материалы для предложенного курса" value={courseDraft.production_requirements?.media_origin || "generated"}
@@ -708,7 +718,7 @@ export function ChannelWorkspace({
                                   candidate_id:
                                     candidate.id || candidate.candidate_id,
                                   version: candidate.version,
-                                  profile: courseDraft,
+                                  profile: { ...courseDraft, first_topics: (courseDraft.first_topics || []).map((topic: string) => topic.trim()).filter(Boolean) },
                                 },
                               );
                               await refreshCourse();
@@ -722,6 +732,7 @@ export function ChannelWorkspace({
                     ) : (
                       <>
                         <CourseSummary profile={cp} />
+                        <CourseCandidatePreview channelId={selectedId} candidate={candidate} assets={assets} config={c} busy={busy} action={action} onJob={onJob} />
                         <div className="inline-actions">
                           <button
                             className="button primary"
@@ -793,6 +804,16 @@ export function ChannelWorkspace({
                     <CourseSummary
                       profile={activeCourse.profile || activeCourse}
                     />
+                    <CourseApproval course={activeCourse} />
+                    <button className="button subtle" disabled={busy || Boolean(candidate)}
+                      onClick={() => action(async () => {
+                        const next = await post<Config>(`/autotube/channels/${selectedId}/course/revise-active`, { active_id: activeCourse.id, version: activeCourse.version });
+                        if (selectedChannelRef.current !== selectedId) return;
+                        setCourse(next);
+                        setCourseDraft(structuredClone(next.candidate.profile));
+                        setEditingCourse(true);
+                      }, false)}>Изменить действующий курс</button>
+                    {candidate && <p className="microcopy">Сначала завершите решение по существующему предложению или отредактируйте его. Незавершённые правки сохраняются.</p>}
                   </details>
                 )}
                 <CreativePresetTools key={selectedId} channelId={selectedId} course={course} beforeWrite={save} onChange={setCourse} />
@@ -1817,6 +1838,8 @@ function CourseSummary({ profile }: { profile: Config }) {
                 topic: "Тематика",
                 audience: "Аудитория",
                 genre: "Жанр",
+                brief: "Направление и подача",
+                story_structure: "Структура историй",
                 tone: "Подача",
                 visual_style: "Визуальный стиль",
                 language: "Язык",
@@ -1824,9 +1847,15 @@ function CourseSummary({ profile }: { profile: Config }) {
               } as Record<string, string>
             )[key] || key}
           </span>
-          <p>{String(value)}</p>
+          <p>{key === "character_policy" ? characters.find(([id]) => id === value)?.[1] || String(value) : String(value)}</p>
         </div>
       ))}
+      {profile.visual_style && <div><span>Визуальный стиль</span><p>{profile.visual_style.name}</p><p>{profile.visual_style.description}</p>
+        <div aria-label="Палитра курса" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{(profile.visual_style.palette || []).map((color: string) => <span key={color} style={{ borderBottom: `12px solid ${/^#[a-fA-F0-9]{6}$/.test(color) ? color : "transparent"}`, padding: 4 }}>{color}</span>)}</div>
+        {profile.visual_style.lighting && <p>Свет: {profile.visual_style.lighting}</p>}
+        {profile.visual_style.composition && <p>Композиция: {profile.visual_style.composition}</p>}
+      </div>}
+      <div><span>Первые возможные темы</span>{profile.first_topics?.length ? <ol>{profile.first_topics.map((topic: string, index: number) => <li key={`${index}:${topic}`}>{topic}</li>)}</ol> : <p>В этой сохранённой версии темы ещё не заданы. Добавьте их через «Изменить».</p>}</div>
       <details>
         <summary>Полный профиль и происхождение</summary>
         <pre className="json-readout">{JSON.stringify(profile, null, 2)}</pre>

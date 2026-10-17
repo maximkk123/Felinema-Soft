@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="15.586993">
+<testsuite name="story-reference-archives-v7.spec.ts" timestamp="2026-10-17T21:45:03.281Z" hostname="" tests="1" failures="0" skipped="0" time="14.303" errors="0">
+<testcase name="Archive explicit export and import into fresh data preserves history and actual new Story/cache-only" classname="story-reference-archives-v7.spec.ts" time="14.303">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

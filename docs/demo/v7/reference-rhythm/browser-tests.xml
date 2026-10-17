@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="18.929973999999998">
+<testsuite name="story-reference-execution-v7.spec.ts" timestamp="2026-10-17T21:45:46.619Z" hostname="" tests="1" failures="0" skipped="0" time="18.139" errors="0">
+<testcase name="Measured rhythm preview, explicit apply, full voiced Story and cache-only replay" classname="story-reference-execution-v7.spec.ts" time="18.139">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

@@ -84,6 +84,13 @@ function App() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const refresh = () => api<Asset[]>("/assets").then(value => { if (alive) setAssets(value); })
+      .catch(reason => { if (alive) setError(reason.message); });
+    window.addEventListener("felinema-assets-changed", refresh);
+    return () => { alive = false; window.removeEventListener("felinema-assets-changed", refresh); };
+  }, []);
   const [uploading, setUploading] = useState<number | null>(null);
   const [dialog, setDialog] = useState("");
   const [projects, setProjects] = useState<Project[]>([]);

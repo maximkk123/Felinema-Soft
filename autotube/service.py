@@ -19,7 +19,7 @@ from .metadata import canonical_video_path, prepare_metadata
 from .publisher import YouTubePublisher, PublicationBlocked, UploadUncertain, PublicationConnectionDeferred
 from studio.network_profiles import NetworkProfileError
 from .scheduling import future_slots, next_available_slot
-from .gemini import GeminiDeferred
+from studio.providers import ProviderDeferred
 
 UTC=timezone.utc
 _CURRENT_COURSE=object()
@@ -411,6 +411,42 @@ class AutoTubeService:
         return groups
 
 
+    def prepare_budget_scenario(self,value):
+        """Quote edited calculator plans with the same channel workflow as execution.
+
+        A standalone Story estimate intentionally excludes AutoTube research and
+        packaging. The channel calculator must explicitly bind those stages
+        before calculate/save/apply; neither user settings nor saved versions
+        are changed by this read-only preparation.
+        """
+        from studio.budget import BudgetScenario,SupplementaryStage
+        from .models import StoryConfig
+        scenario=BudgetScenario.model_validate(value).model_copy(deep=True)
+        reports=[]
+        for item in scenario.channels:
+            if not item.enabled:continue
+            config,channel=self.channel_config(item.channel_id)
+            course=self.courses.state(item.channel_id)['active']
+            for plan in item.formats:
+                production=config.production.model_copy(deep=True)
+                production.format=plan.format
+                if plan.format in {'story','faceless'}:
+                    story=StoryConfig.model_validate(plan.config)
+                    production.story=story.model_dump()
+                    production.resolution=story.output_resolution
+                    production.target_duration_seconds=story.target_duration_seconds
+                    production.aspect_ratio={'landscape':'horizontal','portrait':'vertical','square':'square'}[story.orientation]
+                else:production.project_config=plan.config
+                quote=self.test_estimate(item.channel_id,production=production,scheduled=True,course=course)
+                if quote.get('effective_story'):plan.config=quote['effective_story']
+                plan.planning_context='autotube'
+                plan.supplementary_stages=[stage for stage in plan.supplementary_stages if not stage.stage.startswith('autotube_')]
+                plan.supplementary_stages.extend(SupplementaryStage.model_validate(stage) for stage in quote['editorial_stages'])
+                plan.per_video_budget_usd=min(plan.per_video_budget_usd,channel.budget.hard_per_video_usd) if plan.per_video_budget_usd is not None else channel.budget.hard_per_video_usd
+                reports.append({'channel_id':item.channel_id,'channel_name':channel.name,'plan_id':plan.id,'editorial_stages':quote['editorial_stages'],
+                    'editorial_reservation_usd':quote['editorial_reservation_usd'],'readiness_errors':quote.get('readiness_errors',[])})
+        return {'scenario':scenario.model_dump(mode='json'),'plans':reports,'no_paid_requests':True}
+
     def channel_forecast(self,channel_id,month=None):
         from .models import StoryConfig
         from studio.budget import calculate_budget
@@ -659,10 +695,10 @@ class AutoTubeService:
                 if daily+amount>selected.budget.daily_limit_usd+1e-9: raise ValueError('Daily channel budget exhausted')
             db.execute('INSERT INTO budget(month,channel,amount,label,created) VALUES(?,?,?,?,?)',(month,channel,amount,label,now_iso()))
 
-    def _insert_episode(self,channel,slot,kind,config,production,*,payload=None,course_override=None):
+    def _insert_episode(self,channel,slot,kind,config,production,*,payload=None,course_override=None,expected_candidate=None):
         with self.db() as db:
             existing=db.execute('SELECT * FROM episodes WHERE channel=? AND slot=?',(channel,slot)).fetchone()
-        if existing and (existing['state'] not in {'queued','superseded'} or existing['job_id'] is not None or existing['attempts']>0 or existing['started_at']):
+        if expected_candidate is None and existing and (existing['state'] not in {'queued','superseded'} or existing['job_id'] is not None or existing['attempts']>0 or existing['started_at']):
             return dict(existing)
         ident=uuid.uuid4().hex
         production=self._output_production(production,kind)
@@ -688,6 +724,13 @@ class AutoTubeService:
             from studio.network_profiles import NetworkProfileService
             snapshot['network_profile']=NetworkProfileService(self.data_dir).snapshot(selected.network_profile_id,selected.network_profile_version)
         with self.db() as db:
+            if expected_candidate is not None:
+                db.execute('BEGIN IMMEDIATE')
+                candidate_id,version,settings_json=expected_candidate
+                row=db.execute("SELECT id FROM courses WHERE id=? AND channel=? AND version=? AND state='candidate'",(candidate_id,channel,version)).fetchone()
+                current_settings=db.execute("SELECT value FROM settings WHERE key='config'").fetchone()[0]
+                if not row or current_settings!=settings_json:
+                    raise ValueError('Candidate or production changed; calculate a new candidate estimate before starting')
             db.execute('INSERT OR IGNORE INTO episodes(id,channel,slot,kind,format,state,config,payload,created,updated) VALUES(?,?,?,?,?,?,?,?,?,?)',(ident,channel,slot,kind,production.format,'queued',json.dumps(snapshot,ensure_ascii=False),json.dumps(payload) if payload else None,now_iso(),now_iso()))
             # Future calendar entries have not incurred work yet. Refresh those
             # on the next tick; a started/retried job always retains its snapshot.
@@ -939,10 +982,10 @@ class AutoTubeService:
             self._update(episode['id'],state='running',job_id=job['id'])
             self.log('Episode '+episode['id'][:8]+' sent to shared render worker')
             return dict(job,episode_id=episode['id'])
-        except GeminiDeferred as exc:
+        except ProviderDeferred as exc:
             self._update(episode['id'],state='waiting_quota',attempts=episode['attempts'],
                          next_attempt_at=exc.retry_at,error=str(exc))
-            self.log('Episode '+episode['id'][:8]+' waits for its selected Gemini project quota')
+            self.log('Episode '+episode['id'][:8]+' waits for its selected provider/account quota')
             return {'id':episode['id'],'episode_id':episode['id'],'job_id':None,
                     'status':'waiting_quota','next_attempt_at':exc.retry_at,'error':str(exc)}
         except Exception as exc:
@@ -1370,7 +1413,7 @@ class AutoTubeService:
                 suggestions=workflow.analyst({'status':'ready','issues':[],'errors':[]})
                 workflow._write('metadata-finalized.json',{'ready':True,'recommendations':suggestions})
                 self._update(episode['id'],state='ready',next_attempt_at=0,error=None)
-            except GeminiDeferred as exc:
+            except ProviderDeferred as exc:
                 self._update(episode['id'],state='waiting_metadata',next_attempt_at=exc.retry_at,error=str(exc))
             except Exception as exc:
                 self._update(episode['id'],state='blocked',error='Metadata: '+str(exc)); self.log(str(exc),'error')

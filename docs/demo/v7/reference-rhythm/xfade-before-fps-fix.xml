@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="7" time="31.246" timestamp="2026-10-17T21:34:22.999914+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_reference_execution_v7" name="test_legacy_binding_serialization_and_strict_typed_choice" time="1.111" /><testcase classname="tests.test_story_reference_execution_v7" name="test_explicit_acceptance_exact_scope_and_no_prompt_invalidation" time="0.923" /><testcase classname="tests.test_story_reference_execution_v7" name="test_quantized_repeat_and_last_shortened_diff_preserve_every_frame" time="1.026" /><testcase classname="tests.test_story_reference_execution_v7" name="test_conflicting_profiles_and_user_edited_measurement_fail_before_generation" time="0.995" /><testcase classname="tests.test_story_reference_execution_v7" name="test_selected_unknown_transition_and_insufficient_handles_are_explicit" time="1.066" /><testcase classname="tests.test_story_reference_execution_v7" name="test_actual_cut_and_crossfade_pixels_have_exact_visual_handles" time="5.560"><failure message="RuntimeError: ffmpeg: код 234. [Parsed_xfade_9 @ 0x7fcadc0090c0] The inputs needs to be a constant frame rate; current rate of 1/0 is invalid&#10;[Parsed_xfade_9 @ 0x7fcadc0090c0] Failed to configure output pad on Parsed_xfade_9&#10;[fc#0 @ 0x555789909000] Error reinitializing filters!&#10;[fc#0 @ 0x555789909000] Task finished with error code: -22 (Invalid argument)&#10;[fc#0 @ 0x555789909000] Terminating thread with return code -22 (Invalid argument)&#10;[vost#0:0/libx264 @ 0x555789989f00] Could not open encoder before EOF&#10;[vost#0:0/libx264 @ 0x555789989f00] Task finished with error code: -22 (Invalid argument)&#10;[vost#0:0/libx264 @ 0x555789989f00] Terminating thread with return code -22 (Invalid argument)&#10;[out#0/mp4 @ 0x55578990be40] Nothing was written into output file, because at least one of its streams received no packets.">tests/test_story_reference_execution_v7.py:133: in test_actual_cut_and_crossfade_pixels_have_exact_visual_handles
+    output,receipt=render_shot_plan(plan,source_args=['-stream_loop','-1','-i',str(source)],
+studio/story_reference_execution.py:145: in render_shot_plan
+    ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-filter_complex_threads", "1", *inputs,
+studio/runtime.py:194: in run
+    raise RuntimeError(f"{Path(cmd[0]).name}: код {process.returncode}. {detail}")
+E   RuntimeError: ffmpeg: код 234. [Parsed_xfade_9 @ 0x7fcadc0090c0] The inputs needs to be a constant frame rate; current rate of 1/0 is invalid
+E   [Parsed_xfade_9 @ 0x7fcadc0090c0] Failed to configure output pad on Parsed_xfade_9
+E   [fc#0 @ 0x555789909000] Error reinitializing filters!
+E   [fc#0 @ 0x555789909000] Task finished with error code: -22 (Invalid argument)
+E   [fc#0 @ 0x555789909000] Terminating thread with return code -22 (Invalid argument)
+E   [vost#0:0/libx264 @ 0x555789989f00] Could not open encoder before EOF
+E   [vost#0:0/libx264 @ 0x555789989f00] Task finished with error code: -22 (Invalid argument)
+E   [vost#0:0/libx264 @ 0x555789989f00] Terminating thread with return code -22 (Invalid argument)
+E   [out#0/mp4 @ 0x55578990be40] Nothing was written into output file, because at least one of its streams received no packets.</failure></testcase><testcase classname="tests.test_story_reference_execution_v7" name="test_actual_story_repeated_rhythm_preserves_full_pcm_words_and_generation_cache" time="19.643"><failure message="RuntimeError: ffmpeg: код 234. [Parsed_xfade_12 @ 0x7ff82000c1c0] The inputs needs to be a constant frame rate; current rate of 1/0 is invalid&#10;[Parsed_xfade_12 @ 0x7ff82000c1c0] Failed to configure output pad on Parsed_xfade_12&#10;[fc#0 @ 0x564384f3d000] Error reinitializing filters!&#10;[fc#0 @ 0x564384f3d000] Task finished with error code: -22 (Invalid argument)&#10;[fc#0 @ 0x564384f3d000] Terminating thread with return code -22 (Invalid argument)&#10;[vost#0:0/libx264 @ 0x56438502d540] Could not open encoder before EOF&#10;[vost#0:0/libx264 @ 0x56438502d540] Task finished with error code: -22 (Invalid argument)&#10;[vost#0:0/libx264 @ 0x56438502d540] Terminating thread with return code -22 (Invalid argument)&#10;[out#0/mp4 @ 0x564384f42100] Nothing was written into output file, because at least one of its streams received no packets.">tests/test_story_reference_execution_v7.py:163: in test_actual_story_repeated_rhythm_preserves_full_pcm_words_and_generation_cache
+    result=run_story(accepted,tmp_path/transition,context(transition))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/story.py:1041: in run_story
+    result = _run_story_impl(config, output_dir, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/story.py:1601: in _run_story_impl
+    montage, report = render_shot_plan(reference_plan,source_args=source_args,source_identity=source_identity,
+studio/story_reference_execution.py:145: in render_shot_plan
+    ctx.run([ffmpeg(), "-nostdin", "-v", "error", "-y", "-filter_complex_threads", "1", *inputs,
+studio/runtime.py:194: in run
+    raise RuntimeError(f"{Path(cmd[0]).name}: код {process.returncode}. {detail}")
+E   RuntimeError: ffmpeg: код 234. [Parsed_xfade_12 @ 0x7ff82000c1c0] The inputs needs to be a constant frame rate; current rate of 1/0 is invalid
+E   [Parsed_xfade_12 @ 0x7ff82000c1c0] Failed to configure output pad on Parsed_xfade_12
+E   [fc#0 @ 0x564384f3d000] Error reinitializing filters!
+E   [fc#0 @ 0x564384f3d000] Task finished with error code: -22 (Invalid argument)
+E   [fc#0 @ 0x564384f3d000] Terminating thread with return code -22 (Invalid argument)
+E   [vost#0:0/libx264 @ 0x56438502d540] Could not open encoder before EOF
+E   [vost#0:0/libx264 @ 0x56438502d540] Task finished with error code: -22 (Invalid argument)
+E   [vost#0:0/libx264 @ 0x56438502d540] Terminating thread with return code -22 (Invalid argument)
+E   [out#0/mp4 @ 0x564384f42100] Nothing was written into output file, because at least one of its streams received no packets.</failure></testcase></testsuite></testsuites>

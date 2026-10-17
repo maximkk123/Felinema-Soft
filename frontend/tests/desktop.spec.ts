@@ -324,7 +324,7 @@ test("cloud selectors serialize matching models without paid calls; local publis
   await page
     .getByLabel("Нативная анимация", { exact: true })
     .selectOption("720p");
-  await page.getByText("Исходные изображения", { exact: true }).click();
+  await page.locator("summary").filter({ hasText: /^Исходные изображения$/ }).click();
   await page
     .getByLabel("Модель изображения", { exact: true })
     .selectOption("fal-ai/nano-banana-pro");

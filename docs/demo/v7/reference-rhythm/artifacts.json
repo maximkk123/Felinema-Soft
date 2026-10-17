@@ -1,0 +1,65 @@
+{
+  "scope": "Measured rhythm repeat within authored blocks; local procedural visuals, eSpeak, real FFmpeg cut/fade, no live neural model acceptance",
+  "files": [
+    {
+      "file": "backend-tests.xml",
+      "bytes": 7533,
+      "sha256": "e9569de6e539890d10309ea84034976294004a6f7e39d54f5cccef696ecc848f"
+    },
+    {
+      "file": "bounded-handles-tests.xml",
+      "bytes": 1497,
+      "sha256": "5481af45c7e01362d53d7d79e4587b535ba65cca72f46793957d486a89d22f19"
+    },
+    {
+      "file": "browser-tests.xml",
+      "bytes": 491,
+      "sha256": "455c28ea688cc4deb782eda534cd2be5c1e55077a144e15de53b8e843a57b7ca"
+    },
+    {
+      "file": "browser.json",
+      "bytes": 46576,
+      "sha256": "f79b36479602bdfd8209cdcbea413786204f013ef20b651885bec462684db54b"
+    },
+    {
+      "file": "crossfade-full-story.mp4",
+      "bytes": 344372,
+      "sha256": "7be91fbed6806803b1eb624adbef7cad344120f97948661c2289242c3adc5081"
+    },
+    {
+      "file": "edge-tests.xml",
+      "bytes": 857,
+      "sha256": "5b18638b5ba448b6250080c6096e1d4a1fda0f637ad5ce4aa35e9d2298cabcb6"
+    },
+    {
+      "file": "initial-fixture-and-xfade-failures.xml",
+      "bytes": 42042,
+      "sha256": "8b935793c117f76a2d0db141b470f0c425b1e9f8170d7668845e07a43d4ea78b"
+    },
+    {
+      "file": "preview-rhythm-diff-large.png",
+      "bytes": 86249,
+      "sha256": "7e4c069eb4a7a67f047ee525857e976b493bfb5d87386b1c3c42e7097f92e48d"
+    },
+    {
+      "file": "preview-rhythm-diff.png",
+      "bytes": 41849,
+      "sha256": "747ffeec8c47a36ce3f4d1d74fb2f98b4ac09c9e11dfe41419af12db2773fa4b"
+    },
+    {
+      "file": "reference-markers.mp4",
+      "bytes": 19705,
+      "sha256": "16dba6bf2ed79fd0a436b268b2cd890f6cd98348118c2dd4bd794e384ae88d2e"
+    },
+    {
+      "file": "saved-rhythm-controls.png",
+      "bytes": 176567,
+      "sha256": "e5e1d3cd1cbea4fe28a60b62bd4ef32c61b82859794c36ae563f05afe221b120"
+    },
+    {
+      "file": "xfade-before-fps-fix.xml",
+      "bytes": 6149,
+      "sha256": "f08a3da3b6db8ea1737b5a05fd05f32532b2a6bca0a3c8d329d706f52781abdf"
+    }
+  ]
+}

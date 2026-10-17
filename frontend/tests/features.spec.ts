@@ -1,4 +1,5 @@
 import { mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { test, expect } from "@playwright/test";
 
 const headers = { "X-Felinema": "1" };
@@ -264,6 +265,11 @@ test("100 channel profiles stay isolated, course approval is versioned, calendar
   const config = {
     ...original,
     version: 2,
+    // This is explicitly a local profile/worker scenario. Other tests may
+    // leave reviewed API role settings in the shared fixture workspace.
+    editorial_review: { ...original.editorial_review, enabled: false },
+    llm: { ...original.llm, provider: "openai_compatible", base_url: "https://openrouter.ai/api/v1", model: "" },
+    agent_profiles: Object.fromEntries(Object.entries(original.agent_profiles).map(([role, value]) => [role, { ...(value as object), enabled: false }])),
     scheduler: {
       ...original.scheduler,
       active_channel_ids: [],
@@ -277,7 +283,12 @@ test("100 channel profiles stay isolated, course approval is versioned, calendar
       scheduler_enabled: false,
       youtube_channel_id: "",
       active_course_id: null,
-      production: { ...original.production, story: demo },
+      llm: null,
+      agent_profiles: null,
+      network_profile_id: null,
+      network_profile_version: null,
+      niche: { ...base.niche, proposal_method: "local", research_mode: "off" },
+      production: { ...original.production, format: "story", mode: "prompt", master_prompt: "", story: demo },
       publishing: { ...original.publishing, enabled: false },
     })),
   };
@@ -303,7 +314,7 @@ test("100 channel profiles stay isolated, course approval is versioned, calendar
     await expect(page.locator(".channel-nav-item")).toHaveCount(100);
     await expect(
       page.getByRole("button", { name: "Создать проект канала", exact: true }),
-    ).toBeDisabled();
+    ).toBeEnabled();
     await page.getByLabel("Поиск каналов").fill("100");
     await expect(page.locator(".channel-nav-item")).toHaveCount(1);
     await page.locator(".channel-nav-item").click();
@@ -407,10 +418,16 @@ test("100 channel profiles stay isolated, course approval is versioned, calendar
     await page
       .getByRole("button", { name: "Тест и история", exact: true })
       .click();
+    const quoteResponse = page.waitForResponse(r => r.url().endsWith(`/api/autotube/channels/${targetChannel}/test-estimate`));
     await page
       .getByRole("button", { name: "Рассчитать тест", exact: true })
       .click();
     await expect(page.getByText(/Смета теста:/)).toBeVisible();
+    const quote = await (await quoteResponse).json();
+    expect(quote.estimated_usd).toBe(0);
+    expect(quote.requires_paid_approval).toBe(false);
+    expect(quote.editorial_stages).toEqual([]);
+    await expect(page.getByRole("checkbox", { name: /Разрешаю тест по профилю/ })).toHaveCount(0);
     const created = page.waitForResponse(
       (r) =>
         r.url().endsWith(`/api/autotube/channels/${targetChannel}/test`) &&
@@ -490,6 +507,10 @@ test("local voice sample and customized thumbnail are real assets", async ({
   page,
   request,
 }) => {
+  const original = await (await request.get("/api/autotube/config")).json();
+  const channelId = original.channels[0].id;
+  const originalSetup = await (await request.get(`/api/autotube/channels/${channelId}/setup`)).json();
+  try {
   await page.getByRole("button", { name: "Story", exact: true }).click();
   await page
     .getByRole("button", { name: "Загрузить бесплатный пример", exact: true })
@@ -513,7 +534,7 @@ test("local voice sample and customized thumbnail are real assets", async ({
   await expect
     .poll(() => audio.evaluate((e: HTMLAudioElement) => e.readyState))
     .toBeGreaterThan(0);
-  await page.getByText("Обложка", { exact: true }).click();
+  await page.locator("summary").filter({ hasText: /^Обложка$/ }).click();
   await page.getByRole("button", { name: /Галерея обложек/ }).click();
   const dialog = page.getByRole("dialog");
   await expect
@@ -572,7 +593,7 @@ test("local voice sample and customized thumbnail are real assets", async ({
   expect(saved.paid_generation_approved).toBe(false);
   await page.reload();
   await page.getByRole("button", { name: "Story", exact: true }).click();
-  await page.getByText("Обложка", { exact: true }).click();
+  await page.locator("summary").filter({ hasText: /^Обложка$/ }).click();
   await page.getByRole("button", { name: /Галерея обложек/ }).click();
   await expect(page.getByRole("dialog").getByLabel("Текст обложки"))
     .toHaveValue("Тайна северного океана");
@@ -587,7 +608,11 @@ test("local voice sample and customized thumbnail are real assets", async ({
   await page
     .getByLabel("Название нового канала")
     .fill("Felinema · Морские истории");
-  await page.getByLabel("Палитра бренд-комплекта").selectOption("mystery");
+  const onboarding = page.getByTestId("channel-onboarding");
+  const concepts = onboarding.locator(".brand-concept");
+  await expect(concepts).toHaveCount(6);
+  await concepts.filter({ hasText: "Архив историй" }).click();
+  await expect(concepts.filter({ hasText: "Архив историй" })).toHaveAttribute("aria-pressed", "true");
   const branded = page.waitForResponse(
     (r) =>
       r.url().endsWith("/api/thumbnail-templates/brand-kit") &&
@@ -598,15 +623,30 @@ test("local voice sample and customized thumbnail are real assets", async ({
     .click();
   const kit = await (await branded).json();
   expect(kit.urls["banner.png"], JSON.stringify(kit)).toBeTruthy();
-  const banner = page.getByAltText(
-    "Шапка 2560×1440 с безопасной областью текста",
+  expect(kit.art.concept).toBe("noir");
+  const originalPng = await request.get(kit.urls["banner.png"]);
+  expect(originalPng.headers()["content-type"]).toContain("image/png");
+  expect(createHash("sha256").update(await originalPng.body()).digest("hex")).toBe(kit.sha256["banner.png"]);
+  const banner = onboarding.getByAltText(
+    "Выбранная шапка для применения без направляющих",
   );
   await expect
     .poll(() => banner.evaluate((e: HTMLImageElement) => e.naturalWidth))
     .toBe(2560);
+  await expect.poll(() => banner.evaluate((e: HTMLImageElement) => e.naturalHeight)).toBe(1440);
+  const bound = await (await request.get(`/api/autotube/channels/${channelId}/setup`)).json();
+  expect(bound.draft.banner_asset_id).toBe(kit.assets.banner_asset_id);
+  expect(bound.draft.avatar_asset_id).toBe(kit.assets.avatar_asset_id);
+  expect(bound.branding_api_verified).toBe(false);
   await page.screenshot({
     path: "/workspace/felinema-features-evidence/channel-brand-kit.png",
   });
+  await page.reload();
+  await page.getByRole("button", { name: "AutoTube", exact: true }).click();
+  await page.getByRole("tab", { name: "Каналы и календарь", exact: true }).click();
+  await page.getByRole("button", { name: "Обложки и публикация", exact: true }).click();
+  await expect(page.getByLabel("Шапка из медиатеки", { exact: true })).toHaveValue(kit.assets.banner_asset_id);
+  await expect(page.getByTestId("channel-onboarding").getByAltText("Выбранная шапка для применения без направляющих")).toHaveAttribute("src", `/api/assets/${kit.assets.banner_asset_id}/file`);
   await page
     .getByRole("button", { name: "+ Новый прокси", exact: true })
     .click();
@@ -620,4 +660,12 @@ test("local voice sample and customized thumbnail are real assets", async ({
   await expect(
     page.getByText(/Вход в Google открывается в системном браузере/),
   ).toBeVisible();
+  } finally {
+    const restore = async (path: string, data: object) => {
+      const response = await fetch(`${test.info().project.use.baseURL}/api${path}`, { method: "PUT", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(data), signal: AbortSignal.timeout(15000) });
+      expect(response.ok, await response.text()).toBeTruthy();
+    };
+    await restore(`/autotube/channels/${channelId}/setup`, originalSetup.draft);
+    await restore("/autotube/config", { config: original });
+  }
 });

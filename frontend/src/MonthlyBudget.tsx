@@ -10,6 +10,11 @@ const money = (value: unknown) =>
   typeof value === "number" && Number.isFinite(value)
     ? `$${value.toFixed(2)}`
     : "Неизвестно";
+const editorialLabel: Record<string,string> = {
+  autotube_research_search:"Поиск источников",autotube_researcher:"Проверка источников",
+  autotube_quality:"Проверка сценария",autotube_publisher:"Название и описание",
+  autotube_writer:"Написание сценария",autotube_director:"План монтажа",autotube_editor:"Редактура",
+};
 export function MonthlyBudget({
   channel,
   workspaceLimit,
@@ -32,11 +37,15 @@ export function MonthlyBudget({
   const [savedId, setSavedId] = useState("");
   const [notice, setNotice] = useState("");
   const [marginal, setMarginal] = useState<Config | null>(null);
+  const [calculatedScenario, setCalculatedScenario] = useState<Config | null>(null);
+  const [workflowPlans, setWorkflowPlans] = useState<Config[]>([]);
   useEffect(() => {
     setResult(null);
     setVariants([]);
     setSelectedVariant(null);
     setMarginal(null);
+    setCalculatedScenario(null);
+    setWorkflowPlans([]);
   }, [scenario]);
   const forecast = scenario.channels?.find(
     (c: Config) => c.channel_id === channel.id,
@@ -126,13 +135,21 @@ export function MonthlyBudget({
         f.id === production.id ? { ...f, ...p } : f,
       ),
     });
+  const prepareScenario = async (s: Config) => {
+    const prepared = await post<Config>("/autotube/budget/prepare-scenario", s);
+    setWorkflowPlans(prepared.plans || []);
+    return prepared.scenario;
+  };
   const saveScenario = async (s: Config) => {
+    const prepared = await prepareScenario(s);
     const saved = await post<Config>("/budget/scenarios", {
       name: `${channel.name} · ${s.month}`,
-      scenario: s,
+      scenario: prepared,
     });
     setSavedScenarios((previous) => [saved, ...previous]);
     setSavedId(saved.id);
+    setCalculatedScenario(saved.scenario);
+    setResult(saved.calculation);
     return saved;
   };
   const saveDraft = async () => {
@@ -157,10 +174,12 @@ export function MonthlyBudget({
     setBusy(true);
     setError("");
     try {
+      const prepared = await prepareScenario(scenario);
+      setCalculatedScenario(prepared);
       if (alternatives) {
-        const r = await post<Config>("/budget/alternatives", scenario);
+        const r = await post<Config>("/budget/alternatives", prepared);
         setVariants(r.variants || []);
-      } else setResult(await post("/budget/calculate", scenario));
+      } else setResult(await post("/budget/calculate", prepared));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -169,7 +188,7 @@ export function MonthlyBudget({
   };
   const exportReport = () => {
     const url = URL.createObjectURL(
-      new Blob([JSON.stringify({ scenario, result, variants }, null, 2)], {
+      new Blob([JSON.stringify({ scenario: calculatedScenario || scenario, result, variants }, null, 2)], {
         type: "application/json",
       }),
     );
@@ -550,12 +569,21 @@ export function MonthlyBudget({
                 </button>
                 <button className="button subtle" disabled={busy} onClick={async()=>{
                   setBusy(true);setError("");
-                  try{setMarginal(await post<Config>("/budget/marginal",{scenario,channel_id:channel.id}));}
+                  try{const prepared=await prepareScenario(scenario);setMarginal(await post<Config>("/budget/marginal",{scenario:prepared,channel_id:channel.id}));}
                   catch(e){setError((e as Error).message);}finally{setBusy(false);}
                 }}>Стоимость добавления канала</button>
               </div>
             </section>
             <section className="budget-result-panel">
+              {workflowPlans.length > 0 && <section aria-label="Этапы AutoTube в смете" className="notice">
+                <h4>Этапы AutoTube учтены в смете</h4>
+                {workflowPlans.map((plan:Config)=><div key={`${plan.channel_id}:${plan.plan_id}`}>
+                  <p>{plan.channel_name}: {money(plan.editorial_reservation_usd)} на выпуск</p>
+                  {(plan.editorial_stages || []).map((stage:Config)=><p className="microcopy" key={stage.stage}>{editorialLabel[stage.stage] || stage.stage} · {stage.provider} · {stage.model}: {money(stage.estimated_usd)}</p>)}
+                  {(plan.readiness_errors || []).map((message:string,index:number)=><p role="alert" key={index}>{message}</p>)}
+                </div>)}
+                <p className="microcopy">Проверка источников и редакционные модели берутся из сохранённых настроек канала. Подключение моделей и генерация этим расчётом не запускаются.</p>
+              </section>}
               <h3>Потребление, стоимость и оплата</h3>
               {marginal && <section aria-label="Стоимость добавления канала" className="notice">
                 <h4>Дополнительно к остальной группе</h4>

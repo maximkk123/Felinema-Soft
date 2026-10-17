@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="6" time="5.967" timestamp="2026-10-17T21:49:08.754699+00:00" hostname="289de4c015c2"><testcase classname="tests.test_course_setup_costs_v7" name="test_local_cost_view_is_read_only_and_does_not_create_provider_ledger" time="0.084" /><testcase classname="tests.test_course_setup_costs_v7" name="test_success_and_rejection_attribute_one_setup_cost_without_mutating_financial_rows" time="0.084"><failure message="studio.providers.ProviderError: Адрес API не разрешается в публичный IP; локальные и служебные адреса запрещены.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-97/test_success_and_rejection_att0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f1abaceae10&gt;
+
+    def test_success_and_rejection_attribute_one_setup_cost_without_mutating_financial_rows(tmp_path,monkeypatch):
+        service,template=configured(tmp_path);calls=[]
+        monkeypatch.setenv('FELINEMA_COURSE_TEST_KEY','synthetic-not-a-provider-secret')
+        def post(self,url,**kwargs):
+            calls.append(url)
+            return httpx.Response(200,json={'choices':[{'message':{'content':json.dumps(template)}}]})
+        monkeypatch.setattr(ProviderClient,'_post',post)
+&gt;       candidate=service.courses.propose('main',method='api')['candidate']
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_course_setup_costs_v7.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/courses.py:205: in propose
+    profile=CourseProfile.model_validate(workflow.call('editor',prompt,'course.json')).model_dump()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/workflows.py:79: in call
+    value=self.roles.run(role,prompt)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/agents.py:100: in run
+    text=client.generate_compatible_text(prompt,effective.model,base_url=effective.base_url,api_key_env=effective.api_key_env,reservation_usd_per_call=effective.reservation_usd_per_call,stage='autotube_'+role,max_output_tokens=effective.max_output_tokens,timeout_seconds=effective.timeout_seconds,json_mode=effective.json_mode)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/cloud.py:826: in generate_compatible_text
+    return self._compatible_request(prompt,model,base_url=base_url,api_key_env=api_key_env,
+studio/cloud.py:872: in _compatible_request
+    validate_public_api_url(base_url)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+url = 'https://api.openai.com/v1'
+
+    def validate_public_api_url(url):
+        parsed=urlsplit(url)
+        host=parsed.hostname
+        if parsed.scheme!='https' or not host or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.port not in (None,443):
+            raise ProviderError('Внешний API должен использовать HTTPS без логина, query и нестандартного порта.')
+        try:
+            addresses={x[4][0] for x in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)}
+            if not addresses or any(not ipaddress.ip_address(x).is_global for x in addresses):
+                raise ValueError
+        except (OSError,ValueError):
+&gt;           raise ProviderError('Адрес API не разрешается в публичный IP; локальные и служебные адреса запрещены.') from None
+E           studio.providers.ProviderError: Адрес API не разрешается в публичный IP; локальные и служебные адреса запрещены.
+
+studio/cloud.py:948: ProviderError</failure></testcase><testcase classname="tests.test_course_setup_costs_v7" name="test_unknown_outcome_survives_without_candidate_and_retry_sends_no_duplicate" time="5.198"><failure message="assert (0 == 1)&#10; +  where 0 = len([])">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-97/test_unknown_outcome_survives_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f1abad6fef0&gt;
+
+    def test_unknown_outcome_survives_without_candidate_and_retry_sends_no_duplicate(tmp_path,monkeypatch):
+        service,_=configured(tmp_path);calls=[]
+        monkeypatch.setenv('FELINEMA_COURSE_TEST_KEY','synthetic-not-a-provider-secret')
+        def post(self,url,**kwargs):
+            calls.append(url);raise httpx.ReadTimeout('synthetic unknown acceptance')
+        monkeypatch.setattr(ProviderClient,'_post',post)
+        for _ in range(2):
+            with pytest.raises(RuntimeError):service.courses.propose('main',method='api')
+        result=course_setup_costs(service,'main')
+        assert service.courses.state('main')['candidate'] is None
+&gt;       assert len(calls)==1 and result['provider_operation_count']==1
+E       assert (0 == 1)
+E        +  where 0 = len([])
+
+tests/test_course_setup_costs_v7.py:74: AssertionError</failure></testcase><testcase classname="tests.test_course_setup_costs_v7" name="test_missing_receipt_after_failed_setup_is_unknown_not_claimed_zero" time="0.052" /><testcase classname="tests.test_course_setup_costs_v7" name="test_completed_local_model_is_distinct_from_absent_external_receipt" time="0.034" /><testcase classname="tests.test_course_setup_costs_v7" name="test_legacy_reference_analysis_counted_once_by_owner_and_separate_from_production" time="0.070" /></testsuite></testsuites>

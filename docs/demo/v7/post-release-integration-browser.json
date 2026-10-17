@@ -1,0 +1,46 @@
+{
+  "code_commit": "2e963ba82272deee65771bf78a03b047b483f96c",
+  "tracked_changes": [
+    "TASKS.md",
+    "docs/requirements/requirements-index.json",
+    "scripts/verify_browser_groups.py"
+  ],
+  "groups": {
+    "course-card-v7": {
+      "files": [
+        "course-card-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/post-09/integration-first/course-card-v7/data",
+      "url": "http://127.0.0.1:40565",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/post-09/integration-first/course-card-v7/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "story-reference-archives-v7": {
+      "files": [
+        "story-reference-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/post-09/integration-first/story-reference-archives-v7/data",
+      "url": "http://127.0.0.1:54329",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/post-09/integration-first/story-reference-archives-v7/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

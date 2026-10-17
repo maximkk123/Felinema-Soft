@@ -19,18 +19,28 @@ test("shared subscription and model quotas save, reload and bill once across two
   request,
 }) => {
   const original = await (await request.get("/api/autotube/config")).json();
-  const second = {
+  const demo = await (await request.get("/api/story/demo")).json();
+  const first = {
     ...structuredClone(original.channels[0]),
-    id: `billing-ui-${Date.now()}`,
-    name: "Второй расчётный канал",
-    active_course_id: null,
-    youtube_channel_id: "",
-    scheduler_enabled: false,
-    operating_mode: "manual",
+    id: `billing-first-${Date.now()}`,
+    name: "Первый расчётный канал",
+    active_course_id: null, youtube_channel_id: "", scheduler_enabled: false,
+    operating_mode: "manual", llm: null, agent_profiles: null,
+    network_profile_id: null, network_profile_version: null,
+    budget: { ...original.channels[0].budget, selected_scenario_id: null },
+    production: { ...original.production, format: "story", mode: "prompt", master_prompt: "", story: demo },
+    publishing: { ...original.publishing, enabled: false },
   };
+  const second = { ...structuredClone(first), id: `billing-second-${Date.now()}`, name: "Второй расчётный канал" };
+  // These two new profiles have no earlier course state or paid editorial route.
+  // Preserve all existing profiles and restore the whole fixture in finally.
   const configured = await request.put("/api/autotube/config", {
     headers,
-    data: { config: { ...original, channels: [...original.channels, second] } },
+    data: { config: { ...original,
+      editorial_review: { ...original.editorial_review, enabled: false },
+      llm: { ...original.llm, provider: "openai_compatible", base_url: "https://openrouter.ai/api/v1", model: "" },
+      agent_profiles: Object.fromEntries(Object.entries(original.agent_profiles).map(([role,value]) => [role,{ ...(value as object),enabled:false }])),
+      channels: [first,second,...original.channels] } },
   });
   expect(configured.ok(), await configured.text()).toBeTruthy();
   const externalActions: string[] = [];
@@ -86,7 +96,11 @@ test("shared subscription and model quotas save, reload and bill once across two
     const result = await (await calc).json();
     expect(result.accounts).toHaveLength(1);
     expect(result.accounts[0].subscription_monthly_equivalent_usd).toBe(30);
-    expect(result.total.cash_payment_usd).toBe(30);
+    expect(result.accounts[0].cash_payment_usd).toBe(30);
+    // The shared API invoice is known. No electricity/time assumptions were
+    // entered, so the complete operating payment must remain unknown.
+    expect(result.total.cash_payment_usd).toBeNull();
+    expect(result.channels.every((row:any)=>row.electricity_usd===null)).toBe(true);
     const saving = page.waitForResponse(
       (r) =>
         r.url().endsWith("/api/budget/scenarios") &&
@@ -101,7 +115,7 @@ test("shared subscription and model quotas save, reload and bill once across two
     const response = await saving;
     expect(response.ok(), await response.text()).toBeTruthy();
     const saved = await response.json();
-    expect(saved.scenario.channels).toHaveLength(original.channels.length + 1);
+    expect(saved.scenario.channels.map((row:any)=>row.channel_id).sort()).toEqual([first.id,second.id].sort());
     expect(saved.scenario.accounts[0].included_units).toEqual({
       "fal-ai/flux/schnell": 1000,
     });
@@ -115,7 +129,7 @@ test("shared subscription and model quotas save, reload and bill once across two
     expect(
       (await (await request.get("/api/autotube/config")).json()).channels[0]
         .budget.selected_scenario_id,
-    ).toBe(original.channels[0].budget.selected_scenario_id);
+    ).toBe(first.budget.selected_scenario_id);
     await dialog.getByRole("button", { name: "Закрыть", exact: true }).click();
     await page.reload();
     dialog = await openBudget(page);
@@ -185,7 +199,7 @@ test("shared subscription and model quotas save, reload and bill once across two
       r
         .url()
         .endsWith(
-          `/api/autotube/channels/${original.channels[0].id}/budget/apply-scenario`,
+          `/api/autotube/channels/${first.id}/budget/apply-scenario`,
         ),
     );
     await dialog

@@ -607,6 +607,12 @@ class Workflow:
         result=self.call('analyst','Return JSON {recommendations:[string]} with at most five actionable suggestions based only on internal production errors and QA. No claims about CTR, retention, revenue or virality.\n'+json.dumps(issues,ensure_ascii=False),'analyst.json')
         return [str(value)[:600] for value in result.get('recommendations',[])[:5]]
 
+    @staticmethod
+    def reference_vision_key(assets,effective):
+        identity={'assets':[(a['hash'],a['category']) for a in assets],'model':effective.model,'base_url':effective.base_url,'version':1}
+        if effective.provider=='local_model':identity['provider']='local_model'
+        return hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+
     def analyze_visual_references(self,assets):
         """Explicit local/remote semantic interpretation of bounded real frames."""
         from PIL import Image,ImageOps
@@ -618,9 +624,7 @@ class Workflow:
         if effective.provider not in {'openai_compatible','local_model'}:raise WorkflowError('Reference vision needs an explicitly configured local or OpenAI-compatible multimodal model')
         if not effective.model:raise WorkflowError('Select an exact multimodal editor model before semantic reference analysis')
         if not assets:return {'observations':[],'limitations':['No visual references were supplied.']}
-        identity={'assets':[(a['hash'],a['category']) for a in assets],'model':effective.model,'base_url':effective.base_url,'version':1}
-        if effective.provider=='local_model':identity['provider']='local_model'
-        key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+        key=self.reference_vision_key(assets,effective)
         directory=self.service.data_dir/'cache'/'reference_vision'/key;directory.mkdir(parents=True,exist_ok=True)
         cache=directory/'analysis.json'
         with process_lock(directory/'analysis.lock') as acquired:

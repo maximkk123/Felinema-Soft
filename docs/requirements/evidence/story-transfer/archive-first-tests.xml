@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.689" timestamp="2026-10-17T21:48:50.700165+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_job_archives_v7" name="test_native_portable_export_inspection_keeps_exact_bound_baseline_and_used_cache" time="0.115"><error message="failed on setup with &quot;ValueError: Локальные процедурные иллюстрации применяют только палитру из 2–16 HEX-цветов. Другие визуальные свойства требуют модели изображений.&quot;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-94/test_native_portable_export_in0')
+
+    @pytest.fixture
+    def completed_story(tmp_path):
+        source=Store(tmp_path/'source')
+        path=source.directory/'assets/palette.png';Image.new('RGB',(64,64),'#304050').save(path)
+        source.add_asset({'id':'palette','name':'Palette.png','path':str(path),'category':'image','hash':file_hash(path),'metadata':{}})
+        analysis=analyze_reference(path,source.directory,ReferenceAnalysisRequest(asset_id='palette',expected_sha256=file_hash(path),roles=['style'],fields=['palette']))
+        profile=approve_profile(source.directory,ProfileApproval(analysis_id=analysis['id'],title='Archive palette',observations=analysis['observations']))
+        binding={'profile_id':profile['id'],'revision':profile['revision'],'digest':profile['digest'],'fields':['palette'],'block_ids':[]}
+        config=StoryConfig(script_text='The lamp glows. The gate opens.',generation_count=2,
+            story_blocks=[{'block_id':'one','text':'The lamp glows.'},{'block_id':'two','text':'The gate opens.'}],
+            language='en',voice='en',image_provider='demo',animation_provider='demo',animated_scene_count=2,
+            clip_seconds=3,image_size_mode='custom',image_width=320,image_height=320,output_resolution='480p',orientation='square',thumbnail=False,max_video_budget_usd=0,
+            reference_profiles=[binding])
+        job=source.enqueue({'mode':'story','config':config.model_dump()})
+        root=source.directory/'jobs'/job['id'];root.mkdir(parents=True)
+        atomic_json(root/'config.json',{'mode':'story','kind':'automatic','config':config.model_dump(),'execution_context':{}})
+&gt;       result=run_story(config,root,JobContext(source.directory,job['id'],source.asset,lambda:False,lambda *_:None))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_job_archives_v7.py:34:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+autotube/story.py:1048: in run_story
+    result = _run_story_impl(config, output_dir, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/story.py:1090: in _run_story_impl
+    resolved_profiles = compile_story_reference_directives(config, ctx.data_dir)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+config = StoryConfig(mode='story', title='Новая история', input_mode='script', script_source='user', generation_policy='allow',...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+directory = PosixPath('/tmp/pytest-of-agent/pytest-94/test_native_portable_export_in0/source')
+
+    def compile_story_reference_directives(config, directory):
+        result=[];known={block.block_id for block in config.story_blocks} or {f"scene-{n+1:03d}" for n in range(config.generation_count)}
+        for binding in config.reference_profiles:
+            binding=StoryReferenceBinding.model_validate(binding)
+            profile=read_profile(directory,binding.profile_id,binding.revision)
+            if profile["digest"]!=binding.digest:
+                raise ValueError("Версия профиля референса изменилась; выберите утверждённую версию явно.")
+            if not set(binding.block_ids)&lt;=known:
+                raise ValueError("Область профиля содержит неизвестный сюжетный блок.")
+            observations={row["field"]:row for row in profile["observations"]}
+            if not set(binding.fields)&lt;=set(observations):
+                raise ValueError("Выбранное свойство ещё неизвестно или не утверждено.")
+            if "character" in binding.fields and config.character_mode=="none":
+                raise ValueError("Профиль персонажа несовместим с режимом без персонажей.")
+            if "narrative" in binding.fields and (not profile["include_narrative"] or not (config.input_mode=="idea" or config.adapt_script)):
+                raise ValueError("Сюжетный референс применяется только при явной генерации или адаптации текста; авторские слова сохраняются.")
+            if "narrative" in binding.fields and binding.block_ids:
+                raise ValueError("Сюжетный профиль относится ко всей истории; область отдельных блоков здесь не поддерживается.")
+            selected=[observations[field] for field in binding.fields]
+            visual=set(binding.fields)-{"camera_motion","object_motion","rhythm","transitions","speech_visual_ratio","narrative"}
+            motion=set(binding.fields)&amp;{"camera_motion","object_motion","rhythm","transitions","speech_visual_ratio"}
+            scope=set(binding.block_ids) or known
+            if visual and config.image_provider=="demo":
+                if visual!={"palette"} or len(palette_colors(selected))&lt;2:
+&gt;                   raise ValueError("Локальные процедурные иллюстрации применяют только палитру из 2–16 HEX-цветов. Другие визуальные свойства требуют модели изображений.")
+E                   ValueError: Локальные процедурные иллюстрации применяют только палитру из 2–16 HEX-цветов. Другие визуальные свойства требуют модели изображений.
+
+studio/story_reference_profiles.py:91: ValueError</error></testcase></testsuite></testsuites>

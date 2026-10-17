@@ -1,0 +1,85 @@
+{
+  "source": "browser-release-general-round1.xml operating-budget-v7.spec.ts",
+  "before": {
+    "calculator": {
+      "new_productions": 4,
+      "output_minutes": 0.6666666666666666,
+      "new_images": 8,
+      "new_animation_seconds": 24.0,
+      "api_usage_usd": 0.0,
+      "conservative_api_usd": 0.0,
+      "operational_usd": 26.04,
+      "cash_payment_usd": 26.04,
+      "unallocated_subscription_usd": 0.0
+    },
+    "2026-10": {
+      "baseline": {
+        "per_video_usd": 0.05,
+        "per_kind_usd": {
+          "custom": 0.05
+        },
+        "new_productions_by_kind": {
+          "custom": 4
+        },
+        "monthly_usd": 0.2,
+        "operational_monthly_usd": 26.24,
+        "cash_payment_monthly_usd": 26.24,
+        "setup_usd": 7.0,
+        "month": "2026-10",
+        "editorial_reservation_monthly_usd": 0.2,
+        "prices_known": true,
+        "profile_version": 2
+      },
+      "stages": [
+        [
+          {
+            "stage": "autotube_research_search",
+            "provider": "tavily",
+            "model": "search/basic",
+            "units": 1,
+            "unit": "reserved_call",
+            "estimated_usd": 0.05,
+            "price_verified": true,
+            "price_status": "conservative_workflow_reservation",
+            "source": "https://docs.tavily.com/documentation/api-credits"
+          }
+        ]
+      ]
+    },
+    "2026-11": {
+      "baseline": {
+        "per_video_usd": 0.05,
+        "per_kind_usd": {
+          "custom": 0.05
+        },
+        "new_productions_by_kind": {
+          "custom": 5
+        },
+        "monthly_usd": 0.25,
+        "operational_monthly_usd": 20.3,
+        "cash_payment_monthly_usd": 20.3,
+        "setup_usd": 0,
+        "month": "2026-11",
+        "editorial_reservation_monthly_usd": 0.25,
+        "prices_known": true,
+        "profile_version": 2
+      },
+      "stages": [
+        [
+          {
+            "stage": "autotube_research_search",
+            "provider": "tavily",
+            "model": "search/basic",
+            "units": 1,
+            "unit": "reserved_call",
+            "estimated_usd": 0.05,
+            "price_verified": true,
+            "price_status": "conservative_workflow_reservation",
+            "source": "https://docs.tavily.com/documentation/api-credits"
+          }
+        ]
+      ]
+    }
+  },
+  "diagnosis": "The channel calculator saved standalone Story without active AutoTube editorial stages; applied execution forecast added its configured research reservation. No new provider request was performed."
+}

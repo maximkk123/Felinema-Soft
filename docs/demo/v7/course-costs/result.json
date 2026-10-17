@@ -1,0 +1,190 @@
+{
+  "fixture": "Synthetic persisted financial receipts; no external calls or live billing/quality verification",
+  "before": {
+    "channel_id": "main",
+    "currency": "USD",
+    "scope": "all_recorded_periods",
+    "no_generation": true,
+    "billing_reconciled": false,
+    "groups": [
+      {
+        "job_id": "autotube:course-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "attempt": {
+          "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "channel": "main",
+          "provider": "openai_compatible",
+          "model": "synthetic-browser-fixture",
+          "reference_job_id": null,
+          "phase": "response_available",
+          "error": null,
+          "created": "2026-10-17T21:59:56+00:00",
+          "updated": "2026-10-17T21:59:56+00:00"
+        },
+        "versions": [],
+        "operations": [
+          {
+            "operation_id": "0468c082aa5d4780a9645942f4f82aa4",
+            "stage": "autotube_editor",
+            "provider": "openai_compatible",
+            "model": "synthetic-browser-fixture",
+            "status": "succeeded",
+            "created": "2026-10-17T21:59:56.094702+00:00",
+            "updated": "2026-10-17T21:59:56.095855+00:00",
+            "reserved_estimate_usd": 0.05,
+            "confirmed_spend_usd": 0.03
+          }
+        ],
+        "known_local_only": false,
+        "unknown_outcome": false,
+        "status": "response_available",
+        "attribution": "original_channel_owner; shared cached reference analysis counted once"
+      },
+      {
+        "job_id": "autotube:course-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "attempt": {
+          "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "channel": "main",
+          "provider": "openai_compatible",
+          "model": "synthetic-browser-fixture",
+          "reference_job_id": null,
+          "phase": "failed",
+          "error": "Synthetic receipt fixture: unknown acceptance",
+          "created": "2026-10-17T21:59:56+00:00",
+          "updated": "2026-10-17T21:59:56+00:00"
+        },
+        "versions": [],
+        "operations": [
+          {
+            "operation_id": "cce6f8b7d037438d9f8006d3d0ca3f31",
+            "stage": "autotube_editor",
+            "provider": "openai_compatible",
+            "model": "synthetic-browser-fixture",
+            "status": "outcome_unknown",
+            "created": "2026-10-17T21:59:56.110765+00:00",
+            "updated": "2026-10-17T21:59:56.111311+00:00",
+            "reserved_estimate_usd": 0.05,
+            "confirmed_spend_usd": null
+          }
+        ],
+        "known_local_only": false,
+        "unknown_outcome": true,
+        "status": "outcome_unknown",
+        "attribution": "original_channel_owner; shared cached reference analysis counted once"
+      }
+    ],
+    "local_rule_versions": [],
+    "provider_confirmed_spend_usd": 0.03,
+    "provider_unconfirmed_estimate_usd": 0.05,
+    "provider_operation_count": 2,
+    "provider_receipt_absent": false,
+    "unknown_operation_ids": [
+      "cce6f8b7d037438d9f8006d3d0ca3f31"
+    ],
+    "workflow_reservation_usd": 0.1,
+    "accounting": "Workflow reservations and provider amounts are separate records of the same work; never add them. Missing receipts do not establish zero cost."
+  },
+  "after": {
+    "channel_id": "main",
+    "currency": "USD",
+    "scope": "all_recorded_periods",
+    "no_generation": true,
+    "billing_reconciled": false,
+    "groups": [
+      {
+        "job_id": "autotube:course-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "attempt": {
+          "operation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "channel": "main",
+          "provider": "openai_compatible",
+          "model": "synthetic-browser-fixture",
+          "reference_job_id": null,
+          "phase": "response_available",
+          "error": null,
+          "created": "2026-10-17T21:59:56+00:00",
+          "updated": "2026-10-17T21:59:56+00:00"
+        },
+        "versions": [],
+        "operations": [
+          {
+            "operation_id": "0468c082aa5d4780a9645942f4f82aa4",
+            "stage": "autotube_editor",
+            "provider": "openai_compatible",
+            "model": "synthetic-browser-fixture",
+            "status": "succeeded",
+            "created": "2026-10-17T21:59:56.094702+00:00",
+            "updated": "2026-10-17T21:59:56.095855+00:00",
+            "reserved_estimate_usd": 0.05,
+            "confirmed_spend_usd": 0.03
+          }
+        ],
+        "known_local_only": false,
+        "unknown_outcome": false,
+        "status": "response_available",
+        "attribution": "original_channel_owner; shared cached reference analysis counted once"
+      },
+      {
+        "job_id": "autotube:course-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "attempt": {
+          "operation": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "channel": "main",
+          "provider": "openai_compatible",
+          "model": "synthetic-browser-fixture",
+          "reference_job_id": null,
+          "phase": "failed",
+          "error": "Synthetic receipt fixture: unknown acceptance",
+          "created": "2026-10-17T21:59:56+00:00",
+          "updated": "2026-10-17T21:59:56+00:00"
+        },
+        "versions": [],
+        "operations": [
+          {
+            "operation_id": "cce6f8b7d037438d9f8006d3d0ca3f31",
+            "stage": "autotube_editor",
+            "provider": "openai_compatible",
+            "model": "synthetic-browser-fixture",
+            "status": "outcome_unknown",
+            "created": "2026-10-17T21:59:56.110765+00:00",
+            "updated": "2026-10-17T21:59:56.111311+00:00",
+            "reserved_estimate_usd": 0.05,
+            "confirmed_spend_usd": null
+          }
+        ],
+        "known_local_only": false,
+        "unknown_outcome": true,
+        "status": "outcome_unknown",
+        "attribution": "original_channel_owner; shared cached reference analysis counted once"
+      }
+    ],
+    "local_rule_versions": [
+      {
+        "id": "904d9083ea5145878516c0019e72239c",
+        "version": 1,
+        "state": "rejected",
+        "method": "local"
+      },
+      {
+        "id": "f0a73ab4c4284eb591f74d828296e11a",
+        "version": 2,
+        "state": "candidate",
+        "method": "local"
+      }
+    ],
+    "provider_confirmed_spend_usd": 0.03,
+    "provider_unconfirmed_estimate_usd": 0.05,
+    "provider_operation_count": 2,
+    "provider_receipt_absent": false,
+    "unknown_operation_ids": [
+      "cce6f8b7d037438d9f8006d3d0ca3f31"
+    ],
+    "workflow_reservation_usd": 0.1,
+    "accounting": "Workflow reservations and provider amounts are separate records of the same work; never add them. Missing receipts do not establish zero cost."
+  },
+  "financial_rows_unchanged": true,
+  "reload_and_refresh_post_count": 0,
+  "new_render_jobs": 0,
+  "browser_post_paths": [
+    "/api/autotube/channels/main/niche/propose",
+    "/api/autotube/channels/main/course/reject",
+    "/api/autotube/channels/main/niche/propose"
+  ]
+}

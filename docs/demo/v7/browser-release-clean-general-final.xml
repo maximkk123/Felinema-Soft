@@ -1,0 +1,126 @@
+<testsuites id="" name="" tests="39" failures="0" skipped="0" errors="0" time="257.245296">
+<testsuite name="advanced-settings.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="2" failures="0" skipped="0" time="22.174" errors="0">
+<testcase name="shared subscription and model quotas save, reload and bill once across two channels" classname="advanced-settings.spec.ts" time="12.675">
+</testcase>
+<testcase name="hook voice parameters and Story branding persist in validated projects without generation" classname="advanced-settings.spec.ts" time="9.499">
+</testcase>
+</testsuite>
+<testsuite name="brand-projects-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="2" failures="0" skipped="0" time="16.18" errors="0">
+<testcase name="independent draft to six layouts, imported source, real kit, restart and safe promotion" classname="brand-projects-v7.spec.ts" time="13.389">
+</testcase>
+<testcase name="API quote cannot grant payment and editing invalidates the visible quote" classname="brand-projects-v7.spec.ts" time="2.791">
+</testcase>
+</testsuite>
+<testsuite name="channel-agent-providers-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="3.911" errors="0">
+<testcase name="channel Gemini bindings persist, role inheritance resets and other channels remain isolated" classname="channel-agent-providers-v7.spec.ts" time="3.911">
+</testcase>
+</testsuite>
+<testsuite name="channel-branding-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="2" failures="0" skipped="0" time="5.067" errors="0">
+<testcase name="local brand originals bind to saved draft and reload without changing YouTube" classname="channel-branding-v7.spec.ts" time="3.498">
+</testcase>
+<testcase name="branding apply needs reviewed account and draft; external mutation is a browser fixture" classname="channel-branding-v7.spec.ts" time="1.569">
+</testcase>
+</testsuite>
+<testsuite name="creative-presets-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="3.522" errors="0">
+<testcase name="creative course presets export, import and pin through the existing editor without granting publication" classname="creative-presets-v7.spec.ts" time="3.522">
+</testcase>
+</testsuite>
+<testsuite name="desktop.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="6" failures="0" skipped="0" time="47.222" errors="0">
+<testcase name="six workspaces retain edits, 4K settings, bounded viewport and keyboard dialogs" classname="desktop.spec.ts" time="3.218">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="project save, reopen and reversible trash preserve source-independent settings" classname="desktop.spec.ts" time="2.868">
+</testcase>
+<testcase name="Unicode media import keeps valid file beside corrupt one; actual export and player seek work" classname="desktop.spec.ts" time="5.759">
+</testcase>
+<testcase name="Story free demo produces real narrated MP4 and keeps output quality independent" classname="desktop.spec.ts" time="17.337">
+</testcase>
+<testcase name="AutoTube free demo creates a real episode with working video endpoint" classname="desktop.spec.ts" time="13.269">
+</testcase>
+<testcase name="cloud selectors serialize matching models without paid calls; local publishing metadata and model diagnostics work" classname="desktop.spec.ts" time="4.771">
+</testcase>
+</testsuite>
+<testsuite name="factual-claims-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="4.107" errors="0">
+<testcase name="factual source snapshots and distinct dates survive real UI save/reload and sensitive preflight blocks" classname="factual-claims-v7.spec.ts" time="4.107">
+</testcase>
+</testsuite>
+<testsuite name="features.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="4" failures="0" skipped="0" time="82.565" errors="0">
+<testcase name="Edits and AutoCut retain batch, semantic, hook and renderer settings independently" classname="features.spec.ts" time="18.122">
+</testcase>
+<testcase name="subtitle gallery renders real previews, persists favorites and custom styles; free hooks enter actual Story export" classname="features.spec.ts" time="29.512">
+</testcase>
+<testcase name="100 channel profiles stay isolated, course approval is versioned, calendar budget and profile test work without publication" classname="features.spec.ts" time="27.476">
+</testcase>
+<testcase name="local voice sample and customized thumbnail are real assets" classname="features.spec.ts" time="7.455">
+</testcase>
+</testsuite>
+<testsuite name="gemini-project-policy-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="4.132" errors="0">
+<testcase name="an explicit Gemini project policy persists without requests or paid consent" classname="gemini-project-policy-v7.spec.ts" time="4.132">
+</testcase>
+</testsuite>
+<testsuite name="language-preferences-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="4" failures="0" skipped="0" time="6.608" errors="0">
+<testcase name="selecting a voice locale prefers its installed matching voice and preserves script language" classname="language-preferences-v7.spec.ts" time="1.503">
+</testcase>
+<testcase name="favorite and recent languages persist without launching generation" classname="language-preferences-v7.spec.ts" time="2.736">
+</testcase>
+<testcase name="a delayed language lookup cannot overwrite the latest choice" classname="language-preferences-v7.spec.ts" time="1.168">
+</testcase>
+<testcase name="a previous-language voice sample stays hidden after switching" classname="language-preferences-v7.spec.ts" time="1.201">
+</testcase>
+</testsuite>
+<testsuite name="local-images-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="9.208" errors="0">
+<testcase name="explicit local image connection hashes actual files and probes isolated CPU runtime" classname="local-images-v7.spec.ts" time="9.208">
+</testcase>
+</testsuite>
+<testsuite name="local-role-profiles-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="1.575" errors="0">
+<testcase name="explicit local roles save per channel and probe a real loopback catalogue without generation" classname="local-role-profiles-v7.spec.ts" time="1.575">
+</testcase>
+</testsuite>
+<testsuite name="niche-discovery-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="2" failures="0" skipped="0" time="3.388" errors="0">
+<testcase name="bounded research persists, missing OAuth is explicit, and a delayed result stays with its channel" classname="niche-discovery-v7.spec.ts" time="1.83">
+</testcase>
+<testcase name="stale initial reads cannot erase a completed discovery; lost responses retain the exact request identity" classname="niche-discovery-v7.spec.ts" time="1.558">
+</testcase>
+</testsuite>
+<testsuite name="niche-research-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="1.438" errors="0">
+<testcase name="niche research opens without a fabricated report and saves an explicit per-channel policy" classname="niche-research-v7.spec.ts" time="1.438">
+</testcase>
+</testsuite>
+<testsuite name="openai-image-scope-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="1.903" errors="0">
+<testcase name="image allowance scope resets on dimensions and reference content changes without generation" classname="openai-image-scope-v7.spec.ts" time="1.903">
+</testcase>
+</testsuite>
+<testsuite name="operating-budget-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="2" failures="0" skipped="0" time="6.513" errors="0">
+<testcase name="network assumptions and one-time setup survive saved calculator and working forecast · review false" classname="operating-budget-v7.spec.ts" time="3.218">
+</testcase>
+<testcase name="network assumptions and one-time setup survive saved calculator and working forecast · review true" classname="operating-budget-v7.spec.ts" time="3.295">
+</testcase>
+</testsuite>
+<testsuite name="pronunciation-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="2" failures="0" skipped="0" time="4.802" errors="0">
+<testcase name="real local dictionary preview persists canonical text, version and cached audio; preferences never generate" classname="pronunciation-v7.spec.ts" time="2.497">
+</testcase>
+<testcase name="paid preview blocks unreviewed tariff, then exact fixture quote consent resets without POST generation" classname="pronunciation-v7.spec.ts" time="2.305">
+</testcase>
+</testsuite>
+<testsuite name="story-providers-camera-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="2.254" errors="0">
+<testcase name="Gemini policy and camera trajectory persist without generation or publication" classname="story-providers-camera-v7.spec.ts" time="2.254">
+</testcase>
+</testsuite>
+<testsuite name="subtitle-import-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="5.614" errors="0">
+<testcase name="measured word timestamps validate, preview, undo and reach an actual General export" classname="subtitle-import-v7.spec.ts" time="5.614">
+</testcase>
+</testsuite>
+<testsuite name="subtitle-policy-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="11.798" errors="0">
+<testcase name="automatic caption family and actual keyword accents reach a complete local Story export" classname="subtitle-policy-v7.spec.ts" time="11.798">
+</testcase>
+</testsuite>
+<testsuite name="subtitles-v3.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="8.087" errors="0">
+<testcase name="real subtitle video, cue history and saved project survive reopening without regeneration" classname="subtitles-v3.spec.ts" time="8.087">
+</testcase>
+</testsuite>
+<testsuite name="writer-repair-v7.spec.ts" timestamp="2026-10-17T21:33:00.008Z" hostname="" tests="1" failures="0" skipped="0" time="1.968" errors="0">
+<testcase name="Story AutoTube saves the bounded creative repair limit separately from enabling review" classname="writer-repair-v7.spec.ts" time="1.968">
+</testcase>
+</testsuite>
+</testsuites>

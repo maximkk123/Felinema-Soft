@@ -51,8 +51,25 @@ for (const parent of ["faceless", "autotube"]) {
     await page.getByRole("button",{name:"Взять сцены результата для редактирования",exact:true}).click();
     await expect(page.getByRole("img",{name:"Исходная картинка: Гавань",exact:true})).toBeVisible();
     await page.getByText("Озвучка и субтитры",{exact:true}).click();
+    // An actual late captions response must not roll back settings edited while it loads.
+    let releaseCaptions!: () => void;
+    const captionsGate = new Promise<void>(resolve => { releaseCaptions = resolve; });
+    const captionsUrl = `**/api/story/jobs/${baseline.id}/captions`;
+    await page.route(captionsUrl, async route => {
+      const response = await route.fetch();
+      await captionsGate;
+      await route.fulfill({ response });
+    });
+    const captionsLoaded = page.waitForResponse(response => response.url().endsWith(`/story/jobs/${baseline.id}/captions`));
     await page.getByRole("button",{name:"Загрузить реплики Story из результата",exact:true}).click();
     await page.getByLabel("Качество экспорта",{exact:true}).selectOption("720p");
+    releaseCaptions(); await captionsLoaded;
+    await expect.poll(() => page.evaluate(parent => {
+      const value = JSON.parse(localStorage.getItem("felinema-workspaces-v070")!)[parent].config;
+      return (parent === "autotube" ? value.production.story : value.faceless.story_config).subtitle_cues?.length || 0;
+    }, parent)).toBeGreaterThan(0);
+    await expect(page.getByLabel("Качество экспорта",{exact:true})).toHaveValue("720p");
+    await page.unroute(captionsUrl);
     const forbiddenRequests: string[] = [];
     page.on("request", req => { if(req.method()==="POST" && /\/autotube\/story\/start$/.test(req.url())) forbiddenRequests.push(req.url()); });
     const rebuiltResponse = page.waitForResponse(response => response.url().endsWith(`/api/story/jobs/${baseline.id}/rebuild`) && response.request().method()==="POST");

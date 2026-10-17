@@ -1,0 +1,18 @@
+{
+  "unreviewed_tariff_refused": true,
+  "model": "tts-1",
+  "quotes": [
+    {
+      "quote_id": "749f4f176ee34410b500926db28e9b08663fd92cc34d24bca57dcdf01ae35a94",
+      "text": "The map is complete.",
+      "reserved_usd": 0.000345
+    },
+    {
+      "quote_id": "739d4697f35b3dbb7e6c73b67455ff4e632b27bec2d80a2dc486148a9a679682",
+      "text": "A different sample.",
+      "reserved_usd": 0.000328
+    }
+  ],
+  "paid_sample_posts": 0,
+  "scope": "real browser + genuine quote calculator with isolated synthetic tariff; no live generation or current price claim"
+}

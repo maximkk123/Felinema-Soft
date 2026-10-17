@@ -1,0 +1,49 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="23.400626999999997">
+<testsuite name="course-card-v7.spec.ts" timestamp="2026-10-17T21:29:55.146Z" hostname="" tests="1" failures="0" skipped="0" time="21.284" errors="1">
+<testcase name="candidate card topics references later reload and exact unapproved local MP4" classname="course-card-v7.spec.ts" time="21.284">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-first/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-first/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-course-card-first/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<error message="locator.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  course-card-v7.spec.ts:7:1 › candidate card topics references later reload and exact unapproved local MP4 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Первые темы курса · по одной на строке', { exact: true })
+
+
+      49 |   await page.getByRole("button", { name: "Изменить", exact: true }).click();
+      50 |   const topics = ["Маяк отражается в неподвижной воде", "Туман скрывает старую пристань", "Морской прилив меняет линию берега"];
+    > 51 |   await page.getByLabel("Первые темы курса · по одной на строке", { exact: true }).fill(topics.join("\n"));
+         |                                                                                    ^
+      52 |   await page.getByLabel("Персонажи курса", { exact: true }).selectOption("none");
+      53 |   await page.getByRole("button", { name: "Сохранить новую версию", exact: true }).click();
+      54 |   await expect(page.getByRole("listitem").filter({ hasText: topics[0] })).toBeVisible();
+        at /workspace/felinema-next-branding/frontend/tests/course-card-v7.spec.ts:51:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-course-card-first/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-course-card-first/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-course-card-first/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-course-card-first/course-card-v7-candidate-c-2adb1--exact-unapproved-local-MP4/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

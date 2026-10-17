@@ -13,8 +13,12 @@ test("independent draft to six layouts, imported source, real kit, restart and s
   const config = await (await request.get("/api/autotube/config")).json();
   const forbidden: string[] = [];
   page.on("request", r => { if (r.method() === "POST" && /\/(connect|apply-branding|uploads|start|generations)$/.test(r.url())) forbidden.push(r.url()); });
+  const catalog = page.waitForResponse(response=>response.url().endsWith('/api/thumbnail-templates/brand-concepts')&&response.request().method()==='GET');
   const panel = await open(page);
   await panel.getByRole("button", { name: "Новый независимый проект", exact: true }).click();
+  const catalogResponse = await catalog;
+  expect(catalogResponse.ok(),await catalogResponse.text()).toBeTruthy();
+  expect((await catalogResponse.json()).concepts).toHaveLength(6);
   await panel.getByLabel("Ниша · можно оставить пустой", { exact: true }).fill("Берега и открытия");
   await panel.getByRole("button", { name: "Предложить названия и первые темы · $0 API", exact: true }).click();
   await panel.getByLabel("Название проекта канала", { exact: true }).fill("Берега и открытия · браузер");

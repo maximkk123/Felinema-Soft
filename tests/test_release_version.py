@@ -19,6 +19,15 @@ def test_wrong_tag_is_rejected_before_packaging():
         check_version(tag='v0.0.0')
 
 
+def test_metadata_reads_are_explicit_utf8_on_every_os(monkeypatch):
+    original = Path.read_text
+    def read(path, *args, **kwargs):
+        assert kwargs.get('encoding') == 'utf-8', f'Metadata read used the platform locale: {path}'
+        return original(path, *args, **kwargs)
+    monkeypatch.setattr(Path, 'read_text', read)
+    assert check_version(tag='v' + __version__) == __version__
+
+
 def test_stale_native_version_is_rejected(tmp_path):
     files = ['studio/version.py', 'pyproject.toml', 'uv.lock', 'frontend/package.json',
              'frontend/package-lock.json', 'desktop/version_info.txt']

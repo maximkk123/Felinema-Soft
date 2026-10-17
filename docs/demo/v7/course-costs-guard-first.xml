@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="8" time="1.056" timestamp="2026-10-17T21:53:59.893616+00:00" hostname="289de4c015c2"><testcase classname="tests.test_course_setup_costs_v7" name="test_local_cost_view_is_read_only_and_does_not_create_provider_ledger" time="0.107" /><testcase classname="tests.test_course_setup_costs_v7" name="test_success_and_rejection_attribute_one_setup_cost_without_mutating_financial_rows" time="0.134" /><testcase classname="tests.test_course_setup_costs_v7" name="test_unknown_outcome_survives_without_candidate_and_retry_sends_no_duplicate" time="0.184" /><testcase classname="tests.test_course_setup_costs_v7" name="test_missing_receipt_after_failed_setup_is_unknown_not_claimed_zero" time="0.035" /><testcase classname="tests.test_course_setup_costs_v7" name="test_completed_local_model_is_distinct_from_absent_external_receipt" time="0.039" /><testcase classname="tests.test_course_setup_costs_v7" name="test_rejection_does_not_approve_paid_alternative_and_attempt_is_visible" time="0.071"><failure message="autotube.workflows.WorkflowError: Paid editorial operations are not approved">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-105/test_rejection_does_not_approv0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f9cd3186a50&gt;
+
+    def test_rejection_does_not_approve_paid_alternative_and_attempt_is_visible(tmp_path,monkeypatch):
+        service,_=configured(tmp_path)
+        config=service.config();config.budget.paid_operations_approved=False
+        service.save_config(config.model_dump())
+        monkeypatch.setattr(ProviderClient,'_post',lambda *a,**k:pytest.fail('No paid HTTP request authorized'))
+        with pytest.raises(RuntimeError,match='approval'):
+&gt;           service.courses.propose('main',method='api')
+
+tests/test_course_setup_costs_v7.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/courses.py:205: in propose
+    profile=CourseProfile.model_validate(workflow.call('editor',prompt,'course.json')).model_dump()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;autotube.workflows.Workflow object at 0x7f9cd389ce00&gt;, role = 'editor'
+prompt = 'Return a JSON course profile matching this schema. Choose one coherent original channel niche and fixed visual style,..., "story_structure": "A distinct setup, causal conflict and resolved ending in every episode.", "restrictions": []}}]}'
+checkpoint = 'course.json'
+
+    def call(self,role,prompt,checkpoint):
+        path=self.directory/checkpoint
+        if path.exists(): return json.loads(path.read_text(encoding='utf-8'))
+        effective=effective_llm_config(self.config,role)
+        if not effective.model: raise WorkflowError('Select an exact model ID for '+role)
+        amount=role_reservation(self.config,role,self.service.data_dir,prompt=prompt)
+&gt;       if amount and not self.config.budget.paid_operations_approved: raise WorkflowError('Paid editorial operations are not approved')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       autotube.workflows.WorkflowError: Paid editorial operations are not approved
+
+autotube/workflows.py:75: WorkflowError</failure></testcase><testcase classname="tests.test_course_setup_costs_v7" name="test_attempt_identity_cannot_relabel_old_operation_executor" time="0.033" /><testcase classname="tests.test_course_setup_costs_v7" name="test_legacy_reference_analysis_counted_once_by_owner_and_separate_from_production" time="0.053" /></testsuite></testsuites>

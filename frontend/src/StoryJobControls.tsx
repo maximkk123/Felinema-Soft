@@ -3,6 +3,7 @@ import { api, post, put } from "./api";
 import type { Config, Job } from "./api";
 import { Section } from "./StudioTools";
 import { isStoryJob, storyConfigOfJob } from "./storyJobs";
+import { StoryJobArchives } from "./StoryJobArchives";
 
 function canonical(value: any): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
@@ -34,7 +35,8 @@ export function StoryJobControls({ config, change, job, onJob, onError }: {
       .then(setHistory).catch(error => { if(error.name !== "AbortError") onError(error.message); });
     return () => controller.abort();
   }, [job?.id,job?.revision,job?.status]);
-  if (!isStoryJob(job)) return null;
+  const archives=<StoryJobArchives job={job} onJob={onJob} change={change}/>;
+  if (!isStoryJob(job)) return archives;
   const perform = async (action: "pause" | "save" | "resume") => {
     setBusy(true);
     try {
@@ -48,7 +50,7 @@ export function StoryJobControls({ config, change, job, onJob, onError }: {
     finally { setBusy(false); }
   };
   const dirty = canonical(config) !== canonical(storyConfigOfJob(job));
-  return <Section title="Пауза, продолжение и история задания" open={false}>
+  return <>{archives}<Section title="Пауза, продолжение и история задания" open={false}>
     <p className="microcopy">Задание {job.id.slice(0,8)} · версия {job.revision || 0}. Обычные правки формы остаются черновиком. Сохранение ниже меняет это же задание только после подтверждённой паузы и сохраняет предыдущую версию.</p>
     {["queued","running"].includes(job.status) && <button type="button" disabled={busy || !!job.pause_requested} onClick={()=>perform("pause")}>{job.pause_requested ? "Ожидаем завершения активного этапа…" : "Приостановить после текущего этапа"}</button>}
     {["failed","interrupted","cancelled"].includes(job.status) && <button type="button" disabled={busy} onClick={()=>perform("pause")}>Открыть остановленное задание для правок</button>}
@@ -72,5 +74,5 @@ export function StoryJobControls({ config, change, job, onJob, onError }: {
       <button type="button" disabled={busy} onClick={()=>{change(storyConfigOfJob({...job,config:entry.config}));setBaseRevision(history.revision);}}>Взять версию {entry.revision} в черновик</button>
       {entry.snapshot && <a href={`/api/story/jobs/${encodeURIComponent(job.id)}/history/${entry.revision}/snapshot`} download>Архив материалов версии {entry.revision}</a>}
     </div>)}
-  </Section>;
+  </Section></>;
 }

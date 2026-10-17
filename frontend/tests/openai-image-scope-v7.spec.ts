@@ -9,7 +9,7 @@ test("image allowance scope resets on dimensions and reference content changes w
   page.on("request", req => { if (req.method() === "POST" && /\/(run|start|jobs|uploads)$/.test(req.url())) requests.push(req.url()); });
   await page.goto("/");
   await page.getByRole("button", { name: "Story", exact: true }).click();
-  await page.getByText("Исходные изображения", { exact: true }).click();
+  await page.locator("summary").filter({ hasText: /^Исходные изображения$/ }).click();
   await page.getByLabel("Источник изображений", { exact: true }).selectOption("openai");
   await page.getByLabel("Консервативный резерв полной стоимости изображения, USD", { exact: true }).fill("0.2");
   await page.getByLabel("Дата проверки тарифа GPT Image", { exact: true }).fill(new Date().toISOString().slice(0, 10));

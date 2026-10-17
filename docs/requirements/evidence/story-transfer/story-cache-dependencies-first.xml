@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.416" timestamp="2026-10-17T21:37:31.663802+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_cache_dependencies_v7" name="test_capture_has_no_unrelated_cache_and_nested_runs_are_isolated" time="0.003" /><testcase classname="tests.test_story_cache_dependencies_v7" name="test_record_rejects_outside_root_or_manifest_paths_without_treating_as_cache_miss" time="0.002" /><testcase classname="tests.test_story_cache_dependencies_v7" name="test_real_motion_story_and_cache_only_receipt_verify_native_manifest_bytes" time="0.001"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig&#10;clip_seconds&#10;  Input should be greater than or equal to 3 [type=greater_than_equal, input_value=1, input_type=int]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-74/test_real_motion_story_and_cac0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fca0a589430&gt;
+
+    @pytest.mark.integration
+    def test_real_motion_story_and_cache_only_receipt_verify_native_manifest_bytes(tmp_path,monkeypatch):
+&gt;       config=StoryConfig(script_text='The lamp glows. The gate opens.',generation_count=2,
+            story_blocks=[{'block_id':'one','text':'The lamp glows.'},{'block_id':'two','text':'The gate opens.'}],
+            language='en',voice='en',image_provider='demo',animation_provider='demo',animated_scene_count=2,
+            clip_seconds=1,image_size_mode='custom',image_width=320,image_height=320,output_resolution='480p',orientation='square',thumbnail=False,max_video_budget_usd=0)
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for StoryConfig
+E       clip_seconds
+E         Input should be greater than or equal to 3 [type=greater_than_equal, input_value=1, input_type=int]
+E           For further information visit https://errors.pydantic.dev/2.14/v/greater_than_equal
+
+tests/test_story_cache_dependencies_v7.py:51: ValidationError</failure></testcase></testsuite></testsuites>

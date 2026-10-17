@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.851" timestamp="2026-10-17T21:31:29.290446+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_reference_archives_v7" name="test_api_inspection_requires_explicit_acceptance_and_exposes_import_origin" time="1.084"><failure message="AssertionError: assert (True and None == [{'accepted_at': '2026-10-17T21:31:31.085262+00:00', 'archive_sha256': '7b4ad96ef2044508dfcea7285da7429db60c08f639dc622c492275709481c61e', 'authentication': 'external_history_not_authenticated', 'through_revision': 2}])&#10; +  where None = &lt;built-in method get of dict object at 0x7f8cff590d80&gt;('archive_origin')&#10; +    where &lt;built-in method get of dict object at 0x7f8cff590d80&gt; = {'cache_hit': True, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.169, 'paid_requests': 0}, 'coverage': {'all_fram..., 'scene_scan_complete': True, ...}, 'digest': '4f70506246b5c190daad25645f181b6a626a63217abdd4374c712b33035f1607', ...}.get&#10; +      where {'cache_hit': True, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.169, 'paid_requests': 0}, 'coverage': {'all_fram..., 'scene_scan_complete': True, ...}, 'digest': '4f70506246b5c190daad25645f181b6a626a63217abdd4374c712b33035f1607', ...} = json()&#10; +        where json = &lt;Response [200 OK]&gt;.json">archive_source = (PosixPath('/tmp/pytest-of-agent/pytest-64/test_api_inspection_requires_e0/original'), &lt;studio.store.Store object at 0...ntically_reviewed': False, 'motion_pair_count': 0, 'representative_frames': 1, 'scene_scan_complete': True, ...}, ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-64/test_api_inspection_requires_e0')
+
+    def test_api_inspection_requires_explicit_acceptance_and_exposes_import_origin(archive_source,tmp_path):
+        from fastapi.testclient import TestClient
+        from studio.api import create_app
+        path,export=exported(archive_source);app=create_app(tmp_path/'api');client=TestClient(app);headers={'X-Felinema':'1'}
+        response=client.post('/api/story/references/archives/inspect',files={'archive':('profiles.zip',path.read_bytes(),'application/zip')},headers=headers)
+        assert response.status_code==200,response.text
+        report=response.json();body={'upload_id':report['upload_id'],'expected_sha256':report['archive_sha256']}
+        rejected=client.post('/api/story/references/archives/import',json=body,headers=headers);assert rejected.status_code==400,rejected.text
+        imported=client.post('/api/story/references/archives/import',json={**body,'accept_external_history':True},headers=headers)
+        assert imported.status_code==200,imported.text
+        profile=client.get('/api/story/references/profiles/'+archive_source[3]['id']+'/revisions/1').json()
+        assert profile['digest']==archive_source[3]['digest'] and profile['archive_origin'][0]['authentication']=='external_history_not_authenticated'
+        source_id=imported.json()['source_asset_ids_by_sha256'][archive_source[3]['source_sha256']]
+        replay=client.post('/api/story/references/analyze',headers=headers,json={'asset_id':source_id,'expected_sha256':archive_source[3]['source_sha256'],'roles':['style'],'fields':['palette']})
+        assert replay.status_code==200,replay.text
+&gt;       assert replay.json()['cache_hit'] and replay.json().get('archive_origin')==profile['archive_origin']
+E       AssertionError: assert (True and None == [{'accepted_at': '2026-10-17T21:31:31.085262+00:00', 'archive_sha256': '7b4ad96ef2044508dfcea7285da7429db60c08f639dc622c492275709481c61e', 'authentication': 'external_history_not_authenticated', 'through_revision': 2}])
+E        +  where None = &lt;built-in method get of dict object at 0x7f8cff590d80&gt;('archive_origin')
+E        +    where &lt;built-in method get of dict object at 0x7f8cff590d80&gt; = {'cache_hit': True, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.169, 'paid_requests': 0}, 'coverage': {'all_fram..., 'scene_scan_complete': True, ...}, 'digest': '4f70506246b5c190daad25645f181b6a626a63217abdd4374c712b33035f1607', ...}.get
+E        +      where {'cache_hit': True, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.169, 'paid_requests': 0}, 'coverage': {'all_fram..., 'scene_scan_complete': True, ...}, 'digest': '4f70506246b5c190daad25645f181b6a626a63217abdd4374c712b33035f1607', ...} = json()
+E        +        where json = &lt;Response [200 OK]&gt;.json
+
+tests/test_story_reference_archives_v7.py:257: AssertionError</failure></testcase></testsuite></testsuites>

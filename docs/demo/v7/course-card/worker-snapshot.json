@@ -1,0 +1,12 @@
+{
+  "job_id": "e9d0783f99064fd9b3f771c47f637e60",
+  "episode_id": "3a8354a0025f49a5a85f5c1aaf9eeb9f",
+  "candidate_id": "27a0f26412694699b4c04c0f50b4f41a",
+  "candidate_version": 3,
+  "snapshot_equals_reviewed_candidate": true,
+  "character_mode": "none",
+  "visual_style": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
+  "publish_policy": "never",
+  "mp4_sha256": "3c9df7e91546ff7a25b6943bad0a3eef7565f55e521c513240405d0d926cab01",
+  "duration": "8.791667"
+}

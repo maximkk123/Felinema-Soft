@@ -1,0 +1,58 @@
+{
+  "scope": "Standalone Story revision ZIP, fresh immediate cache_only. Procedural motion is not AI object motion or paid visual quality evidence.",
+  "exported": {
+    "archive_id": "04a3dc9f392947bbb6b714d7828ac751",
+    "sha256": "74e4062af24b8b73f774791bb03eabc283b408fdf1141cfbf3e8f3e459295f9b",
+    "bytes": 2105098,
+    "manifest_digest": "1e4ee1780c9dc980a38562351745dabffa6eca2161ff7b62ef34d2229a82e331",
+    "cache_entries": 9,
+    "paid_calls": 0,
+    "url": "/api/story/archives/exports/04a3dc9f392947bbb6b714d7828ac751"
+  },
+  "inspected": {
+    "archive_sha256": "74e4062af24b8b73f774791bb03eabc283b408fdf1141cfbf3e8f3e459295f9b",
+    "manifest_digest": "1e4ee1780c9dc980a38562351745dabffa6eca2161ff7b62ef34d2229a82e331",
+    "source_job_id": "55d6760ae4274fada71899c277d2f3a6",
+    "title": "Перенос готового Story",
+    "cache_entries": 9,
+    "profiles_included": true,
+    "authentication": "external_history_not_authenticated",
+    "requires_explicit_acceptance": true,
+    "paid_calls": 0,
+    "source_files_preserved": true,
+    "ready_to_generate": false,
+    "upload_id": "ee82bb2207cc4c96990a54aa4e6d788e"
+  },
+  "imported_job_id": "8ac380681e8346f28f2deadd6126bbda",
+  "rebuilt_job_id": "de403a0340514a33a506c92029e0b25d",
+  "reference_profile": {
+    "id": "9cbed17ba5b3ded303542cb6af2dc7c2f7ecde1be30b2596778ea44dda1221d1",
+    "revision": 1,
+    "digest": "96872be9b389857d31c8eb89a47b28d25249a4dcf7da47d20a13c7772b285ec3"
+  },
+  "cache_hits": {
+    "audio": 2,
+    "images": 2,
+    "motion": 2
+  },
+  "identical_original_media": [
+    {
+      "text": "Мара зажгла фонарь у тихой гавани.",
+      "image": "8c3993b62d64e4f6b522a2e7017eba20f997b4d3266cdfc57e99be29402d98d4",
+      "voice": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
+      "clips": [
+        "65ff10b874dc72e4b3e271468d2c15f4a884750fb62d8984de953a71d0be38da"
+      ]
+    },
+    {
+      "text": "Ворота открылись, и путник вернулся домой.",
+      "image": "b349a8608a1f811d83c41dc1d5ce134f71b68701f6e5a6c1d2e1c3ed48d08479",
+      "voice": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
+      "clips": [
+        "13a521be91ea25de34f53f3fa5085b71750b0796ca7203c6c92c7863d4199add"
+      ]
+    }
+  ],
+  "full_audio_video_decode": true,
+  "output_sha256": "ab54489ae2dbc073f0420c08498c3acc485950a71db65b248e28bfd48a8b8787"
+}

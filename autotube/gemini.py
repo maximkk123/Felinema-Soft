@@ -21,7 +21,7 @@ from typing import Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from studio.providers import ProviderError, MissingKey, _secure_keyring
+from studio.providers import ProviderError, ProviderDeferred, MissingKey, _secure_keyring
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/"
 PRICING_SOURCE = "https://ai.google.dev/gemini-api/docs/pricing"
@@ -181,6 +181,8 @@ def _queue_schema(db):
         # Old requests lack their originating timeout; use the largest supported
         # timeout plus grace, never a new profile's shorter timeout.
         db.execute('UPDATE requests SET deadline=started+660 WHERE deadline=0')
+    if 'attempt_id' not in columns:
+        db.execute('ALTER TABLE requests ADD COLUMN attempt_id INTEGER')
 
 
 def update_project_limits(data_dir,*,project_id,requests_per_minute,max_parallel,expected_revision,confirm=False):
@@ -220,10 +222,10 @@ def _usage_counters(value) -> dict:
             if key in allowed and type(count) is int and 0 <= count <= 2**63 - 1}
 
 
-class GeminiDeferred(ProviderError):
+class GeminiDeferred(ProviderDeferred):
     def __init__(self, message: str, retry_at: float):
         self.retry_at = retry_at
-        super().__init__(message + " Стадия сохранена; повтор допустим после " + datetime.fromtimestamp(retry_at, timezone.utc).isoformat())
+        super().__init__(message + " Стадия сохранена; повтор допустим после " + datetime.fromtimestamp(retry_at, timezone.utc).isoformat(), retry_at)
 
 
 class GeminiTextClient:
@@ -259,13 +261,21 @@ class GeminiTextClient:
         with self.db() as db:
             db.execute("UPDATE requests SET state=?,retry_at=?,text=?,details=? WHERE digest=?", (state, retry_at, text, json.dumps(details or {}), digest))
 
-    def _claim(self, digest, stage):
+    def _unsubmitted(self, digest, state, lease, *, retry_at=0):
+        # The project claim precedes the shared-account/money gate. A denial
+        # before HTTP must not spend project request quota or leave a live slot.
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            db.execute('DELETE FROM attempts WHERE rowid=? AND project=? AND started=?', (lease[0],self.config.project_id,lease[1]))
+            db.execute("UPDATE requests SET state=?,retry_at=?,deadline=0,attempt_id=NULL WHERE digest=? AND state='running' AND attempt_id=? AND started=?", (state,retry_at,digest,*lease))
+
+    def _claim(self, digest, stage, *, with_lease=False):
         now = time.time()
         with self.db() as db:
             db.execute("BEGIN IMMEDIATE")
             previous = db.execute("SELECT * FROM requests WHERE digest=?", (digest,)).fetchone()
             if previous and previous["state"] == "complete":
-                return previous["text"]
+                return (previous['text'],None) if with_lease else previous['text']
             if previous and previous["state"] in {"incomplete", "blocked", "outcome_unknown"}:
                 raise ProviderError("Gemini: предыдущий ответ неполон/заблокирован или его результат неизвестен; автоматическая повторная отправка запрещена.")
             policy = db.execute("SELECT * FROM projects WHERE project=?", (self.config.project_id,)).fetchone()
@@ -284,9 +294,10 @@ class GeminiTextClient:
             if due > now:
                 raise GeminiDeferred("Gemini: ожидание общей квоты/очереди проекта.", due)
             db.execute("INSERT INTO requests(digest,project,model,stage,state,started,retry_at,text,details,deadline) VALUES(?,?,?,?,?,?,0,NULL,NULL,?) ON CONFLICT(digest) DO UPDATE SET state='running',started=excluded.started,retry_at=0,deadline=excluded.deadline", (digest, self.config.project_id, self.config.model, stage, "running", now,now+self.config.timeout_seconds+60))
-            db.execute("INSERT INTO attempts VALUES(?,?)", (self.config.project_id, now))
+            attempt = db.execute("INSERT INTO attempts VALUES(?,?)", (self.config.project_id, now))
+            db.execute('UPDATE requests SET attempt_id=? WHERE digest=?', (attempt.lastrowid,digest))
             db.execute("DELETE FROM attempts WHERE started<?", (now - 86400,))
-        return None
+        return (None,(attempt.lastrowid,now)) if with_lease else None
 
     def generate_text(self, prompt, model=None, *, stage="script", scene_id=None, json_mode=True, max_output_tokens=None):
         errors = gemini_preflight(self.config, paid_approved=self.paid_approved)
@@ -301,7 +312,7 @@ class GeminiTextClient:
         if json_mode:
             payload["generationConfig"]["responseMimeType"] = "application/json"
         digest = hashlib.sha256(json.dumps({"project": self.config.project_id, "model": self.config.model, "payload": payload, "stage": stage}, sort_keys=True).encode()).hexdigest()
-        cached = self._claim(digest, stage)
+        cached, lease = self._claim(digest, stage, with_lease=True)
         if cached is not None:
             return cached
         from studio.cloud import BudgetLedger
@@ -316,12 +327,21 @@ class GeminiTextClient:
                                    channel_id=getattr(self.ctx, "channel_id", None), channel_daily_limit_usd=getattr(self.ctx, "channel_daily_limit_usd", None),
                                    channel_monthly_limit_usd=getattr(self.ctx, "channel_monthly_limit_usd", None), channel_timezone=getattr(self.ctx, "channel_timezone", "UTC"))
         except Exception:
-            self._update(digest, "blocked")
+            self._unsubmitted(digest, "unsubmitted", lease)
             raise
-        if paid and op["status"] == "failed_confirmed":
+        if op["status"] == "failed_confirmed" or (not paid and not op.get('billing_account_id') and op['status']=='outcome_unknown'):
             # The same reserved operation can resume after a confirmed 429.
             # Restore its positive reservation before submitting the paid retry.
             ledger.update(op["operation_id"], status="reserved", confirmed_micros=None)
+        try:
+            if not ledger.claim_submission(op['operation_id']):
+                raise ProviderError('Gemini: операция уже отправлялась; новый POST без сверки запрещён.')
+        except ProviderDeferred as exc:
+            self._unsubmitted(digest,'waiting',lease,retry_at=exc.retry_at)
+            raise
+        except Exception:
+            self._unsubmitted(digest,'unsubmitted',lease)
+            raise
         try:
             response = self.client.post(url, headers={"x-goog-api-key": key}, json=payload)
         except httpx.HTTPError:

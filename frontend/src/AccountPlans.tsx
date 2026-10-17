@@ -37,6 +37,7 @@ export function AccountPlans({
       provider: "fal",
       name: `Общий аккаунт ${accounts.length + 1}`,
       api_access: true,
+      request_limits: { requests_per_minute: null, max_parallel: null },
       monthly_fee_usd: 0,
       annual_upfront_usd: null,
       annual_payment_due: false,
@@ -69,8 +70,9 @@ export function AccountPlans({
     <Section title="Общие подписки, балансы и квоты" open={false}>
       <p className="microcopy">
         Один аккаунт учитывается один раз для всех включённых каналов. Здесь
-        задаются условия расчёта; покупок, пополнений и проверки личного
-        кабинета не происходит.
+        задаются условия расчёта. После применения сценария к каналу лимиты
+        запросов и одновременных операций действуют при генерации. Покупок,
+        пополнений и проверки личного кабинета не происходит.
       </p>
       {accounts.map((account) => (
         <AccountCard
@@ -217,10 +219,11 @@ function AccountCard({
           })
         }
       />
-      <Toggle
+      <Select
         label="Этот тариф включает доступ к API"
-        value={a.api_access}
-        onChange={(v) => patch({ api_access: v })}
+        value={a.api_access === true ? "yes" : a.api_access === false ? "no" : "unknown"}
+        options={[["yes", "Да"], ["no", "Нет — запуск запрещён"], ["unknown", "Неизвестно"]]}
+        onChange={(v) => patch({ api_access: v === "yes" ? true : v === "no" ? false : null })}
       />
       {!a.api_access && (
         <p className="notice">
@@ -228,6 +231,23 @@ function AccountCard({
           использовать как подтверждение доступности генерации.
         </p>
       )}
+      <p className="microcopy">
+        Общие пределы аккаунта задаются по условиям вашего тарифа. Пустое поле
+        означает неизвестный предел. Ожидание квоты сохраняет этап; неизвестный
+        исход отправки удерживает слот до сверки. Эти значения не подтверждают
+        остаток квоты у провайдера.
+      </p>
+      {([
+        ["requests_per_minute", "Запросов в минуту на общий аккаунт", 1000000],
+        ["max_parallel", "Одновременных операций общего аккаунта", 1000],
+      ] as const).map(([key, label, max]) => (
+        <Field key={key} label={label}>
+          <input type="number" min={1} max={max} step={1}
+            placeholder="Неизвестно" value={a.request_limits?.[key] ?? ""}
+            onChange={(e) => patch({ request_limits: { ...a.request_limits,
+              [key]: e.target.value === "" ? null : Number(e.target.value) } })} />
+        </Field>
+      ))}
       <Select
         label="Период оплаты подписки"
         value={a.annual_upfront_usd == null ? "monthly" : "annual"}

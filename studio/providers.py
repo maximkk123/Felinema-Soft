@@ -16,6 +16,13 @@ class ProviderError(RuntimeError):
     pass
 
 
+class ProviderDeferred(ProviderError):
+    """A known pre-submit wait; retry the same durable stage at retry_at."""
+    def __init__(self, message: str, retry_at: float):
+        self.retry_at = retry_at
+        super().__init__(message)
+
+
 class MissingKey(ProviderError):
     pass
 

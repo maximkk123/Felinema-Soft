@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="7.874618000000001">
+<testsuite name="story-revision-creative-review.spec.ts" timestamp="2026-10-17T21:11:05.948Z" hostname="" tests="1" failures="0" skipped="0" time="7.073" errors="0">
+<testcase name="same Story job pauses, saves one scene with CAS history and resumes to a real complete video" classname="story-revision-creative-review.spec.ts" time="7.073">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

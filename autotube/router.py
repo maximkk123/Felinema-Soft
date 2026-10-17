@@ -11,6 +11,8 @@ from .agents import SECRET_NAMES, save_secrets, secret_present
 from .config import AutoTubeConfig, ROLES
 from .publisher import PublicationBlocked
 from .service import AutoTubeService
+from .course_preview import CandidateRequest, CandidateTestRequest, CoursePreview
+from .courses import ActiveCourseRevisionRequest
 
 
 def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_assets=None):
@@ -90,6 +92,12 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
         try:service.channel_config(channel_id);return service.courses.state(channel_id)
         except (ValueError,RuntimeError) as exc:raise error(exc) from None
 
+    @router.get('/channels/{channel_id}/course/setup-costs')
+    def course_costs(channel_id:str):
+        from .course_costs import course_setup_costs
+        try:return course_setup_costs(service,channel_id)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
     @router.get('/channels/{channel_id}/niche/research')
     def latest_research(channel_id:str):
         try:return {'report':research.latest(channel_id)}
@@ -142,6 +150,21 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
         try:return service.courses.edit(channel_id,body['candidate_id'],body['version'],body['profile'])
         except (ValueError,RuntimeError,KeyError) as exc:raise error(exc) from None
 
+    @router.post('/channels/{channel_id}/course/revise-active')
+    def revise_active_course(channel_id:str,body:ActiveCourseRevisionRequest):
+        try:return service.courses.revise_active(channel_id,**body.model_dump())
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
+    @router.post('/channels/{channel_id}/course/test-estimate')
+    def candidate_estimate(channel_id:str,body:CandidateRequest):
+        try:return CoursePreview(service).quote(channel_id,**body.model_dump())
+        except (ValueError,RuntimeError,LookupError,OSError) as exc:raise error(exc) from None
+
+    @router.post('/channels/{channel_id}/course/test')
+    def candidate_test(channel_id:str,body:CandidateTestRequest):
+        try:return CoursePreview(service).run(channel_id,**body.model_dump())
+        except (ValueError,RuntimeError,LookupError,OSError) as exc:raise error(exc) from None
+
     @router.get('/channels/{channel_id}/budget')
     def channel_budget(channel_id:str,month:str|None=None):
         try:return service.channel_forecast(channel_id,month)
@@ -165,6 +188,11 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
     def apply_channel_scenario(channel_id:str,body:dict=Body(...)):
         try:return service.apply_budget_scenario(channel_id,body['scenario_id'])
         except (ValueError,RuntimeError,KeyError) as exc:raise error(exc) from None
+
+    @router.post('/budget/prepare-scenario')
+    def prepare_channel_scenario(body:dict=Body(...)):
+        try:return service.prepare_budget_scenario(body)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
 
     @router.post('/channels/{channel_id}/budget/accept')
     def accept_channel_budget(channel_id:str,body:dict=Body(...)):

@@ -1,0 +1,486 @@
+<testsuites id="" name="" tests="38" failures="5" skipped="0" errors="3" time="234.339111">
+<testsuite name="advanced-settings.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="2" failures="1" skipped="0" time="10.07" errors="0">
+<testcase name="shared subscription and model quotas save, reload and bill once across two channels" classname="advanced-settings.spec.ts" time="4.457">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/advanced-settings-shared-s-f2038-ll-once-across-two-channels/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/advanced-settings-shared-s-f2038-ll-once-across-two-channels/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/advanced-settings-shared-s-f2038-ll-once-across-two-channels/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  advanced-settings.spec.ts:17:1 › shared subscription and model quotas save, reload and bill once across two channels 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 30
+    Received: null
+
+      87 |     expect(result.accounts).toHaveLength(1);
+      88 |     expect(result.accounts[0].subscription_monthly_equivalent_usd).toBe(30);
+    > 89 |     expect(result.total.cash_payment_usd).toBe(30);
+         |                                           ^
+      90 |     const saving = page.waitForResponse(
+      91 |       (r) =>
+      92 |         r.url().endsWith("/api/budget/scenarios") &&
+        at /workspace/Felinema-Soft/frontend/tests/advanced-settings.spec.ts:89:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/advanced-settings-shared-s-f2038-ll-once-across-two-channels/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general/advanced-settings-shared-s-f2038-ll-once-across-two-channels/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/advanced-settings-shared-s-f2038-ll-once-across-two-channels/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general/advanced-settings-shared-s-f2038-ll-once-across-two-channels/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="hook voice parameters and Story branding persist in validated projects without generation" classname="advanced-settings.spec.ts" time="5.613">
+</testcase>
+</testsuite>
+<testsuite name="brand-projects-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="2" failures="1" skipped="0" time="9.099" errors="0">
+<testcase name="independent draft to six layouts, imported source, real kit, restart and safe promotion" classname="brand-projects-v7.spec.ts" time="6.822">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/brand-projects-v7-independ-214c1--restart-and-safe-promotion/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/brand-projects-v7-independ-214c1--restart-and-safe-promotion/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toHaveCount(expected) failed" type="expect.toHaveCount">
+<![CDATA[  brand-projects-v7.spec.ts:12:1 › independent draft to six layouts, imported source, real kit, restart and safe promotion 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('brand-projects').locator('.brand-concept')
+    Expected: 6
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('brand-projects').locator('.brand-concept') with timeout 5000ms
+      - waiting for getByTestId('brand-projects').locator('.brand-concept')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      23 |   await panel.getByLabel("Время выпуска 1", { exact: true }).fill("15:45");
+      24 |   const previews = panel.locator(".brand-concept");
+    > 25 |   await expect(previews).toHaveCount(6);
+         |                          ^
+      26 |   const hashes = new Set<string>();
+      27 |   for (let index = 0; index < 6; index++) {
+      28 |     await previews.nth(index).click();
+        at /workspace/Felinema-Soft/frontend/tests/brand-projects-v7.spec.ts:25:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/brand-projects-v7-independ-214c1--restart-and-safe-promotion/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general/brand-projects-v7-independ-214c1--restart-and-safe-promotion/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general/brand-projects-v7-independ-214c1--restart-and-safe-promotion/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="API quote cannot grant payment and editing invalidates the visible quote" classname="brand-projects-v7.spec.ts" time="2.277">
+</testcase>
+</testsuite>
+<testsuite name="channel-agent-providers-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="3.835" errors="0">
+<testcase name="channel Gemini bindings persist, role inheritance resets and other channels remain isolated" classname="channel-agent-providers-v7.spec.ts" time="3.835">
+</testcase>
+</testsuite>
+<testsuite name="channel-branding-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="2" failures="0" skipped="0" time="5.24" errors="0">
+<testcase name="local brand originals bind to saved draft and reload without changing YouTube" classname="channel-branding-v7.spec.ts" time="3.699">
+</testcase>
+<testcase name="branding apply needs reviewed account and draft; external mutation is a browser fixture" classname="channel-branding-v7.spec.ts" time="1.541">
+</testcase>
+</testsuite>
+<testsuite name="creative-presets-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="4.163" errors="0">
+<testcase name="creative course presets export, import and pin through the existing editor without granting publication" classname="creative-presets-v7.spec.ts" time="4.163">
+</testcase>
+</testsuite>
+<testsuite name="desktop.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="6" failures="0" skipped="0" time="44.473" errors="1">
+<testcase name="six workspaces retain edits, 4K settings, bounded viewport and keyboard dialogs" classname="desktop.spec.ts" time="4.031">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="project save, reopen and reversible trash preserve source-independent settings" classname="desktop.spec.ts" time="2.348">
+</testcase>
+<testcase name="Unicode media import keeps valid file beside corrupt one; actual export and player seek work" classname="desktop.spec.ts" time="5.817">
+</testcase>
+<testcase name="Story free demo produces real narrated MP4 and keeps output quality independent" classname="desktop.spec.ts" time="16.315">
+</testcase>
+<testcase name="AutoTube free demo creates a real episode with working video endpoint" classname="desktop.spec.ts" time="13.464">
+</testcase>
+<testcase name="cloud selectors serialize matching models without paid calls; local publishing metadata and model diagnostics work" classname="desktop.spec.ts" time="2.498">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/desktop-cloud-selectors-se-bd8b3--and-model-diagnostics-work/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/desktop-cloud-selectors-se-bd8b3--and-model-diagnostics-work/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/desktop-cloud-selectors-se-bd8b3--and-model-diagnostics-work/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Error: strict mode violation: getByText(&apos;Исходные изображения&apos;, { exact: true }) resolved to 2 elements:" type="Error">
+<![CDATA[  desktop.spec.ts:307:1 › cloud selectors serialize matching models without paid calls; local publishing metadata and model diagnostics work 
+
+    Error: locator.click: Error: strict mode violation: getByText('Исходные изображения', { exact: true }) resolved to 2 elements:
+        1) <option value="image_asset_ids">Исходные изображения</option> aka getByRole('option', { name: 'Исходные изображения' })
+        2) <summary>…</summary> aka locator('summary').filter({ hasText: 'Исходные изображения' })
+
+    Call log:
+      - waiting for getByText('Исходные изображения', { exact: true })
+
+
+      325 |     .getByLabel("Нативная анимация", { exact: true })
+      326 |     .selectOption("720p");
+    > 327 |   await page.getByText("Исходные изображения", { exact: true }).click();
+          |                                                                 ^
+      328 |   await page
+      329 |     .getByLabel("Модель изображения", { exact: true })
+      330 |     .selectOption("fal-ai/nano-banana-pro");
+        at /workspace/Felinema-Soft/frontend/tests/desktop.spec.ts:327:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/desktop-cloud-selectors-se-bd8b3--and-model-diagnostics-work/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general/desktop-cloud-selectors-se-bd8b3--and-model-diagnostics-work/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/desktop-cloud-selectors-se-bd8b3--and-model-diagnostics-work/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general/desktop-cloud-selectors-se-bd8b3--and-model-diagnostics-work/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="factual-claims-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="2.917" errors="0">
+<testcase name="factual source snapshots and distinct dates survive real UI save/reload and sensitive preflight blocks" classname="factual-claims-v7.spec.ts" time="2.917">
+</testcase>
+</testsuite>
+<testsuite name="features.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="4" failures="1" skipped="0" time="47.608" errors="1">
+<testcase name="Edits and AutoCut retain batch, semantic, hook and renderer settings independently" classname="features.spec.ts" time="15.433">
+</testcase>
+<testcase name="subtitle gallery renders real previews, persists favorites and custom styles; free hooks enter actual Story export" classname="features.spec.ts" time="20.844">
+</testcase>
+<testcase name="100 channel profiles stay isolated, course approval is versioned, calendar budget and profile test work without publication" classname="features.spec.ts" time="8.485">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/features-100-channel-profi-2d888-st-work-without-publication/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/features-100-channel-profi-2d888-st-work-without-publication/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/features-100-channel-profi-2d888-st-work-without-publication/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeDisabled() failed" type="expect.toBeDisabled">
+<![CDATA[  features.spec.ts:256:1 › 100 channel profiles stay isolated, course approval is versioned, calendar budget and profile test work without publication 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Создать проект канала', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Создать проект канала', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Создать проект канала', exact: true })
+        13 × locator resolved to <button class="button subtle full">…</button>
+           - unexpected value "enabled"
+
+
+      304 |     await expect(
+      305 |       page.getByRole("button", { name: "Создать проект канала", exact: true }),
+    > 306 |     ).toBeDisabled();
+          |       ^
+      307 |     await page.getByLabel("Поиск каналов").fill("100");
+      308 |     await expect(page.locator(".channel-nav-item")).toHaveCount(1);
+      309 |     await page.locator(".channel-nav-item").click();
+        at /workspace/Felinema-Soft/frontend/tests/features.spec.ts:306:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/features-100-channel-profi-2d888-st-work-without-publication/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general/features-100-channel-profi-2d888-st-work-without-publication/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/features-100-channel-profi-2d888-st-work-without-publication/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general/features-100-channel-profi-2d888-st-work-without-publication/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="local voice sample and customized thumbnail are real assets" classname="features.spec.ts" time="2.846">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Error: strict mode violation: getByText(&apos;Обложка&apos;, { exact: true }) resolved to 2 elements:" type="Error">
+<![CDATA[  features.spec.ts:489:1 › local voice sample and customized thumbnail are real assets ─────────────
+
+    Error: locator.click: Error: strict mode violation: getByText('Обложка', { exact: true }) resolved to 2 elements:
+        1) <option value="thumbnail">Обложка</option> aka getByRole('option', { name: 'Обложка' })
+        2) <summary>…</summary> aka locator('summary').filter({ hasText: 'Обложка' })
+
+    Call log:
+      - waiting for getByText('Обложка', { exact: true })
+
+
+      514 |     .poll(() => audio.evaluate((e: HTMLAudioElement) => e.readyState))
+      515 |     .toBeGreaterThan(0);
+    > 516 |   await page.getByText("Обложка", { exact: true }).click();
+          |                                                    ^
+      517 |   await page.getByRole("button", { name: /Галерея обложек/ }).click();
+      518 |   const dialog = page.getByRole("dialog");
+      519 |   await expect
+        at /workspace/Felinema-Soft/frontend/tests/features.spec.ts:516:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general/features-local-voice-sampl-5ae76-d-thumbnail-are-real-assets/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="gemini-project-policy-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="4.941" errors="0">
+<testcase name="an explicit Gemini project policy persists without requests or paid consent" classname="gemini-project-policy-v7.spec.ts" time="4.941">
+</testcase>
+</testsuite>
+<testsuite name="language-preferences-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="4" failures="0" skipped="0" time="11.054" errors="0">
+<testcase name="selecting a voice locale prefers its installed matching voice and preserves script language" classname="language-preferences-v7.spec.ts" time="2.159">
+</testcase>
+<testcase name="favorite and recent languages persist without launching generation" classname="language-preferences-v7.spec.ts" time="4.65">
+</testcase>
+<testcase name="a delayed language lookup cannot overwrite the latest choice" classname="language-preferences-v7.spec.ts" time="2.068">
+</testcase>
+<testcase name="a previous-language voice sample stays hidden after switching" classname="language-preferences-v7.spec.ts" time="2.177">
+</testcase>
+</testsuite>
+<testsuite name="local-images-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="1.78" errors="1">
+<testcase name="explicit local image connection hashes actual files and probes isolated CPU runtime" classname="local-images-v7.spec.ts" time="1.78">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/local-images-v7-explicit-l-88d7a-probes-isolated-CPU-runtime/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/local-images-v7-explicit-l-88d7a-probes-isolated-CPU-runtime/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/local-images-v7-explicit-l-88d7a-probes-isolated-CPU-runtime/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Error: strict mode violation: getByText(&apos;Исходные изображения&apos;, { exact: true }) resolved to 2 elements:" type="Error">
+<![CDATA[  local-images-v7.spec.ts:5:1 › explicit local image connection hashes actual files and probes isolated CPU runtime 
+
+    Error: locator.click: Error: strict mode violation: getByText('Исходные изображения', { exact: true }) resolved to 2 elements:
+        1) <option value="image_asset_ids">Исходные изображения</option> aka getByRole('option', { name: 'Исходные изображения' })
+        2) <summary>…</summary> aka locator('summary').filter({ hasText: 'Исходные изображения' })
+
+    Call log:
+      - waiting for getByText('Исходные изображения', { exact: true })
+
+
+      11 |   await page.goto("/");
+      12 |   await page.getByRole("button", { name: "Story", exact: true }).click();
+    > 13 |   await page.getByText("Исходные изображения", { exact: true }).click();
+         |                                                                 ^
+      14 |   await page.getByLabel("Источник изображений", { exact: true }).selectOption("local");
+      15 |   const panel = page.getByRole("region", { name: "Локальные изображения" });
+      16 |   await panel.getByLabel("Python локального генератора", { exact: true }).fill(python!);
+        at /workspace/Felinema-Soft/frontend/tests/local-images-v7.spec.ts:13:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/local-images-v7-explicit-l-88d7a-probes-isolated-CPU-runtime/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general/local-images-v7-explicit-l-88d7a-probes-isolated-CPU-runtime/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/local-images-v7-explicit-l-88d7a-probes-isolated-CPU-runtime/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general/local-images-v7-explicit-l-88d7a-probes-isolated-CPU-runtime/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="local-role-profiles-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="3.213" errors="0">
+<testcase name="explicit local roles save per channel and probe a real loopback catalogue without generation" classname="local-role-profiles-v7.spec.ts" time="3.213">
+</testcase>
+</testsuite>
+<testsuite name="niche-discovery-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="2" failures="0" skipped="0" time="5.967" errors="0">
+<testcase name="bounded research persists, missing OAuth is explicit, and a delayed result stays with its channel" classname="niche-discovery-v7.spec.ts" time="2.993">
+</testcase>
+<testcase name="stale initial reads cannot erase a completed discovery; lost responses retain the exact request identity" classname="niche-discovery-v7.spec.ts" time="2.974">
+</testcase>
+</testsuite>
+<testsuite name="niche-research-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="2.639" errors="0">
+<testcase name="niche research opens without a fabricated report and saves an explicit per-channel policy" classname="niche-research-v7.spec.ts" time="2.639">
+</testcase>
+</testsuite>
+<testsuite name="openai-image-scope-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="3.039" errors="0">
+<testcase name="image allowance scope resets on dimensions and reference content changes without generation" classname="openai-image-scope-v7.spec.ts" time="3.039">
+</testcase>
+</testsuite>
+<testsuite name="operating-budget-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="1" skipped="0" time="3.057" errors="0">
+<testcase name="network assumptions and one-time setup survive saved calculator and working forecast" classname="operating-budget-v7.spec.ts" time="3.057">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/operating-budget-v7-networ-411bc-ulator-and-working-forecast/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/operating-budget-v7-networ-411bc-ulator-and-working-forecast/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/operating-budget-v7-networ-411bc-ulator-and-working-forecast/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  operating-budget-v7.spec.ts:6:1 › network assumptions and one-time setup survive saved calculator and working forecast 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 26.04
+    Received: 26.24
+
+      63 |     const current=await(await request.get(`/api/autotube/channels/${id}/budget?month=2026-10`)).json();
+      64 |     const next=await(await request.get(`/api/autotube/channels/${id}/budget?month=2026-11`)).json();
+    > 65 |     expect(current.baseline.operational_monthly_usd).toBe(26.04);
+         |                                                      ^
+      66 |     expect(next.baseline.setup_usd).toBe(0);expect(next.baseline.operational_monthly_usd).toBe(20.05);
+      67 |     const persisted=await(await request.get("/api/autotube/config")).json();
+      68 |     expect(persisted.channels.filter((c:any)=>c.id!==id)).toEqual(original.channels);
+        at /workspace/Felinema-Soft/frontend/tests/operating-budget-v7.spec.ts:65:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/operating-budget-v7-networ-411bc-ulator-and-working-forecast/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general/operating-budget-v7-networ-411bc-ulator-and-working-forecast/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/operating-budget-v7-networ-411bc-ulator-and-working-forecast/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general/operating-budget-v7-networ-411bc-ulator-and-working-forecast/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="pronunciation-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="2" failures="1" skipped="0" time="11.405" errors="0">
+<testcase name="real local dictionary preview persists canonical text, version and cached audio; preferences never generate" classname="pronunciation-v7.spec.ts" time="4.016">
+</testcase>
+<testcase name="paid preview requires exact quote consent and editing text clears permission without POST generation" classname="pronunciation-v7.spec.ts" time="7.389">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/pronunciation-v7-paid-prev-c7132-ion-without-POST-generation/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/pronunciation-v7-paid-prev-c7132-ion-without-POST-generation/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-general/pronunciation-v7-paid-prev-c7132-ion-without-POST-generation/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  pronunciation-v7.spec.ts:23:1 › paid preview requires exact quote consent and editing text clears permission without POST generation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('checkbox', { name: /Разрешаю только этот образец/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('checkbox', { name: /Разрешаю только этот образец/ }) with timeout 5000ms
+      - waiting for getByRole('checkbox', { name: /Разрешаю только этот образец/ })
+
+
+      26 |  const requests:string[]=[];page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/voices/samples/run'))requests.push(r.url());});
+      27 |  await page.getByRole('button',{name:'Рассчитать образец голоса',exact:true}).click();
+    > 28 |  await expect(page.getByRole('checkbox',{name:/Разрешаю только этот образец/})).toBeVisible();
+         |                                                                                 ^
+      29 |  const run=page.getByRole('button',{name:'Прослушать голос',exact:true});await expect(run).toBeDisabled();await page.getByRole('checkbox',{name:/Разрешаю только этот образец/}).check();await expect(run).toBeEnabled();
+      30 |  await page.getByLabel('Текст образца голоса',{exact:true}).fill('A different sample.');await expect(run).toHaveCount(0);expect(requests).toEqual([]);
+      31 |  await page.getByRole('button',{name:'Рассчитать образец голоса',exact:true}).click();await expect(page.getByRole('checkbox',{name:/Разрешаю только этот образец/})).not.toBeChecked();await expect(page.getByRole('button',{name:'Прослушать голос',exact:true})).toBeDisabled();
+        at /workspace/Felinema-Soft/frontend/tests/pronunciation-v7.spec.ts:28:81
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/pronunciation-v7-paid-prev-c7132-ion-without-POST-generation/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-general/pronunciation-v7-paid-prev-c7132-ion-without-POST-generation/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-general/pronunciation-v7-paid-prev-c7132-ion-without-POST-generation/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-general/pronunciation-v7-paid-prev-c7132-ion-without-POST-generation/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="story-providers-camera-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="5.849" errors="0">
+<testcase name="Gemini policy and camera trajectory persist without generation or publication" classname="story-providers-camera-v7.spec.ts" time="5.849">
+</testcase>
+</testsuite>
+<testsuite name="subtitle-import-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="9.973" errors="0">
+<testcase name="measured word timestamps validate, preview, undo and reach an actual General export" classname="subtitle-import-v7.spec.ts" time="9.973">
+</testcase>
+</testsuite>
+<testsuite name="subtitle-policy-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="16.095" errors="0">
+<testcase name="automatic caption family and actual keyword accents reach a complete local Story export" classname="subtitle-policy-v7.spec.ts" time="16.095">
+</testcase>
+</testsuite>
+<testsuite name="subtitles-v3.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="11.16" errors="0">
+<testcase name="real subtitle video, cue history and saved project survive reopening without regeneration" classname="subtitles-v3.spec.ts" time="11.16">
+</testcase>
+</testsuite>
+<testsuite name="writer-repair-v7.spec.ts" timestamp="2026-10-17T21:05:27.519Z" hostname="" tests="1" failures="0" skipped="0" time="3.977" errors="0">
+<testcase name="Story AutoTube saves the bounded creative repair limit separately from enabling review" classname="writer-repair-v7.spec.ts" time="3.977">
+</testcase>
+</testsuite>
+</testsuites>

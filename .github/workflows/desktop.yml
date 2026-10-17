@@ -11,6 +11,9 @@ on:
   pull_request:
 permissions:
   contents: read
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
 concurrency:
   group: desktop-${{ github.ref }}
   cancel-in-progress: false
@@ -153,10 +156,11 @@ jobs:
           name: release-windows-${{ github.run_id }}
           path: ${{ runner.temp }}/release-windows
           if-no-files-found: error
+          overwrite: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: windows-evidence-${{ github.run_id }}
+          name: windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             dist/*.zip
             dist/*.exe
@@ -211,10 +215,11 @@ jobs:
           name: release-source-${{ github.run_id }}
           path: ${{ runner.temp }}/release-source
           if-no-files-found: error
+          overwrite: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: source-evidence-${{ github.run_id }}
+          name: source-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/source-tests.xml
             ${{ runner.temp }}/felinema-source-smoke/logs
@@ -265,7 +270,7 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: source-evidence-${{ github.run_id }}
+          pattern: source-evidence-${{ github.run_id }}-*
           path: evidence/source
       - uses: actions/download-artifact@v4
         if: needs.source.result == 'success'
@@ -289,7 +294,7 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: windows-evidence-${{ github.run_id }}
+          pattern: windows-evidence-${{ github.run_id }}-*
           path: evidence/windows
       - uses: actions/download-artifact@v4
         if: needs.windows.result == 'success'

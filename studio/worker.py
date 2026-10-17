@@ -14,7 +14,7 @@ import time
 from .paths import data_root
 from .runtime import Cancelled, Paused, JobContext, atomic_json, redact
 from .store import Store
-from autotube.gemini import GeminiDeferred
+from .providers import ProviderDeferred
 
 
 class WorkerLock:
@@ -124,7 +124,7 @@ class Worker:
             drained_pause = True
         except Cancelled as exc:
             self.store.finish_job(ident, "interrupted" if self.stopping.is_set() else "cancelled", error=str(exc))
-        except GeminiDeferred as exc:
+        except ProviderDeferred as exc:
             if self.store.is_pause_requested(ident) and not self.store.is_cancelled(ident):
                 drained_pause = True
             else:

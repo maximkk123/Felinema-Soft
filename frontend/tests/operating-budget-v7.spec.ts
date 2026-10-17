@@ -3,13 +3,23 @@ import {randomUUID} from "node:crypto";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 
-test("network assumptions and one-time setup survive saved calculator and working forecast",async({page,request})=>{
+for (const reviewEnabled of [false,true]) {
+test(`network assumptions and one-time setup survive saved calculator and working forecast · review ${reviewEnabled}`,async({page,request})=>{
   const original=await(await request.get("/api/autotube/config")).json();
   const id=`cost-${randomUUID()}`;
   const story=JSON.parse(readFileSync(resolve("../docs/demo/v7/content-languages/config.json"),"utf8"));
   const config=structuredClone(original);
+  // This scenario measures known local production and network costs. Preserve
+  // unrelated workspace review settings during cleanup, but do not inherit a
+  // preceding factual/review test's separately billed web-search workflow.
+  config.editorial_review={...config.editorial_review,enabled:reviewEnabled};
+  // No configured remote language models are necessary to quote the explicit
+  // research reservation; this scenario never runs research or generation.
+  config.llm={...config.llm,model:""};config.agent_profiles={};
+  const currentTotal=reviewEnabled?26.24:26.04;
+  const nextTotal=reviewEnabled?20.30:20.05;
   const channel={...config.channels[0],id,name:"Проверка полной сметы",schedule:[{weekday:0,time:"12:00",kind:"custom"}],
-    production:{...config.production,format:"story",story},scheduler_enabled:false,operating_mode:"manual"};
+    llm:null,agent_profiles:null,production:{...config.production,format:"story",story,factual:{...config.production.factual,source_mode:"search"}},scheduler_enabled:false,operating_mode:"manual"};
   config.channels=[channel,...original.channels];config.scheduler.active_channel_ids=[];
   await page.addInitScript(value=>{if(!localStorage.getItem("felinema-workspaces-v070"))localStorage.setItem("felinema-workspaces-v070",JSON.stringify({autotube:{config:value,name:"Проверка расходов",revision:0,dirty:false}}));},config);
   try {
@@ -45,16 +55,19 @@ test("network assumptions and one-time setup survive saved calculator and workin
     const calculationResponse=await calculated;expect(calculationResponse.ok(),await calculationResponse.text()).toBeTruthy();
     const calculation=await calculationResponse.json();
     expect(calculation.total.new_productions).toBe(4);
-    expect(calculation.total.api_usage_usd).toBe(0);
+    expect(calculation.total.api_usage_usd).toBe(reviewEnabled?.2:0);
     expect(calculation.channels[0].proxy_variable_usd).toBe(4);
-    expect(calculation.total.operational_usd).toBe(26.04);
-    expect(calculation.total.cash_payment_usd).toBe(26.04);
+    expect(calculation.total.operational_usd).toBe(currentTotal);
+    expect(calculation.total.cash_payment_usd).toBe(currentTotal);
+    const stages=calculation.channels[0].formats[0].monthly_stages;
+    expect(stages.some((stage:any)=>stage.stage==="autotube_research_search")).toBe(reviewEnabled);
+    await expect(page.getByRole("region",{name:"Этапы AutoTube в смете",exact:true})).toBeVisible();
     expect(calculation.accounts.filter((a:any)=>a.provider==="network")).toHaveLength(1);
     const extra=page.waitForResponse(r=>r.url().endsWith("/api/budget/marginal")&&r.request().method()==="POST");
     await page.getByRole("button",{name:"Стоимость добавления канала",exact:true}).click();
     const extraResponse=await extra;expect(extraResponse.ok(),await extraResponse.text()).toBeTruthy();
-    const marginal=await extraResponse.json();expect(marginal.additional.operational_usd).toBe(26.04);
-    await expect(page.getByRole("region",{name:"Стоимость добавления канала",exact:true})).toContainText("$26.04");
+    const marginal=await extraResponse.json();expect(marginal.additional.operational_usd).toBe(currentTotal);
+    await expect(page.getByRole("region",{name:"Стоимость добавления канала",exact:true})).toContainText(`$${currentTotal.toFixed(2)}`);
     const saved=page.waitForResponse(r=>r.url().endsWith("/api/budget/scenarios")&&r.request().method()==="POST");
     await page.getByRole("button",{name:"Сохранить смету без применения",exact:true}).click();
     const savedResponse=await saved;expect(savedResponse.ok(),await savedResponse.text()).toBeTruthy();const record=await savedResponse.json();
@@ -62,13 +75,15 @@ test("network assumptions and one-time setup survive saved calculator and workin
     expect(applied.ok(),await applied.text()).toBeTruthy();
     const current=await(await request.get(`/api/autotube/channels/${id}/budget?month=2026-10`)).json();
     const next=await(await request.get(`/api/autotube/channels/${id}/budget?month=2026-11`)).json();
-    expect(current.baseline.operational_monthly_usd).toBe(26.04);
-    expect(next.baseline.setup_usd).toBe(0);expect(next.baseline.operational_monthly_usd).toBe(20.05);
+    expect(record.scenario.channels[0].formats[0].planning_context).toBe("autotube");
+    expect(record.calculation.total.operational_usd).toBe(currentTotal);
+    expect(current.baseline.operational_monthly_usd).toBe(currentTotal);
+    expect(next.baseline.setup_usd).toBe(0);expect(next.baseline.operational_monthly_usd).toBe(nextTotal);
     const persisted=await(await request.get("/api/autotube/config")).json();
     expect(persisted.channels.filter((c:any)=>c.id!==id)).toEqual(original.channels);
     expect(persisted.channels.find((c:any)=>c.id===id).scheduler_enabled).toBe(false);
     await page.evaluate(value=>localStorage.setItem("felinema-workspaces-v070",JSON.stringify({autotube:{config:value,name:"Проверка расходов",revision:0,dirty:false}})),persisted);
-    const output=resolve("../docs/demo/v7/operating-forecast");mkdirSync(output,{recursive:true});
+    const output=resolve(`../docs/demo/v7/operating-forecast-review-${reviewEnabled}`);mkdirSync(output,{recursive:true});
     await page.screenshot({path:resolve(output,"calculation.png"),fullPage:true});
     await page.reload();await page.getByRole("button",{name:"AutoTube",exact:true}).click();
     await page.getByRole("tab",{name:"Каналы и календарь",exact:true}).click();
@@ -84,3 +99,4 @@ test("network assumptions and one-time setup survive saved calculator and workin
     expect(restore.ok(),await restore.text()).toBeTruthy();
   }
 });
+}

@@ -22,19 +22,19 @@ def configuration_fingerprint(config):
     return hashlib.sha256(json.dumps(config.model_dump(mode='json'), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
-def assess_course(service, channel_id, requirements=None):
+def assess_course(service, channel_id, requirements=None, *, production_override=None, config_override=None):
     try:
-        return _assess_course(service, channel_id, requirements)
+        return _assess_course(service, channel_id, requirements, production_override=production_override, config_override=config_override)
     except (ValueError, RuntimeError) as exc:
         return {'admissible': False, 'status': 'blocked', 'reasons': [str(exc)], 'unknowns': [], 'no_generation': True}
 
 
-def _assess_course(service, channel_id, requirements=None):
-    config, channel = service.channel_config(channel_id)
+def _assess_course(service, channel_id, requirements=None, *, production_override=None, config_override=None):
+    config, channel = service.channel_config(channel_id, config_override)
     if config is None or not hasattr(config, 'production'):
         return {'admissible': False, 'status': 'unknown', 'reasons': ['Профиль производства недоступен'], 'no_generation': True}
     fingerprint = configuration_fingerprint(config)
-    production = service._language_production(channel, config.production)
+    production = service._language_production(channel, production_override or config.production)
     if production.format not in {'story', 'faceless'} or production.mode == 'sources':
         return {'admissible': False, 'status': 'blocked', 'reasons': ['Для этой исследовательской подачи нужен настроенный Story/Faceless; запись реального мира не подключена'],
                 'configuration_sha256': fingerprint, 'no_generation': True}

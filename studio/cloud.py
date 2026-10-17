@@ -123,19 +123,26 @@ class BudgetLedger:
                 CREATE TABLE IF NOT EXISTS channel_limits(channel_id TEXT PRIMARY KEY,daily_micros INTEGER NOT NULL,monthly_micros INTEGER NOT NULL,timezone TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS model_tariffs(model TEXT PRIMARY KEY, quote_json TEXT NOT NULL, updated TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS tariff_audit(id INTEGER PRIMARY KEY AUTOINCREMENT,model TEXT NOT NULL,quote_json TEXT NOT NULL,updated TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS billing_accounts(account_id TEXT PRIMARY KEY,provider TEXT NOT NULL,revision INTEGER NOT NULL);
+                CREATE TABLE IF NOT EXISTS billing_account_revisions(account_id TEXT NOT NULL,revision INTEGER NOT NULL,document TEXT NOT NULL,PRIMARY KEY(account_id,revision));
+                CREATE TABLE IF NOT EXISTS channel_billing_bindings(channel_id TEXT NOT NULL,provider TEXT NOT NULL,account_id TEXT NOT NULL,revision INTEGER NOT NULL,scenario_id TEXT NOT NULL,PRIMARY KEY(channel_id,provider));
+                CREATE TABLE IF NOT EXISTS billing_submission_attempts(id INTEGER PRIMARY KEY,operation_id TEXT NOT NULL,account_id TEXT NOT NULL,policy_revision INTEGER NOT NULL,submitted_at REAL NOT NULL);
+                CREATE TABLE IF NOT EXISTS billing_legacy_associations(operation_id TEXT NOT NULL,account_id TEXT NOT NULL,PRIMARY KEY(operation_id,account_id));
+                CREATE INDEX IF NOT EXISTS billing_attempts_account_time ON billing_submission_attempts(account_id,submitted_at);
                 CREATE INDEX IF NOT EXISTS operations_month ON operations(month);
                 CREATE INDEX IF NOT EXISTS operations_job ON operations(job_id);
             ''')
             db.execute('BEGIN IMMEDIATE')
             columns={row[1] for row in db.execute('PRAGMA table_info(operations)')}
-            for name in ('channel_id','channel_day','channel_month'):
+            for name in ('channel_id','channel_day','channel_month','billing_account_id'):
                 if name not in columns:
                     db.execute('ALTER TABLE operations ADD COLUMN '+name+' TEXT')
-            for name,kind in (('batch_credit_hash','TEXT'),('batch_total_micros','INTEGER')):
+            for name,kind in (('batch_credit_hash','TEXT'),('batch_total_micros','INTEGER'),('billing_policy_revision','INTEGER')):
                 if name not in columns:
                     db.execute('ALTER TABLE operations ADD COLUMN '+name+' '+kind)
             db.execute('CREATE INDEX IF NOT EXISTS operations_channel ON operations(channel_id,channel_month,channel_day)')
             db.execute('CREATE INDEX IF NOT EXISTS operations_channel_created ON operations(channel_id,created)')
+            db.execute('CREATE INDEX IF NOT EXISTS operations_account_state ON operations(billing_account_id,status)')
 
     def connect(self):
         db = sqlite3.connect(self.path, timeout=30)
@@ -154,6 +161,7 @@ class BudgetLedger:
         limit = _money(budget_usd)
         if _batch_hold and batch_credit_hash:
             raise ProviderError('Нельзя создавать резерв партии за счёт другой партии.')
+        from .account_admission import runtime_snapshot,sync_snapshot,binding_for,policies_for,assert_api_access,assert_current_period
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM operations WHERE request_hash=?', (request_hash,)).fetchone()
@@ -167,6 +175,12 @@ class BudgetLedger:
                 # A duplicate operation never consumes a second credit, even
                 # after the unused part of its batch has been released.
                 return dict(row), False
+            binding=None
+            if channel_id and not _batch_hold:
+                snapshot=runtime_snapshot(self.root)
+                sync_snapshot(db,snapshot)
+                binding=binding_for(db,channel_id,provider,endpoint)
+                if binding:assert_api_access(policies_for(db,binding['account_id'],binding['revision']))
             if batch_credit_hash:
                 hold=db.execute('SELECT * FROM operations WHERE request_hash=?',(batch_credit_hash,)).fetchone()
                 if (not hold or hold['batch_total_micros'] is None or hold['status']!='batch_reserved'
@@ -176,6 +190,8 @@ class BudgetLedger:
                     raise ProviderError('Резерв партии относится к другому заданию или каналу.')
                 if amount>hold['reservation_micros']:
                     raise BudgetExceeded('Запрос превышает оставшийся резерв партии; доплата автоматически не разрешается.')
+                if binding and amount:
+                    assert_current_period(hold,snapshot['authority']['channels'][channel_id]['timezone'])
                 # Transfer credit inside the same write transaction as the
                 # actual reservation. Competing jobs never observe freed funds.
                 # Any subsequent cap failure rolls this deduction back.
@@ -215,6 +231,9 @@ class BudgetLedger:
                        (ident, request_hash, job_id, scene_id, stage, provider, model, 'batch_reserved' if _batch_hold else 'reserved', amount, _month(), endpoint, now, now))
             db.execute('UPDATE operations SET channel_id=?,channel_day=?,channel_month=?,batch_credit_hash=?,batch_total_micros=? WHERE operation_id=?',
                        (channel_id,channel_day,channel_month,batch_credit_hash,amount if _batch_hold else None,ident))
+            if binding:
+                db.execute('UPDATE operations SET billing_account_id=?,billing_policy_revision=? WHERE operation_id=?',
+                           (binding['account_id'],binding['revision'],ident))
             row = db.execute('SELECT * FROM operations WHERE operation_id=?', (ident,)).fetchone()
             return dict(row), True
 
@@ -259,9 +278,34 @@ class BudgetLedger:
             db.execute('UPDATE operations SET ' + ','.join(k+'=?' for k in fields) + ' WHERE operation_id=?', (*fields.values(), ident))
 
     def claim_submission(self, ident):
+        from .account_admission import runtime_snapshot,sync_snapshot,binding_for,recheck_authority,admit
+        from .providers import ProviderDeferred
+        deferred=None
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
-            return db.execute("UPDATE operations SET status='submitting',updated=? WHERE operation_id=? AND status='reserved'", (_now(), ident)).rowcount == 1
+            operation=db.execute('SELECT * FROM operations WHERE operation_id=?',(ident,)).fetchone()
+            if not operation or operation['status']!='reserved':return False
+            if operation['channel_id'] or operation['billing_account_id']:
+                snapshot=runtime_snapshot(self.root)
+                sync_snapshot(db,snapshot)
+                if not operation['billing_account_id']:
+                    binding=binding_for(db,operation['channel_id'],operation['provider'],operation['endpoint'])
+                    if binding:
+                        # Legacy unsent work joins an applied policy once. A
+                        # previously bound operation is never reassigned.
+                        db.execute('UPDATE operations SET billing_account_id=?,billing_policy_revision=? WHERE operation_id=?',
+                                   (binding['account_id'],binding['revision'],ident))
+                        operation=db.execute('SELECT * FROM operations WHERE operation_id=?',(ident,)).fetchone()
+                if operation['billing_account_id']:
+                    recheck_authority(db,operation,snapshot['authority'])
+                    try:admit(db,operation)
+                    except ProviderDeferred as exc:deferred=exc
+            if deferred is None:
+                submitted=db.execute("UPDATE operations SET status='submitting',updated=? WHERE operation_id=? AND status='reserved'", (_now(), ident)).rowcount == 1
+        # Commit a first legacy binding and immutable policy revision even when
+        # the gate waits; no attempt, status change or financial debit occurred.
+        if deferred is not None:raise deferred
+        return submitted
 
     def _promoted_setup_jobs(self, channel_id):
         """Resolve persisted promotion without rewriting historical operations.
@@ -312,8 +356,9 @@ class BudgetLedger:
         inflight = sum(x['reservation_micros'] for x in rows if x['confirmed_micros'] is None and x['status'] not in ('succeeded','downloaded'))
         confirmed = sum(x['confirmed_micros'] or 0 for x in rows)
         holds=[x for x in rows if x['batch_total_micros'] is not None]
+        from .cost_attribution import is_setup_operation
         categories={}
-        for name,predicate in [('setup',lambda x:x['stage'].startswith('setup_')),('production',lambda x:not x['stage'].startswith('setup_'))]:
+        for name,predicate in [('setup',is_setup_operation),('production',lambda x:not is_setup_operation(x))]:
             group=[x for x in rows if predicate(x)]
             categories[name]={'confirmed_spend_usd':sum(x['confirmed_micros'] or 0 for x in group)/1e6,
                 'committed_estimates_usd':sum(x['reservation_micros'] for x in group if x['confirmed_micros'] is None and x['status'] in ('succeeded','downloaded'))/1e6,

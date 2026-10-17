@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { api, post } from "./api";
 import type { Asset, Config } from "./api";
 import { Field, NumberField, Section, Select, Toggle } from "./StudioTools";
+import { StoryReferenceArchives } from './StoryReferenceArchives';
+import { StoryReferenceExecution } from "./StoryReferenceExecution";
 
 const roles: Record<string, string> = {style:"Стиль",character:"Персонаж",location:"Место",object:"Объект",composition:"Композиция",motion:"Движение",rhythm:"Монтажный ритм"};
 const fields: Record<string,string> = {palette:"Палитра",lighting:"Свет / яркость",texture:"Фактура",rendering_technique:"Техника изображения",genre:"Жанр",character:"Образ персонажа",location:"Место / окружение",object:"Объект / предмет",composition:"Композиция",shot_types:"Крупность планов",camera_motion:"Движение камеры",object_motion:"Движение объектов",rhythm:"Монтажный ритм",transitions:"Типы переходов",speech_visual_ratio:"Доля речи",narrative:"Сюжет"};
@@ -87,9 +89,10 @@ export function StoryVideoReferences({value,assets,onChange}:{value:Config;asset
     {error&&<p role="alert" className="notice">{error}</p>}
     {analysis&&<div className="channel-card" data-testid="reference-analysis">
       <strong>{analysis.cache_hit?"Проверенный кэш анализа":"Анализ завершён"}</strong>
+      {!!analysis.archive_origin?.length&&<p className="notice">Это сохранённые наблюдения внешнего архива, принятого пользователем. Их авторство и достоверность не подтверждены локальным повторным анализом.</p>}
       <p>{analysis.source.bytes} байт · {analysis.frames.length} кадров · интервал {analysis.interval.join("–")} с · смен планов: {analysis.measurements.cuts_seconds.length} · полный проход интервала: {analysis.coverage.scene_scan_complete?"да":"нет"}</p>
       <div style={{display:"flex",flexWrap:"wrap",gap:10}}>{analysis.frames.map((frame:Config)=><figure key={frame.id} style={{margin:0,maxWidth:180}}><a href={frame.url} target="_blank" rel="noreferrer"><img src={frame.url} width={170} alt={`Кадр ${frame.id}`}/></a><figcaption>{frame.id} · PTS {frame.pts_seconds??"изображение"} с</figcaption></figure>)}</div>
-      <p className="notice">Неизвестно: {analysis.unknown_fields.map((f:string)=>fields[f]).join(", ")||"нет в выбранных свойствах"}. Ритм — подсказка I2V, не копирование монтажной шкалы. Камера и procedural demo не исполняют motion prompt. Процедурные изображения применяют только палитру из HEX-цветов; другие свойства требуют модели изображений.</p>
+      <p className="notice">Неизвестно: {analysis.unknown_fields.map((f:string)=>fields[f]).join(", ")||"нет в выбранных свойствах"}. По умолчанию ритм передаётся в подсказку I2V. Для измеренного ритма доступен отдельный выбор «Повтор ритма внутри блока» с просмотром изменений. Камера и procedural demo не исполняют motion prompt. Процедурные изображения применяют только палитру из HEX-цветов; другие свойства требуют модели изображений.</p>
       <details><summary>Измерения, покрытие и ограничения</summary><pre style={{whiteSpace:"pre-wrap"}}>{JSON.stringify({motion:analysis.measurements.motion,coverage:analysis.coverage,cost:analysis.cost,limitations:analysis.limitations},null,2)}</pre></details>
       <Field label="Название утверждаемого профиля"><input maxLength={200} value={title} onChange={e=>{setTitle(e.target.value);setApproved(null);}}/></Field>
       {draft.map((row,i)=><Field key={row.field} label={`Профиль: ${fields[row.field]} (${row.provenance})`}><textarea maxLength={2000} value={row.value} onChange={e=>{setDraft(old=>old.map((v,n)=>n===i?{...v,value:e.target.value,provenance:"user"}:v));setApproved(null);}}/><small>{row.limitations} {row.evidence_frame_ids.join(", ")}</small></Field>)}
@@ -101,10 +104,12 @@ export function StoryVideoReferences({value,assets,onChange}:{value:Config;asset
       const update=(patch:Config)=>onChange({reference_profiles:bindings.map((b,i)=>i===index?{...b,...patch}:b)});
       return <div className="channel-card" key={`${binding.profile_id}-${index}`}>
         <strong>{profile?.title||binding.profile_id.slice(0,12)} · v{binding.revision}</strong>
+        {!!profile?.archive_origin?.length&&<p className="microcopy">История импортирована из внешнего архива и принята пользователем. Авторство архива не подтверждено цифровой подписью.</p>}
         {profile?.error&&<p role="alert">{profile.error}</p>}
         <p>Применяются: {binding.fields.map((f:string)=>fields[f]).join(", ")}</p>
         {(profile?.observations||[]).map((row:Config)=><Toggle key={row.field} label={`Применять ${fields[row.field]} · профиль ${index+1}`} value={binding.fields.includes(row.field)} onChange={enabled=>update({fields:enabled?[...binding.fields,row.field]:binding.fields.filter((f:string)=>f!==row.field)})}/>)}
         <Field label={`Блоки профиля ${index+1} (пусто — все)`}><input value={(binding.block_ids||[]).join(", ")} onChange={e=>update({block_ids:e.target.value.split(",").map(v=>v.trim()).filter(Boolean)})}/></Field>
+        <StoryReferenceExecution value={value} binding={binding} index={index} onChange={update}/>
         <button disabled={busy} onClick={async()=>{
           try {
             const saved=await api(`/story/references/analyses/${binding.profile_id}`);
@@ -117,5 +122,6 @@ export function StoryVideoReferences({value,assets,onChange}:{value:Config;asset
         <button className="text-button" onClick={()=>onChange({reference_profiles:bindings.filter((_,i)=>i!==index)})}>Удалить привязку профиля {index+1}</button>
       </div>;
     })}
+    <StoryReferenceArchives bindings={bindings} onApply={reference_profiles=>onChange({reference_profiles})}/>
   </Section>;
 }

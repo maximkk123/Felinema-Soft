@@ -198,6 +198,42 @@ browser UI/API/save/apply/reload и production build прошли. Исходн�
 изменения с учётом указанных конфликтов, выполнить общий прогон и продолжить
 оставшиеся требования. Остановка по лимитам не является завершением проекта.
 
+## Release second pass перед тегом 0.9.0
+
+- Повторный независимый review выявил опубликованный-only endpoint при чтении
+  нового draft, незащищённый повтор artifact upload и POSIX-команды в Windows
+  suite. Draft теперь ищется через авторизованный paginated список; все upload
+  проверяются readback/hash до публикации. Подробности и границы:
+  `docs/RELEASE_0.9_SECOND_PASS_RU.md`.
+- Actions checked artifacts поддерживают retry, evidence каждой попытки сохраняется
+  отдельно. GitHub Release assets никогда не заменяются другими байтами.
+  Pause/process проверки остаются реальными и переносимыми, TLS использует
+  настоящий сертификат без внешнего openssl, metadata явно UTF-8. Новых skip нет.
+  Целевой прогон: 66 passed, 14,01 с, без skip.
+- Следующий шаг: интеграция scoped review, согласованный прогон точного release
+  commit и фактическая проверка remote Actions/receipts. Локальные fixture API
+  не являются доказательством состоявшейся публикации или Windows QA.
+
+## Release regression: сохранённая правка Story после паузы
+
+- Общий browser обнаружил настоящий дефект: редакция блока сохранялась с digest
+  старого творческого профиля и отклонялась worker. Исправлен явный draft boundary:
+  сначала полная проверка Story/pins/ranges, затем новый эффективный снимок.
+  Worker assertion, CAS, исходный профиль и архив истории не ослаблены.
+- Новый regression создаёт задание через настоящий `/api/story/run`, поэтому
+  включает замороженный снимок, отсутствовавший в прежних Store fixtures.
+  Проверяются реальный MP4 после same-ID resume, запрет нарушения pin,
+  явное изменение пользовательского правила и восстановление старой плохой
+  редакции через новое сохранение без переписывания истории.
+- Целевой Python-прогон: 31 passed, 12,52 с. Реальный Chromium replay прошёл:
+  1 passed, 7,9 с; локальные API/worker,
+  undo/redo, CAS conflict 409, два полных текста, декодированный H.264/AAC 480p.
+  Новый каталог `docs/demo/v7/story-revision-creative-browser` сохраняет MP4,
+  screenshot, ZIP и hashes; прежняя демонстрация не заменена. Неуспешные
+  промежуточные XML сохранены и объяснены в README доказательств.
+- Следующий шаг: объединение scoped fix и повтор общего согласованного прогона.
+  Эти локальные проверки не подтверждают качество AI-движения или внешние API.
+
 ## Подготовка конкретной предварительной версии 0.9.0
 
 - Версии Python, frontend, desktop, Windows metadata и installer согласованы.
@@ -423,6 +459,110 @@ factual выпуск не проверены без соответствующи
 Интеграцию, общий regression и GitHub Release выполняет root; эта ветка не пушится.
 Подробности и команды: `docs/FACTUAL_CLAIMS_RU.md`.
 
+## Release regression: тариф образца OpenAI TTS
+
+- Разобран отказ второго pronunciation browser-теста общего release-прогона. UI выбрал правильные `openai/tts-1/alloy`; реальный quote API вернул 400, потому что числовая цена OpenAI в поставляемом каталоге не является проверенным актуальным тарифом. Отсутствие consent было правильной блокировкой, не ошибкой смены локальной модели.
+- Исправлен сценарий проверки: сначала реальный API обязан отклонить непроверенный тариф без кнопки генерации/согласия; затем настоящий браузер проверяет точную сумму согласия и её сброс после изменения текста на котировках штатного Python-калькулятора с явно синтетическим тарифом в отдельном TemporaryDirectory. Основные тарифы/ledger не изменяются, `/voices/samples/run` не вызывается; готовое аудио первого теста остаётся реальной локальной проверкой.
+- Узкий backend regression: 23 passed, docs/demo/v7/pronunciation-release-backend.xml. Два Chromium-сценария: docs/demo/v7/pronunciation-browser-release.xml. Production guards не изменялись; проверка не является live OpenAI generation или проверкой текущей цены провайдера.
+- Следующий шаг root: включить исправленный тест в общий release regression; живой платный образец остаётся отдельной проверкой при доступных ключах, актуальном тарифе и разрешённом бюджете.
+
+## Объединённая проверка 0.9.0 и найденные стыки интерфейса, 17 октября
+
+На `b1662a0` полный Python suite: **1241 passed, 0 skipped / 495.99 с**;
+`python-release-integrated-round1.xml`. Обе реальные Chromium-группы завершились
+с ошибками: 30 passed/8 failed и 15 passed/3 failed; красные отчёты сохранены.
+Это не готовность полного ТЗ и ещё не зелёная общая browser-проверка.
+
+PyInstaller Linux build завершён; frozen API/worker создал H.264/AAC MP4,
+полностью декодированный package verifier, GUI smoke завершился кодом 0.
+Переносимые proof/video: `docs/demo/v7/native-release-round2/`. В native
+preflight раньше обнаружено несовпадение Pydantic module identity; исправление
+runpy alter_sys=True уже проверено красным/зелёным subprocess regression.
+
+Браузер выявил действительные дефекты: вложенный AutoTube Story сжимался до
+нулевой высоты под панелями, а поздняя загрузка captions вызывала старый callback
+и возвращала export 720p к 480p. Исправлены прокрутка/минимальная высота и применение
+caption patch через актуальный callback с защитой от ответа другого задания.
+Новый controlled-delay сценарий до исправления воспроизводит 720p→480p; после
+исправления **4 browser passed / 33.0 с**: creative profile и Faceless/AutoTube
+реальная cache-only пересборка в 720p с прежними SHA аудио/картинок/движения.
+`browser-caption-race-before.xml`, `browser-caption-race-after.xml`. Отдельно
+исправлен stale creative snapshot сохранённой ревизии (`d2baa7b`,31Python+1browser).
+
+Обновлены точные selectors summary после добавления creative options; тест
+общей подписки различает известный счёт API и неизвестное электричество,
+сверяет выбранные два канала вместо всех существующих профилей. Тест мастера
+ждёт настоящий каталог после создания черновика; прежний ранний wait давал
+ошибку порядка действий теста. Draft разрешён при100профилях; лимит относится
+к подключённым каналам. Не ослаблены ни финансовые guards, ни media assertions.
+Повторная общая browser-проверка после смежных исправлений ещё предстоит.
+
+Далее: объединить channel-calculator stages и текущие master-UI тесты,
+Windows/release portability review, повторить затронутые/общие проверки,
+собрать финальный пакет и выпустить проверенную промежуточную0.9.0. После
+выпуска продолжать полный ТЗ: final-spoken factual ledger и portable reference
+archive уже в независимой реализации. `CONTINUE_V7_RU.md` обновлён, прежний
+текст об остановке и необъединённых ветках больше не описывает текущее состояние.
+## Релизная сверка калькулятора и рабочего прогноза, 17 октября 2026
+
+В ветке `codex/v7-operating-budget-browser-review` от `b1662a0` разобран настоящий сбой `browser-release-general-round1`: standalone-калькулятор сохранял $26.04, но рабочий AutoTube добавлял включённый поиск источников по $0.05 × 4 выпуска и показывал $26.24. В ноябре различие составляло $0.25. Это было пропущенным этапом сметы, а не ошибкой тарифа прокси или округления. Извлечение исходного trace без лишних данных сохранено в `docs/demo/v7/budget-editorial-discrepancy-before.json`.
+
+Калькулятор канала теперь перед calculate/save/marginal/apply получает подготовленный план через общий `test_estimate` с актуальными языками, курсом и редакционными этапами. Старые `autotube_*` цены заменяются, локальные роли сохраняют $0, предоставленные источники не добавляют Tavily. UI показывает стоимость этапов на выпуск, сохраняет и экспортирует соответствующий расчёт. Самостоятельные Story-сметы не превращаются в AutoTube неявно. История сохранённых сценариев и настройки канала при расчёте не изменяются.
+
+Проверка: **67 passed / 10.20 с**, `docs/demo/v7/budget-editorial-preparation-final.xml`; enabled review/search, provided sources, local $0 roles, повторная подготовка, save/apply и следующий месяц. Настоящий Chromium после окончательного build: **2 passed / 11.1 с**, `operating-budget-editorial-browser-final.xml`. Review off: $26.04 → $20.05; review/search on: $26.24 → $20.30, согласовано в калькуляторе, saved calculation и рабочем forecast. Screenshot просмотрен; JSON и снимки — `operating-forecast-review-{false,true}/`. Единственная ошибка выбора имени тестового файла при промежуточном запуске сохранена отдельным discovery-error отчётом; она не считается проверкой. Платные API, поиск и генерация не вызывались. Следующий шаг — общий merged release regression и пересборка релизного приложения с этим исправлением.
+## Release integration: локальные 100 профилей и оформление
+
+- Исправлен fixture frontend/tests/features.spec.ts: исходный trace показал $0.05 Tavily из унаследованного editorial_review.enabled. Защита paid approval работала правильно. Локальная проверка теперь явно отключает review/API роли в своём временном config, проверяет quote0/no-paid-consent и восстанавливает исходный config после завершения.
+- Устаревший selector палитры заменён выбором noir среди шести текущих композиций; сохранены реальные audio/thumbnail проверки. Добавлены PNG MIME/SHA/2560×1440, привязка avatar/banner к draft, сохранность после reload и finally restore setup/config. Proxy form проверка сохранена.
+- Два сценария настоящего Chromium+worker прошли: 2 passed33.3s, docs/demo/v7/features-release-integration.xml; screenshots/разбор docs/demo/v7/features-release/. Production-код и consent guards не менялись; предыдущие failed reports/traces сохранены.
+- Следующий шаг root: повтор общего release browser-набора после включения точного файла из52e2651; эти проверки не означают живойOAuth/100подключений или полную приёмкуТЗ.
+
+## Повторяемость объединённого браузерного прогона, 17 октября
+
+Новый `scripts/verify_browser_groups.py` создаёт свежие независимые базы/API
+и управляет собственными worker/Chromium-процессами. Прежний повтор на той же
+базе закономерно получил CAS conflict reference approval и старое course state;
+отдельный ручной запуск ошибочно направил variant PNG fixture в базу другого API.
+Эти отчёты сохраняются как неуспешные, не заменяют корректный свежий прогон.
+
+Subscription browser fixture теперь создаёт два собственных новых профиля
+с явным готовым локальным сценарием и выключенными редакционными вызовами,
+не наследует active course/непроверенные цены предыдущих тестов. Он по-прежнему
+проверяет один общий счёт, квоту, годовую предоплату, сохранение и применение
+без оплаты/публикации; unknown electricity не превращается в0. Тест100профилей
+тоже использует новые ID, сохраняя и восстанавливая прежние профили целиком.
+Общая свежая проверка запущена, её результат будет записан после завершения.
+
+Финальный frozen Linux package на production-коде `4ebe7c7` повторно прошёл
+реальный Story verifier и GUI smoke (оба exit0). Сборка frontend прошла.
+Это не подтверждает Windows, платные API, Adobe или полное выполнение ТЗ.
+
+## Общие проверки и исправление публичного source.zip, 17 октября 2026
+
+1256 Python passed / 843.06 s, 0 skipped; свежие Chromium группы 39 + 18 passed,
+0 skipped. Финальный Linux пакет создал полностью декодируемый H264/AAC Story,
+GUI smoke exit0. Production-код 4ebe7c7, позднее менялись тесты/документы и recipe
+source.zip. Доказательства: docs/demo/v7/python-release-final.xml,
+browser-release-clean-{general,isolated}-final.xml, native-release-final/.
+
+Уточнение предыдущего checkpoint: fixture 100 профилей должен сохранять stable
+IDs имеющихся каналов, новые UUID использовать только для добавленных. Временное
+удаление всех прежних ID правильно активировало production retired-ID guard при
+restore и загрязняло следующий niche test. Исправлен fixture, guard сохранён;
+полный fresh general повтор прошёл. Все неуспешные отчёты сохранены отдельно.
+
+Аудит source distribution выявил нарушение A-L0521: прежний архив включал
+проверочные MP4/PNG и project ZIP из Git. Исправлен recipe, медиа не удалены из Git.
+Новый test сначала красный, затем 43 packaging/release checks passed. Публичный
+архив включает tracked исходники, штатные иконки и шрифты, но не тестовые медиа,
+модели, архивы или известные private paths; untracked файлы checkout не попадают.
+A-L0521 остаётся partial: это не полная проверка всех cloud disclosures/секретов.
+
+Следующий шаг: инспекция фактического source.zip, сохранить этот проверенный
+checkpoint, fast-forward main и неизменяемый v0.9.0; проверить receipts реального
+Actions Release. Затем интегрировать final-spoken ledger 362ada4, portable
+reference archives eb9a711, course card 6528ab2 и последующие независимые работы.
+Полное ТЗ не завершено; выпуск не является остановкой разработки.
 ## 17 октября — distinct final factual text после исходного core
 
 В существующем writer worktree ветка `codex/v7-factual-spoken` от `b1662a0`.
@@ -455,6 +595,137 @@ build прошёл с прежним предупреждением размер
 Следующий шаг: сохранить проверенный commit, root объединяет; затем отдельно
 вернуть publisher через существующий лимит и общий final review. Sensitive/live
 quality/thumbnail/long-form требования сохраняют partial, исходное ТЗ не менялось.
+## 17 октября — перенос полной истории профилей Story
+
+В существующем checkout от b1662a0 создана ветка codex/v7-reference-archives.
+Добавлен versioned ZIP с точными approved bindings, всеми revisions, analysis
+manifest и PNG evidence. Оригиналы включаются только отдельной настройкой;
+импорт создаёт локальную SHA→asset ID карту и сохраняет внешнее происхождение
+без притворного локального утверждения. UI/API используют прежние модели и
+каталоги. Импорт не переносит jobs, ключи, filesystem paths или paid permission
+и не вызывает анализ/генераторы. Все SHA и конфликты проверяются до переноса;
+сохранённые новые локальные версии и пользовательские файлы не заменяются.
+
+Проверено: 64 backend-теста / 89.68 с, 1 настоящий Chromium / 35.3 с,
+production TypeScript/Vite build. Две пустые независимые базы: экспорт двух
+версий → preview → explicit accept → local source IDs → применение/reload →
+новый Story → cache-only 2 image/2 audio hits. MP4 4.75 с H.264/AAC полностью
+декодирован; SHA совпал. Подмены SHA, пути, symlink, дубликаты, foreign jobs,
+fake measured provenance, HLS под видом MP4, блокировка и три crash failpoints
+проверены. External origin публикуется раньше любой imported revision.
+Последний review нашёл потерю отметки в POST analyze/approve responses;
+failing API regression сохранён, все ответы теперь показывают sidecar origin.
+Финальные 39 archive/native analysis тестов прошли за 53.80 с, включая перенос
+через третью базу с прежней внешней и новой локальной версией.
+Импорт атомарен по файлам и сходится при повторе, не является общей транзакцией.
+Initial failed JUnit сохранён; исправлены разные historical JSON defaults
+int/float при точном hash, старые IDs не изменялись. Доказательства:
+`docs/requirements/evidence/reference-archives/`; инструкция:
+`docs/STORY_REFERENCE_ARCHIVES_RU.md`. ТЗ не изменялось, шесть exact audit rows
+остаются partial. TASKS/index пересоберёт root после общей интеграции.
+
+Осталось: root review/интеграция/общий regression; отдельный completed-render
+bundle с voice/image/motion для настоящего fresh-data cache-only, перенос
+world-card assets/bindings вместе с проектом, Windows-проверка; платный VLM и
+общий production budget, точный rhythm executor, художественная проверка
+обученных image/I2V. Profile ZIP не содержит готовых Story media: fresh-data
+cache-only до локальной генерации правильно блокируется. Это проверенная
+частичная контрольная точка, не выполнение полного ТЗ и не основание закончить
+разработку после промежуточного Release.
+## Карточка версии курса и явный образец — checkpoint после 0.9.0
+
+Прочитан полный §28; работа ограничена B-L005555 (5555–5561). Добавлены
+сохраняемые/редактируемые first_topics (минимум три в новом предложении),
+вывод описания стиля/палитры и референсов сохранённого кандидата. Темы
+переносятся с творческими пресетами, старые профили читаются без подмены.
+Явная смета/образец привязаны к candidate ID/version, profile/evidence SHA,
+настройкам и фактическим байтам референсов. Финальная CAS-проверка версии
+и settings входит в транзакцию вставки; stale quote/parallel edit не создают
+задание. Разрешение платной суммы не обходится, cloud без ресурсов не
+заменяется local. Same quote retry возвращает прежний job.
+
+Проверено: 92 Python passed / 23.73 с; после обновления версии схемы кеша — 23 passed / 5.24 с.
+Два Chromium сценария за 27.4 с: edit→later→reload→$0→реальный worker→MP4→reload
+и существующий preset import/export. MP4 854×480, 8.791667 с, содержит полную
+озвучку, audio, проходит full ffmpeg decode и browser playback; платных
+API-вызовов 0. Worker snapshot равен кандидату, действующий курс не заменён,
+publish_policy=never, scheduler не включён. Сборка прошла. Доказательства:
+docs/COURSE_CARD_V7_RU.md и docs/demo/v7/course-card*.xml / course-card/.
+
+Первый browser нашёл missing aria-label (исправлено); повтор старого сценария
+в прежнем data-dir корректно отказал originality guard; столкновение порта
+со старым unused writer fixture не считается приёмкой. Отчёты сохранены.
+Финальный чистый API 8925 / data course-card-final-20261017; release 8936 не тронут.
+
+Осталось: живой авторизованный образец AI-стиля/платного маршрута и полные
+сценарии §28 с несколькими новыми выпусками/режимами персонажей. Без ключей
+и разрешённого бюджета это не проверялось; audit B-L005555 остаётся partial.
+Следующий шаг root: review/cherry-pick этого checkpoint после release freeze,
+обновить общий TASKS/index; не объявлять всё ТЗ выполненным.
+
+## Продолжение после отправки v0.9.0, 17 октября 2026
+
+Main fast-forward b19eff9→2a5e6a4 и новый annotated v0.9.0 атомарно отправлены
+в GitHub. Проверенный tag target 2a5e6a4, опубликованный тег не изменяется.
+Это подтверждение Git push; GitHub Release и Windows Assets ожидают фактического
+Actions receipt в codex/release-receipts. Разработка продолжена сразу.
+
+В work интегрированы final-spoken factual ledger d7fda41 (исходный362ada4),
+reference archives a254da5 (eb9a711), candidate course card2e963ba (6528ab2).
+Объединённые84Python passed/36.56s, frontend build passed. На свежих базах
+course candidate и двухсторонний reference archive прошли2реальных browser
+сценария, local MP4 и cache-only. Reports: post-release-integration-python.xml,
+{course-card-v7,story-reference-archives-v7}-merged-browser.xml.
+
+Runner теперь умеет --spec subset, отдельные пустые базы для candidate/factual,
+и второйAPI для reference archives; skipped case не считается успешным полным
+прогоном. Factual browser ожидает self-seeding fixture в следующем commit агента;
+пока не заявляем его объединённую проверку. Next: publisher до final review,
+account admission, measured rhythm, перенос completed Story cache closure.
+Зафиксированные частичные ограничения остаются в audit/TASKS; полное ТЗ открыто.
+
+## Общие AccountPlan: первый исполняемый этап B-L005196, 17 октября 2026
+
+В `codex/v7-account-plan-enforcement` от `a86e509` реализован общий durable gate RPM/parallel до новых POST. Ревизия и account фиксируются для операции; более строгие текущие условия и отзыв paid permission/денежных caps проверяются повторно. Unknown remote outcome удерживает слот, terminal освобождает его один раз, кэш не потребляет новую квоту. Применение плана к legacy reserved больше не обходит API-запрет; активные legacy неизвестные операции удерживают conservative association без переписывания финансовой истории. Worker/scheduler сохраняют ожидание без лишней попытки выпуска. Gemini откатывает только собственный pre-HTTP project lease; known-unsent повторяется после исправления permission, неизвестный HTTP outcome не становится повторяемым.
+
+UI сохраняет nullable RPM/parallel и отличает API «нет» от «неизвестно». Policy начинает действовать после apply к каналу. Новые пределы не означают проверку provider quota или подтверждённую скидку. Существующие workspace/channel/job/batch money caps остаются общими. Платный резерв прежнего бюджетного периода, включая source batch, блокируется до сверки/нового плана; денежная история автоматически не переносится. Общий setup classifier `5219bd4`/локальный `a1fcf1b` от branding применяется к hard-video guard; реальные курсовые/брендовые setup jobs сохраняют собственный job cap.
+
+Проверено: **197 Python passed / 23.15 с**, `account-admission-reviewed-final.xml`; **1 Chromium passed / 5.1 с**, `account-admission-browser.xml`; frontend production build. Четыре реальных процесса конкурировали за один общий аккаунт через настоящий loopback HTTP: один POST, три wait; resume и cache replay после остановки HTTP-сервера. Есть restart/RPM/unknown/revocation/rebinding/worker/scheduler/Gemini проверки. Независимый review обнаружил и повторно проверил 4 исправления: legacy bypass, чужой lease cleanup, known-unsent retry и source batch period. Первая промежуточная красная проверка (11 passed/1 failed) была неверным fixture target>hard cap; XML сохранён, финальный guard не ослаблен. Денежные API, invoice и provider-side limits не проверялись. Screenshot просмотрен.
+
+B-L005196 честно остаётся **partial**. Далее отдельным checkpoint: ступенчатые ставки, перенос/истечение кредитных bucket, точное распределение общего счёта и согласование с исполнением. Исходное ТЗ не изменялось; TASKS/index регенерированы. Это не завершение полного ТЗ и не доказательство готовности официального платного тарифа.
+## Исполняемый ритм выбранного референса, 17 октября 2026
+
+В отдельной ветке `codex/reference-rhythm-execution` от `4ebe7c7` продолжены A-L0338/A-L0344 и A-L0535-T03–A-L0538-T06. Добавлены typed mapping только измеренных cut lengths, явный preview/diff и принятие по digest, область отдельных блоков, конфликты overlapping bindings и unsupported source transitions. В интерфейсе это «Повтор ритма внутри блока». Default bindings и их сериализация сохранены, analysis/profile schema/version не изменены. Полное ТЗ и восстановление EDL не объявляются выполненными.
+
+После полной TTS строится точный покадровый план без изменения авторских блоков, слов и PCM. Повтор/последнее укорочение/квантование отражены в diff. Cut/crossfade реально монтируют существующие Story images/clips; исходное reference video/audio не вставляется. Плавный переход использует дополнительные visual handles, не сокращает блок и обрабатывается максимум двумя декодерами. Субтитры/хук/логотип наносятся после монтажа; camera composition guards сохранены, статичная защищённая картинка не выдаётся за видимую смену. Кэши voice/image/motion сохраняются, cache-only не обращается к генераторам.
+
+Проверка: **52 passed / 74.18 с**, `docs/demo/v7/reference-rhythm/backend-tests.xml`; затем **4 passed / 2.99 с, 4 deselected** для дополнительного zero-frame transition guard и legacy serialization. Ранее **8 passed / 50.11 с** подтвердили ограниченные visual handles. Наборы перекрываются, количества не суммируются. Реальные marker pixels проверяют cut/fade на каждой границе; baseline→cut→crossfade→cache-only Story с camera и процедурным движением сохраняет точные SHA полной narration.wav, изображений и готовых clips. Source marker содержит аудиотон1234Hz, который не попадает в PCM Story. Первые неуспешные XML сохранены: исправлены FFmpeg duration fixture и реальный сброс FPS после setpts. Проверки не ослаблены.
+
+Actual browser/API/worker: **1 passed / 18.1 с**, полный preview→явное применение→reload→озвученный MP4→cache-only прошёл на свежей базе; финальный JUnit и screenshot diff в `docs/demo/v7/reference-rhythm/`. Production TypeScript/Vite build прошёл. Первый browser test ошибочно послал пустой rebuild payload; исправлен вызов настоящей UI-кнопки, обязательные production guards не менялись.
+
+Документация: `docs/STORY_REFERENCE_RHYTHM_RU.md`. Обновлены шесть соответствующих исходных audit-a1 записей, requirements-index и TASKS через build_tasks.py: 1862 требований/332 именованных критерия, SHA полного TXT прежний. Статус этих требований остаётся partial. Предыдущие missing-work записи сохранены как historical evidence.
+
+Осталось: автоматическое распознавание source transition type, semantic speech/visual ratio, платный VLM в общем production budget, обученная VLM/I2V и художественная приёмка selected properties/полного фильма/4K. Платные операции и публикации видео не выполнялись. Следующий шаг: объединить scoped commit с архивами reference profiles и final-spoken factual ledger, проверить их общий конфигурационный контракт; затем продолжать перечисленные программные пробелы, отдельно от текущего промежуточного релиза0.9.0.
+
+## AccountPlan и исполняемый ритм: объединённая проверка
+
+AccountPlan runtime admission648970a и measured rhythm b81e83e объединены.
+46 account/course Python passed, затем44 rhythm/archive/final-spoken Python
+passed; ещё2fresh Chromium scenarios passed (account save/reload/apply и
+реальный crossfade/full speech/cache-only). Frontend build passed. Наборы
+пересекаются с прежними, их числа не складываются в уникальный total.
+Доказательства: account-course-integration.xml, rhythm-archive-spoken-integration.xml,
+{account-admission,reference-rhythm}-merged-browser.xml. Исходные immutable profile
+и общий выбранный AccountPlan сохранены; старые unknown операции занимают слот.
+
+GitHub Source CI для v0.9.0 завершился failure:1257 tests,73failures,6skipped;
+publication skipped. Exact receipt: docs/demo/v7/release-receipts/
+v0.9.0-source-39072022122-1.json. Наличие push/tag не означает Release.
+Проверяется подтверждённая утечка test fixture ESPEAK_DATA_PATH при отсутствии
+исходной env переменной; облачный wrapper маскировал её локально. Исправление
+в отдельной ветке codex/release-portability-fix от опубликованного тега, новый
+выпуск0.9.1. Tag0.9.0 не переписывать. Native zoom failure исследуется отдельно
+на Ubuntu/FFmpeg6; проверки не ослаблять ради зелёного результата.
 
 ## 17 октября — publisher восстановлен до общей factual проверки
 
@@ -488,6 +759,189 @@ root интегрирует checkpoint и объединённые провер�
 sensitive routing и содержательная оценка реальных factual материалов при наличии
 ресурсов. Исходное ТЗ и generated TASKS/index не изменены.
 
+## Publisher до проверки и перенос исполняемого ритма
+
+Publisher a16ebe1 интегрирован как8b3ab3c: больше нет временного отключения
+configured publisher в factual path. Принятые title/description/tags/hashtags/
+chapter labels входят в final review до TTS; поздняя генерация не выполняется.
+82 account/factual Python passed, свежий self-seeded factual browser1passed;
+реальный media seed+API receipt SHA проверены. Frontend build passed.
+
+Дополнительный объединённый сценарий imported-rhythm-real-render.xml:1passed.
+Измеренный profile+explicit accepted crossfade перенесён через ZIP в свежую базу
+без исходного reference video/audio. Mapping digest сохранён; реальный Story
+и cache-only повтор полностью декодированы, full narration SHA не изменился,
+2audio/2images и montage hits, повторный анализ запрещён assertion. Внешняя
+история остаётся external_history_not_authenticated. Это не перенос готового
+Story cache — отдельная задача world_finish ещё выполняется.
+
+Ubuntu24.04 Docker воспроизвёл оставшийся nativezoom CI failure: пороговая
+граница красного marker в обычном lossy H264 отличается на1pixel. Запущен
+полный Ubuntu source набор на snapshot ac474de для независимой проверки
+eSpeak isolation fix; exact lossless render и encoder variation изучаются,
+production zoom не меняется по одному пороговому пикселю.
+## Расходы настройки курса — B-L005603, checkpoint
+
+Добавлена read-only сводка расходов подбора курса в его текущей вкладке:
+confirmed, неподтверждённые estimates/reserves и unknown outcomes отдельно
+от внутреннего AutoTube reserve, без двойного счёта. Попытка сохраняется
+до вызова, версия ссылается на её стабильный job; failed/unknown видны без
+course row. Исторические course/reference-vision операции отнесены к setup
+производным classifier; financial rows/request hashes/dates не переписаны.
+Общая reference analysis учитывается один раз у исходного владельца канала.
+Отсутствие receipt не превращается в $0, исполнителя старой попытки менять
+нельзя. Локальный путь показывается отдельно.
+
+Проверено: 40 Python passed / 9.01 с, сборка frontend, реальный Chromium
+с изолированной persisted synthetic financial fixture и локальными
+предложениями. Отказ→новый локальный кандидат→reload→refresh не изменили
+финансовые строки; reload/refresh не создают POST или render job. Unknown
+без кандидата виден, подтверждённые $0.03 и оценка $0.05 отделены от $0.10
+workflow reserve. Это проверка интеграции учёта, не живых счетов или качества
+модели. Доказательства: docs/COURSE_SETUP_COSTS_V7_RU.md и course-costs*.xml,
+docs/demo/v7/course-costs/. Исходное ТЗ и чужие изменения сохранены.
+
+Осталось: живой разрешённый paid LLM и сверка с внешним биллингом; доступных
+ключей/бюджета нет. Audit B-L005603 partial, общий TASKS/index обновляет root.
+Следующий шаг: review/cherry-pick после helper a1fcf1b (эквивалент5219bd4),
+интеграционная проверка вместе с account admission. API текущей проверки:
+8925, data /workspace/felinema-v7-evidence/course-costs-final-20261017.
+
+## Настройка курса: расходы и неизвестные исходы
+
+Course setup accounting465d2ab (исходныйc9f79e9) объединён с AccountPlan и
+final publisher.62targeted Python passed/11.64s, frontend build passed,
+1fresh Chromium passed. Synthetic финансовые записи названы явно; реальные
+локальные propose/reject/reload не меняют журнал, не отправляют новый POST.
+Подтверждённая стоимость, неизвестный резерв провайдера и внутренний workflow
+reserve показаны отдельно, не складываются в двойной счёт. Отсутствие version
+после ошибки запроса не скрывает расход/unknown outcome. Доказательства:
+course-costs-account-publisher-integration.xml и course-costs-merged-browser.*.
+B-L005603 остаётся partial без live invoice и платного LLM proof.
+
+### 2026-10-17 — exact reference PTS on Ubuntu release runtime
+
+- Reproduced the release suite in Ubuntu 24.04 / FFmpeg 6.1.1: 1251 passed,
+  6 failed, 2 skipped. One missing-built-frontend setup failure was separately
+  corrected and passed; native zoom has a lossless regression fix on the release
+  branch. Two Arabic font-resolution failures are under review there.
+- Fixed both actual reference timestamp failures: integer PTS × rational input
+  time base replaces rounded `showinfo pts_time`; analysis identity advances to
+  v3 while old approved profiles remain immutable/readable.
+- Verified 24 tests on each FFmpeg 6 and 7, with actual CFR/VFR decoding, source
+  clock, cuts and Story cache reuse. Evidence: docs/demo/v7/REFERENCE_PTS_PRECISION.md.
+- Next: integrate completed Story transfer, resolve release runtime findings and
+  publish a new patch tag only after its checks; continue remaining V7 work.
+
+## 17 октября — перенос готового Story, работа продолжается
+
+После eb9a711 в том же checkout создана codex/v7-story-transfer. Root одобрил
+расширение существующего revision ZIP, без второго общего формата проектов.
+Native _cached/_cache_manifest теперь фиксируют точный список реально
+использованных/созданных cache entries с SHA в cache-inputs.json, включённом в
+completion checksum. ContextVar изолирует параллельные/вложенные рендеры;
+посторонний cache не сканируется. Три теста прошли с реальными image, voice и
+procedural motion: cache-only повторяет 2 audio/2 image/2 motion. Initial failed
+отчёты сохранены: тест исправил минимальную длительность клипа и место импорта
+procedural_animation; production ограничения не ослаблялись.
+
+Portable export/import пока НЕ завершён: написан непроверенный builder
+revision ZIP, продолжается строгая валидация и импорт в свежую базу. Legacy
+snapshot/export/verification не менялись. Первый подтверждаемый scope —
+standalone Story с полной prepared/image/voice/motion зависимостью и profiles.
+Factual/AutoTube execution context, asset ID remap, local weight identity,
+прежнее human approval и полная edited history требуют отдельных контрактов;
+для неподдержанного будет явный отказ до переноса, без удаления/подделки proof.
+Следующий шаг — finished ZIP→fresh data→сразу cache-only, без анализа/TTS/image/
+I2V; затем полный перенос sealed factual proof. Этот раздел — checkpoint
+незавершённой работы, не утверждение готовности переноса проектов.
+
+## 17 октября — проверенный standalone Story revision ZIP
+
+После checkpoint 93bc03c завершено расширение существующего `_snapshot(portable=True)`:
+source revision ZIP включает точный native cache closure, все media результата,
+подготовленный сценарий и вложенный архив выбранных профилей. Реальные API/UI доступны
+без выбранного задания: export/download → fresh inspect → explicit acceptance → import
+в новый completed source job → немедленный обычный cache_only rebuild. Чужие completion
+и revision-config сохраняются как inert evidence; artifact-bound baseline переносится
+побайтно. Ни очередь, ни оплату, ни публикацию импорт не запускает.
+
+Проверено: 76 backend / 126.18 с; Chromium 1 / 15.9 с (16.8 с полный запуск), production
+TypeScript/Vite build / 2.75 с. Две новые независимые API базы/реальные worker: 2 audio /
+2 image / 2 motion hits, исходные narration/image/voice/clip SHA совпали. H.264/AAC MP4
+полностью декодирован с video+audio, SHA
+ab54489ae2dbc073f0420c08498c3acc485950a71db65b248e28bfd48a8b8787.
+Финальный скриншот показывает готовый результат после worker poll, а не состояние очереди.
+Ни demo motion, ни перенесённый профиль не объявлены AI/художественной приёмкой.
+
+Независимый read-only review claims_finish нашёл и помог закрыть: Windows separator
+prefix, crash после mkdir до origin, повтор без SHA проверки inert source evidence.
+Все три покрыты тестами. Дополнительно проверены tamper/traversal/credentials/foreign
+context, четыре crash failpoint, запрет перезаписи локальной работы, exact immutable
+baseline и C2.9 при изменении текста с сохранёнными промптами. Initial failed JUnit
+сохранены: тестовые fixtures сначала ошиблись в native media schema и изменяли implicit
+prompts вместе с текстом; исправлены fixtures, production visual guard не ослаблялся.
+
+Инструкция: docs/STORY_JOB_ARCHIVES_RU.md. Доказательства:
+docs/requirements/evidence/story-transfer/. A-L0342/A-L0517/A-L0519/A-L0523 обновлены как
+partial; A-L0521 оставлен root. TASKS/index пересоберёт root после объединения. Native
+pause/edit ZIP и старые сценарии проходят прежнюю регрессию.
+
+Осталось и следующий шаг: sealed factual/AutoTube evidence resolver (frozen episode,
+config/production, original sources/claim ledger, final spoken/publisher proof, отдельная
+origin→local карта без изменения хешированных оригиналов); WorldCards/external assets,
+edited revision history, прежние C2.9 approvals и local model identities. Текущий архив
+явно отказывает неподдержанному до продвижения, не удаляет контекст и не подделывает
+проверку. История transfer повторяется с durable origin и сохраняет локальные изменения;
+это атомарность по файлам/retry, не общая транзакция. Windows end-to-end, paid API/4K
+остаются непроверенными. Полный проект по ТЗ не объявляется готовым; root объединяет
+scoped commits после freeze и продолжает остальные обязательные пункты.
+
+### 2026-10-17 — merged native Story transfer and executable reference rhythm
+
+- Integrated completed Story revision ZIP and exact cache dependency recording
+  without losing existing factual-spoken, publisher or reference-rhythm code.
+- Merged backend scenario group: 81 passed / 204.30 s. Three actual Chromium
+  scenarios passed with no skips in separate fresh stores: Story ZIP transfer,
+  reference profile transfer and executable rhythm. Portable browser runner now
+  creates the required second API/store automatically.
+- Added a combined real-media regression. It first reproduced refusal to export
+  a completed Story containing native `reference-montage` cache; the explicit
+  cache-directory contract now includes that existing type. Fresh import and
+  immediate cache-only rebuild passed /15.84 s with unchanged full PCM, image
+  and montage SHA, crossfade and fully decoded video/audio.
+- Evidence: docs/demo/v7/story-transfer-integration, story-transfer-merged.xml,
+  story-transfer-rhythm-first.xml and story-transfer-rhythm-final.xml. Synthetic
+  procedural media are not evidence of neural object animation quality.
+- The prior integration commit 4196051 is safely pushed to the development
+  branch; receipt is in docs/demo/v7/release-receipts/git-integration-checkpoint.json.
+  Main/release publication is separate and still awaits all release checks.
+- Next: active-course editing, reviewed publisher export and sealed factual
+  transfer; final Ubuntu release rerun is in progress. Full V7 remains incomplete.
+## Явная редакция действующего курса — B-L005459
+
+Добавлено «Изменить действующий курс»: typed request exact active ID/version,
+атомарная candidate-копия целого профиля/evidence без LLM/расходов/одобрения.
+Pending draft не перезаписывается; stale/другой/удалённый канал отклонён.
+Две параллельные попытки создают одну запись. Редактор сохраняет новую
+версию, применяет её отдельное одобрение; старый active, snapshots/jobs,
+money/unknown rows и разрешения до этого сохраняются. Копия не обновляет
+даты/expired discovery. UI различает explicit user, saved trust и legacy
+unknown approval; после смены канала поздний ответ не открывает чужой draft.
+
+Проверено: 38 Python passed / 5.35 с, build, настоящий Chromium/API:
+1 passed / 3.3 с. Собственная PNG/reference SHA, first_topics, edit/later/reload
+и новая точная версия проверены; новый render не создавался, scheduler,
+publishing и paid permission остались false. Первый browser report сохранён:
+его GET обогнал асинхронное сохранение; ожидание реального /edit исправлено.
+Доказательства docs/ACTIVE_COURSE_REVISION_V7_RU.md и course-revision*.xml,
+docs/demo/v7/course-revision/. Source-linked audit обновлён в узком объёме.
+
+Осталось: реальное художественное соответствие/fallback и несколько новых
+выпусков §27; это не доказывается редактором курса. Текущий API8925 PID453020,
+data /workspace/felinema-v7-evidence/course-revision-final-20261017. Предыдущие
+data/failed reports сохранены. Следующий шаг root: интегрировать после
+c9f79e9, общий regression/матрица; не объявлять full spec выполненным.
 
 ## 17 октября — factual hashtags и полный экспортный UTF-8 бюджет
 

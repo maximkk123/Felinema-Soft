@@ -1,6 +1,6 @@
 {
   "scope": "Actual browser queued pause, CAS scene edit and same-ID resume; real local procedural media/TTS/FFmpeg. Active-stage drain proved separately in Python integration; no paid live acceptance.",
-  "job_id": "29fcb8b4fd194935b72aa17919cade72",
+  "job_id": "471e84de53634385a955bfaeaf7a1ec3",
   "revision": 1,
   "saved_config": {
     "adapt_script": false,
@@ -60,6 +60,685 @@
     "character_mode": "auto",
     "characters": "Рыжий кот Феликс",
     "clip_seconds": 3,
+    "creative_selection": {
+      "policies": {},
+      "snapshot": {
+        "decisions": [
+          {
+            "effective": "cozy cinematic illustration",
+            "mode": "inherited",
+            "path": "visual_style",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": {},
+            "mode": "inherited",
+            "path": "style_profile",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "auto",
+            "mode": "inherited",
+            "path": "character_mode",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "Рыжий кот Феликс",
+            "mode": "inherited",
+            "path": "characters",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": [],
+            "mode": "inherited",
+            "path": "recurring_characters",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": false,
+            "mode": "inherited",
+            "path": "character_lock",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": [],
+            "mode": "inherited",
+            "path": "visual_references",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": [],
+            "mode": "inherited",
+            "path": "image_asset_ids",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "script",
+            "mode": "inherited",
+            "path": "input_mode",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "Кот уснул у окна.\n\nМоре шумит у далёкого маяка.",
+            "mode": "inherited",
+            "path": "script_text",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": [
+              {
+                "block_id": "home",
+                "clip_asset_id": null,
+                "heading": "Дом",
+                "image_asset_id": null,
+                "image_revision": 0,
+                "image_seed": null,
+                "motion_prompt": "",
+                "motion_revision": 0,
+                "motion_seed": null,
+                "target_duration_seconds": null,
+                "text": "Кот уснул у окна.",
+                "visual_prompt": "",
+                "visual_review": null,
+                "voice_revision": 0,
+                "voice_revision_scope": null
+              },
+              {
+                "block_id": "sea",
+                "clip_asset_id": null,
+                "heading": "Море",
+                "image_asset_id": null,
+                "image_revision": 0,
+                "image_seed": null,
+                "motion_prompt": "",
+                "motion_revision": 0,
+                "motion_seed": null,
+                "target_duration_seconds": null,
+                "text": "Море шумит у далёкого маяка.",
+                "visual_prompt": "",
+                "visual_review": null,
+                "voice_revision": 0,
+                "voice_revision_scope": null
+              }
+            ],
+            "mode": "inherited",
+            "path": "story_blocks",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "",
+            "mode": "inherited",
+            "path": "idea",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": false,
+            "mode": "inherited",
+            "path": "adapt_script",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 2,
+            "mode": "inherited",
+            "path": "generation_count",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "animated_scene_count",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "animation_block_ids",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "loop",
+            "mode": "inherited",
+            "path": "animation_mode",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 12,
+            "mode": "inherited",
+            "path": "target_duration_seconds",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "natural",
+            "mode": "inherited",
+            "path": "duration_mode",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 1,
+            "mode": "inherited",
+            "path": "duration_min_seconds",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 7200,
+            "mode": "inherited",
+            "path": "duration_max_seconds",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 0,
+            "mode": "inherited",
+            "path": "duration_tolerance_seconds",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 3,
+            "mode": "inherited",
+            "path": "clip_seconds",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "demo",
+            "mode": "inherited",
+            "path": "image_provider",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "fal-ai/flux/schnell",
+            "mode": "inherited",
+            "path": "image_model",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "gpt-image-2.5-sunburst-2026-09-08",
+            "mode": "inherited",
+            "path": "openai_image.model",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "high",
+            "mode": "inherited",
+            "path": "openai_image.quality",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "",
+            "mode": "inherited",
+            "path": "local_image.model_fingerprint",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "",
+            "mode": "inherited",
+            "path": "local_image.runtime_fingerprint",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "demo",
+            "mode": "inherited",
+            "path": "animation_provider",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "fal-ai/longcat-video/distilled/image-to-video/480p",
+            "mode": "inherited",
+            "path": "animation_model",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "auto",
+            "mode": "inherited",
+            "path": "text_provider",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "openai/gpt-4.1-mini",
+            "mode": "inherited",
+            "path": "text_model",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "",
+            "mode": "inherited",
+            "path": "gemini.model",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "",
+            "mode": "inherited",
+            "path": "openai_text.model",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "",
+            "mode": "inherited",
+            "path": "local_text_model",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "local",
+            "mode": "inherited",
+            "path": "tts_provider",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "fal-ai/inworld-tts",
+            "mode": "inherited",
+            "path": "tts_model",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "ru",
+            "mode": "inherited",
+            "path": "voice",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 160,
+            "mode": "inherited",
+            "path": "speech_speed",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "ru",
+            "mode": "inherited",
+            "path": "language",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "language_profile.script_language",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "language_profile.voice_locale",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "language_profile.subtitle_language",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "language_profile.packaging_language",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "audio.music_asset_id",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 0.18,
+            "mode": "inherited",
+            "path": "audio.music_volume",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": true,
+            "mode": "inherited",
+            "path": "audio.ducking",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": [],
+            "mode": "inherited",
+            "path": "audio.commentary",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": true,
+            "mode": "inherited",
+            "path": "subtitles",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "subtitle_style",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "custom",
+            "mode": "inherited",
+            "path": "image_size_mode",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 320,
+            "mode": "inherited",
+            "path": "image_width",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 320,
+            "mode": "inherited",
+            "path": "image_height",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "480p",
+            "mode": "inherited",
+            "path": "animation_resolution",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "480p",
+            "mode": "inherited",
+            "path": "output_resolution",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "square",
+            "mode": "inherited",
+            "path": "orientation",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 24,
+            "mode": "inherited",
+            "path": "fps",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "pad",
+            "mode": "inherited",
+            "path": "fit",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": false,
+            "mode": "inherited",
+            "path": "thumbnail",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": {
+              "accent_color": "#EAB092",
+              "background_color": "#14241F",
+              "channel_name": "",
+              "font": "DejaVu Sans",
+              "generation_prompt": "",
+              "image_focus": 0.5,
+              "opacity": 0.85,
+              "source": "scene",
+              "source_asset_id": null,
+              "subtitle": "",
+              "template_id": "cinematic",
+              "template_version": 1,
+              "text_color": "#FFFFFF",
+              "text_position": "auto",
+              "title": "",
+              "title_size": 72
+            },
+            "mode": "inherited",
+            "path": "thumbnail_style",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": {
+              "apply_to_animation": false,
+              "center_end": [
+                0.5,
+                0.5
+              ],
+              "center_start": [
+                0.5,
+                0.5
+              ],
+              "easing": "smooth",
+              "enabled": false,
+              "hold_end": 0,
+              "hold_start": 0,
+              "intensity": 1,
+              "preset": "auto",
+              "protected_regions": [],
+              "zoom_end": 1.12,
+              "zoom_start": 1
+            },
+            "mode": "inherited",
+            "path": "camera",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": {},
+            "mode": "inherited",
+            "path": "scene_camera",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": 42,
+            "mode": "inherited",
+            "path": "seed",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          },
+          {
+            "effective": "P6",
+            "mode": "inherited",
+            "path": "pipeline.profile_id",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
+          }
+        ],
+        "effective_sha256": "f556b664f909a12268ed0cc732e5186cbfb46682eaab87a9063e6944b78cc8fd",
+        "layers": [
+          "saved_user_settings"
+        ],
+        "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "snapshot_sha256": "5833e8a1f76ad4d2fc3d6bdbdc10599f3589af4d0c549ac246ee8417c9ef8000",
+        "values": {
+          "adapt_script": false,
+          "animated_scene_count": null,
+          "animation_block_ids": null,
+          "animation_mode": "loop",
+          "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+          "animation_provider": "demo",
+          "animation_resolution": "480p",
+          "audio.commentary": [],
+          "audio.ducking": true,
+          "audio.music_asset_id": null,
+          "audio.music_volume": 0.18,
+          "camera": {
+            "apply_to_animation": false,
+            "center_end": [
+              0.5,
+              0.5
+            ],
+            "center_start": [
+              0.5,
+              0.5
+            ],
+            "easing": "smooth",
+            "enabled": false,
+            "hold_end": 0,
+            "hold_start": 0,
+            "intensity": 1,
+            "preset": "auto",
+            "protected_regions": [],
+            "zoom_end": 1.12,
+            "zoom_start": 1
+          },
+          "character_lock": false,
+          "character_mode": "auto",
+          "characters": "Рыжий кот Феликс",
+          "clip_seconds": 3,
+          "duration_max_seconds": 7200,
+          "duration_min_seconds": 1,
+          "duration_mode": "natural",
+          "duration_tolerance_seconds": 0,
+          "fit": "pad",
+          "fps": 24,
+          "gemini.model": "",
+          "generation_count": 2,
+          "idea": "",
+          "image_asset_ids": [],
+          "image_height": 320,
+          "image_model": "fal-ai/flux/schnell",
+          "image_provider": "demo",
+          "image_size_mode": "custom",
+          "image_width": 320,
+          "input_mode": "script",
+          "language": "ru",
+          "language_profile.packaging_language": null,
+          "language_profile.script_language": null,
+          "language_profile.subtitle_language": null,
+          "language_profile.voice_locale": null,
+          "local_image.model_fingerprint": "",
+          "local_image.runtime_fingerprint": "",
+          "local_text_model": "",
+          "openai_image.model": "gpt-image-2.5-sunburst-2026-09-08",
+          "openai_image.quality": "high",
+          "openai_text.model": "",
+          "orientation": "square",
+          "output_resolution": "480p",
+          "pipeline.profile_id": "P6",
+          "recurring_characters": [],
+          "scene_camera": {},
+          "script_text": "Кот уснул у окна.\n\nМоре шумит у далёкого маяка.",
+          "seed": 42,
+          "speech_speed": 160,
+          "story_blocks": [
+            {
+              "block_id": "home",
+              "clip_asset_id": null,
+              "heading": "Дом",
+              "image_asset_id": null,
+              "image_revision": 0,
+              "image_seed": null,
+              "motion_prompt": "",
+              "motion_revision": 0,
+              "motion_seed": null,
+              "target_duration_seconds": null,
+              "text": "Кот уснул у окна.",
+              "visual_prompt": "",
+              "visual_review": null,
+              "voice_revision": 0,
+              "voice_revision_scope": null
+            },
+            {
+              "block_id": "sea",
+              "clip_asset_id": null,
+              "heading": "Море",
+              "image_asset_id": null,
+              "image_revision": 0,
+              "image_seed": null,
+              "motion_prompt": "",
+              "motion_revision": 0,
+              "motion_seed": null,
+              "target_duration_seconds": null,
+              "text": "Море шумит у далёкого маяка.",
+              "visual_prompt": "",
+              "visual_review": null,
+              "voice_revision": 0,
+              "voice_revision_scope": null
+            }
+          ],
+          "style_profile": {},
+          "subtitle_style": null,
+          "subtitles": true,
+          "target_duration_seconds": 12,
+          "text_model": "openai/gpt-4.1-mini",
+          "text_provider": "auto",
+          "thumbnail": false,
+          "thumbnail_style": {
+            "accent_color": "#EAB092",
+            "background_color": "#14241F",
+            "channel_name": "",
+            "font": "DejaVu Sans",
+            "generation_prompt": "",
+            "image_focus": 0.5,
+            "opacity": 0.85,
+            "source": "scene",
+            "source_asset_id": null,
+            "subtitle": "",
+            "template_id": "cinematic",
+            "template_version": 1,
+            "text_color": "#FFFFFF",
+            "text_position": "auto",
+            "title": "",
+            "title_size": 72
+          },
+          "tts_model": "fal-ai/inworld-tts",
+          "tts_provider": "local",
+          "visual_references": [],
+          "visual_style": "cozy cinematic illustration",
+          "voice": "ru"
+        },
+        "version": 1
+      },
+      "version": 1
+    },
     "duration_max_seconds": 7200,
     "duration_min_seconds": 1,
     "duration_mode": "natural",
@@ -199,7 +878,7 @@
         "candidate_ids": [
           "P6"
         ],
-        "checked_at": "2026-10-15T21:12:16.392447+00:00",
+        "checked_at": "2026-10-17T21:29:48.792136+00:00",
         "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
         "selected_id": "P6",
         "selection_mode": "manual",
@@ -209,7 +888,9 @@
       "template_id": null,
       "template_version": null
     },
+    "pronunciation": null,
     "recurring_characters": [],
+    "reference_profiles": [],
     "safety_margin": 0.15,
     "scene_camera": {},
     "script_source": "user",
@@ -302,10 +983,17 @@
     "tts_provider": "local",
     "visual_references": [],
     "visual_style": "cozy cinematic illustration",
-    "voice": "ru"
+    "voice": "ru",
+    "world_state": {
+      "entities": [],
+      "id": "story-world",
+      "scenes": [],
+      "schema_version": 1,
+      "version": 1
+    }
   },
   "history": {
-    "job_id": "29fcb8b4fd194935b72aa17919cade72",
+    "job_id": "471e84de53634385a955bfaeaf7a1ec3",
     "revision": 1,
     "status": "completed",
     "entries": [
@@ -369,6 +1057,685 @@
           "character_mode": "auto",
           "characters": "Рыжий кот Феликс",
           "clip_seconds": 3,
+          "creative_selection": {
+            "policies": {},
+            "snapshot": {
+              "decisions": [
+                {
+                  "effective": "cozy cinematic illustration",
+                  "mode": "inherited",
+                  "path": "visual_style",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": {},
+                  "mode": "inherited",
+                  "path": "style_profile",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "auto",
+                  "mode": "inherited",
+                  "path": "character_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "Рыжий кот Феликс",
+                  "mode": "inherited",
+                  "path": "characters",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [],
+                  "mode": "inherited",
+                  "path": "recurring_characters",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": false,
+                  "mode": "inherited",
+                  "path": "character_lock",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [],
+                  "mode": "inherited",
+                  "path": "visual_references",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [],
+                  "mode": "inherited",
+                  "path": "image_asset_ids",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "script",
+                  "mode": "inherited",
+                  "path": "input_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "Кот уснул у окна.\n\nМоре шумит у далёкого маяка.",
+                  "mode": "inherited",
+                  "path": "script_text",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [
+                    {
+                      "block_id": "home",
+                      "clip_asset_id": null,
+                      "heading": "Дом",
+                      "image_asset_id": null,
+                      "image_revision": 0,
+                      "image_seed": null,
+                      "motion_prompt": "",
+                      "motion_revision": 0,
+                      "motion_seed": null,
+                      "target_duration_seconds": null,
+                      "text": "Кот уснул у окна.",
+                      "visual_prompt": "",
+                      "visual_review": null,
+                      "voice_revision": 0,
+                      "voice_revision_scope": null
+                    },
+                    {
+                      "block_id": "sea",
+                      "clip_asset_id": null,
+                      "heading": "Море",
+                      "image_asset_id": null,
+                      "image_revision": 0,
+                      "image_seed": null,
+                      "motion_prompt": "",
+                      "motion_revision": 0,
+                      "motion_seed": null,
+                      "target_duration_seconds": null,
+                      "text": "Море шумит у далёкого маяка.",
+                      "visual_prompt": "",
+                      "visual_review": null,
+                      "voice_revision": 0,
+                      "voice_revision_scope": null
+                    }
+                  ],
+                  "mode": "inherited",
+                  "path": "story_blocks",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "idea",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": false,
+                  "mode": "inherited",
+                  "path": "adapt_script",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 2,
+                  "mode": "inherited",
+                  "path": "generation_count",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "animated_scene_count",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "animation_block_ids",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "loop",
+                  "mode": "inherited",
+                  "path": "animation_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 12,
+                  "mode": "inherited",
+                  "path": "target_duration_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "natural",
+                  "mode": "inherited",
+                  "path": "duration_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 1,
+                  "mode": "inherited",
+                  "path": "duration_min_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 7200,
+                  "mode": "inherited",
+                  "path": "duration_max_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 0,
+                  "mode": "inherited",
+                  "path": "duration_tolerance_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 3,
+                  "mode": "inherited",
+                  "path": "clip_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "demo",
+                  "mode": "inherited",
+                  "path": "image_provider",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "fal-ai/flux/schnell",
+                  "mode": "inherited",
+                  "path": "image_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "gpt-image-2.5-sunburst-2026-09-08",
+                  "mode": "inherited",
+                  "path": "openai_image.model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "high",
+                  "mode": "inherited",
+                  "path": "openai_image.quality",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "local_image.model_fingerprint",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "local_image.runtime_fingerprint",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "demo",
+                  "mode": "inherited",
+                  "path": "animation_provider",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "fal-ai/longcat-video/distilled/image-to-video/480p",
+                  "mode": "inherited",
+                  "path": "animation_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "auto",
+                  "mode": "inherited",
+                  "path": "text_provider",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "openai/gpt-4.1-mini",
+                  "mode": "inherited",
+                  "path": "text_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "gemini.model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "openai_text.model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "local_text_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "local",
+                  "mode": "inherited",
+                  "path": "tts_provider",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "fal-ai/inworld-tts",
+                  "mode": "inherited",
+                  "path": "tts_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "ru",
+                  "mode": "inherited",
+                  "path": "voice",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 160,
+                  "mode": "inherited",
+                  "path": "speech_speed",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "ru",
+                  "mode": "inherited",
+                  "path": "language",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "language_profile.script_language",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "language_profile.voice_locale",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "language_profile.subtitle_language",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "language_profile.packaging_language",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "audio.music_asset_id",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 0.18,
+                  "mode": "inherited",
+                  "path": "audio.music_volume",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": true,
+                  "mode": "inherited",
+                  "path": "audio.ducking",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [],
+                  "mode": "inherited",
+                  "path": "audio.commentary",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": true,
+                  "mode": "inherited",
+                  "path": "subtitles",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "subtitle_style",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "custom",
+                  "mode": "inherited",
+                  "path": "image_size_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 320,
+                  "mode": "inherited",
+                  "path": "image_width",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 320,
+                  "mode": "inherited",
+                  "path": "image_height",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "480p",
+                  "mode": "inherited",
+                  "path": "animation_resolution",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "480p",
+                  "mode": "inherited",
+                  "path": "output_resolution",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "square",
+                  "mode": "inherited",
+                  "path": "orientation",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 24,
+                  "mode": "inherited",
+                  "path": "fps",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "pad",
+                  "mode": "inherited",
+                  "path": "fit",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": false,
+                  "mode": "inherited",
+                  "path": "thumbnail",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": {
+                    "accent_color": "#EAB092",
+                    "background_color": "#14241F",
+                    "channel_name": "",
+                    "font": "DejaVu Sans",
+                    "generation_prompt": "",
+                    "image_focus": 0.5,
+                    "opacity": 0.85,
+                    "source": "scene",
+                    "source_asset_id": null,
+                    "subtitle": "",
+                    "template_id": "cinematic",
+                    "template_version": 1,
+                    "text_color": "#FFFFFF",
+                    "text_position": "auto",
+                    "title": "",
+                    "title_size": 72
+                  },
+                  "mode": "inherited",
+                  "path": "thumbnail_style",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": {
+                    "apply_to_animation": false,
+                    "center_end": [
+                      0.5,
+                      0.5
+                    ],
+                    "center_start": [
+                      0.5,
+                      0.5
+                    ],
+                    "easing": "smooth",
+                    "enabled": false,
+                    "hold_end": 0,
+                    "hold_start": 0,
+                    "intensity": 1,
+                    "preset": "auto",
+                    "protected_regions": [],
+                    "zoom_end": 1.12,
+                    "zoom_start": 1
+                  },
+                  "mode": "inherited",
+                  "path": "camera",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": {},
+                  "mode": "inherited",
+                  "path": "scene_camera",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 42,
+                  "mode": "inherited",
+                  "path": "seed",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "P6",
+                  "mode": "inherited",
+                  "path": "pipeline.profile_id",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                }
+              ],
+              "effective_sha256": "f556b664f909a12268ed0cc732e5186cbfb46682eaab87a9063e6944b78cc8fd",
+              "layers": [
+                "saved_user_settings"
+              ],
+              "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "snapshot_sha256": "5833e8a1f76ad4d2fc3d6bdbdc10599f3589af4d0c549ac246ee8417c9ef8000",
+              "values": {
+                "adapt_script": false,
+                "animated_scene_count": null,
+                "animation_block_ids": null,
+                "animation_mode": "loop",
+                "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+                "animation_provider": "demo",
+                "animation_resolution": "480p",
+                "audio.commentary": [],
+                "audio.ducking": true,
+                "audio.music_asset_id": null,
+                "audio.music_volume": 0.18,
+                "camera": {
+                  "apply_to_animation": false,
+                  "center_end": [
+                    0.5,
+                    0.5
+                  ],
+                  "center_start": [
+                    0.5,
+                    0.5
+                  ],
+                  "easing": "smooth",
+                  "enabled": false,
+                  "hold_end": 0,
+                  "hold_start": 0,
+                  "intensity": 1,
+                  "preset": "auto",
+                  "protected_regions": [],
+                  "zoom_end": 1.12,
+                  "zoom_start": 1
+                },
+                "character_lock": false,
+                "character_mode": "auto",
+                "characters": "Рыжий кот Феликс",
+                "clip_seconds": 3,
+                "duration_max_seconds": 7200,
+                "duration_min_seconds": 1,
+                "duration_mode": "natural",
+                "duration_tolerance_seconds": 0,
+                "fit": "pad",
+                "fps": 24,
+                "gemini.model": "",
+                "generation_count": 2,
+                "idea": "",
+                "image_asset_ids": [],
+                "image_height": 320,
+                "image_model": "fal-ai/flux/schnell",
+                "image_provider": "demo",
+                "image_size_mode": "custom",
+                "image_width": 320,
+                "input_mode": "script",
+                "language": "ru",
+                "language_profile.packaging_language": null,
+                "language_profile.script_language": null,
+                "language_profile.subtitle_language": null,
+                "language_profile.voice_locale": null,
+                "local_image.model_fingerprint": "",
+                "local_image.runtime_fingerprint": "",
+                "local_text_model": "",
+                "openai_image.model": "gpt-image-2.5-sunburst-2026-09-08",
+                "openai_image.quality": "high",
+                "openai_text.model": "",
+                "orientation": "square",
+                "output_resolution": "480p",
+                "pipeline.profile_id": "P6",
+                "recurring_characters": [],
+                "scene_camera": {},
+                "script_text": "Кот уснул у окна.\n\nМоре шумит у далёкого маяка.",
+                "seed": 42,
+                "speech_speed": 160,
+                "story_blocks": [
+                  {
+                    "block_id": "home",
+                    "clip_asset_id": null,
+                    "heading": "Дом",
+                    "image_asset_id": null,
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "Кот уснул у окна.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  },
+                  {
+                    "block_id": "sea",
+                    "clip_asset_id": null,
+                    "heading": "Море",
+                    "image_asset_id": null,
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "Море шумит у далёкого маяка.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  }
+                ],
+                "style_profile": {},
+                "subtitle_style": null,
+                "subtitles": true,
+                "target_duration_seconds": 12,
+                "text_model": "openai/gpt-4.1-mini",
+                "text_provider": "auto",
+                "thumbnail": false,
+                "thumbnail_style": {
+                  "accent_color": "#EAB092",
+                  "background_color": "#14241F",
+                  "channel_name": "",
+                  "font": "DejaVu Sans",
+                  "generation_prompt": "",
+                  "image_focus": 0.5,
+                  "opacity": 0.85,
+                  "source": "scene",
+                  "source_asset_id": null,
+                  "subtitle": "",
+                  "template_id": "cinematic",
+                  "template_version": 1,
+                  "text_color": "#FFFFFF",
+                  "text_position": "auto",
+                  "title": "",
+                  "title_size": 72
+                },
+                "tts_model": "fal-ai/inworld-tts",
+                "tts_provider": "local",
+                "visual_references": [],
+                "visual_style": "cozy cinematic illustration",
+                "voice": "ru"
+              },
+              "version": 1
+            },
+            "version": 1
+          },
           "duration_max_seconds": 7200,
           "duration_min_seconds": 1,
           "duration_mode": "natural",
@@ -508,7 +1875,7 @@
               "candidate_ids": [
                 "P6"
               ],
-              "checked_at": "2026-10-15T21:12:16.392447+00:00",
+              "checked_at": "2026-10-17T21:29:48.792136+00:00",
               "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
               "selected_id": "P6",
               "selection_mode": "manual",
@@ -518,7 +1885,9 @@
             "template_id": null,
             "template_version": null
           },
+          "pronunciation": null,
           "recurring_characters": [],
+          "reference_profiles": [],
           "safety_margin": 0.15,
           "scene_camera": {},
           "script_source": "user",
@@ -611,9 +1980,16 @@
           "tts_provider": "local",
           "visual_references": [],
           "visual_style": "cozy cinematic illustration",
-          "voice": "ru"
+          "voice": "ru",
+          "world_state": {
+            "entities": [],
+            "id": "story-world",
+            "scenes": [],
+            "schema_version": 1,
+            "version": 1
+          }
         },
-        "created": "2026-10-15T21:12:17.481561+00:00",
+        "created": "2026-10-17T21:29:50.968371+00:00",
         "snapshot": null
       },
       {
@@ -676,6 +2052,685 @@
           "character_mode": "auto",
           "characters": "Рыжий кот Феликс",
           "clip_seconds": 3,
+          "creative_selection": {
+            "policies": {},
+            "snapshot": {
+              "decisions": [
+                {
+                  "effective": "cozy cinematic illustration",
+                  "mode": "inherited",
+                  "path": "visual_style",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": {},
+                  "mode": "inherited",
+                  "path": "style_profile",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "auto",
+                  "mode": "inherited",
+                  "path": "character_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "Рыжий кот Феликс",
+                  "mode": "inherited",
+                  "path": "characters",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [],
+                  "mode": "inherited",
+                  "path": "recurring_characters",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": false,
+                  "mode": "inherited",
+                  "path": "character_lock",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [],
+                  "mode": "inherited",
+                  "path": "visual_references",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [],
+                  "mode": "inherited",
+                  "path": "image_asset_ids",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "script",
+                  "mode": "inherited",
+                  "path": "input_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "Кот уснул у окна.\n\nМоре тихо шумит.",
+                  "mode": "inherited",
+                  "path": "script_text",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [
+                    {
+                      "block_id": "home",
+                      "clip_asset_id": null,
+                      "heading": "Дом",
+                      "image_asset_id": null,
+                      "image_revision": 0,
+                      "image_seed": null,
+                      "motion_prompt": "",
+                      "motion_revision": 0,
+                      "motion_seed": null,
+                      "target_duration_seconds": null,
+                      "text": "Кот уснул у окна.",
+                      "visual_prompt": "",
+                      "visual_review": null,
+                      "voice_revision": 0,
+                      "voice_revision_scope": null
+                    },
+                    {
+                      "block_id": "sea",
+                      "clip_asset_id": null,
+                      "heading": "Море",
+                      "image_asset_id": null,
+                      "image_revision": 0,
+                      "image_seed": null,
+                      "motion_prompt": "",
+                      "motion_revision": 0,
+                      "motion_seed": null,
+                      "target_duration_seconds": null,
+                      "text": "Море тихо шумит.",
+                      "visual_prompt": "",
+                      "visual_review": null,
+                      "voice_revision": 0,
+                      "voice_revision_scope": null
+                    }
+                  ],
+                  "mode": "inherited",
+                  "path": "story_blocks",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "idea",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": false,
+                  "mode": "inherited",
+                  "path": "adapt_script",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 2,
+                  "mode": "inherited",
+                  "path": "generation_count",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "animated_scene_count",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "animation_block_ids",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "loop",
+                  "mode": "inherited",
+                  "path": "animation_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 12,
+                  "mode": "inherited",
+                  "path": "target_duration_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "natural",
+                  "mode": "inherited",
+                  "path": "duration_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 1,
+                  "mode": "inherited",
+                  "path": "duration_min_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 7200,
+                  "mode": "inherited",
+                  "path": "duration_max_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 0,
+                  "mode": "inherited",
+                  "path": "duration_tolerance_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 3,
+                  "mode": "inherited",
+                  "path": "clip_seconds",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "demo",
+                  "mode": "inherited",
+                  "path": "image_provider",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "fal-ai/flux/schnell",
+                  "mode": "inherited",
+                  "path": "image_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "gpt-image-2.5-sunburst-2026-09-08",
+                  "mode": "inherited",
+                  "path": "openai_image.model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "high",
+                  "mode": "inherited",
+                  "path": "openai_image.quality",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "local_image.model_fingerprint",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "local_image.runtime_fingerprint",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "demo",
+                  "mode": "inherited",
+                  "path": "animation_provider",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "fal-ai/longcat-video/distilled/image-to-video/480p",
+                  "mode": "inherited",
+                  "path": "animation_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "auto",
+                  "mode": "inherited",
+                  "path": "text_provider",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "openai/gpt-4.1-mini",
+                  "mode": "inherited",
+                  "path": "text_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "gemini.model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "openai_text.model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "",
+                  "mode": "inherited",
+                  "path": "local_text_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "local",
+                  "mode": "inherited",
+                  "path": "tts_provider",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "fal-ai/inworld-tts",
+                  "mode": "inherited",
+                  "path": "tts_model",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "ru",
+                  "mode": "inherited",
+                  "path": "voice",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 160,
+                  "mode": "inherited",
+                  "path": "speech_speed",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "ru",
+                  "mode": "inherited",
+                  "path": "language",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "language_profile.script_language",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "language_profile.voice_locale",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "language_profile.subtitle_language",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "language_profile.packaging_language",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "audio.music_asset_id",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 0.18,
+                  "mode": "inherited",
+                  "path": "audio.music_volume",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": true,
+                  "mode": "inherited",
+                  "path": "audio.ducking",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": [],
+                  "mode": "inherited",
+                  "path": "audio.commentary",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": true,
+                  "mode": "inherited",
+                  "path": "subtitles",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "subtitle_style",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "custom",
+                  "mode": "inherited",
+                  "path": "image_size_mode",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 320,
+                  "mode": "inherited",
+                  "path": "image_width",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 320,
+                  "mode": "inherited",
+                  "path": "image_height",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "480p",
+                  "mode": "inherited",
+                  "path": "animation_resolution",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "480p",
+                  "mode": "inherited",
+                  "path": "output_resolution",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "square",
+                  "mode": "inherited",
+                  "path": "orientation",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 24,
+                  "mode": "inherited",
+                  "path": "fps",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "pad",
+                  "mode": "inherited",
+                  "path": "fit",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": false,
+                  "mode": "inherited",
+                  "path": "thumbnail",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": {
+                    "accent_color": "#EAB092",
+                    "background_color": "#14241F",
+                    "channel_name": "",
+                    "font": "DejaVu Sans",
+                    "generation_prompt": "",
+                    "image_focus": 0.5,
+                    "opacity": 0.85,
+                    "source": "scene",
+                    "source_asset_id": null,
+                    "subtitle": "",
+                    "template_id": "cinematic",
+                    "template_version": 1,
+                    "text_color": "#FFFFFF",
+                    "text_position": "auto",
+                    "title": "",
+                    "title_size": 72
+                  },
+                  "mode": "inherited",
+                  "path": "thumbnail_style",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": {
+                    "apply_to_animation": false,
+                    "center_end": [
+                      0.5,
+                      0.5
+                    ],
+                    "center_start": [
+                      0.5,
+                      0.5
+                    ],
+                    "easing": "smooth",
+                    "enabled": false,
+                    "hold_end": 0,
+                    "hold_start": 0,
+                    "intensity": 1,
+                    "preset": "auto",
+                    "protected_regions": [],
+                    "zoom_end": 1.12,
+                    "zoom_start": 1
+                  },
+                  "mode": "inherited",
+                  "path": "camera",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": {},
+                  "mode": "inherited",
+                  "path": "scene_camera",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": 42,
+                  "mode": "inherited",
+                  "path": "seed",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                },
+                {
+                  "effective": "P6",
+                  "mode": "inherited",
+                  "path": "pipeline.profile_id",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
+                }
+              ],
+              "effective_sha256": "0d10111d1b79632a888b1071f34160affa0c2770330c4e8b3852a6a4c52e070c",
+              "layers": [
+                "saved_user_settings"
+              ],
+              "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "snapshot_sha256": "b023ba57e9f06ecb1ba044f7d2dfb64d7b6d65dfe4af9f74954d57bb20b4a77c",
+              "values": {
+                "adapt_script": false,
+                "animated_scene_count": null,
+                "animation_block_ids": null,
+                "animation_mode": "loop",
+                "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+                "animation_provider": "demo",
+                "animation_resolution": "480p",
+                "audio.commentary": [],
+                "audio.ducking": true,
+                "audio.music_asset_id": null,
+                "audio.music_volume": 0.18,
+                "camera": {
+                  "apply_to_animation": false,
+                  "center_end": [
+                    0.5,
+                    0.5
+                  ],
+                  "center_start": [
+                    0.5,
+                    0.5
+                  ],
+                  "easing": "smooth",
+                  "enabled": false,
+                  "hold_end": 0,
+                  "hold_start": 0,
+                  "intensity": 1,
+                  "preset": "auto",
+                  "protected_regions": [],
+                  "zoom_end": 1.12,
+                  "zoom_start": 1
+                },
+                "character_lock": false,
+                "character_mode": "auto",
+                "characters": "Рыжий кот Феликс",
+                "clip_seconds": 3,
+                "duration_max_seconds": 7200,
+                "duration_min_seconds": 1,
+                "duration_mode": "natural",
+                "duration_tolerance_seconds": 0,
+                "fit": "pad",
+                "fps": 24,
+                "gemini.model": "",
+                "generation_count": 2,
+                "idea": "",
+                "image_asset_ids": [],
+                "image_height": 320,
+                "image_model": "fal-ai/flux/schnell",
+                "image_provider": "demo",
+                "image_size_mode": "custom",
+                "image_width": 320,
+                "input_mode": "script",
+                "language": "ru",
+                "language_profile.packaging_language": null,
+                "language_profile.script_language": null,
+                "language_profile.subtitle_language": null,
+                "language_profile.voice_locale": null,
+                "local_image.model_fingerprint": "",
+                "local_image.runtime_fingerprint": "",
+                "local_text_model": "",
+                "openai_image.model": "gpt-image-2.5-sunburst-2026-09-08",
+                "openai_image.quality": "high",
+                "openai_text.model": "",
+                "orientation": "square",
+                "output_resolution": "480p",
+                "pipeline.profile_id": "P6",
+                "recurring_characters": [],
+                "scene_camera": {},
+                "script_text": "Кот уснул у окна.\n\nМоре тихо шумит.",
+                "seed": 42,
+                "speech_speed": 160,
+                "story_blocks": [
+                  {
+                    "block_id": "home",
+                    "clip_asset_id": null,
+                    "heading": "Дом",
+                    "image_asset_id": null,
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "Кот уснул у окна.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  },
+                  {
+                    "block_id": "sea",
+                    "clip_asset_id": null,
+                    "heading": "Море",
+                    "image_asset_id": null,
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "Море тихо шумит.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  }
+                ],
+                "style_profile": {},
+                "subtitle_style": null,
+                "subtitles": true,
+                "target_duration_seconds": 12,
+                "text_model": "openai/gpt-4.1-mini",
+                "text_provider": "auto",
+                "thumbnail": false,
+                "thumbnail_style": {
+                  "accent_color": "#EAB092",
+                  "background_color": "#14241F",
+                  "channel_name": "",
+                  "font": "DejaVu Sans",
+                  "generation_prompt": "",
+                  "image_focus": 0.5,
+                  "opacity": 0.85,
+                  "source": "scene",
+                  "source_asset_id": null,
+                  "subtitle": "",
+                  "template_id": "cinematic",
+                  "template_version": 1,
+                  "text_color": "#FFFFFF",
+                  "text_position": "auto",
+                  "title": "",
+                  "title_size": 72
+                },
+                "tts_model": "fal-ai/inworld-tts",
+                "tts_provider": "local",
+                "visual_references": [],
+                "visual_style": "cozy cinematic illustration",
+                "voice": "ru"
+              },
+              "version": 1
+            },
+            "version": 1
+          },
           "duration_max_seconds": 7200,
           "duration_min_seconds": 1,
           "duration_mode": "natural",
@@ -815,7 +2870,7 @@
               "candidate_ids": [
                 "P6"
               ],
-              "checked_at": "2026-10-15T21:12:16.392447+00:00",
+              "checked_at": "2026-10-17T21:29:48.792136+00:00",
               "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
               "selected_id": "P6",
               "selection_mode": "manual",
@@ -825,7 +2880,9 @@
             "template_id": null,
             "template_version": null
           },
+          "pronunciation": null,
           "recurring_characters": [],
+          "reference_profiles": [],
           "safety_margin": 0.15,
           "scene_camera": {},
           "script_source": "user",
@@ -918,19 +2975,26 @@
           "tts_provider": "local",
           "visual_references": [],
           "visual_style": "cozy cinematic illustration",
-          "voice": "ru"
+          "voice": "ru",
+          "world_state": {
+            "entities": [],
+            "id": "story-world",
+            "scenes": [],
+            "schema_version": 1,
+            "version": 1
+          }
         },
-        "created": "2026-10-15T21:12:16.409357+00:00",
+        "created": "2026-10-17T21:29:48.839778+00:00",
         "snapshot": {
-          "bytes": 6513,
-          "file": "history/revision-000000-9b484e14af6643dd85f9fcbe249ad19c.zip",
-          "sha256": "777340a125e57803ad3598893d192b8e4d12ecb8d49c1ad35333426e0a9e1fcb"
+          "bytes": 25856,
+          "file": "history/revision-000000-a8e201d93f5c4b938313e2c01ac22c8e.zip",
+          "sha256": "84f8c01df84ca5a50c8904f8dd697b4298c2d57226f863ce05c7b5b92d07b141"
         }
       }
     ]
   },
   "cards": {
-    "job_id": "29fcb8b4fd194935b72aa17919cade72",
+    "job_id": "471e84de53634385a955bfaeaf7a1ec3",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -957,7 +3021,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/home/media/image/0",
+          "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/home/media/image/0",
           "seed": 42
         },
         "voice": {
@@ -969,7 +3033,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/home/media/voice/0"
+          "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/home/media/voice/0"
         },
         "clips": [
           {
@@ -1013,7 +3077,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/home/media/clip/0",
+            "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/home/media/clip/0",
             "seed": 42
           }
         ],
@@ -1024,6 +3088,14 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
         },
         "visual_review": {
           "source_available": true,
@@ -1060,7 +3132,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/sea/media/image/0",
+          "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/sea/media/image/0",
           "seed": 43
         },
         "voice": {
@@ -1072,7 +3144,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/sea/media/voice/0"
+          "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/sea/media/voice/0"
         },
         "clips": [
           {
@@ -1116,7 +3188,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/29fcb8b4fd194935b72aa17919cade72/scenes/sea/media/clip/0",
+            "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/sea/media/clip/0",
             "seed": 1042
           }
         ],
@@ -1127,6 +3199,14 @@
           "batch_hold_count": 0,
           "batch_reserved_usd": 0,
           "billing_reconciled": false
+        },
+        "world_state": {
+          "entry": {},
+          "rendered": {},
+          "exit": {},
+          "events": [],
+          "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "visual_identity_verified": false
         },
         "visual_review": {
           "source_available": true,
@@ -1156,7 +3236,7 @@
         "text": "Кот уснул у окна.",
         "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Кот уснул у окна.",
         "visual_review": {
-          "source_id": "5c64b4a09e9b861fb994173b6edde1421a0dc531dcf67f6f52e82a8596e5cc2e",
+          "source_id": "c02c342c6e13f47b210871e30025a87c2fe123bc74d87cec04914911f7c5a5ad",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -1176,7 +3256,7 @@
         "text": "Море шумит у далёкого маяка.",
         "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Море шумит у далёкого маяка.",
         "visual_review": {
-          "source_id": "9b42dc9f3c88ca52842526bcd37440fb34567d675bf19d6750a1f16b7c871bb2",
+          "source_id": "7096db62a7752fb01aa455f8f2486b034acee53d4743ec29442f659502d27427",
           "approved_for": null
         },
         "voice_revision": 0,

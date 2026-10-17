@@ -14,6 +14,7 @@ from pydantic import BaseModel,ConfigDict,Field,model_validator
 from .providers import ProviderError,get_model
 from .cloud import pricing_model,_money,BudgetLedger
 from .money_allocation import allocate_usd
+from .account_admission import AccountRequestLimits
 
 
 class Strict(BaseModel):
@@ -96,7 +97,8 @@ class AccountPlan(Strict):
     account_id:str=Field(min_length=1,max_length=200)
     provider:str=Field(min_length=1,max_length=100)
     name:str=Field(default='Пользовательский тариф',max_length=200)
-    api_access:bool=True
+    api_access:bool|None=True
+    request_limits:AccountRequestLimits=Field(default_factory=AccountRequestLimits)
     monthly_fee_usd:float=Field(default=0,ge=0,le=1000000)
     annual_upfront_usd:float|None=Field(default=None,ge=0,le=12000000)
     annual_payment_due:bool=False
@@ -477,8 +479,8 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
         if len(providers)>1 or plan and providers and providers!={plan.provider}:
             raise ProviderError('Общий платёжный аккаунт '+account_id+' не может смешивать квоты разных провайдеров.')
         known=all(x['amount'] is not None for x in usage)
-        if plan and not plan.api_access and usage:
-            known=False;warnings.append('Подписка '+account_id+' не предоставляет API; она не является исполнителем AutoTube.')
+        if plan and plan.api_access is not True and usage:
+            known=False;warnings.append('Подписка '+account_id+(' не предоставляет API; она не является исполнителем AutoTube.' if plan.api_access is False else ': доступ к API неизвестен; пригодность тарифа для AutoTube не подтверждена.'))
         subtotal=sum((x['amount'] or Decimal(0) for x in usage),Decimal(0))
         subscription=Decimal(str(plan.annual_upfront_usd))/12 if plan and plan.annual_upfront_usd is not None else Decimal(str(plan.monthly_fee_usd)) if plan else Decimal(0)
         coverage=Decimal(0);prepaid=Decimal(0);extra_credit=Decimal(0)
@@ -531,6 +533,8 @@ def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path):
                         'prepaid_used_usd':_round(prepaid) if known else None,'cash_payment_usd':_round(payment) if known else None,
                         'remaining_prepaid_usd':_round((max(Decimal(0),Decimal(str(plan.prepaid_balance_usd if plan else 0))-prepaid) if not plan or not plan.prepaid_expires or plan.prepaid_expires>=month_end else Decimal(0))+max(Decimal(0),topup-missing)) if known else None,
                         'allocated_to_channels':breakdown,'source':plan.source if plan else None,'checked_at':plan.checked_at.isoformat() if plan and plan.checked_at else None,
+                        'request_limits':plan.request_limits.model_dump() if plan else AccountRequestLimits().model_dump(),
+                        'request_limit_basis':'user_entered_applied_account_ceiling' if plan else 'unknown',
                         'tariff_status':'user_estimate' if plan and plan.user_estimate else 'reviewed' if plan else 'model_catalog'})
         if not known:
             for row in channel_rows:

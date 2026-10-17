@@ -19,6 +19,8 @@ def _public(value):
 
 
 def register_story_reference_api(app, directory, store):
+    from .story_reference_archives import register_reference_archives, profile_origin
+    register_reference_archives(app,directory,store)
     def source(request):
         asset=store.asset(request.asset_id)
         if asset["category"] not in {"image","video"}:
@@ -39,7 +41,8 @@ def register_story_reference_api(app, directory, store):
 
     @app.post("/api/story/references/analyze")
     def analyze(body:ReferenceAnalysisRequest):
-        return _public(analyze_reference(source(body),directory,body))
+        value=analyze_reference(source(body),directory,body)
+        return {**_public(value),'archive_origin':profile_origin(directory,value['id'])}
 
     @app.get("/api/story/references/analyses/{ident}")
     def read(ident:str):
@@ -47,7 +50,7 @@ def register_story_reference_api(app, directory, store):
         value=read_analysis(directory,ident)
         if value["status"]=="running" and (root/"progress.json").exists():
             value.update(json.loads(contained_file(root,"progress.json").read_text(encoding="utf-8")))
-        return _public(value)
+        return {**_public(value),'archive_origin':profile_origin(directory,ident)}
 
     @app.post("/api/story/references/analyses/{ident}/cancel")
     def cancel(ident:str):
@@ -72,13 +75,14 @@ def register_story_reference_api(app, directory, store):
 
     @app.post("/api/story/references/profiles")
     def approve(body:ProfileApproval):
-        return approve_profile(directory,body)
+        value=approve_profile(directory,body)
+        return {**value,'archive_origin':profile_origin(directory,value['id'])}
 
     @app.get("/api/story/references/profiles/{ident}")
     def latest_profile(ident:str):
         index=json.loads(contained_file(_root(directory,ident),"index.json").read_text(encoding="utf-8"))
-        return read_profile(directory,ident,index["latest_revision"])
+        return {**read_profile(directory,ident,index["latest_revision"]),'archive_origin':profile_origin(directory,ident)}
 
     @app.get("/api/story/references/profiles/{ident}/revisions/{revision}")
     def profile(ident:str,revision:int):
-        return read_profile(directory,ident,revision)
+        return {**read_profile(directory,ident,revision),'archive_origin':profile_origin(directory,ident)}

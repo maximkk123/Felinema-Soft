@@ -1,0 +1,302 @@
+{
+  "old_active": {
+    "id": "7784a31170274f829a3fce71e9f6bb99",
+    "channel": "main",
+    "version": 1,
+    "state": "active",
+    "profile": {
+      "niche": "Истории старого маяка",
+      "brief": "Истории старого маяка",
+      "language": "ru",
+      "language_profile": {
+        "script_language": null,
+        "voice_locale": null,
+        "subtitle_language": null,
+        "packaging_language": null
+      },
+      "research_card_id": null,
+      "production_requirements": null,
+      "genre": "fiction",
+      "audience": "General audience",
+      "first_topics": [
+        "Истории старого маяка: неожиданная находка меняет первоначальную цель",
+        "Истории старого маяка: неудачная попытка приводит к новому способу решения",
+        "Истории старого маяка: возвращение к знакомому месту раскрывает последствия выбора"
+      ],
+      "visual_style": {
+        "name": "Измеренная палитра референсов",
+        "description": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
+        "palette": [
+          "#273E59",
+          "#6E8282",
+          "#243B58"
+        ],
+        "lighting": "Reference sampled mean luminance 76.3/255. Preserve a coherent tonal range; this measurement does not identify a lighting setup.",
+        "composition": "Readable subjects, clean negative space, stable visual hierarchy.",
+        "negative_prompt": ""
+      },
+      "character_policy": "auto",
+      "recurring_characters": [],
+      "branding": {},
+      "story_structure": "A distinct setup, causal conflict and resolved ending in every episode.",
+      "restrictions": []
+    },
+    "evidence": {
+      "mode": "references",
+      "text": "Истории старого маяка",
+      "references": [
+        {
+          "asset_id": "1f47b85fb0f044c3bbead6b38bca99f0",
+          "observed": {
+            "analysis_version": 1,
+            "hash": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",
+            "cache_hit": false,
+            "method": "local_measured",
+            "media_type": "image",
+            "metadata": {
+              "bytes": 3483,
+              "width": 854,
+              "height": 480,
+              "format": "PNG"
+            },
+            "observations": {
+              "visual": {
+                "mean_rgb": [
+                  57.26,
+                  79.6,
+                  99.55
+                ],
+                "mean_luminance": 76.292,
+                "luminance_stddev": 37.365,
+                "mean_saturation": 0.527,
+                "dark_pixel_fraction": 0,
+                "bright_pixel_fraction": 0,
+                "palette": [
+                  {
+                    "rgb": [
+                      39,
+                      62,
+                      89
+                    ],
+                    "fraction": 0.7161
+                  },
+                  {
+                    "rgb": [
+                      110,
+                      130,
+                      130
+                    ],
+                    "fraction": 0.2429
+                  },
+                  {
+                    "rgb": [
+                      36,
+                      59,
+                      88
+                    ],
+                    "fraction": 0.0217
+                  },
+                  {
+                    "rgb": [
+                      40,
+                      62,
+                      89
+                    ],
+                    "fraction": 0.016
+                  },
+                  {
+                    "rgb": [
+                      38,
+                      62,
+                      89
+                    ],
+                    "fraction": 0.0033
+                  }
+                ]
+              },
+              "sample_count": 1
+            },
+            "limitations": [
+              "Измерения пикселей и энергии звука не определяют сюжет, нишу, личности людей или произнесённые слова.",
+              "Локальный результат — наблюдения; тематическая интерпретация требует проверки человеком или настроенной семантической модели."
+            ]
+          },
+          "inferred": []
+        }
+      ],
+      "limitations": [
+        "Local creative proposal; not market research, profitability or semantic recognition of reference images. Review and edit the proposal before approval."
+      ],
+      "replaces_rejected_versions": []
+    },
+    "method": "local",
+    "created": "2026-10-17T22:06:01+00:00",
+    "approved": "2026-10-17T22:06:01+00:00",
+    "approval_method": "explicit_user",
+    "approval": {
+      "candidate_id": "7784a31170274f829a3fce71e9f6bb99",
+      "version": 1,
+      "method": "explicit_user",
+      "at": "2026-10-17T22:06:01+00:00"
+    }
+  },
+  "new_active": {
+    "id": "7362366992174c4e83e9d1ed02f02409",
+    "channel": "main",
+    "version": 3,
+    "state": "active",
+    "profile": {
+      "niche": "Истории старого маяка",
+      "brief": "Истории старого маяка",
+      "language": "ru",
+      "language_profile": {
+        "script_language": null,
+        "voice_locale": null,
+        "subtitle_language": null,
+        "packaging_language": null
+      },
+      "research_card_id": null,
+      "production_requirements": null,
+      "genre": "fiction",
+      "audience": "General audience",
+      "first_topics": [
+        "Истории старого маяка: неожиданная находка меняет первоначальную цель",
+        "Истории старого маяка: неудачная попытка приводит к новому способу решения",
+        "Истории старого маяка: возвращение к знакомому месту раскрывает последствия выбора"
+      ],
+      "visual_style": {
+        "name": "Измеренная палитра референсов",
+        "description": "Мягкая рисованная акварель: тёплый свет маяка и спокойные морские оттенки.",
+        "palette": [
+          "#273E59",
+          "#6E8282",
+          "#243B58"
+        ],
+        "lighting": "Reference sampled mean luminance 76.3/255. Preserve a coherent tonal range; this measurement does not identify a lighting setup.",
+        "composition": "Readable subjects, clean negative space, stable visual hierarchy.",
+        "negative_prompt": ""
+      },
+      "character_policy": "none",
+      "recurring_characters": [],
+      "branding": {},
+      "story_structure": "A distinct setup, causal conflict and resolved ending in every episode.",
+      "restrictions": []
+    },
+    "evidence": {
+      "mode": "references",
+      "text": "Истории старого маяка",
+      "references": [
+        {
+          "asset_id": "1f47b85fb0f044c3bbead6b38bca99f0",
+          "observed": {
+            "analysis_version": 1,
+            "hash": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",
+            "cache_hit": false,
+            "method": "local_measured",
+            "media_type": "image",
+            "metadata": {
+              "bytes": 3483,
+              "width": 854,
+              "height": 480,
+              "format": "PNG"
+            },
+            "observations": {
+              "visual": {
+                "mean_rgb": [
+                  57.26,
+                  79.6,
+                  99.55
+                ],
+                "mean_luminance": 76.292,
+                "luminance_stddev": 37.365,
+                "mean_saturation": 0.527,
+                "dark_pixel_fraction": 0,
+                "bright_pixel_fraction": 0,
+                "palette": [
+                  {
+                    "rgb": [
+                      39,
+                      62,
+                      89
+                    ],
+                    "fraction": 0.7161
+                  },
+                  {
+                    "rgb": [
+                      110,
+                      130,
+                      130
+                    ],
+                    "fraction": 0.2429
+                  },
+                  {
+                    "rgb": [
+                      36,
+                      59,
+                      88
+                    ],
+                    "fraction": 0.0217
+                  },
+                  {
+                    "rgb": [
+                      40,
+                      62,
+                      89
+                    ],
+                    "fraction": 0.016
+                  },
+                  {
+                    "rgb": [
+                      38,
+                      62,
+                      89
+                    ],
+                    "fraction": 0.0033
+                  }
+                ]
+              },
+              "sample_count": 1
+            },
+            "limitations": [
+              "Измерения пикселей и энергии звука не определяют сюжет, нишу, личности людей или произнесённые слова.",
+              "Локальный результат — наблюдения; тематическая интерпретация требует проверки человеком или настроенной семантической модели."
+            ]
+          },
+          "inferred": []
+        }
+      ],
+      "limitations": [
+        "Local creative proposal; not market research, profitability or semantic recognition of reference images. Review and edit the proposal before approval."
+      ],
+      "replaces_rejected_versions": [],
+      "revision_of": {
+        "id": "7784a31170274f829a3fce71e9f6bb99",
+        "version": 1,
+        "method": "explicit_user_revision"
+      }
+    },
+    "method": "manual_edit",
+    "created": "2026-10-17T22:06:02+00:00",
+    "approved": "2026-10-17T22:06:03+00:00",
+    "approval_method": "explicit_user",
+    "approval": {
+      "candidate_id": "7362366992174c4e83e9d1ed02f02409",
+      "version": 3,
+      "method": "explicit_user",
+      "at": "2026-10-17T22:06:03+00:00"
+    }
+  },
+  "copied_reference_sha256": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",
+  "later_reload_no_post": true,
+  "pending_candidate_preserved": true,
+  "scheduler_enabled": false,
+  "publishing_enabled": false,
+  "paid_permission": false,
+  "new_media_jobs": 0,
+  "browser_post_paths": [
+    "/api/autotube/channels/main/course/revise-active",
+    "/api/autotube/channels/main/course/edit",
+    "/api/autotube/channels/main/course/approve"
+  ],
+  "scope": "Real local course/approval workflow; no external generation, billing or artistic-style claim"
+}

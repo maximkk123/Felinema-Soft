@@ -1,0 +1,8 @@
+{
+  "code_commit": "b1662a0",
+  "version": "0.9.0",
+  "platform": "Linux x86_64",
+  "gui_exit_code": 0,
+  "mp4_sha256": "634cbb83df66724d95bbf803026bc2719e369c3e0cb28f4c038b4de41df8a43d",
+  "scope": "Actual frozen API and worker created MP4; GUI smoke passed. System eSpeak is external on Linux. Does not verify Windows or AI visual quality. Final fixes require a new build."
+}

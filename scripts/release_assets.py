@@ -89,37 +89,70 @@ def api(endpoint: str):
     return json.loads(run('gh', 'api', endpoint, text=True))
 
 
+def pages(endpoint: str):
+    page = 1
+    while True:
+        rows = api(f'{endpoint}?per_page=100&page={page}')
+        if not isinstance(rows, list): raise ValueError('Unexpected GitHub list response')
+        yield from rows
+        if len(rows) < 100: return
+        page += 1
+
+
+def find_release(repo: str, tag: str):
+    # /releases/tags/{tag} is documented for published releases. The
+    # authenticated list includes drafts and makes interrupted uploads resumable.
+    matches = [row for row in pages(f'repos/{repo}/releases') if row['tag_name'] == tag]
+    if len(matches) > 1: raise ValueError('More than one release has the selected tag')
+    return matches[0] if matches else None
+
+
+def assert_remote_tag(repo: str, tag: str, commit: str):
+    remote = api(f'repos/{repo}/git/ref/tags/{tag}')['object']
+    while remote['type'] == 'tag': remote = api(f'repos/{repo}/git/tags/{remote["sha"]}')['object']
+    if remote['type'] != 'commit' or remote['sha'] != commit:
+        raise ValueError('Remote tag moved; refusing publication')
+
+
+def assert_published_asset(repo: str, saved: dict, asset: Path):
+    digest = saved.get('digest')
+    if saved.get('state') != 'uploaded' or saved.get('size') != asset.stat().st_size:
+        raise ValueError('Published asset is incomplete: ' + asset.name)
+    if not digest:
+        digest = 'sha256:' + hashlib.sha256(run('gh', 'api', f'repos/{repo}/releases/assets/{saved["id"]}',
+            '--header', 'Accept: application/octet-stream')).hexdigest()
+    if digest != 'sha256:' + sha(asset): raise ValueError('Published bytes are immutable: ' + asset.name)
+
+
 def publish(path: Path, tag: str, repo: str):
     manifest = verify_manifest(path, tag)
     if run('git', 'rev-parse', 'HEAD', cwd=ROOT, text=True).strip() != manifest['commit']:
         raise ValueError('Publication checkout differs from the tested commit')
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo): raise ValueError('Invalid repository')
-    remote = api(f'repos/{repo}/git/ref/tags/{tag}')['object']
-    while remote['type'] == 'tag': remote = api(f'repos/{repo}/git/tags/{remote["sha"]}')['object']
-    if remote['type'] != 'commit' or remote['sha'] != manifest['commit']:
-        raise ValueError('Remote tag moved; refusing publication')
-    result = subprocess.run(['gh', 'api', f'repos/{repo}/releases/tags/{tag}'], capture_output=True, text=True)
-    if result.returncode:
-        if 'HTTP 404' not in result.stderr or manifest['kind'] != 'source':
-            raise RuntimeError('Cannot read the source release: ' + result.stderr)
+    assert_remote_tag(repo, tag, manifest['commit'])
+    release = find_release(repo, tag)
+    if release is None:
+        if manifest['kind'] != 'source': raise ValueError('Checked source release does not exist')
         run('gh', 'release', 'create', tag, '--repo', repo, '--verify-tag', '--target', manifest['commit'],
             '--draft', '--prerelease', '--title', 'Felinema ' + manifest['version'] + ' — preview',
             '--notes-file', str(ROOT / 'docs/releases' / (tag + '.md')))
-        release = api(f'repos/{repo}/releases/tags/{tag}')
-    else: release = json.loads(result.stdout)
+        release = find_release(repo, tag)
+        if release is None: raise ValueError('Created draft is not readable; publication remains incomplete')
     if not release['prerelease']: raise ValueError('Refusing to modify a non-preview release')
     if manifest['kind'] == 'windows' and release['draft']: raise ValueError('Source release has not passed publication')
-    existing = {asset['name']: asset for asset in release['assets']}
-    for asset in [*(path.parent / item['name'] for item in manifest['assets']), path]:
+    endpoint = f'repos/{repo}/releases/{release["id"]}/assets'
+    existing = {asset['name']: asset for asset in pages(endpoint)}
+    assets = [*(path.parent / item['name'] for item in manifest['assets']), path]
+    for asset in assets:
         if asset.name in existing:
-            saved = existing[asset.name]
-            digest = saved.get('digest')
-            if not digest:
-                digest = 'sha256:' + hashlib.sha256(run('gh', 'api', f'repos/{repo}/releases/assets/{saved["id"]}',
-                    '--header', 'Accept: application/octet-stream')).hexdigest()
-            if digest != 'sha256:' + sha(asset): raise ValueError('Published bytes are immutable: ' + asset.name)
+            assert_published_asset(repo, existing[asset.name], asset)
         else:
             run('gh', 'release', 'upload', tag, str(asset), '--repo', repo)
+    observed = {asset['name']: asset for asset in pages(endpoint)}
+    for asset in assets:
+        if asset.name not in observed: raise ValueError('Uploaded release asset was not found: ' + asset.name)
+        assert_published_asset(repo, observed[asset.name], asset)
+    assert_remote_tag(repo, tag, manifest['commit'])
     if manifest['kind'] == 'source' and release['draft']:
         run('gh', 'release', 'edit', tag, '--repo', repo, '--draft=false', '--prerelease')
     print(f'Published verified {manifest["kind"]} assets for {tag} at {manifest["commit"]}')

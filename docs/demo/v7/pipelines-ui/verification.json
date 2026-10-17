@@ -3,7 +3,7 @@
   "captures": [
     {
       "id": "P7",
-      "job_id": "23fb058050ae40468f2587719deb8a55",
+      "job_id": "65578723d207436bafcb6c143f7ded82",
       "config": {
         "adapt_script": false,
         "animated_scene_count": 0,
@@ -62,6 +62,727 @@
         "character_mode": "auto",
         "characters": "",
         "clip_seconds": 5,
+        "creative_selection": {
+          "policies": {},
+          "snapshot": {
+            "decisions": [
+              {
+                "effective": "cinematic animation",
+                "mode": "inherited",
+                "path": "visual_style",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": {},
+                "mode": "inherited",
+                "path": "style_profile",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "auto",
+                "mode": "inherited",
+                "path": "character_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "characters",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [],
+                "mode": "inherited",
+                "path": "recurring_characters",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": false,
+                "mode": "inherited",
+                "path": "character_lock",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [],
+                "mode": "inherited",
+                "path": "visual_references",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [
+                  "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "89a9ce8d3e0d4a1abb1f8b992584cadf"
+                ],
+                "mode": "inherited",
+                "path": "image_asset_ids",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "script",
+                "mode": "inherited",
+                "path": "input_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "A red shape appears in the centre.\n\nThe picture moves slowly during this scene.\n\nThe final image stays clear and visible.",
+                "mode": "inherited",
+                "path": "script_text",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [
+                  {
+                    "block_id": "opening",
+                    "clip_asset_id": null,
+                    "heading": "",
+                    "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "A red shape appears in the centre.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  },
+                  {
+                    "block_id": "authored-middle",
+                    "clip_asset_id": null,
+                    "heading": "",
+                    "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "The picture moves slowly during this scene.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  },
+                  {
+                    "block_id": "ending",
+                    "clip_asset_id": null,
+                    "heading": "",
+                    "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "The final image stays clear and visible.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  }
+                ],
+                "mode": "inherited",
+                "path": "story_blocks",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "idea",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": false,
+                "mode": "inherited",
+                "path": "adapt_script",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 3,
+                "mode": "inherited",
+                "path": "generation_count",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 0,
+                "mode": "inherited",
+                "path": "animated_scene_count",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [],
+                "mode": "inherited",
+                "path": "animation_block_ids",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "loop",
+                "mode": "inherited",
+                "path": "animation_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 15,
+                "mode": "inherited",
+                "path": "target_duration_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "natural",
+                "mode": "inherited",
+                "path": "duration_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 1,
+                "mode": "inherited",
+                "path": "duration_min_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 7200,
+                "mode": "inherited",
+                "path": "duration_max_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 0,
+                "mode": "inherited",
+                "path": "duration_tolerance_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 5,
+                "mode": "inherited",
+                "path": "clip_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "assets",
+                "mode": "inherited",
+                "path": "image_provider",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "fal-ai/flux/schnell",
+                "mode": "inherited",
+                "path": "image_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "gpt-image-2.5-sunburst-2026-09-08",
+                "mode": "inherited",
+                "path": "openai_image.model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "high",
+                "mode": "inherited",
+                "path": "openai_image.quality",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "local_image.model_fingerprint",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "local_image.runtime_fingerprint",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "camera",
+                "mode": "inherited",
+                "path": "animation_provider",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "fal-ai/longcat-video/distilled/image-to-video/480p",
+                "mode": "inherited",
+                "path": "animation_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "local_rules",
+                "mode": "inherited",
+                "path": "text_provider",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "openai/gpt-4.1-mini",
+                "mode": "inherited",
+                "path": "text_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "gemini.model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "openai_text.model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "local_text_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "local",
+                "mode": "inherited",
+                "path": "tts_provider",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "fal-ai/inworld-tts",
+                "mode": "inherited",
+                "path": "tts_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "en-us",
+                "mode": "inherited",
+                "path": "voice",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 160,
+                "mode": "inherited",
+                "path": "speech_speed",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "en-US",
+                "mode": "inherited",
+                "path": "language",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "language_profile.script_language",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "language_profile.voice_locale",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "language_profile.subtitle_language",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "language_profile.packaging_language",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "audio.music_asset_id",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 0.18,
+                "mode": "inherited",
+                "path": "audio.music_volume",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": true,
+                "mode": "inherited",
+                "path": "audio.ducking",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [],
+                "mode": "inherited",
+                "path": "audio.commentary",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": false,
+                "mode": "inherited",
+                "path": "subtitles",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "subtitle_style",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "auto",
+                "mode": "inherited",
+                "path": "image_size_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 1280,
+                "mode": "inherited",
+                "path": "image_width",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 720,
+                "mode": "inherited",
+                "path": "image_height",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "480p",
+                "mode": "inherited",
+                "path": "animation_resolution",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "480p",
+                "mode": "inherited",
+                "path": "output_resolution",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "landscape",
+                "mode": "inherited",
+                "path": "orientation",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 24,
+                "mode": "inherited",
+                "path": "fps",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "pad",
+                "mode": "inherited",
+                "path": "fit",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": false,
+                "mode": "inherited",
+                "path": "thumbnail",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": {
+                  "accent_color": "#EAB092",
+                  "background_color": "#14241F",
+                  "channel_name": "",
+                  "font": "DejaVu Sans",
+                  "generation_prompt": "",
+                  "image_focus": 0.5,
+                  "opacity": 0.85,
+                  "source": "scene",
+                  "source_asset_id": null,
+                  "subtitle": "",
+                  "template_id": "cinematic",
+                  "template_version": 1,
+                  "text_color": "#FFFFFF",
+                  "text_position": "auto",
+                  "title": "",
+                  "title_size": 72
+                },
+                "mode": "inherited",
+                "path": "thumbnail_style",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": {
+                  "apply_to_animation": false,
+                  "center_end": [
+                    0.5,
+                    0.5
+                  ],
+                  "center_start": [
+                    0.5,
+                    0.5
+                  ],
+                  "easing": "smooth",
+                  "enabled": true,
+                  "hold_end": 0,
+                  "hold_start": 0,
+                  "intensity": 1,
+                  "preset": "zoom_in",
+                  "protected_regions": [],
+                  "zoom_end": 1.12,
+                  "zoom_start": 1
+                },
+                "mode": "inherited",
+                "path": "camera",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": {},
+                "mode": "inherited",
+                "path": "scene_camera",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 42,
+                "mode": "inherited",
+                "path": "seed",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "P7",
+                "mode": "inherited",
+                "path": "pipeline.profile_id",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              }
+            ],
+            "effective_sha256": "2a94cf6a0a40619dbf37abcdcc4015933545a3feebb38f5ed1f7a720675bd459",
+            "layers": [
+              "saved_user_settings"
+            ],
+            "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "snapshot_sha256": "64dd1eec8ec310abede3b2356878c2415e6c22fe720f040a94379ebb8f6eefe4",
+            "values": {
+              "adapt_script": false,
+              "animated_scene_count": 0,
+              "animation_block_ids": [],
+              "animation_mode": "loop",
+              "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+              "animation_provider": "camera",
+              "animation_resolution": "480p",
+              "audio.commentary": [],
+              "audio.ducking": true,
+              "audio.music_asset_id": null,
+              "audio.music_volume": 0.18,
+              "camera": {
+                "apply_to_animation": false,
+                "center_end": [
+                  0.5,
+                  0.5
+                ],
+                "center_start": [
+                  0.5,
+                  0.5
+                ],
+                "easing": "smooth",
+                "enabled": true,
+                "hold_end": 0,
+                "hold_start": 0,
+                "intensity": 1,
+                "preset": "zoom_in",
+                "protected_regions": [],
+                "zoom_end": 1.12,
+                "zoom_start": 1
+              },
+              "character_lock": false,
+              "character_mode": "auto",
+              "characters": "",
+              "clip_seconds": 5,
+              "duration_max_seconds": 7200,
+              "duration_min_seconds": 1,
+              "duration_mode": "natural",
+              "duration_tolerance_seconds": 0,
+              "fit": "pad",
+              "fps": 24,
+              "gemini.model": "",
+              "generation_count": 3,
+              "idea": "",
+              "image_asset_ids": [
+                "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                "89a9ce8d3e0d4a1abb1f8b992584cadf"
+              ],
+              "image_height": 720,
+              "image_model": "fal-ai/flux/schnell",
+              "image_provider": "assets",
+              "image_size_mode": "auto",
+              "image_width": 1280,
+              "input_mode": "script",
+              "language": "en-US",
+              "language_profile.packaging_language": null,
+              "language_profile.script_language": null,
+              "language_profile.subtitle_language": null,
+              "language_profile.voice_locale": null,
+              "local_image.model_fingerprint": "",
+              "local_image.runtime_fingerprint": "",
+              "local_text_model": "",
+              "openai_image.model": "gpt-image-2.5-sunburst-2026-09-08",
+              "openai_image.quality": "high",
+              "openai_text.model": "",
+              "orientation": "landscape",
+              "output_resolution": "480p",
+              "pipeline.profile_id": "P7",
+              "recurring_characters": [],
+              "scene_camera": {},
+              "script_text": "A red shape appears in the centre.\n\nThe picture moves slowly during this scene.\n\nThe final image stays clear and visible.",
+              "seed": 42,
+              "speech_speed": 160,
+              "story_blocks": [
+                {
+                  "block_id": "opening",
+                  "clip_asset_id": null,
+                  "heading": "",
+                  "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "image_revision": 0,
+                  "image_seed": null,
+                  "motion_prompt": "",
+                  "motion_revision": 0,
+                  "motion_seed": null,
+                  "target_duration_seconds": null,
+                  "text": "A red shape appears in the centre.",
+                  "visual_prompt": "",
+                  "visual_review": null,
+                  "voice_revision": 0,
+                  "voice_revision_scope": null
+                },
+                {
+                  "block_id": "authored-middle",
+                  "clip_asset_id": null,
+                  "heading": "",
+                  "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "image_revision": 0,
+                  "image_seed": null,
+                  "motion_prompt": "",
+                  "motion_revision": 0,
+                  "motion_seed": null,
+                  "target_duration_seconds": null,
+                  "text": "The picture moves slowly during this scene.",
+                  "visual_prompt": "",
+                  "visual_review": null,
+                  "voice_revision": 0,
+                  "voice_revision_scope": null
+                },
+                {
+                  "block_id": "ending",
+                  "clip_asset_id": null,
+                  "heading": "",
+                  "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "image_revision": 0,
+                  "image_seed": null,
+                  "motion_prompt": "",
+                  "motion_revision": 0,
+                  "motion_seed": null,
+                  "target_duration_seconds": null,
+                  "text": "The final image stays clear and visible.",
+                  "visual_prompt": "",
+                  "visual_review": null,
+                  "voice_revision": 0,
+                  "voice_revision_scope": null
+                }
+              ],
+              "style_profile": {},
+              "subtitle_style": null,
+              "subtitles": false,
+              "target_duration_seconds": 15,
+              "text_model": "openai/gpt-4.1-mini",
+              "text_provider": "local_rules",
+              "thumbnail": false,
+              "thumbnail_style": {
+                "accent_color": "#EAB092",
+                "background_color": "#14241F",
+                "channel_name": "",
+                "font": "DejaVu Sans",
+                "generation_prompt": "",
+                "image_focus": 0.5,
+                "opacity": 0.85,
+                "source": "scene",
+                "source_asset_id": null,
+                "subtitle": "",
+                "template_id": "cinematic",
+                "template_version": 1,
+                "text_color": "#FFFFFF",
+                "text_position": "auto",
+                "title": "",
+                "title_size": 72
+              },
+              "tts_model": "fal-ai/inworld-tts",
+              "tts_provider": "local",
+              "visual_references": [],
+              "visual_style": "cinematic animation",
+              "voice": "en-us"
+            },
+            "version": 1
+          },
+          "version": 1
+        },
         "duration_max_seconds": 7200,
         "duration_min_seconds": 1,
         "duration_mode": "natural",
@@ -120,9 +841,9 @@
         },
         "idea": "",
         "image_asset_ids": [
-          "9d0012d38e6e4f95a60aa81fe2c124cd",
-          "9d0012d38e6e4f95a60aa81fe2c124cd",
-          "9d0012d38e6e4f95a60aa81fe2c124cd"
+          "89a9ce8d3e0d4a1abb1f8b992584cadf",
+          "89a9ce8d3e0d4a1abb1f8b992584cadf",
+          "89a9ce8d3e0d4a1abb1f8b992584cadf"
         ],
         "image_height": 720,
         "image_model": "fal-ai/flux/schnell",
@@ -206,7 +927,7 @@
             "candidate_ids": [
               "P7"
             ],
-            "checked_at": "2026-10-15T21:12:38.061983+00:00",
+            "checked_at": "2026-10-17T21:30:45.226579+00:00",
             "policy_sha256": "511d4fcba040ababb76b382a7eb8ce857e26d1ef82248981fffc707db0bea872",
             "selected_id": "P7",
             "selection_mode": "manual",
@@ -216,7 +937,9 @@
           "template_id": null,
           "template_version": null
         },
+        "pronunciation": null,
         "recurring_characters": [],
+        "reference_profiles": [],
         "safety_margin": 0.15,
         "scene_camera": {},
         "script_source": "user",
@@ -229,7 +952,7 @@
             "block_id": "opening",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -246,7 +969,7 @@
             "block_id": "authored-middle",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -263,7 +986,7 @@
             "block_id": "ending",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -326,10 +1049,17 @@
         "tts_provider": "local",
         "visual_references": [],
         "visual_style": "cinematic animation",
-        "voice": "en-us"
+        "voice": "en-us",
+        "world_state": {
+          "entities": [],
+          "id": "story-world",
+          "scenes": [],
+          "schema_version": 1,
+          "version": 1
+        }
       },
       "cards": {
-        "job_id": "23fb058050ae40468f2587719deb8a55",
+        "job_id": "65578723d207436bafcb6c143f7ded82",
         "job_status": "completed",
         "status": "rendered_and_decoded",
         "scenes": [
@@ -376,7 +1106,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/opening/media/image/0"
+              "url": "/api/story/jobs/65578723d207436bafcb6c143f7ded82/scenes/opening/media/image/0"
             },
             "voice": {
               "sha256": "3654fcb38aa111006275a770179d0d914567f537298150eb14255a8fca3232b6",
@@ -387,7 +1117,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/opening/media/voice/0"
+              "url": "/api/story/jobs/65578723d207436bafcb6c143f7ded82/scenes/opening/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -397,6 +1127,14 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "world_state": {
+              "entry": {},
+              "rendered": {},
+              "exit": {},
+              "events": [],
+              "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "visual_identity_verified": false
             },
             "visual_review": {
               "source_available": true,
@@ -453,7 +1191,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/authored-middle/media/image/0"
+              "url": "/api/story/jobs/65578723d207436bafcb6c143f7ded82/scenes/authored-middle/media/image/0"
             },
             "voice": {
               "sha256": "729f0b301641b56e3f99d266f0ea214a5b014c0dbeb741e7e1553aba7e78cb84",
@@ -464,7 +1202,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/authored-middle/media/voice/0"
+              "url": "/api/story/jobs/65578723d207436bafcb6c143f7ded82/scenes/authored-middle/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -474,6 +1212,14 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "world_state": {
+              "entry": {},
+              "rendered": {},
+              "exit": {},
+              "events": [],
+              "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "visual_identity_verified": false
             },
             "visual_review": {
               "source_available": true,
@@ -530,7 +1276,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/ending/media/image/0"
+              "url": "/api/story/jobs/65578723d207436bafcb6c143f7ded82/scenes/ending/media/image/0"
             },
             "voice": {
               "sha256": "4a023cccb35a4f041ad2829fca1403b651557ea5668e0a4f31bab8f6d17ec6be",
@@ -541,7 +1287,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/23fb058050ae40468f2587719deb8a55/scenes/ending/media/voice/0"
+              "url": "/api/story/jobs/65578723d207436bafcb6c143f7ded82/scenes/ending/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -551,6 +1297,14 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "world_state": {
+              "entry": {},
+              "rendered": {},
+              "exit": {},
+              "events": [],
+              "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "visual_identity_verified": false
             },
             "visual_review": {
               "source_available": true,
@@ -570,7 +1324,7 @@
             "block_id": "opening",
             "clip_asset_id": null,
             "heading": "Scene 1",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": 42,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -580,7 +1334,7 @@
             "text": "A red shape appears in the centre.",
             "visual_prompt": "cinematic animation. . A red shape appears in the centre.",
             "visual_review": {
-              "source_id": "7a01c32c9d3022267b03b81ec7e55fe4f52f0440f41d7ea365444e77de2168ac",
+              "source_id": "e6b2ad84ab4ae6e691116047ade1f8c73151776c2d6251c1fa490fd72300629f",
               "approved_for": null
             },
             "voice_revision": 0,
@@ -590,7 +1344,7 @@
             "block_id": "authored-middle",
             "clip_asset_id": null,
             "heading": "Scene 2",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": 43,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -600,7 +1354,7 @@
             "text": "The picture moves slowly during this scene.",
             "visual_prompt": "cinematic animation. . The picture moves slowly during this scene.",
             "visual_review": {
-              "source_id": "7e3b7163f656e392ab885b39bb6cd06622f3aba7e24c15f2f247e251183de34f",
+              "source_id": "dbac82e6deed16d0871d98d6b5a807af53eb6f0fb22eb2e1a20a45a5123355cc",
               "approved_for": null
             },
             "voice_revision": 0,
@@ -610,7 +1364,7 @@
             "block_id": "ending",
             "clip_asset_id": null,
             "heading": "Scene 3",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": 44,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -620,7 +1374,7 @@
             "text": "The final image stays clear and visible.",
             "visual_prompt": "cinematic animation. . The final image stays clear and visible.",
             "visual_review": {
-              "source_id": "e67b870d8d795101b3945d3879527f2cc568f461f9dcbedd3dca22c82c3387a7",
+              "source_id": "73c2a5222ab5166a0a3d9c63995c4f5412f2fc4bbb71bb10fffb33ca968aa364",
               "approved_for": null
             },
             "voice_revision": 0,
@@ -692,7 +1446,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,
@@ -706,7 +1460,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,
@@ -720,7 +1474,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,
@@ -732,7 +1486,7 @@
     },
     {
       "id": "P8",
-      "job_id": "665a13a9986d4a15aea7ed41490591b0",
+      "job_id": "be05b7efbbe94a81aaa62fec461959c7",
       "config": {
         "adapt_script": false,
         "animated_scene_count": 1,
@@ -793,6 +1547,731 @@
         "character_mode": "auto",
         "characters": "",
         "clip_seconds": 5,
+        "creative_selection": {
+          "policies": {},
+          "snapshot": {
+            "decisions": [
+              {
+                "effective": "cinematic animation",
+                "mode": "inherited",
+                "path": "visual_style",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": {},
+                "mode": "inherited",
+                "path": "style_profile",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "auto",
+                "mode": "inherited",
+                "path": "character_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "characters",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [],
+                "mode": "inherited",
+                "path": "recurring_characters",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": false,
+                "mode": "inherited",
+                "path": "character_lock",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [],
+                "mode": "inherited",
+                "path": "visual_references",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [
+                  "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "89a9ce8d3e0d4a1abb1f8b992584cadf"
+                ],
+                "mode": "inherited",
+                "path": "image_asset_ids",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "script",
+                "mode": "inherited",
+                "path": "input_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "A red shape appears in the centre.\n\nThe picture moves slowly during this scene.\n\nThe final image stays clear and visible.",
+                "mode": "inherited",
+                "path": "script_text",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [
+                  {
+                    "block_id": "opening",
+                    "clip_asset_id": null,
+                    "heading": "",
+                    "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "A red shape appears in the centre.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  },
+                  {
+                    "block_id": "authored-middle",
+                    "clip_asset_id": "81833a1b5c2446d5b8dd1fe02d8e24ae",
+                    "heading": "",
+                    "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "The picture moves slowly during this scene.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  },
+                  {
+                    "block_id": "ending",
+                    "clip_asset_id": null,
+                    "heading": "",
+                    "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                    "image_revision": 0,
+                    "image_seed": null,
+                    "motion_prompt": "",
+                    "motion_revision": 0,
+                    "motion_seed": null,
+                    "target_duration_seconds": null,
+                    "text": "The final image stays clear and visible.",
+                    "visual_prompt": "",
+                    "visual_review": null,
+                    "voice_revision": 0,
+                    "voice_revision_scope": null
+                  }
+                ],
+                "mode": "inherited",
+                "path": "story_blocks",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "idea",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": false,
+                "mode": "inherited",
+                "path": "adapt_script",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 3,
+                "mode": "inherited",
+                "path": "generation_count",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 1,
+                "mode": "inherited",
+                "path": "animated_scene_count",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [
+                  "authored-middle"
+                ],
+                "mode": "inherited",
+                "path": "animation_block_ids",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "loop",
+                "mode": "inherited",
+                "path": "animation_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 15,
+                "mode": "inherited",
+                "path": "target_duration_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "natural",
+                "mode": "inherited",
+                "path": "duration_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 1,
+                "mode": "inherited",
+                "path": "duration_min_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 7200,
+                "mode": "inherited",
+                "path": "duration_max_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 0,
+                "mode": "inherited",
+                "path": "duration_tolerance_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 5,
+                "mode": "inherited",
+                "path": "clip_seconds",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "assets",
+                "mode": "inherited",
+                "path": "image_provider",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "fal-ai/flux/schnell",
+                "mode": "inherited",
+                "path": "image_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "gpt-image-2.5-sunburst-2026-09-08",
+                "mode": "inherited",
+                "path": "openai_image.model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "high",
+                "mode": "inherited",
+                "path": "openai_image.quality",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "local_image.model_fingerprint",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "local_image.runtime_fingerprint",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "fal",
+                "mode": "inherited",
+                "path": "animation_provider",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "fal-ai/longcat-video/distilled/image-to-video/480p",
+                "mode": "inherited",
+                "path": "animation_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "local_rules",
+                "mode": "inherited",
+                "path": "text_provider",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "openai/gpt-4.1-mini",
+                "mode": "inherited",
+                "path": "text_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "gemini.model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "openai_text.model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "",
+                "mode": "inherited",
+                "path": "local_text_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "local",
+                "mode": "inherited",
+                "path": "tts_provider",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "fal-ai/inworld-tts",
+                "mode": "inherited",
+                "path": "tts_model",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "en-us",
+                "mode": "inherited",
+                "path": "voice",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 160,
+                "mode": "inherited",
+                "path": "speech_speed",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "en-US",
+                "mode": "inherited",
+                "path": "language",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "language_profile.script_language",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "language_profile.voice_locale",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "language_profile.subtitle_language",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "language_profile.packaging_language",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "audio.music_asset_id",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 0.18,
+                "mode": "inherited",
+                "path": "audio.music_volume",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": true,
+                "mode": "inherited",
+                "path": "audio.ducking",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": [],
+                "mode": "inherited",
+                "path": "audio.commentary",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": false,
+                "mode": "inherited",
+                "path": "subtitles",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": null,
+                "mode": "inherited",
+                "path": "subtitle_style",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "auto",
+                "mode": "inherited",
+                "path": "image_size_mode",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 1280,
+                "mode": "inherited",
+                "path": "image_width",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 720,
+                "mode": "inherited",
+                "path": "image_height",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "480p",
+                "mode": "inherited",
+                "path": "animation_resolution",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "480p",
+                "mode": "inherited",
+                "path": "output_resolution",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "landscape",
+                "mode": "inherited",
+                "path": "orientation",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 24,
+                "mode": "inherited",
+                "path": "fps",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "pad",
+                "mode": "inherited",
+                "path": "fit",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": false,
+                "mode": "inherited",
+                "path": "thumbnail",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": {
+                  "accent_color": "#EAB092",
+                  "background_color": "#14241F",
+                  "channel_name": "",
+                  "font": "DejaVu Sans",
+                  "generation_prompt": "",
+                  "image_focus": 0.5,
+                  "opacity": 0.85,
+                  "source": "scene",
+                  "source_asset_id": null,
+                  "subtitle": "",
+                  "template_id": "cinematic",
+                  "template_version": 1,
+                  "text_color": "#FFFFFF",
+                  "text_position": "auto",
+                  "title": "",
+                  "title_size": 72
+                },
+                "mode": "inherited",
+                "path": "thumbnail_style",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": {
+                  "apply_to_animation": false,
+                  "center_end": [
+                    0.5,
+                    0.5
+                  ],
+                  "center_start": [
+                    0.5,
+                    0.5
+                  ],
+                  "easing": "smooth",
+                  "enabled": true,
+                  "hold_end": 0,
+                  "hold_start": 0,
+                  "intensity": 1,
+                  "preset": "zoom_in",
+                  "protected_regions": [],
+                  "zoom_end": 1.12,
+                  "zoom_start": 1
+                },
+                "mode": "inherited",
+                "path": "camera",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": {},
+                "mode": "inherited",
+                "path": "scene_camera",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": 42,
+                "mode": "inherited",
+                "path": "seed",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              },
+              {
+                "effective": "P8",
+                "mode": "inherited",
+                "path": "pipeline.profile_id",
+                "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                "source": "saved_user_settings"
+              }
+            ],
+            "effective_sha256": "7de91c7f3edf8c01192ae7221ea98773820c99d9a57f931f0a229198e70d7dd1",
+            "layers": [
+              "saved_user_settings"
+            ],
+            "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "snapshot_sha256": "924f1726e2b0d2b8e45c5c3f37bb86f118fe8aa75ff51a3f77afb2399fd5aac9",
+            "values": {
+              "adapt_script": false,
+              "animated_scene_count": 1,
+              "animation_block_ids": [
+                "authored-middle"
+              ],
+              "animation_mode": "loop",
+              "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+              "animation_provider": "fal",
+              "animation_resolution": "480p",
+              "audio.commentary": [],
+              "audio.ducking": true,
+              "audio.music_asset_id": null,
+              "audio.music_volume": 0.18,
+              "camera": {
+                "apply_to_animation": false,
+                "center_end": [
+                  0.5,
+                  0.5
+                ],
+                "center_start": [
+                  0.5,
+                  0.5
+                ],
+                "easing": "smooth",
+                "enabled": true,
+                "hold_end": 0,
+                "hold_start": 0,
+                "intensity": 1,
+                "preset": "zoom_in",
+                "protected_regions": [],
+                "zoom_end": 1.12,
+                "zoom_start": 1
+              },
+              "character_lock": false,
+              "character_mode": "auto",
+              "characters": "",
+              "clip_seconds": 5,
+              "duration_max_seconds": 7200,
+              "duration_min_seconds": 1,
+              "duration_mode": "natural",
+              "duration_tolerance_seconds": 0,
+              "fit": "pad",
+              "fps": 24,
+              "gemini.model": "",
+              "generation_count": 3,
+              "idea": "",
+              "image_asset_ids": [
+                "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                "89a9ce8d3e0d4a1abb1f8b992584cadf"
+              ],
+              "image_height": 720,
+              "image_model": "fal-ai/flux/schnell",
+              "image_provider": "assets",
+              "image_size_mode": "auto",
+              "image_width": 1280,
+              "input_mode": "script",
+              "language": "en-US",
+              "language_profile.packaging_language": null,
+              "language_profile.script_language": null,
+              "language_profile.subtitle_language": null,
+              "language_profile.voice_locale": null,
+              "local_image.model_fingerprint": "",
+              "local_image.runtime_fingerprint": "",
+              "local_text_model": "",
+              "openai_image.model": "gpt-image-2.5-sunburst-2026-09-08",
+              "openai_image.quality": "high",
+              "openai_text.model": "",
+              "orientation": "landscape",
+              "output_resolution": "480p",
+              "pipeline.profile_id": "P8",
+              "recurring_characters": [],
+              "scene_camera": {},
+              "script_text": "A red shape appears in the centre.\n\nThe picture moves slowly during this scene.\n\nThe final image stays clear and visible.",
+              "seed": 42,
+              "speech_speed": 160,
+              "story_blocks": [
+                {
+                  "block_id": "opening",
+                  "clip_asset_id": null,
+                  "heading": "",
+                  "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "image_revision": 0,
+                  "image_seed": null,
+                  "motion_prompt": "",
+                  "motion_revision": 0,
+                  "motion_seed": null,
+                  "target_duration_seconds": null,
+                  "text": "A red shape appears in the centre.",
+                  "visual_prompt": "",
+                  "visual_review": null,
+                  "voice_revision": 0,
+                  "voice_revision_scope": null
+                },
+                {
+                  "block_id": "authored-middle",
+                  "clip_asset_id": "81833a1b5c2446d5b8dd1fe02d8e24ae",
+                  "heading": "",
+                  "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "image_revision": 0,
+                  "image_seed": null,
+                  "motion_prompt": "",
+                  "motion_revision": 0,
+                  "motion_seed": null,
+                  "target_duration_seconds": null,
+                  "text": "The picture moves slowly during this scene.",
+                  "visual_prompt": "",
+                  "visual_review": null,
+                  "voice_revision": 0,
+                  "voice_revision_scope": null
+                },
+                {
+                  "block_id": "ending",
+                  "clip_asset_id": null,
+                  "heading": "",
+                  "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
+                  "image_revision": 0,
+                  "image_seed": null,
+                  "motion_prompt": "",
+                  "motion_revision": 0,
+                  "motion_seed": null,
+                  "target_duration_seconds": null,
+                  "text": "The final image stays clear and visible.",
+                  "visual_prompt": "",
+                  "visual_review": null,
+                  "voice_revision": 0,
+                  "voice_revision_scope": null
+                }
+              ],
+              "style_profile": {},
+              "subtitle_style": null,
+              "subtitles": false,
+              "target_duration_seconds": 15,
+              "text_model": "openai/gpt-4.1-mini",
+              "text_provider": "local_rules",
+              "thumbnail": false,
+              "thumbnail_style": {
+                "accent_color": "#EAB092",
+                "background_color": "#14241F",
+                "channel_name": "",
+                "font": "DejaVu Sans",
+                "generation_prompt": "",
+                "image_focus": 0.5,
+                "opacity": 0.85,
+                "source": "scene",
+                "source_asset_id": null,
+                "subtitle": "",
+                "template_id": "cinematic",
+                "template_version": 1,
+                "text_color": "#FFFFFF",
+                "text_position": "auto",
+                "title": "",
+                "title_size": 72
+              },
+              "tts_model": "fal-ai/inworld-tts",
+              "tts_provider": "local",
+              "visual_references": [],
+              "visual_style": "cinematic animation",
+              "voice": "en-us"
+            },
+            "version": 1
+          },
+          "version": 1
+        },
         "duration_max_seconds": 7200,
         "duration_min_seconds": 1,
         "duration_mode": "natural",
@@ -851,9 +2330,9 @@
         },
         "idea": "",
         "image_asset_ids": [
-          "9d0012d38e6e4f95a60aa81fe2c124cd",
-          "9d0012d38e6e4f95a60aa81fe2c124cd",
-          "9d0012d38e6e4f95a60aa81fe2c124cd"
+          "89a9ce8d3e0d4a1abb1f8b992584cadf",
+          "89a9ce8d3e0d4a1abb1f8b992584cadf",
+          "89a9ce8d3e0d4a1abb1f8b992584cadf"
         ],
         "image_height": 720,
         "image_model": "fal-ai/flux/schnell",
@@ -937,7 +2416,7 @@
             "candidate_ids": [
               "P8"
             ],
-            "checked_at": "2026-10-15T21:12:43.759238+00:00",
+            "checked_at": "2026-10-17T21:30:57.553745+00:00",
             "policy_sha256": "e8b3c0753b9bc51b833c1d3410ccfcb63c8de7c161041b0d19c87096b39da7c6",
             "selected_id": "P8",
             "selection_mode": "manual",
@@ -947,7 +2426,9 @@
           "template_id": null,
           "template_version": null
         },
+        "pronunciation": null,
         "recurring_characters": [],
+        "reference_profiles": [],
         "safety_margin": 0.15,
         "scene_camera": {},
         "script_source": "user",
@@ -960,7 +2441,7 @@
             "block_id": "opening",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -975,9 +2456,9 @@
           },
           {
             "block_id": "authored-middle",
-            "clip_asset_id": "0a7c60b3c0a8479587130736613fd58b",
+            "clip_asset_id": "81833a1b5c2446d5b8dd1fe02d8e24ae",
             "heading": "",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -994,7 +2475,7 @@
             "block_id": "ending",
             "clip_asset_id": null,
             "heading": "",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": null,
             "motion_prompt": "",
@@ -1057,10 +2538,17 @@
         "tts_provider": "local",
         "visual_references": [],
         "visual_style": "cinematic animation",
-        "voice": "en-us"
+        "voice": "en-us",
+        "world_state": {
+          "entities": [],
+          "id": "story-world",
+          "scenes": [],
+          "schema_version": 1,
+          "version": 1
+        }
       },
       "cards": {
-        "job_id": "665a13a9986d4a15aea7ed41490591b0",
+        "job_id": "be05b7efbbe94a81aaa62fec461959c7",
         "job_status": "completed",
         "status": "rendered_and_decoded",
         "scenes": [
@@ -1107,7 +2595,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/opening/media/image/0"
+              "url": "/api/story/jobs/be05b7efbbe94a81aaa62fec461959c7/scenes/opening/media/image/0"
             },
             "voice": {
               "sha256": "3654fcb38aa111006275a770179d0d914567f537298150eb14255a8fca3232b6",
@@ -1118,7 +2606,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/opening/media/voice/0"
+              "url": "/api/story/jobs/be05b7efbbe94a81aaa62fec461959c7/scenes/opening/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -1128,6 +2616,14 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "world_state": {
+              "entry": {},
+              "rendered": {},
+              "exit": {},
+              "events": [],
+              "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "visual_identity_verified": false
             },
             "visual_review": {
               "source_available": true,
@@ -1164,7 +2660,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/authored-middle/media/image/0"
+              "url": "/api/story/jobs/be05b7efbbe94a81aaa62fec461959c7/scenes/authored-middle/media/image/0"
             },
             "voice": {
               "sha256": "729f0b301641b56e3f99d266f0ea214a5b014c0dbeb741e7e1553aba7e78cb84",
@@ -1175,7 +2671,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/authored-middle/media/voice/0"
+              "url": "/api/story/jobs/be05b7efbbe94a81aaa62fec461959c7/scenes/authored-middle/media/voice/0"
             },
             "clips": [
               {
@@ -1219,7 +2715,7 @@
                 "requested_motion_mode": "asset",
                 "provider": "user_clip",
                 "ai_generated": false,
-                "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/authored-middle/media/clip/0",
+                "url": "/api/story/jobs/be05b7efbbe94a81aaa62fec461959c7/scenes/authored-middle/media/clip/0",
                 "seed": 1042
               }
             ],
@@ -1230,6 +2726,14 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "world_state": {
+              "entry": {},
+              "rendered": {},
+              "exit": {},
+              "events": [],
+              "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "visual_identity_verified": false
             },
             "visual_review": {
               "source_available": true,
@@ -1286,7 +2790,7 @@
               "duration": 0,
               "provider": "user_image",
               "ai_generated": false,
-              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/ending/media/image/0"
+              "url": "/api/story/jobs/be05b7efbbe94a81aaa62fec461959c7/scenes/ending/media/image/0"
             },
             "voice": {
               "sha256": "4a023cccb35a4f041ad2829fca1403b651557ea5668e0a4f31bab8f6d17ec6be",
@@ -1297,7 +2801,7 @@
               "padding_seconds": 0,
               "provider": null,
               "ai_generated": null,
-              "url": "/api/story/jobs/665a13a9986d4a15aea7ed41490591b0/scenes/ending/media/voice/0"
+              "url": "/api/story/jobs/be05b7efbbe94a81aaa62fec461959c7/scenes/ending/media/voice/0"
             },
             "clips": [],
             "cost": {
@@ -1307,6 +2811,14 @@
               "batch_hold_count": 0,
               "batch_reserved_usd": 0,
               "billing_reconciled": false
+            },
+            "world_state": {
+              "entry": {},
+              "rendered": {},
+              "exit": {},
+              "events": [],
+              "properties_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "visual_identity_verified": false
             },
             "visual_review": {
               "source_available": true,
@@ -1326,7 +2838,7 @@
             "block_id": "opening",
             "clip_asset_id": null,
             "heading": "Scene 1",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": 42,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -1336,7 +2848,7 @@
             "text": "A red shape appears in the centre.",
             "visual_prompt": "cinematic animation. . A red shape appears in the centre.",
             "visual_review": {
-              "source_id": "92a39631604f3f39b6d72a2b2ae20ca989455cc8a141de08607022ef747f886f",
+              "source_id": "f1163a3ca7c9223d302cc8e11568232e21f2c6600781af5847971207a3539fe0",
               "approved_for": null
             },
             "voice_revision": 0,
@@ -1344,9 +2856,9 @@
           },
           {
             "block_id": "authored-middle",
-            "clip_asset_id": "0a7c60b3c0a8479587130736613fd58b",
+            "clip_asset_id": "81833a1b5c2446d5b8dd1fe02d8e24ae",
             "heading": "Scene 2",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": 43,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -1356,7 +2868,7 @@
             "text": "The picture moves slowly during this scene.",
             "visual_prompt": "cinematic animation. . The picture moves slowly during this scene.",
             "visual_review": {
-              "source_id": "563765e1518947a333785b0dcee2b424abda9102bf0e9a341bb4c704c573a07e",
+              "source_id": "95aa65387b11514d7a8c15d42b4c33920d7db9615fe5c00c8aae914022848117",
               "approved_for": null
             },
             "voice_revision": 0,
@@ -1366,7 +2878,7 @@
             "block_id": "ending",
             "clip_asset_id": null,
             "heading": "Scene 3",
-            "image_asset_id": "9d0012d38e6e4f95a60aa81fe2c124cd",
+            "image_asset_id": "89a9ce8d3e0d4a1abb1f8b992584cadf",
             "image_revision": 0,
             "image_seed": 44,
             "motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
@@ -1376,7 +2888,7 @@
             "text": "The final image stays clear and visible.",
             "visual_prompt": "cinematic animation. . The final image stays clear and visible.",
             "visual_review": {
-              "source_id": "543d0e2ba7d457c9dbea01fa9741655935ba58f844837ed102b93040580ac672",
+              "source_id": "ab4aa2e59d511e6b70a924e70f83f0d083685da2966346494ebe5a9464ac8794",
               "approved_for": null
             },
             "voice_revision": 0,
@@ -1448,7 +2960,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,
@@ -1462,7 +2974,7 @@
               "status": "user_clip_unreviewed",
               "visual_reviewed": false
             },
-            "source_clip": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/motion/8a11ee9fba30871adc5331ce391e1589f9bdb635f59a727f60020b22f69b6edc/motion.mp4",
+            "source_clip": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/motion/8a11ee9fba30871adc5331ce391e1589f9bdb635f59a727f60020b22f69b6edc/motion.mp4",
             "source_metadata": {
               "type": "video",
               "duration": 6,
@@ -1501,7 +3013,7 @@
             "actual_provider": {
               "provider": "user_clip",
               "ai_generated": false,
-              "asset_id": "0a7c60b3c0a8479587130736613fd58b",
+              "asset_id": "81833a1b5c2446d5b8dd1fe02d8e24ae",
               "source_sha256": "ddaf94e6a58d1d32bd90f930dc5ebc9d4e065cc13825d30477cf020217f07ad8"
             },
             "cached": false
@@ -1514,7 +3026,7 @@
               "provider": "local_camera",
               "ai_generated": false
             },
-            "source_image": "/workspace/felinema-v7-acceptance-round6-isolated/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
+            "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67/image.png",
             "image_key": "402202d6416559b836f4d4260a5835adc4f9bc9d699423a65e95b5f9bb00bd67",
             "motion_key": null,
             "cached": false,

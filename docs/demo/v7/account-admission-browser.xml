@@ -1,0 +1,6 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="5.076797000000001">
+<testsuite name="account-admission-v7.spec.ts" timestamp="2026-10-17T21:37:53.358Z" hostname="" tests="1" failures="0" skipped="0" time="3.995" errors="0">
+<testcase name="shared account request ceilings and unknown API access survive save, reload and explicit apply" classname="account-admission-v7.spec.ts" time="3.995">
+</testcase>
+</testsuite>
+</testsuites>

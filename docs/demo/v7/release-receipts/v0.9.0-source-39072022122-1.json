@@ -1,0 +1,124 @@
+{
+  "checks": "failure",
+  "commit": "2a5e6a4b57d2d2f93bb428774c4380f66e73c2e7",
+  "kind": "source",
+  "native_proofs": [],
+  "publication": "skipped",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39072022122/attempts/1",
+  "schema": 1,
+  "tag": "v0.9.0",
+  "tests": {
+    "failures": [
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_desktop_api_dispatch_v7",
+        "test": "test_desktop_engine_api_can_validate_and_enqueue_story"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_editor_features",
+        "test": "test_real_local_hook_voice_is_measured_and_mixed"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_factual_claims_v7",
+        "test": "test_real_local_render_and_durable_claim_report"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_hook_languages_v7",
+        "test": "test_real_english_question_hook_has_arabic_display_and_full_spoken_track"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_local_image_story_v7",
+        "test": "test_local_images_story_real_media_and_cache_only_missing_runtime"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_native_zoom_motion",
+        "test": "test_zoom_has_visible_motion_returns_to_start_and_preserves_duration"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_niche_discovery_review",
+        "test": "test_course_cannot_approve_evidence_that_expires_during_feasibility"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_niche_discovery_review",
+        "test": "test_production_changed_during_readiness_stops_before_course_model_call"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_openai_image_story_v7",
+        "test": "test_real_story_uses_gpt_images_reference_bytes_and_thumbnail_without_network"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipeline_review_v7",
+        "test": "test_course_feasibility_checks_selected_effective_motion_not_original"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipeline_review_v7",
+        "test": "test_frozen_snapshot_cannot_ignore_changed_motion_constraint"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipeline_review_v7",
+        "test": "test_frozen_snapshot_cannot_ignore_removed_allowed_profile"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipeline_review_v7",
+        "test": "test_old_snapshot_requires_explicit_refresh_but_cache_only_stays_local"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipeline_review_v7",
+        "test": "test_absolute_minimum_is_checked_even_if_policy_hash_was_rebuilt"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipelines_v7",
+        "test": "test_read_only_readiness_never_creates_ledger_or_claims_live_access"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipelines_v7",
+        "test": "test_finite_optimizer_prices_whole_production_not_one_stage"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipelines_v7",
+        "test": "test_prepared_writer_requires_exact_covered_provider_and_permission"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipelines_v7",
+        "test": "test_ui_preview_explicit_apply_then_enqueue_persists_effective_profile"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipelines_v7",
+        "test": "test_cheapest_selection_in_story_estimate_and_persisted_job"
+      },
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "class": "tests.test_pipelines_v7",
+        "test": "test_autotube_quote_and_execution_freeze_selected_pipeline_before_workflow"
+      }
+    ],
+    "reports": [
+      {
+        "artifact_path": "source/source-evidence-39072022122-1/source-tests.xml",
+        "failures": 73,
+        "name": "source-tests.xml",
+        "sha256": "ebc05c24a1f61809c98a0428e611094c68e1d4e46a2e5150b5935f7dd09e9100",
+        "skipped": 6,
+        "tests": 1257
+      }
+    ]
+  }
+}
