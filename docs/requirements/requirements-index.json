@@ -10906,7 +10906,8 @@
       "implementation_paths": [
         "studio/film_index.py",
         "studio/analysis.py",
-        "tests/test_film_semantic_selection.py"
+        "tests/test_film_semantic_selection.py",
+        "docs/FILM_CACHE_GUARDS_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_film_semantic_selection.py",
       "evidence": {
@@ -10920,7 +10921,14 @@
           "scope": "13 targeted tests; includes actual excerpt decode and scripted-model contract checks. No complete film or real inference acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "cache_replay_verification": {
+          "reviewed_at": "2026-10-17",
+          "before": "docs/demo/v7/film-cache-guards-first.xml",
+          "after": "docs/demo/v7/film-cache-guards-final.xml",
+          "result": "32 passed /19.33s; six damaged-cache regressions fail before and pass after; no repeated model calls",
+          "scope": "Source consistency only; real excerpt and synthetic edit exports, not full-film semantic or artistic acceptance"
+        }
       },
       "missing_work_or_blockers": [
         "Реализованы кэш по параметрам отбора и отчёт общего/выборочного/семантического покрытия. Требуется проверка на доступном новом полном фильме с живой локальной моделью."
@@ -13286,7 +13294,9 @@
         "studio/film_index.py",
         "studio/analysis.py",
         "studio/worker.py",
-        "studio/render.py"
+        "studio/render.py",
+        "tests/test_film_semantic_selection.py",
+        "docs/FILM_CACHE_GUARDS_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_worker_concurrency.py tests/test_editor_features.py",
       "evidence": {
@@ -13297,7 +13307,14 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "cache_replay_verification": {
+          "reviewed_at": "2026-10-17",
+          "before": "docs/demo/v7/film-cache-guards-first.xml",
+          "after": "docs/demo/v7/film-cache-guards-final.xml",
+          "result": "32 passed /19.33s; six damaged-cache regressions fail before and pass after; no repeated model calls",
+          "scope": "Source consistency only; real excerpt and synthetic edit exports, not full-film semantic or artistic acceptance"
+        }
       },
       "missing_work_or_blockers": [
         "Не проверен фильм 90–180 минут, peak RAM/disk, VFR и Windows; нужен устойчивый потоковый выбор/перезапуск."

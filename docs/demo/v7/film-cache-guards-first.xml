@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.290" timestamp="2026-10-17T22:18:01.275299+00:00" hostname="289de4c015c2"><testcase classname="tests.test_film_semantic_selection" name="test_cached_semantic_result_cannot_bypass_source_guards[quote]" time="0.042"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-159/test_cached_semantic_result_ca0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f28cc90ac60&gt;
+corruption = 'quote'
+
+    @pytest.mark.parametrize('corruption', ['quote', 'scene', 'closure', 'human_review', 'coverage', 'interval'])
+    def test_cached_semantic_result_cannot_bypass_source_guards(tmp_path, monkeypatch, corruption):
+        from studio.film_index import index_path
+        calls = []
+        def model(*args, **kwargs):
+            calls.append(args)
+            return {'arcs': [arc(['s00000', 's00001'], 'complete', 'I lost the key.')]}
+        monkeypatch.setattr('studio.cloud.semantic_json', model)
+        cfg = configuration(); idx = film_index(2); ctx = context(tmp_path)
+        semantic_annotations(idx, cfg, ctx)
+        target = next(p for p in index_path(ctx, idx['id']).glob('semantic-*.json')
+                      if not p.name.startswith('semantic-chunk-'))
+        cached = json.loads(target.read_text(encoding='utf-8'))
+        if corruption == 'quote': cached['arcs'][0]['evidence_quotes'] = ['I never lost the key.']
+        elif corruption == 'scene': cached['arcs'][0]['scene_ids'] = ['unobserved-scene']
+        elif corruption == 'closure': cached['arcs'][0]['closure'] = 'verified'
+        elif corruption == 'human_review': cached['human_semantic_review'] = True
+        elif corruption == 'coverage': cached['evaluated_scene_ids'].append('unobserved-scene')
+        else: cached['passes'][0]['intervals'][0]['start'] = 500
+        target.write_text(json.dumps(cached), encoding='utf-8')
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests/test_film_semantic_selection.py:99: Failed</failure></testcase><testcase classname="tests.test_film_semantic_selection" name="test_cached_semantic_result_cannot_bypass_source_guards[scene]" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-159/test_cached_semantic_result_ca1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f28cc748a40&gt;
+corruption = 'scene'
+
+    @pytest.mark.parametrize('corruption', ['quote', 'scene', 'closure', 'human_review', 'coverage', 'interval'])
+    def test_cached_semantic_result_cannot_bypass_source_guards(tmp_path, monkeypatch, corruption):
+        from studio.film_index import index_path
+        calls = []
+        def model(*args, **kwargs):
+            calls.append(args)
+            return {'arcs': [arc(['s00000', 's00001'], 'complete', 'I lost the key.')]}
+        monkeypatch.setattr('studio.cloud.semantic_json', model)
+        cfg = configuration(); idx = film_index(2); ctx = context(tmp_path)
+        semantic_annotations(idx, cfg, ctx)
+        target = next(p for p in index_path(ctx, idx['id']).glob('semantic-*.json')
+                      if not p.name.startswith('semantic-chunk-'))
+        cached = json.loads(target.read_text(encoding='utf-8'))
+        if corruption == 'quote': cached['arcs'][0]['evidence_quotes'] = ['I never lost the key.']
+        elif corruption == 'scene': cached['arcs'][0]['scene_ids'] = ['unobserved-scene']
+        elif corruption == 'closure': cached['arcs'][0]['closure'] = 'verified'
+        elif corruption == 'human_review': cached['human_semantic_review'] = True
+        elif corruption == 'coverage': cached['evaluated_scene_ids'].append('unobserved-scene')
+        else: cached['passes'][0]['intervals'][0]['start'] = 500
+        target.write_text(json.dumps(cached), encoding='utf-8')
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests/test_film_semantic_selection.py:99: Failed</failure></testcase><testcase classname="tests.test_film_semantic_selection" name="test_cached_semantic_result_cannot_bypass_source_guards[closure]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-159/test_cached_semantic_result_ca2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f28cc74b500&gt;
+corruption = 'closure'
+
+    @pytest.mark.parametrize('corruption', ['quote', 'scene', 'closure', 'human_review', 'coverage', 'interval'])
+    def test_cached_semantic_result_cannot_bypass_source_guards(tmp_path, monkeypatch, corruption):
+        from studio.film_index import index_path
+        calls = []
+        def model(*args, **kwargs):
+            calls.append(args)
+            return {'arcs': [arc(['s00000', 's00001'], 'complete', 'I lost the key.')]}
+        monkeypatch.setattr('studio.cloud.semantic_json', model)
+        cfg = configuration(); idx = film_index(2); ctx = context(tmp_path)
+        semantic_annotations(idx, cfg, ctx)
+        target = next(p for p in index_path(ctx, idx['id']).glob('semantic-*.json')
+                      if not p.name.startswith('semantic-chunk-'))
+        cached = json.loads(target.read_text(encoding='utf-8'))
+        if corruption == 'quote': cached['arcs'][0]['evidence_quotes'] = ['I never lost the key.']
+        elif corruption == 'scene': cached['arcs'][0]['scene_ids'] = ['unobserved-scene']
+        elif corruption == 'closure': cached['arcs'][0]['closure'] = 'verified'
+        elif corruption == 'human_review': cached['human_semantic_review'] = True
+        elif corruption == 'coverage': cached['evaluated_scene_ids'].append('unobserved-scene')
+        else: cached['passes'][0]['intervals'][0]['start'] = 500
+        target.write_text(json.dumps(cached), encoding='utf-8')
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests/test_film_semantic_selection.py:99: Failed</failure></testcase><testcase classname="tests.test_film_semantic_selection" name="test_cached_semantic_result_cannot_bypass_source_guards[human_review]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-159/test_cached_semantic_result_ca3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f28cc7becc0&gt;
+corruption = 'human_review'
+
+    @pytest.mark.parametrize('corruption', ['quote', 'scene', 'closure', 'human_review', 'coverage', 'interval'])
+    def test_cached_semantic_result_cannot_bypass_source_guards(tmp_path, monkeypatch, corruption):
+        from studio.film_index import index_path
+        calls = []
+        def model(*args, **kwargs):
+            calls.append(args)
+            return {'arcs': [arc(['s00000', 's00001'], 'complete', 'I lost the key.')]}
+        monkeypatch.setattr('studio.cloud.semantic_json', model)
+        cfg = configuration(); idx = film_index(2); ctx = context(tmp_path)
+        semantic_annotations(idx, cfg, ctx)
+        target = next(p for p in index_path(ctx, idx['id']).glob('semantic-*.json')
+                      if not p.name.startswith('semantic-chunk-'))
+        cached = json.loads(target.read_text(encoding='utf-8'))
+        if corruption == 'quote': cached['arcs'][0]['evidence_quotes'] = ['I never lost the key.']
+        elif corruption == 'scene': cached['arcs'][0]['scene_ids'] = ['unobserved-scene']
+        elif corruption == 'closure': cached['arcs'][0]['closure'] = 'verified'
+        elif corruption == 'human_review': cached['human_semantic_review'] = True
+        elif corruption == 'coverage': cached['evaluated_scene_ids'].append('unobserved-scene')
+        else: cached['passes'][0]['intervals'][0]['start'] = 500
+        target.write_text(json.dumps(cached), encoding='utf-8')
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests/test_film_semantic_selection.py:99: Failed</failure></testcase><testcase classname="tests.test_film_semantic_selection" name="test_cached_semantic_result_cannot_bypass_source_guards[coverage]" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-159/test_cached_semantic_result_ca4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f28cc7bca70&gt;
+corruption = 'coverage'
+
+    @pytest.mark.parametrize('corruption', ['quote', 'scene', 'closure', 'human_review', 'coverage', 'interval'])
+    def test_cached_semantic_result_cannot_bypass_source_guards(tmp_path, monkeypatch, corruption):
+        from studio.film_index import index_path
+        calls = []
+        def model(*args, **kwargs):
+            calls.append(args)
+            return {'arcs': [arc(['s00000', 's00001'], 'complete', 'I lost the key.')]}
+        monkeypatch.setattr('studio.cloud.semantic_json', model)
+        cfg = configuration(); idx = film_index(2); ctx = context(tmp_path)
+        semantic_annotations(idx, cfg, ctx)
+        target = next(p for p in index_path(ctx, idx['id']).glob('semantic-*.json')
+                      if not p.name.startswith('semantic-chunk-'))
+        cached = json.loads(target.read_text(encoding='utf-8'))
+        if corruption == 'quote': cached['arcs'][0]['evidence_quotes'] = ['I never lost the key.']
+        elif corruption == 'scene': cached['arcs'][0]['scene_ids'] = ['unobserved-scene']
+        elif corruption == 'closure': cached['arcs'][0]['closure'] = 'verified'
+        elif corruption == 'human_review': cached['human_semantic_review'] = True
+        elif corruption == 'coverage': cached['evaluated_scene_ids'].append('unobserved-scene')
+        else: cached['passes'][0]['intervals'][0]['start'] = 500
+        target.write_text(json.dumps(cached), encoding='utf-8')
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests/test_film_semantic_selection.py:99: Failed</failure></testcase><testcase classname="tests.test_film_semantic_selection" name="test_cached_semantic_result_cannot_bypass_source_guards[interval]" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-159/test_cached_semantic_result_ca5')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f28cc7bff20&gt;
+corruption = 'interval'
+
+    @pytest.mark.parametrize('corruption', ['quote', 'scene', 'closure', 'human_review', 'coverage', 'interval'])
+    def test_cached_semantic_result_cannot_bypass_source_guards(tmp_path, monkeypatch, corruption):
+        from studio.film_index import index_path
+        calls = []
+        def model(*args, **kwargs):
+            calls.append(args)
+            return {'arcs': [arc(['s00000', 's00001'], 'complete', 'I lost the key.')]}
+        monkeypatch.setattr('studio.cloud.semantic_json', model)
+        cfg = configuration(); idx = film_index(2); ctx = context(tmp_path)
+        semantic_annotations(idx, cfg, ctx)
+        target = next(p for p in index_path(ctx, idx['id']).glob('semantic-*.json')
+                      if not p.name.startswith('semantic-chunk-'))
+        cached = json.loads(target.read_text(encoding='utf-8'))
+        if corruption == 'quote': cached['arcs'][0]['evidence_quotes'] = ['I never lost the key.']
+        elif corruption == 'scene': cached['arcs'][0]['scene_ids'] = ['unobserved-scene']
+        elif corruption == 'closure': cached['arcs'][0]['closure'] = 'verified'
+        elif corruption == 'human_review': cached['human_semantic_review'] = True
+        elif corruption == 'coverage': cached['evaluated_scene_ids'].append('unobserved-scene')
+        else: cached['passes'][0]['intervals'][0]['start'] = 500
+        target.write_text(json.dumps(cached), encoding='utf-8')
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests/test_film_semantic_selection.py:99: Failed</failure></testcase></testsuite></testsuites>

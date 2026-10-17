@@ -76,6 +76,31 @@ def test_semantic_cache_binds_duration_and_user_query(tmp_path,monkeypatch):
     assert first['id']==second['id']  # The source film analysis stays reusable.
 
 
+@pytest.mark.parametrize('corruption', ['quote', 'scene', 'closure', 'human_review', 'coverage', 'interval'])
+def test_cached_semantic_result_cannot_bypass_source_guards(tmp_path, monkeypatch, corruption):
+    from studio.film_index import index_path
+    calls = []
+    def model(*args, **kwargs):
+        calls.append(args)
+        return {'arcs': [arc(['s00000', 's00001'], 'complete', 'I lost the key.')]}
+    monkeypatch.setattr('studio.cloud.semantic_json', model)
+    cfg = configuration(); idx = film_index(2); ctx = context(tmp_path)
+    semantic_annotations(idx, cfg, ctx)
+    target = next(p for p in index_path(ctx, idx['id']).glob('semantic-*.json')
+                  if not p.name.startswith('semantic-chunk-'))
+    cached = json.loads(target.read_text(encoding='utf-8'))
+    if corruption == 'quote': cached['arcs'][0]['evidence_quotes'] = ['I never lost the key.']
+    elif corruption == 'scene': cached['arcs'][0]['scene_ids'] = ['unobserved-scene']
+    elif corruption == 'closure': cached['arcs'][0]['closure'] = 'verified'
+    elif corruption == 'human_review': cached['human_semantic_review'] = True
+    elif corruption == 'coverage': cached['evaluated_scene_ids'].append('unobserved-scene')
+    else: cached['passes'][0]['intervals'][0]['start'] = 500
+    target.write_text(json.dumps(cached), encoding='utf-8')
+    with pytest.raises(ValueError):
+        semantic_annotations(idx, cfg, ctx)
+    assert len(calls) == 1  # Damaged cache never silently buys replacement analysis.
+
+
 def test_context_retrieval_reconciles_source_ids_across_chunk_boundary(tmp_path,monkeypatch):
     calls=[]
     def model(prompt,**kwargs):

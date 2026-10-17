@@ -988,3 +988,18 @@ complete claim coverage и реальному long-form качеству ост�
   factual project transfer, automatic world extraction, imported font fallback,
   other outstanding spec rows and external acceptance blockers. A release or
   checkpoint does not imply complete V7 acceptance.
+
+### 2026-10-17 — Edits semantic cache keeps source guards on replay
+
+- Found six reproducible bypasses in cached semantic selection: altered quotes,
+  unknown scene, invalid closure, fabricated human review, coverage and intervals.
+  Fresh model responses already had source guards; final cache replay omitted them.
+- Revalidate cached arcs and coverage against the exact indexed observations and
+  original request. Damaged results stop without silently repurchasing analysis;
+  compatible healthy caches preserve their identity and reuse ASR/model work.
+- 32 tests passed /19.33 s, including actual excerpt indexing and synthetic batch
+  exports. Preserved all six pre-fix failures; docs/FILM_CACHE_GUARDS_RU.md gives
+  scope and limitations. A-L0719/A-L1019 remain partial, not full-film acceptance.
+- Release 0.9.1 exact source21e9a5b finished Ubuntu24.04 verification:1263 passed,
+  2 explicit optional skips /440.52s; native API/worker headless check passed.
+  New immutable tag sent for remote CI/publication, whose result remains pending.
