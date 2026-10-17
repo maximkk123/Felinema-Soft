@@ -1467,3 +1467,11 @@ A-53.5/A-55.4/A-55.5/A-55.8 остаются partial. Новых оплат/пу
 JSON roundtrip), сохранив original production.json SHA и completion proof;
 общий hash платного cache не менять. Остальные неподтверждённые языковые,
 визуальные и Windows требования сохраняются, checkpoint не завершает проект.
+# Checkpoint 2026-10-17: AE host inventory и readback
+
+Следующий approved scope от `7cd450b`: сохранять фактический инвентарь уже
+применённых AE properties и проверять установленное числовое/масочное значение
+до сохранения AEP. Дизайн: `docs/AE_PROPERTY_READBACK_V7_RU.md`. Не предполагаем
+неизвестные параметры новых эффектов. Следующий шаг: код и adversarial strict
+fixture; actual Adobe недоступен, статус остаётся contract-only.
+
