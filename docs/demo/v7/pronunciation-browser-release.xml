@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="6.841128">
+<testsuite name="pronunciation-v7.spec.ts" timestamp="2026-10-17T21:15:21.929Z" hostname="" tests="2" failures="0" skipped="0" time="5.967" errors="0">
+<testcase name="real local dictionary preview persists canonical text, version and cached audio; preferences never generate" classname="pronunciation-v7.spec.ts" time="3.293">
+</testcase>
+<testcase name="paid preview blocks unreviewed tariff, then exact fixture quote consent resets without POST generation" classname="pronunciation-v7.spec.ts" time="2.674">
+</testcase>
+</testsuite>
+</testsuites>
