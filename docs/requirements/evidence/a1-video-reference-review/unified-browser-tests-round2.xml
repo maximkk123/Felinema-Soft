@@ -1,0 +1,48 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="1.7518439999999997">
+<testsuite name="story-reference-unified-v7.spec.ts" timestamp="2026-10-17T20:50:19.987Z" hostname="" tests="1" failures="1" skipped="0" time="0.721" errors="0">
+<testcase name="Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild" classname="story-reference-unified-v7.spec.ts" time="0.721">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round2-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round2-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round2-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip]]
+]]>
+</system-out>
+<failure message="{&quot;detail&quot;:&quot;Профиль уже изменён. Загрузите последнюю версию перед утверждением.&quot;}" type="expect.toBeTruthy">
+<![CDATA[  story-reference-unified-v7.spec.ts:7:1 › Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild 
+
+    Error: {"detail":"Профиль уже изменён. Загрузите последнюю версию перед утверждением."}
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      21 |   const approval = await request.post("/api/story/references/profiles", { headers, data: { analysis_id: analysis.id, expected_revision: 0,
+      22 |     title: "Sintel interval palette", observations: analysis.observations } });
+    > 23 |   expect(approval.ok(), await approval.text()).toBeTruthy(); const profile = await approval.json();
+         |                                                ^
+      24 |   const defaults = await (await request.get("/api/story/demo")).json();
+      25 |   const blocks = [
+      26 |     { block_id: "gate", text: "Mara opened the gate.", visual_prompt: "The harbor gate under a distant lighthouse.", motion_prompt: "The water ripples." },
+        at /workspace/felinema-next-video/frontend/tests/story-reference-unified-v7.spec.ts:23:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-reference-unified-playwright-round2-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-reference-unified-playwright-round2-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-reference-unified-playwright-round2-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-reference-unified-playwright-round2-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

@@ -288,3 +288,9 @@ world state, dated claims, ASR crash recovery и combined reference browser.
 - Осталось: объединить scoped commit с основной веткой, выполнить согласованный
   regression и продолжить остальные требования. Успех этих локальных оценок
   не доказывает качество платных моделей или полное выполнение ТЗ.
+
+## 17 октября: совместная проверка Story references / creative / pronunciation
+
+В worktree видеореференсов объединён checkpoint `6b6c0f2` с `87a5813`, без изменения основного checkout. Настоящий Chromium/API/worker прошёл новый сценарий: закреплённый творческий профиль, замена произношения, импорт неизменённых авторских scene cards, cache-only 2/2, запрет нового текста с прежним визуалом, новая палитра только одного блока и точечная генерация 1/2. Immutable исходный snapshot и config.json проверены SHA до/после; H.264/AAC результат полностью декодирован. **1 browser passed / 16.4 с**, production build прошёл. Evidence и воспроизведение: `docs/STORY_VIDEO_REFERENCES_RU.md`, `docs/requirements/evidence/a1-video-reference-review/unified-browser/report.json`. Неуспешные попытки тестовой подготовки сохранены; защитные условия production не ослаблялись.
+
+Следующий шаг: перенести отдельный evidence commit в основной checkout и включить сценарий в release regression. Платный общий reference budget, точный rhythm executor, conditioning import, перенос полного reference archive и реальные обученные модели остаются открытыми. При review упаковки найдено отсутствие внешнего local_image_worker.py в PyInstaller data и запуск ASR через frozen sys.executable как Python; конкретные блокеры переданы владельцу релиза для исправления.

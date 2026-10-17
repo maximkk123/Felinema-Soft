@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="16.442014999999998">
+<testsuite name="story-reference-unified-v7.spec.ts" timestamp="2026-10-17T20:52:28.927Z" hostname="" tests="1" failures="0" skipped="0" time="15.654" errors="0">
+<testcase name="Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild" classname="story-reference-unified-v7.spec.ts" time="15.654">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

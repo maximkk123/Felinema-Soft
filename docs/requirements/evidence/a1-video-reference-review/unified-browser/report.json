@@ -1,0 +1,1130 @@
+{
+  "scope": "Actual licensed excerpt analysis, browser, API and local worker; procedural palette, eSpeak and camera. No trained VLM, neural artistic quality or paid API claim.",
+  "source": {
+    "path": "docs/demo/0.8/editor/action-manual-selection/output.mp4",
+    "sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
+    "license": "Sintel, Blender Foundation, CC BY 3.0",
+    "interval": [
+      3.3,
+      9
+    ]
+  },
+  "source_job": "434fa31a67cd4dbf8c95c0c640f7f9e9",
+  "rebuild_job": "3839d6f4354d4161bfe6e0acd6108613",
+  "changed_job": "4e0f38f6714c42198def9bad16a37fc3",
+  "imported_blocks": [
+    {
+      "block_id": "gate",
+      "clip_asset_id": null,
+      "heading": "Scene 1",
+      "image_asset_id": null,
+      "image_revision": 0,
+      "image_seed": 42,
+      "motion_prompt": "The water ripples.",
+      "motion_revision": 0,
+      "motion_seed": 42,
+      "target_duration_seconds": null,
+      "text": "Mara opened the gate.",
+      "visual_prompt": "The harbor gate under a distant lighthouse.",
+      "visual_review": {
+        "source_id": "720bb4573026ef8a8df9efc0d6e3167cb0bc31b6e442774542df78cae5982ca0",
+        "approved_for": null
+      },
+      "voice_revision": 0,
+      "voice_revision_scope": null
+    },
+    {
+      "block_id": "harbor",
+      "clip_asset_id": null,
+      "heading": "Scene 2",
+      "image_asset_id": null,
+      "image_revision": 0,
+      "image_seed": 43,
+      "motion_prompt": "A quiet current.",
+      "motion_revision": 0,
+      "motion_seed": 1042,
+      "target_duration_seconds": null,
+      "text": "The harbor stayed quiet.",
+      "visual_prompt": "A peaceful harbor at night.",
+      "visual_review": {
+        "source_id": "bbac350ecf3be031d75cdedd32be09e7ad562b7b99976f090dcbba94aa29f218",
+        "approved_for": null
+      },
+      "voice_revision": 0,
+      "voice_revision_scope": null
+    }
+  ],
+  "original_images": [
+    "ee2a98cd53285211bd539cee26246d3b9771fca8a8780de7eea1c5eaf1271d56",
+    "82d210a436081d1136d7353916e36c96f6f4ffe6ee2f5cc988a404dd19115cdc"
+  ],
+  "changed_images": [
+    "af752e132eb03a9a490edebc14deceb89677d5d0b5aae208672a47d0a8f9192b",
+    "82d210a436081d1136d7353916e36c96f6f4ffe6ee2f5cc988a404dd19115cdc"
+  ],
+  "rebuild_cache_hits": {
+    "audio": 2,
+    "images": 2,
+    "motion": 0
+  },
+  "changed_cache_hits": {
+    "audio": 1,
+    "images": 1,
+    "motion": 0
+  },
+  "creative": {
+    "version": 1,
+    "policy_sha256": "35342209b7d787072fa789ab3c92ec5630e14d9566a3ccfeceae665382758cc1",
+    "effective_sha256": "7f506789438936a4db7f996d6f7c06b76c1820fcfb53f8b342401fee6551fc2d",
+    "snapshot_sha256": "4c1dd667ed08b3fc80f459d8ca6708df92b8c9f26482c31e89dd8f9aedfd735b",
+    "values": {
+      "adapt_script": false,
+      "animated_scene_count": 0,
+      "animation_block_ids": null,
+      "animation_mode": "loop",
+      "animation_model": "fal-ai/longcat-video/distilled/image-to-video/480p",
+      "animation_provider": "camera",
+      "animation_resolution": "480p",
+      "audio.commentary": [],
+      "audio.ducking": true,
+      "audio.music_asset_id": null,
+      "audio.music_volume": 0.18,
+      "camera": {
+        "apply_to_animation": false,
+        "center_end": [
+          0.5,
+          0.5
+        ],
+        "center_start": [
+          0.5,
+          0.5
+        ],
+        "easing": "smooth",
+        "enabled": false,
+        "hold_end": 0,
+        "hold_start": 0,
+        "intensity": 1,
+        "preset": "auto",
+        "protected_regions": [],
+        "zoom_end": 1.12,
+        "zoom_start": 1
+      },
+      "character_lock": false,
+      "character_mode": "auto",
+      "characters": "Рыжий кот Феликс",
+      "clip_seconds": 3,
+      "duration_max_seconds": 7200,
+      "duration_min_seconds": 1,
+      "duration_mode": "natural",
+      "duration_tolerance_seconds": 0,
+      "fit": "pad",
+      "fps": 24,
+      "gemini.model": "",
+      "generation_count": 2,
+      "idea": "",
+      "image_asset_ids": [],
+      "image_height": 320,
+      "image_model": "fal-ai/flux/schnell",
+      "image_provider": "demo",
+      "image_size_mode": "custom",
+      "image_width": 320,
+      "input_mode": "script",
+      "language": "en-US",
+      "language_profile.packaging_language": null,
+      "language_profile.script_language": null,
+      "language_profile.subtitle_language": null,
+      "language_profile.voice_locale": null,
+      "local_image.model_fingerprint": "",
+      "local_image.runtime_fingerprint": "",
+      "local_text_model": "",
+      "openai_image.model": "gpt-image-2.5-sunburst-2026-09-08",
+      "openai_image.quality": "high",
+      "openai_text.model": "",
+      "orientation": "square",
+      "output_resolution": "480p",
+      "pipeline.profile_id": "P6",
+      "recurring_characters": [],
+      "scene_camera": {},
+      "script_text": "Mara opened the gate.\n\nThe harbor stayed quiet.",
+      "seed": 42,
+      "speech_speed": 160,
+      "story_blocks": [
+        {
+          "block_id": "gate",
+          "clip_asset_id": null,
+          "heading": "",
+          "image_asset_id": null,
+          "image_revision": 0,
+          "image_seed": null,
+          "motion_prompt": "The water ripples.",
+          "motion_revision": 0,
+          "motion_seed": null,
+          "target_duration_seconds": null,
+          "text": "Mara opened the gate.",
+          "visual_prompt": "The harbor gate under a distant lighthouse.",
+          "visual_review": null,
+          "voice_revision": 0,
+          "voice_revision_scope": null
+        },
+        {
+          "block_id": "harbor",
+          "clip_asset_id": null,
+          "heading": "",
+          "image_asset_id": null,
+          "image_revision": 0,
+          "image_seed": null,
+          "motion_prompt": "A quiet current.",
+          "motion_revision": 0,
+          "motion_seed": null,
+          "target_duration_seconds": null,
+          "text": "The harbor stayed quiet.",
+          "visual_prompt": "A peaceful harbor at night.",
+          "visual_review": null,
+          "voice_revision": 0,
+          "voice_revision_scope": null
+        }
+      ],
+      "style_profile": {},
+      "subtitle_style": null,
+      "subtitles": true,
+      "target_duration_seconds": 12,
+      "text_model": "openai/gpt-4.1-mini",
+      "text_provider": "auto",
+      "thumbnail": false,
+      "thumbnail_style": {
+        "accent_color": "#EAB092",
+        "background_color": "#14241F",
+        "channel_name": "",
+        "font": "DejaVu Sans",
+        "generation_prompt": "",
+        "image_focus": 0.5,
+        "opacity": 0.85,
+        "source": "scene",
+        "source_asset_id": null,
+        "subtitle": "",
+        "template_id": "cinematic",
+        "template_version": 1,
+        "text_color": "#FFFFFF",
+        "text_position": "auto",
+        "title": "",
+        "title_size": 72
+      },
+      "tts_model": "fal-ai/inworld-tts",
+      "tts_provider": "local",
+      "visual_references": [],
+      "visual_style": "Blue ink on rice paper",
+      "voice": "en-us"
+    },
+    "decisions": [
+      {
+        "effective": "Blue ink on rice paper",
+        "mode": "pinned",
+        "path": "visual_style",
+        "reason": "Явное закрепление пользователя.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": {},
+        "mode": "inherited",
+        "path": "style_profile",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "auto",
+        "mode": "inherited",
+        "path": "character_mode",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "Рыжий кот Феликс",
+        "mode": "inherited",
+        "path": "characters",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": [],
+        "mode": "inherited",
+        "path": "recurring_characters",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": false,
+        "mode": "inherited",
+        "path": "character_lock",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": [],
+        "mode": "inherited",
+        "path": "visual_references",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": [],
+        "mode": "inherited",
+        "path": "image_asset_ids",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "script",
+        "mode": "inherited",
+        "path": "input_mode",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "Mara opened the gate.\n\nThe harbor stayed quiet.",
+        "mode": "inherited",
+        "path": "script_text",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": [
+          {
+            "block_id": "gate",
+            "clip_asset_id": null,
+            "heading": "",
+            "image_asset_id": null,
+            "image_revision": 0,
+            "image_seed": null,
+            "motion_prompt": "The water ripples.",
+            "motion_revision": 0,
+            "motion_seed": null,
+            "target_duration_seconds": null,
+            "text": "Mara opened the gate.",
+            "visual_prompt": "The harbor gate under a distant lighthouse.",
+            "visual_review": null,
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          },
+          {
+            "block_id": "harbor",
+            "clip_asset_id": null,
+            "heading": "",
+            "image_asset_id": null,
+            "image_revision": 0,
+            "image_seed": null,
+            "motion_prompt": "A quiet current.",
+            "motion_revision": 0,
+            "motion_seed": null,
+            "target_duration_seconds": null,
+            "text": "The harbor stayed quiet.",
+            "visual_prompt": "A peaceful harbor at night.",
+            "visual_review": null,
+            "voice_revision": 0,
+            "voice_revision_scope": null
+          }
+        ],
+        "mode": "inherited",
+        "path": "story_blocks",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "",
+        "mode": "inherited",
+        "path": "idea",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": false,
+        "mode": "inherited",
+        "path": "adapt_script",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 2,
+        "mode": "inherited",
+        "path": "generation_count",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 0,
+        "mode": "inherited",
+        "path": "animated_scene_count",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": null,
+        "mode": "inherited",
+        "path": "animation_block_ids",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "loop",
+        "mode": "inherited",
+        "path": "animation_mode",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 12,
+        "mode": "inherited",
+        "path": "target_duration_seconds",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "natural",
+        "mode": "inherited",
+        "path": "duration_mode",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 1,
+        "mode": "inherited",
+        "path": "duration_min_seconds",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 7200,
+        "mode": "inherited",
+        "path": "duration_max_seconds",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 0,
+        "mode": "inherited",
+        "path": "duration_tolerance_seconds",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 3,
+        "mode": "inherited",
+        "path": "clip_seconds",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "demo",
+        "mode": "inherited",
+        "path": "image_provider",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "fal-ai/flux/schnell",
+        "mode": "inherited",
+        "path": "image_model",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "gpt-image-2.5-sunburst-2026-09-08",
+        "mode": "inherited",
+        "path": "openai_image.model",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "high",
+        "mode": "inherited",
+        "path": "openai_image.quality",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "",
+        "mode": "inherited",
+        "path": "local_image.model_fingerprint",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "",
+        "mode": "inherited",
+        "path": "local_image.runtime_fingerprint",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "camera",
+        "mode": "inherited",
+        "path": "animation_provider",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "fal-ai/longcat-video/distilled/image-to-video/480p",
+        "mode": "inherited",
+        "path": "animation_model",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "auto",
+        "mode": "inherited",
+        "path": "text_provider",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "openai/gpt-4.1-mini",
+        "mode": "inherited",
+        "path": "text_model",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "",
+        "mode": "inherited",
+        "path": "gemini.model",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "",
+        "mode": "inherited",
+        "path": "openai_text.model",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "",
+        "mode": "inherited",
+        "path": "local_text_model",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "local",
+        "mode": "inherited",
+        "path": "tts_provider",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "fal-ai/inworld-tts",
+        "mode": "inherited",
+        "path": "tts_model",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "en-us",
+        "mode": "inherited",
+        "path": "voice",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 160,
+        "mode": "inherited",
+        "path": "speech_speed",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "en-US",
+        "mode": "inherited",
+        "path": "language",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": null,
+        "mode": "inherited",
+        "path": "language_profile.script_language",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": null,
+        "mode": "inherited",
+        "path": "language_profile.voice_locale",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": null,
+        "mode": "inherited",
+        "path": "language_profile.subtitle_language",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": null,
+        "mode": "inherited",
+        "path": "language_profile.packaging_language",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": null,
+        "mode": "inherited",
+        "path": "audio.music_asset_id",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 0.18,
+        "mode": "inherited",
+        "path": "audio.music_volume",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": true,
+        "mode": "inherited",
+        "path": "audio.ducking",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": [],
+        "mode": "inherited",
+        "path": "audio.commentary",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": true,
+        "mode": "inherited",
+        "path": "subtitles",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": null,
+        "mode": "inherited",
+        "path": "subtitle_style",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "custom",
+        "mode": "inherited",
+        "path": "image_size_mode",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 320,
+        "mode": "inherited",
+        "path": "image_width",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 320,
+        "mode": "inherited",
+        "path": "image_height",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "480p",
+        "mode": "inherited",
+        "path": "animation_resolution",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "480p",
+        "mode": "inherited",
+        "path": "output_resolution",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "square",
+        "mode": "inherited",
+        "path": "orientation",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 24,
+        "mode": "inherited",
+        "path": "fps",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "pad",
+        "mode": "inherited",
+        "path": "fit",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": false,
+        "mode": "inherited",
+        "path": "thumbnail",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": {
+          "accent_color": "#EAB092",
+          "background_color": "#14241F",
+          "channel_name": "",
+          "font": "DejaVu Sans",
+          "generation_prompt": "",
+          "image_focus": 0.5,
+          "opacity": 0.85,
+          "source": "scene",
+          "source_asset_id": null,
+          "subtitle": "",
+          "template_id": "cinematic",
+          "template_version": 1,
+          "text_color": "#FFFFFF",
+          "text_position": "auto",
+          "title": "",
+          "title_size": 72
+        },
+        "mode": "inherited",
+        "path": "thumbnail_style",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": {
+          "apply_to_animation": false,
+          "center_end": [
+            0.5,
+            0.5
+          ],
+          "center_start": [
+            0.5,
+            0.5
+          ],
+          "easing": "smooth",
+          "enabled": false,
+          "hold_end": 0,
+          "hold_start": 0,
+          "intensity": 1,
+          "preset": "auto",
+          "protected_regions": [],
+          "zoom_end": 1.12,
+          "zoom_start": 1
+        },
+        "mode": "inherited",
+        "path": "camera",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": {},
+        "mode": "inherited",
+        "path": "scene_camera",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": 42,
+        "mode": "inherited",
+        "path": "seed",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      },
+      {
+        "effective": "P6",
+        "mode": "inherited",
+        "path": "pipeline.profile_id",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
+      }
+    ],
+    "layers": [
+      "saved_user_settings"
+    ]
+  },
+  "pronunciation": {
+    "dictionary": {
+      "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+      "version": 4,
+      "entries": [
+        {
+          "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+          "version": 4,
+          "term": "Mara",
+          "value": "Mah rah",
+          "locale": "en",
+          "case_sensitive": true,
+          "match_mode": "word",
+          "kind": "alias",
+          "unsupported": "error",
+          "fallback_alias": ""
+        }
+      ]
+    },
+    "segments": [
+      {
+        "id": "gate",
+        "source_text": "Mara opened the gate.",
+        "synthesis_text": "Mah rah opened the gate.",
+        "locale": "en-US",
+        "dictionary": {
+          "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "version": 4
+        },
+        "matches": [
+          {
+            "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+            "version": 4,
+            "term": "Mara",
+            "kind": "alias",
+            "value": "Mah rah",
+            "locale": "en",
+            "method": "alias",
+            "replacement": "Mah rah",
+            "case_sensitive": true,
+            "match_mode": "word",
+            "source_start": 0,
+            "source_end": 4,
+            "source": "Mara"
+          }
+        ],
+        "warnings": [],
+        "capabilities": {
+          "provider": "local",
+          "model": "fal-ai/inworld-tts",
+          "plain_text_alias": true,
+          "native_ipa": false,
+          "native_ssml": false,
+          "native_dictionary": false,
+          "method": "application_plain_text_alias",
+          "quality_verified": false,
+          "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+        },
+        "effective_identity": {
+          "dictionary_id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "entries": [
+            {
+              "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+              "version": 4,
+              "term": "Mara",
+              "kind": "alias",
+              "value": "Mah rah",
+              "locale": "en",
+              "method": "alias",
+              "replacement": "Mah rah",
+              "case_sensitive": true,
+              "match_mode": "word"
+            }
+          ]
+        }
+      },
+      {
+        "id": "harbor",
+        "source_text": "The harbor stayed quiet.",
+        "synthesis_text": "The harbor stayed quiet.",
+        "locale": "en-US",
+        "dictionary": {
+          "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "version": 4
+        },
+        "matches": [],
+        "warnings": [],
+        "capabilities": {
+          "provider": "local",
+          "model": "fal-ai/inworld-tts",
+          "plain_text_alias": true,
+          "native_ipa": false,
+          "native_ssml": false,
+          "native_dictionary": false,
+          "method": "application_plain_text_alias",
+          "quality_verified": false,
+          "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+        },
+        "effective_identity": null
+      }
+    ]
+  },
+  "changed_pronunciation": {
+    "dictionary": {
+      "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+      "version": 4,
+      "entries": [
+        {
+          "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+          "version": 4,
+          "term": "Mara",
+          "value": "Mah rah",
+          "locale": "en",
+          "case_sensitive": true,
+          "match_mode": "word",
+          "kind": "alias",
+          "unsupported": "error",
+          "fallback_alias": ""
+        }
+      ]
+    },
+    "segments": [
+      {
+        "id": "gate",
+        "source_text": "Mara closed the gate.",
+        "synthesis_text": "Mah rah closed the gate.",
+        "locale": "en-US",
+        "dictionary": {
+          "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "version": 4
+        },
+        "matches": [
+          {
+            "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+            "version": 4,
+            "term": "Mara",
+            "kind": "alias",
+            "value": "Mah rah",
+            "locale": "en",
+            "method": "alias",
+            "replacement": "Mah rah",
+            "case_sensitive": true,
+            "match_mode": "word",
+            "source_start": 0,
+            "source_end": 4,
+            "source": "Mara"
+          }
+        ],
+        "warnings": [],
+        "capabilities": {
+          "provider": "local",
+          "model": "fal-ai/inworld-tts",
+          "plain_text_alias": true,
+          "native_ipa": false,
+          "native_ssml": false,
+          "native_dictionary": false,
+          "method": "application_plain_text_alias",
+          "quality_verified": false,
+          "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+        },
+        "effective_identity": {
+          "dictionary_id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "entries": [
+            {
+              "id": "term-a7b8ca59-ae6b-4e40-897a-b53c0c10cb3a",
+              "version": 4,
+              "term": "Mara",
+              "kind": "alias",
+              "value": "Mah rah",
+              "locale": "en",
+              "method": "alias",
+              "replacement": "Mah rah",
+              "case_sensitive": true,
+              "match_mode": "word"
+            }
+          ]
+        }
+      },
+      {
+        "id": "harbor",
+        "source_text": "The harbor stayed quiet.",
+        "synthesis_text": "The harbor stayed quiet.",
+        "locale": "en-US",
+        "dictionary": {
+          "id": "dictionary-b8e202e6-ca6a-49b6-bdf0-190af1fdecc8",
+          "version": 4
+        },
+        "matches": [],
+        "warnings": [],
+        "capabilities": {
+          "provider": "local",
+          "model": "fal-ai/inworld-tts",
+          "plain_text_alias": true,
+          "native_ipa": false,
+          "native_ssml": false,
+          "native_dictionary": false,
+          "method": "application_plain_text_alias",
+          "quality_verified": false,
+          "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+        },
+        "effective_identity": null
+      }
+    ]
+  },
+  "changed_reference_bindings": [
+    {
+      "block_ids": [
+        "gate"
+      ],
+      "digest": "3a993ecd9ab219cdb5daab4a1250123d537d71818bc1fd8b241c554f5302221e",
+      "fields": [
+        "palette"
+      ],
+      "profile_id": "5660c3d07d21e0429ca54f278313be71d49ee5f3d390ec89c392c28c5e9e171d",
+      "revision": 2
+    }
+  ],
+  "blocked_before_profile_change_http_status": 400,
+  "canonical_source_config_preserved": true,
+  "source_config_sha256": "b9aefe377bc856c2500e6f2be2a0cc58edef7833e20625f80a410f3ef8487017",
+  "canonical_config_sha256": "7480b8f8f8f1993521c17e006dbbd2c14aed1230e28913a03604dad7012df856",
+  "decoded_entire_output": true,
+  "probe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 480,
+        "height": 480,
+        "coded_width": 480,
+        "coded_height": 480,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "1:1",
+        "pix_fmt": "yuv420p",
+        "level": 30,
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "24/1",
+        "avg_frame_rate": "24/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 45056,
+        "duration": "3.666667",
+        "bit_rate": "1707185",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "88",
+        "extradata_size": 45,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.19.101 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 1,
+        "channel_layout": "mono",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 175968,
+        "duration": "3.666000",
+        "bit_rate": "167440",
+        "nb_frames": "173",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/tmp/felinema-reference-unified-round6-20261017/jobs/4e0f38f6714c42198def9bad16a37fc3/output.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "3.666667",
+      "size": "863624",
+      "bit_rate": "1884270",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.7.103"
+      }
+    }
+  },
+  "paid_requests": 0,
+  "artifacts": [
+    {
+      "file": "changed-story.mp4",
+      "sha256": "35ef5f229eceb002bae24f2f74e7a07ec7a33ca1ef6766849431535d588350e4"
+    },
+    {
+      "file": "source-palette.png",
+      "sha256": "ee2a98cd53285211bd539cee26246d3b9771fca8a8780de7eea1c5eaf1271d56"
+    },
+    {
+      "file": "changed-palette.png",
+      "sha256": "af752e132eb03a9a490edebc14deceb89677d5d0b5aae208672a47d0a8f9192b"
+    },
+    {
+      "file": "combined-controls.png",
+      "sha256": "6840a062b24a8a0c483a1254de6223a9f05d5c3722a504ebd3807e2873e558cc"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="27.921830999999997">
+<testsuite name="story-reference-unified-v7.spec.ts" timestamp="2026-10-17T20:51:00.071Z" hostname="" tests="1" failures="0" skipped="0" time="26.744" errors="1">
+<testcase name="Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild" classname="story-reference-unified-v7.spec.ts" time="26.744">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round4-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round4-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round4-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<error message="locator.fill: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  story-reference-unified-v7.spec.ts:7:1 › Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Полный текст блока 1', { exact: true })
+
+
+      76 |   expect(rebuild.result.plan.scenes.map((s: any) => sha(s.image.path))).toEqual(originalImages);
+      77 |
+    > 78 |   await page.getByLabel("Полный текст блока 1", { exact: true }).fill("Mara closed the gate.");
+         |                                                                  ^
+      79 |   const review = page.getByTestId("visual-review-gate");
+      80 |   await expect(review.getByRole("button", { name: "Я проверил: материалы подходят тексту блока", exact: true })).toBeVisible();
+      81 |   const blocked = await request.post("/api/story/run", { headers, data: await saved() });
+        at /workspace/felinema-next-video/frontend/tests/story-reference-unified-v7.spec.ts:78:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-reference-unified-playwright-round4-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-reference-unified-playwright-round4-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-reference-unified-playwright-round4-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-reference-unified-playwright-round4-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

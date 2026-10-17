@@ -1,0 +1,46 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="18.277315">
+<testsuite name="story-reference-unified-v7.spec.ts" timestamp="2026-10-17T20:51:48.505Z" hostname="" tests="1" failures="0" skipped="0" time="16.763" errors="1">
+<testcase name="Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild" classname="story-reference-unified-v7.spec.ts" time="16.763">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round5-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round5-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-round5-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<error message="Cannot read properties of undefined (reading &apos;0&apos;)" type="TypeError">
+<![CDATA[  story-reference-unified-v7.spec.ts:7:1 › Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild 
+
+    TypeError: Cannot read properties of undefined (reading '0')
+
+      101 |   expect(newDictionary.segments.some((s: any) => s.source_text === "Mara closed the gate." && s.synthesis_text.includes("Mah rah"))).toBe(true);
+      102 |   const originalConfig = JSON.parse(readFileSync(resolve(data!, "jobs", first.id, "config.json"), "utf8"));
+    > 103 |   expect(originalConfig.story_blocks[0].text).toBe(blocks[0].text);
+          |                                     ^
+      104 |   const evidence = resolve(root, "docs/requirements/evidence/a1-video-reference-review/unified-browser"); mkdirSync(evidence, { recursive: true });
+      105 |   copyFileSync(resolve(data!, "jobs", changed.id, "output.mp4"), resolve(evidence, "changed-story.mp4"));
+      106 |   copyFileSync(first.result.plan.scenes[0].image.path, resolve(evidence, "source-palette.png"));
+        at /workspace/felinema-next-video/frontend/tests/story-reference-unified-v7.spec.ts:103:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-reference-unified-playwright-round5-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-reference-unified-playwright-round5-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-reference-unified-playwright-round5-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-reference-unified-playwright-round5-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

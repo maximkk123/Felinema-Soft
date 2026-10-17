@@ -1,0 +1,49 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="9.313964">
+<testsuite name="story-reference-unified-v7.spec.ts" timestamp="2026-10-17T20:49:57.744Z" hostname="" tests="1" failures="1" skipped="0" time="8.032" errors="0">
+<testcase name="Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild" classname="story-reference-unified-v7.spec.ts" time="8.032">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md]]
+
+[[ATTACHMENT|../../../../../../tmp/felinema-reference-unified-playwright-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toBeTruthy()" type="expect.toBeTruthy">
+<![CDATA[  story-reference-unified-v7.spec.ts:7:1 › Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      46 |   await creative.getByRole("button", { name: "Показать эффективный творческий профиль", exact: true }).click();
+      47 |   await creative.getByRole("button", { name: "Применить эффективный профиль", exact: true }).click();
+    > 48 |   await expect.poll(async () => (await saved()).creative_selection.snapshot?.effective_hash).toBeTruthy();
+         |                                                                                              ^
+      49 |   await page.getByText("Озвучка и субтитры", { exact: true }).click();
+      50 |   await page.getByText("Словарь произношения · без замен", { exact: true }).click();
+      51 |   await page.getByRole("button", { name: "Добавить термин", exact: true }).click();
+        at /workspace/felinema-next-video/frontend/tests/story-reference-unified-v7.spec.ts:48:94
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-reference-unified-playwright-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-reference-unified-playwright-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-reference-unified-playwright-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-reference-unified-playwright-20261017/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>
