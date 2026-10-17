@@ -1,0 +1,10 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="10.791778">
+<testsuite name="account-admission-v7.spec.ts" timestamp="2026-10-17T22:29:02.341Z" hostname="" tests="1" failures="0" skipped="0" time="3.62" errors="0">
+<testcase name="shared account request ceilings and unknown API access survive save, reload and explicit apply" classname="account-admission-v7.spec.ts" time="3.62">
+</testcase>
+</testsuite>
+<testsuite name="account-pricing-v7.spec.ts" timestamp="2026-10-17T22:29:02.341Z" hostname="" tests="1" failures="0" skipped="0" time="6.237" errors="0">
+<testcase name="graduated synthetic tariff and dated credit project across months without reissuing opening balance" classname="account-pricing-v7.spec.ts" time="6.237">
+</testcase>
+</testsuite>
+</testsuites>

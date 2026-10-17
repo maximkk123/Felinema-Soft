@@ -1333,6 +1333,12 @@
                   "entities": [],
                   "scenes": []
                 },
+                "world_extraction": {
+                  "mode": "off",
+                  "max_source_characters": 30000,
+                  "max_output_tokens": 8192,
+                  "max_cost_usd": 0.5
+                },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
@@ -1713,7 +1719,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb"
+          "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
         },
         "actual": {
           "currency": "USD",
@@ -1824,7 +1830,7 @@
     ],
     "accounts": [
       {
-        "account_id": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb",
+        "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": true,
@@ -1860,7 +1866,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "ed3fbec3-f828-4b86-91ad-0caf7e1dd68b",
+              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -2013,7 +2019,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-10",
-      "as_of": "2026-10-17T22:20:35.244852+00:00",
+      "as_of": "2026-10-17T22:29:09.526935+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -3533,6 +3539,12 @@
                       "entities": [],
                       "scenes": []
                     },
+                    "world_extraction": {
+                      "mode": "off",
+                      "max_source_characters": 30000,
+                      "max_output_tokens": 8192,
+                      "max_cost_usd": 0.5
+                    },
                     "reference_profiles": [],
                     "visual_references": [],
                     "character_lock": false,
@@ -3913,7 +3925,7 @@
             "per_video_limits_satisfied": false,
             "local_resources_known": true,
             "billing_accounts": {
-              "fal": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb"
+              "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
             },
             "actual": {
               "currency": "USD",
@@ -4024,7 +4036,7 @@
         ],
         "accounts": [
           {
-            "account_id": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb",
+            "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
             "provider": "fal",
             "name": "Синтетические ступени",
             "known": true,
@@ -4060,7 +4072,7 @@
               "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
               "credit_flow": [
                 {
-                  "id": "ed3fbec3-f828-4b86-91ad-0caf7e1dd68b",
+                  "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
                   "origin": "included",
                   "basis": "user_opening_balance",
                   "opening_usd": "0.4",
@@ -4213,7 +4225,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-10",
-          "as_of": "2026-10-17T22:20:35.699364+00:00",
+          "as_of": "2026-10-17T22:29:10.082599+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -5726,6 +5738,12 @@
                       "entities": [],
                       "scenes": []
                     },
+                    "world_extraction": {
+                      "mode": "off",
+                      "max_source_characters": 30000,
+                      "max_output_tokens": 8192,
+                      "max_cost_usd": 0.5
+                    },
                     "reference_profiles": [],
                     "visual_references": [],
                     "character_lock": false,
@@ -6106,7 +6124,7 @@
             "per_video_limits_satisfied": false,
             "local_resources_known": true,
             "billing_accounts": {
-              "fal": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb"
+              "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
             },
             "actual": {
               "currency": "USD",
@@ -6217,7 +6235,7 @@
         ],
         "accounts": [
           {
-            "account_id": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb",
+            "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
             "provider": "fal",
             "name": "Синтетические ступени",
             "known": true,
@@ -6253,7 +6271,7 @@
               "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
               "credit_flow": [
                 {
-                  "id": "ed3fbec3-f828-4b86-91ad-0caf7e1dd68b",
+                  "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
                   "origin": "included",
                   "basis": "forecast_projection",
                   "opening_usd": "0.1000",
@@ -6437,7 +6455,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-11",
-          "as_of": "2026-10-17T22:20:35.709650+00:00",
+          "as_of": "2026-10-17T22:29:10.089236+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -7697,6 +7715,12 @@
                   "entities": [],
                   "scenes": []
                 },
+                "world_extraction": {
+                  "mode": "off",
+                  "max_source_characters": 30000,
+                  "max_output_tokens": 8192,
+                  "max_cost_usd": 0.5
+                },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
@@ -7876,7 +7900,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb"
+            "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -7889,7 +7913,7 @@
       ],
       "accounts": [
         {
-          "account_id": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb",
+          "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
           "provider": "fal",
           "name": "Синтетические ступени",
           "api_access": true,
@@ -7917,7 +7941,7 @@
           ],
           "carryover_credits": [
             {
-              "id": "ed3fbec3-f828-4b86-91ad-0caf7e1dd68b",
+              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
               "amount_usd": "0",
               "opening_month": "2026-12",
               "available_on": "2026-09-01",
@@ -9297,6 +9321,12 @@
                   "entities": [],
                   "scenes": []
                 },
+                "world_extraction": {
+                  "mode": "off",
+                  "max_source_characters": 30000,
+                  "max_output_tokens": 8192,
+                  "max_cost_usd": 0.5
+                },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
@@ -9677,7 +9707,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb"
+          "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
         },
         "actual": {
           "currency": "USD",
@@ -9788,7 +9818,7 @@
     ],
     "accounts": [
       {
-        "account_id": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb",
+        "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": false,
@@ -9824,7 +9854,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "ed3fbec3-f828-4b86-91ad-0caf7e1dd68b",
+              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -9927,7 +9957,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-11",
-      "as_of": "2026-10-17T22:20:37.362381+00:00",
+      "as_of": "2026-10-17T22:29:12.052532+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -10096,7 +10126,7 @@
       "unknown_operations": []
     },
     "warnings": [
-      "Остаток ed3fbec3-f828-4b86-91ad-0caf7e1dd68b требует последовательной проекции от 2026-10; его нельзя повторно начислить в другом месяце."
+      "Остаток 6dc90307-c5da-4883-aa9d-480ec13c4480 требует последовательной проекции от 2026-10; его нельзя повторно начислить в другом месяце."
     ],
     "assumptions": {
       "tax_included": false,
@@ -11442,6 +11472,12 @@
                   "entities": [],
                   "scenes": []
                 },
+                "world_extraction": {
+                  "mode": "off",
+                  "max_source_characters": 30000,
+                  "max_output_tokens": 8192,
+                  "max_cost_usd": 0.5
+                },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
@@ -11823,7 +11859,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb"
+          "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
         },
         "actual": {
           "currency": "USD",
@@ -11934,7 +11970,7 @@
     ],
     "accounts": [
       {
-        "account_id": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb",
+        "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": true,
@@ -11970,7 +12006,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "ed3fbec3-f828-4b86-91ad-0caf7e1dd68b",
+              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -12123,7 +12159,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-10",
-      "as_of": "2026-10-17T22:20:37.759226+00:00",
+      "as_of": "2026-10-17T22:29:12.479777+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -12303,9 +12339,9 @@
     }
   },
   "saved": {
-    "id": "7058db7e6dee42bb8b738edef5fb8a41",
+    "id": "235b5a4474c349a4a2e9437668f5b414",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T22:20:35.457389+00:00",
+    "created": "2026-10-17T22:29:09.866296+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -13386,6 +13422,12 @@
                   "entities": [],
                   "scenes": []
                 },
+                "world_extraction": {
+                  "mode": "off",
+                  "max_source_characters": 30000,
+                  "max_output_tokens": 8192,
+                  "max_cost_usd": 0.5
+                },
                 "reference_profiles": [],
                 "visual_references": [],
                 "character_lock": false,
@@ -13565,7 +13607,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb"
+            "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -13578,7 +13620,7 @@
       ],
       "accounts": [
         {
-          "account_id": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb",
+          "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
           "provider": "fal",
           "name": "Синтетические ступени",
           "api_access": true,
@@ -13606,7 +13648,7 @@
           ],
           "carryover_credits": [
             {
-              "id": "ed3fbec3-f828-4b86-91ad-0caf7e1dd68b",
+              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
               "amount_usd": "0.4",
               "opening_month": "2026-10",
               "available_on": "2026-09-01",
@@ -14977,6 +15019,12 @@
                     "entities": [],
                     "scenes": []
                   },
+                  "world_extraction": {
+                    "mode": "off",
+                    "max_source_characters": 30000,
+                    "max_output_tokens": 8192,
+                    "max_cost_usd": 0.5
+                  },
                   "reference_profiles": [],
                   "visual_references": [],
                   "character_lock": false,
@@ -15357,7 +15405,7 @@
           "per_video_limits_satisfied": false,
           "local_resources_known": true,
           "billing_accounts": {
-            "fal": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb"
+            "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
           },
           "actual": {
             "currency": "USD",
@@ -15468,7 +15516,7 @@
       ],
       "accounts": [
         {
-          "account_id": "df7d89b3-11ee-49f4-adb7-4ee53d40bfcb",
+          "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
           "provider": "fal",
           "name": "Синтетические ступени",
           "known": true,
@@ -15504,7 +15552,7 @@
             "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
             "credit_flow": [
               {
-                "id": "ed3fbec3-f828-4b86-91ad-0caf7e1dd68b",
+                "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
                 "origin": "included",
                 "basis": "user_opening_balance",
                 "opening_usd": "0.4",
@@ -15657,7 +15705,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T22:20:35.455658+00:00",
+        "as_of": "2026-10-17T22:29:09.864590+00:00",
         "channels": [
           {
             "channel_id": "main",

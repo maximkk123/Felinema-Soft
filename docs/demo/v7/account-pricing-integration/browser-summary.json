@@ -1,0 +1,27 @@
+{
+  "code_commit": "3620d9a00758631f8b1824e3fc026278cf1c656a",
+  "tracked_changes": [],
+  "groups": {
+    "general": {
+      "files": [
+        "account-admission-v7.spec.ts",
+        "account-pricing-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-account-merged-20261017/general/data",
+      "url": "http://127.0.0.1:56227",
+      "permanent_worker": true,
+      "report": "/workspace/felinema-v7-evidence/browser-account-merged-20261017/general/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 2
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

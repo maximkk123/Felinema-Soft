@@ -1122,3 +1122,16 @@ Evidence: docs/demo/v7/world-extraction*/; инструкции docs/STORY_WORLD
 Проверено: **324 Python passed / 38.31 с**, `docs/demo/v7/account-pricing-final.xml`; production frontend build; **2 Chromium passed / 9.1 с**, `account-pricing-browser-final.xml`. Browser использует настоящий API: создание/редактирование тарифа и кредита, calculate/save/reload, октябрь→ноябрь с остатком, unknown при прямом переиспользовании opening, premium $8 при лимите $1. JSON и просмотренные screenshots — `account-pricing-browser/`; повторная admission UI проверка — `account-pricing-admission-browser/`. Четыре реальных процесса конкурируют за SQLite/loopback HTTP; один POST и три wait, затем resume, повышение тарифа блокирует следующий POST, кэш читается после остановки сервера. Независимый reviewer подтвердил исправление 7 найденных случаев: **11 targeted tests**, `account-pricing-independent-recheck.xml`, плюс original adapter/SQLite TOCTOU proof `account-pricing-toctou-recheck.json` (operations=0, external_requests=0). Финальная промежуточная красная проверка — тест ожидал400 вместо корректного422 для invalid timezone; ожидание исправлено, отказ/причина проверены явно, отчёт сохранён. Guards не ослаблялись.
 
 Исходное ТЗ не изменено, TASKS/index обновлены. B-L005196 остаётся **partial**: официальные цены, доступный баланс/entitlement, invoice и лимиты настоящего провайдера не проверены. Прогноз не является settlement и не покупает пополнения. Неиспользованная implicit monthly quota не превращается автоматически в rollover без явного датированного остатка; неподтверждённая скидка не уменьшает денежный reserve; платный резерв прежнего бюджетного периода требует сверки. Следующий шаг — интегрировать этот coherent checkpoint в актуальную root-ветку, сохранить параллельные audit изменения, проверить merged release regression и продолжить оставшиеся пункты полного ТЗ/внешние проверки при наличии разрешённых ресурсов. Push и GitHub Release этим агентом не выполнялись.
+
+### 2026-10-17 — account pricing integration on current development
+
+- Current account tariffs/credits/admission integrated with Story worlds, factual
+  publication and budget/provider paths: 191 passed /37.80 s. Real fresh Chromium
+  account pricing and admission flows:2 passed,0 skipped; production frontend builds.
+  Evidence:account-world-factual-integration.xml and account-pricing-integration/.
+- Actual API edits, save/reload and monthly projections are covered. This does not
+  verify external account balances, invoices, provider entitlements or paid APIs.
+- GitHub source validation for immutable v0.9.1 has now reported one concurrent
+  SQLite WAL-initialization failure; release publication was skipped. Receipt:
+  release-receipts/v0.9.1-source.json. Local full pass alone was insufficient.
+  Fixing initialization across threads/processes; old tags will remain unchanged.
