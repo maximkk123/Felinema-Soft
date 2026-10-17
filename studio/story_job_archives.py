@@ -67,6 +67,8 @@ def _supported(value):
     """Do not silently discard a reference, permission or proof we cannot move."""
     from autotube.models import StoryConfig
     config=StoryConfig.model_validate(value['config'])
+    if config.world_extraction.mode!='off':
+        raise ValueError('Перенос подтверждения извлечённого мира ещё не поддержан: нужны точный источник, история кандидата и проверяемое решение. Исходный Story сохранён; подтверждение не удаляется и не подделывается.')
     context=value.get('execution_context',{})
     safe_context={'publish_policy','story_rebuild_source_job_id','pipeline_frozen','story_archive_import'}
     if set(value)!={'id','mode','kind','revision','config','execution_context'}:

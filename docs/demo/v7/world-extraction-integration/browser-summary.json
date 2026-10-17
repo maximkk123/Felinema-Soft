@@ -1,0 +1,28 @@
+{
+  "code_commit": "51a54b4e04ad109376255a5878cc8f6243dbea36",
+  "tracked_changes": [
+    "scripts/verify_browser_groups.py"
+  ],
+  "groups": {
+    "story-world-extraction-v7": {
+      "files": [
+        "story-world-extraction-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-world-extraction-merged-20261017/story-world-extraction-v7/data",
+      "url": "http://127.0.0.1:39385",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-world-extraction-merged-20261017/story-world-extraction-v7/tests.xml",
+      "api_model_fixture": "Explicit synthetic world responses; real API/worker/media",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

@@ -1095,3 +1095,20 @@ Evidence: docs/demo/v7/world-extraction*/; инструкции docs/STORY_WORLD
 Остаётся: saved auto-approval policy, multi-chunk extraction/reconcile, безопасный перенос approval/history в автономные архивы, межсерийная world bible; живой trained extractor и artistic/visual acceptance. Следующий шаг после scoped merge/review — интеграционная проверка с final-spoken factual review и archive guards; затем перечисленные доступные программные пункты. Это checkpoint, не выполнение полного ТЗ.
 
 Следующий конкретный шаг: safe cache-only lineage через server-owned source job, без копирования платных разрешений; при изменении source/approval требуется новое явное решение.
+
+### 2026-10-17 — world extraction integrated with media and factual guards
+
+- Combined world extraction with the current native cache recorder, Story ZIP,
+  factual final-spoken and exact publication metadata:75 passed /140.84 s.
+  Existing API/revision/factual behavior remains covered by the selected group.
+- Fresh Chromium explicit-edit/review/same-job render passed with no skip. The
+  runner labels its synthetic model-response server explicitly; actual eSpeak,
+  FFmpeg, API and separate worker run. This does not verify trained-model meaning.
+- Standalone archive now explicitly refuses extracted-world projects until their
+  source/candidate/decision history has a verified portable resolver. Real rendered
+  source and proof stay unchanged; the focused worker/guard check passed /5.52 s.
+  Before this guard the test reported the more generic unsupported-context reason;
+  it did not demonstrate successful unsafe import. Both reports are retained.
+- Evidence:world-transfer-factual-integration.xml,world-extraction-integration,
+  world-archive-guard-{first,final}.xml. Next: same-source child-job proof reuse,
+  bounded chunk/reconcile, account tariffs integration and other unfinished rows.

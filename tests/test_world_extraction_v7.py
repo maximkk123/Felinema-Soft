@@ -184,6 +184,14 @@ def test_actual_worker_pauses_then_same_job_renders_full_espeak_ffmpeg_story(set
     monkeypatch.delenv('OPENAI_API_KEY')
     restored=run_story(cached_cfg,root,ctx)
     assert restored['completed_result_reused'] and len(calls)==before
+    # A finished video alone cannot make its separately approved world portable.
+    # Until the archive has an approval resolver, refuse before producing a ZIP.
+    from studio.story_job_archives import export_job,ExportRequest
+    proof_before=(root/'world-extraction.json').read_bytes()
+    with pytest.raises(ValueError,match='Перенос подтверждения извлечённого мира'):
+        export_job(store,job['id'],ExportRequest())
+    assert (root/'world-extraction.json').read_bytes()==proof_before
+    assert not (store.directory/'cache/story-archives/exports').exists()
     if dest:=os.environ.get('FELINEMA_WORLD_EVIDENCE_ROOT'):
         folder=Path(dest);folder.mkdir(parents=True,exist_ok=True)
         for name in ['output.mp4','world-state.json','world-extraction.json','script.json','blocks.json','verification.json']:

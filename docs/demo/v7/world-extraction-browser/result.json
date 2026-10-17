@@ -1,8 +1,8 @@
 {
-  "job_id": "bbe19b5999fb483baf4b82fb2f94c523",
+  "job_id": "4dc756f8328a425594bf7c7c69479401",
   "same_job": true,
   "world": {
-    "job_id": "bbe19b5999fb483baf4b82fb2f94c523",
+    "job_id": "4dc756f8328a425594bf7c7c69479401",
     "identity": "90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
     "binding": {
       "preparation_sha256": "896d3edd3ac12c5b02c3a354743c31c9c58b197ad38d389e042586026626307a",
@@ -161,7 +161,7 @@
     "decision": {
       "kind": "explicit_user_review",
       "job_revision": 0,
-      "at": "2026-10-17T22:20:16.737874+00:00",
+      "at": "2026-10-17T22:23:26.670921+00:00",
       "candidate_sha256": "03ba6da761b41be7c10dd0e8cd83ae3b771421d43fc2e6fcfbbd60c78901c299",
       "source_sha256": "2811303dca285d460518e401bb6d50d0d093d8977394353a313573118f3d9dc2",
       "baseline_world_sha256": "daee238e4a9f22c288a8a539adc2bc11ec95a426c80c004c58346901783dc48a"
@@ -169,7 +169,18 @@
     "semantic_accuracy_verified": false,
     "visual_identity_verified": false,
     "candidate_sha256": "03ba6da761b41be7c10dd0e8cd83ae3b771421d43fc2e6fcfbbd60c78901c299",
-    "provider_operations": [],
+    "provider_operations": [
+      {
+        "operation_id": "52121196fa4e416192d81cb340344424",
+        "request_hash": "0669547dfe413dff215b0f1cb4602a431c7b7aff38181b728fcd324510b89c52",
+        "provider": "openai_compatible",
+        "model": "fixture-world-model",
+        "status": "succeeded",
+        "stage": "world_extract:90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8",
+        "reservation_micros": 100000,
+        "confirmed_micros": null
+      }
+    ],
     "response_file": "world-response-90a835c922c7977ec59f56ed5c35897e3d5843321a997ac2face42970f64b0b8.json",
     "response_sha256": "dde33ef2642082886d7988884d4bb6ba191c16e2b987c975e8c61c7407be3e82",
     "edited_by_user": true,
