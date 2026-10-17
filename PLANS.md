@@ -1397,3 +1397,13 @@ sealed re-export, edited/manual/extraction/external asset history остаютс
 Также сделан read-only review font fallback для forecast_finish: source SHA before
 restore, runtime alias и bundle identity проверены по коду, нового blocker в scope
 не найдено; visual/Windows готовность этим review не заявлена.
+# Checkpoint 2026-10-17: проектирование source-AE vignette
+
+От `b252bac` начат отдельный bounded recipe `docs/AE_VIGNETTE_V7_RU.md`:
+документированные Shape/MaskPropertyGroup/ADBE Mask IDs, одна feathered
+инвертированная маска над исходным монтажом и под текстом. Source-spec должен
+сохранять геометрию, силу, время и compositing order. Существующие ограничения
+LUT/color/RGB/grain/произвольных masks остаются. Следующий шаг: код, строгий
+JSX fixture, regression/evidence. Actual Adobe отсутствует, готовность E19/E20
+не повышается по локальному fixture.
+
