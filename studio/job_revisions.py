@@ -78,14 +78,14 @@ def _sha(path):
     return digest.hexdigest()
 
 
-def _snapshot(store, ident, revision, *, portable=False, include_reference_sources=False):
+def _snapshot(store, ident, revision, *, portable=False, include_reference_sources=False, include_factual_sources=False):
     if portable:
         # Extend the same revision-config/manifest ZIP contract. Immutable
         # pause/edit snapshots retain their original exact bytes and schema.
         from .story_job_archives import export_job,ExportRequest
         if store.job(ident)['revision']!=revision:
             raise Conflict('Версия задания изменилась перед экспортом.')
-        return export_job(store,ident,ExportRequest(include_reference_sources=include_reference_sources))
+        return export_job(store,ident,ExportRequest(include_reference_sources=include_reference_sources,include_factual_sources=include_factual_sources))
     root = store.directory/"jobs"/ident
     folder = root/"history"; folder.mkdir(parents=True,exist_ok=True)
     target = contained_file(root, f"history/revision-{revision:06d}-{uuid4().hex}.zip", required=False)

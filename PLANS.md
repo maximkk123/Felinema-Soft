@@ -1171,3 +1171,41 @@ publisher proof, затем требует fresh transfer/cache-only. Реали
 новый тест остановился в правильном текущем upfront refusal `_supported` (6.50 с).
 Failing JUnit: docs/requirements/evidence/factual-transfer/initial-unsupported.xml.
 Это сохраняемая WIP-проверка будущей возможности, не готовый release checkpoint.
+
+## 17 октября — проверенный sealed factual Story transfer
+
+В существующий revision ZIP добавлен typed immutable factual closure и native
+read-only Workflow resolver. Original episode/channel/asset ID и SHA сохранены;
+source assets только по явному include_factual_sources, saved search без URL fetch.
+Native source/Unicode/date/claim/final-spoken/publisher/metadata validators повторно
+исполняются; checkpoint writes проверяют точное совпадение вместо мутации. Current
+job доступен только через durable import receipt + local rebuild lineage, строго
+cache_only/paid=false/publish=never, без foreign scheduler rows, credentials или
+spend authority. Missing/tampered proof блокирует до network/provider/резервирования.
+Metadata новой локальной сборки сохраняет full factual proof/publication snapshot,
+external origin отдельный и входит native completion; baseline C2.9 остаётся exact.
+
+Проверено: 26 focused backend passed / 68.15s, дополнительно saved-search real replay
+1 passed / 26.11s. Native factual/Story ZIP/cache suite: 78 passed / 139.21s.
+Chromium через два реальных API: export/download → fresh inspect/accept/import →
+немедленный настоящий worker cache-only, 1 passed / 13.5s. Full eSpeak/FFmpeg media,
+полный decode video+audio, exact final spoken proof и publication fields, 0 новых
+editorial/search/TTS/image/motion requests (они запрещены тестом), episodes DB пустая.
+URL excerpts и явно скопированные source file bytes проверены. Замены spans/dates/
+source/publisher/accepted/context/paths/secrets, текущих прав и crash/retry не проходят.
+Synthetic editor/search response contracts обозначены явно, live truth/quality не
+заявлены. TypeScript/Vite build прошёл (2.50s, прежний large-chunk advisory).
+
+Claims_finish независимо прочитал native validator parity и authority/network границы;
+нового bypass в рассмотренном scope не нашёл. Первые ошибки fixtures (regex, неверное
+значение policy и несогласованные block/text inputs) исправлены без ослабления проверок,
+JUnit исходных падений сохранён. Артефакты: docs/requirements/evidence/factual-transfer/;
+документация STORY_JOB_ARCHIVES_RU/STORY_FACTUAL_TRANSFER_CONTRACT обновлена. Четыре
+source-linked audit rows остаются partial; TASKS/index генерирует root после merge.
+
+Осталось: approved course projection, повторный sealed re-export, edited revision
+history, prior manual C2.9 proof, extraction approval/history, external Story font/
+media/world assets; live paid/4K/native Windows/artistic acceptance отдельно. Это
+частичный проверенный checkpoint полного проекта. Собственные API 8813/8814 остановлены;
+чужой 8924 не тронут. Следующий шаг: root integration/regression, затем следующий
+неподдержанный migration scope с новым exact proof контрактом, без сброса исходников.

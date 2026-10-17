@@ -119,14 +119,14 @@ class FactualPolicy(EvidenceModel):
         return self
 
 
-def source_rows(policy: FactualPolicy, data_dir: Path | None = None) -> list[dict]:
+def source_rows(policy: FactualPolicy, data_dir: Path | None = None, *, asset_resolver=None) -> list[dict]:
     rows = []
     for source in policy.sources:
         if source.asset_id:
             if data_dir is None:
                 raise ValueError('Imported source integrity requires the media library')
             from studio.store import Store
-            asset = Store(data_dir).asset(source.asset_id)
+            asset = asset_resolver(source.asset_id) if asset_resolver else Store(data_dir).asset(source.asset_id)
             if not asset or not Path(asset['path']).is_file():
                 raise ValueError('Imported evidence asset is missing: ' + source.id)
             # Hash actual bytes, never trust old database metadata alone.
@@ -138,7 +138,7 @@ def source_rows(policy: FactualPolicy, data_dir: Path | None = None) -> list[dic
     return rows
 
 
-def factual_readiness(production, review, *, data_dir=None) -> dict:
+def factual_readiness(production, review, *, data_dir=None, asset_resolver=None) -> dict:
     """Shared pre-spend gate; read-only and independent of an LLM's assertion."""
     policy = production.factual
     errors = []
@@ -159,7 +159,7 @@ def factual_readiness(production, review, *, data_dir=None) -> dict:
                 errors.append('Provided factual mode needs at least one attributed source snapshot')
             else:
                 try:
-                    source_rows(policy, data_dir)
+                    source_rows(policy, data_dir,asset_resolver=asset_resolver)
                 except (ValueError, LookupError, OSError) as exc:
                     errors.append(str(exc))
             script = production.story.get('script_text', '')
@@ -169,7 +169,7 @@ def factual_readiness(production, review, *, data_dir=None) -> dict:
                 try:
                     blocks=production.story.get('story_blocks',[])
                     scenes=[{'narration':block['text']} for block in blocks] if blocks else None
-                    validate_claims(policy.provided_claims, script, source_rows(policy, data_dir),scenes)
+                    validate_claims(policy.provided_claims, script, source_rows(policy, data_dir,asset_resolver=asset_resolver),scenes)
                 except (ValueError, LookupError, OSError) as exc:
                     errors.append(str(exc))
     return {'ready': not errors, 'errors': errors, 'source_mode': policy.source_mode,

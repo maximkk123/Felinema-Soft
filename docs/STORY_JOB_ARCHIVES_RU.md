@@ -1,7 +1,7 @@
 # Перенос готового Story через архив версии
 
 Эта контрольная точка расширяет существующий ZIP версии задания (`revision-config.json`,
-`revision-manifest.json`), добавляя точные материалы готового standalone Story. Старые
+`revision-manifest.json`), добавляя точные материалы готового standalone Story и неизменные доказательства factual Story. Старые
 неизменные ZIP паузы/редактирования и их проверка сохранены. Это частичная реализация
 A-L0342, A-L0517, A-L0519, A-L0523; перенос всех типов проектов ещё не завершён.
 
@@ -10,7 +10,9 @@ A-L0342, A-L0517, A-L0519, A-L0523; перенос всех типов прое�
 1. Завершите Story и откройте «Перенос готового Story» в колонке сценария.
 2. Нажмите «Подготовить перенос готового Story», затем скачайте ZIP. Исходные видео/
    изображения референсов включаются только отдельным переключателем; выбранные
-   версии профилей и кадры анализа включаются вместе с их полной историей.
+   версии профилей и кадры анализа включаются вместе с их полной историей. Для factual
+   источников из загруженных файлов отдельно включите «Добавить исходные файлы factual
+   источников»: без необходимых байтов экспорт явно отказывает.
 3. В новой установке откройте Story, выберите «Импорт готового Story ZIP» и дождитесь
    проверки. До принятия истории задания, профили и материалы не публикуются в базе.
 4. Примите внешнее происхождение архива и импортируйте его. SHA проверяет байты,
@@ -63,8 +65,13 @@ Artifact-bound `story-config-*` baseline переносится побайтно
 image/voice/motion и поддержанными text-stage caches, без внешних asset ID в конфигурации.
 Экспорт явно отказывает до продвижения, если не может сохранить весь требуемый контракт:
 
-- AutoTube/factual execution context, frozen episode/channel/source/claim/final-spoken
-  и publisher proof требуют отдельного sealed evidence resolver; контекст не обнуляется.
+- Поддержан готовый factual Story с исходным ready/published episode и точным sealed
+  source/claim/final-spoken/publisher proof. Исходные episode/channel/asset ID внутри
+  доказательств не переписываются; отдельная локальная карта разрешает только
+  подтверждённые SHA исходных байтов. Scheduler DB, разрешения оплаты и публикации
+  не импортируются. Курсы, прочие AutoTube форматы и повторный экспорт уже
+  импортированной sealed истории пока явно отклоняются.
+- Автоматическое извлечение мира требует отдельного approval/history resolver.
 - WorldCards с asset ID, предоставленные картинки/клипы/аудио/шрифты и прочие внешние
   зависимости требуют карты оригинального и локального ID.
 - Редактировавшаяся история revision > 0, прежние manual C2.9 approvals и local model
@@ -107,3 +114,36 @@ image/voice/clip SHA совпадают; готовый H.264/AAC MP4 полно
 полного источника, истории кандидата и решения не реализован, такой архив явно
 отказывается экспортироваться до продвижения файлов. Подтверждение не стирается
 ради успешного ZIP; готовое видео и исходное задание остаются доступными.
+## Неизменные factual доказательства
+
+Внешний factual архив содержит точный whitelist исходного review, source excerpts,
+claim ledger с Unicode spans и датами, final-spoken input/accepted/reviews, publisher
+request/response/proof и завершённые metadata. Исходные файлы источников включаются
+только явно; saved search переносит уже полученные excerpts без обращения к URL.
+Оплата, ключи, OAuth, очередь и чужие channel/episode записи не восстанавливаются.
+
+Sealed resolver повторно выполняет прежние native проверки исходного текста, полного
+итогового синтеза/субтитров/упаковки и metadata. Любая попытка записи checkpoint обязана
+точно совпасть с оригиналом по JSON-значению; исходные байты проверяются по SHA; отсутствующий checkpoint блокирует
+сборку до provider/credentials/budget доступа. Import intent и external origin
+записываются до публикации proof manifest и локального задания; retry не заменяет
+чужие изменения. Связь только с локальным imported job и его native rebuild lineage
+проверяется перед каждым replay. Активные allow/paid/publish разрешения запрещены.
+
+Готовый локальный metadata.json содержит прежний source/final-spoken proof, disclosure
+и проверенный publication snapshot; отдельный factual-archive-origin.json сохраняет
+внешнее происхождение и отсутствие новых прав. Принятие внешней истории не означает
+проверенную человеком истинность источников. Эти файлы входят в новый native completion.
+
+Реальные eSpeak/FFmpeg сценарии URL-excerpt, явно скопированного source file и saved
+search snapshot проходят fresh import → немедленный cache_only. Backend: 26 passed
+и отдельный search replay; Chromium: 1 passed / 13.5 с. Проверены изменённые/missing
+proof и source bytes, подменённые даты/ID/пути/секреты, права, crash/retry, неизменный
+исходный ledger и нулевое число импортированных scheduler episodes. Роли и поисковые
+ответы — обозначенные synthetic contract fixtures, не доказательство фактической
+истинности или художественного качества.
+
+Тесты: tests/test_factual_story_archives_v7.py и
+frontend/tests/factual-story-archives-v7.spec.ts. Артефакты:
+docs/requirements/evidence/factual-transfer/. Native factual/standalone/archive
+регрессия сохранена отдельно. Точное описание: STORY_FACTUAL_TRANSFER_CONTRACT.md.

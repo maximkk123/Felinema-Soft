@@ -1155,7 +1155,13 @@
         "studio/story_editor.py",
         "frontend/src/StoryJobArchives.tsx",
         "tests/test_story_job_archives_v7.py",
-        "frontend/tests/story-job-archives-v7.spec.ts"
+        "frontend/tests/story-job-archives-v7.spec.ts",
+        "studio/story_factual_archives.py",
+        "autotube/factual.py",
+        "autotube/factual_spoken.py",
+        "autotube/workflows.py",
+        "tests/test_factual_story_archives_v7.py",
+        "frontend/tests/factual-story-archives-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -1184,10 +1190,20 @@
           "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
           "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
           "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
+        },
+        "factual_transfer_checkpoint": {
+          "scope": "Original completed factual Story, provided URL/source assets and saved search closure; fresh cache-only with immutable source/final/publisher proof, zero imported scheduler episodes or current spending/publication authority. Synthetic editorial contracts, real eSpeak/FFmpeg. No course, full edited history, AI quality or native Windows acceptance.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-transfer/backend.xml",
+          "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
+          "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
+          "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
         }
       },
       "missing_work_or_blockers": [
-        "Standalone prepared/image/voice/motion cache переносится без повторного анализа и генерации; exact profile IDs/digests сохранены. Live VLM, единый paid budget и cache/proof перенос AutoTube/factual остаются открыты."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Live VLM, художественная точность анализа и единый paid budget анализа/выпуска остаются открыты."
       ]
     },
     {
@@ -3621,7 +3637,13 @@
         "studio/story_editor.py",
         "frontend/src/StoryJobArchives.tsx",
         "tests/test_story_job_archives_v7.py",
-        "frontend/tests/story-job-archives-v7.spec.ts"
+        "frontend/tests/story-job-archives-v7.spec.ts",
+        "studio/story_factual_archives.py",
+        "autotube/factual.py",
+        "autotube/factual_spoken.py",
+        "autotube/workflows.py",
+        "tests/test_factual_story_archives_v7.py",
+        "frontend/tests/factual-story-archives-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3650,10 +3672,19 @@
           "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
           "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
           "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
+        },
+        "factual_transfer_checkpoint": {
+          "scope": "Original completed factual Story, provided URL/source assets and saved search closure; fresh cache-only with immutable source/final/publisher proof, zero imported scheduler episodes or current spending/publication authority. Synthetic editorial contracts, real eSpeak/FFmpeg. No course, full edited history, AI quality or native Windows acceptance.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-transfer/backend.xml",
+          "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
+          "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
+          "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
         }
       },
       "missing_work_or_blockers": [
-        "Существующий revision ZIP/UI/API/native worker связаны точным cache receipt; новый локальный ID без чужих полномочий. Внешние asset IDs/WorldCards, sealed factual evidence resolver и весь контракт edited history ещё не перенесены."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -3685,7 +3716,13 @@
         "studio/story_editor.py",
         "frontend/src/StoryJobArchives.tsx",
         "tests/test_story_job_archives_v7.py",
-        "frontend/tests/story-job-archives-v7.spec.ts"
+        "frontend/tests/story-job-archives-v7.spec.ts",
+        "studio/story_factual_archives.py",
+        "autotube/factual.py",
+        "autotube/factual_spoken.py",
+        "autotube/workflows.py",
+        "tests/test_factual_story_archives_v7.py",
+        "frontend/tests/factual-story-archives-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3714,10 +3751,19 @@
           "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
           "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
           "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
+        },
+        "factual_transfer_checkpoint": {
+          "scope": "Original completed factual Story, provided URL/source assets and saved search closure; fresh cache-only with immutable source/final/publisher proof, zero imported scheduler episodes or current spending/publication authority. Synthetic editorial contracts, real eSpeak/FFmpeg. No course, full edited history, AI quality or native Windows acceptance.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-transfer/backend.xml",
+          "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
+          "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
+          "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
         }
       },
       "missing_work_or_blockers": [
-        "Standalone Story fresh import и немедленная cache-only пересборка с полным сохранением проверенных media SHA, baseline C2.9 и crash retry проверены. Whole-project migration: AutoTube/factual, edited history, прежние human approvals, external assets, платные результаты/4K и реальный Windows ещё требуют реализации/проверки."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -3802,7 +3848,13 @@
         "studio/story_editor.py",
         "frontend/src/StoryJobArchives.tsx",
         "tests/test_story_job_archives_v7.py",
-        "frontend/tests/story-job-archives-v7.spec.ts"
+        "frontend/tests/story-job-archives-v7.spec.ts",
+        "studio/story_factual_archives.py",
+        "autotube/factual.py",
+        "autotube/factual_spoken.py",
+        "autotube/workflows.py",
+        "tests/test_factual_story_archives_v7.py",
+        "frontend/tests/factual-story-archives-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3831,10 +3883,20 @@
           "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
           "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
           "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
+        },
+        "factual_transfer_checkpoint": {
+          "scope": "Original completed factual Story, provided URL/source assets and saved search closure; fresh cache-only with immutable source/final/publisher proof, zero imported scheduler episodes or current spending/publication authority. Synthetic editorial contracts, real eSpeak/FFmpeg. No course, full edited history, AI quality or native Windows acceptance.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-transfer/backend.xml",
+          "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
+          "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
+          "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
         }
       },
       "missing_work_or_blockers": [
-        "Story ZIP проверяет состав/SHA/размеры и фактическое декодирование native media; Windows path flavour проверен контрактным тестом, runtime Windows ещё не выполнен. Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами; этот proof resolver не загружает source URLs."
       ]
     },
     {

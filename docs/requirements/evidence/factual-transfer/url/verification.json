@@ -1,0 +1,15 @@
+{
+  "scope": "Synthetic editorial response contracts, real eSpeak/FFmpeg; no live truth or artistic quality claim",
+  "cache_hits": {
+    "audio": 1,
+    "images": 1,
+    "motion": 1
+  },
+  "initial_editorial_contract_requests": 5,
+  "replay_editorial_requests": 0,
+  "original_proof_bytes_unchanged": true,
+  "foreign_episodes_imported": 0,
+  "output_sha256": "dd37b3276f9aeb2283d5496970d0e361ca04e3874f0ce02cfad02bedcec11d06",
+  "archive_sha256": "e520207b42e046f6359f9444c98296239ce689cbc9347f7da27d41f77c332ee1",
+  "full_audio_video_decode": true
+}

@@ -126,7 +126,7 @@ class Workflow:
     def evidence_sources(self,script=''):
         from .factual import source_rows
         if self.production.factual.source_mode=='provided':
-            return source_rows(self.production.factual,self.service.data_dir)
+            return source_rows(self.production.factual,self.service.data_dir,asset_resolver=getattr(self,'source_asset_resolver',None))
         return self.search(self.production.master_prompt or script[:1800])['sources']
 
     def review(self,script,*,prefix='',scenes=None,final_spoken=None):
@@ -365,7 +365,7 @@ class Workflow:
 
     def _require_factual_review(self):
         from .factual import factual_readiness
-        readiness=factual_readiness(self.production,self.config.editorial_review,data_dir=self.service.data_dir)
+        readiness=factual_readiness(self.production,self.config.editorial_review,data_dir=self.service.data_dir,asset_resolver=getattr(self,'source_asset_resolver',None))
         if not readiness['ready']:raise WorkflowError(' '.join(readiness['errors']))
 
     def _write_script(self,settings,topic,course,*,prefix='',feedback=None):
@@ -580,7 +580,7 @@ class Workflow:
         checked=validate_claims(ClaimBundle(script_sha256=facts['script_sha256'],claims=facts['claims']),narration,report['sources'],scenes)
         if checked['unsupported_claim_ids'] or checked['sources_sha256']!=report['sources_sha256'] or checked['script_sha256']!=report['script_sha256']:
             raise WorkflowError('Final factual metadata does not match the reviewed script and source material')
-        if policy.source_mode=='provided' and self._digest(source_rows(policy,self.service.data_dir))!=report['sources_sha256']:
+        if policy.source_mode=='provided' and self._digest(source_rows(policy,self.service.data_dir,asset_resolver=getattr(self,'source_asset_resolver',None)))!=report['sources_sha256']:
             raise WorkflowError('Provided sources changed before final factual metadata; create an explicit new review')
         from .factual import evidence_disclosure, evidence_appendix
         disclosure=evidence_disclosure(policy)
