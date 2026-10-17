@@ -1,0 +1,18 @@
+{
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "diagnostic_error": {
+    "categories": [],
+    "operation": "gh_api",
+    "phase": "publication_log",
+    "returncode": 1
+  },
+  "mode": "diagnose",
+  "recovery_attempt": "1",
+  "recovery_run": "39078578496",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39078578496/attempts/1",
+  "schema": 1,
+  "source_attempt": "1",
+  "source_run": "39077197940",
+  "status": "failure",
+  "tag": "v0.9.2"
+}
