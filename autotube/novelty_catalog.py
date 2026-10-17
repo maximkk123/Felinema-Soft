@@ -68,6 +68,11 @@ def snapshot(data_dir,episode_id):
         entries=[];characters=0
         for row in rows:
             item={'episode_id':row['episode'],'channel_id':row['reservation_channel'] or row['semantic_channel']}
+            canonical=None
+            if row['canonical'] is not None:
+                from .novelty_review import CanonicalPlot
+                try:canonical=CanonicalPlot.model_validate(json.loads(row['canonical'])).model_dump()
+                except ValueError as exc:raise NoveltyIncomplete('Owned canonical plot is incomplete or invalid: '+row['episode']) from exc
             if row['semantic_channel'] and row['reservation_channel'] and row['semantic_channel']!=row['reservation_channel']:
                 raise NoveltyIncomplete('Owned episode has conflicting channel provenance: '+row['episode'])
             reservation_changed=(row['description'] is not None and row['canonical'] is not None and (fingerprint(row['source_text'])!=row['fingerprint'] if row['source_text'] is not None else hashlib.sha256(' '.join(row['description'].split()).encode()).hexdigest()!=row['script_hash']))
@@ -75,13 +80,13 @@ def snapshot(data_dir,episode_id):
                 if fingerprint(row['description'])!=row['fingerprint']:raise NoveltyIncomplete('Changed owned source is incomplete: '+row['episode'])
                 item.update(kind='complete_reserved_source',source_text=row['description'],source_sha256=script_hash(row['description']),event_key=row['topic_key'])
             elif row['source_text'] is not None:
-                if row['source_group']!=group or script_hash(row['source_text'])!=row['source_sha256'] or sha(json.loads(row['canonical']))!=row['canonical_sha256']:
+                if canonical is None or row['source_group']!=group or script_hash(row['source_text'])!=row['source_sha256'] or sha(canonical)!=row['canonical_sha256']:
                     raise NoveltyIncomplete('Saved canonical source provenance is invalid: '+row['episode'])
-                item.update(kind='source_bound_canonical',canonical=json.loads(row['canonical']),source_sha256=row['source_sha256'])
+                item.update(kind='source_bound_canonical',canonical=canonical,source_sha256=row['source_sha256'])
             elif row['canonical'] is not None:
                 # Legacy summaries remain labeled available summaries. They do
                 # not acquire fabricated exact-source provenance on migration.
-                item.update(kind='legacy_available_canonical',canonical=json.loads(row['canonical']),legacy_script_hash=row['script_hash'])
+                item.update(kind='legacy_available_canonical',canonical=canonical,legacy_script_hash=row['script_hash'])
             elif row['description'] is not None:
                 if fingerprint(row['description'])!=row['fingerprint']:
                     raise NoveltyIncomplete('Stored plot text is incomplete or changed; restore its owned source before whole-history review: '+row['episode'])

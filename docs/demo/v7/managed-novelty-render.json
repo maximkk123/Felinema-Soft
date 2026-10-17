@@ -1,0 +1,739 @@
+{
+  "owned_records": 81,
+  "comparison_pages": 3,
+  "fixture_http_calls": 7,
+  "live_paid_calls": 0,
+  "local_speech_and_ffmpeg": true,
+  "source_sha256": "a3e61cc1f8477c29d3510dd5f2950def070f4a375751bfea7308719667d128cd",
+  "originality": {
+    "cache_hit": true,
+    "canonical": {
+      "ending_en": "The lighthouse lit the dark coast.\n\nThe boat moved inland.\n\nThe crew reached the harbor.",
+      "events_en": [
+        "A causal event begins.",
+        "The complete story resolves."
+      ],
+      "summary_en": "The lighthouse lit the dark coast.\n\nThe boat moved inland.\n\nThe crew reached the harbor."
+    },
+    "canonical_sha256": "f7458584aae24ed15bd0c00e542efb8ff7d0b404fa3bcc9e14ad375d01cfa9f9",
+    "catalog_manifest": [
+      {
+        "channel_id": "retired",
+        "episode_id": "prior-000",
+        "kind": "complete_reserved_source",
+        "record_sha256": "66a90334425d6a4e4f7a9bbac3c2a73d15e63cc0ca8b6e9f435c646414c05f30"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-001",
+        "kind": "complete_reserved_source",
+        "record_sha256": "555f2bdf61b461d69b270f08c88ba11c8ae54aa53632a97c16fe7161364c2dbd"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-002",
+        "kind": "complete_reserved_source",
+        "record_sha256": "e531d6d95d98b2f58610fd729e006e2052e866d8d57b703756bc8fff6d3ea99c"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-003",
+        "kind": "complete_reserved_source",
+        "record_sha256": "ced80ecad1e9caf89776f3e1fe9e1475ef1da2e64556d93a0d156d64a3fc78ca"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-004",
+        "kind": "complete_reserved_source",
+        "record_sha256": "f7e3aa60097ba5e647c787417d8718b22e581db9f4359e41820d8a0609177815"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-005",
+        "kind": "complete_reserved_source",
+        "record_sha256": "f1c0c88466a11d83d41bc79676677007609bd7ee260294aef0671755265997b5"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-006",
+        "kind": "complete_reserved_source",
+        "record_sha256": "5781e6dbe1ce5f9d3327f2f5cf30eb6406c8875be268d516e2817c9e4dc99535"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-007",
+        "kind": "complete_reserved_source",
+        "record_sha256": "ecdda6ff1fae75abae463cff11f54b684f354d261f8e2ad2c8f3dc13826ca56d"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-008",
+        "kind": "complete_reserved_source",
+        "record_sha256": "059f399776b0bff49fd43d969bd990ca0eac8cd3b4ae8e4f14e464cc1f03980e"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-009",
+        "kind": "complete_reserved_source",
+        "record_sha256": "9fb3f5be0bba88ba46b1b8b115457537998106c8077cd85c1854d35b174906c7"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-010",
+        "kind": "complete_reserved_source",
+        "record_sha256": "7a8af97f6e5d870d66b60664f467ad4d01d7c48e1d5345cd947d92326e09a77d"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-011",
+        "kind": "complete_reserved_source",
+        "record_sha256": "3d486ca6f52ed501ae1beb22f92d998db96be2f6c12a355ad7060d26261a608d"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-012",
+        "kind": "complete_reserved_source",
+        "record_sha256": "d1426b9573a4c87af88671f88c683797244203ee1a59e263a6a89befff2c02a8"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-013",
+        "kind": "complete_reserved_source",
+        "record_sha256": "025d58857ab99aa23ddaf1180f5279dff0c4a8fa7267b8dfdca279571d9f983c"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-014",
+        "kind": "complete_reserved_source",
+        "record_sha256": "18c270ef4cc19c37cfcbeeae9c86ce47cd7b4a0364c87e6b1c30185451f02e87"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-015",
+        "kind": "complete_reserved_source",
+        "record_sha256": "263b31f8404b2db0d22213f59bce2e90bab116e18f01a40d38e4066ef708adfe"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-016",
+        "kind": "complete_reserved_source",
+        "record_sha256": "1493831946ec8b19575a4d03cbb83e41cc9e954017293b1e124a933dd282ff72"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-017",
+        "kind": "complete_reserved_source",
+        "record_sha256": "f34b519b1e6940aa07318e10a21080d4087c6c2803fe15347cab651af680527e"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-018",
+        "kind": "complete_reserved_source",
+        "record_sha256": "c9debc910cb0b702f6796d59d39f58748215d5917edb94cd7cba89f0bcf6dc15"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-019",
+        "kind": "complete_reserved_source",
+        "record_sha256": "acb76d8e0c5100c283939479dd1c42bb2b601bb9f84a27b4f92eb3a547ffbf1d"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-020",
+        "kind": "complete_reserved_source",
+        "record_sha256": "a04d062824c400c276dd041470b08b9366c1401c89911ab7a0a40df31b756c55"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-021",
+        "kind": "complete_reserved_source",
+        "record_sha256": "39b21e0bedf9050b57b33342d2ecf3f598a7b6afc4c301671ccc0dcef90dde85"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-022",
+        "kind": "complete_reserved_source",
+        "record_sha256": "4d15f4486fb41ac715f45ef3e6a6ca0dec9d2535973270022c99f4a864865a06"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-023",
+        "kind": "complete_reserved_source",
+        "record_sha256": "3ac89687f8be36cd29ff7bcc8b8ddf4ed67aac00574c2b5b55402b1eb103a353"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-024",
+        "kind": "complete_reserved_source",
+        "record_sha256": "e4c9e8ada850cd87635bf7544bc6b37c357edd0ae2521a7867ea1660c3b54207"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-025",
+        "kind": "complete_reserved_source",
+        "record_sha256": "cbece56494bfacfd1f19204f5a9cc06d34f1623023839085157cb7b26d4bb096"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-026",
+        "kind": "complete_reserved_source",
+        "record_sha256": "e77f98a95632b3f3232602844a89f97629ed2cd56df6bceea8e56aba304482b4"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-027",
+        "kind": "complete_reserved_source",
+        "record_sha256": "da64f58a4237a7ca7f6ec760cab96cf044da6e9288cd2bd18c6692fecd5e5591"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-028",
+        "kind": "complete_reserved_source",
+        "record_sha256": "336bb42b07e6a680cb5054812ec4622cf3422331ed720e05d39961888b0e3976"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-029",
+        "kind": "complete_reserved_source",
+        "record_sha256": "9eb2f6b126ad739f5f6ec24ad1ab4807eb6721cf044ff30e4bb9dffe4b725be3"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-030",
+        "kind": "complete_reserved_source",
+        "record_sha256": "1f3dcf5e2358a03ac6f181773c1b68e57731c871d8cf58d54b96cf499839f226"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-031",
+        "kind": "complete_reserved_source",
+        "record_sha256": "8b2515e7161a8ba8519080c2475a98ed71847046d7090e78500aeea0f34c7f1e"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-032",
+        "kind": "complete_reserved_source",
+        "record_sha256": "1c9c2b547a28e9189222c3bacfeeb05a61715cc7f2205e94c96c87b8d2a7e021"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-033",
+        "kind": "complete_reserved_source",
+        "record_sha256": "0f1af1ec4c5a591eca82825f16f35fad833596fb62f7f6fca14b12aff74187a4"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-034",
+        "kind": "complete_reserved_source",
+        "record_sha256": "9c1f89133fa5b6f130f8b1e0b3aded34f396422c912f8304be820ec890e6c26d"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-035",
+        "kind": "complete_reserved_source",
+        "record_sha256": "9727f1d52cf71ce8865d062f92f76deecf9ad0eac711e78908c50b23b5e36fc4"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-036",
+        "kind": "complete_reserved_source",
+        "record_sha256": "69d1cb5cf330e4031b0753230f85e8603768b4ae5409aa74c04120fd41444880"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-037",
+        "kind": "complete_reserved_source",
+        "record_sha256": "a1d1b8e843f315b7674961e2981fc50a01e9d0f88ffc50d0da8daf4ef78656f6"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-038",
+        "kind": "complete_reserved_source",
+        "record_sha256": "c5c51632badf367aeee0e26630773a100352dd796b62c447b480a564569a4604"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-039",
+        "kind": "complete_reserved_source",
+        "record_sha256": "4439a43a17e5c907b47685a172e28000679787e4006fc391a80870c885022798"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-040",
+        "kind": "complete_reserved_source",
+        "record_sha256": "b280f911b0ba31a8627b6b71f949eb609e1df98b606a004c7c795e7b756e09dc"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-041",
+        "kind": "complete_reserved_source",
+        "record_sha256": "47909122bfd3d8b9add7f9c4b18b58f770dd25a26fca343923210c9e3d7868bd"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-042",
+        "kind": "complete_reserved_source",
+        "record_sha256": "b13a0ee8588e696032b0d436071acc19ded1946a9a00564f9cdbef7eb5ccab4c"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-043",
+        "kind": "complete_reserved_source",
+        "record_sha256": "d3abce9901482f81ee292ad4f1db4b0a9d70561afcceb81f1edf726c7a07a901"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-044",
+        "kind": "complete_reserved_source",
+        "record_sha256": "4c26e599d8be191990964a4f3dcc894e7eb940a5eb210c5b611260adde7390e8"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-045",
+        "kind": "complete_reserved_source",
+        "record_sha256": "16e31d0c30696a51916069c2a39aee73ebbd9d21a6cff9daefc86bb7156dd0a5"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-046",
+        "kind": "complete_reserved_source",
+        "record_sha256": "d6d4403c1b24a8158285d730e70ef2b8825400b4bd393cd1ae8c0bd0780f8431"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-047",
+        "kind": "complete_reserved_source",
+        "record_sha256": "0fbff3395fb489ab39ddef107d7ee990851412ed0bd8fca21496cb43ea5bb1e3"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-048",
+        "kind": "complete_reserved_source",
+        "record_sha256": "8a3c7886f06341976319091760d881745f1261e59690862cd810e048f9674a63"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-049",
+        "kind": "complete_reserved_source",
+        "record_sha256": "10e88e37f5bcf0ab68f0cc82112206b6eafa626a350080f78ecd27132d667cca"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-050",
+        "kind": "complete_reserved_source",
+        "record_sha256": "8149e29c41561e73a266fde0468766ff7303f10f713729457560a96da5a100d0"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-051",
+        "kind": "complete_reserved_source",
+        "record_sha256": "98896c525a479dd0bb1bc92685d63740d5673509e31a510a0c3ecbe4f7d3ba6a"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-052",
+        "kind": "complete_reserved_source",
+        "record_sha256": "3bd4c5df2021850480e4fb717cdcf62873d55ab5bbee012ce729c6aaee30517c"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-053",
+        "kind": "complete_reserved_source",
+        "record_sha256": "8d5b775d59fd14354179e46311a0b56b83c2e9084b55425b0e4706e53e3c1314"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-054",
+        "kind": "complete_reserved_source",
+        "record_sha256": "dba9f497b63a84cd0d09bd605f9982faa63cc1cd34ff3c74458e1593595fdbfb"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-055",
+        "kind": "complete_reserved_source",
+        "record_sha256": "67d5f2e695eb7e0e30752b37fb09116b2ceeeee521296b5d37c0132c9c73c8df"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-056",
+        "kind": "complete_reserved_source",
+        "record_sha256": "bdbc926de04ea2493b873671b95e846e6960bf97720896790a8163d828fdd0be"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-057",
+        "kind": "complete_reserved_source",
+        "record_sha256": "2027fc23bd3e6ba3e8d34af8383af884650a0b51a19ba748d8aa00fb12909cc4"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-058",
+        "kind": "complete_reserved_source",
+        "record_sha256": "14fb34e8875c876a38094f43d225bf972057e3cfce6a95dcdf05f789b3fcb8d9"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-059",
+        "kind": "complete_reserved_source",
+        "record_sha256": "855dbf99a356025b2c26db9aeaa631c4726662e4b7df2a1b846a5c1bbaf7a5c9"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-060",
+        "kind": "complete_reserved_source",
+        "record_sha256": "88d8581bbb833c4c5d621f33d692314970ad0e1d5c6088aa07312081e531fd38"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-061",
+        "kind": "complete_reserved_source",
+        "record_sha256": "cdec53ef7d9d8c2f3775b5772c20471881ad5cdbac020bfec83baaecbcdea19b"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-062",
+        "kind": "complete_reserved_source",
+        "record_sha256": "be5a20e9c2915329c9c50706a6e10b7a327fd4312618a336fc440ff11fe2dd93"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-063",
+        "kind": "complete_reserved_source",
+        "record_sha256": "d2072dfe9c7aea08a9072e05246253fa742582fcf513555a08e146915b2241bc"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-064",
+        "kind": "complete_reserved_source",
+        "record_sha256": "eb1a3005e9b45155dacd9ebcaa6172b9b8e1936b049a7acb3d49645836f6704a"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-065",
+        "kind": "complete_reserved_source",
+        "record_sha256": "9c92ec15d8a4fa4cbc81bd673dcafa8c9393bc4c22c0752c57b95d137dd4bc31"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-066",
+        "kind": "complete_reserved_source",
+        "record_sha256": "00c11de869114b54dca677665125190e6b83b5bd4b3317a07952bde8bc3a60f1"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-067",
+        "kind": "complete_reserved_source",
+        "record_sha256": "3c5f66935de76c58acd29b28e6ab16ab70e5cf81861d15156fa02c9b9c01631e"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-068",
+        "kind": "complete_reserved_source",
+        "record_sha256": "73cedf030e8474ab07ae42669a73140047e4b79da6534b5a44faca6ac0d785a2"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-069",
+        "kind": "complete_reserved_source",
+        "record_sha256": "577d32c866f113bb8e5037f0bec6ac79be730f3daf86672ae4958750674bf775"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-070",
+        "kind": "complete_reserved_source",
+        "record_sha256": "0b118376176a6f37843fdad30f13c69644b35ea6cd12c0dd2ea59427ea073674"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-071",
+        "kind": "complete_reserved_source",
+        "record_sha256": "ed4c2fee94e6290c903e2f87236c1da09f52bdd962ea5bdc8268b17da9243e95"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-072",
+        "kind": "complete_reserved_source",
+        "record_sha256": "56c0121e35df1958bb16708cb3b5e85966016608c3b86af3986dc6815e068840"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-073",
+        "kind": "complete_reserved_source",
+        "record_sha256": "e712f4071f9dffe18e9dea8d3c529e240b5cb9b4a99afca6e00afc40afcd1fa9"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-074",
+        "kind": "complete_reserved_source",
+        "record_sha256": "516763e37ce219728c19ff4f44f3feb221349cbaab1bb4974c224c02cf9a659a"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-075",
+        "kind": "complete_reserved_source",
+        "record_sha256": "799eb4d3b0eae08ed22db68afd7fd127d507d7cccbea5a7c9f07183bd6f9be99"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-076",
+        "kind": "complete_reserved_source",
+        "record_sha256": "2515e15dff7331261f56bfec009796142d6f86b80df2c2c8a60991d46a9d8309"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-077",
+        "kind": "complete_reserved_source",
+        "record_sha256": "d272a8e4e2afd2e8a82e3f2edaf4862b3bff75beef112d04b8164bad7ebf5201"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-078",
+        "kind": "complete_reserved_source",
+        "record_sha256": "6450e083f2c5c7c850473cdab80a7c1581baee0cbdaab6ea195d2dcdf4085332"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-079",
+        "kind": "complete_reserved_source",
+        "record_sha256": "f35cde49194f12e15ea2c8f46a3e69d38ea357eda47c7a6debfc514df99525aa"
+      },
+      {
+        "channel_id": "paused",
+        "episode_id": "prior-080",
+        "kind": "complete_reserved_source",
+        "record_sha256": "e9f1e487cd58a1ab2b42bf32bfca6edb8490e5dc4feb0466f647f8e93365c759"
+      }
+    ],
+    "catalog_sha256": "21c3d8d44df064003c98a693e7c3aae174fa548ea5ca630e1b566a738369403d",
+    "catalog_version": 81,
+    "channel_id": "main",
+    "comparison_count": 81,
+    "coverage_status": "complete_owned_snapshot",
+    "decisions": [
+      {
+        "batch_sha256": "6466a7a1a43d74a14765abb9651807eb37fa15de9788275cb5e1c027bb1ce0d1",
+        "covered_episode_ids": [
+          "prior-000",
+          "prior-001",
+          "prior-002",
+          "prior-003",
+          "prior-004",
+          "prior-005",
+          "prior-006",
+          "prior-007",
+          "prior-008",
+          "prior-009",
+          "prior-010",
+          "prior-011",
+          "prior-012",
+          "prior-013",
+          "prior-014",
+          "prior-015",
+          "prior-016",
+          "prior-017",
+          "prior-018",
+          "prior-019",
+          "prior-020",
+          "prior-021",
+          "prior-022",
+          "prior-023",
+          "prior-024",
+          "prior-025",
+          "prior-026",
+          "prior-027",
+          "prior-028",
+          "prior-029",
+          "prior-030",
+          "prior-031",
+          "prior-032",
+          "prior-033",
+          "prior-034",
+          "prior-035",
+          "prior-036",
+          "prior-037",
+          "prior-038",
+          "prior-039"
+        ],
+        "distinct": true,
+        "duplicate_episode_id": null,
+        "reason": "Synthetic fixture: distinct plot."
+      },
+      {
+        "batch_sha256": "e2d00f51fc18db5625a4867c8395234d4faa10b2088f2bdaff67afcdda70f7b5",
+        "covered_episode_ids": [
+          "prior-040",
+          "prior-041",
+          "prior-042",
+          "prior-043",
+          "prior-044",
+          "prior-045",
+          "prior-046",
+          "prior-047",
+          "prior-048",
+          "prior-049",
+          "prior-050",
+          "prior-051",
+          "prior-052",
+          "prior-053",
+          "prior-054",
+          "prior-055",
+          "prior-056",
+          "prior-057",
+          "prior-058",
+          "prior-059",
+          "prior-060",
+          "prior-061",
+          "prior-062",
+          "prior-063",
+          "prior-064",
+          "prior-065",
+          "prior-066",
+          "prior-067",
+          "prior-068",
+          "prior-069",
+          "prior-070",
+          "prior-071",
+          "prior-072",
+          "prior-073",
+          "prior-074",
+          "prior-075",
+          "prior-076",
+          "prior-077",
+          "prior-078",
+          "prior-079"
+        ],
+        "distinct": true,
+        "duplicate_episode_id": null,
+        "reason": "Synthetic fixture: distinct plot."
+      },
+      {
+        "batch_sha256": "4b95294d4802a0d9c878bd8e2e47971eb8d9fcdcba48ce60a5c965df6e9e3b7e",
+        "covered_episode_ids": [
+          "prior-080"
+        ],
+        "distinct": true,
+        "duplicate_episode_id": null,
+        "reason": "Synthetic fixture: distinct plot."
+      }
+    ],
+    "distinct": true,
+    "episode_id": "d148e0c9b3bf4d76833ee494e5b779b3",
+    "group_id": "64b520d71998474696740814a44a8ced",
+    "limitation": "Model judgment over this complete available owned snapshot; not mathematical uniqueness, live semantic quality, or an internet-wide check. Legacy summaries remain labeled summaries.",
+    "profile": {
+      "api_key_env": "FELINEMA_AUTOTUBE_LLM_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "json_mode": true,
+      "max_output_tokens": 2000,
+      "model": "fixture-editorial-a",
+      "provider": "openai_compatible"
+    },
+    "proofs": [
+      {
+        "file": "canonical-a9da9cda75a9c969e4c5e0cab096fca354a0b0fcbfdaa8da6dcd42bea2393bdc.json",
+        "input_sha256": "a9da9cda75a9c969e4c5e0cab096fca354a0b0fcbfdaa8da6dcd42bea2393bdc",
+        "output_sha256": "75a7332a70e100402929573149a2b5230547f327fe7c139b5e16b5d56be26edb",
+        "phase": "canonical"
+      },
+      {
+        "file": "batch-6466a7a1a43d74a14765abb9651807eb37fa15de9788275cb5e1c027bb1ce0d1-7655757471e6b063f7df016f5d433f4ca84e119e2231d775b80554287e1c475e.json",
+        "input_sha256": "7655757471e6b063f7df016f5d433f4ca84e119e2231d775b80554287e1c475e",
+        "output_sha256": "01d560e81e5c63129b84656f804ee647335f5496e25026a2cd9a18749df7e346",
+        "phase": "batch-6466a7a1a43d74a14765abb9651807eb37fa15de9788275cb5e1c027bb1ce0d1"
+      },
+      {
+        "file": "batch-e2d00f51fc18db5625a4867c8395234d4faa10b2088f2bdaff67afcdda70f7b5-97155740539ddda4e523e7ecce210bbd34b0aba608fd643017efec74bac095d7.json",
+        "input_sha256": "97155740539ddda4e523e7ecce210bbd34b0aba608fd643017efec74bac095d7",
+        "output_sha256": "dbf9ca58726059325f0336bc100a79bc78aaf1f3c8e98dd07f58d66aedfcdaa0",
+        "phase": "batch-e2d00f51fc18db5625a4867c8395234d4faa10b2088f2bdaff67afcdda70f7b5"
+      },
+      {
+        "file": "batch-4b95294d4802a0d9c878bd8e2e47971eb8d9fcdcba48ce60a5c965df6e9e3b7e-0f0ae722a1aa6dc2fb78026390ff0707e76147c35a6c4a9776bd046504121849.json",
+        "input_sha256": "0f0ae722a1aa6dc2fb78026390ff0707e76147c35a6c4a9776bd046504121849",
+        "output_sha256": "c0367a57aeb364db50638002cbaad49d2844e3173bf5d846b6d10b8a581ec887",
+        "phase": "batch-4b95294d4802a0d9c878bd8e2e47971eb8d9fcdcba48ce60a5c965df6e9e3b7e"
+      }
+    ],
+    "source_sha256": "a3e61cc1f8477c29d3510dd5f2950def070f4a375751bfea7308719667d128cd",
+    "status": "accepted",
+    "version": 2
+  },
+  "render": {
+    "type": "video",
+    "duration": 5.541667,
+    "width": 1280,
+    "height": 720,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 267390,
+    "video_start_time": 0.0,
+    "video_duration": 5.541667,
+    "audio_start_time": 0.0,
+    "audio_duration": 5.541,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -17.724055,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": -0.000667,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "spoken_caption_words_match": true,
+    "display_subtitle_language": "en",
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  },
+  "rebuild": {
+    "type": "video",
+    "duration": 5.541667,
+    "width": 1280,
+    "height": 720,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "24/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 267390,
+    "video_start_time": 0.0,
+    "video_duration": 5.541667,
+    "audio_start_time": 0.0,
+    "audio_duration": 5.541,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -17.724055,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": -0.000667,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    },
+    "caption_words_match": true,
+    "spoken_caption_words_match": true,
+    "display_subtitle_language": "en",
+    "caption_timing": "measured_phrase_audio",
+    "windows_tested": false
+  },
+  "video_sha256": "1aa6a43a91052bd3fa857838b5c4fdb7f6a563b48e3bc5dd80e06bffc8f0eedd",
+  "rebuild_video_sha256": "1aa6a43a91052bd3fa857838b5c4fdb7f6a563b48e3bc5dd80e06bffc8f0eedd",
+  "historical_scope": "historical_assembly_only_no_new_owned_reservation",
+  "renderer_fixture_billing_usd": 0.0,
+  "limitations": [
+    "Semantic HTTP replies are synthetic fixtures; no trained/live model quality or internet-wide uniqueness claim.",
+    "Local procedural visuals demonstrate execution, not artistic originality."
+  ]
+}

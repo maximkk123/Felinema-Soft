@@ -332,6 +332,7 @@ class CourseRepository:
         """Atomic global conservative similarity guard, before paid visual generation."""
         normalize=lambda value: re.sub(r'[^\w\s]',' ',str(value).casefold(),flags=re.UNICODE)
         description=str(script)
+        if len(description)>1000000:raise ValueError('Complete owned plot exceeds the declared 1M character storage bound; it is not silently truncated')
         words=normalize(description).split()
         # Five-word shingles survive small word changes and title-only rewrites.
         tokens=set(' '.join(words[n:n+5]) for n in range(max(1,len(words)-4)))
@@ -341,15 +342,18 @@ class CourseRepository:
             db.execute('BEGIN IMMEDIATE')
             existing=db.execute('SELECT * FROM story_reservations WHERE episode=?',(episode['id'],)).fetchone()
             if existing:
+                if existing['channel']!=episode['channel']:raise ValueError('Owned episode belongs to another channel; its reservation cannot be reassigned')
                 if existing['fingerprint']==fingerprint:return {'method':'local_text_shingle_overlap','fingerprint':fingerprint,'cached':True}
                 if not allow_same_episode_revision:raise ValueError('Retry changed the frozen plot; start a new episode')
-            for old in db.execute('SELECT episode,topic_key,fingerprint,tokens FROM story_reservations ORDER BY created DESC LIMIT 10000'):
+            exact=db.execute('SELECT episode FROM story_reservations WHERE fingerprint=? AND episode<>? LIMIT 1',(fingerprint,episode['id'])).fetchone()
+            if exact:raise ValueError('Plot is too similar to an existing or reserved episode; choose a new event sequence before image generation')
+            for old in db.execute('SELECT episode,topic_key,fingerprint,tokens FROM story_reservations ORDER BY episode'):
                 if old['episode']==episode['id']:continue
                 previous=set(json.loads(old['tokens'])); similarity=len(tokens&previous)/max(1,len(tokens|previous))
                 same_key=normalize(event_key).strip()==normalize(old['topic_key']).strip()
                 if old['fingerprint']==fingerprint or similarity>=.55 or (same_key and (similarity>=.20 or event_key.startswith('event:'))):
                     raise ValueError('Plot is too similar to an existing or reserved episode; choose a new event sequence before image generation')
-            db.execute('INSERT INTO story_reservations VALUES(?,?,?,?,?,?,?) ON CONFLICT(episode) DO UPDATE SET fingerprint=excluded.fingerprint,description=excluded.description,tokens=excluded.tokens',(episode['id'],episode['channel'],event_key[:1000],fingerprint,description[:50000],json.dumps(sorted(tokens)),stamp()))
+            db.execute('INSERT INTO story_reservations VALUES(?,?,?,?,?,?,?) ON CONFLICT(episode) DO UPDATE SET fingerprint=excluded.fingerprint,description=excluded.description,tokens=excluded.tokens',(episode['id'],episode['channel'],event_key[:1000],fingerprint,description,json.dumps(sorted(tokens)),stamp()))
         return {'method':'local_text_shingle_overlap','fingerprint':fingerprint,'cached':False,'limitation':'Local text similarity is a conservative heuristic, not a semantic originality guarantee.'}
 
 
@@ -370,9 +374,7 @@ def reserve_story_plot(data_dir,episode_id,channel_id,topic,script,*,ctx=None,co
     semantic=None
     if ctx is not None and config is not None:
         from .originality import reserve_semantic_plot
-        prior=Path(data_dir)/'autotube'/'episodes'/episode_id/'originality-semantic.json'
-        if prior.is_file():semantic=json.loads(prior.read_text(encoding='utf-8'))|{'method':'editor_semantic_review'}
-        else:semantic=reserve_semantic_plot(data_dir,episode_id,channel_id,topic,script,ctx=ctx,config=config)
+        semantic=reserve_semantic_plot(data_dir,episode_id,channel_id,topic,script,ctx=ctx,config=config)
     value=topic if isinstance(topic,dict) else {'topic_key':str(topic),'angle':''}
     result=repository.reserve_plot({'id':episode_id,'channel':channel_id},value,script,allow_same_episode_revision=True)
     return result|{'semantic_review':semantic}

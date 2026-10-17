@@ -240,8 +240,9 @@ def test_channel_originality_calls_are_explicit_forecast_context_without_fake_ep
         assert not production['config']['episode_id']
     estimate=result['forecast']['channels'][0]['formats'][0]['per_video']
     novelty=next(stage for stage in estimate['stages'] if stage['stage']=='novelty')
-    assert novelty['units']==2*64000 and novelty['unit']=='input_token' and novelty['estimated_usd']>0
-    assert next(stage for stage in estimate['stages'] if stage['stage']=='novelty_count_tokens')['units']==2
+    assert novelty['units']==64000 and novelty['unit']=='input_token' and novelty['estimated_usd']>0
+    assert next(stage for stage in estimate['stages'] if stage['stage']=='novelty_count_tokens')['units']==1
+    assert expected['story']['novelty_plan']['required_calls']==1  # Complete source; empty owned history has no comparison pages.
     assert estimate['total']==expected['estimated_usd']
 
 

@@ -22,6 +22,7 @@ from autotube.workflows import Workflow, WorkflowError, Scene
 from autotube.writer_plan import writer_plan, writer_request_count, generated_role_counts
 from studio.cloud import BudgetLedger, ProviderClient, UnknownOutcome
 from studio.runtime import JobContext, ffmpeg
+from novelty_fixture import novelty_reply
 
 
 def configured(tmp_path, *, count=3, seconds=18, review=True, retries=1, budget=2, tokens=2000):
@@ -76,6 +77,8 @@ class Replies:
         self.texts=['The lighthouse lit the dark coast.','The boat moved inland.','The crew reached the harbor.'][:count]
 
     def __call__(self,prompt):
+        novelty=novelty_reply(prompt)
+        if novelty is not None:return novelty
         data=json.loads(prompt.split('\n',1)[1])
         if 'topic_key,angle' in prompt:
             return {'title':'A harbor light','topic_key':'lighthouse guides boat toward harbor','angle':'A safe return'}
@@ -100,8 +103,10 @@ def test_all_compatible_models_share_bounded_plan_and_restore_only_missing_parts
     plan=writer_plan(config,StoryConfig.model_validate(config.production.story))
     assert plan.bounded and plan.request_count==plan.outline_calls+4*plan.parts_per_scene
     observed=[];interrupted=False
-    def run(role,prompt):
+    def run(role,prompt,*,stage=None):
         nonlocal interrupted
+        novelty=novelty_reply(prompt)
+        if novelty is not None:return novelty
         data=json.loads(prompt.split('\n',1)[1])
         if role=='editor':return {'title':'Connected journey','topic_key':'harbor discovery resolution','angle':'fiction'}
         if role=='director':return {'scenes':[{'scene_index':i,'visual_query':f'Scene {i}','motion':'A boat moves'} for i in range(4)]}
@@ -145,7 +150,7 @@ def test_real_adapter_repairs_only_rejected_scene_and_replays_accepted_version(t
     fixture_sources(workflow,monkeypatch)
     calls=response_transport(monkeypatch,Replies())
     script,text=workflow.generated_script()
-    assert len(calls)==8
+    assert len(calls)==10
     rejected=json.loads((workflow.directory/'creative-000/candidate-script.json').read_text())
     accepted=json.loads((workflow.directory/'creative-001/candidate-script.json').read_text())
     assert accepted['scenes'][0]==rejected['scenes'][0] and accepted['scenes'][2]==rejected['scenes'][2]
@@ -154,12 +159,12 @@ def test_real_adapter_repairs_only_rejected_scene_and_replays_accepted_version(t
     assert json.loads((workflow.directory/'quality_report.json').read_text())['status']=='automated_review_passed'
     report=json.loads((workflow.directory/'creative-001/quote.json').read_text())
     assert next(row['calls'] for row in report['roles'] if row['role']=='writer')==1
-    assert report['within_budget'] and report['already_accounted_usd']==pytest.approx(.04)
-    assert BudgetLedger(tmp_path).summary()['operation_count']==8
+    assert report['within_budget'] and report['already_accounted_usd']==pytest.approx(.05)
+    assert BudgetLedger(tmp_path).summary()['operation_count']==10
     restarted=Workflow(service,episode,config,config.production)
     fixture_sources(restarted,monkeypatch)
     again,again_text=restarted.generated_script()
-    assert again.model_dump()==script.model_dump() and again_text==text and len(calls)==8
+    assert again.model_dump()==script.model_dump() and again_text==text and len(calls)==10
     assert 'inland' not in json.loads((workflow.directory/'script.json').read_text())['scenes'][1]['narration']
 
 
@@ -167,20 +172,20 @@ def test_repair_budget_exhaustion_preserves_rejected_material_without_another_re
     _,_,_,workflow=configured(tmp_path,budget=.065)
     fixture_sources(workflow,monkeypatch);calls=response_transport(monkeypatch,Replies())
     with pytest.raises(WorkflowError,match='remaining episode budget'):workflow.generated_script()
-    assert len(calls)==4 and (workflow.directory/'creative-000/candidate-script.json').exists()
+    assert len(calls)==5 and (workflow.directory/'creative-000/candidate-script.json').exists()
     assert not (workflow.directory/'direction.json').exists()
     quote=json.loads((workflow.directory/'creative-001/quote.json').read_text())
-    assert not quote['within_budget'] and quote['already_accounted_usd']==pytest.approx(.04)
-    assert BudgetLedger(tmp_path).summary()['operation_count']==4
+    assert not quote['within_budget'] and quote['already_accounted_usd']==pytest.approx(.05)
+    assert BudgetLedger(tmp_path).summary()['operation_count']==5
 
 
 def test_zero_retries_rejects_without_new_writer_and_invalid_scene_indices_are_not_trusted(tmp_path,monkeypatch):
     _,_,_,workflow=configured(tmp_path,retries=0)
     fixture_sources(workflow,monkeypatch);calls=response_transport(monkeypatch,Replies())
     with pytest.raises(WorkflowError,match='repair limit exhausted'):workflow.generated_script()
-    assert len(calls)==4
+    assert len(calls)==5
     with pytest.raises(WorkflowError,match='repair limit exhausted'):workflow.generated_script()
-    assert len(calls)==4
+    assert len(calls)==5
     with pytest.raises(WorkflowError,match='unavailable story scene'):
         workflow._issues([{'message':'Fix it','scene_indices':[999]}],3)
 
@@ -193,7 +198,7 @@ def test_repair_rechecks_current_paid_permission_and_lowered_channel_cap(tmp_pat
     monkeypatch.setattr(workflow,'_repair_quote',lambda *a,**kw:(_ for _ in ()).throw(GeminiDeferred('Pause before repair',1)))
     calls=response_transport(monkeypatch,fixture)
     with pytest.raises(GeminiDeferred):workflow.generated_script()
-    assert len(calls)==4
+    assert len(calls)==5
     current=service.config()
     if change=='permission':current.budget.paid_operations_approved=False
     else:
@@ -203,7 +208,7 @@ def test_repair_rechecks_current_paid_permission_and_lowered_channel_cap(tmp_pat
     monkeypatch.setattr(workflow,'_repair_quote',original_quote)
     with pytest.raises(WorkflowError,match='permission|remaining episode budget'):
         workflow.generated_script()
-    assert len(calls)==4 and not (workflow.directory/'direction.json').exists()
+    assert len(calls)==5 and not (workflow.directory/'direction.json').exists()
 
 
 def test_quality_feedback_is_not_silently_truncated_and_parts_cannot_be_blank():
@@ -222,7 +227,7 @@ def test_raising_retry_count_cannot_reopen_exhausted_frozen_attempt(tmp_path,mon
     revised=config.model_copy(deep=True);revised.editorial_review.max_retries=2
     resumed=Workflow(service,episode,revised,revised.production)
     with pytest.raises(WorkflowError,match='Frozen writer inputs changed'):resumed.generated_script()
-    assert len(calls)==4
+    assert len(calls)==5
 
 
 def test_provider_truncation_keeps_unknown_receipt_and_never_auto_repays(tmp_path,monkeypatch):
@@ -305,20 +310,22 @@ def test_unchanged_repair_has_new_attempt_identity_and_stops_at_limit(tmp_path,m
         return fixture(prompt)
     calls=response_transport(monkeypatch,respond)
     with pytest.raises(WorkflowError,match='repair limit exhausted'):workflow.generated_script()
-    assert attempts==[1,2] and len(calls)==6
+    assert attempts==[1,2] and len(calls)==7
     assert fixture.quality_calls==1  # Identical rejected text is not resubmitted for a lucky score.
     assert not (workflow.directory/'direction.json').exists()
     assert [json.loads((workflow.directory/f'creative-{i:03d}/attempt.json').read_text())['status'] for i in range(3)]==['rejected']*3
     with pytest.raises(WorkflowError,match='repair limit exhausted'):workflow.generated_script()
-    assert len(calls)==6
+    assert len(calls)==7
 
 
 def test_partial_repair_resume_quotes_only_unfinished_parts_and_preserves_other_scenes(tmp_path,monkeypatch):
     service,config,episode,workflow=configured(tmp_path,seconds=300,count=3,review=True,tokens=768,budget=2)
     fixture_sources(workflow,monkeypatch)
     plan=writer_plan(config,StoryConfig.model_validate(config.production.story));calls=[];interrupted=False
-    def run(role,prompt):
+    def run(role,prompt,*,stage=None):
         nonlocal interrupted
+        novelty=novelty_reply(prompt)
+        if novelty is not None:return novelty
         data=json.loads(prompt.split('\n',1)[1])
         if role=='editor':return {'title':'Harbor','topic_key':'the boat crosses a tide channel','angle':'fiction'}
         if role=='director':return {'scenes':[{'scene_index':i,'visual_query':f'Harbor {i}','motion':'A boat moves'} for i in range(3)]}
@@ -366,9 +373,9 @@ def test_rejected_plot_gets_new_versioned_topic_before_any_direction_or_media(tm
     fixture=Replies(reject=False)
     def respond(prompt):
         data=json.loads(prompt.split('\n',1)[1])
-        if 'distinct:boolean' in prompt:
-            revised='mountain bridge' in data['script']
-            return {'distinct':revised,'closest_episode_id':None if revised else 'older-episode','reason':'New causal events' if revised else 'Same repaired mechanism ending'}
+        if 'canonical_candidate' in data:
+            revised='mountain bridge' in data['canonical_candidate']['summary_en']
+            return {'distinct':revised,'covered_episode_ids':[row['episode_id'] for row in data['prior_plots']],'duplicate_episode_id':None if revised else 'older-episode','reason':'New causal events' if revised else 'Same repaired mechanism ending'}
         if 'topic_key,angle' in prompt and data.get('creative_attempt'):
             return {'title':'Across the valley','topic_key':'builder restores mountain bridge before approaching storm','angle':'A different causal sequence'}
         if prompt.startswith('Return ONLY JSON {title,scenes:') and data.get('repair_feedback'):
@@ -379,13 +386,13 @@ def test_rejected_plot_gets_new_versioned_topic_before_any_direction_or_media(tm
         return fixture(prompt)
     calls=response_transport(monkeypatch,respond)
     script,text=workflow.generated_script()
-    assert script.title=='Across the valley' and 'mountain bridge' in text and len(calls)==7
+    assert script.title=='Across the valley' and 'mountain bridge' in text and len(calls)==9
     assert json.loads((workflow.directory/'creative-000/attempt.json').read_text())['kind']=='originality'
     assert json.loads((workflow.directory/'creative-001/attempt.json').read_text())['changed_scene_indices']==[0,1,2]
     assert json.loads((workflow.directory/'originality-semantic.json').read_text())['distinct'] is True
     with service.db() as db:
         assert 'mountain bridge' in db.execute('SELECT topic_key FROM story_reservations WHERE episode=?',(episode['id'],)).fetchone()[0]
-    workflow.generated_script();assert len(calls)==7
+    workflow.generated_script();assert len(calls)==9
 
 
 @pytest.mark.integration
@@ -401,5 +408,5 @@ def test_accepted_repair_becomes_real_full_speech_and_captioned_mp4(tmp_path,mon
     assert ' '.join(c['text'] for c in captions)==' '.join(text.split())
     assert 'inland' not in text and all(scene.narration in text for scene in script.scenes)
     subprocess.run([ffmpeg(),'-v','error','-xerror','-i',str(tmp_path/'rendered/output.mp4'),'-map','0:v:0','-map','0:a:0','-f','null','-'],check=True,capture_output=True)
-    assert result['paid_api_calls']==0 and len(calls)==8
+    assert result['paid_api_calls']==0 and len(calls)==10
     assert json.loads((tmp_path/'rendered/verification.json').read_text())['decoded'] is True

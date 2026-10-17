@@ -66,3 +66,20 @@ def test_new_reserved_revision_cannot_reuse_old_semantic_canonical(tmp_path):
         db.execute('INSERT INTO semantic_plots VALUES(?,?,?,?,?)',('edited','main',hashlib.sha256(original.encode()).hexdigest(),json.dumps({'summary_en':'Old summary','events_en':['Old event','Old ending'],'ending_en':'Old ending'}),'{}'))
     item=plan(tmp_path,'candidate')['entries'][0]
     assert item['kind']=='complete_reserved_source' and item['source_text']==changed
+
+
+def test_exact_guard_covers_records_beyond_old_10000_window_and_full_source_storage(tmp_path):
+    from autotube.service import AutoTubeService
+    service=AutoTubeService(tmp_path,lambda _:None,lambda:[],lambda _:None)
+    complete='An astronomer restored a telescope and discovered the comet.'
+    with service.db() as db:
+        reservation(db,'oldest',complete)
+        db.execute("UPDATE story_reservations SET created='1900-01-01' WHERE episode='oldest'")
+        for i in range(10001):reservation(db,f'recent-{i:05d}',text=f'Other local history record {i}.')
+    with pytest.raises(ValueError,match='too similar'):
+        service.courses.reserve_plot({'id':'candidate','channel':'main'},{'topic_key':'new title'},complete)
+    with pytest.raises(ValueError,match='another channel'):
+        service.courses.reserve_plot({'id':'oldest','channel':'main'},{'topic_key':'new title'},complete)
+    long=' '.join('word'+str(i) for i in range(10000))+' The complete final ending.'
+    service.courses.reserve_plot({'id':'long-new','channel':'main'},{'topic_key':'long complete source'},long)
+    with service.db() as db:assert db.execute("SELECT description FROM story_reservations WHERE episode='long-new'").fetchone()[0]==long

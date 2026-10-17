@@ -1254,8 +1254,16 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     originality=None
     if config.channel_id and config.episode_id:
         from .courses import reserve_story_plot
-        originality=_cached_stage(config,ctx,"originality",{**text_identity,"episode":config.episode_id,"channel":config.channel_id,"title":config.title,"narration":narration},
-            lambda:reserve_story_plot(ctx.data_dir,config.episode_id,config.channel_id,config.title,narration,ctx=ctx,config=config))
+        originality_identity={**text_identity,"episode":config.episode_id,"channel":config.channel_id,"title":config.title,"narration":narration}
+        if config.generation_policy=="cache_only":
+            stage="originality-v2" if (Path(ctx.data_dir)/"cache"/"story"/"stages"/"originality-v2"/_hash(originality_identity)/"manifest.json").exists() else "originality"
+            originality=_cached_stage(config,ctx,stage,originality_identity,lambda:None)
+            originality={**originality,"approval_scope":"historical_assembly_only_no_new_owned_reservation"}
+        else:
+            # A cached JSON file is evidence, not authority to skip the owned
+            # episode/source reservation. Existing accepted sources return free.
+            originality=reserve_story_plot(ctx.data_dir,config.episode_id,config.channel_id,config.title,narration,ctx=ctx,config=config)
+            _cached_stage(config,ctx,"originality-v2",originality_identity,lambda:originality)
         atomic_json(output_dir/"originality.json",originality)
     from studio.pronunciation import voice_pronunciation
     # Validate every final translated segment before the first paid voice.

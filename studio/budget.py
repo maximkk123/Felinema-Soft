@@ -193,7 +193,7 @@ def scheduled_dates(month:str,schedule:Schedule):
             'calendar_days':last.day,'active_days':len(set(dates)),'first_date':begin.isoformat(),'last_date':end.isoformat()}
 
 
-def video_estimate(config,format='story',*,data_dir,for_channel=False):
+def video_estimate(config,format='story',*,data_dir,for_channel=False,novelty_calls_override=None):
     if format in ('story','faceless'):
         from autotube.models import StoryConfig
         from autotube.story_budget import estimate_story
@@ -202,10 +202,10 @@ def video_estimate(config,format='story',*,data_dir,for_channel=False):
         if normalized.pipeline.mode=='cheapest' and normalized.generation_policy!='cache_only' and not normalized.pipeline.snapshot:
             from .pipelines import compare_pipelines
             comparison=compare_pipelines(normalized,data_dir,probe_runtime=False,
-                estimate_fn=lambda candidate:estimate_story(candidate,data_dir=data_dir,for_channel=for_channel))
+                estimate_fn=lambda candidate:estimate_story(candidate,data_dir=data_dir,for_channel=for_channel,novelty_calls_override=novelty_calls_override))
             chosen=next((row for row in comparison['candidates'] if row['id']==comparison['selected_id']),None)
             if chosen:normalized=StoryConfig.model_validate(chosen['config'])
-        value=estimate_story(normalized,data_dir=data_dir,for_channel=for_channel)
+        value=estimate_story(normalized,data_dir=data_dir,for_channel=for_channel,novelty_calls_override=novelty_calls_override)
         if comparison:
             value['pipeline_comparison']=comparison
             if comparison['selected_id'] is None:
@@ -438,7 +438,14 @@ def _calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_accoun
              'costs_known':True,'per_video_limits_satisfied':True,'local_resources_known':True,'billing_accounts':channel.billing_accounts}
         for plan in channel.formats:
             schedule=scheduled_dates(scenario.month,plan.schedule);n=schedule['new_productions']
-            estimate=video_estimate(plan.config,plan.format,data_dir=data_dir,for_channel=True) if plan.planning_context=='autotube' else video_estimate(plan.config,plan.format,data_dir=data_dir)
+            estimate_args={}
+            if plan.planning_context=='autotube':
+                estimate_args['for_channel']=True
+                if plan.format in {'story','faceless'} and any(stage.stage=='autotube_novelty' for stage in plan.supplementary_stages):
+                    from autotube.models import StoryConfig
+                    from autotube.novelty_quotes import editor_covers_final_story
+                    if editor_covers_final_story(StoryConfig.model_validate(plan.config)):estimate_args['novelty_calls_override']=0
+            estimate=video_estimate(plan.config,plan.format,data_dir=data_dir,**estimate_args)
             if plan.supplementary_stages:
                 estimate=copy.deepcopy(estimate)
                 extra=[stage.model_dump() for stage in plan.supplementary_stages]

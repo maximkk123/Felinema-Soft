@@ -327,12 +327,18 @@ class AutoTubeService:
                 return raw|{'within_budget':bool(selected) and raw['within_budget'],'pipeline_comparison':comparison,'effective_story':effective_story}
         estimate={'total':0,'within_budget':True,'warnings':[]}
         effective_story=None
+        from .config import effective_llm_config
+        from .novelty_quotes import request_plan,editor_covers_final_story
+        story_workflow=production.format in {'story','faceless'} and production.mode!='sources'
+        generated_workflow=bool(story_workflow and (not production.story.get('script_text') or production.story.get('input_mode')=='idea') and effective_llm_config(config,'writer').model)
+        novelty=request_plan(self.data_dir) if generated_workflow else {'required_calls':0,'errors':[],'coverage_status':'not_requested'}
         if production.format in {'story','faceless'}:
             from .story import estimate_story
             from studio.creative_policies import resolve_creative
             forecast_story=resolve_creative(self._story(production).model_copy(update={'channel_id':channel_id}))
             effective_story=forecast_story.model_dump()
-            estimate=estimate_story(forecast_story,data_dir=self.data_dir,for_channel=True)
+            estimate=estimate_story(forecast_story,data_dir=self.data_dir,for_channel=True,
+                novelty_calls_override=0 if generated_workflow and editor_covers_final_story(forecast_story) else None)
         else:
             from studio.budget import video_estimate
             estimate=video_estimate(production.project_config,production.format,data_dir=self.data_dir)
@@ -340,11 +346,10 @@ class AutoTubeService:
         amount=float(estimate.get('total',estimate.get('total_usd',0)))
         from .config import effective_llm_config
         roles=[]
-        story_workflow=production.format in {'story','faceless'} and production.mode!='sources'
-        if story_workflow and (not production.story.get('script_text') or production.story.get('input_mode')=='idea') and effective_llm_config(config,'writer').model:
+        if generated_workflow:
             from .writer_plan import generated_role_counts
             from .models import StoryConfig
-            counts=generated_role_counts(config,StoryConfig.model_validate(production.story))
+            counts=generated_role_counts(config,StoryConfig.model_validate(production.story),novelty_calls=0)
             roles=[role for role,count in counts.items() for _ in range(count)]
         elif not story_workflow and production.format not in {'edits','autocut'} and effective_llm_config(config,'director').model:
             roles=['director']
@@ -357,7 +362,9 @@ class AutoTubeService:
         from collections import Counter
         from urllib.parse import urlsplit
         editorial_stages=[]
-        for role,count in Counter(roles).items():
+        stage_counts=[(role,role,count) for role,count in Counter(roles).items()]
+        if generated_workflow:stage_counts.append(('novelty','editor',novelty['required_calls']*(1+config.editorial_review.max_retries)))
+        for stage_name,role,count in stage_counts:
             profile=effective_llm_config(config,role)
             if not profile.model:continue
             cost=role_reservation(config,role,self.data_dir)*count
@@ -370,25 +377,28 @@ class AutoTubeService:
                 from .gemini import gemini_estimate
                 parts=gemini_estimate(profile.gemini,calls=count,input_characters=120000)['components']
                 for index,part in enumerate(parts):
-                    editorial_stages.append({'stage':'autotube_'+role+('' if index==0 else '_output_tokens' if index==1 else '_count_tokens'),
+                    editorial_stages.append({'stage':'autotube_'+stage_name+('' if index==0 else '_output_tokens' if index==1 else '_count_tokens'),
                         'provider':'gemini',**{key:value for key,value in part.items() if key!='unit_price_usd'},
                         'price_verified':True,'price_status':'user_confirmed_paid_tariff','source':profile.gemini.price_source})
                 continue
-            editorial_stages.append({'stage':'autotube_'+role,'provider':provider,'model':profile.model,'units':count,'unit':'reserved_call','estimated_usd':cost,'price_verified':True,'price_status':'local_no_external_api_cost' if profile.provider=='local_model' else 'conservative_workflow_reservation','source':profile.gemini.price_source if provider=='gemini' else profile.base_url})
+            editorial_stages.append({'stage':'autotube_'+stage_name,'provider':provider,'model':profile.model,'units':count,'unit':'reserved_call','estimated_usd':cost,'price_verified':True,'price_status':'local_no_external_api_cost' if profile.provider=='local_model' else 'conservative_workflow_reservation','source':profile.gemini.price_source if provider=='gemini' else profile.base_url})
         if config.editorial_review.enabled and production.factual.source_mode=='search':
             editorial_stages.append({'stage':'autotube_research_search','provider':'tavily','model':'search/basic','units':1,'unit':'reserved_call','estimated_usd':max(.05,config.llm.reservation_usd_per_call),'price_verified':True,'price_status':'conservative_workflow_reservation','source':'https://docs.tavily.com/documentation/api-credits'})
         editorial=sum(stage['estimated_usd'] for stage in editorial_stages)
         amount+=editorial
         from .factual import factual_readiness
         factual=factual_readiness(production,config.editorial_review,data_dir=self.data_dir)
-        readiness_errors=factual['errors']
+        readiness_errors=list(factual['errors'])+novelty['errors']
+        if generated_workflow and not effective_llm_config(config,'editor').model:readiness_errors.append('Complete owned novelty review requires a configured editor model.')
+        if generated_workflow and not editor_covers_final_story(forecast_story) and forecast_story.resolved_text_provider()=='local_rules':
+            readiness_errors.append('Translated or commentary narration requires a configured Story semantic model; the writer-source approval cannot certify changed words.')
         return {'effective_story':effective_story,'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,
 
                 'metadata_policy':('publisher_before_final_review' if effective_llm_config(config,'publisher').model else 'reviewed_packaging') if final_text_review else 'configured_publisher',
                 'editorial_profiles':{role:effective_llm_config(config,role).model_dump() for role in set(roles) if effective_llm_config(config,role).model},
                 'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,
                 'within_budget':not readiness_errors and estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,
-                'readiness_errors':readiness_errors,'factual_readiness':factual,'story':estimate,'publishing':'never','scheduler_started':False}
+                'readiness_errors':readiness_errors,'factual_readiness':factual,'novelty_plan':novelty,'story':estimate,'publishing':'never','scheduler_started':False}
 
     def _forecast_schedule_groups(self,channel,month):
         from zoneinfo import ZoneInfo
@@ -810,7 +820,7 @@ class AutoTubeService:
             if course:
                 from studio.creative_policies import apply_approved_course
                 story=apply_approved_course(story,course,language=selected.language if selected else None)
-                story=story.model_copy(update={'channel_id':episode['channel'],'episode_id':episode['id']})
+            story=story.model_copy(update={'channel_id':episode['channel'],'episode_id':episode['id']})
             if course and frozen.get('publish_policy')=='scheduled':
                 if story.image_provider=='demo' or story.animation_provider=='demo':raise ValueError('Automatic production requires real image/animation providers; use Free Demo for procedural fixtures')
                 from studio.creative_policies import apply_approved_course

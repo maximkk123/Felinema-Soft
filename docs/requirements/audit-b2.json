@@ -10918,13 +10918,24 @@
         "end": 5488
       },
       "requirement": "Дедупликация должна работать по всей управляемой группе, а не только\nпо истории одного канала. Каналы могут иметь общую нишу и близкую тему,\nно получают самостоятельные сценарии, ракурс рассказа, сцены и оформление\nсогласно своим профилям. Перевод одного сценария на другой язык, перестановка\nабзацев, замена имён или новая озвучка сами по себе не делают историю новой.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/courses.py",
         "autotube/originality.py",
         "autotube/workflows.py",
         "autotube/story.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/novelty_catalog.py",
+        "autotube/novelty_review.py",
+        "autotube/novelty_quotes.py",
+        "autotube/story_budget.py",
+        "autotube/service.py",
+        "studio/budget.py",
+        "tests/test_novelty_catalog_v7.py",
+        "tests/test_novelty_review_v7.py",
+        "tests/test_novelty_money_v7.py",
+        "tests/test_novelty_forecast_v7.py",
+        "tests/test_novelty_render_v7.py"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -10932,12 +10943,30 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "runtime_contract_and_real_local_render",
+          "status": "verified_with_limits",
+          "paths": [
+            "docs/MANAGED_NOVELTY_RU.md",
+            "docs/demo/v7/managed-novelty-integration.xml",
+            "docs/demo/v7/managed-novelty-core.xml",
+            "docs/demo/v7/managed-novelty-ownership.xml",
+            "docs/demo/v7/managed-novelty-render.json",
+            "docs/demo/v7/managed-novelty-release-safety.xml",
+            "docs/demo/v7/managed-novelty-resume.xml",
+            "docs/demo/v7/managed-novelty-estimate.xml"
+          ],
+          "note": "154 integration /25 core /17 final ownership checks (overlapping selections); complete owned pages incl81 records and oldest/last, exact beyond10000, two-process SQLite CAS and channel ownership, current all-pass caps/unknown/cache/typed forecast. Actual eSpeak+FFmpeg MP4 fully decoded then cache-only rebuilt without new authority/requests. Semantic HTTP replies are synthetic; no live semantic or artistic quality claim. Final48 safety checks: owner/unknown/spend persists across replacement Story job IDs; AutoTube without a course freezes real channel/episode IDs before final-source review. Existing upstream editorial budget subtraction is preserved; no new generic cross-job budget architecture."
         }
       ],
       "missing_work": [
-        "Produce six different stories across two similar-topic channels, inspect stable style and content novelty; exercise semantic duplicates/translations/concurrency/fallback, distinguishing mocks from real renders."
+        "Calibrate the configured trained semantic model on independent positive and negative examples; produce and inspect six independent stories across two similar-topic channels, including final scene/material fingerprints and prepublication review.",
+        "Explicit finite catalog/source limits remain: oversized or incomplete legacy raw history refuses whole-coverage approval instead of silently truncating. Do not claim unlimited or internet-wide originality."
       ],
-      "blockers": []
+      "blockers": [
+        "No live trained semantic-model acceptance session or authorized paid evaluation budget was used; semantic fixture judgments do not establish model accuracy or artistic originality."
+      ]
     },
     {
       "id": "B-L005490",
@@ -11011,13 +11040,24 @@
         "end": 5512
       },
       "requirement": "Сохраняй нормализованное описание замысла, последовательность событий,\nсведения о ключевых сценах, хеши текста и отпечатки готовых материалов.\nИспользуй точные проверки дублей и смысловое сравнение доступными моделями\nтам, где буквального сравнения недостаточно. Кандидаты проверяются до дорогой\nгенерации изображений/озвучки, а итоговые материалы — перед публикацией.\nУчёт кандидатов в работе и резервирование идеи должны защищать от гонки\nдвух каналов, одновременно выбирающих одну и ту же историю.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/courses.py",
         "autotube/originality.py",
         "autotube/workflows.py",
         "autotube/story.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/novelty_catalog.py",
+        "autotube/novelty_review.py",
+        "autotube/novelty_quotes.py",
+        "autotube/story_budget.py",
+        "autotube/service.py",
+        "studio/budget.py",
+        "tests/test_novelty_catalog_v7.py",
+        "tests/test_novelty_review_v7.py",
+        "tests/test_novelty_money_v7.py",
+        "tests/test_novelty_forecast_v7.py",
+        "tests/test_novelty_render_v7.py"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -11025,12 +11065,30 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "runtime_contract_and_real_local_render",
+          "status": "verified_with_limits",
+          "paths": [
+            "docs/MANAGED_NOVELTY_RU.md",
+            "docs/demo/v7/managed-novelty-integration.xml",
+            "docs/demo/v7/managed-novelty-core.xml",
+            "docs/demo/v7/managed-novelty-ownership.xml",
+            "docs/demo/v7/managed-novelty-render.json",
+            "docs/demo/v7/managed-novelty-release-safety.xml",
+            "docs/demo/v7/managed-novelty-resume.xml",
+            "docs/demo/v7/managed-novelty-estimate.xml"
+          ],
+          "note": "154 integration /25 core /17 final ownership checks (overlapping selections); complete owned pages incl81 records and oldest/last, exact beyond10000, two-process SQLite CAS and channel ownership, current all-pass caps/unknown/cache/typed forecast. Actual eSpeak+FFmpeg MP4 fully decoded then cache-only rebuilt without new authority/requests. Semantic HTTP replies are synthetic; no live semantic or artistic quality claim. Final48 safety checks: owner/unknown/spend persists across replacement Story job IDs; AutoTube without a course freezes real channel/episode IDs before final-source review. Existing upstream editorial budget subtraction is preserved; no new generic cross-job budget architecture."
         }
       ],
       "missing_work": [
-        "Produce six different stories across two similar-topic channels, inspect stable style and content novelty; exercise semantic duplicates/translations/concurrency/fallback, distinguishing mocks from real renders."
+        "Calibrate the configured trained semantic model on independent positive and negative examples; produce and inspect six independent stories across two similar-topic channels, including final scene/material fingerprints and prepublication review.",
+        "Explicit finite catalog/source limits remain: oversized or incomplete legacy raw history refuses whole-coverage approval instead of silently truncating. Do not claim unlimited or internet-wide originality."
       ],
-      "blockers": []
+      "blockers": [
+        "No live trained semantic-model acceptance session or authorized paid evaluation budget was used; semantic fixture judgments do not establish model accuracy or artistic originality."
+      ]
     },
     {
       "id": "B-L005514",
@@ -11042,13 +11100,24 @@
         "end": 5519
       },
       "requirement": "Порог смыслового сходства не объявляй математическим доказательством\nуникальности. Настрой его на положительных и отрицательных примерах:\nодна тема с разными сюжетами должна проходить; почти тот же сюжет с\nпереименованными героями — выявляться. Фиксируй причину и стадию проверки.\nПроверка относится к доступному корпусу каналов и материалов; не обещай\nпроверку всего интернета, гарантию монетизации или отсутствие любых совпадений.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/courses.py",
         "autotube/originality.py",
         "autotube/workflows.py",
         "autotube/story.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "autotube/novelty_catalog.py",
+        "autotube/novelty_review.py",
+        "autotube/novelty_quotes.py",
+        "autotube/story_budget.py",
+        "autotube/service.py",
+        "studio/budget.py",
+        "tests/test_novelty_catalog_v7.py",
+        "tests/test_novelty_review_v7.py",
+        "tests/test_novelty_money_v7.py",
+        "tests/test_novelty_forecast_v7.py",
+        "tests/test_novelty_render_v7.py"
       ],
       "validation": "Run relevant behavioral tests and create the requested real local/API artifact where available; inspect frames, audio, subtitles and saved configuration, recording external blockers explicitly.",
       "evidence": [
@@ -11056,12 +11125,30 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "runtime_contract_and_real_local_render",
+          "status": "verified_with_limits",
+          "paths": [
+            "docs/MANAGED_NOVELTY_RU.md",
+            "docs/demo/v7/managed-novelty-integration.xml",
+            "docs/demo/v7/managed-novelty-core.xml",
+            "docs/demo/v7/managed-novelty-ownership.xml",
+            "docs/demo/v7/managed-novelty-render.json",
+            "docs/demo/v7/managed-novelty-release-safety.xml",
+            "docs/demo/v7/managed-novelty-resume.xml",
+            "docs/demo/v7/managed-novelty-estimate.xml"
+          ],
+          "note": "154 integration /25 core /17 final ownership checks (overlapping selections); complete owned pages incl81 records and oldest/last, exact beyond10000, two-process SQLite CAS and channel ownership, current all-pass caps/unknown/cache/typed forecast. Actual eSpeak+FFmpeg MP4 fully decoded then cache-only rebuilt without new authority/requests. Semantic HTTP replies are synthetic; no live semantic or artistic quality claim. Final48 safety checks: owner/unknown/spend persists across replacement Story job IDs; AutoTube without a course freezes real channel/episode IDs before final-source review. Existing upstream editorial budget subtraction is preserved; no new generic cross-job budget architecture."
         }
       ],
       "missing_work": [
-        "Produce six different stories across two similar-topic channels, inspect stable style and content novelty; exercise semantic duplicates/translations/concurrency/fallback, distinguishing mocks from real renders."
+        "Calibrate the configured trained semantic model on independent positive and negative examples; produce and inspect six independent stories across two similar-topic channels, including final scene/material fingerprints and prepublication review.",
+        "Explicit finite catalog/source limits remain: oversized or incomplete legacy raw history refuses whole-coverage approval instead of silently truncating. Do not claim unlimited or internet-wide originality."
       ],
-      "blockers": []
+      "blockers": [
+        "No live trained semantic-model acceptance session or authorized paid evaluation budget was used; semantic fixture judgments do not establish model accuracy or artistic originality."
+      ]
     },
     {
       "id": "B-L005521",

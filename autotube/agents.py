@@ -60,9 +60,10 @@ class RoleRunner:
         self.data_dir=Path(data_dir); self.config=config; self.job_id=job_id; self.budget_usd=budget_usd if budget_usd is not None else config.budget.monthly_limit_usd
         self.ctx=ctx
 
-    def run(self,role:str,prompt:str):
+    def run(self,role:str,prompt:str,*,stage=None):
         if role in {'researcher','quality'} and not self.config.editorial_review.enabled:
             raise ValueError('Editorial review is disabled; no research or quality call may be made')
+        stage=stage or 'autotube_'+role
         effective=effective_llm_config(self.config,role)
         if not effective.model: raise ValueError('Choose an exact model ID for '+role)
         if effective.provider=='local_model':
@@ -72,7 +73,7 @@ class RoleRunner:
             # semantic adapter checks its exact cache before opening loopback.
             context=self.ctx or JobContext(self.data_dir,self.job_id,lambda _:None,lambda:False,lambda *_:None)
             return semantic_json(prompt,executor='local_model',model=effective.model,local_endpoint=effective.base_url,
-                                 ctx=context,stage='autotube_'+role,timeout_seconds=effective.timeout_seconds,
+                                 ctx=context,stage=stage,timeout_seconds=effective.timeout_seconds,
                                  max_output_tokens=effective.max_output_tokens)
         if effective.provider=='gemini':
             from types import SimpleNamespace
@@ -87,7 +88,7 @@ class RoleRunner:
             client=GeminiTextClient(effective.gemini,context,budget_usd=self.budget_usd,
                                     paid_approved=self.config.budget.paid_operations_approved)
             try:
-                text=client.generate_text(prompt,stage='autotube_'+role,max_output_tokens=effective.max_output_tokens,json_mode=effective.json_mode)
+                text=client.generate_text(prompt,stage=stage,max_output_tokens=effective.max_output_tokens,json_mode=effective.json_mode)
                 return json.loads(text) if effective.json_mode else text
             finally:client.close()
         from studio.cloud import ProviderClient
@@ -95,8 +96,8 @@ class RoleRunner:
         client=ProviderClient(self.data_dir,self.job_id,self.budget_usd,approved=self.config.budget.paid_operations_approved,monthly_limit_usd=self.config.budget.monthly_limit_usd,**limits)
         try:
             if effective.provider=='fal':
-                text=client.generate_text(prompt,effective.model,stage='autotube_'+role,max_output_tokens=effective.max_output_tokens,json_mode=effective.json_mode)
+                text=client.generate_text(prompt,effective.model,stage=stage,max_output_tokens=effective.max_output_tokens,json_mode=effective.json_mode)
             else:
-                text=client.generate_compatible_text(prompt,effective.model,base_url=effective.base_url,api_key_env=effective.api_key_env,reservation_usd_per_call=effective.reservation_usd_per_call,stage='autotube_'+role,max_output_tokens=effective.max_output_tokens,timeout_seconds=effective.timeout_seconds,json_mode=effective.json_mode)
+                text=client.generate_compatible_text(prompt,effective.model,base_url=effective.base_url,api_key_env=effective.api_key_env,reservation_usd_per_call=effective.reservation_usd_per_call,stage=stage,max_output_tokens=effective.max_output_tokens,timeout_seconds=effective.timeout_seconds,json_mode=effective.json_mode)
             return json.loads(text) if effective.json_mode else text
         finally: client.close()

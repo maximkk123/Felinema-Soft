@@ -6,6 +6,7 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
+from novelty_fixture import novelty_reply
 from autotube.config import AutoTubeConfig,Channel,ScheduleRule,effective_llm_config
 from autotube.metadata import prepare_metadata,tag_cost,canonical_video_path,measured_chapters
 from autotube.scheduling import future_slots,next_available_slot
@@ -211,11 +212,14 @@ def test_workflow_roles_review_off_no_search(tmp_path,monkeypatch):
     config=service.config(); config.mode='live'; config.budget.paid_operations_approved=True; config.llm.model='configured-model'
     config.production.story['generation_count']=1  # This fixture intentionally supplies one complete story block.
     config.production.story['target_duration_seconds']=30  # Long multipart writing has its own provider contract tests.
+    service.save_config(config.model_dump())
     episode=service._insert_episode('main','slot','custom',config,config.production)
     workflow=Workflow(service,episode,config,config.production)
     roles=[]
-    def run(role,prompt):
+    def run(role,prompt,*,stage=None):
         roles.append(role)
+        novelty=novelty_reply(prompt)
+        if novelty is not None:return novelty
         if role=='editor': return {'title':'A cat','topic_key':'cat','angle':'fiction'}
         if role=='writer': return {'title':'A cat','scenes':[{'heading':'Home','narration':'The cat found a home.'}]}
         if role=='director': return {'scenes':[{'scene_index':0,'visual_query':'cat','motion':'walk'}]}
@@ -224,10 +228,10 @@ def test_workflow_roles_review_off_no_search(tmp_path,monkeypatch):
     monkeypatch.setattr(workflow,'search',lambda *a,**kw:pytest.fail('Tavily must not run'))
     script,text=workflow.generated_script()
     assert text=='The cat found a home.'
-    assert roles==['editor','writer','director']
+    assert roles==['editor','writer','editor','director']
     assert json.loads((workflow.directory/'quality_report.json').read_text(encoding='utf-8'))['status']=='disabled_by_user'
     workflow.generated_script()
-    assert roles==['editor','writer','director']
+    assert roles==['editor','writer','editor','director']
 
 
 def test_optin_review_validates_source_ids(tmp_path,monkeypatch):

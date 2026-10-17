@@ -2143,3 +2143,48 @@ Evidence: docs/demo/v7/managed-novelty-catalog-checkpoint.xml.
 This helper is not yet wired to production review; old last40 runtime remains
 until the next checkpoint. Next: bounded semantic executor + durable complete
 coverage/unknown safeguards, then shared Workflow and forecast integration.
+
+## 2026-10-17 — complete owned novelty execution checkpoint
+
+Replaced the last40 semantic window with the full owned catalog planner and
+bounded canonical + all-page review in both Story and AutoTube. Exact source,
+group, episode owner, model profile and covered IDs bind each decision; partial
+coverage and stale/loose JSON never authorize media. CAS includes rechecking
+episode ownership inside the write transaction. Exact/shingle guard scans all
+stored reservations; full new source is retained instead of the old50k slice.
+Unknown paid outcomes cannot be bypassed by changed source/profile. Current
+all-pass cap is checked before first/new calls; accepted source and unchanged
+pages resume free. Historical cache-only assembly creates no owned authority.
+
+Shared estimates now use actual catalog page counts. AutoTube exposes typed
+autotube_novelty stages and only suppresses the Story baseline when its exact
+source is unchanged; commentary/translation retains the independent final-text
+review and fails readiness without a semantic model. Gemini component quotes
+remain separate and never grant paid permission. No provider subscriptions,
+paid live calls, publishing, main-checkout edits or remote push were performed.
+
+Verification: 154 integration tests passed97.37s; 25 core tests passed33.49s;
+17 final ownership/money tests passed6.41s (overlapping selections, not summed).
+Real eSpeak/FFmpeg render + full decode and cache-only rebuild consumed the
+accepted81-record/3-page owned decision; 7 synthetic editorial HTTP responses,
+zero live paid calls and zero Story paid calls. Evidence and scope limits:
+docs/MANAGED_NOVELTY_RU.md and docs/demo/v7/managed-novelty-*.xml/json.
+
+Requirements B-L005484/B-L005506/B-L005514 remain partial. Full trained-model
+semantic calibration and six independent artistic stories across similar
+channels, final-material review before real publishing, and unsupported
+over-bound raw histories remain explicitly unfinished. Next: root integration
+and independent financial review; continue the next approved software gap
+without treating fixture correctness as live semantic/creative acceptance.
+
+Release freeze: finished the current safety edge only. Novelty operation stages
+now retain an immutable episode-owner prefix across replacement jobs. Unknown
+outcomes cannot be hidden by a replacement ID; prior other-Story novelty spend
+counts against the remaining semantic budget. Stable AutoTube editorial cost
+is already subtracted upstream and is not counted twice. AutoTube without a
+course now also freezes channel/episode IDs so final-source review cannot be
+skipped. 48 final safety/forecast/writer tests passed9.90s; separate final
+estimator checks40 passed5.45s and restart checks19 passed1.88s. These overlap
+the earlier selections and are not an aggregate suite count. No general budget
+architecture or additional feature work started. Scope ready for root merge
+review; trained semantic quality and full artistic acceptance remain partial.

@@ -30,7 +30,8 @@ def generation_duration_plan(config: StoryConfig) -> dict:
 
 def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float | None = None,
                    actual_characters: int | None = None, actual_scenes: int | None = None,
-                   actual_scene_durations: list[float] | None = None, for_channel: bool = False) -> dict:
+                   actual_scene_durations: list[float] | None = None, for_channel: bool = False,
+                   novelty_calls_override: int | None = None) -> dict:
     from studio.story_world import effective_world_config
     config = effective_world_config(config)
     D = lambda value: Decimal(str(value))
@@ -104,10 +105,21 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     planning_calls = math.ceil(scene_count / 12) if paid_text else 0
     paid_metadata = 1 if paid_text else 0
     channel_novelty = for_channel or bool(config.channel_id and config.episode_id)
-    novelty_calls = 2 if paid_text and channel_novelty else 0
+    from .novelty_quotes import request_plan
+    novelty_plan=request_plan(data_dir,config.episode_id) if channel_novelty and config.resolved_text_provider()!='local_rules' else {'required_calls':0,'coverage_status':'not_requested','errors':[]}
+    if novelty_calls_override is not None:
+        if novelty_calls_override!=0:raise ValueError('Only an externally quoted, unchanged owned review may suppress Story novelty.')
+        novelty_plan={'required_calls':0,'coverage_status':'externally_quoted_editor_review','errors':[]}
+    elif channel_novelty and config.channel_id and config.episode_id and config.input_mode=='script' and not config.adapt_script:
+        from .novelty_review import accepted_review
+        from .novelty_quotes import editor_covers_final_story
+        if data_dir is not None and editor_covers_final_story(config) and accepted_review(data_dir,config.episode_id,config.channel_id,config.script_text):
+            novelty_plan={'required_calls':0,'coverage_status':'accepted_owned_exact_source','errors':[]}
+    novelty_calls = novelty_plan['required_calls'] if paid_text else 0
     image_width, image_height = config.image_size()
     megapixels = math.ceil(image_width * image_height / 1_000_000)
     configuration_errors = ['Хук и комментарий занимают всю цель; для основного сценария не осталось времени.'] if duration_plan['applies_to_generated_text'] and duration_plan['source_narration_seconds']<=0 else []
+    if config.generation_policy!='cache_only':configuration_errors.extend(novelty_plan['errors'])
     unknown = []
     stages = []
 
@@ -144,6 +156,17 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     llm_actual += add("storyboard", planning_calls, ".06", "request", planning_calls > 0, config.text_model)
     llm_actual += add("metadata", paid_metadata, ".06", "request", paid_metadata > 0, config.text_model)
     llm_actual += add("novelty", novelty_calls, ".06", "request", novelty_calls > 0, config.text_model)
+    if config.resolved_text_provider()=='local_model':
+        next(item for item in stages if item['stage']=='novelty').update(units=novelty_plan['required_calls'],model=config.local_text_model,provider='local')
+    if novelty_calls:
+        from .novelty_quotes import story_quote
+        quote=story_quote(config,data_dir)
+        stage=next(item for item in stages if item['stage']=='novelty')
+        if quote.get('estimated_usd') is not None:
+            previous=D(stage['estimated_usd'] or 0)
+            stage['estimated_usd']=float(D(novelty_calls)*D(quote['estimated_usd']))
+            llm_actual+=D(stage['estimated_usd'])-previous
+        configuration_errors.extend(quote.get('errors',[]))
     for name,calls in translation_calls.items():
         llm_actual += add(name,calls,".06","request",paid_text,config.text_model)
     llm_total = max(D(config.llm_reserve_usd), llm_actual) if llm_calls else D(0)
@@ -154,7 +177,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
         gemini_calls = {
             "script": 1 + config.narration_part_count() if config.input_mode == "idea" else 1 if config.adapt_script else 0,
             "storyboard": math.ceil(scene_count / 12), "metadata": 1,
-            "novelty": 2 if channel_novelty else 0,
+            "novelty": novelty_plan['required_calls'],
             **translation_calls,
         }
         token_stages=[]
@@ -180,7 +203,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
         direct_calls = {
             "script": 1 + config.narration_part_count() if config.input_mode == "idea" else 1 if config.adapt_script else 0,
             "storyboard": math.ceil(scene_count / 12), "metadata": 1,
-            "novelty": 2 if channel_novelty else 0,
+            "novelty": novelty_plan['required_calls'],
             **translation_calls,
         }
         for stage in stages:
@@ -285,7 +308,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
             "scene_count": scene_count, "animated_scene_count": animated_count, "image_count": generated_image_count, "generated_animation_seconds": animation_seconds,
             "imported_image_scene_count":len(imported_image_indices),"imported_clip_scene_count":len(imported_clip_indices),
             "tts_characters":tts_characters,"pronunciation_estimate":"actual_synthesis_input" if actual_characters is not None else "conservative_alias_expansion_bound",
-            "commentary_characters":sum(len(item.text) for item in config.audio.commentary),"translation":translation_quote,"duration_plan":duration_plan,"configuration_errors":configuration_errors,
+            "commentary_characters":sum(len(item.text) for item in config.audio.commentary),"translation":translation_quote,"duration_plan":duration_plan,"configuration_errors":configuration_errors,"novelty_plan":novelty_plan,
             "estimated_duration_seconds": round(duration+duration_plan['hook_prefix_seconds'], 3), "target_duration_seconds": config.target_duration_seconds,
             "output_width": config.output_size()[0], "output_height": config.output_size()[1],
             "image_width": image_width, "image_height": image_height,

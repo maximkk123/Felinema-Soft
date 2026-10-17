@@ -486,16 +486,19 @@ def test_actual_semantic_adapter_blocks_translation_and_renamed_retelling(tmp_pa
     canonical={'summary_en':'A clockmaker returns a letter found in a broken clock to a gardener.','events_en':['ROLE_A repairs a clock and finds a lost letter.','ROLE_A returns the letter to ROLE_B.'],'ending_en':'The lost letter reaches its intended recipient.'}
     def transport(request):
         payload=json.loads(request.content);text=payload['messages'][-1]['content'];calls.append(text)
-        data=json.loads(text.split('\n')[-1]);prior=data['prior_plots']
-        decision={'canonical':canonical,'distinct':not prior,'duplicate_episode_id':prior[0]['episode_id'] if prior else None,'reason':'The causal event sequence and ending are the same despite translated text and changed names.' if prior else 'First stored plot.'}
+        data=json.loads(text.split('\n')[-1])
+        if 'script' in data:decision={'canonical':canonical,'covered_source_sha256':data['source_sha256']}
+        else:
+            prior=data['prior_plots']
+            decision={'distinct':False,'covered_episode_ids':[row['episode_id'] for row in prior],'duplicate_episode_id':prior[0]['episode_id'],'reason':'The causal event sequence and ending are the same despite translated text and changed names.'}
         return httpx.Response(200,json={'choices':[{'message':{'content':json.dumps(decision)},'finish_reason':'stop'}]})
     mock=httpx.MockTransport(transport)
     first=reserve_semantic_plot(tmp_path,'english','a','Clock','Alex repairs a clock, discovers a letter and returns it to gardener Bob.',ctx=ctx,config=config,transport=mock)
     assert first['method']=='local_model_semantic' and first['comparison_count']==0
     with pytest.raises(ValueError,match='translated or renamed'):reserve_semantic_plot(tmp_path,'russian','b','Часы','Иван чинит часы, находит письмо и возвращает его садовнику Павлу.',ctx=ctx,config=config,transport=mock)
-    assert len(calls)==2 and 'Иван' in calls[1] and 'ROLE_A' in calls[1]
+    assert len(calls)==3 and 'Иван' in calls[1] and 'ROLE_A' in calls[2]
     cached=reserve_semantic_plot(tmp_path,'english','a','Other title','Alex repairs a clock, discovers a letter and returns it to gardener Bob.',ctx=ctx,config=config,transport=mock)
-    assert cached['cache_hit'] and len(calls)==2
+    assert cached['cache_hit'] and len(calls)==3
 
 
 def test_semantic_catalog_cas_rechecks_concurrent_new_plot(tmp_path):
@@ -507,7 +510,9 @@ def test_semantic_catalog_cas_rechecks_concurrent_new_plot(tmp_path):
     def transport(request):
         calls.append(request)
         if len(calls)==1:service.courses.reserve_plot({'id':'concurrent','channel':'b'},{'topic_key':'clock'},'A mechanic finds a letter and returns it to its owner.')
-        decision={'canonical':{'summary_en':'A mechanic returns a letter to its owner.','events_en':['A mechanic discovers a letter.','The mechanic finds its owner.'],'ending_en':'The letter is returned.'},'distinct':len(calls)==1,'duplicate_episode_id':None if len(calls)==1 else 'concurrent','reason':'First pass snapshot was stale; a concurrent plot has the same event sequence.'}
+        data=json.loads(json.loads(request.content)['messages'][-1]['content'].split('\n')[-1])
+        if 'script' in data:decision={'canonical':{'summary_en':'A mechanic returns a letter to its owner.','events_en':['A mechanic discovers a letter.','The mechanic finds its owner.'],'ending_en':'The letter is returned.'},'covered_source_sha256':data['source_sha256']}
+        else:decision={'distinct':False,'covered_episode_ids':[row['episode_id'] for row in data['prior_plots']],'duplicate_episode_id':'concurrent','reason':'First pass snapshot was stale; a concurrent plot has the same event sequence.'}
         return httpx.Response(200,json={'choices':[{'message':{'content':json.dumps(decision)},'finish_reason':'stop'}]})
     with pytest.raises(ValueError,match='retelling'):reserve_semantic_plot(tmp_path,'candidate','a','Letter','A clockmaker returns a letter.',ctx=ctx,config=config,transport=httpx.MockTransport(transport))
     assert len(calls)==2

@@ -62,13 +62,13 @@ def writer_request_count(config, settings):
     return writer_plan(config, settings).request_count
 
 
-def generated_role_counts(config, settings):
+def generated_role_counts(config, settings, *, novelty_calls=1):
     """Maximum allowed calls, not charges for repairs that were never performed."""
     plan = writer_plan(config, settings)
     retries = config.editorial_review.max_retries
-    # Initial topic + one originality judgment per attempt + a new topic for a
+    # Initial topic + the complete originality plan per attempt + a new topic for a
     # rejected overall plot. Specific scene repairs do not need that new topic.
-    result = {'editor': 2 + 2 * retries, 'director': 1,
+    result = {'editor': (1 + novelty_calls) * (1 + retries), 'director': 1,
               'writer': plan.request_count + retries * max(plan.request_count, plan.scene_count * plan.parts_per_scene)}
     if config.editorial_review.enabled:
         result.update(researcher=1 + retries, quality=1 + retries)

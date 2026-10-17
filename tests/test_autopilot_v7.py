@@ -8,6 +8,7 @@ import json
 
 import pytest
 
+from novelty_fixture import novelty_reply
 from autotube.config import Channel,Production
 from autotube.service import AutoTubeService
 from autotube.story import demo_config
@@ -27,6 +28,8 @@ def workflow_at(tmp_path,count=3):
     service,_=service_at(tmp_path)
     config=service.config()
     config.production=Production(format='story',story=demo_config().model_dump()|{'generation_count':count,'target_duration_seconds':720})
+    config.budget.paid_operations_approved=True
+    service.save_config(config.model_dump())
     episode=service._insert_episode('main','test:writer','custom',config,config.production)
     return service,Workflow(service,episode,config,config.production)
 
@@ -53,6 +56,7 @@ def writer_reply(replies,role,prompt):
 
 def test_writer_receives_scene_count_duration_and_speech_rate(tmp_path,monkeypatch):
     _,workflow=workflow_at(tmp_path)
+    monkeypatch.setattr(workflow.roles,'run',lambda role,prompt,**kw:novelty_reply(prompt))
     replies=answers(3);prompts={}
     def call(role,prompt,checkpoint):
         prompts[role]=prompt
@@ -85,6 +89,7 @@ def test_writer_cannot_silently_reduce_or_increase_selected_images(tmp_path,monk
 
 def test_director_missing_motion_is_rejected_before_visual_generation(tmp_path,monkeypatch):
     _,workflow=workflow_at(tmp_path)
+    monkeypatch.setattr(workflow.roles,'run',lambda role,prompt,**kw:novelty_reply(prompt))
     replies=answers(3);replies['director']['scenes'][0]['motion']=''
     monkeypatch.setattr(workflow,'call',lambda role,prompt,*args:writer_reply(replies,role,prompt))
     with pytest.raises(WorkflowError,match='every story block'):workflow.generated_script()
@@ -101,10 +106,12 @@ def test_autotube_payload_preserves_selected_blocks_and_director_data(tmp_path,m
     episode=service._insert_episode('main','test:blocks','custom',config,config.production)
     replies=answers(3)
     monkeypatch.setattr(Workflow,'call',lambda self,role,prompt,*args:writer_reply(replies,role,prompt))
+    monkeypatch.setattr('autotube.agents.RoleRunner.run',lambda self,role,prompt,**kw:novelty_reply(prompt))
     payload=service._payload(episode)
     assert payload['config']['generation_count']==3
     assert payload['config']['target_duration_seconds']==720
     assert payload['config']['mode']=='faceless'
+    assert payload['config']['channel_id']=='main' and payload['config']['episode_id']==episode['id']
     blocks=payload['config']['story_blocks']
     assert [block['block_id'] for block in blocks]==['scene-001','scene-002','scene-003']
     assert [block['visual_prompt'] for block in blocks]==[f'Approved visual scene {n+1}' for n in range(3)]
