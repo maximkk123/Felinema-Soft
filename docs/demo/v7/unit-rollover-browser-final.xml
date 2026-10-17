@@ -1,0 +1,14 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="15.926197000000002">
+<testsuite name="account-dimensional-v7.spec.ts" timestamp="2026-10-17T23:23:31.369Z" hostname="" tests="1" failures="0" skipped="0" time="4.783" errors="0">
+<testcase name="model quotas preserve input and output token units through calculate save reload" classname="account-dimensional-v7.spec.ts" time="4.783">
+</testcase>
+</testsuite>
+<testsuite name="monthly-credit-rollover-v7.spec.ts" timestamp="2026-10-17T23:23:31.369Z" hostname="" tests="1" failures="0" skipped="0" time="4.741" errors="0">
+<testcase name="explicit monthly grant rollover retains terms and changes next-month cash without spending" classname="monthly-credit-rollover-v7.spec.ts" time="4.741">
+</testcase>
+</testsuite>
+<testsuite name="unit-quota-rollover-v7.spec.ts" timestamp="2026-10-17T23:23:31.369Z" hostname="" tests="1" failures="0" skipped="0" time="5.501" errors="0">
+<testcase name="dimensional rollover and dated opening units survive real save reload without spending" classname="unit-quota-rollover-v7.spec.ts" time="5.501">
+</testcase>
+</testsuite>
+</testsuites>

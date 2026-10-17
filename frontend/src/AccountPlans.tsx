@@ -3,6 +3,7 @@ import { api } from "./api";
 import type { Config } from "./api";
 import { Field, NumberField, Select, Toggle, Section } from "./StudioTools";
 import { AccountTariffs } from "./AccountTariffs";
+import { UnitRolloverTerms } from "./UnitCreditControls";
 
 export function AccountPlans({
   scenario,
@@ -223,6 +224,7 @@ function AccountCard({
             included_credit_usd: 0,
             graduated_rates: [],
             carryover_credits: [],
+            carryover_unit_credits: [],
             monthly_credit_rollover: null,
             user_estimate: true,
           })
@@ -329,6 +331,8 @@ function AccountCard({
             onChange={event=>patch({included_model_units:a.included_model_units.map((q:Config,i:number)=>i===index?{...q,unit:event.target.value}:q)})}/></Field>
           <Field label={`Количество точной квоты ${index+1}`}><input type="number" min={0} step="any" value={quota.units}
             onChange={event=>patch({included_model_units:a.included_model_units.map((q:Config,i:number)=>i===index?{...q,units:event.target.value}:q)})}/></Field>
+          <UnitRolloverTerms value={quota} month={month} index={index+1}
+            onChange={next=>patch({included_model_units:a.included_model_units.map((q:Config,i:number)=>i===index?next:q)})}/>
           <button className="text-button" onClick={()=>patch({included_model_units:a.included_model_units.filter((_:Config,i:number)=>i!==index)})}>Удалить точную квоту {index+1}</button>
         </div>)}
         <button className="text-button" disabled={(a.included_model_units||[]).length>=100}

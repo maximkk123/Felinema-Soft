@@ -8732,9 +8732,13 @@
         "docs/GEMINI_TOKEN_BUDGET_RU.md",
         "tests/test_monthly_credit_rollover_v7.py",
         "frontend/tests/monthly-credit-rollover-v7.spec.ts",
-        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md"
+        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md",
+        "frontend/src/UnitCreditControls.tsx",
+        "tests/test_unit_quota_rollover_v7.py",
+        "frontend/tests/unit-quota-rollover-v7.spec.ts",
+        "docs/UNIT_QUOTA_ROLLOVER_RU.md"
       ],
-      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves.",
+      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves. Explicit dimensional monthly grants and dated opening unit balances now project by exact model+unit FIFO, fixed expiry/source, effective dates and per-new-grant cap; bounded dynamic Decimal precision preserves tiny fractions or returns unknown. Existing legacy month-end behavior and runtime money reserves remain unchanged.",
       "evidence": [
         {
           "kind": "local_process_http_and_financial_regression",
@@ -8819,6 +8823,24 @@
           "status": "passed",
           "path": "docs/demo/v7/monthly-rollover-browser-final.xml",
           "note": "2 real Chromium UI/API tests: unknown entitlement, explicit grant period/expiry, uncapped1.1 and capped1.5 November cash, save/reload; prior dimensional-quota flow retained. No generation or provider calls."
+        },
+        {
+          "kind": "unit_credit_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-final.xml",
+          "note": "163 Python passed /14.19s; synthetic model+unit entitlement, FIFO/effective dates/fixed expiry/conservation/Decimal precision/unknown bounds; prior admission/money/tier/USD scenarios retained. No paid requests."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-independent-recheck.xml",
+          "note": "14 independent tests passed; original precision loss and tiny usage independently rechecked, local context restored, overprecision unknown. Official balance not verified."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-browser-final.xml",
+          "note": "3 real Chromium tests passed /15.9s against fresh local API and compiled UI: unit grant/opening unknown→cap→2-month projection→save/reload plus prior dimensional and USD rollover scenarios. Screenshots/JSON in unit-rollover-browser/. No route mocks or generation/upload requests."
         }
       ],
       "missing_work": [
@@ -8826,7 +8848,7 @@
         "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
         "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
         "Software: provider-specific dimensional contracts outside the supported Gemini text path; generic reserved_call is not interchangeable with tokens/search/image units. Current official usage/settlement remains separate.",
-        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; total carry-balance cap semantics are not implemented by the USD/unit per-new-grant policies."
       ],
       "blockers": [
         "No authorized provider account balance/invoice evidence available for live settlement verification."
@@ -10433,9 +10455,13 @@
         "frontend/src/AccountTariffs.tsx",
         "tests/test_monthly_credit_rollover_v7.py",
         "frontend/tests/monthly-credit-rollover-v7.spec.ts",
-        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md"
+        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md",
+        "frontend/src/UnitCreditControls.tsx",
+        "tests/test_unit_quota_rollover_v7.py",
+        "frontend/tests/unit-quota-rollover-v7.spec.ts",
+        "docs/UNIT_QUOTA_ROLLOVER_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves.",
+      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves. Explicit dimensional monthly grants and dated opening unit balances now project by exact model+unit FIFO, fixed expiry/source, effective dates and per-new-grant cap; bounded dynamic Decimal precision preserves tiny fractions or returns unknown. Existing legacy month-end behavior and runtime money reserves remain unchanged.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -10459,11 +10485,29 @@
           "status": "passed",
           "path": "docs/demo/v7/monthly-rollover-browser-final.xml",
           "note": "2 real Chromium UI/API tests: unknown entitlement, explicit grant period/expiry, uncapped1.1 and capped1.5 November cash, save/reload; prior dimensional-quota flow retained. No generation or provider calls."
+        },
+        {
+          "kind": "unit_credit_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-final.xml",
+          "note": "163 Python passed /14.19s; synthetic model+unit entitlement, FIFO/effective dates/fixed expiry/conservation/Decimal precision/unknown bounds; prior admission/money/tier/USD scenarios retained. No paid requests."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-independent-recheck.xml",
+          "note": "14 independent tests passed; original precision loss and tiny usage independently rechecked, local context restored, overprecision unknown. Official balance not verified."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-browser-final.xml",
+          "note": "3 real Chromium tests passed /15.9s against fresh local API and compiled UI: unit grant/opening unknown→cap→2-month projection→save/reload plus prior dimensional and USD rollover scenarios. Screenshots/JSON in unit-rollover-browser/. No route mocks or generation/upload requests."
         }
       ],
       "missing_work": [
         "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication.",
-        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; total carry-balance cap semantics are not implemented by the USD/unit per-new-grant policies."
       ],
       "blockers": []
     },

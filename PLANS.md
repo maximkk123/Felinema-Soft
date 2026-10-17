@@ -1860,3 +1860,13 @@ partial. Independent artifact inspection may proceed, but retains every source
 check and default inspect-only authority.60 checks passed /1.90s; first test-only
 expected byte count typo was corrected53→49 without changing production logic.
 The original publication cause is still unknown until actual evidence arrives.
+
+## Перенос точных единиц подписки — 17 октября 2026
+
+Ветка codex/v7-unit-quota-rollover от 2e4944f; дизайн 908639c сохранён до реализации. Для каждой явной квоты model+unit добавлен отдельный entitlement: effective dates, фиксированный срок, cap остатка одного нового начисления либо явное отсутствие cap, source. Открывающие carryover_unit_credits имеют собственные модель/единицу/дату/срок/source и не наследуют новые eligibility/expiry текущего плана. FIFO, точная conservation и стабильный порядок каналов сохранены. Прогноз переносит только оставшиеся единицы, не превращая их в USD или другую модель; исходный баланс не меняется. Legacy без новой policy сохраняет сгорание в конце месяца. Неизвестное останавливает direct/chain; collision/capacity не приводят к усечению остатков.
+
+Независимый reviewer воспроизвёл потерю 1e-16 при стандартной Decimal precision28. Исправление использует локальную динамическую точность от всех unit quantities/caps, включая usage1e-100; предел512 даёт явный unknown, не округление кредита. Глобальный context неизменён. Runtime ledger/admission/денежные hard caps не менялись.
+
+Проверено **163 Python /14.19 с**, **3 настоящих Chromium /15.9 с**, production frontend build; независимый review **14 tests** и повтор исходного precision repro. Свежий API data `/workspace/felinema-v7-evidence/release-0.9/unit-rollover`, браузер без route mocks: unknown→явные условия→два месяца→cap→открывающие0.25единицы→save/reload. Синтетические input/output квоты дают ноябрьский cash $6.10 вместо $7.40; cap5input даёт $6.50, conservative API остаётся $9. Старые dimensional/USD UI сценарии также проходят. Evidence `docs/demo/v7/unit-rollover-*`, просмотрены screenshots. Первые focused/browser проверки тоже прошли; guards не ослаблялись. Внешних provider requests/покупок/публикаций нет.
+
+Audit B-L005196/B-L005395 остаются partial, исходное ТЗ не изменено; TASKS/index пересобирает root после интеграции. Остаются software: общий cap всех переносимых грантов, автоматическая последовательная переоценка сохранённой версии бюджета scheduler, другие provider-specific units. Официальные entitlement/balance/invoices требуют отдельной разрешённой проверки. Следующий шаг — root integration и следующий bounded финансовый пункт; это не завершение полного проекта. Push/release агент не выполнял.

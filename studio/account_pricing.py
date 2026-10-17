@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import calendar
 from datetime import date,datetime,time,timedelta,timezone
-from decimal import Decimal
+from decimal import Decimal,localcontext
 from typing import Literal
 from zoneinfo import ZoneInfo
 
@@ -23,10 +23,48 @@ class GraduatedBand(PricingInput):
     price_usd:Decimal=Field(ge=0,le=Decimal('1e9'))
 
 
+class MonthlyUnitRollover(PricingInput):
+    effective_from:date|None=None
+    effective_through:date|None=None
+    ongoing:bool=False
+    expires_after_months:int|None=Field(default=None,ge=1,le=24,strict=True)
+    max_per_grant_units:Decimal|None=Field(default=None,ge=0,le=Decimal('1e15'))
+    no_carry_cap:bool=False
+    source:str=Field(default='',max_length=2000)
+
+    @model_validator(mode='after')
+    def terms(self):
+        if self.effective_through and self.ongoing:raise ValueError('Период переноса единиц задаётся последней датой либо явно без окончания.')
+        if self.effective_from and self.effective_through and self.effective_through<self.effective_from:raise ValueError('Окончание entitlement раньше начала.')
+        if self.no_carry_cap and self.max_per_grant_units is not None:raise ValueError('Для нового гранта единиц задайте cap либо явно отсутствие cap.')
+        return self
+
+
 class UnitQuota(PricingInput):
     model_id:str=Field(min_length=1,max_length=200)
     unit:str=Field(min_length=1,max_length=100)
     units:Decimal=Field(ge=0,le=Decimal('1e15'))
+    rollover:MonthlyUnitRollover|None=None
+
+
+class OpeningUnitCredit(PricingInput):
+    id:str=Field(min_length=1,max_length=200)
+    model_id:str=Field(min_length=1,max_length=200)
+    unit:str=Field(min_length=1,max_length=100)
+    units:Decimal=Field(ge=0,le=Decimal('1e15'))
+    opening_month:str=Field(pattern=r'^\d{4}-\d{2}$')
+    available_on:date
+    expires_on:date|None=None
+    never_expires:bool=False
+    source:str=Field(min_length=1,max_length=2000)
+    basis:Literal['user_opening_balance','forecast_projection']='user_opening_balance'
+
+    @model_validator(mode='after')
+    def dates(self):
+        date.fromisoformat(self.opening_month+'-01')
+        if self.expires_on and self.expires_on<self.available_on:raise ValueError('Срок единиц закончился раньше их доступности.')
+        if self.expires_on and self.never_expires:raise ValueError('Остаток единиц не может одновременно иметь срок и быть бессрочным.')
+        return self
 
 
 class GraduatedRate(PricingInput):
@@ -109,7 +147,121 @@ def _billing_days(event,billing_timezone):
     return earliest.date(),latest.date()
 
 
+class UnitCreditPool:
+    """One pure dimensional pool; dated grants never inherit new plan terms."""
+    def __init__(self,plan,quota,month_start,month_end):
+        self.known=True;self.warnings=[];self.monthly=[];self.opening=[]
+        self.month_start,self.month_end=month_start,month_end
+        def bucket(ident,model,unit,units,available,expires,source,basis):
+            return {'id':ident,'model_id':model,'unit':unit,'opening_units':units,'remaining_units':units,
+                'used_units':Decimal(0),'expired_units':Decimal(0),'cap_forfeited_units':Decimal(0),
+                'available':available,'expires':expires,'source':source,'basis':basis,'eligible':True,
+                'rollover_declared':False,'rollover_eligible':False,'rollover':None,'expiry_known':True}
+        for source in plan.carryover_unit_credits:
+            row=bucket(source.id,source.model_id,source.unit,source.units,source.available_on,source.expires_on,source.source,source.basis)
+            if source.opening_month!=month_start.strftime('%Y-%m'):
+                self.unknown('Остаток единиц '+source.id+' требует последовательной проекции от '+source.opening_month+'.')
+            if source.units and (not source.source.strip() or source.expires_on is None and not source.never_expires):
+                self.unknown('Срок или источник остатка единиц '+source.id+' неизвестен; отсутствие даты не означает бессрочность.')
+                row['expiry_known']=False
+            self.opening.append(row)
+        policies={(item.model_id,item.unit):item.rollover for item in plan.included_model_units}
+        for (model,unit),units in sorted(quota.items()):
+            policy=policies.get((model,unit));expiry=min(plan.included_expires,month_end) if plan.included_expires else month_end
+            row=bucket('@monthly:'+str(len(self.monthly)),model,unit,units,month_start,expiry,policy.source if policy else plan.source,'monthly_plan')
+            row['eligible']=not plan.eligible_models or model in plan.eligible_models
+            row['rollover_declared']=policy is not None;row['rollover']=policy
+            if policy:
+                if (policy.expires_after_months is None or not policy.source.strip()
+                        or policy.max_per_grant_units is None and not policy.no_carry_cap
+                        or policy.effective_from is None or policy.effective_through is None and not policy.ongoing):
+                    self.unknown('Условия переноса единиц '+model+' / '+str(unit)+' неполны: нужны период, срок, cap либо отсутствие cap и источник.')
+                    row['expiry_known']=False
+                elif not row['eligible']:
+                    self.unknown('Модель квоты '+model+' не входит в совместимые модели плана; entitlement переноса неоднозначен.')
+                else:
+                    eligible=policy.effective_from<=month_start and (policy.effective_through is None or month_start<=policy.effective_through)
+                    row['rollover_eligible']=eligible
+                    index=month_start.year*12+month_start.month-1+(policy.expires_after_months if eligible else 0)
+                    try:
+                        year,month=index//12,index%12+1
+                        expiry=date(year,month,calendar.monthrange(year,month)[1])
+                        row['expires']=min(expiry,plan.included_expires) if plan.included_expires else expiry
+                    except ValueError:
+                        self.unknown('Дата истечения квоты единиц выходит за поддержанный календарь.');row['expiry_known']=False
+            self.monthly.append(row)
+        self.buckets=sorted(self.opening+self.monthly,key=lambda b:(b['expires'] or date.max,b['available'],b['id']))
+
+    def unknown(self,warning):
+        self.known=False;self.warnings.append(warning)
+
+    def expire(self,before):
+        for row in self.buckets:
+            if row['expires'] and row['expires']<before:
+                row['expired_units']+=row['remaining_units'];row['remaining_units']=Decimal(0)
+
+    def consume(self,event,first,last):
+        self.expire(first)
+        relevant=[row for row in self.buckets if row['model_id']==event['model'] and row['remaining_units'] and row['eligible']]
+        units=event['units']
+        if relevant and units!=0 and not event.get('unit'):
+            self.unknown('Единица расхода '+event['model']+' неизвестна; остаток единиц не считается бесплатным покрытием.')
+        relevant=[row for row in relevant if row['unit']==event.get('unit')]
+        if units is None:
+            if relevant:self.unknown('Количество единиц '+event['model']+' неизвестно; включённая квота не оценена как бесплатная.')
+            return Decimal(0)
+        left=Decimal(str(units))
+        for row in relevant:
+            if not left:break
+            if last<row['available'] or row['expires'] and first>row['expires']:continue
+            if not row['expiry_known']:continue
+            if first<row['available'] or row['expires'] and last>row['expires']:
+                self.unknown('Дата расхода единиц '+row['model_id']+' неоднозначна между часовыми поясами.');continue
+            taken=min(left,row['remaining_units']);row['remaining_units']-=taken;row['used_units']+=taken;left-=taken
+        return Decimal(str(units))-left
+
+    def finish(self,known):
+        self.expire(self.month_end+timedelta(days=1))
+        for row in self.monthly:
+            policy=row['rollover']
+            if policy and row['rollover_eligible'] and policy.max_per_grant_units is not None:
+                loss=max(Decimal(0),row['remaining_units']-policy.max_per_grant_units)
+                row['remaining_units']-=loss;row['expired_units']+=loss;row['cap_forfeited_units']=loss
+        def report(row):
+            policy=row['rollover']
+            return {key:row[key] for key in ('id','model_id','unit','source','basis','opening_units','rollover_declared')}|{
+                key:row[key] if known else None for key in ('used_units','expired_units','remaining_units','cap_forfeited_units')}|{
+                'unused_units':row['opening_units']-row['used_units'] if known else None,
+                'available_on':row['available'].isoformat(),'expires_on':row['expires'].isoformat() if row['expires'] and row['expiry_known'] else None,
+                'rollover_eligible':row['rollover_eligible'] if known else None,
+                'entitlement_effective_from':policy.effective_from.isoformat() if policy and policy.effective_from else None,
+                'entitlement_effective_through':policy.effective_through.isoformat() if policy and policy.effective_through else None,
+                'entitlement_ongoing':policy.ongoing if policy else False,
+                'conservation':'opening = used + expired + remaining; cap_forfeited is included in expired'}
+        return [report(row) for row in self.monthly],[report(row) for row in self.opening]
+
+
 def price_account(plan,usage,month_start,month_end):
+    # Unit credits are not micro-dollars: their fractional quantities cannot be
+    # rounded to the process-global Decimal precision (normally 28). Size a
+    # local context from the complete unit inputs, including their scale, with
+    # room for bounded calendar/account sums. Preserve legacy schemas; inputs
+    # beyond the declared precision budget fail closed instead of rounding a
+    # credit into or out of existence.
+    values=[item.units for item in plan.included_model_units]+[item.units for item in plan.carryover_unit_credits]
+    values+=list(plan.included_units.values())+[event['units'] for event in usage if event['units'] is not None]
+    values+=[item.rollover.max_per_grant_units for item in plan.included_model_units
+             if item.rollover and item.rollover.max_per_grant_units is not None]
+    decimals=[Decimal(str(value)) for value in values]
+    integer=max([1]+[max(1,value.adjusted()+1) for value in decimals])
+    scale=max([0]+[max(0,-value.as_tuple().exponent) for value in decimals])
+    precision=max(80,integer+scale+16)
+    with localcontext() as context:
+        context.prec=min(512,precision)
+        return _price_account(plan,usage,month_start,month_end,unit_precision_known=precision<=512)
+
+
+def _price_account(plan,usage,month_start,month_end,*,unit_precision_known=True):
     """Calculate one account, with a deterministic date/channel/format order.
 
     Values remain Decimal until the caller rounds the shared invoice exactly
@@ -134,7 +286,9 @@ def price_account(plan,usage,month_start,month_end):
             known=False;warnings.append('Единица включённой квоты '+model+' не определена однозначно; укажите отдельные квоты model+unit. Бесплатное покрытие не рассчитано.')
         elif events:
             quota[(model,next(iter(observed)))]=Decimal(str(units))
-    initial_quota=dict(quota)
+    unit_pool=UnitCreditPool(plan,quota,month_start,month_end)
+    if not unit_precision_known:
+        unit_pool.unknown('Точность единиц превышает 512 десятичных разрядов с запасом для календаря; расход и перенос неизвестны, округление кредита запрещено.')
     opening=[]
     for source in plan.carryover_credits:
         if source.opening_month!=month_start.strftime('%Y-%m'):
@@ -198,17 +352,9 @@ def price_account(plan,usage,month_start,month_end):
         if first<month_start or last>month_end:
             known=False;warnings.append('Календарная дата '+event['date'].isoformat()+' пересекает границу месяца платёжного аккаунта; точный расход по его периоду неизвестен.')
         expire(first)
-        amount=event['amount'];units=event['units'];covered_units=Decimal(0)
-        quota_key=(event['model'],event.get('unit'))
-        if quota.get(quota_key,Decimal(0)) and plan.included_expires and first<=plan.included_expires<last:
-            known=False;warnings.append('Срок включённой квоты '+event['model']+' неоднозначен между часовыми поясами.')
-        eligible=(not plan.eligible_models or event['model'] in plan.eligible_models) and (not plan.included_expires or last<=plan.included_expires)
+        amount=event['amount'];units=event['units']
+        covered_units=unit_pool.consume(event,first,last) if unit_precision_known else Decimal(0)
         if amount is None:known=False;amount=Decimal(0)
-        if eligible and quota.get(quota_key,Decimal(0)):
-            if units is None:
-                known=False;warnings.append('Количество единиц '+event['model']+' неизвестно; включённая квота не оценена как бесплатная.')
-            elif units:
-                covered_units=min(Decimal(str(units)),quota[quota_key]);quota[quota_key]-=covered_units
         unit_value=amount*covered_units/Decimal(str(units)) if units else Decimal(0)
         unit_coverage+=unit_value
         charge=amount-unit_value;gross_charge=amount
@@ -240,6 +386,8 @@ def price_account(plan,usage,month_start,month_end):
             'production_index':event.get('production_index',0),'catalog_usd':amount,'uncredited_plan_usd':gross_charge,
             'reservation_floor_usd':max(gross_charge,charge) if gross_charge is not None else None,
             'covered_units':covered_units,'priced_usd':charge,'metered_usd':net,'cash_before_topup_usd':cash})
+    known &= unit_pool.known;warnings.extend(unit_pool.warnings)
+    unit_quota_flow,unit_credit_flow=unit_pool.finish(known)
     expire(month_end+timedelta(days=1))
     cap_forfeited=Decimal(0)
     if rollover and rollover_known and rollover_eligible and rollover.max_per_grant_usd is not None:
@@ -266,12 +414,7 @@ def price_account(plan,usage,month_start,month_end):
         'legacy_prepaid_remaining':prepaid['remaining'],'priced_after_unit_quota':priced,
         'unit_coverage':unit_coverage,'channel_metered':channel_metered,'channel_missing':channel_missing,
         'credit_flow':flow,'monthly_credit_flow':monthly_flow,'tier_usage':band_details,'allocation_order':events,
-        'basis':'pure_forecast_not_provider_settlement','unit_quota_flow':[
-            {'model_id':model,'unit':unit,'opening_units':initial_quota[(model,unit)],
-             'used_units':initial_quota[(model,unit)]-remaining if known else None,
-             'unused_units':remaining if known else None,
-             'expires_on':min(plan.included_expires,month_end).isoformat() if plan.included_expires else month_end.isoformat()}
-            for (model,unit),remaining in sorted(quota.items())]}
+        'basis':'pure_forecast_not_provider_settlement','unit_quota_flow':unit_quota_flow,'unit_credit_flow':unit_credit_flow}
 
 
 def decimal_report(value):
