@@ -29,6 +29,7 @@ import { Editor, AssetIcon } from "./Editor";
 import { Story } from "./Story";
 import { AutoTube } from "./AutoTube";
 import { Publishing } from "./Publishing";
+import { AssetRights } from "./AssetRights";
 import { ProcessingSettings } from "./ProcessingSettings";
 import { Field, Select } from "./StudioTools";
 import { version as appVersion } from "../package.json";
@@ -738,6 +739,7 @@ function App() {
                   )}
                 </div>
                 <strong>{asset.name}</strong>
+                <AssetRights asset={asset} />
                 <small>
                   {asset.category} ·{" "}
                   {asset.metadata.width

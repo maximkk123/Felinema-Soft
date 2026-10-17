@@ -1,0 +1,54 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="8.033208">
+<testsuite name="asset-rights-v7.spec.ts" timestamp="2026-10-17T23:33:56.808Z" hostname="" tests="1" failures="1" skipped="0" time="7.106" errors="0">
+<testcase name="actual media declaration persists, rejects stale edits and preserves revoked history" classname="asset-rights-v7.spec.ts" time="7.106">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright/asset-rights-v7-actual-med-713d2-d-preserves-revoked-history/test-failed-1.png]]
+
+[[ATTACHMENT|playwright/asset-rights-v7-actual-med-713d2-d-preserves-revoked-history/error-context.md]]
+
+[[ATTACHMENT|playwright/asset-rights-v7-actual-med-713d2-d-preserves-revoked-history/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toHaveValue(expected) failed" type="expect.toHaveValue">
+<![CDATA[  asset-rights-v7.spec.ts:5:1 › actual media declaration persists, rejects stale edits and preserves revoked history 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Основания использования author-rights-browser.png', { exact: true }).getByLabel('Требуемая атрибуция', { exact: true })
+    Expected: "Автор тестового PNG"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Основания использования author-rights-browser.png', { exact: true }).getByLabel('Требуемая атрибуция', { exact: true }) with timeout 5000ms
+      - waiting for getByLabel('Основания использования author-rights-browser.png', { exact: true }).getByLabel('Требуемая атрибуция', { exact: true })
+
+
+      28 |   await page.reload();await page.getByRole('button',{name:'Медиатека',exact:true}).click();
+      29 |   await card.getByRole('button',{name:'Основания использования',exact:true}).click();
+    > 30 |   await expect(card.getByLabel('Требуемая атрибуция',{exact:true})).toHaveValue('Автор тестового PNG');
+         |                                                                     ^
+      31 |   await card.getByLabel('Состояние основания',{exact:true}).selectOption('revoked');
+      32 |   await card.getByRole('button',{name:'Сохранить основание',exact:true}).click();
+      33 |   await expect(card.getByText(/Основание публикации не установлено · версия 2/)).toBeVisible();
+        at /workspace/Felinema-Soft/frontend/tests/asset-rights-v7.spec.ts:30:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-asset-rights-registry/general/playwright/asset-rights-v7-actual-med-713d2-d-preserves-revoked-history/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../felinema-v7-evidence/browser-asset-rights-registry/general/playwright/asset-rights-v7-actual-med-713d2-d-preserves-revoked-history/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-asset-rights-registry/general/playwright/asset-rights-v7-actual-med-713d2-d-preserves-revoked-history/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../felinema-v7-evidence/browser-asset-rights-registry/general/playwright/asset-rights-v7-actual-med-713d2-d-preserves-revoked-history/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

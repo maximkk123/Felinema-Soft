@@ -4000,18 +4000,22 @@
         "autotube/publisher.py",
         "autotube/workflows.py",
         "autotube/service.py",
-        "autotube/metadata.py"
+        "autotube/metadata.py",
+        "studio/asset_rights.py",
+        "frontend/src/AssetRights.tsx"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
         "docs/demo/v7/youtube-readback-schema.json",
-        "docs/demo/v7/python-regression.xml"
+        "docs/demo/v7/python-regression.xml",
+        "docs/demo/v7/asset-rights-registry/python.xml",
+        "docs/demo/v7/asset-rights-registry/browser-final.xml"
       ],
-      "missing_work": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance.",
+      "missing_work": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified.",
       "blockers": [],
-      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
-      "last_reconciled": "2026-10-15"
+      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted. Local exact-byte declarations now preserve CAS revisions, revocation, explicit action/period/attribution, fresh-store separation and media-library UI; 5 Python and 1 actual browser passed.",
+      "last_reconciled": "2026-10-17"
     },
     {
       "id": "A-L01847",
@@ -4029,18 +4033,22 @@
         "autotube/publisher.py",
         "autotube/workflows.py",
         "autotube/service.py",
-        "autotube/metadata.py"
+        "autotube/metadata.py",
+        "studio/asset_rights.py",
+        "frontend/src/AssetRights.tsx"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
         "docs/demo/v7/youtube-readback-schema.json",
-        "docs/demo/v7/python-regression.xml"
+        "docs/demo/v7/python-regression.xml",
+        "docs/demo/v7/asset-rights-registry/python.xml",
+        "docs/demo/v7/asset-rights-registry/browser-final.xml"
       ],
-      "missing_work": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance.",
+      "missing_work": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified.",
       "blockers": [],
-      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
-      "last_reconciled": "2026-10-15"
+      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted. Local exact-byte declarations now preserve CAS revisions, revocation, explicit action/period/attribution, fresh-store separation and media-library UI; 5 Python and 1 actual browser passed.",
+      "last_reconciled": "2026-10-17"
     },
     {
       "id": "A-L01852",
@@ -6153,18 +6161,22 @@
         "autotube/publisher.py",
         "autotube/workflows.py",
         "autotube/service.py",
-        "autotube/metadata.py"
+        "autotube/metadata.py",
+        "studio/asset_rights.py",
+        "frontend/src/AssetRights.tsx"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
         "docs/demo/v7/youtube-readback-schema.json",
-        "docs/demo/v7/python-regression.xml"
+        "docs/demo/v7/python-regression.xml",
+        "docs/demo/v7/asset-rights-registry/python.xml",
+        "docs/demo/v7/asset-rights-registry/browser-final.xml"
       ],
-      "missing_work": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance.",
+      "missing_work": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified.",
       "blockers": [],
-      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
-      "last_reconciled": "2026-10-15"
+      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted. Local exact-byte declarations now preserve CAS revisions, revocation, explicit action/period/attribution, fresh-store separation and media-library UI; 5 Python and 1 actual browser passed.",
+      "last_reconciled": "2026-10-17"
     },
     {
       "id": "A-L02041",
