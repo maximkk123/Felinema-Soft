@@ -1,0 +1,10 @@
+{
+  "command": "FELINEMA_TEST_URL=http://127.0.0.1:8966 FELINEMA_SUBTITLE_DELIVERY_DATA=/tmp/felinema-subtitle-delivery-browser npx playwright test tests/subtitle-delivery-v7.spec.ts --reporter=list",
+  "passed": 2,
+  "duration_seconds": 15.5,
+  "actual_api": true,
+  "story_select_reload_render_download_playback": true,
+  "channel_save_reload": true,
+  "paid_api_calls": 0,
+  "published": false
+}

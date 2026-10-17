@@ -1,0 +1,122 @@
+{
+  "scope": "Real local eSpeak, procedural animation, libass and FFmpeg; author supplied translations, no semantic/native-language quality certification",
+  "duration": 4.25,
+  "cache_hits": {
+    "audio": 2,
+    "images": 2,
+    "motion": 2
+  },
+  "original_media_hashes": [
+    [
+      "8719129ba649916aee51aa4f8aca6c4feca79a90a11121dce4682eca71e72d5d",
+      "fcddbdd6ad637ea9fff803274692838dd5c986aee6ce57c0e87aca1f38929db5",
+      [
+        "772316d1a738c925201199dff401fbabb1821a6a5bac88f2ea43cd98ce8c0ec6"
+      ]
+    ],
+    [
+      "f116261be9fc249eb9d7020336bf63a462c044f430b2584cec3a2ef22f8f82b3",
+      "9b54538cb5f65825c74b5e4b165564e94b4e8680925dad38261e2c4e6bd0335b",
+      [
+        "85d57c1bb2ed148901e807eff5c972d26b60168bb314c6de54eab3deb5501d6e"
+      ]
+    ]
+  ],
+  "output_sha256": "a007b64e7dce100d386841ff7493292ff168e2f6a570405e4d2856bad51a4851",
+  "tracks": [
+    {
+      "index": 2,
+      "codec_name": "mov_text",
+      "codec_long_name": "MOV text",
+      "codec_type": "subtitle",
+      "codec_tag_string": "tx3g",
+      "codec_tag": "0x67337874",
+      "id": "0x3",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/1000000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 4242000,
+      "duration": "4.242000",
+      "bit_rate": "126",
+      "nb_frames": "3",
+      "extradata_size": 68,
+      "disposition": {
+        "default": 0,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "eng",
+        "handler_name": "en-US — Narration"
+      }
+    },
+    {
+      "index": 3,
+      "codec_name": "mov_text",
+      "codec_long_name": "MOV text",
+      "codec_type": "subtitle",
+      "codec_tag_string": "tx3g",
+      "codec_tag": "0x67337874",
+      "id": "0x4",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/1000000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 4242000,
+      "duration": "4.242000",
+      "bit_rate": "198",
+      "nb_frames": "3",
+      "extradata_size": 68,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "ara",
+        "handler_name": "ar — Display captions"
+      }
+    }
+  ],
+  "decoded": true,
+  "all_cue_text_and_timing_equal": true,
+  "completed_replay": true,
+  "new_media_calls_on_delivery_change": 0,
+  "paid_provider_calls": 0,
+  "published": false
+}

@@ -1,0 +1,47 @@
+{
+  "dictionary": null,
+  "segments": [
+    {
+      "id": "block-1",
+      "source_text": "At dusk, the lighthouse lit the shore.",
+      "synthesis_text": "At dusk, the lighthouse lit the shore.",
+      "locale": "en-US",
+      "dictionary": null,
+      "matches": [],
+      "warnings": [],
+      "capabilities": {
+        "provider": "local",
+        "model": "fal-ai/inworld-tts",
+        "plain_text_alias": true,
+        "native_ipa": false,
+        "native_ssml": false,
+        "native_dictionary": false,
+        "method": "application_plain_text_alias",
+        "quality_verified": false,
+        "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+      },
+      "effective_identity": null
+    },
+    {
+      "id": "block-2",
+      "source_text": "The boat returned home.",
+      "synthesis_text": "The boat returned home.",
+      "locale": "en-US",
+      "dictionary": null,
+      "matches": [],
+      "warnings": [],
+      "capabilities": {
+        "provider": "local",
+        "model": "fal-ai/inworld-tts",
+        "plain_text_alias": true,
+        "native_ipa": false,
+        "native_ssml": false,
+        "native_dictionary": false,
+        "method": "application_plain_text_alias",
+        "quality_verified": false,
+        "note": "Текстовые замены перед TTS; нативный словарь фонем/SSML не реализован. Произношение требует прослушивания."
+      },
+      "effective_identity": null
+    }
+  ]
+}

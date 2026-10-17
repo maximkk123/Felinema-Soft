@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="23.944" timestamp="2026-10-17T22:24:57.638317+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_delivery_validation_and_complete_overlap" time="0.001" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_unset_delivery_preserves_legacy_completion_identity" time="0.001" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_actual_spoken_and_arabic_soft_tracks_cache_only_and_independent_files" time="8.665" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_actual_voiced_hook_is_retained_in_both_tracks[within]" time="0.017"><failure message="ValueError: Голос хука перекрывает монолог Story. Выберите добавление хука перед историей (extend) либо текстовый хук без голоса.">tmp_path = PosixPath('/tmp/felinema-subtitle-delivery-tests-v3/test_actual_voiced_hook_is_ret0')
+mode = 'within'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('mode',['within','extend'])
+    def test_actual_voiced_hook_is_retained_in_both_tracks(tmp_path, mode):
+        raw=settings().model_dump()
+        raw['hook']={'mode':'manual','text':'Слушай сейчас.','type':'question','duration':3,
+                     'duration_mode':mode,'voice_provider':'local','voice_id':'en-us','format':'voice_scene'}
+        raw['translations']['narration']['segments'].append(variant('hook','Слушай сейчас.','Listen now.'))
+        raw['translations']['subtitles']['segments'].append(variant('hook','Listen now.','استمع الآن.'))
+        raw['subtitle_delivery']={'spoken':{'files':['srt'],'embed':True},'display':{'files':['srt'],'embed':True},'default_track':'none'}
+&gt;       result=run_story(StoryConfig.model_validate(raw), tmp_path/'output', JobContext(tmp_path/'data','hook-tracks',lambda _:None,lambda:False,lambda *_:None))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_subtitle_delivery_v7.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/story.py:1069: in run_story
+    result = _run_story_impl(config, output_dir, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = StoryConfig(mode='story', title='Свет маяка', input_mode='script', script_source='user', generation_policy='allow', pi...=['srt'], embed=True), default_track='none'), thumbnail=True, local_python='', local_model_dir='', local_device='auto')
+output_dir = PosixPath('/tmp/felinema-subtitle-delivery-tests-v3/test_actual_voiced_hook_is_ret0/output')
+ctx = &lt;studio.runtime.JobContext object at 0x7fcf054aeea0&gt;
+
+    def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -&gt; dict:
+        from studio.runtime import atomic_json, ffmpeg
+        from studio.media import probe, verify_video
+        from .illustrations import render_illustration
+        from .local_animation import procedural_animation, generate_local_animation
+    
+        config = config.model_copy(deep=True)
+        from studio.story_world import effective_world_config, apply_world_scenes, mark_world_conditioning
+        config = effective_world_config(config)
+        output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        ctx.check_cancel()
+        from .factual_spoken import check_preparation_binding
+        check_preparation_binding(config,ctx)
+        from studio.visual_references import resolve_visual_references, references_for_scene
+        _pause(ctx)
+        resolved_references = resolve_visual_references(config, ctx)
+        resolved_references = mark_world_conditioning(config, resolved_references)
+        from studio.story_reference_profiles import compile_story_reference_directives, narrative_guidance, apply_scene_directives
+        resolved_profiles = compile_story_reference_directives(config, ctx.data_dir)
+        atomic_json(output_dir/"reference-profiles.json", {"profiles":resolved_profiles,"source_media_inserted":False})
+        resolved_block_media = _resolve_block_media(config, ctx)
+        from studio.story_audio import resolve_story_music
+        resolved_music = resolve_story_music(config.audio, ctx)
+        from studio.story_visual_review import visual_review_report
+        visual_review=visual_review_report(config,ctx.data_dir)
+        atomic_json(output_dir/'visual-review.json',visual_review)
+        if visual_review['errors']:
+            raise ValueError(' '.join(visual_review['errors']))
+        try:
+            known_inputs=_known_speech_inputs(config)
+            if known_inputs is not None:
+                atomic_json(output_dir/"narration-inputs.json",{"segments":known_inputs})
+        except ValueError:
+            pass  # preflight below reports the invalid source, without a model call.
+        atomic_json(output_dir/"visual-references.json", {"bindings":[{key:value for key,value in ref.items() if key != "path"} for ref in resolved_references], "conditioning_only":True,"character_identity_verified":False})
+        custom_font_dir=None
+        if config.subtitle_style and config.subtitle_style.font_asset:
+            from studio.paths import resource_root
+            fontasset=ctx.asset(config.subtitle_style.font_asset)
+            if fontasset.get("metadata",{}).get("type")!="font": raise ValueError("Материал шрифта не является проверенным TTF/OTF.")
+            sourcefont=Path(fontasset["path"])
+            custom_font_dir=Path(ctx.data_dir)/"cache"/"story-fonts"/_file_hash(sourcefont)
+            if not custom_font_dir.is_dir():
+                shutil.copytree(resource_root()/"assets"/"fonts",custom_font_dir,dirs_exist_ok=True)
+                shutil.copy2(sourcefont,custom_font_dir/("user-font"+sourcefont.suffix))
+            config=config.model_copy(deep=True)
+            config.subtitle_style.font=fontasset["metadata"].get("family",config.subtitle_style.font)
+        preflight = preflight_story(config, data_dir=ctx.data_dir)
+        atomic_json(output_dir / "estimate.json", preflight["estimate"])
+        if not preflight["ok"]:
+&gt;           raise ValueError(" ".join(preflight["errors"]))
+E           ValueError: Голос хука перекрывает монолог Story. Выберите добавление хука перед историей (extend) либо текстовый хук без голоса.
+
+autotube/story.py:1170: ValueError</failure></testcase><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_actual_voiced_hook_is_retained_in_both_tracks[extend]" time="4.876" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_factual_review_and_pronunciation_proof_are_not_repaid_for_track_delivery" time="9.937" /></testsuite></testsuites>

@@ -100,6 +100,28 @@ export function ContentLanguageProfile({value:c,onChange}: {value:Config;onChang
   </>;
 }
 
+export function SubtitleDelivery({value:c,onChange}: {value:Config;onChange:(patch:Config)=>void}) {
+  const value=c.subtitle_delivery;
+  const defaults={spoken:{files:[],embed:false},display:{files:["srt","vtt","ass"],embed:false},default_track:"none"};
+  const patch=(role:string,change:Config)=>{
+    const next={...value,[role]:{...value[role],...change}};
+    if(next.default_track===role && !next[role].embed)next.default_track="none";
+    onChange({subtitle_delivery:next});
+  };
+  return <details className="subtitle-delivery"><summary>Дорожки и экспорт субтитров</summary>
+    <label><input type="checkbox" aria-label="Независимые дорожки субтитров" checked={!!value} onChange={e=>onChange({subtitle_delivery:e.target.checked?defaults:null})}/> Настроить дорожки отдельно</label>
+    <p className="microcopy">Вшитый в изображение перевод включается настройкой «Субтитры». Переключаемые дорожки MP4 и отдельные файлы настраиваются ниже. Изменения требуют локальной сборки; готовые речь, перевод, изображения и анимация используются повторно.</p>
+    {value && <>
+      {[["spoken","Текст озвучки до словаря произношения"],["display","Выбранные субтитры / перевод"]].map(([role,label])=><fieldset key={role}><legend>{label}</legend>
+        <label><input type="checkbox" aria-label={`${label}: в MP4`} checked={!!value[role]?.embed} onChange={e=>patch(role,{embed:e.target.checked})}/> Переключаемая дорожка MP4</label>
+        {["srt","vtt","ass"].map(format=><label key={format}><input type="checkbox" aria-label={`${label}: ${format.toUpperCase()}`} checked={(value[role]?.files || []).includes(format)} onChange={e=>patch(role,{files:e.target.checked?[...(value[role]?.files || []),format]:(value[role]?.files || []).filter((f:string)=>f!==format)})}/> {format.toUpperCase()}</label>)}
+      </fieldset>)}
+      <Select label="Дорожка MP4 по умолчанию" value={value.default_track || "none"} options={[["none","Выключены"],...(value.spoken?.embed?[["spoken","Текст озвучки"] as [string,string]]:[]),...(value.display?.embed?[["display","Выбранный перевод"] as [string,string]]:[])]} onChange={default_track=>onChange({subtitle_delivery:{...value,default_track}})}/>
+      <p className="microcopy">SRT, VTT и дорожки MP4 сохраняют текст и время, но не сложную анимацию ASS. ASS сохраняет стиль проекта; его отображение зависит от проигрывателя. Текст озвучки содержит слова до замен произношения, а исходный сценарий и текст для синтеза хранятся отдельно. Перевод использует интервалы фраз, без выдуманных пословных меток.</p>
+    </>}
+  </details>;
+}
+
 export function ContentLanguages({value:c,onChange,sourceBlocks,jobId}: {
   value:Config;onChange:(patch:Config)=>void;sourceBlocks?:Config[];jobId?:string;
 }) {
@@ -112,6 +134,7 @@ export function ContentLanguages({value:c,onChange,sourceBlocks,jobId}: {
   return <Section title="Языки сценария, речи, субтитров и оформления" open={false}>
     <p className="microcopy">Исходный сценарий сохраняется. Смена языка субтитров не меняет голос. Для разных языков переводные фразы используют реальные интервалы речи; пословные метки между языками не копируются.</p>
     <ContentLanguageProfile value={c} onChange={onChange}/>
+    <SubtitleDelivery value={c} onChange={onChange}/>
     <p className="microcopy">Выберите совместимый голос в настройках озвучки. Неподдерживаемая локаль останавливает подготовку; автоматической смены языка нет. Перевод не подтверждает сохранность всех смыслов: проверьте имена, термины и утверждения.</p>
     {Object.keys(roleNames).map(role=><TranslationEditor key={role} role={role} value={settings[role] || {mode:"provided",segments:[]}} onChange={value=>onChange({translations:{...settings,[role]:value}})} sourceSegments={role==="narration" ? blocks : []} jobId={jobId}/>)}
     <details><summary>Закреплённые имена и термины</summary>

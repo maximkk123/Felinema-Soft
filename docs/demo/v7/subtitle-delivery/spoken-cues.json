@@ -1,0 +1,20 @@
+{
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 2.5252291666666666,
+      "text": "At dusk, the lighthouse lit the shore.",
+      "block_id": "block-1",
+      "words": []
+    },
+    {
+      "start": 2.5252291666666666,
+      "end": 4.242333333333333,
+      "text": "The boat returned home.",
+      "block_id": "block-2",
+      "words": []
+    }
+  ],
+  "language": "en-US",
+  "text_source": "full_spoken_narration"
+}

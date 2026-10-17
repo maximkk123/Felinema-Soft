@@ -1013,6 +1013,10 @@ def _cycle(clip: Path, output: Path, ctx):
 def _completed_story_identity(config):
     """Execution permission/billing cannot invalidate an already saved video."""
     value = config.model_dump(exclude={"generation_policy", "paid_generation_approved", "budget_override_approved", "max_video_budget_usd", "llm_reserve_usd", "safety_margin"})
+    # Legacy completions predate independent track delivery. An unset option
+    # preserves their exact identity; an explicit change requires local export.
+    if value.get("subtitle_delivery") is None:
+        value.pop("subtitle_delivery", None)
     value["gemini"] = {key:value["gemini"][key] for key in ("model", "max_output_tokens")}
     value["openai_text"] = {key:value["openai_text"][key] for key in ("model", "max_output_tokens")}
     value["openai_image"] = {key:value["openai_image"][key] for key in ("model", "quality", "background", "output_format")}
@@ -1813,6 +1817,9 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
                  "-t",str(final_duration),"-movflags","+faststart",str(mixed_video)],timeout=7200)
         os.replace(mixed_video,temporary)
         atomic_json(output_dir/"audio-mix.json",mix_report)
+    from studio.story_subtitle_delivery import deliver_story_subtitles
+    subtitle_delivery = deliver_story_subtitles(config, output_dir, temporary, final_duration, ctx,
+                                               display_cues=cues, hook=hook_manifest, hook_voice=hook_voice)
     ctx.progress(.92, "verify", "Проверка потоков, размера кадра, звука и декодирования")
     verification = verify_video(temporary, ctx=ctx)
     actual = probe(temporary)
@@ -1888,7 +1895,14 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         history=output_dir/("failure-history-"+_file_hash(transient_failure)+".json")
         os.replace(transient_failure,history)
     ctx.progress(1, "done", "Видео готово и проверено")
-    files = [p.name for p in output_dir.iterdir() if p.is_file() and ".partial." not in p.name and p.suffix in {".json", ".mp4", ".wav", ".jpg", ".srt", ".ass", ".diff"}]
+    files = [p.name for p in output_dir.iterdir() if p.is_file() and ".partial." not in p.name and p.suffix in {".json", ".mp4", ".wav", ".jpg", ".srt", ".vtt", ".ass", ".diff"}]
+    if subtitle_delivery is not None:
+        # Renderer/editor working files stay on disk. The delivery list contains
+        # only independently selected sidecars, not every scene's internal ASS.
+        selected = {item['name'] for track in subtitle_delivery['tracks'] for item in track['files']}
+        files = [name for name in files if Path(name).suffix not in {'.srt', '.vtt', '.ass'} or name in selected]
+    else:
+        files = [name for name in files if not name.startswith(('captions-spoken.', 'captions-display.')) and name != 'subtitle-delivery.json']
     return {"files": sorted(files), "output": "output.mp4", "outputs": [{"filename": "output.mp4", **actual}],
             "plan": plan, "warnings": preflight["warnings"], "estimate": actual_estimate, "cache_hits": plan["cache_hits"],
             "duration": final_duration, "demo": config.animation_provider == "demo", "paid_api_calls": 0 if not paid_client_active else None}

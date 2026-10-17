@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="9.996" timestamp="2026-10-17T22:22:12.474119+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_delivery_validation_and_complete_overlap" time="0.001" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_unset_delivery_preserves_legacy_completion_identity" time="0.001" /><testcase classname="tests.test_story_subtitle_delivery_v7" name="test_actual_spoken_and_arabic_soft_tracks_cache_only_and_independent_files" time="9.531"><failure message="assert 1 == 0">tmp_path = PosixPath('/tmp/felinema-subtitle-delivery-tests/test_actual_spoken_and_arabic_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f5783f1d040&gt;
+
+    @pytest.mark.integration
+    def test_actual_spoken_and_arabic_soft_tracks_cache_only_and_independent_files(tmp_path, monkeypatch):
+        from autotube import story, illustrations, local_animation
+        config = settings()
+        ctx = JobContext(tmp_path/'data', 'subtitle-delivery', lambda _:None, lambda:False, lambda *_:None)
+        initial = run_story(config, tmp_path/'initial', ctx)
+        assert not [s for s in streams(tmp_path/'initial/output.mp4') if s['codec_type']=='subtitle']
+        before_hashes = hashes(initial)
+        def forbidden(*a, **kw):
+            pytest.fail('Delivery changes cannot request new speech, images or motion')
+        monkeypatch.setattr(story,'_local_speech',forbidden)
+        monkeypatch.setattr(illustrations,'render_illustration',forbidden)
+        monkeypatch.setattr(local_animation,'procedural_animation',forbidden)
+        raw = config.model_dump()
+        raw.update(generation_policy='cache_only',subtitles=False,subtitle_delivery={
+            'spoken':{'files':['srt','vtt','ass'],'embed':True},
+            'display':{'files':['srt','vtt','ass'],'embed':True},'default_track':'display'})
+        updated = StoryConfig.model_validate(raw)
+        output = tmp_path/'delivery'
+        result = run_story(updated, output, ctx)
+        assert result['paid_api_calls']==0 and result['cache_hits']=={'audio':2,'images':2,'motion':2}
+        assert hashes(result)==before_hashes
+        manifest = read(output/'subtitle-delivery.json')
+        tracks = [s for s in streams(output/'output.mp4') if s['codec_type']=='subtitle']
+        assert [s['codec_name'] for s in tracks]==['mov_text','mov_text']
+        assert [s['tags']['language'] for s in tracks]==['eng','ara']
+        assert [s['disposition']['default'] for s in tracks]==[0,1]
+        assert [s['tags']['handler_name'] for s in tracks]==[t['title'] for t in manifest['tracks']]
+        for index, words in enumerate((SPOKEN,CAPTIONS)):
+            track=manifest['tracks'][index]
+            extracted=extract(output/'output.mp4', index, tmp_path/f'extracted-{index}.srt')
+            assert [cue.text for cue in extracted]==words
+            assert len(extracted)==len(track['export_cues'])
+            for actual, expected in zip(extracted, track['export_cues']):
+                assert abs(actual.start-expected['start'])&lt;=.0011 and abs(actual.end-expected['end'])&lt;=.0011
+            for extension in ('srt','vtt','ass'):
+                filename=f'captions-{track["id"]}.{extension}'
+                assert filename in result['files']
+                if extension!='ass':
+                    assert [cue.text for cue in parse_subtitles(output/filename)]==words
+            assert all(not row['words'] for row in track['export_cues'])
+        assert 'captions.srt' not in result['files'] and 'scene-001.ass' not in result['files']
+        assert read(output/'verification.json')['decoded'] is True
+        replay=run_story(updated,output,ctx)
+        assert replay['completed_result_reused'] and replay['paid_api_calls']==0
+        # Removing a track/export and default flag does not pay for translation or TTS.
+        raw['subtitle_delivery']={'spoken':{'files':['vtt'],'embed':True},'display':{'files':[],'embed':False},'default_track':'none'}
+        second=run_story(StoryConfig.model_validate(raw),tmp_path/'spoken-only',ctx)
+        assert hashes(second)==before_hashes and second['cache_hits']==result['cache_hits']
+        assert [name for name in second['files'] if Path(name).suffix in {'.srt','.vtt','.ass'}]==['captions-spoken.vtt']
+        only=streams(tmp_path/'spoken-only/output.mp4')
+        assert len([s for s in only if s['codec_type']=='subtitle'])==1
+&gt;       assert next(s for s in only if s['codec_type']=='subtitle')['disposition']['default']==0
+E       assert 1 == 0
+
+tests/test_story_subtitle_delivery_v7.py:111: AssertionError</failure></testcase></testsuite></testsuites>
