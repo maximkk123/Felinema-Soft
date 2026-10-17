@@ -12,7 +12,7 @@ export function AssetRights({asset}:{asset:Asset}) {
   const load=async()=>{setOpened(true);setBusy(true);setError("");try{apply(await api(`/assets/${asset.id}/rights`));}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
   const change=(patch:Config)=>setValue(old=>({...old,...patch}));
   const save=async()=>{if(!saved)return;setBusy(true);setError("");try{apply(await put(`/assets/${asset.id}/rights`,{...value,sha256:saved.sha256,expected_revision:saved.revision}));}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
-  return <div className="asset-rights" aria-label={`Основания использования ${asset.name}`}>
+  return <div className="asset-rights" role="group" data-open={opened} aria-label={`Основания использования ${asset.name}`}>
     <button type="button" onClick={()=>opened?setOpened(false):load()}>{opened?"Скрыть основания":"Основания использования"}</button>
     {opened&&<div>
       {busy&&<p role="status">Проверяем файл и сохраняем основание…</p>}

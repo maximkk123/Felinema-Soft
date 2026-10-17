@@ -11594,7 +11594,12 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -11623,12 +11628,25 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
         "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
-        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "numbered_id": "A1-23.1",
       "source_lines": [
@@ -11640,7 +11658,8 @@
       "remaining": [
         "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
         "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
-        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ]
     },
     {
@@ -11745,7 +11764,12 @@
         "studio/edits_pipeline.py",
         "studio/analysis.py",
         "studio/render.py",
-        "studio/subtitles.py"
+        "studio/subtitles.py",
+        "studio/mask_transitions.py",
+        "studio/models.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -11756,10 +11780,23 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "numbered_id": "A1-23.4",
       "source_lines": [
@@ -11769,7 +11806,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ]
     },
     {
@@ -12056,7 +12094,12 @@
         "studio/render.py",
         "studio/analysis.py",
         "studio/reference_profiles.py",
-        "tests/test_native_zoom_motion.py"
+        "tests/test_native_zoom_motion.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -12068,10 +12111,23 @@
         "current_verification": null,
         "native_zoom_current": "docs/requirements/evidence/a1-native-zoom/comparison.json and contact.png: actual5s Sintel excerpt AB, animated zoom, same duration5s and identical decoded audio SHA256. Focused69 tests passed: a1-focused-tests-final.xml. Not fullfilm, AE or artistic-reference acceptance.",
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "source_lines": [
         828,
@@ -12080,7 +12136,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ]
     },
     {
@@ -12153,7 +12210,16 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -12164,10 +12230,36 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "source_lines": [
         832,
@@ -12176,7 +12268,9 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ]
     },
     {
@@ -12256,7 +12350,12 @@
         "studio/ae_recipes.py",
         "studio/after_effects.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -12275,11 +12374,24 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ],
       "source_lines": [
         836,
@@ -12289,7 +12401,8 @@
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
       ]
     },
     {
@@ -12356,7 +12469,16 @@
         "tests/test_ae_vignette_v7.py",
         "docs/AE_VIGNETTE_V7_RU.md",
         "tests/test_ae_property_readback_v7.py",
-        "docs/AE_PROPERTY_READBACK_V7_RU.md"
+        "docs/AE_PROPERTY_READBACK_V7_RU.md",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -12392,12 +12514,38 @@
           "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
           "junit": "docs/demo/v7/ae-property-readback/round1.xml",
           "evidence": "docs/demo/v7/ae-property-readback/README.md"
+        },
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
         "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
-        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "numbered_id": "A1-24.3",
       "source_lines": [
@@ -12409,7 +12557,9 @@
       "remaining": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
         "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
-        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported."
+        "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ]
     },
     {
@@ -12511,7 +12661,16 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -12522,10 +12681,36 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "numbered_id": "A1-24.6",
       "source_lines": [
@@ -12535,7 +12720,9 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ]
     },
     {
@@ -14546,7 +14733,16 @@
         "studio/ae_recipes.py",
         "studio/after_effects.py",
         "tests/test_ae_span_recipes_v7.py",
-        "tests/fixtures/ae_source_runtime.cjs"
+        "tests/fixtures/ae_source_runtime.cjs",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -14565,11 +14761,37 @@
           "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
           "evidence": "docs/demo/v7/ae-span-recipes/README.md",
           "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        },
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "acceptance_id": "A1-E14",
       "source_lines": [
@@ -14580,7 +14802,9 @@
       "validation": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "remaining": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ]
     },
     {
@@ -14640,7 +14864,16 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -14651,10 +14884,36 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "acceptance_id": "A1-E16",
       "source_lines": [
@@ -14664,7 +14923,9 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ]
     },
     {
@@ -14682,7 +14943,16 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/models.py",
+        "studio/overlay_layers.py",
+        "frontend/src/OverlayControls.tsx",
+        "tests/test_native_cutout_layers_v7.py",
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -14693,10 +14963,36 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_cutout_review": {
+          "date": "2026-10-17",
+          "scope": "Bounded manually authored static PNG alpha layer with x/y/width/opacity keys, linear/smoothstep/hold, explicit before/after ASS. Actual FFmpeg A/B, 4K hold, off-frame pixels, audio/full decode/cache and Chromium save/reload→worker. No automatic silhouette/tracking or artistic/full-film acceptance.",
+          "evidence": "docs/demo/v7/native-cutout-layers/README.md",
+          "tests": [
+            "docs/demo/v7/native-cutout-layers/round2.xml",
+            "docs/demo/v7/native-cutout-layers/actual-final.xml",
+            "docs/demo/v7/native-cutout-layers/regression.xml",
+            "docs/demo/v7/native-cutout-layers/browser-round2.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "acceptance_id": "A1-E17",
       "source_lines": [
@@ -14706,7 +15002,9 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ]
     },
     {
@@ -20809,18 +21107,22 @@
         "autotube/publisher.py",
         "autotube/workflows.py",
         "autotube/service.py",
-        "autotube/metadata.py"
+        "autotube/metadata.py",
+        "studio/asset_rights.py",
+        "frontend/src/AssetRights.tsx"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
         "docs/demo/v7/youtube-readback-schema.json",
-        "docs/demo/v7/python-regression.xml"
+        "docs/demo/v7/python-regression.xml",
+        "docs/demo/v7/asset-rights-registry/python.xml",
+        "docs/demo/v7/asset-rights-registry/browser-final.xml"
       ],
-      "missing_work": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance.",
+      "missing_work": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified.",
       "blockers": [],
-      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
-      "last_reconciled": "2026-10-15",
+      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted. Local exact-byte declarations now preserve CAS revisions, revocation, explicit action/period/attribution, fresh-store separation and media-library UI; 5 Python and 1 actual browser passed.",
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         1841,
         1845
@@ -20828,7 +21130,7 @@
       "source_text": "44.4. Нужны автоматические проверки прав на музыку/изображения/видеофрагменты,\nсоответствия названия/обложки содержанию, возрастной аудитории и допустимости\nавтопубликации. Не включай «для детей» по одному наличию мультяшного героя;\nучитывай реальную аудиторию/содержание и правила. Невыясненные права и серьёзные\nошибки не преодолеваются красивыми субтитрами.",
       "audit_file": "docs/requirements/audit-a2.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_autotube.py",
-      "remaining": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance."
+      "remaining": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified."
     },
     {
       "id": "A-L01847",
@@ -20846,18 +21148,22 @@
         "autotube/publisher.py",
         "autotube/workflows.py",
         "autotube/service.py",
-        "autotube/metadata.py"
+        "autotube/metadata.py",
+        "studio/asset_rights.py",
+        "frontend/src/AssetRights.tsx"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
         "docs/demo/v7/youtube-readback-schema.json",
-        "docs/demo/v7/python-regression.xml"
+        "docs/demo/v7/python-regression.xml",
+        "docs/demo/v7/asset-rights-registry/python.xml",
+        "docs/demo/v7/asset-rights-registry/browser-final.xml"
       ],
-      "missing_work": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance.",
+      "missing_work": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified.",
       "blockers": [],
-      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
-      "last_reconciled": "2026-10-15",
+      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted. Local exact-byte declarations now preserve CAS revisions, revocation, explicit action/period/attribution, fresh-store separation and media-library UI; 5 Python and 1 actual browser passed.",
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         1847,
         1850
@@ -20865,7 +21171,7 @@
       "source_text": "44.5. Авторский комментарий не отменяет возможных претензий на фильм/саундтрек.\nОтдельный локальный монтаж пользователя и автоматическая публикация в канал —\nразные операции. Храни основания использования материалов, не обещай, что\nлюбой киноэдит разрешён к монетизации после добавления эффектов.",
       "audit_file": "docs/requirements/audit-a2.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_autotube.py",
-      "remaining": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance."
+      "remaining": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified."
     },
     {
       "id": "A-L01852",
@@ -23450,18 +23756,22 @@
         "autotube/publisher.py",
         "autotube/workflows.py",
         "autotube/service.py",
-        "autotube/metadata.py"
+        "autotube/metadata.py",
+        "studio/asset_rights.py",
+        "frontend/src/AssetRights.tsx"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_autotube.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
         "docs/demo/v7/youtube-readback-schema.json",
-        "docs/demo/v7/python-regression.xml"
+        "docs/demo/v7/python-regression.xml",
+        "docs/demo/v7/asset-rights-registry/python.xml",
+        "docs/demo/v7/asset-rights-registry/browser-final.xml"
       ],
-      "missing_work": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance.",
+      "missing_work": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified.",
       "blockers": [],
-      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted.",
-      "last_reconciled": "2026-10-15",
+      "current_state": "Publication rights/approval checks, explicit audience/visibility/synthetic-content fields, source provenance and durable upload/readback states exist; no monetization guarantee is asserted. Local exact-byte declarations now preserve CAS revisions, revocation, explicit action/period/attribution, fresh-store separation and media-library UI; 5 Python and 1 actual browser passed.",
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         2039,
         2040
@@ -23469,7 +23779,7 @@
       "source_text": "A40. Название/обложка соответствуют результату, источники и права сохранены,\nнеобходимые disclosures передаются поддержанным способом. Монетизация не обещана.",
       "audit_file": "docs/requirements/audit-a2.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_autotube.py",
-      "remaining": "Live authorized account acceptance, full-content title/thumbnail correspondence and genre/rights quality still need actual result review; local fixtures do not establish platform policy acceptance."
+      "remaining": "Actual-used component closure and pre-upload enforcement are still being implemented; generated/imported/AE routes need their own verified lineage. Full-content title/thumbnail/audience correspondence, legal basis and live authorized publication acceptance remain unverified."
     },
     {
       "id": "A-L02041",
@@ -69053,14 +69363,25 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/story_world_budget.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_gemini_budget_review_v7.py",
+        "docs/STORY_WORLD_EXTRACTION_RU.md"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. World Gemini finite all-pass reserve includes input ceiling, candidate/thinking, separately rounded CountTokens, immutable legacy attribution and exact cached-count credit; unknown charges block new profiles/revisions before HTTP.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "world_gemini_budget_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/world-gemini-budget-targeted.xml",
+          "note": "40 focused Python passed /3.24s after final rounding fix; separate combined world/lineage report73 passed /111.91s. Real SQLite with synthetic Gemini transport, plus existing actual local media paths. No live tariff, settlement or semantic-quality claim."
         }
       ],
       "missing_work": [
@@ -69099,9 +69420,14 @@
         "autotube/gemini_tokens.py",
         "studio/account_admission.py",
         "tests/test_gemini_token_budget_v7.py",
-        "docs/GEMINI_TOKEN_BUDGET_RU.md"
+        "docs/GEMINI_TOKEN_BUDGET_RU.md",
+        "studio/story_world_budget.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_gemini_budget_review_v7.py",
+        "docs/STORY_WORLD_EXTRACTION_RU.md"
       ],
-      "validation": "Paid Gemini forecast uses explicit input ceiling, unknown expected usage and documented thinking bound; execution refines full GenerateContentRequest via durable CountTokens before separate input/output money reserve. Real Story/calendar unit quotas, API/UI saved fields, cached restart, paid unknown outcomes and no fabricated settlement.",
+      "validation": "Paid Gemini forecast uses explicit input ceiling, unknown expected usage and documented thinking bound; execution refines full GenerateContentRequest via durable CountTokens before separate input/output money reserve. Real Story/calendar unit quotas, API/UI saved fields, cached restart, paid unknown outcomes and no fabricated settlement. World Gemini finite all-pass reserve includes input ceiling, candidate/thinking, separately rounded CountTokens, immutable legacy attribution and exact cached-count credit; unknown charges block new profiles/revisions before HTTP.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -69125,6 +69451,12 @@
           "status": "passed",
           "path": "docs/demo/v7/gemini-token-browser-final.xml",
           "note": "2 real Chromium tests passed: shared project policy and paid token settings/estimate/reload. Production UI/API; no generation/upload or paid provider requests."
+        },
+        {
+          "kind": "world_gemini_budget_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/world-gemini-budget-targeted.xml",
+          "note": "40 focused Python passed /3.24s after final rounding fix; separate combined world/lineage report73 passed /111.91s. Real SQLite with synthetic Gemini transport, plus existing actual local media paths. No live tariff, settlement or semantic-quality claim."
         }
       ],
       "missing_work": [
@@ -69182,9 +69514,13 @@
         "docs/GEMINI_TOKEN_BUDGET_RU.md",
         "tests/test_monthly_credit_rollover_v7.py",
         "frontend/tests/monthly-credit-rollover-v7.spec.ts",
-        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md"
+        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md",
+        "frontend/src/UnitCreditControls.tsx",
+        "tests/test_unit_quota_rollover_v7.py",
+        "frontend/tests/unit-quota-rollover-v7.spec.ts",
+        "docs/UNIT_QUOTA_ROLLOVER_RU.md"
       ],
-      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves.",
+      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves. Explicit dimensional monthly grants and dated opening unit balances now project by exact model+unit FIFO, fixed expiry/source, effective dates and per-new-grant cap; bounded dynamic Decimal precision preserves tiny fractions or returns unknown. Existing legacy month-end behavior and runtime money reserves remain unchanged.",
       "evidence": [
         {
           "kind": "local_process_http_and_financial_regression",
@@ -69269,6 +69605,30 @@
           "status": "passed",
           "path": "docs/demo/v7/monthly-rollover-browser-final.xml",
           "note": "2 real Chromium UI/API tests: unknown entitlement, explicit grant period/expiry, uncapped1.1 and capped1.5 November cash, save/reload; prior dimensional-quota flow retained. No generation or provider calls."
+        },
+        {
+          "kind": "unit_credit_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-final.xml",
+          "note": "163 Python passed /14.19s; synthetic model+unit entitlement, FIFO/effective dates/fixed expiry/conservation/Decimal precision/unknown bounds; prior admission/money/tier/USD scenarios retained. No paid requests."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-independent-recheck.xml",
+          "note": "14 independent tests passed; original precision loss and tiny usage independently rechecked, local context restored, overprecision unknown. Official balance not verified."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-browser-final.xml",
+          "note": "3 real Chromium tests passed /15.9s against fresh local API and compiled UI: unit grant/opening unknown→cap→2-month projection→save/reload plus prior dimensional and USD rollover scenarios. Screenshots/JSON in unit-rollover-browser/. No route mocks or generation/upload requests."
+        },
+        {
+          "kind": "exact_shared_payment_rounding",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-rounding-final.xml",
+          "note": "164 Python passed /11.16s; exact tiny unit overage persists through subscription addition and single micro-USD rounding/allocation. No runtime ledger changes or provider calls."
         }
       ],
       "missing_work": [
@@ -69276,7 +69636,7 @@
         "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
         "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
         "Software: provider-specific dimensional contracts outside the supported Gemini text path; generic reserved_call is not interchangeable with tokens/search/image units. Current official usage/settlement remains separate.",
-        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; total carry-balance cap semantics are not implemented by the USD/unit per-new-grant policies."
       ],
       "blockers": [
         "No authorized provider account balance/invoice evidence available for live settlement verification."
@@ -69292,7 +69652,7 @@
         "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
         "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
         "Software: provider-specific dimensional contracts outside the supported Gemini text path; generic reserved_call is not interchangeable with tokens/search/image units. Current official usage/settlement remains separate.",
-        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; total carry-balance cap semantics are not implemented by the USD/unit per-new-grant policies."
       ]
     },
     {
@@ -71283,9 +71643,13 @@
         "frontend/src/AccountTariffs.tsx",
         "tests/test_monthly_credit_rollover_v7.py",
         "frontend/tests/monthly-credit-rollover-v7.spec.ts",
-        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md"
+        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md",
+        "frontend/src/UnitCreditControls.tsx",
+        "tests/test_unit_quota_rollover_v7.py",
+        "frontend/tests/unit-quota-rollover-v7.spec.ts",
+        "docs/UNIT_QUOTA_ROLLOVER_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves.",
+      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves. Explicit dimensional monthly grants and dated opening unit balances now project by exact model+unit FIFO, fixed expiry/source, effective dates and per-new-grant cap; bounded dynamic Decimal precision preserves tiny fractions or returns unknown. Existing legacy month-end behavior and runtime money reserves remain unchanged.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -71309,11 +71673,29 @@
           "status": "passed",
           "path": "docs/demo/v7/monthly-rollover-browser-final.xml",
           "note": "2 real Chromium UI/API tests: unknown entitlement, explicit grant period/expiry, uncapped1.1 and capped1.5 November cash, save/reload; prior dimensional-quota flow retained. No generation or provider calls."
+        },
+        {
+          "kind": "unit_credit_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-final.xml",
+          "note": "163 Python passed /14.19s; synthetic model+unit entitlement, FIFO/effective dates/fixed expiry/conservation/Decimal precision/unknown bounds; prior admission/money/tier/USD scenarios retained. No paid requests."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-independent-recheck.xml",
+          "note": "14 independent tests passed; original precision loss and tiny usage independently rechecked, local context restored, overprecision unknown. Official balance not verified."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-browser-final.xml",
+          "note": "3 real Chromium tests passed /15.9s against fresh local API and compiled UI: unit grant/opening unknown→cap→2-month projection→save/reload plus prior dimensional and USD rollover scenarios. Screenshots/JSON in unit-rollover-browser/. No route mocks or generation/upload requests."
         }
       ],
       "missing_work": [
         "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication.",
-        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; total carry-balance cap semantics are not implemented by the USD/unit per-new-grant policies."
       ],
       "blockers": [],
       "source_lines": [
@@ -71324,7 +71706,7 @@
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
         "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication.",
-        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; total carry-balance cap semantics are not implemented by the USD/unit per-new-grant policies."
       ]
     },
     {
