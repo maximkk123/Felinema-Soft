@@ -1,0 +1,12 @@
+{
+  "canonical_original_identity": "b9a7fa1ebbf2cc2c63d70f4d4da2eef51eb479e566c4d034e97136fad895901d",
+  "canonical_roundtrip_identity": "b9a7fa1ebbf2cc2c63d70f4d4da2eef51eb479e566c4d034e97136fad895901d",
+  "files": {
+    "production.json": "4d03b3adc144dfd7458fdb400c7d02fe011c7f14c1c9bc745a88c0faa10571bf",
+    "completion.json": "905455ee079c91d38fa5df1816001bd028ef138e94333d32c8924be35a6ca314",
+    "output.mp4": "9793db53ff745c3fe41978e8a21c7f7acf57c10f8e13209730c4999ae98d10ba"
+  },
+  "completed_result_reused": true,
+  "original_proof_bytes_unchanged": true,
+  "paid_api_calls": 0
+}

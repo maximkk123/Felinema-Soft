@@ -1,0 +1,23 @@
+{
+  "real_api": true,
+  "channel_id": "main",
+  "saved_and_reloaded": true,
+  "delivery": {
+    "spoken": {
+      "files": [],
+      "embed": true
+    },
+    "display": {
+      "files": [
+        "srt",
+        "vtt",
+        "ass"
+      ],
+      "embed": false
+    },
+    "default_track": "spoken"
+  },
+  "voice_preserved": true,
+  "translations_preserved": true,
+  "published": false
+}

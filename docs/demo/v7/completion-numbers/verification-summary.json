@@ -1,0 +1,35 @@
+{
+  "pre_change_commit": "c1eabad",
+  "historical_video_seconds": 4.25,
+  "pre_change_numeric_bug_reproduced": true,
+  "original_production_completion_video_bytes_preserved": true,
+  "paid_cache_hash_unchanged": true,
+  "combined_first": {
+    "passed": 146,
+    "failed": 2,
+    "seconds": 740.79,
+    "failure_causes": [
+      "stale direct frozen delivery mutation fixture",
+      "legacy fake config lacking model_dump_json"
+    ]
+  },
+  "recheck": {
+    "passed": 6,
+    "failed": 0,
+    "seconds": 20.89
+  },
+  "actual_imported_font": {
+    "passed": 1,
+    "failed": 0,
+    "seconds": 25.41
+  },
+  "actual_browser": {
+    "passed": 3,
+    "skipped": 0,
+    "failed": 0,
+    "seconds": 35.0
+  },
+  "published": false,
+  "external_paid_calls": 0,
+  "full_spec_complete": false
+}

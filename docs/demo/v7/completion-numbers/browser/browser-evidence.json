@@ -1,0 +1,211 @@
+{
+  "real_api": true,
+  "job_id": "c104ba44b759421198d839c45babd5bc",
+  "config": {
+    "default_track": "display",
+    "display": {
+      "embed": true,
+      "files": [
+        "srt",
+        "vtt",
+        "ass"
+      ]
+    },
+    "spoken": {
+      "embed": true,
+      "files": [
+        "srt",
+        "vtt",
+        "ass"
+      ]
+    }
+  },
+  "selection_and_reload": true,
+  "all_selected_downloads_checked": true,
+  "real_playback": true,
+  "manifest": {
+    "schema": "story-subtitle-delivery-v1",
+    "settings": {
+      "spoken": {
+        "files": [
+          "srt",
+          "vtt",
+          "ass"
+        ],
+        "embed": true
+      },
+      "display": {
+        "files": [
+          "srt",
+          "vtt",
+          "ass"
+        ],
+        "embed": true
+      },
+      "default_track": "display"
+    },
+    "duration_seconds": 4.25,
+    "burned_display": false,
+    "tracks": [
+      {
+        "id": "spoken",
+        "locale": "en-US",
+        "language": "eng",
+        "title": "en-US — Narration",
+        "files": [
+          {
+            "name": "captions-spoken.srt",
+            "sha256": "1279c674536357bf2fd037dc6711f0351bc6266468bc017ae8483fc1262f1274"
+          },
+          {
+            "name": "captions-spoken.vtt",
+            "sha256": "4056f3e748b0d230af4d912f040d881a31f5bceae0b531385dc5353f73a4fcb6"
+          },
+          {
+            "name": "captions-spoken.ass",
+            "sha256": "89945176b5ab001413742ea76524eea49db0c527b9df5fb4c3692e6b5323cc7d"
+          }
+        ],
+        "embedded": true,
+        "default": false,
+        "source_cues": [
+          {
+            "start": 0,
+            "end": 2.5252291666666666,
+            "text": "At dusk, the lighthouse lit the shore.",
+            "block_id": "block-1",
+            "words": []
+          },
+          {
+            "start": 2.5252291666666666,
+            "end": 4.242333333333333,
+            "text": "The boat returned home.",
+            "block_id": "block-2",
+            "words": []
+          }
+        ],
+        "export_cues": [
+          {
+            "start": 0,
+            "end": 2.5252291666666666,
+            "text": "At dusk, the lighthouse lit the shore.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 2.5252291666666666,
+            "end": 4.242333333333333,
+            "text": "The boat returned home.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          }
+        ],
+        "overlap_policy": "all_simultaneous_phrases",
+        "word_alignment": "measured_if_present_otherwise_phrase_fallback",
+        "subtitle_stream_index": 0
+      },
+      {
+        "id": "display",
+        "locale": "ar",
+        "language": "ara",
+        "title": "ar — Display captions",
+        "files": [
+          {
+            "name": "captions-display.srt",
+            "sha256": "633802b494666877dcaf61b31310e9a9ee784d95fddd07ab2e366e92cfe52872"
+          },
+          {
+            "name": "captions-display.vtt",
+            "sha256": "ffe6234ea7d5ddda8b1ef6ecdcc2d22e88528bfbbf4c16eee9caaca598dfd043"
+          },
+          {
+            "name": "captions-display.ass",
+            "sha256": "dff57e1887a3c24c1211ec808b26eb077e5c97a04c5a44f0fa315bebe4f458b2"
+          }
+        ],
+        "embedded": true,
+        "default": true,
+        "source_cues": [
+          {
+            "start": 0,
+            "end": 2.5252291666666666,
+            "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+            "block_id": "block-1",
+            "words": []
+          },
+          {
+            "start": 2.5252291666666666,
+            "end": 4.242333333333333,
+            "text": "عاد القارب إلى البيت.",
+            "block_id": "block-2",
+            "words": []
+          }
+        ],
+        "export_cues": [
+          {
+            "start": 0,
+            "end": 2.5252291666666666,
+            "text": "عند الغروب، أضاءت المنارة الشاطئ.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          },
+          {
+            "start": 2.5252291666666666,
+            "end": 4.242333333333333,
+            "text": "عاد القارب إلى البيت.",
+            "words": [],
+            "accent": false,
+            "speaker": ""
+          }
+        ],
+        "overlap_policy": "all_simultaneous_phrases",
+        "word_alignment": "measured_if_present_otherwise_phrase_fallback",
+        "subtitle_stream_index": 1
+      }
+    ],
+    "provenance": {
+      "original_script_language": "ru",
+      "original_script_sha256": "a084ed1be527fa943cea55564a50539a317501fb7e00f73d49e038b7de3e9a0e",
+      "original_script_source": "narration-translation.json.original_text",
+      "spoken_text_kind": "canonical_narration_and_audible_hook_before_pronunciation",
+      "synthesis_text_kind": "provider_input_after_pronunciation_not_asr_transcript",
+      "source_files": {
+        "narration-translation.json": "66c883662724e7990b976d68caa0a26d6b5be3df7832722ac9d1e954bfb44d08",
+        "pronunciation.json": "109be0ede6719648e9e08f18463edfba7a56bf1d827e02f3fe4a7fd5762fe4c1",
+        "subtitle-translation.json": "5bdc49065674f55151233700e9a32a549686eea21a5d4a04872a8024d12e6dc0",
+        "spoken-cues.json": "838703354e11def1c5776abd2d76a1c33a1d0dc92501afedbc74ea43bebed11a"
+      }
+    },
+    "format_limits": {
+      "srt": "plain_text_millisecond_timing",
+      "vtt": "plain_text_millisecond_timing",
+      "ass": "saved_style_libass_project",
+      "mov_text": "selectable_plain_text_no_ass_animation"
+    },
+    "new_translation_requests": 0,
+    "new_media_requests": 0,
+    "embedded_verification": [
+      {
+        "id": "spoken",
+        "packets_checked": 2,
+        "literal_utf8_text_match": true,
+        "timing_tolerance_seconds": 0.0011,
+        "language": "eng",
+        "default": false
+      },
+      {
+        "id": "display",
+        "packets_checked": 2,
+        "literal_utf8_text_match": true,
+        "timing_tolerance_seconds": 0.0011,
+        "language": "ara",
+        "default": true
+      }
+    ]
+  },
+  "paid_provider_calls": 0,
+  "published": false
+}

@@ -58,7 +58,9 @@ def test_unset_delivery_preserves_legacy_completion_identity():
     value['openai_image'] = {key:value['openai_image'][key] for key in ('model','quality','background','output_format')}
     for key in ('approved','budget_usd','request_estimate'): value['hook'].pop(key,None)
     from autotube.story import _hash
-    assert _completed_story_identity(cfg) == _hash({'completion_version':'verified-story-v7-3-hook-sample-clock','config':value})
+    from studio.story_completion import legacy_identity
+    assert legacy_identity(cfg) == _hash({'completion_version':'verified-story-v7-3-hook-sample-clock','config':value})
+    assert _completed_story_identity(cfg)==_completed_story_identity(StoryConfig.model_validate_json(cfg.model_dump_json()))
 
 
 @pytest.mark.integration
@@ -165,10 +167,11 @@ def test_actual_hook_is_retained_in_appropriate_tracks(tmp_path, mode):
 @pytest.mark.integration
 def test_factual_review_and_pronunciation_proof_are_not_repaid_for_track_delivery(tmp_path,monkeypatch):
     from test_factual_spoken_v7 import prepare, context
+    from studio.creative_policies import resolve_creative
     _,_,_,payload,calls=prepare(tmp_path,monkeypatch)
     raw=payload['config']
     raw['subtitle_delivery']={'spoken':{'files':['srt'],'embed':True},'display':{'files':['vtt'],'embed':True},'default_track':'spoken'}
-    config=StoryConfig.model_validate(raw)
+    config=resolve_creative(StoryConfig.model_validate(raw))
     output=tmp_path/'jobs'/'factual-tracks'
     initial=run_story(config,output,context(tmp_path,payload,'factual-tracks'))
     assert len(calls)==5
@@ -181,6 +184,7 @@ def test_factual_review_and_pronunciation_proof_are_not_repaid_for_track_deliver
     proof_before=(output/'spoken-review.json').read_bytes()
     config.generation_policy='cache_only'
     config.subtitle_delivery.default_track='none'
+    config=resolve_creative(config)
     second=run_story(config,tmp_path/'jobs'/'factual-tracks-v2',context(tmp_path,payload,'factual-tracks-v2'))
     assert len(calls)==5 and hashes(initial)==hashes(second)
     assert (tmp_path/'jobs'/'factual-tracks-v2/spoken-review.json').read_bytes()==proof_before

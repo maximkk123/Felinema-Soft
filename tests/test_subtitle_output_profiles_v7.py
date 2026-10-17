@@ -29,7 +29,9 @@ def test_literal_v1_snapshot_identity_survives_and_v2_binds_new_field():
     assert_effective_snapshot(config)
     assert config.creative_selection.snapshot.version==1
     assert config.creative_selection.snapshot.model_dump()==before
-    assert _completed_story_identity(config)==saved['completion_identity']
+    from studio.story_completion import legacy_identity
+    assert legacy_identity(config)==saved['completion_identity']
+    assert _completed_story_identity(config)==_completed_story_identity(StoryConfig.model_validate_json(config.model_dump_json()))
     tampered=config.model_copy(update={'visual_style':'Changed legacy style'})
     with pytest.raises(ValueError,match='Замороженный'):assert_effective_snapshot(tampered)
     selected=resolve_layer(config,{'values':{'subtitle_delivery':{'spoken':{'embed':True},'display':{'files':['vtt']},'default_track':'spoken'}}},source='output_profile:short')

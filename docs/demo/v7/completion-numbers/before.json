@@ -1,0 +1,13 @@
+{
+  "source_commit": "c1eabad",
+  "dict_equality": true,
+  "original_identity": "a3e5cb2514e3fa8e60fd2f92baf46a89745b44b7e5a24c87fa90001f9bca23ec",
+  "json_roundtrip_identity": "3911ad70b1e23acb1a8ecf5e2826f41b34d7db2ae399eabb3d7d58fffb9da961",
+  "identity_equal": false,
+  "files": {
+    "production.json": "4d03b3adc144dfd7458fdb400c7d02fe011c7f14c1c9bc745a88c0faa10571bf",
+    "completion.json": "905455ee079c91d38fa5df1816001bd028ef138e94333d32c8924be35a6ca314",
+    "output.mp4": "9793db53ff745c3fe41978e8a21c7f7acf57c10f8e13209730c4999ae98d10ba"
+  },
+  "duration": 4.25
+}

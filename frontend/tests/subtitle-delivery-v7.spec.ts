@@ -15,7 +15,7 @@ test('independent subtitle tracks persist, render and download through the real 
   const open=async()=>{
     await page.getByText('Озвучка и субтитры',{exact:true}).click();
     await page.getByText('Языки сценария, речи, субтитров и оформления',{exact:true}).click();
-    await page.getByText('Дорожки и экспорт субтитров',{exact:true}).click();
+    await page.locator('summary').filter({hasText:/^Дорожки и экспорт субтитров$/}).click();
   };
   await open();
   await page.getByLabel('Независимые дорожки субтитров',{exact:true}).check();
@@ -72,7 +72,7 @@ test('channel delivery choices persist independently of the voice and translatio
     await page.goto('/');await page.getByRole('button',{name:'AutoTube',exact:true}).click();
     await page.getByRole('tab',{name:'Каналы и календарь',exact:true}).click();
     await page.getByRole('button',{name:'Стиль',exact:true}).click();
-    await page.getByText('Дорожки и экспорт субтитров',{exact:true}).click();
+    await page.locator('summary').filter({hasText:/^Дорожки и экспорт субтитров$/}).click();
     await page.getByLabel('Независимые дорожки субтитров',{exact:true}).check();
     await page.getByLabel('Текст озвучки до словаря произношения: в MP4',{exact:true}).check();
     await page.getByLabel('Дорожка MP4 по умолчанию',{exact:true}).selectOption('spoken');
@@ -85,7 +85,7 @@ test('channel delivery choices persist independently of the voice and translatio
     expect(story.translations).toEqual(sample.translations);expect(story.voice).toBe(sample.voice);
     await page.reload();await page.getByRole('button',{name:'AutoTube',exact:true}).click();
     await page.getByRole('tab',{name:'Каналы и календарь',exact:true}).click();await page.getByRole('button',{name:'Стиль',exact:true}).click();
-    await page.getByText('Дорожки и экспорт субтитров',{exact:true}).click();
+    await page.locator('summary').filter({hasText:/^Дорожки и экспорт субтитров$/}).click();
     await expect(page.getByLabel('Дорожка MP4 по умолчанию',{exact:true})).toHaveValue('spoken');
     const folder=resolve(process.env.FELINEMA_SUBTITLE_DELIVERY_EVIDENCE || '../docs/demo/v7/subtitle-delivery');mkdirSync(folder,{recursive:true});
     writeFileSync(resolve(folder,'channel-browser-evidence.json'),JSON.stringify({real_api:true,channel_id:config.channels[0].id,
