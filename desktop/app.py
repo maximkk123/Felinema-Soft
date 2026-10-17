@@ -266,7 +266,7 @@ def show_error(message: str, data: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Felinema desktop")
-    parser.add_argument("--engine", choices=("api", "worker"))
+    parser.add_argument("--engine", choices=("api", "worker", "local_asr_worker"))
     parser.add_argument("--install", action="store_true")
     parser.add_argument("--data-dir", type=Path)
     parser.add_argument("--headless-check", action="store_true", help="Check owned API/worker startup, then exit.")
@@ -278,7 +278,7 @@ def main(argv: list[str] | None = None) -> int:
         configure_environment(engine_data)
         configure_logging(engine_data, arguments.engine)
         sys.argv = [f"studio.{arguments.engine}", *remaining]
-        if arguments.data_dir:
+        if arguments.data_dir and arguments.engine in {"api", "worker"}:
             sys.argv.extend(["--data-dir", str(arguments.data_dir)])
         runpy.run_module(f"studio.{arguments.engine}", run_name="__main__")
         return 0

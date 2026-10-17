@@ -12,6 +12,10 @@ datas = [(str(root / 'frontend' / 'dist'), 'frontend/dist'),
          # The isolated, user-configured LTX Python invokes this real script.
          # A module stored only inside PYZ has no executable source file.
          (str(root / 'autotube' / 'local_animation.py'), 'autotube'),
+         # SD uses an explicitly connected external Python with -I. ASR uses
+         # the frozen engine dispatcher; retain its inspectable source too.
+         (str(root / 'studio' / 'local_image_worker.py'), 'studio'),
+         (str(root / 'studio' / 'local_asr_worker.py'), 'studio'),
          (str(root / 'desktop' / 'felinema.png'), 'desktop'),
          (str(root / 'desktop' / 'felinema.ico'), 'desktop')]
 hiddenimports = ['studio.api', 'studio.worker', 'uvicorn.logging', 'uvicorn.loops.auto',

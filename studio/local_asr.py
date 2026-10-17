@@ -24,6 +24,14 @@ WORKER = Path(__file__).with_name("local_asr_worker.py")
 REVISION = "faster-whisper-offline-cpu-int8-v1"
 
 
+def worker_command(request, data_dir):
+    # A frozen executable is the application, not a Python interpreter. Use its
+    # explicit engine dispatcher so bundled modules and native ASR libs load.
+    if getattr(sys, "frozen", False):
+        return [sys.executable, "--engine", "local_asr_worker", "--data-dir", str(data_dir), str(request)]
+    return [sys.executable, str(WORKER), str(request)]
+
+
 def _hash(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
@@ -175,7 +183,7 @@ def transcribe_cached(audio, model_path, *, language, ctx):
             request, result = Path(temporary) / "request.json", Path(temporary) / "result.json"
             atomic_json(request, {"audio": str(audio.absolute()), "manifest": manifest, "identity": identity, "output": str(result),
                                   "completion": str(Path(temporary) / "completed.json"), "completion_protocol": 1})
-            run_local_compute(ctx, [sys.executable, str(WORKER), str(request)], stage="local_asr", timeout=21600)
+            run_local_compute(ctx, worker_command(request, ctx.data_dir), stage="local_asr", timeout=21600)
             ctx.check_cancel()
             rows = _validated(json.loads(result.read_text(encoding="utf-8")))
             _assert_inputs_unchanged(audio, model_path, identity, ctx)

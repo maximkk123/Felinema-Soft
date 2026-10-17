@@ -18,7 +18,8 @@ def verify(binary: Path, data: Path) -> dict:
     required = ['desktop/bin/ffmpeg.exe', 'desktop/bin/ffprobe.exe', 'desktop/bin/espeak-ng.exe',
                 'desktop/bin/espeak-ng-data/phondata', 'assets/fonts/NotoSansCJK-Regular.ttc',
                 'assets/fonts/NotoSansArabic-Regular.ttf', 'frontend/dist/index.html',
-                'autotube/local_animation.py']
+                'autotube/local_animation.py', 'studio/local_image_worker.py',
+                'studio/local_asr_worker.py']
     for relative in required:
         if not (bundled / relative).is_file():
             raise RuntimeError(f'Required packaged runtime missing: {relative}')
