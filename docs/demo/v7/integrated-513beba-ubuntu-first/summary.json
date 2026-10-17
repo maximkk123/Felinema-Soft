@@ -1,0 +1,122 @@
+{
+  "commit": "513beba",
+  "source_snapshot": "immutable Git archive; Ubuntu24.04 Python3.12 FFmpeg6.1.1; no network",
+  "total": 1625,
+  "passed": 1591,
+  "failures": [
+    "tests.test_niche_discovery_review::test_expired_discovery_id_cannot_be_reused_after_observation_purge",
+    "tests.test_niche_discovery_v7::test_bounded_live_contract_builds_cards_and_idempotent_restart_preserves_dates",
+    "tests.test_niche_discovery_v7::test_one_channel_does_not_establish_independent_evidence_and_expired_rows_are_purged",
+    "tests.test_niche_discovery_v7::test_automatic_discovery_reuses_exact_policy_without_manual_selection",
+    "tests.test_provider_features::test_local_stream_cancels_during_prefill_without_waiting_for_token",
+    "tests.test_story_rebuild_v7::test_source_rebuild_preserves_parent_scope_and_idempotency[faceless]",
+    "tests.test_story_rebuild_v7::test_actual_nested_rebuild_reuses_every_saved_asset_without_generators[faceless]",
+    "tests.test_story_subtitle_delivery_v7::test_factual_review_and_pronunciation_proof_are_not_repaid_for_track_delivery",
+    "tests.test_world_extraction_v7::test_disabled_extraction_preserves_preexisting_completed_recipe_identity"
+  ],
+  "skipped": [
+    {
+      "test": "tests.test_ae_property_readback_v7::test_status_records_host_inventory_and_exact_applied_numeric_values",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_coerced_or_misdirected_controls_fail_before_aep_save_and_keep_json_diagnostic[options0-property readback differs]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_coerced_or_misdirected_controls_fail_before_aep_save_and_keep_json_diagnostic[options1-property readback differs]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_coerced_or_misdirected_controls_fail_before_aep_save_and_keep_json_diagnostic[options2-property readback differs]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_coerced_or_misdirected_controls_fail_before_aep_save_and_keep_json_diagnostic[options3-property readback differs]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_coerced_or_misdirected_controls_fail_before_aep_save_and_keep_json_diagnostic[options4-property readback differs]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_coerced_or_misdirected_controls_fail_before_aep_save_and_keep_json_diagnostic[options5-Property matchName differs]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_coerced_or_misdirected_controls_fail_before_aep_save_and_keep_json_diagnostic[options6-Effect matchName differs]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_coerced_or_misdirected_controls_fail_before_aep_save_and_keep_json_diagnostic[options7-mask shape readback differs]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_property_readback_v7::test_property_inventory_is_bounded_and_does_not_claim_complete_when_truncated",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_span_recipes_v7::test_jsx_executes_expected_layer_keys_imports_and_text_without_adobe",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_span_recipes_v7::test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options0-existing project preserved]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_span_recipes_v7::test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options1-Missing caption font]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_span_recipes_v7::test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options2-Missing effect matchName]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_span_recipes_v7::test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options3-Missing effect parameter]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_span_recipes_v7::test_jsx_diagnostics_do_not_save_success_for_unsupported_runtime[options4-Caption exceeds Adobe safe area]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_vignette_v7::test_actual_jsx_creates_one_masked_solid_in_correct_stack_with_exact_source_media",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_vignette_v7::test_missing_mask_controls_fail_before_project_save[options0-Cannot create vignette mask]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_vignette_v7::test_missing_mask_controls_fail_before_project_save[options1-Missing vignette mask property]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_vignette_v7::test_missing_mask_controls_fail_before_project_save[options2-Missing vignette mask property]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_vignette_v7::test_missing_mask_controls_fail_before_project_save[options3-Missing vignette mask property]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_vignette_v7::test_missing_mask_controls_fail_before_project_save[options4-Missing vignette mask property]",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_ae_vignette_v7::test_zero_vignette_uses_no_mask_capability",
+      "reason": "Node required for executable JSX contract"
+    },
+    {
+      "test": "tests.test_camera_analysis::test_real_photo_face_and_stylized_missed_face_are_not_universal_claims",
+      "reason": "Optional installed Matplotlib photo/OpenCV required; no download."
+    },
+    {
+      "test": "tests.test_local_images_inference_v7::test_actual_offline_diffusers_load_inference_and_keyless_cache",
+      "reason": "Optional isolated Diffusers runtime required; no automatic package/model download"
+    }
+  ],
+  "tests_xml_sha256": "1afc21656a6dcce25256983ec52fe7c8fcff74dfe6b30500439d89dca4554a2e",
+  "node_followup": "75 passed in same snapshot with readonly Node24; actual Adobe not available",
+  "root_corrections": "niche fixture interface; deterministic prefill fixture; typed nested Story receipts; frozen creative fixture; legacy completion fixture. Followup actual tests running."
+}

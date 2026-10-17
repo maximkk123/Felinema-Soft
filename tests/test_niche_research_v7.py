@@ -34,7 +34,10 @@ class Service:
         with sqlite3.connect(self.path) as db:
             db.row_factory=sqlite3.Row
             yield db
-    def channel_config(self,ident):return None,SimpleNamespace(id=ident,youtube_channel_id='UCsynthetic',language='ru',niche=self.niche)
+    def channel_config(self,ident,config_override=None):
+        # Match the service interface; this research fixture has no production
+        # profile and must not manufacture admissible production capabilities.
+        return config_override,SimpleNamespace(id=ident,youtube_channel_id='UCsynthetic',language='ru',niche=self.niche)
     def publisher_for(self,channel):return self.publisher
 
 

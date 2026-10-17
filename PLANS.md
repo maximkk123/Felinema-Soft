@@ -1690,3 +1690,18 @@ Browser fixture ждёт actual prepare response; budget fixture задаёт с
 GitHub exact0.9.2 source checks теперь success:1276passed/2optional skips.
 Publication failed; причина отсутствует в старом receipt. Отдельный безопасный
 диагностический/retry workflow готовится; tag неизменен, Release не объявлен готовым.
+
+## Full snapshot verification 513beba — исходные ошибки сохранены
+
+Ubuntu immutable full suite:1591 passed,9 failed,25 skipped /1209.69s.
+23 Node-dependent skips проверены отдельно75/75;2 optionalimage/runtime остаются
+явными. Ошибки:4 niche fake service не поддерживают новый config_override;
+1 prefill timer;2 nested Faceless receipt (реальный дефект исправлен6fd574c);
+2 старых fixtures frozen profile/legacy identity. Полные XML+testnames сохранены
+в integrated-513beba-ubuntu-first; это не passing full suite.
+
+Текущий merged code + cold catalog:114 passed /177.40s реальных Story/world/
+transfer/completion/branding проверок. Все затронутые failed-files повторно
+выполняются; свежий браузер086ce7b проверяет10specs/6groups, включая re-export.
+Новые production mutations отложены до завершения этих запусков, чтобы отчёты
+относились к неизменной исполняемой версии.
