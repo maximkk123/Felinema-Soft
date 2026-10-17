@@ -758,3 +758,25 @@ FELINEMA_ESPEAK resolver. Самодостаточный Chromium/API: 1 passed 
 root интегрирует checkpoint и объединённые проверки; далее специализированный
 sensitive routing и содержательная оценка реальных factual материалов при наличии
 ресурсов. Исходное ТЗ и generated TASKS/index не изменены.
+
+## Publisher до проверки и перенос исполняемого ритма
+
+Publisher a16ebe1 интегрирован как8b3ab3c: больше нет временного отключения
+configured publisher в factual path. Принятые title/description/tags/hashtags/
+chapter labels входят в final review до TTS; поздняя генерация не выполняется.
+82 account/factual Python passed, свежий self-seeded factual browser1passed;
+реальный media seed+API receipt SHA проверены. Frontend build passed.
+
+Дополнительный объединённый сценарий imported-rhythm-real-render.xml:1passed.
+Измеренный profile+explicit accepted crossfade перенесён через ZIP в свежую базу
+без исходного reference video/audio. Mapping digest сохранён; реальный Story
+и cache-only повтор полностью декодированы, full narration SHA не изменился,
+2audio/2images и montage hits, повторный анализ запрещён assertion. Внешняя
+история остаётся external_history_not_authenticated. Это не перенос готового
+Story cache — отдельная задача world_finish ещё выполняется.
+
+Ubuntu24.04 Docker воспроизвёл оставшийся nativezoom CI failure: пороговая
+граница красного marker в обычном lossy H264 отличается на1pixel. Запущен
+полный Ubuntu source набор на snapshot ac474de для независимой проверки
+eSpeak isolation fix; exact lossless render и encoder variation изучаются,
+production zoom не меняется по одному пороговому пикселю.

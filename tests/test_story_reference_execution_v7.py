@@ -195,3 +195,38 @@ def test_actual_story_repeated_rhythm_preserves_full_pcm_words_and_generation_ca
     rebuilt=run_story(accepted,tmp_path/'replay',context('replay'))
     assert all(s['reference_execution']['cached'] for s in rebuilt['plan']['scenes'])
     assert file_hash(tmp_path/'replay/narration.wav')==voice_sha
+
+
+def test_imported_profile_keeps_explicit_rhythm_and_runs_without_source_video(measured, tmp_path, monkeypatch):
+    """The combined archive/execution contract must preserve the accepted plan."""
+    from studio.store import Store
+    from studio.story_reference_archives import ArchiveRequest, export_archive, import_archive, profile_origin
+    _, profile, binding = measured
+    config = config_for(binding)
+    config.reference_profiles[0].execution.transition = 'crossfade'
+    config.reference_profiles[0].execution.transition_seconds = .05
+    config = accept(config, tmp_path)
+    before = compile_story_reference_directives(config, tmp_path)[0]['execution']
+    exported = export_archive(tmp_path, Store(tmp_path), ArchiveRequest(bindings=config.reference_profiles))
+    archive = tmp_path/'cache/reference-archives/exports'/(exported['archive_id']+'.zip')
+    destination = tmp_path/'fresh'; store = Store(destination)
+    imported = import_archive(destination, store, archive, expected_sha256=exported['sha256'], accept_external_history=True)
+    assert store.assets() == []  # Original reference video/audio were not transported.
+    assert profile_origin(destination, profile['id'])[0]['authentication'] == 'external_history_not_authenticated'
+    config = StoryConfig.model_validate(config.model_dump() | {'reference_profiles': imported['bindings']})
+    assert compile_story_reference_directives(config, destination)[0]['execution'] == before
+    from studio.story_reference_analysis import _Session
+    monkeypatch.setattr(_Session, 'run', lambda *a, **k: pytest.fail('Imported measurements must not be regenerated'))
+    context = lambda name: JobContext(destination, name, lambda _: None, lambda: False, lambda *_: None)
+    first = run_story(config, destination/'first', context('first'))
+    repeated = run_story(config.model_copy(update={'generation_policy': 'cache_only'}), destination/'repeat', context('repeat'))
+    assert first['duration'] == repeated['duration']
+    assert [scene['source_narration'] for scene in first['plan']['scenes']] == [block.text for block in config.story_blocks]
+    assert repeated['cache_hits']['images'] == repeated['cache_hits']['audio'] == 2
+    assert file_hash(destination/'first/narration.wav') == file_hash(destination/'repeat/narration.wav')
+    for scene in repeated['plan']['scenes']:
+        execution = scene['reference_execution']
+        assert execution['cached'] and execution['plan']['mapping_digest'] == before['digest']
+        assert execution['plan']['transition'] == 'crossfade'
+        assert execution['source_audio_used'] is False and execution['source_media_inserted'] is False
+    subprocess.run([ffmpeg(), '-v', 'error', '-xerror', '-i', str(destination/'repeat/output.mp4'), '-f', 'null', '-'], check=True, capture_output=True)

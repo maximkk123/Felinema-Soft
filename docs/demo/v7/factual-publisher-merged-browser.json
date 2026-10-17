@@ -1,0 +1,27 @@
+{
+  "code_commit": "8b3ab3c7d318b62fbe9db718caf7d0cc34915a6f",
+  "tracked_changes": [
+    "tests/test_story_reference_execution_v7.py"
+  ],
+  "groups": {
+    "factual-spoken-v7": {
+      "files": [
+        "factual-spoken-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/post-09/factual-publisher/factual-spoken-v7/data",
+      "url": "http://127.0.0.1:51507",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/post-09/factual-publisher/factual-spoken-v7/tests.xml",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}
