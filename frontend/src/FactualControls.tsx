@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import type {Config} from './api';
-import {post} from './api';
+import {api,post} from './api';
 import {Field, Select, Toggle} from './StudioTools';
 
 const categories:[string,string][]=[['general','Общая тема'],['children','Детская'],['medical','Медицина'],['financial','Финансы'],['legal','Право'],['political','Политика'],['news','Новости'],['other_sensitive','Другая чувствительная тема']];
@@ -28,6 +28,7 @@ export function FactualControls({production,onChange,channelId}:{production:Conf
     <Select label="Категория достоверности" value={policy.category||'general'} options={categories} onChange={category=>patch({category})}/>
     {policy.category&&policy.category!=='general'&&<p className="notice">Этот кандидат будет остановлен до расходов: специализированная проверка чувствительной темы ещё не подключена.</p>}
     {production.fiction===false&&<>
+      <p>Сценарий и окончательные слова озвучки, субтитров и оформления проходят две отдельные пары проверок. Позднее переписывание оформления ролью publisher пока отключено и не включается в оплату.</p>
       <p>Фактическому выпуску нужны включённые роли исследования и проверки. Сохранённые цитаты подтверждают происхождение материала; автоматический отчёт не гарантирует истинность.</p>
       <Select label="Происхождение источников" value={policy.source_mode||'search'} options={[["search","Поиск Tavily по разрешённому бюджету"],["provided","Мои сохранённые выдержки — без поиска"]]} onChange={source_mode=>{if(source_mode==='search'&&(policy.sources||[]).length){setError('Сначала удалите сохранённые выдержки или экспортируйте профиль.');return}patch({source_mode})}}/>
       <Select label="Как обозначать изображения" value={policy.visual_disclosure||'synthetic_illustration'} options={[["synthetic_illustration","Синтетические иллюстрации"],["reconstruction","Художественная реконструкция"],["documentary_sources","Документальные исходники"]]} onChange={visual_disclosure=>patch({visual_disclosure})}/>
@@ -50,12 +51,30 @@ export function FactualControls({production,onChange,channelId}:{production:Conf
 }
 
 export function FactualEvidenceReport({metadata}:{metadata:Config}) {
-  const report=metadata?.editorial_review;const ledger=report?.claim_ledger;
+  const report=metadata?.editorial_review;const ledger=report?.claim_ledger;const finalText=metadata?.final_spoken_review;
   if(!ledger)return null;
   return <details><summary>Происхождение утверждений: {ledger.claims.length}</summary>
     <p>Проверена целостность цитат. Независимая истинность и полнота автоматическим отчётом не гарантируются.</p>
     <p>{metadata.factual_disclosure?.text}</p>
     {(report.sources||[]).map((source:Config)=><p key={source.id}>{source.id} · {source.title} · {source.url||source.asset_id} · Данные: {source.data_as_of||'дата неизвестна'} · Сохранено: {source.observed_at}</p>)}
+    {finalText&&<details><summary>Окончательные слова перед озвучкой</summary>
+      <p>Исходный сценарий сохранён отдельно. Принятый текст связан с источниками; новые слова требуют новой проверки. Автоматическая проверка не гарантирует истинность или смысловую точность перевода.</p>
+      <p>SHA-256 озвучки: {finalText.accepted.spoken_sha256}</p>
+      {(finalText.input.segments||[]).map((segment:Config)=><article key={segment.id}><strong>{segment.id} · {segment.voiced?'Озвучивается':'Только отображается'}</strong><p>Источник: {segment.source_text}</p><p>Отображение: {segment.display_text}</p>{segment.voiced&&<p>Передано синтезатору: {segment.synthesis_text}</p>}</article>)}
+    </details>}
+    {metadata.metadata_policy==='reviewed_packaging_no_late_publisher'&&<p>Оформление сохранено из принятой проверки; поздний publisher не вызывался.</p>}
     {(ledger.claims||[]).map((claim:Config)=><article key={claim.id}><strong>{{fact:'Факт',estimate:'Оценка',hypothesis:'Гипотеза'}[claim.kind as string]}</strong><blockquote>{claim.quote}</blockquote><p>{claim.support==='supported'?'Поддержано указанными выдержками':claim.support==='contradicted'?'Противоречие с выдержками':'Нет поддержки'} · Источники: {claim.citations.map((item:Config)=>item.source_id).join(', ')||'нет'}</p></article>)}
   </details>;
+}
+
+
+export function FactualEpisodeEvidence({episode}:{episode:Config}) {
+  const [metadata,setMetadata]=useState<Config|null>(null);const [error,setError]=useState('');const [busy,setBusy]=useState(false);
+  useEffect(()=>{setMetadata(null);setError('')},[episode.id,episode.updated]);
+  if(!episode.factual_evidence_available)return null;
+  return <div>
+    {!metadata&&<button type="button" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{setMetadata(await api<Config>(`/autotube/jobs/${episode.id}/evidence`))}catch(e){setError((e as Error).message)}finally{setBusy(false)}}}>Показать происхождение утверждений</button>}
+    {error&&<p role="alert">{error}</p>}
+    {metadata&&<FactualEvidenceReport metadata={metadata}/>}
+  </div>;
 }

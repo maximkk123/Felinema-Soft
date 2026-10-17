@@ -563,3 +563,35 @@ checkpoint, fast-forward main и неизменяемый v0.9.0; провери
 Actions Release. Затем интегрировать final-spoken ledger 362ada4, portable
 reference archives eb9a711, course card 6528ab2 и последующие независимые работы.
 Полное ТЗ не завершено; выпуск не является остановкой разработки.
+## 17 октября — distinct final factual text после исходного core
+
+В существующем writer worktree ветка `codex/v7-factual-spoken` от `b1662a0`.
+Сохранён исходный claim ledger, добавлены frozen preparation binding и отдельные
+final-spoken input/review/acceptance. В одну финальную bounded пару до TTS входят
+настоящие phrase synthesis inputs, manual/auto hook, commentary, pronunciation,
+переводы, captions и packaging без выдуманных таймингов. Estimate и media reserve
+учитывают ровно два дополнительных editorial calls; текущие cap/permission
+проверяются перед отсутствующими запросами. Нет автоматической платной доработки.
+
+Late exact checks блокируют другие слова в TTS, captions и packaging. Completed
+replay заново проверяет исходное evidence; этот обход нашёл независимый review
+world_finish, исправлен и проверен реальным replay с повреждённым proof. Правила
+measured chapters допускают только исходный порядок без новых дубликатов.
+Late AutoTube publisher временно явно пропущен и не оплачивается: следующий этап
+перенесёт его до общей проверки. Финальные metadata проверяются снова до upload.
+
+Проверено: core 68 passed; смежные Story/audio/language/hooks/blocks 119 passed;
+последние full-media 15 passed, включая two actual local MP4, обе полные дорожки
+EN/DE, весь комментарий, auto/manual hook, AAC окна по всей длине и cache-only.
+479973 PCM samples совпали полностью; min AAC correlation 0.99995/0.99994.
+Отдельные authority 10 passed/5 deselected, chapter order 1 passed/15 deselected.
+Initial failed отчёты сохранены. Это технические contract fixtures, не live truth.
+
+Реальный browser обнаружил дефект прежнего UI: status не отдаёт metadata и report
+не мог отобразиться. Добавлен lazy read-only evidence endpoint и кнопка загрузки,
+без передачи всех больших ledgers при polling. API/AutoTube: 53 passed; настоящий
+Chromium/API: 1 passed / 5.5 с, source/display/synthesis видны раздельно. Production
+build прошёл с прежним предупреждением размера bundle. Evidence: `docs/demo/v7/factual-spoken/`.
+Следующий шаг: сохранить проверенный commit, root объединяет; затем отдельно
+вернуть publisher через существующий лимит и общий final review. Sensitive/live
+quality/thumbnail/long-form требования сохраняют partial, исходное ТЗ не менялось.

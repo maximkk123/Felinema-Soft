@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="9" time="5.266" timestamp="2026-10-17T21:15:04.764420+00:00" hostname="289de4c015c2"><testcase classname="tests.test_factual_spoken_v7" name="test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay[False]" time="1.446"><failure message="ValueError: Для packaging отсутствует предоставленный перевод сегмента title. Добавьте вариант или явно включите автоматический перевод.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-41/test_real_full_translated_spee0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fa57e387cb0&gt;
+auto = False
+
+    @pytest.mark.parametrize('auto',[False,True])
+    def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay(tmp_path,monkeypatch,auto):
+        service,config,episode,payload,calls=prepare(tmp_path,monkeypatch,auto=auto)
+        original_path=service.directory/'episodes'/episode['id']/'claim-ledger.json'
+        before=original_path.read_bytes();assert len(calls)==2
+        out=tmp_path/'render';settings=StoryConfig.model_validate(payload['config'])
+&gt;       result=run_story(settings,out,context(tmp_path,payload))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_spoken_v7.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/story.py:1054: in run_story
+    result = _run_story_impl(config, output_dir, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/story.py:1373: in _run_story_impl
+    packaging_metadata,packaging_translation=localize_packaging(config,packaging_metadata,cache_stage=translation_cache,client=text_client,source_languages=packaging_sources)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/language_profiles.py:248: in localize_packaging
+    result,report=translate_segments(config,'packaging',segments,languages['voice_locale'],languages['packaging_language'],cache_stage=cache_stage,client=client)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = StoryConfig(mode='story', title='Unterricht', input_mode='script', script_source='user', generation_policy='allow', pi...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+role = 'packaging'
+segments = [{'id': 'title', 'language': 'en', 'text': 'Unterricht'}, {'id': 'description', 'language': 'de', 'text': 'Die Box hat...ma'}, {'id': 'tag-002', 'language': 'de', 'text': 'de'}, {'id': 'chapter-001', 'language': 'en', 'text': 'Unterricht'}]
+source_language = 'de', target_language = 'de'
+
+    def translate_segments(config,role,segments,source_language,target_language,*,cache_stage,client):
+        """Return translated text with exact source IDs/order and tracked provenance."""
+        settings=config.translations
+        options=getattr(settings,role)
+        terms=_glossary(settings,target_language)
+        source=deepcopy(segments)
+        identifiers=[item['id'] for item in source]
+        if len(set(identifiers))!=len(identifiers):raise ValueError('Translation source IDs must be unique')
+        if any(not isinstance(item.get('text'),str) or not item['text'].strip() for item in source):
+            raise ValueError('Translation source text must not be empty')
+        supplied={item.source_id:item for item in options.segments}
+        if len(supplied)!=len(options.segments):raise ValueError('Повторяется ID предоставленного перевода.')
+        if set(supplied)-set(identifiers):raise ValueError('Предоставленный перевод относится к отсутствующему сегменту: '+', '.join(sorted(set(supplied)-set(identifiers))))
+        localized={};records={};pending=[]
+        for item in source:
+            ident=item['id'];text=item['text'];provided=supplied.get(ident)
+            different=needs_translation(item.get('language',source_language),target_language)
+            if provided:
+                if _normalized(provided.source_text)!=_normalized(text):
+                    raise ValueError('Устаревший перевод сегмента '+ident+': исходный текст изменился. Сохранённая правка не заменяется автоматически.')
+                result=_validate_translation(text,provided.text,terms)
+                localized[ident]=result;records[ident]={'method':'provided','revision':provided.revision}
+            elif not different:
+                localized[ident]=text;records[ident]={'method':'original','revision':'original'}
+            elif options.mode=='provided':
+&gt;               raise ValueError('Для '+role+' отсутствует предоставленный перевод сегмента '+ident+'. Добавьте вариант или явно включите автоматический перевод.')
+E               ValueError: Для packaging отсутствует предоставленный перевод сегмента title. Добавьте вариант или явно включите автоматический перевод.
+
+studio/language_profiles.py:162: ValueError</failure></testcase><testcase classname="tests.test_factual_spoken_v7" name="test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay[True]" time="1.574"><failure message="ValueError: Для packaging отсутствует предоставленный перевод сегмента title. Добавьте вариант или явно включите автоматический перевод.">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-41/test_real_full_translated_spee1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fa57e1f3f50&gt;
+auto = True
+
+    @pytest.mark.parametrize('auto',[False,True])
+    def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay(tmp_path,monkeypatch,auto):
+        service,config,episode,payload,calls=prepare(tmp_path,monkeypatch,auto=auto)
+        original_path=service.directory/'episodes'/episode['id']/'claim-ledger.json'
+        before=original_path.read_bytes();assert len(calls)==2
+        out=tmp_path/'render';settings=StoryConfig.model_validate(payload['config'])
+&gt;       result=run_story(settings,out,context(tmp_path,payload))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_factual_spoken_v7.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/story.py:1054: in run_story
+    result = _run_story_impl(config, output_dir, ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+autotube/story.py:1373: in _run_story_impl
+    packaging_metadata,packaging_translation=localize_packaging(config,packaging_metadata,cache_stage=translation_cache,client=text_client,source_languages=packaging_sources)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+studio/language_profiles.py:248: in localize_packaging
+    result,report=translate_segments(config,'packaging',segments,languages['voice_locale'],languages['packaging_language'],cache_stage=cache_stage,client=client)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = StoryConfig(mode='story', title='Unterricht', input_mode='script', script_source='user', generation_policy='allow', pi...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+role = 'packaging'
+segments = [{'id': 'title', 'language': 'en', 'text': 'Unterricht'}, {'id': 'description', 'language': 'de', 'text': 'Die Box hat...ma'}, {'id': 'tag-002', 'language': 'de', 'text': 'de'}, {'id': 'chapter-001', 'language': 'en', 'text': 'Unterricht'}]
+source_language = 'de', target_language = 'de'
+
+    def translate_segments(config,role,segments,source_language,target_language,*,cache_stage,client):
+        """Return translated text with exact source IDs/order and tracked provenance."""
+        settings=config.translations
+        options=getattr(settings,role)
+        terms=_glossary(settings,target_language)
+        source=deepcopy(segments)
+        identifiers=[item['id'] for item in source]
+        if len(set(identifiers))!=len(identifiers):raise ValueError('Translation source IDs must be unique')
+        if any(not isinstance(item.get('text'),str) or not item['text'].strip() for item in source):
+            raise ValueError('Translation source text must not be empty')
+        supplied={item.source_id:item for item in options.segments}
+        if len(supplied)!=len(options.segments):raise ValueError('Повторяется ID предоставленного перевода.')
+        if set(supplied)-set(identifiers):raise ValueError('Предоставленный перевод относится к отсутствующему сегменту: '+', '.join(sorted(set(supplied)-set(identifiers))))
+        localized={};records={};pending=[]
+        for item in source:
+            ident=item['id'];text=item['text'];provided=supplied.get(ident)
+            different=needs_translation(item.get('language',source_language),target_language)
+            if provided:
+                if _normalized(provided.source_text)!=_normalized(text):
+                    raise ValueError('Устаревший перевод сегмента '+ident+': исходный текст изменился. Сохранённая правка не заменяется автоматически.')
+                result=_validate_translation(text,provided.text,terms)
+                localized[ident]=result;records[ident]={'method':'provided','revision':provided.revision}
+            elif not different:
+                localized[ident]=text;records[ident]={'method':'original','revision':'original'}
+            elif options.mode=='provided':
+&gt;               raise ValueError('Для '+role+' отсутствует предоставленный перевод сегмента '+ident+'. Добавьте вариант или явно включите автоматический перевод.')
+E               ValueError: Для packaging отсутствует предоставленный перевод сегмента title. Добавьте вариант или явно включите автоматический перевод.
+
+studio/language_profiles.py:162: ValueError</failure></testcase><testcase classname="tests.test_factual_spoken_v7" name="test_rejected_final_text_stops_before_first_voice_and_does_not_repair_or_repeat_requests" time="0.282" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[permission]" time="0.185" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[cap]" time="0.249" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[source]" time="0.188"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'permission|remaining episode budget|preparation inputs changed'&#10; Input: 'Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.'">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-41/test_changed_authority_or_prep2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fa57e38e240&gt;
+change = 'source'
+
+    @pytest.mark.parametrize('change',['permission','cap','source','commentary','translation'])
+    def test_changed_authority_or_preparation_cannot_spend_again_before_review(tmp_path,monkeypatch,change):
+        service,config,_,payload,calls=prepare(tmp_path,monkeypatch)
+        if change in {'permission','cap'}:
+            if change=='permission':config.budget.paid_operations_approved=False
+            else:
+                config.channels[0].budget.target_per_video_usd=.025;config.channels[0].budget.hard_per_video_usd=.025
+            service.save_config(config.model_dump())
+        else:
+            if change=='source':payload['config']['script_text']=payload['config']['script_text'].replace('three','four');payload['config']['story_blocks'][0]['text']=payload['config']['script_text']
+            elif change=='commentary':payload['config']['audio']['commentary'][0]['text']='A new unsupported claim.'
+            else:payload['config']['translations']['narration']['segments'][0]['text']=DE.replace('drei','vier')
+        monkeypatch.setattr('autotube.story._voice',lambda *a,**k:pytest.fail('No voice after revoked authority or stale preparation'))
+        with pytest.raises(ValueError,match='permission|remaining episode budget|preparation inputs changed'):
+&gt;           run_story(StoryConfig.model_validate(payload['config']),tmp_path/'blocked',context(tmp_path,payload))
+
+tests/test_factual_spoken_v7.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/story.py:1047: in run_story
+    assert_effective_snapshot(config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = StoryConfig(mode='story', title='Unterricht', input_mode='script', script_source='user', generation_policy='allow', pi...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+
+    def assert_effective_snapshot(config):
+        validate_creative_selection(config)
+        snapshot = config.creative_selection.snapshot
+        if snapshot is None: return
+        values = {path: get_value(config.model_dump(mode='json'), path) for path in FIELDS}
+        if snapshot.policy_sha256 != digest(policy_values(config)) or snapshot.effective_sha256 != digest(values) or snapshot.values != values or snapshot.snapshot_sha256 != digest(snapshot.model_dump(mode='json', exclude={'snapshot_sha256'})):
+&gt;           raise ValueError('Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.')
+E           ValueError: Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.
+
+studio/creative_policies.py:321: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-41/test_changed_authority_or_prep2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fa57e38e240&gt;
+change = 'source'
+
+    @pytest.mark.parametrize('change',['permission','cap','source','commentary','translation'])
+    def test_changed_authority_or_preparation_cannot_spend_again_before_review(tmp_path,monkeypatch,change):
+        service,config,_,payload,calls=prepare(tmp_path,monkeypatch)
+        if change in {'permission','cap'}:
+            if change=='permission':config.budget.paid_operations_approved=False
+            else:
+                config.channels[0].budget.target_per_video_usd=.025;config.channels[0].budget.hard_per_video_usd=.025
+            service.save_config(config.model_dump())
+        else:
+            if change=='source':payload['config']['script_text']=payload['config']['script_text'].replace('three','four');payload['config']['story_blocks'][0]['text']=payload['config']['script_text']
+            elif change=='commentary':payload['config']['audio']['commentary'][0]['text']='A new unsupported claim.'
+            else:payload['config']['translations']['narration']['segments'][0]['text']=DE.replace('drei','vier')
+        monkeypatch.setattr('autotube.story._voice',lambda *a,**k:pytest.fail('No voice after revoked authority or stale preparation'))
+&gt;       with pytest.raises(ValueError,match='permission|remaining episode budget|preparation inputs changed'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'permission|remaining episode budget|preparation inputs changed'
+E        Input: 'Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.'
+
+tests/test_factual_spoken_v7.py:151: AssertionError</failure></testcase><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[commentary]" time="0.140"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'permission|remaining episode budget|preparation inputs changed'&#10; Input: 'Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.'">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-41/test_changed_authority_or_prep3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fa57e1f1940&gt;
+change = 'commentary'
+
+    @pytest.mark.parametrize('change',['permission','cap','source','commentary','translation'])
+    def test_changed_authority_or_preparation_cannot_spend_again_before_review(tmp_path,monkeypatch,change):
+        service,config,_,payload,calls=prepare(tmp_path,monkeypatch)
+        if change in {'permission','cap'}:
+            if change=='permission':config.budget.paid_operations_approved=False
+            else:
+                config.channels[0].budget.target_per_video_usd=.025;config.channels[0].budget.hard_per_video_usd=.025
+            service.save_config(config.model_dump())
+        else:
+            if change=='source':payload['config']['script_text']=payload['config']['script_text'].replace('three','four');payload['config']['story_blocks'][0]['text']=payload['config']['script_text']
+            elif change=='commentary':payload['config']['audio']['commentary'][0]['text']='A new unsupported claim.'
+            else:payload['config']['translations']['narration']['segments'][0]['text']=DE.replace('drei','vier')
+        monkeypatch.setattr('autotube.story._voice',lambda *a,**k:pytest.fail('No voice after revoked authority or stale preparation'))
+        with pytest.raises(ValueError,match='permission|remaining episode budget|preparation inputs changed'):
+&gt;           run_story(StoryConfig.model_validate(payload['config']),tmp_path/'blocked',context(tmp_path,payload))
+
+tests/test_factual_spoken_v7.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+autotube/story.py:1047: in run_story
+    assert_effective_snapshot(config)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = StoryConfig(mode='story', title='Unterricht', input_mode='script', script_source='user', generation_policy='allow', pi...title_position='bottom', subtitle_cues=None, thumbnail=False, local_python='', local_model_dir='', local_device='auto')
+
+    def assert_effective_snapshot(config):
+        validate_creative_selection(config)
+        snapshot = config.creative_selection.snapshot
+        if snapshot is None: return
+        values = {path: get_value(config.model_dump(mode='json'), path) for path in FIELDS}
+        if snapshot.policy_sha256 != digest(policy_values(config)) or snapshot.effective_sha256 != digest(values) or snapshot.values != values or snapshot.snapshot_sha256 != digest(snapshot.model_dump(mode='json', exclude={'snapshot_sha256'})):
+&gt;           raise ValueError('Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.')
+E           ValueError: Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.
+
+studio/creative_policies.py:321: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-41/test_changed_authority_or_prep3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fa57e1f1940&gt;
+change = 'commentary'
+
+    @pytest.mark.parametrize('change',['permission','cap','source','commentary','translation'])
+    def test_changed_authority_or_preparation_cannot_spend_again_before_review(tmp_path,monkeypatch,change):
+        service,config,_,payload,calls=prepare(tmp_path,monkeypatch)
+        if change in {'permission','cap'}:
+            if change=='permission':config.budget.paid_operations_approved=False
+            else:
+                config.channels[0].budget.target_per_video_usd=.025;config.channels[0].budget.hard_per_video_usd=.025
+            service.save_config(config.model_dump())
+        else:
+            if change=='source':payload['config']['script_text']=payload['config']['script_text'].replace('three','four');payload['config']['story_blocks'][0]['text']=payload['config']['script_text']
+            elif change=='commentary':payload['config']['audio']['commentary'][0]['text']='A new unsupported claim.'
+            else:payload['config']['translations']['narration']['segments'][0]['text']=DE.replace('drei','vier')
+        monkeypatch.setattr('autotube.story._voice',lambda *a,**k:pytest.fail('No voice after revoked authority or stale preparation'))
+&gt;       with pytest.raises(ValueError,match='permission|remaining episode budget|preparation inputs changed'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'permission|remaining episode budget|preparation inputs changed'
+E        Input: 'Замороженный творческий профиль не соответствует заданию; явно пересчитайте настройки перед запуском.'
+
+tests/test_factual_spoken_v7.py:151: AssertionError</failure></testcase><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[translation]" time="0.133" /><testcase classname="tests.test_factual_spoken_v7" name="test_quote_includes_final_pair_with_no_independent_spending_allowance" time="0.143" /></testsuite></testsuites>

@@ -349,7 +349,10 @@ class AutoTubeService:
         elif not story_workflow and production.format not in {'edits','autocut'} and effective_llm_config(config,'director').model:
             roles=['director']
         if config.editorial_review.enabled and 'quality' not in roles:roles+=['researcher','quality']
-        if effective_llm_config(config,'publisher').model:roles+=['publisher']
+        if not production.fiction and production.format in {'story','faceless'} and production.mode!='sources':
+            roles+=['researcher','quality']  # One bounded final-spoken review, separately from the original script.
+        final_text_review=not production.fiction and story_workflow
+        if effective_llm_config(config,'publisher').model and not final_text_review:roles+=['publisher']
         from .agents import role_reservation
         from collections import Counter
         from urllib.parse import urlsplit
@@ -373,6 +376,7 @@ class AutoTubeService:
         readiness_errors=factual['errors']
         return {'effective_story':effective_story,'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,
 
+                'metadata_policy':'reviewed_packaging_no_late_publisher' if final_text_review else 'configured_publisher',
                 'editorial_profiles':{role:effective_llm_config(config,role).model_dump() for role in set(roles) if effective_llm_config(config,role).model},
                 'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,
                 'within_budget':not readiness_errors and estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,
@@ -809,20 +813,14 @@ class AutoTubeService:
                     workflow.review(story.script_text,scenes=claim_scenes)
                 from studio.cloud import budget_summary
                 editorial_cost=budget_summary(self.data_dir,'autotube:'+episode['id'])['total_accounted_usd']
-                if editorial_cost:
-                    publisher=effective_llm_config(config,'publisher')
-                    from .agents import role_reservation
-                    future_reserve=role_reservation(config,'publisher',self.data_dir) if publisher.model else 0
-                    remaining=story.max_video_budget_usd-editorial_cost-future_reserve
-                    if remaining<=0: raise ValueError('Editorial calls exhausted the Story per-video budget before generation')
-                    story=story.model_copy(update={'max_video_budget_usd':remaining})
-            if config.mode=='live' and not editorial_cost:
                 publisher=effective_llm_config(config,'publisher')
-                if publisher.model:
-                    from .agents import role_reservation
-                    remainder=story.max_video_budget_usd-role_reservation(config,'publisher',self.data_dir)
-                    if remainder<0: raise ValueError('Story budget cannot cover the configured metadata role')
-                    story=story.model_copy(update={'max_video_budget_usd':remainder})
+                from .agents import role_reservation
+                future_reserve=role_reservation(config,'publisher',self.data_dir) if publisher.model and production.fiction else 0
+                if not production.fiction:
+                    future_reserve+=sum(role_reservation(config,role,self.data_dir) for role in ('researcher','quality'))
+                remaining=story.max_video_budget_usd-editorial_cost-future_reserve
+                if remaining<0:raise ValueError('Story budget cannot cover original editorial work and the quoted final review/metadata roles')
+                story=story.model_copy(update={'max_video_budget_usd':remaining})
             from .story import estimate_story
             estimate=estimate_story(story,data_dir=self.data_dir)
             total=float(estimate.get('total',estimate.get('total_usd',0)))
@@ -836,7 +834,11 @@ class AutoTubeService:
                 if issues:raise ValueError(' '.join(issues))
             from studio.creative_policies import resolve_creative
             story=resolve_creative(story)
-            return {'mode':'story','kind':'automatic','config':story.model_dump(),'execution_context':{'pipeline_frozen':bool(story.pipeline.snapshot)}}
+            execution={'pipeline_frozen':bool(story.pipeline.snapshot)}
+            if config.mode=='live' and not production.fiction:
+                from .factual_spoken import render_binding
+                execution['factual_review']=render_binding(workflow,story)
+            return {'mode':'story','kind':'automatic','config':story.model_dump(),'execution_context':execution}
         from studio.models import ProjectConfig
         if production.format in {'edits','autocut','general'} or production.mode=='sources':
             self._freeze_assets(episode,production)
@@ -1321,7 +1323,13 @@ class AutoTubeService:
             slot=next_available_slot(channel,channel.timezone,now,occupied,episode['kind'],config.scheduler.min_lead_minutes)
             self._update(episode['id'],slot=slot); episode['slot']=slot
         video=self.video_file(episode['id']); journal=self.directory/'episodes'/episode['id']/'upload_state.json'
-        result=publisher.upload(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video=video,metadata=json.loads(episode['metadata']),journal=journal,publishing_enabled=config.publishing.enabled,publish_at=episode['slot'],made_for_kids=config.publishing.made_for_kids,contains_synthetic_media=config.publishing.contains_synthetic_media or bool(json.loads(episode['metadata']).get('factual_disclosure',{}).get('kind') in {'synthetic_illustration','reconstruction'}),category_id=config.publishing.category_id)
+        publication_metadata=json.loads(episode['metadata'])
+        if not frozen['production'].get('fiction',True):
+            from .workflows import Workflow
+            workflow=Workflow(self,episode,AutoTubeConfig.model_validate(frozen['config']),Production.model_validate(frozen['production']))
+            checked=workflow.evidence_metadata(publication_metadata)
+            if checked!=publication_metadata:raise PublicationBlocked('Factual publication metadata has no current exact review; finalize the episode again')
+        result=publisher.upload(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video=video,metadata=publication_metadata,journal=journal,publishing_enabled=config.publishing.enabled,publish_at=episode['slot'],made_for_kids=config.publishing.made_for_kids,contains_synthetic_media=config.publishing.contains_synthetic_media or bool(json.loads(episode['metadata']).get('factual_disclosure',{}).get('kind') in {'synthetic_illustration','reconstruction'}),category_id=config.publishing.category_id)
         self._update(episode['id'],state=result['state'],video_id=result['video_id'],next_attempt_at=0,error=None)
         try:
             thumbnail=self.thumbnail_file(episode['id'])
@@ -1425,6 +1433,9 @@ class AutoTubeService:
         for episode in episodes:
             public={key:episode[key] for key in ('id','channel','slot','kind','format','state','job_id','attempts','topic','video_id','error','created','updated','next_attempt_at')}
             frozen=json.loads(episode['config']); public['publish_policy']=frozen.get('publish_policy','never' if episode['slot'].startswith(('test:','demo:','manual:')) else 'scheduled'); public['course_id']=(frozen.get('course') or {}).get('id'); public['profile_version']=(frozen.get('channel_profile') or {}).get('profile_version')
+            try:evidence=json.loads(episode['metadata']) if episode.get('metadata') else {}
+            except (TypeError,json.JSONDecodeError):evidence={}
+            public['factual_evidence_available']=bool(isinstance(evidence,dict) and isinstance(evidence.get('editorial_review'),dict) and evidence['editorial_review'].get('claim_ledger'))
             public['video_url']=None; public['thumbnail_url']=None
             has_video=False
             if episode.get('job_id'):

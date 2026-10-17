@@ -1,0 +1,47 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="19.300158000000003">
+<testsuite name="factual-spoken-v7.spec.ts" timestamp="2026-10-17T21:31:14.919Z" hostname="" tests="1" failures="0" skipped="0" time="17.371" errors="1">
+<testcase name="original and actual final words remain visibly distinct in the channel report" classname="factual-spoken-v7.spec.ts" time="17.371">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../workspace/felinema-next-writer/frontend/test-results/factual-spoken-v7-original-7f5ff-tinct-in-the-channel-report/test-failed-1.png]]
+
+[[ATTACHMENT|../workspace/felinema-next-writer/frontend/test-results/factual-spoken-v7-original-7f5ff-tinct-in-the-channel-report/error-context.md]]
+
+[[ATTACHMENT|../workspace/felinema-next-writer/frontend/test-results/factual-spoken-v7-original-7f5ff-tinct-in-the-channel-report/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  factual-spoken-v7.spec.ts:7:1 › original and actual final words remain visibly distinct in the channel report 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('details').filter({ has: getByText('Происхождение утверждений: 1', { exact: true }) }).first().locator('summary').first()
+
+
+      14 |   await page.getByRole('button',{name:'Тест и история',exact:true}).click();
+      15 |   const original=page.locator('details').filter({has:page.getByText('Происхождение утверждений: 1',{exact:true})}).first();
+    > 16 |   await original.locator('summary').first().click();
+         |                                             ^
+      17 |   await expect(original).toContainText('The measured box has three sides in this drawing.');
+      18 |   await original.getByText('Окончательные слова перед озвучкой',{exact:true}).click();
+      19 |   await expect(original).toContainText('Источник: The measured box has three sides');
+        at /workspace/felinema-next-writer/frontend/tests/factual-spoken-v7.spec.ts:16:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/factual-spoken-v7-original-7f5ff-tinct-in-the-channel-report/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/factual-spoken-v7-original-7f5ff-tinct-in-the-channel-report/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/factual-spoken-v7-original-7f5ff-tinct-in-the-channel-report/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/factual-spoken-v7-original-7f5ff-tinct-in-the-channel-report/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

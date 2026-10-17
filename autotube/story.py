@@ -456,6 +456,8 @@ def _cached_stage(config, ctx, stage, identity, generate):
         if (directory/"manifest.json").exists():
             raise ValueError(f"Сохранённый этап {stage} повреждён; новая генерация не выполняется.")
         _require_generation(config, stage, ctx)
+        from .factual_spoken import check_preparation_allowance
+        check_preparation_allowance(config,ctx,stage)
         value = generate()
         atomic_json(directory/"result.json", value)
         _cache_manifest(directory, ["result.json"], {"identity":identity})
@@ -567,7 +569,21 @@ def _voice(text: str, config: StoryConfig, directory: Path, ctx, client=None, *,
     with _artifact_lock(directory/".voice.lock", ctx):
         from studio.pronunciation import voice_pronunciation
         result = _voice_unlocked(text, config, directory, ctx, client, request_revision=request_revision)
-        return {**result, "pronunciation": voice_pronunciation(config, text)}
+        plan=voice_phrase_plan(text,config)
+        synthesis_text=" ".join(item["synthesis_text"] for item in plan["parts"])
+        return {**result, "pronunciation": voice_pronunciation(config, text),"synthesis_text":synthesis_text,
+                "synthesis_sha256":hashlib.sha256(synthesis_text.encode()).hexdigest()}
+
+
+def voice_phrase_plan(text, config):
+    """The exact phrase inputs shared by factual review and every TTS adapter."""
+    from studio.pronunciation import voice_pronunciation, protect_phrase_terms
+    canonical=" ".join(text.split())
+    pronunciation=voice_pronunciation(config,canonical)
+    limit=70 if config.orientation=="portrait" else 86
+    phrases=protect_phrase_terms(canonical,_phrases(canonical,limit),pronunciation) if pronunciation["effective_identity"] else _phrases(text,limit)
+    parts=[{"text":phrase,"synthesis_text":voice_pronunciation(config,phrase)["synthesis_text"]} for phrase in phrases]
+    return {"canonical":canonical,"pronunciation":pronunciation,"parts":parts}
 
 
 def _voice_unlocked(text: str, config: StoryConfig, directory: Path, ctx, client=None, *, request_revision=None) -> dict:
@@ -577,10 +593,9 @@ def _voice_unlocked(text: str, config: StoryConfig, directory: Path, ctx, client
     if existing:
         return {**existing, "cached": True, "path": directory / "voice.wav", "cues": _read_json(directory / "cues.json")}
     from studio.pronunciation import voice_pronunciation, pronunciation_identity, protect_phrase_terms
-    canonical = " ".join(text.split())
-    pronunciation = voice_pronunciation(config, canonical)
-    limit = 70 if config.orientation == "portrait" else 86
-    phrases = protect_phrase_terms(canonical, _phrases(canonical, limit), pronunciation) if pronunciation["effective_identity"] else _phrases(text, limit)
+    plan=voice_phrase_plan(text,config)
+    pronunciation=plan["pronunciation"]
+    phrases=[item["text"] for item in plan["parts"]]
     cues, pcm_parts, offset = [], [], 0
     for index, phrase in enumerate(phrases):
         ctx.check_cancel()
@@ -1035,6 +1050,8 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
         effective = config if config.creative_selection.snapshot else resolve_creative(config)
         output_dir.mkdir(parents=True, exist_ok=True)
         atomic_json(output_dir/'creative-profile.json', effective.creative_selection.snapshot.model_dump(mode='json'))
+        from .factual_spoken import check_preparation_binding
+        check_preparation_binding(config,ctx)
         restored = _restore_completed_story(config, output_dir, ctx)
         if restored is not None:
             return restored
@@ -1060,6 +1077,31 @@ def run_story(config: StoryConfig, output_dir: Path, ctx) -> dict:
             delattr(ctx, "_story_provider_client")
 
 
+def prepare_packaging_text(config,narration,headings,ctx,text_client,text_identity):
+    """Content before voice; measured chapter times are attached by the renderer."""
+    from studio.language_profiles import resolve_languages
+    languages=resolve_languages(config.language_profile,config.language)
+    packaging_metadata={"title":config.title,"description":narration[:4500],"tags":["Felinema",languages["voice_locale"]],
+                        "chapters":[{"title":heading} for heading in headings]}
+    if config.resolved_text_provider() != "local_rules":
+        written = _cached_stage(config,ctx,"metadata",{**text_identity,"language":languages["voice_locale"],"narration":narration},lambda:_llm_json(text_client.generate_text(
+            "Return JSON {title:string,description:string,tags:[string]} grounded ONLY in the provided narrated story. "
+            "Do not add facts or events. Do not call it verified news. Language=" + languages["voice_locale"] + ". Story=" + narration,
+            config.text_model, stage="metadata")))
+        if any(not isinstance(written.get(key), str) or not written[key].strip() for key in ("title", "description")):
+            raise ValueError("Модель вернула неполные метаданные.")
+        if not isinstance(written.get("tags"), list) or any(not isinstance(tag, str) for tag in written["tags"]):
+            raise ValueError("Модель вернула некорректные теги.")
+        packaging_metadata.update(title=written["title"][:100], description=written["description"][:4500], tags=written["tags"][:20])
+    if ctx.execution_context.get('factual_review'):
+        # Review precisely the export-safe words that reconciliation preserves.
+        from .metadata import clean_tags
+        packaging_metadata['title']=re.sub(r'[<>\x00-\x1f]','',packaging_metadata['title']).strip()[:100] or 'Felinema'
+        packaging_metadata['description']=packaging_metadata['description'].strip()
+        packaging_metadata['tags']=clean_tags(packaging_metadata['tags'])
+    return packaging_metadata
+
+
 def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     from studio.runtime import atomic_json, ffmpeg
     from studio.media import probe, verify_video
@@ -1072,6 +1114,8 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     ctx.check_cancel()
+    from .factual_spoken import check_preparation_binding
+    check_preparation_binding(config,ctx)
     from studio.visual_references import resolve_visual_references, references_for_scene
     _pause(ctx)
     resolved_references = resolve_visual_references(config, ctx)
@@ -1170,6 +1214,26 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
     # Validate every final translated segment before the first paid voice.
     pronunciation_reports=[{"id":item["id"],**voice_pronunciation(voice_config,item["text"])} for item in speech_segments]
     atomic_json(output_dir/"pronunciation.json",{"dictionary":config.pronunciation.model_dump() if config.pronunciation else None,"segments":pronunciation_reports})
+    prepared_factual_hook=None;spoken_review=None
+    if ctx.execution_context.get('factual_review'):
+        if config.hook.mode!="off":
+            from studio.hooks import generate_hook_events
+            evidence=[{"id":scene["id"],"text":scene["narration"],"start":index*config.clip_seconds,
+                       "end":(index+1)*config.clip_seconds,"scene_id":scene["id"],"source":"prepared_full_spoken_text",
+                       "is_spoiler":index==len(scenes)-1} for index,scene in enumerate(scenes)]
+            effective_hook=config.hook.model_copy(update={"text":localized_hook_text}) if localized_hook_text is not None else config.hook
+            effective_hook=effective_hook.model_copy(update={"budget_usd":min(effective_hook.budget_usd,config.max_video_budget_usd)})
+            identity={"hook":effective_hook.model_dump(exclude={"approved","budget_usd","request_estimate"}),"language":languages["voice_locale"],"evidence":evidence,"phase":"factual_prevoice_v1"}
+            prepared_factual_hook=_cached_stage(config,ctx,"hook",identity,lambda:generate_hook_events(effective_hook,evidence,ctx,language=languages["voice_locale"]))
+            prepared_factual_hook["timing_basis"]="planned before speech; selected text fixed before voice; display duration is explicit"
+            if not any(item['kind']=='hook' for item in speech_segments) and prepared_factual_hook['selected']['text']:
+                speech_segments.insert(0,{"id":"hook","block_id":None,"kind":"hook","text":prepared_factual_hook['selected']['text'],"origin":"selected_hook"})
+        from .factual_spoken import review_spoken, prepare_display
+        display_segments=prepare_display(config,scenes,speech_segments,prepared_factual_hook,ctx,text_client,text_identity,translation_cache)
+        spoken_review=review_spoken(config,speech_segments,ctx,output_dir,hook_manifest=prepared_factual_hook,display_segments=display_segments)
+        narration_translation.update(final_synthesis_text=spoken_review['spoken_text'],final_synthesis_sha256=spoken_review['spoken_sha256'],
+                                     hook={'text':prepared_factual_hook['selected']['text'] if prepared_factual_hook else None,'spoken':bool(prepared_factual_hook and config.hook.voice_provider!='none')})
+        atomic_json(output_dir/'narration-translation.json',narration_translation)
     voices, audio_hits, image_hits, motion_hits = [], 0, 0, 0
     for index, scene in enumerate(scenes):
         _pause(ctx)
@@ -1188,6 +1252,10 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             if revision:identity["request_revision"]=revision
             key=_hash(identity)
             piece=_voice(speech["text"],voice_config,cache/"voice"/key,ctx,client,request_revision=revision)
+            if spoken_review:
+                approved=next(row for row in spoken_review['input']['segments'] if row['id']==speech['id'])
+                if piece['synthesis_sha256']!=approved['synthesis_sha256']:
+                    raise ValueError('Actual voice input changed after factual review; output cannot be completed')
             piece["cache_key"]=key
             speech.update(source_text=speech.get("source_text",speech["text"]), start=relative, end=relative+piece["duration"],
                           voice={"source":str(piece["path"]),"sha256":_file_hash(piece["path"]),"cache_key":key,"measured_seconds":piece["duration"],"pronunciation":piece["pronunciation"]})
@@ -1262,11 +1330,13 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         cues = config.subtitle_cues
     validate_cues(cues, narration, total_duration)
     atomic_json(output_dir/"spoken-cues.json",{"cues":cues,"language":languages["voice_locale"],"text_source":"full_spoken_narration"})
-    hook_manifest=None;hook_voice=None
+    hook_manifest=prepared_factual_hook;hook_voice=None
     if config.hook.mode!="off":
         from studio.hooks import generate_hook_events
         evidence=[{"id":scene["id"],"text":scene["narration"],"start":scene["start"],"end":scene["end"],"scene_id":scene["id"],"source":"script","is_spoiler":i==len(plan_scenes)-1} for i,scene in enumerate(plan_scenes)]
-        if config.hook.executor in {"local_model","api","hybrid"} and config.hook.mode != "manual" and not (config.hook.candidates and config.hook.selected_id):
+        if hook_manifest is not None:
+            pass  # Factual pre-voice selection was already reviewed; do not regenerate it.
+        elif config.hook.executor in {"local_model","api","hybrid"} and config.hook.mode != "manual" and not (config.hook.candidates and config.hook.selected_id):
             hook_manifest=_cached_stage(config,ctx,"hook",{"hook":config.hook.model_dump(exclude={"approved","budget_usd","request_estimate"}),"language":languages["voice_locale"],"evidence":evidence},lambda:generate_hook_events(config.hook,evidence,ctx,language=languages["voice_locale"]))
         else:
             effective_hook=config.hook.model_copy(update={"text":localized_hook_text}) if localized_hook_text is not None else config.hook
@@ -1278,6 +1348,10 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             elif config.hook.voice_id: hook_voice_config.voice=config.hook.voice_id
             hook_key=_hash({"hook_text":hook_manifest["selected"]["text"],"provider":hook_voice_config.tts_provider,"voice":hook_voice_config.voice,"model":hook_voice_config.tts_model,"speed":hook_voice_config.speech_speed,"language":hook_voice_config.language,**pronunciation_identity(hook_voice_config,hook_manifest["selected"]["text"])})
             hook_voice=_voice(hook_manifest["selected"]["text"],hook_voice_config,cache/"hook-voice"/hook_key,ctx,client)
+            if spoken_review:
+                approved=next(row for row in spoken_review['input']['segments'] if row['id']=='hook')
+                if hook_voice['synthesis_sha256']!=approved['synthesis_sha256']:
+                    raise ValueError('Actual hook voice input changed after factual review; output cannot be completed')
             hook_manifest["pronunciation"] = hook_voice["pronunciation"]
             hook_available = round(config.hook.duration*config.fps)/config.fps if config.hook.duration_mode=="extend" else config.hook.duration
             if hook_voice["duration"]>hook_available+.5/48000:
@@ -1297,6 +1371,11 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         display=display[:-1]
         atomic_json(output_dir/"hook.json",hook_manifest)
     cues=display
+    if spoken_review:
+        from .factual_spoken import verify_display
+        actual_caption_rows=[{"id":f"cue-{index+1:06d}","text":cue["text"]} for index,cue in enumerate(cues)]
+        if has_hook_text:actual_caption_rows.append({"id":"hook","text":hook_manifest['display_text']})
+        verify_display(spoken_review,'caption',actual_caption_rows)
     display_text=" ".join(cue["text"] for cue in cues)
     display_matches_narration=(re.sub(r"\s+","",display_text)==re.sub(r"\s+","",narration)
         if re.search(r"[\u3400-\u9fff\u3040-\u30ff]",narration) else display_text.split()==narration.split())
@@ -1317,20 +1396,15 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
                 "chapters": [{"start": round(s["start"]+planned_prefix, 3), "title": s["heading"]} for s in plan_scenes],
                 "contains_synthetic_media": True, "format": "short" if config.orientation != "landscape" and planned_final_duration <=180 else "long",
                 "published": False}
-    if config.resolved_text_provider() != "local_rules":
-        written = _cached_stage(config,ctx,"metadata",{**text_identity,"language":languages["voice_locale"],"narration":narration},lambda:_llm_json(text_client.generate_text(
-            "Return JSON {title:string,description:string,tags:[string]} grounded ONLY in the provided narrated story. "
-            "Do not add facts or events. Do not call it verified news. Language=" + languages["voice_locale"] + ". Story=" + narration,
-            config.text_model, stage="metadata")))
-        if any(not isinstance(written.get(key), str) or not written[key].strip() for key in ("title", "description")):
-            raise ValueError("Модель вернула неполные метаданные.")
-        if not isinstance(written.get("tags"), list) or any(not isinstance(tag, str) for tag in written["tags"]):
-            raise ValueError("Модель вернула некорректные теги.")
-        packaging_metadata.update(title=written["title"][:100], description=written["description"][:4500], tags=written["tags"][:20])
+    prepared_text=prepare_packaging_text(config,narration,[scene['heading'] for scene in plan_scenes],ctx,text_client,text_identity)
+    packaging_metadata.update({key:prepared_text[key] for key in ('title','description','tags')})
     packaging_sources={f"chapter-{i+1:03d}":languages["script_language"] for i in range(len(packaging_metadata["chapters"]))}
     if config.resolved_text_provider()=="local_rules":packaging_sources["title"]=languages["script_language"]
     atomic_json(output_dir/"packaging-inputs.json",{"metadata":packaging_metadata,"source_languages":packaging_sources})
     packaging_metadata,packaging_translation=localize_packaging(config,packaging_metadata,cache_stage=translation_cache,client=text_client,source_languages=packaging_sources)
+    if spoken_review:
+        from .factual_spoken import verify_display, packaging_segments
+        verify_display(spoken_review,'packaging',packaging_segments(packaging_metadata))
     atomic_json(output_dir/"packaging-translation.json",packaging_translation)
     atomic_json(output_dir / "metadata.json", packaging_metadata)
     _write_story_blocks(output_dir,config,{"status":"in_progress", "scenes":plan_scenes})
