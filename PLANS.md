@@ -1781,3 +1781,21 @@ draft lookup, поэтому невозможность draft upload не объ
 Forbidden/Not Found/network/auth CLI варианты и классификацию ограниченного
 stdout при error exit. Исходный текст не публикуется.8 tests passed /0.09с;
 diagnostic-phase-tests.xml. Retry не активирован, тег и assets неизменны.
+
+## Проверка буквального pre-chunk completion — 17 октября
+
+После merge ecd0050 прочитан shared numeric matcher и история world projection.
+Первое подозрение о legacy regression оказалось mixed-era reproduction: новый
+chunk model был подставлен в старую hash function. Git44e4d57 ввёл новые поля и
+semantic projection одновременно; старый parent их не имел. Утверждение о
+подтверждённом дефекте отозвано, matcher не ослаблен и fallback не добавлен.
+
+Из immutable git archive0e6106011ae00c6bd797b1b2b8371c1e46233f6f собственные
+StoryConfig и completion function создали literal raw fixture с exact SHA
+fc2b2969…fd1d74. Current matcher сохраняет его, допускает только operational
+chunk ceilings, отличает analysis_revision и отказывает изменённому original
+max_output_tokens. 1 test passed/0.41с; fixture, source-code SHA, chronology note
+и JUnit в docs/requirements/evidence/completion-world-legacy/. Это проверка
+конфигурации/функции, не новый video render. Native matcher/paid caches unchanged.
+Следующий шаг — вернуться к root-approved font portability; 10 предварительных
+font closure/render/license tests уже проходят, полная миграция ещё не подключена.
