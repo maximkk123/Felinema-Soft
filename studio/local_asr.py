@@ -75,6 +75,56 @@ def _assert_inputs_unchanged(audio, model_path, identity, ctx):
         raise ValueError("Файлы модели ASR изменились во время распознавания или ожидания; результат не использован")
 
 
+def _recover_completed_attempt(directory, identity, ctx):
+    """Only a child's committed proof permits adoption after a parent crash.
+
+    Absence of a completion proof is not evidence that inference stopped. Do
+    not resubmit: an orphan can still hold its inherited compute-slot lease.
+    """
+    pending = []
+    prefix = "asr-" + _hash(identity) + "-"
+    for attempt in sorted(directory.glob("asr-*")):
+        ctx.check_cancel()
+        named_for_input = attempt.name.startswith(prefix)
+        if named_for_input:
+            pending.append(attempt)
+        if not attempt.is_dir() or attempt.is_symlink():
+            continue
+        request_path = attempt / "request.json"
+        try:
+            if request_path.is_symlink():
+                continue
+            request = json.loads(request_path.read_text(encoding="utf-8"))
+            if request.get("identity") != identity:
+                continue
+        except (OSError, ValueError, AttributeError):
+            continue
+        if not named_for_input:
+            pending.append(attempt)
+        result, completed = attempt / "result.json", attempt / "completed.json"
+        try:
+            if request.get("completion_protocol") != 1 or request.get("output") != str(result) or request.get("completion") != str(completed):
+                continue
+            if result.is_symlink() or completed.is_symlink():
+                continue
+            proof = json.loads(completed.read_text(encoding="utf-8"))
+            if proof.get("status") != "completed" or proof.get("request_sha256") != _hash(request) or proof.get("identity") != identity:
+                continue
+            rows = _validated(json.loads(result.read_text(encoding="utf-8")))
+            if proof.get("result_sha256") != _file_hash(result, ctx) or proof.get("cues_sha256") != _hash(rows):
+                continue
+            if proof.get("inputs_verified_after_inference") is not True:
+                continue
+            return rows, attempt.name
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            continue
+    if pending:
+        raise ProviderError("Предыдущая локальная ASR-операция ещё не имеет проверенного завершения. "
+                            "Повторный инференс не запущен: дочерний процесс мог продолжить работу после аварии. "
+                            "Дождитесь его завершения и повторите чтение; незавершённые материалы сохранены: " + str(pending[0]))
+    return None
+
+
 def transcribe_cached(audio, model_path, *, language, ctx):
     """Both production ASR entry points use this path; no downloads/fallback."""
     ctx.check_cancel()
@@ -107,14 +157,24 @@ def transcribe_cached(audio, model_path, *, language, ctx):
                     return rows
             except (OSError, ValueError, KeyError, TypeError):
                 pass
+        recovered = _recover_completed_attempt(directory, identity, ctx)
+        if recovered is not None:
+            rows, attempt = recovered
+            _assert_inputs_unchanged(audio, model_path, identity, ctx)
+            atomic_json(receipt, {"identity": identity, "cues": rows, "cues_sha256": _hash(rows),
+                                  "provider": "local_faster_whisper", "external_api_cost_usd": 0,
+                                  "recovered_from_completed_attempt": attempt})
+            ctx.log("asr", "Восстановлена проверенная расшифровка после аварии родителя; модель повторно не запущена")
+            return rows
         from .local_models import validate_model_path
         validate_model_path(Path(manifest["path"]))
         if importlib.util.find_spec("faster_whisper") is None:
             raise ProviderError("Локальное ASR требует faster-whisper. Установите ASR runtime либо импортируйте SRT/ASS; облачной замены нет.")
         ctx.progress(0, "asr", "Распознавание речи локальной моделью")
-        with tempfile.TemporaryDirectory(prefix="asr-", dir=directory) as temporary:
+        with tempfile.TemporaryDirectory(prefix="asr-" + key + "-", dir=directory) as temporary:
             request, result = Path(temporary) / "request.json", Path(temporary) / "result.json"
-            atomic_json(request, {"audio": str(audio.absolute()), "manifest": manifest, "identity": identity, "output": str(result)})
+            atomic_json(request, {"audio": str(audio.absolute()), "manifest": manifest, "identity": identity, "output": str(result),
+                                  "completion": str(Path(temporary) / "completed.json"), "completion_protocol": 1})
             run_local_compute(ctx, [sys.executable, str(WORKER), str(request)], stage="local_asr", timeout=21600)
             ctx.check_cancel()
             rows = _validated(json.loads(result.read_text(encoding="utf-8")))

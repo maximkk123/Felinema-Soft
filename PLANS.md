@@ -207,6 +207,10 @@ Handoff и точные ограничения: `docs/STORY_VIDEO_REFERENCES_RU.
 
 Первый следующий шаг: перенести scoped commit поверх исправленного main, соединить selected profile fields с C2.9 canonical image/motion intents и повторить импорт scene cards→cache-only/variants/channel isolation. Затем полный regression. Другие программные gaps: общий бюджет paid reference analysis+render, точный rhythm/transition executor, frame→conditioning import, stage resume и portable profile archive. Внешняя приёмка: установленная trained VLM и actual neural artistic quality; offline fixture и palette remap её не заменяют. Остановка — контрольная точка, не завершение Felinema.
 
+### 17 октября: завершённый ASR после аварии родителя
+
+В ветке `codex/v7-asr-recovery` сохранены и завершены начатые ранее изменения. Дочерний процесс проверяет аудио/модель после инференса и атомарно сохраняет подтверждение с SHA запроса, результата и реплик. Повторное обращение восстанавливает только доказанно завершённую операцию без runtime/весов/нового слота; неполная или повреждённая попытка блокирует повторный инференс и сохраняет материалы. Реальный POSIX `SIGKILL` родителя, сохранение слота сиротой, последующее восстановление без весов, повреждения шести видов и существующие ASR-сценарии: **21 passed / 5.24 с**, `docs/requirements/evidence/b1-asr-crash-recovery.xml`. Это проверка долговечности вычисления; качество обученной модели и Windows-наследование после аварии остаются отдельно непроверенными. Следующий шаг — проверка frozen desktop dispatch и включение исполняемых worker-ресурсов в поставку релиза.
+
 ## Возобновление 16 октября: локальное объединение веток
 
 По просьбе пользователя работа возобновлена от `b19eff9`. Среда и история
