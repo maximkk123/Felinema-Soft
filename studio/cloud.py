@@ -356,8 +356,9 @@ class BudgetLedger:
         inflight = sum(x['reservation_micros'] for x in rows if x['confirmed_micros'] is None and x['status'] not in ('succeeded','downloaded'))
         confirmed = sum(x['confirmed_micros'] or 0 for x in rows)
         holds=[x for x in rows if x['batch_total_micros'] is not None]
+        from .cost_attribution import is_setup_operation
         categories={}
-        for name,predicate in [('setup',lambda x:x['stage'].startswith('setup_')),('production',lambda x:not x['stage'].startswith('setup_'))]:
+        for name,predicate in [('setup',is_setup_operation),('production',lambda x:not is_setup_operation(x))]:
             group=[x for x in rows if predicate(x)]
             categories[name]={'confirmed_spend_usd':sum(x['confirmed_micros'] or 0 for x in group)/1e6,
                 'committed_estimates_usd':sum(x['reservation_micros'] for x in group if x['confirmed_micros'] is None and x['status'] in ('succeeded','downloaded'))/1e6,

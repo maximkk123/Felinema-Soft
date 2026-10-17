@@ -91,6 +91,12 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
         try:service.channel_config(channel_id);return service.courses.state(channel_id)
         except (ValueError,RuntimeError) as exc:raise error(exc) from None
 
+    @router.get('/channels/{channel_id}/course/setup-costs')
+    def course_costs(channel_id:str):
+        from .course_costs import course_setup_costs
+        try:return course_setup_costs(service,channel_id)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
     @router.get('/channels/{channel_id}/niche/research')
     def latest_research(channel_id:str):
         try:return {'report':research.latest(channel_id)}

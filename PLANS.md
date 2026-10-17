@@ -780,3 +780,29 @@ Ubuntu24.04 Docker воспроизвёл оставшийся nativezoom CI fai
 полный Ubuntu source набор на snapshot ac474de для независимой проверки
 eSpeak isolation fix; exact lossless render и encoder variation изучаются,
 production zoom не меняется по одному пороговому пикселю.
+## Расходы настройки курса — B-L005603, checkpoint
+
+Добавлена read-only сводка расходов подбора курса в его текущей вкладке:
+confirmed, неподтверждённые estimates/reserves и unknown outcomes отдельно
+от внутреннего AutoTube reserve, без двойного счёта. Попытка сохраняется
+до вызова, версия ссылается на её стабильный job; failed/unknown видны без
+course row. Исторические course/reference-vision операции отнесены к setup
+производным classifier; financial rows/request hashes/dates не переписаны.
+Общая reference analysis учитывается один раз у исходного владельца канала.
+Отсутствие receipt не превращается в $0, исполнителя старой попытки менять
+нельзя. Локальный путь показывается отдельно.
+
+Проверено: 40 Python passed / 9.01 с, сборка frontend, реальный Chromium
+с изолированной persisted synthetic financial fixture и локальными
+предложениями. Отказ→новый локальный кандидат→reload→refresh не изменили
+финансовые строки; reload/refresh не создают POST или render job. Unknown
+без кандидата виден, подтверждённые $0.03 и оценка $0.05 отделены от $0.10
+workflow reserve. Это проверка интеграции учёта, не живых счетов или качества
+модели. Доказательства: docs/COURSE_SETUP_COSTS_V7_RU.md и course-costs*.xml,
+docs/demo/v7/course-costs/. Исходное ТЗ и чужие изменения сохранены.
+
+Осталось: живой разрешённый paid LLM и сверка с внешним биллингом; доступных
+ключей/бюджета нет. Audit B-L005603 partial, общий TASKS/index обновляет root.
+Следующий шаг: review/cherry-pick после helper a1fcf1b (эквивалент5219bd4),
+интеграционная проверка вместе с account admission. API текущей проверки:
+8925, data /workspace/felinema-v7-evidence/course-costs-final-20261017.

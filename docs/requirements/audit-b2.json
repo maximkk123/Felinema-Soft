@@ -11323,13 +11323,18 @@
       "requirement": "Подбор другого кандидата тоже может использовать платный LLM: учитывай\nего в расходах настройки канала и показывай статус. Отклонение ниши\nне означает разрешение на неограниченный платный перебор вариантов.",
       "status": "partial",
       "implementation_paths": [
+        "autotube/course_costs.py",
         "autotube/courses.py",
-        "autotube/service.py",
+        "autotube/router.py",
+        "autotube/workflows.py",
+        "studio/cost_attribution.py",
+        "studio/cloud.py",
+        "frontend/src/CourseSetupCosts.tsx",
         "frontend/src/ChannelWorkspace.tsx",
-        "autotube/models.py",
-        "tests/test_channel_profiles.py"
+        "tests/test_course_setup_costs_v7.py",
+        "frontend/tests/course-costs-v7.spec.ts"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "Read-only persisted expense view, exact proposal identity, failed/unknown attempt without candidate, no duplicate charge or provider call on retry/reload, rejection preserves immutable money rows; external billing still requires authorized live verification.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -11342,12 +11347,27 @@
           "result": "65 passed in 9.55s",
           "artifact": "docs/demo/v7/b2-network-courses-tests.xml",
           "scope": "See docs/demo/v7/B2_COURSES_NETWORK_RU.md; local transport tests and synthetic provider contracts are distinguished from live external services."
+        },
+        {
+          "kind": "fresh_tests",
+          "command": ".venv/bin/python -m pytest tests/test_course_setup_costs_v7.py tests/test_course_candidate_regressions.py tests/test_course_feasibility_v7.py tests/test_autotube_local_roles_v7.py tests/test_setup_cost_attribution_v7.py -q",
+          "result": "40 passed in 9.01s",
+          "artifact": "docs/demo/v7/course-costs-final.xml",
+          "scope": "Persisted accounting integration and synthetic provider HTTP/timeout; no live external billing claim."
+        },
+        {
+          "kind": "browser_integration",
+          "artifact": "docs/demo/v7/course-costs-browser-final.xml",
+          "details": "docs/COURSE_SETUP_COSTS_V7_RU.md",
+          "scope": "Real Chromium/API and local proposals; persisted synthetic financial receipts; rejected/reloaded amounts and unknown outcome visible; zero POST on refresh/reload; immutable money rows unchanged."
         }
       ],
       "missing_work": [
-        "Persistent exact approval/rejection provenance and safe retries verified by new regression tests. Complete UI and full production acceptance still pending."
+        "Authorized live paid course alternative and provider invoice reconciliation; historical courses without proposal_job_id remain unlinked rather than inventing provenance."
       ],
-      "blockers": []
+      "blockers": [
+        "No live paid-provider credentials and authorized external-spend budget for billing acceptance."
+      ]
     },
     {
       "id": "B-L005609",

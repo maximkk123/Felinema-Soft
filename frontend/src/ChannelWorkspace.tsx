@@ -43,6 +43,7 @@ import { LocalImageControls } from "./LocalImageControls";
 import { ChannelAgentProviders } from "./ChannelAgentProviders";
 import { CreativePresetTools } from "./CreativePresetTools";
 import { CourseCandidatePreview } from "./CourseCandidatePreview";
+import { CourseSetupCosts } from "./CourseSetupCosts";
 
 const sections = [
   ["overview", "Обзор"],
@@ -518,6 +519,7 @@ export function ChannelWorkspace({
           {section === "niche" && (
             <div className="channel-two-columns">
               <NicheResearchPanel key={channel.id} channelId={channel.id} language={channel.language || "ru"} niche={channel.niche || {}} onChange={nicheChange} />
+              <CourseSetupCosts key={`course-costs:${channel.id}`} channelId={channel.id} busy={busy} />
               <section className="channel-card">
                 <h3>Задать нишу</h3>
                 <Select
