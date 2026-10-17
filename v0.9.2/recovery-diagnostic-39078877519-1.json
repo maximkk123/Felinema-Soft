@@ -1,0 +1,163 @@
+{
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "diagnostic": {
+    "jobs": [
+      {
+        "conclusion": "success",
+        "job": "source",
+        "steps": [
+          {
+            "conclusion": "success",
+            "number": 1,
+            "stage": "setup"
+          },
+          {
+            "conclusion": "success",
+            "number": 2,
+            "stage": "checkout"
+          },
+          {
+            "conclusion": "success",
+            "number": 3,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 4,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 5,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 6,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 7,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 8,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 9,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 10,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 11,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 12,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 13,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 14,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 25,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 26,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 27,
+            "stage": "other"
+          },
+          {
+            "conclusion": "success",
+            "number": 28,
+            "stage": "checkout_cleanup"
+          },
+          {
+            "conclusion": "success",
+            "number": 29,
+            "stage": "complete"
+          }
+        ]
+      },
+      {
+        "conclusion": "failure",
+        "job": "publish-source",
+        "steps": [
+          {
+            "conclusion": "success",
+            "number": 1,
+            "stage": "setup"
+          },
+          {
+            "conclusion": "success",
+            "number": 2,
+            "stage": "checkout"
+          },
+          {
+            "conclusion": "success",
+            "number": 3,
+            "stage": "download_artifact"
+          },
+          {
+            "conclusion": "failure",
+            "number": 4,
+            "stage": "publish"
+          },
+          {
+            "conclusion": "success",
+            "number": 8,
+            "stage": "checkout_cleanup"
+          },
+          {
+            "conclusion": "success",
+            "number": 9,
+            "stage": "complete"
+          }
+        ]
+      }
+    ],
+    "publication_categories": [],
+    "publication_log_error": {
+      "categories": [],
+      "operation": "gh_api",
+      "phase": "publication_log",
+      "returncode": 1,
+      "stderr_bytes": 99,
+      "stdout_bytes": 0
+    },
+    "publication_log_state": "unavailable"
+  },
+  "mode": "diagnose",
+  "recovery_attempt": "1",
+  "recovery_run": "39078877519",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39078877519/attempts/1",
+  "schema": 1,
+  "source_attempt": "1",
+  "source_run": "39077197940",
+  "status": "partial",
+  "tag": "v0.9.2"
+}
