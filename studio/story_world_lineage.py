@@ -108,15 +108,16 @@ def reuse_parent_world(config,source,root,ctx):
     if record is None:return None
     if source!=record['source']:raise Conflict('Подготовленные слова/ID не совпали с полным исходником проверенного мира.')
     candidate,_=validate_candidate(config,source,record['candidate']);job=Store(ctx.data_dir).job(ctx.job_id)
-    parent=job['execution_context'][KEY]['source_job_id'];raw=_root(ctx.data_dir,parent)/record['response_file']
-    destination=Path(root)/record['response_file']
+    parent=job['execution_context'][KEY]['source_job_id']
+    proofs=[{'response_file':record['response_file'],'response_sha256':record['response_sha256']},*record.get('part_responses',[])]
     from .runtime import atomic_json
-    raw_value=json.loads(raw.read_text())
-    if destination.exists() and json.loads(destination.read_text())!=raw_value:raise Conflict('Скопированный исходный ответ мира повреждён.')
-    if not destination.exists():atomic_json(destination,raw_value)
     import hashlib
-    # atomic_json uses a stable serializer; retain exact raw proof bytes/hash.
-    if hashlib.sha256(destination.read_bytes()).hexdigest()!=record['response_sha256']:raise Conflict('Контрольная сумма перенесённого ответа мира не совпала.')
+    for proof in proofs:
+        raw=_root(ctx.data_dir,parent)/proof['response_file'];destination=Path(root)/proof['response_file']
+        raw_value=json.loads(raw.read_text())
+        if destination.exists() and (destination.is_symlink() or json.loads(destination.read_text())!=raw_value):raise Conflict('Скопированный исходный ответ мира повреждён.')
+        if not destination.exists():atomic_json(destination,raw_value)
+        if hashlib.sha256(destination.read_bytes()).hexdigest()!=proof['response_sha256']:raise Conflict('Контрольная сумма перенесённого ответа мира не совпала.')
     copied={**record,'job_id':ctx.job_id,'status':'approved','lineage':job['execution_context'][KEY],
         'provider_operations_origin_job_id':parent,'new_provider_operations':[],
         'cost_scope':'reused_parent_analysis_no_new_charge',

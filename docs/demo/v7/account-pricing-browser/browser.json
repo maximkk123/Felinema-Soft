@@ -301,10 +301,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -495,7 +495,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -1081,6 +1082,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -1478,6 +1486,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -1719,7 +1728,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
+          "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
         },
         "actual": {
           "currency": "USD",
@@ -1830,7 +1839,7 @@
     ],
     "accounts": [
       {
-        "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
+        "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": true,
@@ -1866,7 +1875,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
+              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -1940,6 +1949,7 @@
               ]
             }
           ],
+          "unit_quota_flow": [],
           "allocation_order": [
             {
               "date": "2026-10-05",
@@ -2019,7 +2029,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-10",
-      "as_of": "2026-10-17T22:29:09.526935+00:00",
+      "as_of": "2026-10-17T22:58:02.514448+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -2507,10 +2517,10 @@
                       "version": 1,
                       "policies": {},
                       "snapshot": {
-                        "version": 1,
+                        "version": 2,
                         "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                        "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                        "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                        "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                        "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                         "values": {
                           "visual_style": "cinematic animation",
                           "style_profile": {},
@@ -2701,7 +2711,8 @@
                           },
                           "scene_camera": {},
                           "seed": 42,
-                          "pipeline.profile_id": "P6"
+                          "pipeline.profile_id": "P6",
+                          "subtitle_delivery": null
                         },
                         "decisions": [
                           {
@@ -3287,6 +3298,13 @@
                             "source": "saved_user_settings",
                             "effective": "P6",
                             "reason": "Сохранённое значение; нового автоматического предложения нет."
+                          },
+                          {
+                            "path": "subtitle_delivery",
+                            "mode": "inherited",
+                            "source": "saved_user_settings",
+                            "effective": null,
+                            "reason": "Сохранённое значение; нового автоматического предложения нет."
                           }
                         ],
                         "layers": [
@@ -3684,6 +3702,7 @@
                     "subtitle_color": "#FFFFFF",
                     "subtitle_position": "bottom",
                     "subtitle_cues": null,
+                    "subtitle_delivery": null,
                     "thumbnail": true,
                     "local_python": "",
                     "local_model_dir": "",
@@ -3925,7 +3944,7 @@
             "per_video_limits_satisfied": false,
             "local_resources_known": true,
             "billing_accounts": {
-              "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
+              "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
             },
             "actual": {
               "currency": "USD",
@@ -4036,7 +4055,7 @@
         ],
         "accounts": [
           {
-            "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
+            "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
             "provider": "fal",
             "name": "Синтетические ступени",
             "known": true,
@@ -4072,7 +4091,7 @@
               "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
               "credit_flow": [
                 {
-                  "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
+                  "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
                   "origin": "included",
                   "basis": "user_opening_balance",
                   "opening_usd": "0.4",
@@ -4146,6 +4165,7 @@
                   ]
                 }
               ],
+              "unit_quota_flow": [],
               "allocation_order": [
                 {
                   "date": "2026-10-05",
@@ -4225,7 +4245,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-10",
-          "as_of": "2026-10-17T22:29:10.082599+00:00",
+          "as_of": "2026-10-17T22:58:04.698702+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -4706,10 +4726,10 @@
                       "version": 1,
                       "policies": {},
                       "snapshot": {
-                        "version": 1,
+                        "version": 2,
                         "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                        "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                        "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                        "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                        "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                         "values": {
                           "visual_style": "cinematic animation",
                           "style_profile": {},
@@ -4900,7 +4920,8 @@
                           },
                           "scene_camera": {},
                           "seed": 42,
-                          "pipeline.profile_id": "P6"
+                          "pipeline.profile_id": "P6",
+                          "subtitle_delivery": null
                         },
                         "decisions": [
                           {
@@ -5486,6 +5507,13 @@
                             "source": "saved_user_settings",
                             "effective": "P6",
                             "reason": "Сохранённое значение; нового автоматического предложения нет."
+                          },
+                          {
+                            "path": "subtitle_delivery",
+                            "mode": "inherited",
+                            "source": "saved_user_settings",
+                            "effective": null,
+                            "reason": "Сохранённое значение; нового автоматического предложения нет."
                           }
                         ],
                         "layers": [
@@ -5883,6 +5911,7 @@
                     "subtitle_color": "#FFFFFF",
                     "subtitle_position": "bottom",
                     "subtitle_cues": null,
+                    "subtitle_delivery": null,
                     "thumbnail": true,
                     "local_python": "",
                     "local_model_dir": "",
@@ -6124,7 +6153,7 @@
             "per_video_limits_satisfied": false,
             "local_resources_known": true,
             "billing_accounts": {
-              "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
+              "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
             },
             "actual": {
               "currency": "USD",
@@ -6235,7 +6264,7 @@
         ],
         "accounts": [
           {
-            "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
+            "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
             "provider": "fal",
             "name": "Синтетические ступени",
             "known": true,
@@ -6271,7 +6300,7 @@
               "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
               "credit_flow": [
                 {
-                  "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
+                  "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
                   "origin": "included",
                   "basis": "forecast_projection",
                   "opening_usd": "0.1000",
@@ -6360,6 +6389,7 @@
                   ]
                 }
               ],
+              "unit_quota_flow": [],
               "allocation_order": [
                 {
                   "date": "2026-11-02",
@@ -6455,7 +6485,7 @@
           "available": true,
           "autotube_history_connected": true,
           "month": "2026-11",
-          "as_of": "2026-10-17T22:29:10.089236+00:00",
+          "as_of": "2026-10-17T22:58:04.746079+00:00",
           "channels": [
             {
               "channel_id": "main",
@@ -6683,10 +6713,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -6877,7 +6907,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -7463,6 +7494,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -7860,6 +7898,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -7900,7 +7939,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
+            "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -7913,7 +7952,7 @@
       ],
       "accounts": [
         {
-          "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
+          "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
           "provider": "fal",
           "name": "Синтетические ступени",
           "api_access": true,
@@ -7941,7 +7980,7 @@
           ],
           "carryover_credits": [
             {
-              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
+              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
               "amount_usd": "0",
               "opening_month": "2026-12",
               "available_on": "2026-09-01",
@@ -7958,6 +7997,7 @@
           "annual_payment_due": false,
           "included_credit_usd": 0,
           "included_units": {},
+          "included_model_units": [],
           "eligible_models": [],
           "included_expires": null,
           "prepaid_balance_usd": 0,
@@ -8289,10 +8329,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -8483,7 +8523,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -9069,6 +9110,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -9466,6 +9514,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -9707,7 +9756,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
+          "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
         },
         "actual": {
           "currency": "USD",
@@ -9818,7 +9867,7 @@
     ],
     "accounts": [
       {
-        "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
+        "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": false,
@@ -9854,7 +9903,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
+              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -9943,6 +9992,7 @@
               ]
             }
           ],
+          "unit_quota_flow": [],
           "allocation_order": null,
           "opening_month": "2026-11",
           "legacy_prepaid_remaining_usd": null,
@@ -9957,7 +10007,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-11",
-      "as_of": "2026-10-17T22:29:12.052532+00:00",
+      "as_of": "2026-10-17T22:58:13.611467+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -10126,7 +10176,7 @@
       "unknown_operations": []
     },
     "warnings": [
-      "Остаток 6dc90307-c5da-4883-aa9d-480ec13c4480 требует последовательной проекции от 2026-10; его нельзя повторно начислить в другом месяце."
+      "Остаток 5496b8a6-76e1-4c65-b4a4-597594ed165d требует последовательной проекции от 2026-10; его нельзя повторно начислить в другом месяце."
     ],
     "assumptions": {
       "tax_included": false,
@@ -10440,10 +10490,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -10634,7 +10684,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -11220,6 +11271,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -11617,6 +11675,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -11859,7 +11918,7 @@
         "per_video_limits_satisfied": false,
         "local_resources_known": true,
         "billing_accounts": {
-          "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
+          "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
         },
         "actual": {
           "currency": "USD",
@@ -11970,7 +12029,7 @@
     ],
     "accounts": [
       {
-        "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
+        "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
         "provider": "fal",
         "name": "Синтетические ступени",
         "known": true,
@@ -12006,7 +12065,7 @@
           "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
           "credit_flow": [
             {
-              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
+              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
               "origin": "included",
               "basis": "user_opening_balance",
               "opening_usd": "0.4",
@@ -12080,6 +12139,7 @@
               ]
             }
           ],
+          "unit_quota_flow": [],
           "allocation_order": [
             {
               "date": "2026-10-05",
@@ -12159,7 +12219,7 @@
       "available": true,
       "autotube_history_connected": true,
       "month": "2026-10",
-      "as_of": "2026-10-17T22:29:12.479777+00:00",
+      "as_of": "2026-10-17T22:58:16.036543+00:00",
       "channels": [
         {
           "channel_id": "main",
@@ -12339,9 +12399,9 @@
     }
   },
   "saved": {
-    "id": "235b5a4474c349a4a2e9437668f5b414",
+    "id": "2ac431ac298e412a943ab040cd1e8bf3",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T22:29:09.866296+00:00",
+    "created": "2026-10-17T22:58:03.771963+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -12390,10 +12450,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                    "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                    "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                    "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -12584,7 +12644,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -13170,6 +13231,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -13567,6 +13635,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -13607,7 +13676,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
+            "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -13620,7 +13689,7 @@
       ],
       "accounts": [
         {
-          "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
+          "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
           "provider": "fal",
           "name": "Синтетические ступени",
           "api_access": true,
@@ -13648,7 +13717,7 @@
           ],
           "carryover_credits": [
             {
-              "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
+              "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
               "amount_usd": "0.4",
               "opening_month": "2026-10",
               "available_on": "2026-09-01",
@@ -13665,6 +13734,7 @@
           "annual_payment_due": false,
           "included_credit_usd": 0,
           "included_units": {},
+          "included_model_units": [],
           "eligible_models": [],
           "included_expires": null,
           "prepaid_balance_usd": 0,
@@ -13987,10 +14057,10 @@
                     "version": 1,
                     "policies": {},
                     "snapshot": {
-                      "version": 1,
+                      "version": 2,
                       "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                      "effective_sha256": "78de6fbe3b726277a6fca6fb1d39a80613ac4450aac863c54c2b8ef7d202f2ae",
-                      "snapshot_sha256": "b8d723303ce894bb52b8e097801f3d9fa695e1b9ce5304e2d4b891027e8c4e1e",
+                      "effective_sha256": "421bb99c62f47e95ccd4ef334ca468270fc50246b6cb24ce6d4a41c0a96e316c",
+                      "snapshot_sha256": "884529292d46517c17aa69d9a5d0fe974129cd14c2d07444b71a8e487075720e",
                       "values": {
                         "visual_style": "cinematic animation",
                         "style_profile": {},
@@ -14181,7 +14251,8 @@
                         },
                         "scene_camera": {},
                         "seed": 42,
-                        "pipeline.profile_id": "P6"
+                        "pipeline.profile_id": "P6",
+                        "subtitle_delivery": null
                       },
                       "decisions": [
                         {
@@ -14767,6 +14838,13 @@
                           "source": "saved_user_settings",
                           "effective": "P6",
                           "reason": "Сохранённое значение; нового автоматического предложения нет."
+                        },
+                        {
+                          "path": "subtitle_delivery",
+                          "mode": "inherited",
+                          "source": "saved_user_settings",
+                          "effective": null,
+                          "reason": "Сохранённое значение; нового автоматического предложения нет."
                         }
                       ],
                       "layers": [
@@ -15164,6 +15242,7 @@
                   "subtitle_color": "#FFFFFF",
                   "subtitle_position": "bottom",
                   "subtitle_cues": null,
+                  "subtitle_delivery": null,
                   "thumbnail": true,
                   "local_python": "",
                   "local_model_dir": "",
@@ -15405,7 +15484,7 @@
           "per_video_limits_satisfied": false,
           "local_resources_known": true,
           "billing_accounts": {
-            "fal": "ae11f757-98df-40b4-aefd-a26984fb513e"
+            "fal": "056c1777-9a8d-4b51-9a36-22bc178a52e7"
           },
           "actual": {
             "currency": "USD",
@@ -15516,7 +15595,7 @@
       ],
       "accounts": [
         {
-          "account_id": "ae11f757-98df-40b4-aefd-a26984fb513e",
+          "account_id": "056c1777-9a8d-4b51-9a36-22bc178a52e7",
           "provider": "fal",
           "name": "Синтетические ступени",
           "known": true,
@@ -15552,7 +15631,7 @@
             "allocation_order_rule": "billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit",
             "credit_flow": [
               {
-                "id": "6dc90307-c5da-4883-aa9d-480ec13c4480",
+                "id": "5496b8a6-76e1-4c65-b4a4-597594ed165d",
                 "origin": "included",
                 "basis": "user_opening_balance",
                 "opening_usd": "0.4",
@@ -15626,6 +15705,7 @@
                 ]
               }
             ],
+            "unit_quota_flow": [],
             "allocation_order": [
               {
                 "date": "2026-10-05",
@@ -15705,7 +15785,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T22:29:09.864590+00:00",
+        "as_of": "2026-10-17T22:58:03.769348+00:00",
         "channels": [
           {
             "channel_id": "main",

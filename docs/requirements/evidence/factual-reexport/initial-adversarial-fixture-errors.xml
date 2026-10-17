@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="17" time="31.621" timestamp="2026-10-17T22:54:40.390080+00:00" hostname="289de4c015c2"><testcase classname="tests.test_factual_story_reexport_v7" name="test_native_reexport_to_third_store_keeps_full_external_origin_history" time="26.847"><failure message="sqlite3.OperationalError: no such table: autotube_episodes">three_store = {'case': {'calls': [{'max_tokens': 2000, 'model': 'fixture-editorial-a', 'prompt': 'Return JSON {usable_source_ids:[],...-agent/pytest-228/factual-reexport0/fresh-1/cache/story-archives/exports/8ba392181b7a494abc32d4fd3ae413a7.zip'), ...}]}
+
+&gt;   ???
+E   sqlite3.OperationalError: no such table: autotube_episodes
+
+tests/test_factual_story_reexport_v7.py:63: OperationalError</failure></testcase><testcase classname="tests.test_factual_story_reexport_v7" name="test_imported_c29_source_requires_review_for_changed_words" time="0.005" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[missing_history]" time="0.313" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[wrong_archive]" time="0.225" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[wrong_authentication]" time="0.146" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[wrong_proof]" time="0.171" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[duplicate_origin]" time="0.365" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[missing_visual]" time="0.177" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[wrong_visual_block]" time="0.168" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[visual_projection_sha]" time="0.168" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[visual_path]" time="2.186"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">three_store = {'case': {'calls': [{'max_tokens': 2000, 'model': 'fixture-editorial-a', 'prompt': 'Return JSON {usable_source_ids:[],...-agent/pytest-228/factual-reexport0/fresh-1/cache/story-archives/exports/8ba392181b7a494abc32d4fd3ae413a7.zip'), ...}]}
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-228/test_reexport_rejects_damaged_8')
+damage = 'visual_path'
+
+    def test_reexport_rejects_damaged_external_history_and_c29_closure(three_store,tmp_path,damage):
+        from studio.story_reference_analysis import digest
+        def change(manifest,files):
+            portable=manifest['portable']
+            if damage=='missing_history':portable.pop('factual_history')
+            elif damage=='wrong_archive':portable['factual_history'][0]['archive_sha256']='a'*64
+            elif damage=='wrong_authentication':portable['factual_history'][0]['authentication']='local_human_approved'
+            elif damage=='wrong_proof':portable['factual_history'][0]['factual_digest']='b'*64
+            elif damage=='duplicate_origin':portable['factual_history']*=2
+            elif damage=='missing_visual':portable.pop('visual_sources')
+            elif damage=='missing_media':files.pop('portable/blobs/'+portable['visual_sources'][0]['image']['sha256'])
+            else:
+                row=portable['visual_sources'][0]
+                if damage=='wrong_visual_block':row['block_id']='foreign-block'
+                elif damage=='visual_projection_sha':row['context_sha256']='c'*64
+                elif damage=='visual_path':row['intents']['image']['prompt']='/outside.png'
+                if damage!='visual_projection_sha':row['digest']=digest({key:value for key,value in row.items() if key!='digest'})
+        path=rewrite_archive(three_store['path'],tmp_path/'damaged.zip',change)
+        app=create_app(tmp_path/'target')
+        with pytest.raises(ValueError):import_job_archive(app.state.store,path,expected_sha256=file_hash(path),accept_external_history=True)
+&gt;       assert app.state.store.jobs()==[]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+tests/test_factual_story_reexport_v7.py:114: Failed</failure></testcase><testcase classname="tests.test_factual_story_reexport_v7" name="test_reexport_rejects_damaged_external_history_and_c29_closure[missing_media]" time="0.263" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_external_source_missing_or_changed_never_becomes_unreviewed[source_absent]" time="0.002" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_external_source_missing_or_changed_never_becomes_unreviewed[source_payload]" time="0.002" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_external_source_missing_or_changed_never_becomes_unreviewed[media_absent]" time="0.002" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_external_source_missing_or_changed_never_becomes_unreviewed[media_changed]" time="0.005" /><testcase classname="tests.test_factual_story_reexport_v7" name="test_native_source_hash_is_not_bypassed_by_external_fallback" time="0.002" /></testsuite></testsuites>

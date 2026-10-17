@@ -1,0 +1,47 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="18.175434000000003">
+<testsuite name="gemini-token-budget-v7.spec.ts" timestamp="2026-10-17T22:51:57.965Z" hostname="" tests="1" failures="0" skipped="0" time="17.2" errors="1">
+<testcase name="paid Gemini token bounds and CountTokens allowance persist and drive real estimate" classname="gemini-token-budget-v7.spec.ts" time="17.2">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../frontend/test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/test-failed-1.png]]
+
+[[ATTACHMENT|../../../frontend/test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/error-context.md]]
+
+[[ATTACHMENT|../../../frontend/test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/trace.zip]]
+]]>
+</system-out>
+<error message="locator.check: Timeout 15000ms exceeded." type="TimeoutError">
+<![CDATA[  gemini-token-budget-v7.spec.ts:5:1 › paid Gemini token bounds and CountTokens allowance persist and drive real estimate 
+
+    TimeoutError: locator.check: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Материалы разрешено передавать с учётом условий обработки Google', { exact: true })
+
+
+      22 |   await page.getByLabel("Я сверил тариф именно этого проекта в AI Studio",{exact:true}).check();
+      23 |   await page.getByLabel("Я сверил текущий тариф этой текстовой модели",{exact:true}).check();
+    > 24 |   await page.getByLabel("Материалы разрешено передавать с учётом условий обработки Google",{exact:true}).check();
+         |                                                                                                          ^
+      25 |   await page.getByLabel("Вход, USD за миллион токенов",{exact:true}).fill("1");
+      26 |   await page.getByLabel("Выход, USD за миллион токенов",{exact:true}).fill("2");
+      27 |   const readConfig=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("felinema-workspaces-v070")!).story.config);
+        at /workspace/felinema-next-local-roles/frontend/tests/gemini-token-budget-v7.spec.ts:24:106
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

@@ -366,6 +366,14 @@ class AutoTubeService:
             elif provider=='openai_compatible':
                 hostname=urlsplit(profile.base_url).hostname
                 provider='local' if hostname in {'localhost','127.0.0.1','::1'} else 'openai' if hostname=='api.openai.com' else 'openai_compatible'
+            if provider=='gemini' and profile.gemini.billing_tier=='paid':
+                from .gemini import gemini_estimate
+                parts=gemini_estimate(profile.gemini,calls=count,input_characters=120000)['components']
+                for index,part in enumerate(parts):
+                    editorial_stages.append({'stage':'autotube_'+role+('' if index==0 else '_output_tokens' if index==1 else '_count_tokens'),
+                        'provider':'gemini',**{key:value for key,value in part.items() if key!='unit_price_usd'},
+                        'price_verified':True,'price_status':'user_confirmed_paid_tariff','source':profile.gemini.price_source})
+                continue
             editorial_stages.append({'stage':'autotube_'+role,'provider':provider,'model':profile.model,'units':count,'unit':'reserved_call','estimated_usd':cost,'price_verified':True,'price_status':'local_no_external_api_cost' if profile.provider=='local_model' else 'conservative_workflow_reservation','source':profile.gemini.price_source if provider=='gemini' else profile.base_url})
         if config.editorial_review.enabled and production.factual.source_mode=='search':
             editorial_stages.append({'stage':'autotube_research_search','provider':'tavily','model':'search/basic','units':1,'unit':'reserved_call','estimated_usd':max(.05,config.llm.reservation_usd_per_call),'price_verified':True,'price_status':'conservative_workflow_reservation','source':'https://docs.tavily.com/documentation/api-credits'})

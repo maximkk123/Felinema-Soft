@@ -1,0 +1,10 @@
+{
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "source": "immutable git archive",
+  "frontend_files": {
+    "cat.svg": "203d5dc36c8dae294051adb4ef5b08ec82dfd938841d2ab1f1a5e4b40ef0ce00",
+    "index.html": "1cb5b301b9620f477cac266f64f3f92f02897005335c7899b4f835d3912e6778",
+    "assets/index-S0-j4vIY.css": "3dde207da5f5286efee5307dafe90cb421b3b4b380d11b25f0fb5660cc7ccdb0",
+    "assets/index-5h1oNaQd.js": "30069ac74ac60a7e959b31d4031d47dc285e6fa95aecc047e1ee254b63206f8d"
+  }
+}

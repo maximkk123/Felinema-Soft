@@ -1,0 +1,48 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="3.8940209999999995">
+<testsuite name="gemini-token-budget-v7.spec.ts" timestamp="2026-10-17T22:52:53.977Z" hostname="" tests="1" failures="1" skipped="0" time="2.826" errors="0">
+<testcase name="paid Gemini token bounds and CountTokens allowance persist and drive real estimate" classname="gemini-token-budget-v7.spec.ts" time="2.826">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../frontend/test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/test-failed-1.png]]
+
+[[ATTACHMENT|../../../frontend/test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/error-context.md]]
+
+[[ATTACHMENT|../../../frontend/test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/trace.zip]]
+]]>
+</system-out>
+<failure message="{&quot;detail&quot;:[{&quot;loc&quot;:[],&quot;msg&quot;:&quot;Value error, Ручные сюжетные блоки требуют готового сценария без автоматической переписи.&quot;,&quot;type&quot;:&quot;value_error&quot;}]}" type="expect.toBeTruthy">
+<![CDATA[  gemini-token-budget-v7.spec.ts:5:1 › paid Gemini token bounds and CountTokens allowance persist and drive real estimate 
+
+    Error: {"detail":[{"loc":[],"msg":"Value error, Ручные сюжетные блоки требуют готового сценария без автоматической переписи.","type":"value_error"}]}
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      27 |   const readConfig=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("felinema-workspaces-v070")!).story.config);
+      28 |   const unknownResponse=await request.post("/api/story/estimate",{headers:{"X-Felinema":"1"},data:await readConfig()});
+    > 29 |   expect(unknownResponse.ok(),await unknownResponse.text()).toBeTruthy();const unknown=await unknownResponse.json();expect(unknown.prices_verified).toBe(false);
+         |                                                             ^
+      30 |   await page.getByLabel("Предел входных токенов для проверенных ставок",{exact:true}).fill("1000");
+      31 |   await page.getByLabel("Предел thinking tokens",{exact:true}).fill("64");
+      32 |   await page.getByLabel("Максимум выходных токенов",{exact:true}).fill("128");
+        at /workspace/felinema-next-local-roles/frontend/tests/gemini-token-budget-v7.spec.ts:29:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/gemini-token-budget-v7-pai-15929-ist-and-drive-real-estimate/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

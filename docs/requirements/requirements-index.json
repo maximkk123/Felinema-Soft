@@ -12238,7 +12238,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -12267,6 +12269,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -12682,7 +12691,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -12714,6 +12725,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -12754,7 +12772,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -12786,6 +12806,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -12826,7 +12853,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -12858,6 +12887,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -14668,7 +14704,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -14700,6 +14738,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -25282,21 +25327,30 @@
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
-        "frontend/src/ChannelWorkspace.tsx"
+        "autotube/story.py",
+        "frontend/src/ChannelWorkspace.tsx",
+        "frontend/tests/subtitle-delivery-v7.spec.ts",
+        "studio/creative_policies.py",
+        "tests/test_subtitle_output_profiles_v7.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.; python -m pytest tests/test_subtitle_output_profiles_v7.py; isolated real API/Chromium subtitle-delivery-v7.spec.ts --grep \"short and long\"",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/subtitle-output-profiles/README.md",
+        "docs/demo/v7/subtitle-output-profiles/integrated-tests.xml",
+        "docs/demo/v7/subtitle-output-profiles/verification.json",
+        "docs/demo/v7/subtitle-output-profiles/browser-evidence.json"
       ],
       "missing_work": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Complete mixed-channel acceptance including independent scheduling/publication settings and meaningful long-to-Shorts adaptation remains required; short technical profile fixtures do not prove a finished long-form release."
       ],
       "blockers": [],
+      "current_state": "Separate long/Shorts subtitle_delivery resolves through creative v2 into matching quote and actual payload. v1 exact field projection, old completion/profile bytes and native ZIP remain intact; explicit new revision creates v2. Actual 1 vs 2 EN/AR MP4 tracks, saved/reloaded UI values and 2/2/2 unchanged media cache hits verified.",
       "part": "A",
       "source_text": "53.5. В смешанном канале нужны независимые параметры long и Shorts: средняя\nдлина/границы, частота, субтитры, качество, стоимость и правила публикации.\nОбщие ниша/стиль/аудитория наследуются без двух конфликтующих источников.\nДай выбрать: самостоятельные короткие выпуски или переработка собственного\nлонга в новые короткие версии. Последнее не должно стать бессвязной обрезкой.",
       "audit_file": "docs/requirements/audit-a3.json",
       "remaining": [
-        "Detailed current end-to-end verification and complete profile propagation remain required; existing source is only partial evidence."
+        "Complete mixed-channel acceptance including independent scheduling/publication settings and meaningful long-to-Shorts adaptation remains required; short technical profile fixtures do not prove a finished long-form release."
       ]
     },
     {
@@ -25788,24 +25842,32 @@
       "requirement": "55.4. Сохрани не менее 30 действительно разных пресетов из предыдущего задания,\nих живой предпросмотр, пользовательский редактор и стили из присланных примеров.\nПресет/размер/позиция/анимация хранятся в канале и могут переопределяться для\nlong/Shorts или одного выпуска. Параметр «Субтитры выключены» действительно\nубирает их из кадра без отключения транскрипта/сценария, необходимых анализу.",
       "status": "partial",
       "implementation_paths": [
-        "studio/subtitles.py",
-        "studio/subtitle_styles.py",
+        "autotube/models.py",
         "autotube/story.py",
-        "autotube/models.py"
+        "frontend/tests/subtitle-delivery-v7.spec.ts",
+        "studio/creative_policies.py",
+        "studio/subtitle_styles.py",
+        "studio/subtitles.py",
+        "tests/test_subtitle_output_profiles_v7.py"
       ],
-      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.",
+      "validation": "Contract/unit tests and real user workflow required; no tests run by this audit yet.; python -m pytest tests/test_subtitle_output_profiles_v7.py; isolated real API/Chromium subtitle-delivery-v7.spec.ts --grep \"short and long\"",
       "evidence": [
-        "Current source inspection only; repository historical demonstrations are not current-run evidence."
+        "Current source inspection only; repository historical demonstrations are not current-run evidence.",
+        "docs/demo/v7/subtitle-output-profiles/README.md",
+        "docs/demo/v7/subtitle-output-profiles/integrated-tests.xml",
+        "docs/demo/v7/subtitle-output-profiles/verification.json",
+        "docs/demo/v7/subtitle-output-profiles/browser-evidence.json"
       ],
       "missing_work": [
-        "Source supports subtitle presets/rendering; independent translation language, final-voice alignment and per-output profiles require full verification."
+        "Full visual acceptance of every preset/reference, all typography/script combinations and long-form media remains open; scoped long/Shorts track-profile routing and existing burn/sidecar separation are verified."
       ],
       "blockers": [],
+      "current_state": "Separate long/Shorts subtitle_delivery resolves through creative v2 into matching quote and actual payload. v1 exact field projection, old completion/profile bytes and native ZIP remain intact; explicit new revision creates v2. Actual 1 vs 2 EN/AR MP4 tracks, saved/reloaded UI values and 2/2/2 unchanged media cache hits verified.",
       "part": "A",
       "source_text": "55.4. Сохрани не менее 30 действительно разных пресетов из предыдущего задания,\nих живой предпросмотр, пользовательский редактор и стили из присланных примеров.\nПресет/размер/позиция/анимация хранятся в канале и могут переопределяться для\nlong/Shorts или одного выпуска. Параметр «Субтитры выключены» действительно\nубирает их из кадра без отключения транскрипта/сценария, необходимых анализу.",
       "audit_file": "docs/requirements/audit-a3.json",
       "remaining": [
-        "Source supports subtitle presets/rendering; independent translation language, final-voice alignment and per-output profiles require full verification."
+        "Full visual acceptance of every preset/reference, all typography/script combinations and long-form media remains open; scoped long/Shorts track-profile routing and existing burn/sidecar separation are verified."
       ]
     },
     {
@@ -25824,30 +25886,36 @@
         "frontend/src/ContentLanguages.tsx",
         "frontend/src/Story.tsx",
         "frontend/tests/subtitle-delivery-v7.spec.ts",
+        "studio/creative_policies.py",
         "studio/story_subtitle_delivery.py",
         "studio/subtitle_styles.py",
         "studio/subtitles.py",
-        "tests/test_story_subtitle_delivery_v7.py"
+        "tests/test_story_subtitle_delivery_v7.py",
+        "tests/test_subtitle_output_profiles_v7.py"
       ],
-      "validation": "python -m pytest tests/test_story_subtitle_delivery_v7.py tests/test_content_language_story.py tests/test_factual_spoken_v7.py tests/test_story_job_archives_v7.py tests/test_story_generation.py tests/test_story_audio_v7.py -q; isolated real API + frontend/tests/subtitle-delivery-v7.spec.ts; npm run build",
+      "validation": "python -m pytest tests/test_story_subtitle_delivery_v7.py tests/test_content_language_story.py tests/test_factual_spoken_v7.py tests/test_story_job_archives_v7.py tests/test_story_generation.py tests/test_story_audio_v7.py -q; isolated real API + frontend/tests/subtitle-delivery-v7.spec.ts; npm run build; python -m pytest tests/test_subtitle_output_profiles_v7.py; isolated real API/Chromium subtitle-delivery-v7.spec.ts --grep \"short and long\"",
       "evidence": [
         "Current source inspection only; repository historical demonstrations are not current-run evidence.",
         "docs/demo/v7/subtitle-delivery/README.md",
         "docs/demo/v7/subtitle-delivery/tests.xml",
         "docs/demo/v7/subtitle-delivery/local-verification.json",
         "docs/demo/v7/subtitle-delivery/browser-verification.json",
-        "docs/demo/v7/subtitle-delivery/output.mp4"
+        "docs/demo/v7/subtitle-delivery/output.mp4",
+        "docs/demo/v7/subtitle-output-profiles/README.md",
+        "docs/demo/v7/subtitle-output-profiles/integrated-tests.xml",
+        "docs/demo/v7/subtitle-output-profiles/verification.json",
+        "docs/demo/v7/subtitle-output-profiles/browser-evidence.json"
       ],
       "missing_work": [
-        "Compatible long/Shorts delivery override migration of frozen creative snapshots; additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
+        "additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ],
       "blockers": [],
-      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed.",
+      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed. Separate long/Shorts subtitle_delivery resolves through creative v2 into matching quote and actual payload. v1 exact field projection, old completion/profile bytes and native ZIP remain intact; explicit new revision creates v2. Actual 1 vs 2 EN/AR MP4 tracks, saved/reloaded UI values and 2/2/2 unchanged media cache hits verified.",
       "part": "A",
       "source_text": "55.5. Отдельно настрой исходные и переводные дорожки, встроенные субтитры и\nэкспорт файлов. SRT не выдавай за сохранение всей сложной анимации: для нужного\nоформления сохраняй проектный пресет/поддержанный формат и проверенный рендер.\nНе скрывай необходимость повторного локального рендера при изменении внешнего вида.",
       "audit_file": "docs/requirements/audit-a3.json",
       "remaining": [
-        "Compatible long/Shorts delivery override migration of frozen creative snapshots; additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
+        "additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ]
     },
     {
@@ -25926,30 +25994,36 @@
         "frontend/src/ContentLanguages.tsx",
         "frontend/src/Story.tsx",
         "frontend/tests/subtitle-delivery-v7.spec.ts",
+        "studio/creative_policies.py",
         "studio/story_subtitle_delivery.py",
         "studio/subtitle_styles.py",
         "studio/subtitles.py",
-        "tests/test_story_subtitle_delivery_v7.py"
+        "tests/test_story_subtitle_delivery_v7.py",
+        "tests/test_subtitle_output_profiles_v7.py"
       ],
-      "validation": "python -m pytest tests/test_story_subtitle_delivery_v7.py tests/test_content_language_story.py tests/test_factual_spoken_v7.py tests/test_story_job_archives_v7.py tests/test_story_generation.py tests/test_story_audio_v7.py -q; isolated real API + frontend/tests/subtitle-delivery-v7.spec.ts; npm run build",
+      "validation": "python -m pytest tests/test_story_subtitle_delivery_v7.py tests/test_content_language_story.py tests/test_factual_spoken_v7.py tests/test_story_job_archives_v7.py tests/test_story_generation.py tests/test_story_audio_v7.py -q; isolated real API + frontend/tests/subtitle-delivery-v7.spec.ts; npm run build; python -m pytest tests/test_subtitle_output_profiles_v7.py; isolated real API/Chromium subtitle-delivery-v7.spec.ts --grep \"short and long\"",
       "evidence": [
         "Current source inspection only; repository historical demonstrations are not current-run evidence.",
         "docs/demo/v7/subtitle-delivery/README.md",
         "docs/demo/v7/subtitle-delivery/tests.xml",
         "docs/demo/v7/subtitle-delivery/local-verification.json",
         "docs/demo/v7/subtitle-delivery/browser-verification.json",
-        "docs/demo/v7/subtitle-delivery/output.mp4"
+        "docs/demo/v7/subtitle-delivery/output.mp4",
+        "docs/demo/v7/subtitle-output-profiles/README.md",
+        "docs/demo/v7/subtitle-output-profiles/integrated-tests.xml",
+        "docs/demo/v7/subtitle-output-profiles/verification.json",
+        "docs/demo/v7/subtitle-output-profiles/browser-evidence.json"
       ],
       "missing_work": [
-        "Compatible long/Shorts delivery override migration of frozen creative snapshots; additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
+        "additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ],
       "blockers": [],
-      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed.",
+      "current_state": "Typed independent canonical spoken/display track delivery is implemented in Story and channel settings. Actual EN/AR mov_text streams, ISO639-2 locale labels/default flags, literal UTF-8 packet text and full final cue timing verified; six selected SRT/VTT/ASS sidecars and disabled exports tested. Cache-only delivery changes reuse exact 2/2/2 source media SHA; factual translated hook/commentary/alias retains existing final review and five role checkpoints. Real browser select/reload/render/download/playback and channel save/reload passed. Separate long/Shorts subtitle_delivery resolves through creative v2 into matching quote and actual payload. v1 exact field projection, old completion/profile bytes and native ZIP remain intact; explicit new revision creates v2. Actual 1 vs 2 EN/AR MP4 tracks, saved/reloaded UI values and 2/2/2 unchanged media cache hits verified.",
       "part": "A",
       "source_text": "55.8. Изменение только шрифта/пресета/позиции субтитров запускает лишь нужные\nлокальные этапы. Изменение языка субтитров может потребовать перевода/выравнивания,\nно не новых картинок и I2V. Смена озвучки/её языка может изменить длительности:\nобнови зависимые тайминги и монтаж, не оплачивая неизменный визуальный материал.",
       "audit_file": "docs/requirements/audit-a3.json",
       "remaining": [
-        "Compatible long/Shorts delivery override migration of frozen creative snapshots; additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
+        "additional translated languages beyond current spoken/display pair; equivalent Edits/Faceless delivery; live long-form neural language/semantic/visual quality and Windows acceptance remain unverified."
       ]
     },
     {

@@ -1,0 +1,60 @@
+{
+  "scope": "Synthetic editorial fixtures; real eSpeak/FFmpeg/browser. No live truth or visual-quality claim.",
+  "exported": {
+    "archive_id": "27d2279417d14f43806c37e9a93c70ea",
+    "sha256": "7985a333d8094ebd0106fb6abc3bccbcdbf2b65ee9806fa4b456c834753bde56",
+    "bytes": 5497709,
+    "manifest_digest": "cc4196955bc274a545d2cfcb620c80285ffb25e633e080c23ed47a87e544f4b6",
+    "cache_entries": 7,
+    "paid_calls": 0,
+    "url": "/api/story/archives/exports/27d2279417d14f43806c37e9a93c70ea"
+  },
+  "inspected": {
+    "archive_sha256": "7985a333d8094ebd0106fb6abc3bccbcdbf2b65ee9806fa4b456c834753bde56",
+    "manifest_digest": "cc4196955bc274a545d2cfcb620c80285ffb25e633e080c23ed47a87e544f4b6",
+    "source_job_id": "3ae7f3a822df44d38d8d5057b2fd8353",
+    "title": "Unterricht",
+    "cache_entries": 7,
+    "profiles_included": false,
+    "factual_proof_included": true,
+    "prior_external_origins": 1,
+    "authentication": "external_history_not_authenticated",
+    "requires_explicit_acceptance": true,
+    "paid_calls": 0,
+    "source_files_preserved": true,
+    "ready_to_generate": false,
+    "upload_id": "3ac1507528b141568ecbb0e945cc7f8b"
+  },
+  "external_history": [
+    {
+      "archive_sha256": "153969716d47e8fad6ef05c0112d716b74996b32a215b7897468f4d248262d88",
+      "manifest_digest": "120e6a63c7799814c8d3bd9d7fa0c61da04ae236567327436b92b5577f44a856",
+      "factual_digest": "8ec2a3784f8227a0d94772b207cfb5242c8340b84f8e4098732516a07d8855f6",
+      "source_job_id": "7c32a58f5e854154ac070e2bb40843bd",
+      "local_job_id": "b4b92614749740b3b9520c9abce254f8",
+      "accepted_at": "2026-10-17T22:56:48.449102+00:00",
+      "authentication": "external_history_not_authenticated"
+    },
+    {
+      "archive_sha256": "7985a333d8094ebd0106fb6abc3bccbcdbf2b65ee9806fa4b456c834753bde56",
+      "manifest_digest": "cc4196955bc274a545d2cfcb620c80285ffb25e633e080c23ed47a87e544f4b6",
+      "factual_digest": "8ec2a3784f8227a0d94772b207cfb5242c8340b84f8e4098732516a07d8855f6",
+      "source_job_id": "3ae7f3a822df44d38d8d5057b2fd8353",
+      "local_job_id": "840c0e6db5c74ef89d9c20fd997e2d7c",
+      "accepted_at": "2026-10-17T22:58:28.232340+00:00",
+      "authentication": "external_history_not_authenticated"
+    }
+  ],
+  "imported_job_id": "840c0e6db5c74ef89d9c20fd997e2d7c",
+  "rebuilt_job_id": "8ec748290de04bd0a443c60dd49a35e2",
+  "cache_hits": {
+    "audio": 1,
+    "images": 1,
+    "motion": 1
+  },
+  "exact_final_spoken_proof": true,
+  "foreign_episodes_imported": 0,
+  "provider_calls": 0,
+  "full_audio_video_decode": true,
+  "output_sha256": "dd37b3276f9aeb2283d5496970d0e361ca04e3874f0ce02cfad02bedcec11d06"
+}

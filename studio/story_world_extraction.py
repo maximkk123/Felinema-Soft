@@ -20,7 +20,11 @@ class Strict(BaseModel):
 
 class WorldExtractionConfig(Strict):
     mode:Literal['off','review']='off'
-    max_source_characters:int=Field(30000,ge=100,le=60000,strict=True)
+    max_source_characters:int=Field(30000,ge=100,le=1000000,strict=True)
+    chunk_source_characters:int=Field(6000,ge=1000,le=60000,strict=True)
+    max_chunks:int=Field(20,ge=1,le=200,strict=True)
+    overlap_blocks:int=Field(1,ge=0,le=3,strict=True)
+    analysis_revision:int=Field(0,ge=0,le=1000000,strict=True)
     max_output_tokens:int=Field(8192,ge=1024,le=32768,strict=True)
     max_cost_usd:float=Field(.5,gt=0,le=100)
 
@@ -90,7 +94,7 @@ def validate_candidate(config,source,payload):
             required.add((card.entity_id,field))
             proof=proofs.get((card.entity_id,field))
             first_visible=next((index for index,scene in enumerate(candidate.world.scenes) if card.entity_id in scene.visible_entity_ids),len(blocks))
-            if proof and list(blocks).index(proof.block_id)>first_visible:raise ValueError('Начальное свойство ссылается на будущий блок после первого появления; оформите изменение переходом.')
+            if field.startswith('/initial/') and proof and list(blocks).index(proof.block_id)>first_visible:raise ValueError('Начальное свойство ссылается на будущий блок после первого появления; оформите изменение переходом.')
     if set(proofs)!=required:raise ValueError('Каждое новое начальное свойство и имя должны иметь точное основание; лишние основания запрещены.')
     for scene in config.world_state.scenes:
         target=next((item for item in candidate.world.scenes if item.block_id==scene.block_id),None)
@@ -100,14 +104,25 @@ def validate_candidate(config,source,payload):
     return candidate,report
 
 
-def extraction_quote(config,*,data_dir=None):
+def extraction_quote(config,*,data_dir=None,source=None,plan=None):
     settings=config.world_extraction;provider=config.resolved_text_provider();errors=[]
     if settings.mode=='off':return {'stage':'world_extract','units':0,'estimated_usd':0.,'price_status':'disabled','errors':[]}
     known=sum(len(block.text) for block in config.story_blocks) if config.story_blocks else len(config.script_text) if config.input_mode=='script' and not config.adapt_script else None
     if known is not None and known>settings.max_source_characters:errors.append('Полный сценарий превышает явный предел извлечения мира; текст не сокращён.')
     if provider=='local_model' and settings.max_output_tokens>8192:errors.append('Локальный JSON-адаптер поддерживает до 8192 токенов; уменьшите явный предел ответа.')
     if provider=='local_rules':errors.append('Локальные правила не извлекают смысл мира; выберите подключённую текстовую модель.')
-    amount=None;status='unknown';model=None
+    units=1;planned=None
+    try:
+        from .story_world_chunks import plan_chunks
+        if source is not None:planned=plan or plan_chunks(source,settings)
+        elif config.story_blocks and config.input_mode=='script' and not config.adapt_script:
+            planned=plan_chunks(source_snapshot(config.script_text,[{'block_id':b.block_id,'narration':b.text} for b in config.story_blocks]),settings)
+        if planned:units=planned['calls']
+        elif known is None or known>settings.chunk_source_characters:
+            parts=min(config.generation_count,settings.max_chunks)
+            units=parts+(1 if parts>1 else 0)
+    except ValueError as exc:errors.append(str(exc))
+    amount=None;status='unknown';model=None;components=[]
     if provider=='local_model':amount=0.;status='local_no_api_charge';model=config.local_text_model
     elif provider=='openai':amount=config.openai_text.reservation_usd_per_call;status='conservative_user_reservation';model=config.openai_text.model
     elif provider=='fal':
@@ -119,16 +134,24 @@ def extraction_quote(config,*,data_dir=None):
         else:errors.append('Тариф извлечения мира не подтверждён.')
     elif provider=='gemini':
         from autotube.gemini import gemini_estimate
-        quote=gemini_estimate(config.gemini,calls=1,input_characters=settings.max_source_characters+40000)
-        amount=quote['estimated_usd'];status=quote['price_status'];model=config.gemini.model;errors.extend(quote['errors'])
-    if amount is not None and amount>settings.max_cost_usd:errors.append('Резерв одного полного анализа превышает лимит извлечения мира.')
-    return {'stage':'world_extract','units':1,'unit':'full_script_request','estimated_usd':amount,'price_status':status,'provider':provider,'model':model,'errors':errors,'max_source_characters':settings.max_source_characters,'max_output_tokens':settings.max_output_tokens,'max_cost_usd':settings.max_cost_usd,'semantic_accuracy_verified':False}
+        quote=gemini_estimate(config.gemini,calls=units,input_characters=settings.max_source_characters+120000)
+        amount=quote['estimated_usd']/units if quote['estimated_usd'] is not None else None;status=quote['price_status'];model=config.gemini.model;errors.extend(quote['errors']);components=quote.get('components',[])
+    unit_amount=amount
+    if amount is not None:amount=round(amount*units,9)
+    if amount is not None and amount>settings.max_cost_usd:errors.append('Резерв всех частей и согласования превышает лимит извлечения мира.')
+    return {'stage':'world_extract','units':units,'unit':'bounded_model_request','unit_estimated_usd':unit_amount,'components':components,'plan':planned,'plan_status':'exact' if planned else 'conservative_prepared_source_bound','estimated_usd':amount,'price_status':status,'provider':provider,'model':model,'errors':errors,'max_source_characters':settings.max_source_characters,'max_output_tokens':settings.max_output_tokens,'max_cost_usd':settings.max_cost_usd,'semantic_accuracy_verified':False}
+
+
+def semantic_settings(settings):
+    value=settings.model_dump(include={'mode','max_output_tokens'})
+    if settings.analysis_revision:value['analysis_revision']=settings.analysis_revision
+    return value
 
 
 def _binding(config,source):
     from autotube.story import _prepared_script_identity
     return {'preparation_sha256':digest(_prepared_script_identity(config)),** {'version':VERSION,'source_sha256':source['sha256'],'baseline_world_sha256':digest(config.world_state.model_dump(mode='json')),
-        'settings':config.world_extraction.model_dump(exclude={'max_cost_usd','max_source_characters'}),'provider':config.resolved_text_provider(),
+        'settings':semantic_settings(config.world_extraction),'provider':config.resolved_text_provider(),
         'model':config.gemini.model if config.resolved_text_provider()=='gemini' else config.openai_text.model if config.resolved_text_provider()=='openai' else config.local_text_model if config.resolved_text_provider()=='local_model' else config.text_model,
         'character_mode':config.character_mode,'provider_profile':config.openai_text.model_dump(include={'model','max_output_tokens','key_env'}) if config.resolved_text_provider()=='openai' else config.gemini.model_dump(include={'model','max_output_tokens','project_id','profile_id','key_env'}) if config.resolved_text_provider()=='gemini' else {'endpoint':config.local_text_endpoint} if config.resolved_text_provider()=='local_model' else {}}}
 
@@ -167,6 +190,9 @@ def read_extraction(directory,ident):
         expected='world-response-'+value['identity']+'.json'
         response=path.parent/expected
         if value['response_file']!=expected or not response.is_file() or response.is_symlink() or hashlib.sha256(response.read_bytes()).hexdigest()!=value.get('response_sha256'):raise ValueError('Исходный ответ модели мира повреждён; новая оплата запрещена.')
+    if value.get('plan'):
+        from .story_world_chunks import read_part_proofs
+        read_part_proofs(path.parent,value)
     return value
 
 
@@ -189,7 +215,15 @@ def run_extraction(config,narration,scenes,output_dir,ctx,text_client):
                 return compiled_config(config,source,candidate.world)
         else:
             if config.generation_policy=='cache_only':raise ValueError('Готового анализа мира нет; cache_only не вызывает модель.')
-            quote=extraction_quote(config,data_dir=ctx.data_dir)
+            from .story_world_chunks import plan_chunks,run_chunked
+            # Preserve an already submitted legacy single request after upgrade.
+            from .cloud import BudgetLedger
+            with BudgetLedger(ctx.data_dir).connect() as db:
+                legacy=db.execute('SELECT 1 FROM operations WHERE job_id=? AND stage=?',(ctx.job_id,'world_extract:'+identity)).fetchone()
+            plan={'parts':[{}],'calls':1} if legacy else plan_chunks(source,config.world_extraction)
+            if (saved.get('identity')==identity and saved.get('plan')) or (len(plan['parts'])>1 and not legacy):
+                return run_chunked(config,source,binding,identity,plan,root,ctx,text_client,saved)
+            quote=extraction_quote(config,data_dir=ctx.data_dir,source=source,plan={**plan,'calls':1} if legacy else plan)
             if len(source['narration'])>config.world_extraction.max_source_characters:raise ValueError('Полный сценарий превышает разрешённый предел; анализ не отправлен.')
             prompt=_prompt(config,source)
             if len(prompt)>config.world_extraction.max_source_characters+40000:raise ValueError('Полный запрос мира превышает объявленную границу; автоматического усечения нет.')

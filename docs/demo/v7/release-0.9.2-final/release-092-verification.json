@@ -1,0 +1,35 @@
+{
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "branch": "codex/release-0.9.2",
+  "version": "0.9.2",
+  "source_snapshot": "immutable Git archive with matching frontend build",
+  "python_tests": {
+    "passed": 1276,
+    "failed": 0,
+    "skipped": [
+      {
+        "test": "tests.test_camera_analysis.test_real_photo_face_and_stylized_missed_face_are_not_universal_claims",
+        "reason": "Optional installed Matplotlib photo/OpenCV required; no download."
+      },
+      {
+        "test": "tests.test_local_images_inference_v7.test_actual_offline_diffusers_load_inference_and_keyless_cache",
+        "reason": "Optional isolated Diffusers runtime required; no automatic package/model download"
+      }
+    ],
+    "total": 1278,
+    "pytest_seconds": 582.61,
+    "exit_code": 0
+  },
+  "source_headless": "passed; version/worker/FFmpeg/ffprobe checked",
+  "frontend_build": "passed; 2.71 seconds; metadata 0.9.2; no dependency changes",
+  "source_archive": "built and inspected; see release-092-source-archive.json",
+  "windows": "not validated in Linux; exact-tag Windows Actions still required",
+  "github_publication": "not performed by this agent; root owns new tag/push/publishing",
+  "artifacts": {
+    "release-092-source-tests.xml": "3f8f4d450910a452e595bebbf9280dfc0591e982a83f6b70b60ef7098193fd7c",
+    "release-092-snapshot.json": "1038d4b9f2bf4b7e73fadf1abe7ca793199871be3b5b08e22a5417e520a4503d",
+    "release-092-headless-report.json": "869ec444338a3f5816beb17f8dc688273035e97e379aa87b33353e4df12b9f06",
+    "release-092-source-archive.json": "adcf417e0646cd0dbd5968b7479fd1513fcb4e91fd89226ef6189a22b6f3518f"
+  },
+  "next": "Publish only after root review and exact-tag CI; preserve v0.9.0/v0.9.1, test gates and immutable asset checks."
+}

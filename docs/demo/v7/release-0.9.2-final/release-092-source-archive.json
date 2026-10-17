@@ -1,0 +1,25 @@
+{
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "archive": "Felinema-0.9.2-source.zip",
+  "sha256": "cbcec8fe2391baf5594ae6e91cfe29e481be7cb7d4d4b93dcb536119ef19b1fa",
+  "bytes": 22401871,
+  "files": 1158,
+  "required_files": [
+    "studio/cloud.py",
+    "scripts/release_progress.py",
+    "scripts/release_receipt.py",
+    "tests/test_ledger_initialization.py",
+    "tests/test_release_progress.py",
+    "pyproject.toml",
+    "uv.lock",
+    "frontend/package.json",
+    "desktop/version_info.txt",
+    "desktop/installer.iss",
+    "docs/releases/v0.9.2.md",
+    "assets/fonts/NotoSansCJK-Regular.ttc",
+    "assets/fonts/DejaVu-LICENSE.txt"
+  ],
+  "dependency_upgrades": false,
+  "release_tag_created": false,
+  "publication": "not performed; parent owns exact-tag checks and publication"
+}

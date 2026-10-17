@@ -1,6 +1,6 @@
 {
   "scope": "Actual browser queued pause, CAS scene edit and same-ID resume; real local procedural media/TTS/FFmpeg. Active-stage drain proved separately in Python integration; no paid live acceptance.",
-  "job_id": "471e84de53634385a955bfaeaf7a1ec3",
+  "job_id": "fbf7a234d92c471f9dff9c42d1fa44a1",
   "revision": 1,
   "saved_config": {
     "adapt_script": false,
@@ -589,14 +589,21 @@
             "path": "pipeline.profile_id",
             "reason": "Сохранённое значение; нового автоматического предложения нет.",
             "source": "saved_user_settings"
+          },
+          {
+            "effective": null,
+            "mode": "inherited",
+            "path": "subtitle_delivery",
+            "reason": "Сохранённое значение; нового автоматического предложения нет.",
+            "source": "saved_user_settings"
           }
         ],
-        "effective_sha256": "f556b664f909a12268ed0cc732e5186cbfb46682eaab87a9063e6944b78cc8fd",
+        "effective_sha256": "3351193ac3043a2f8672df97a02183395743446e8b1ee3d2adad369bfab9c31c",
         "layers": [
           "saved_user_settings"
         ],
         "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-        "snapshot_sha256": "5833e8a1f76ad4d2fc3d6bdbdc10599f3589af4d0c549ac246ee8417c9ef8000",
+        "snapshot_sha256": "e43cae6f3df449cf6a83a889a302a2f57d5e93f0c43095bff8793d2cdbb35bb5",
         "values": {
           "adapt_script": false,
           "animated_scene_count": null,
@@ -705,6 +712,7 @@
             }
           ],
           "style_profile": {},
+          "subtitle_delivery": null,
           "subtitle_style": null,
           "subtitles": true,
           "target_duration_seconds": 12,
@@ -735,7 +743,7 @@
           "visual_style": "cozy cinematic illustration",
           "voice": "ru"
         },
-        "version": 1
+        "version": 2
       },
       "version": 1
     },
@@ -878,7 +886,7 @@
         "candidate_ids": [
           "P6"
         ],
-        "checked_at": "2026-10-17T21:29:48.792136+00:00",
+        "checked_at": "2026-10-17T23:00:53.115631+00:00",
         "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
         "selected_id": "P6",
         "selection_mode": "manual",
@@ -937,6 +945,7 @@
     "style_profile": {},
     "subtitle_color": "#FFFFFF",
     "subtitle_cues": null,
+    "subtitle_delivery": null,
     "subtitle_font_size": 48,
     "subtitle_position": "bottom",
     "subtitle_style": null,
@@ -984,6 +993,12 @@
     "visual_references": [],
     "visual_style": "cozy cinematic illustration",
     "voice": "ru",
+    "world_extraction": {
+      "max_cost_usd": 0.5,
+      "max_output_tokens": 8192,
+      "max_source_characters": 30000,
+      "mode": "off"
+    },
     "world_state": {
       "entities": [],
       "id": "story-world",
@@ -993,7 +1008,7 @@
     }
   },
   "history": {
-    "job_id": "471e84de53634385a955bfaeaf7a1ec3",
+    "job_id": "fbf7a234d92c471f9dff9c42d1fa44a1",
     "revision": 1,
     "status": "completed",
     "entries": [
@@ -1586,14 +1601,21 @@
                   "path": "pipeline.profile_id",
                   "reason": "Сохранённое значение; нового автоматического предложения нет.",
                   "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "subtitle_delivery",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
                 }
               ],
-              "effective_sha256": "f556b664f909a12268ed0cc732e5186cbfb46682eaab87a9063e6944b78cc8fd",
+              "effective_sha256": "3351193ac3043a2f8672df97a02183395743446e8b1ee3d2adad369bfab9c31c",
               "layers": [
                 "saved_user_settings"
               ],
               "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-              "snapshot_sha256": "5833e8a1f76ad4d2fc3d6bdbdc10599f3589af4d0c549ac246ee8417c9ef8000",
+              "snapshot_sha256": "e43cae6f3df449cf6a83a889a302a2f57d5e93f0c43095bff8793d2cdbb35bb5",
               "values": {
                 "adapt_script": false,
                 "animated_scene_count": null,
@@ -1702,6 +1724,7 @@
                   }
                 ],
                 "style_profile": {},
+                "subtitle_delivery": null,
                 "subtitle_style": null,
                 "subtitles": true,
                 "target_duration_seconds": 12,
@@ -1732,7 +1755,7 @@
                 "visual_style": "cozy cinematic illustration",
                 "voice": "ru"
               },
-              "version": 1
+              "version": 2
             },
             "version": 1
           },
@@ -1875,7 +1898,7 @@
               "candidate_ids": [
                 "P6"
               ],
-              "checked_at": "2026-10-17T21:29:48.792136+00:00",
+              "checked_at": "2026-10-17T23:00:53.115631+00:00",
               "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
               "selected_id": "P6",
               "selection_mode": "manual",
@@ -1934,6 +1957,7 @@
           "style_profile": {},
           "subtitle_color": "#FFFFFF",
           "subtitle_cues": null,
+          "subtitle_delivery": null,
           "subtitle_font_size": 48,
           "subtitle_position": "bottom",
           "subtitle_style": null,
@@ -1981,6 +2005,12 @@
           "visual_references": [],
           "visual_style": "cozy cinematic illustration",
           "voice": "ru",
+          "world_extraction": {
+            "max_cost_usd": 0.5,
+            "max_output_tokens": 8192,
+            "max_source_characters": 30000,
+            "mode": "off"
+          },
           "world_state": {
             "entities": [],
             "id": "story-world",
@@ -1989,7 +2019,7 @@
             "version": 1
           }
         },
-        "created": "2026-10-17T21:29:50.968371+00:00",
+        "created": "2026-10-17T23:00:57.880626+00:00",
         "snapshot": null
       },
       {
@@ -2581,14 +2611,21 @@
                   "path": "pipeline.profile_id",
                   "reason": "Сохранённое значение; нового автоматического предложения нет.",
                   "source": "saved_user_settings"
+                },
+                {
+                  "effective": null,
+                  "mode": "inherited",
+                  "path": "subtitle_delivery",
+                  "reason": "Сохранённое значение; нового автоматического предложения нет.",
+                  "source": "saved_user_settings"
                 }
               ],
-              "effective_sha256": "0d10111d1b79632a888b1071f34160affa0c2770330c4e8b3852a6a4c52e070c",
+              "effective_sha256": "2a30d1b64df347f8e99ec006a157b3e1d4bb88a1846d39806490a47b5a1d23ea",
               "layers": [
                 "saved_user_settings"
               ],
               "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-              "snapshot_sha256": "b023ba57e9f06ecb1ba044f7d2dfb64d7b6d65dfe4af9f74954d57bb20b4a77c",
+              "snapshot_sha256": "83c22f1f09d41009e7ffc0e5ac9ebf05011454c0a8b45f1642afb7801abba249",
               "values": {
                 "adapt_script": false,
                 "animated_scene_count": null,
@@ -2697,6 +2734,7 @@
                   }
                 ],
                 "style_profile": {},
+                "subtitle_delivery": null,
                 "subtitle_style": null,
                 "subtitles": true,
                 "target_duration_seconds": 12,
@@ -2727,7 +2765,7 @@
                 "visual_style": "cozy cinematic illustration",
                 "voice": "ru"
               },
-              "version": 1
+              "version": 2
             },
             "version": 1
           },
@@ -2870,7 +2908,7 @@
               "candidate_ids": [
                 "P6"
               ],
-              "checked_at": "2026-10-17T21:29:48.792136+00:00",
+              "checked_at": "2026-10-17T23:00:53.115631+00:00",
               "policy_sha256": "f1bbd43dc6986827b5b1519d0bdc40d2d90da828c1bbe9dd638d5efc78ff2f70",
               "selected_id": "P6",
               "selection_mode": "manual",
@@ -2929,6 +2967,7 @@
           "style_profile": {},
           "subtitle_color": "#FFFFFF",
           "subtitle_cues": null,
+          "subtitle_delivery": null,
           "subtitle_font_size": 48,
           "subtitle_position": "bottom",
           "subtitle_style": null,
@@ -2976,6 +3015,12 @@
           "visual_references": [],
           "visual_style": "cozy cinematic illustration",
           "voice": "ru",
+          "world_extraction": {
+            "max_cost_usd": 0.5,
+            "max_output_tokens": 8192,
+            "max_source_characters": 30000,
+            "mode": "off"
+          },
           "world_state": {
             "entities": [],
             "id": "story-world",
@@ -2984,17 +3029,17 @@
             "version": 1
           }
         },
-        "created": "2026-10-17T21:29:48.839778+00:00",
+        "created": "2026-10-17T23:00:53.285540+00:00",
         "snapshot": {
-          "bytes": 25856,
-          "file": "history/revision-000000-a8e201d93f5c4b938313e2c01ac22c8e.zip",
-          "sha256": "84f8c01df84ca5a50c8904f8dd697b4298c2d57226f863ce05c7b5b92d07b141"
+          "bytes": 26237,
+          "file": "history/revision-000000-ab2d1fb54b9c4e5d8ef74826ccd86fcf.zip",
+          "sha256": "cc105e0bc0095d84d6876d09cc1ebae95c6bda62b8407cfaa509c6422c16ae04"
         }
       }
     ]
   },
   "cards": {
-    "job_id": "471e84de53634385a955bfaeaf7a1ec3",
+    "job_id": "fbf7a234d92c471f9dff9c42d1fa44a1",
     "job_status": "completed",
     "status": "rendered_and_decoded",
     "scenes": [
@@ -3021,7 +3066,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/home/media/image/0",
+          "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/home/media/image/0",
           "seed": 42
         },
         "voice": {
@@ -3033,7 +3078,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/home/media/voice/0"
+          "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/home/media/voice/0"
         },
         "clips": [
           {
@@ -3077,7 +3122,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/home/media/clip/0",
+            "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/home/media/clip/0",
             "seed": 42
           }
         ],
@@ -3132,7 +3177,7 @@
           "duration": 0,
           "provider": "demo",
           "ai_generated": null,
-          "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/sea/media/image/0",
+          "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/sea/media/image/0",
           "seed": 43
         },
         "voice": {
@@ -3144,7 +3189,7 @@
           "padding_seconds": 0,
           "provider": null,
           "ai_generated": null,
-          "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/sea/media/voice/0"
+          "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/sea/media/voice/0"
         },
         "clips": [
           {
@@ -3188,7 +3233,7 @@
             "requested_motion_mode": "demo",
             "provider": "local_procedural_demo",
             "ai_generated": false,
-            "url": "/api/story/jobs/471e84de53634385a955bfaeaf7a1ec3/scenes/sea/media/clip/0",
+            "url": "/api/story/jobs/fbf7a234d92c471f9dff9c42d1fa44a1/scenes/sea/media/clip/0",
             "seed": 1042
           }
         ],
@@ -3236,7 +3281,7 @@
         "text": "Кот уснул у окна.",
         "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Кот уснул у окна.",
         "visual_review": {
-          "source_id": "c02c342c6e13f47b210871e30025a87c2fe123bc74d87cec04914911f7c5a5ad",
+          "source_id": "93d7ba47b938d883599b50c8b6d687b07f7f0a356ee95b168444ff4f83e88d4b",
           "approved_for": null
         },
         "voice_revision": 0,
@@ -3256,7 +3301,7 @@
         "text": "Море шумит у далёкого маяка.",
         "visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Море шумит у далёкого маяка.",
         "visual_review": {
-          "source_id": "7096db62a7752fb01aa455f8f2486b034acee53d4743ec29442f659502d27427",
+          "source_id": "9612d2eaccd33762defe03b3e843c4c10857318a0f51a24340e8665e5da25326",
           "approved_for": null
         },
         "voice_revision": 0,

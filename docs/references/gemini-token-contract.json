@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-10-17",
+  "references": [
+    {
+      "url": "https://github.com/googleapis/googleapis/blob/e7513c828b8db536fa12fc5493d541f323aedf90/google/ai/generativelanguage/v1beta/generative_service.proto",
+      "local_sha256": "c64e082244f326e528d474d7b78834c2439bdc49811645aa3291dfb12d4499c3",
+      "contract": [
+        "CountTokensRequest.generate_content_request includes the full GenerateContentRequest; it is an alternative to contents-only input.",
+        "CountTokensResponse.total_tokens counts prompt tokens.",
+        "GenerationConfig.max_output_tokens bounds response candidate tokens. ThinkingConfig.thinking_budget bounds thoughts tokens separately.",
+        "GenerateContentResponse.usage_metadata exposes prompt/candidates/thoughts/tool-use counters, not a paid invoice."
+      ]
+    },
+    {
+      "url": "https://github.com/google-gemini/cookbook/blob/ec8ec410e29a5c4cd79237fad1df6f5dd6b6f8a4/quickstarts/Get_started_thinking.ipynb",
+      "local_sha256": "89187afcfb4cfe4fd31c49a6e2f9488ba420a435f659e1b66039814065ccb29a",
+      "contract": [
+        "The official historical guide lists gemini-2.5-flash and gemini-2.5-pro.",
+        "Gemini 2.5 Flash thinking_budget range 0..24576; Gemini 2.5 Pro 128..32768.",
+        "A fixed thinking budget is a maximum token allowance. Adaptive default is not used as a numeric ceiling."
+      ]
+    }
+  ],
+  "limits": "Schema/model capability evidence only. Does not prove current availability, API pricing, free CountTokens, account entitlement, usage settlement or semantic quality. No provider API calls were made."
+}

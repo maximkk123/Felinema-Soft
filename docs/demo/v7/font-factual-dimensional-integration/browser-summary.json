@@ -1,0 +1,65 @@
+{
+  "code_commit": "d78d8e4c0022aae7a6035590916a8d0e2661ebdc",
+  "tracked_changes": [
+    "scripts/verify_browser_groups.py",
+    "studio/story_subtitle_delivery.py"
+  ],
+  "groups": {
+    "general": {
+      "files": [
+        "account-dimensional-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-font-factual-dimensional-merged-20261017/general/data",
+      "url": "http://127.0.0.1:40183",
+      "permanent_worker": true,
+      "report": "/workspace/felinema-v7-evidence/browser-font-factual-dimensional-merged-20261017/general/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "factual-story-archives-v7": {
+      "files": [
+        "factual-story-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-font-factual-dimensional-merged-20261017/factual-story-archives-v7/fixture/source",
+      "url": "http://127.0.0.1:45649",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-font-factual-dimensional-merged-20261017/factual-story-archives-v7/tests.xml",
+      "api_model_fixture": "Synthetic editorial replies in fresh native-dispatch seed; real API/worker/media",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "imported-subtitle-fonts": {
+      "files": [
+        "imported-subtitle-fonts.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-font-factual-dimensional-merged-20261017/imported-subtitle-fonts/imported-font-browser-data",
+      "url": "http://127.0.0.1:37971",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-font-factual-dimensional-merged-20261017/imported-subtitle-fonts/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": true
+}

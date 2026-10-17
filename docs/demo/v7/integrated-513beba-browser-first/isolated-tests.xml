@@ -1,0 +1,188 @@
+<testsuites id="" name="" tests="19" failures="2" skipped="0" errors="0" time="538.446521">
+<testsuite name="brand-test-video-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="1" skipped="0" time="15.49" errors="0">
+<testcase name="brand draft to own-script estimate and decoded test video survives reload" classname="brand-test-video-v7.spec.ts" time="15.49">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright/brand-test-video-v7-brand--9ea65--test-video-survives-reload/test-failed-1.png]]
+
+[[ATTACHMENT|playwright/brand-test-video-v7-brand--9ea65--test-video-survives-reload/error-context.md]]
+
+[[ATTACHMENT|playwright/brand-test-video-v7-brand--9ea65--test-video-survives-reload/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  brand-test-video-v7.spec.ts:8:1 › brand draft to own-script estimate and decoded test video survives reload 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('brand-projects').getByAltText('Шапка на телефоне', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('brand-projects').getByAltText('Шапка на телефоне', { exact: true }) with timeout 5000ms
+      - waiting for getByTestId('brand-projects').getByAltText('Шапка на телефоне', { exact: true })
+
+
+      28 |   await panel.getByRole("button", { name: "Выбрать локальную пробу · без API", exact: true }).click();
+      29 |   await panel.getByRole("button", { name: "Подготовить файлы шаблона · $0 API", exact: true }).click();
+    > 30 |   await expect(panel.getByAltText("Шапка на телефоне", { exact: true })).toBeVisible();
+         |                                                                          ^
+      31 |   const projectId = await panel.getByLabel("Сохранённый проект оформления", { exact: true }).inputValue();
+      32 |   const project = await (await request.get(`/api/autotube/onboarding-projects/${projectId}`)).json();
+      33 |   expect(project.kit_current).toBe(true);
+        at /workspace/Felinema-Soft/frontend/tests/brand-test-video-v7.spec.ts:30:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-513beba-all/isolated/playwright/brand-test-video-v7-brand--9ea65--test-video-survives-reload/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../felinema-v7-evidence/browser-integrated-513beba-all/isolated/playwright/brand-test-video-v7-brand--9ea65--test-video-survives-reload/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-513beba-all/isolated/playwright/brand-test-video-v7-brand--9ea65--test-video-survives-reload/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../felinema-v7-evidence/browser-integrated-513beba-all/isolated/playwright/brand-test-video-v7-brand--9ea65--test-video-survives-reload/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="camera-composition-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="44.045" errors="0">
+<testcase name="CPU camera uses actual block/result images, persists regions and ignores stale preview" classname="camera-composition-v7.spec.ts" time="44.045">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="content-languages-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="2" failures="0" skipped="0" time="77.742" errors="0">
+<testcase name="four independent Story languages preserve the original through real playback and reload" classname="content-languages-v7.spec.ts" time="62.564">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel default language profile persists without rewriting source language or episode overrides" classname="content-languages-v7.spec.ts" time="15.178">
+</testcase>
+</testsuite>
+<testsuite name="creative-policies-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="2" failures="0" skipped="0" time="47.229" errors="0">
+<testcase name="Story pins and ranges persist in project and actual frozen local render" classname="creative-policies-v7.spec.ts" time="36.059">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel policies and independent Shorts/long overrides survive save and reload" classname="creative-policies-v7.spec.ts" time="11.17">
+</testcase>
+</testsuite>
+<testsuite name="story-audio-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="37.552" errors="0">
+<testcase name="Story music and commentary survive real rendering and local volume rebuild" classname="story-audio-v7.spec.ts" time="37.552">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-job-revisions-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="14.866" errors="0">
+<testcase name="same Story job pauses, saves one scene with CAS history and resumes to a real complete video" classname="story-job-revisions-v7.spec.ts" time="14.866">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="2" failures="1" skipped="0" time="41.621" errors="0">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="15.332">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright/story-nested-rebuild-v7-fa-6395d-ithout-changing-the-episode/test-failed-1.png]]
+
+[[ATTACHMENT|playwright/story-nested-rebuild-v7-fa-6395d-ithout-changing-the-episode/error-context.md]]
+
+[[ATTACHMENT|playwright/story-nested-rebuild-v7-fa-6395d-ithout-changing-the-episode/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<failure message="{&quot;detail&quot;:[{&quot;loc&quot;:[&quot;animation_resolution&quot;],&quot;msg&quot;:&quot;Input should be &apos;160p&apos;, &apos;480p&apos;, &apos;720p&apos;, &apos;1080p&apos; or &apos;2160p&apos;&quot;,&quot;type&quot;:&quot;literal_error&quot;},{&quot;loc&quot;:[&quot;output_resolution&quot;],&quot;msg&quot;:&quot;Input should be &apos;480p&apos;, &apos;720p&apos;, &apos;1080p&apos;, &apos;1440p&apos; or &apos;2160p&apos;&quot;,&quot;type&quot;:&quot;literal_error&quot;},{&quot;loc&quot;:[&quot;fit&quot;],&quot;msg&quot;:&quot;Input should be &apos;pad&apos; or &apos;crop&apos;&quot;,&quot;type&quot;:&quot;literal_error&quot;},{&quot;loc&quot;:[&quot;subtitles&quot;],&quot;msg&quot;:&quot;Input should be a valid boolean&quot;,&quot;type&quot;:&quot;bool_type&quot;},{&quot;loc&quot;:[&quot;autocut&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;automation&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;banners&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;clips&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;ducking&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;edits&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;effects&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;faceless&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;format&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;music_id&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;music_volume&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;name&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;normalize&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;overlays&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;publishing&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;quality&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;renderer&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;source_volume&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;transition&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;transition_duration&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;},{&quot;loc&quot;:[&quot;version&quot;],&quot;msg&quot;:&quot;Extra inputs are not permitted&quot;,&quot;type&quot;:&quot;extra_forbidden&quot;}]}" type="expect.toBeTruthy">
+<![CDATA[  story-nested-rebuild-v7.spec.ts:8:3 › faceless: saved scene cards survive reload and rebuild locally without changing the episode 
+
+    Error: {"detail":[{"loc":["animation_resolution"],"msg":"Input should be '160p', '480p', '720p', '1080p' or '2160p'","type":"literal_error"},{"loc":["output_resolution"],"msg":"Input should be '480p', '720p', '1080p', '1440p' or '2160p'","type":"literal_error"},{"loc":["fit"],"msg":"Input should be 'pad' or 'crop'","type":"literal_error"},{"loc":["subtitles"],"msg":"Input should be a valid boolean","type":"bool_type"},{"loc":["autocut"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["automation"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["banners"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["clips"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["ducking"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["edits"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["effects"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["faceless"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["format"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["music_id"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["music_volume"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["name"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["normalize"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["overlays"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["publishing"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["quality"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["renderer"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["source_volume"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["transition"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["transition_duration"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"},{"loc":["version"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]}
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      76 |     await page.getByRole("button",{name:"Пересобрать из готовых материалов",exact:true}).click();
+      77 |     const response = await rebuiltResponse;
+    > 78 |     expect(response.ok(),await response.text()).toBeTruthy();
+         |                                                 ^
+      79 |     const queued = await response.json(); work();
+      80 |     const rebuilt = await (await request.get(`/api/jobs/${queued.id}`)).json();
+      81 |     expect(rebuilt.status,rebuilt.error).toBe("completed");
+        at /workspace/Felinema-Soft/frontend/tests/story-nested-rebuild-v7.spec.ts:78:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-513beba-all/isolated/playwright/story-nested-rebuild-v7-fa-6395d-ithout-changing-the-episode/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../felinema-v7-evidence/browser-integrated-513beba-all/isolated/playwright/story-nested-rebuild-v7-fa-6395d-ithout-changing-the-episode/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-513beba-all/isolated/playwright/story-nested-rebuild-v7-fa-6395d-ithout-changing-the-episode/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../felinema-v7-evidence/browser-integrated-513beba-all/isolated/playwright/story-nested-rebuild-v7-fa-6395d-ithout-changing-the-episode/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="26.289">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-pipelines-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="2" failures="0" skipped="0" time="45.738" errors="0">
+<testcase name="pipeline preview, constraints and templates persist; actual P7/P8 retain authored source IDs" classname="story-pipelines-v7.spec.ts" time="35.628">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="finite cheapest proposal and two-scene P8 selection persist without starting generation" classname="story-pipelines-v7.spec.ts" time="10.11">
+</testcase>
+</testsuite>
+<testsuite name="story-reference-execution-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="32.635" errors="0">
+<testcase name="Measured rhythm preview, explicit apply, full voiced Story and cache-only replay" classname="story-reference-execution-v7.spec.ts" time="32.635">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-reference-unified-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="34.069" errors="0">
+<testcase name="Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild" classname="story-reference-unified-v7.spec.ts" time="34.069">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-scene-editor-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="38.817" errors="0">
+<testcase name="Story scene cards edit one clip, reuse other materials and rebuild without generation" classname="story-scene-editor-v7.spec.ts" time="38.817">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-variant-cancel-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="4.627" errors="0">
+<testcase name="variant UI cancellation reaches real backend before delayed generation and recovery stays local" classname="story-variant-cancel-v7.spec.ts" time="4.627">
+</testcase>
+</testsuite>
+<testsuite name="story-video-references-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="22.204" errors="0">
+<testcase name="Real reference interval, approve palette, new Story and generation-free rebuild" classname="story-video-references-v7.spec.ts" time="22.204">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-visual-review-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="31.158" errors="0">
+<testcase name="changed narration requires human source review, then keeps actual image/clip bytes and refreshes voice" classname="story-visual-review-v7.spec.ts" time="31.158">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-world-v7.spec.ts" timestamp="2026-10-17T22:56:59.221Z" hostname="" tests="1" failures="0" skipped="0" time="35.107" errors="0">
+<testcase name="World cards and exact Unicode evidence persist and reach actual Story and cache-only render" classname="story-world-v7.spec.ts" time="35.107">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

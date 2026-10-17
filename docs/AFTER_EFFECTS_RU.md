@@ -49,3 +49,10 @@
 
 Масочный рецепт виньетки: `tests/test_ae_vignette_v7.py`, проверенные источники
 идентификаторов и исполняемый trace — [ae-vignette](demo/v7/ae-vignette/README.md).
+
+Source prepare-status также сохраняет фактические имена/версии эффектов,
+ограниченный инвентарь применённых properties и requested/actual значения.
+Числовой clamp, несовпадение matchName или Shape geometry останавливают
+подготовку до save; статус без ожидаемого протокола не запускает aerender.
+Локальное доказательство — [синтетический host fixture](demo/v7/ae-property-readback/README.md),
+реальный Adobe инвентарь в этой среде пока отсутствует.

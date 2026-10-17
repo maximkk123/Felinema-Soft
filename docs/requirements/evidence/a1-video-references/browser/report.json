@@ -4,9 +4,9 @@
   "license": "CC BY 3.0, Blender Foundation, Sintel",
   "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
   "analysis": {
-    "id": "cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60",
+    "id": "a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b",
     "status": "completed",
-    "version": "story-reference-interval-v2",
+    "version": "story-reference-interval-v3",
     "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
     "source": {
       "bytes": 7962907,
@@ -50,11 +50,11 @@
         "file": "frame-000.png",
         "requested_seconds": 3.3,
         "pts_seconds": 3.333333,
-        "source_pts_seconds": 3.333333,
+        "source_pts_seconds": 3.3333333333333335,
         "sha256": "9f81327bc4e208fc8e451d1e9c2abfaf425fe6a6e0a1903f5a32c7e909fb4edc",
         "width": 480,
         "height": 480,
-        "url": "/api/story/references/analyses/cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60/frames/frame-000"
+        "url": "/api/story/references/analyses/a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b/frames/frame-000"
       },
       {
         "id": "frame-001",
@@ -65,51 +65,51 @@
         "sha256": "285247662be6691d4006b01dd4aaa9497e8a7e5ce8ae8dcfbf93c669d79d0dd6",
         "width": 480,
         "height": 480,
-        "url": "/api/story/references/analyses/cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60/frames/frame-001"
+        "url": "/api/story/references/analyses/a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b/frames/frame-001"
       },
       {
         "id": "frame-002",
         "file": "frame-002.png",
         "requested_seconds": 8.0625,
         "pts_seconds": 8.083333,
-        "source_pts_seconds": 8.083333,
+        "source_pts_seconds": 8.083333333333334,
         "sha256": "7b5d278b8970d80824794de45ce344bf77de52da9a86ea04efb84523ca79838e",
         "width": 480,
         "height": 480,
-        "url": "/api/story/references/analyses/cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60/frames/frame-002"
+        "url": "/api/story/references/analyses/a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b/frames/frame-002"
       },
       {
         "id": "frame-003",
         "file": "frame-003.png",
         "requested_seconds": 8.5625,
         "pts_seconds": 8.583333,
-        "source_pts_seconds": 8.583333,
+        "source_pts_seconds": 8.583333333333334,
         "sha256": "3e8d352f790152dee282ea53152bc54ba9ad3d35d77eb24c88832f09003fd38e",
         "width": 480,
         "height": 480,
-        "url": "/api/story/references/analyses/cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60/frames/frame-003"
+        "url": "/api/story/references/analyses/a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b/frames/frame-003"
       },
       {
         "id": "frame-004",
         "file": "frame-004.png",
         "requested_seconds": 8.9,
         "pts_seconds": 8.916667,
-        "source_pts_seconds": 8.916667,
+        "source_pts_seconds": 8.916666666666666,
         "sha256": "348b89111665e6fe3be38ee2c2494faba2763f62880568bf64ea6b7d7fa73ab4",
         "width": 480,
         "height": 480,
-        "url": "/api/story/references/analyses/cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60/frames/frame-004"
+        "url": "/api/story/references/analyses/a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b/frames/frame-004"
       },
       {
         "id": "frame-005",
         "file": "frame-005.png",
         "requested_seconds": 8.9583335,
         "pts_seconds": 8.958333,
-        "source_pts_seconds": 8.958333,
+        "source_pts_seconds": 8.958333333333334,
         "sha256": "b3bd28fd6ab0eacf53994e0190acf5d73eefb0f6cbd854df6ce5df98f5cfd20b",
         "width": 480,
         "height": 480,
-        "url": "/api/story/references/analyses/cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60/frames/frame-005"
+        "url": "/api/story/references/analyses/a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b/frames/frame-005"
       }
     ],
     "motion_frames": [],
@@ -494,22 +494,23 @@
     "cost": {
       "api_usd": 0,
       "paid_requests": 0,
-      "local_compute_seconds": 3.605
+      "local_compute_seconds": 3.53
     },
     "limitations": [
       "Bounded sample, not exhaustive semantic review.",
       "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
       "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
     ],
-    "digest": "e20d477bc01dd0e7e18811778121978725569950af8b22c3b12c0c5594ac7116",
-    "cache_hit": false
+    "digest": "45813273b500f951bc8dd65402be52b6ccf9f2e82d32ba9aacaab84786b7cd97",
+    "cache_hit": false,
+    "archive_origin": []
   },
   "profile": {
-    "id": "cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60",
+    "id": "a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b",
     "revision": 1,
     "title": "Sintel: только палитра",
-    "analysis_id": "cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60",
-    "analysis_digest": "e20d477bc01dd0e7e18811778121978725569950af8b22c3b12c0c5594ac7116",
+    "analysis_id": "a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b",
+    "analysis_digest": "45813273b500f951bc8dd65402be52b6ccf9f2e82d32ba9aacaab84786b7cd97",
     "source_sha256": "d8b184b7595b29334a2f70bb1f859fd69d49e27ec3bdcf49541f431196ac57fa",
     "interval": [
       3.3,
@@ -553,9 +554,10 @@
     "cost": {
       "api_usd": 0,
       "paid_requests": 0,
-      "local_compute_seconds": 3.605
+      "local_compute_seconds": 3.53
     },
-    "digest": "46cd6ec7dcf77fb6538f8f3cad134457b27f91a9db66617a29a94420edee8c71"
+    "digest": "0742ff43eeb01c1d567b062fb8811b0c371eba9841469fd6410bb634a5ff4691",
+    "archive_origin": []
   },
   "config": {
     "mode": "story",
@@ -747,11 +749,17 @@
       "entities": [],
       "scenes": []
     },
+    "world_extraction": {
+      "mode": "off",
+      "max_source_characters": 30000,
+      "max_output_tokens": 8192,
+      "max_cost_usd": 0.5
+    },
     "reference_profiles": [
       {
-        "profile_id": "cad122a3a55ffc0811ca7ff3879a87a475ab0c306d606c8e0b61253e5a0d9e60",
+        "profile_id": "a74b214510fea94859f6a647bf7734541e884153902997d6de387889085ddc7b",
         "revision": 1,
-        "digest": "46cd6ec7dcf77fb6538f8f3cad134457b27f91a9db66617a29a94420edee8c71",
+        "digest": "0742ff43eeb01c1d567b062fb8811b0c371eba9841469fd6410bb634a5ff4691",
         "fields": [
           "palette"
         ],
@@ -842,13 +850,14 @@
     "subtitle_color": "#FFFFFF",
     "subtitle_position": "bottom",
     "subtitle_cues": null,
+    "subtitle_delivery": null,
     "thumbnail": false,
     "local_python": "",
     "local_model_dir": "",
     "local_device": "auto"
   },
-  "source_job": "b5db284acdcc44ae9fc03112a51bebb5",
-  "rebuild_job": "b3dcbfaed73e497a80d0813584b2e93d",
+  "source_job": "2188a957d9fe473481646a35b89dcf3d",
+  "rebuild_job": "6ab07c19cfa44f9980dada3d06d247e9",
   "cache_hits": {
     "audio": 2,
     "images": 2,
@@ -897,7 +906,7 @@
             "#EBF5F6",
             "#26231F"
           ],
-          "path": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a/image.png",
+          "path": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a/image.png",
           "provider": "procedural_palette"
         },
         "cache_key": "44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a",
@@ -905,7 +914,7 @@
         "format": "PNG",
         "has_audio": false,
         "height": 320,
-        "path": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a/image.png",
+        "path": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/44f00fcb643ceda14af80cdff3dbf0a613b6d90dc20035d83922fb7e1eae6c2a/image.png",
         "reference_conditioning_applied": false,
         "sha256": "92de45c6af224f10e6cab4106d98a953437921901dc42d57d77bb52fdc5c0086",
         "source_provider": "demo",
@@ -946,7 +955,7 @@
       },
       "render_end": 2.0416666666666665,
       "render_start": 0,
-      "rendered_segment": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/jobs/b3dcbfaed73e497a80d0813584b2e93d/scene-001.mp4",
+      "rendered_segment": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/jobs/6ab07c19cfa44f9980dada3d06d247e9/scene-001.mp4",
       "requested_motion_mode": "camera",
       "source_end": null,
       "source_narration": "Мара зажгла фонарь у тихой гавани.",
@@ -985,7 +994,7 @@
               "warnings": []
             },
             "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
-            "source": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav"
           }
         }
       ],
@@ -1003,7 +1012,7 @@
         "render_seconds": 2.0068125,
         "request_revision": null,
         "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
-        "source": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav",
+        "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav",
         "tempo_ratio": 1
       },
       "voice_revision": 0,
@@ -1059,7 +1068,7 @@
             "#EBF5F6",
             "#26231F"
           ],
-          "path": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13/image.png",
+          "path": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13/image.png",
           "provider": "procedural_palette"
         },
         "cache_key": "5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13",
@@ -1067,7 +1076,7 @@
         "format": "PNG",
         "has_audio": false,
         "height": 320,
-        "path": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13/image.png",
+        "path": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/5621287956e3826d9c59bf3bfa62c286e977cb711345c4c74570321561087e13/image.png",
         "reference_conditioning_applied": false,
         "sha256": "c9231f5671057b4c60bede1a6eb5a9007dc25001b73877c794bd513c89db35cf",
         "source_provider": "demo",
@@ -1108,7 +1117,7 @@
       },
       "render_end": 4.75,
       "render_start": 2.0416666666666665,
-      "rendered_segment": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/jobs/b3dcbfaed73e497a80d0813584b2e93d/scene-002.mp4",
+      "rendered_segment": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/jobs/6ab07c19cfa44f9980dada3d06d247e9/scene-002.mp4",
       "requested_motion_mode": "camera",
       "source_end": null,
       "source_narration": "Ворота открылись, и путник вернулся домой.",
@@ -1147,7 +1156,7 @@
               "warnings": []
             },
             "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
-            "source": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav"
           }
         }
       ],
@@ -1165,7 +1174,7 @@
         "render_seconds": 2.708125,
         "request_revision": null,
         "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
-        "source": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav",
+        "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav",
         "tempo_ratio": 1
       },
       "voice_revision": 0,
@@ -1180,5 +1189,5 @@
       }
     }
   ],
-  "output_sha256": "2c166efb6a03d0ec6c4a5b0ccba758b35b219c400570205bfff73b12005f55a6"
+  "output_sha256": "9d6f80bf4ecdd022dc7e2f8091feb4cd8e584e8d2c773f9b977eaa4df258abc4"
 }

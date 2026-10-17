@@ -11,7 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field,field_validator
 
 from .paths import contained_file
 from .story_reference_archives import Strict,Blob,SHA,MAX_MANIFEST,_json
@@ -26,6 +26,65 @@ PUBLISHER_FILES={'final-preparation/publisher-request.json','final-preparation/p
 LINEAGE_KEY='sealed_factual_lineage'
 DISPATCH_FIELDS={'channel_id','autotube_episode_id','media_reuse_policy','channel_daily_limit_usd','channel_monthly_limit_usd',
                  'channel_timezone','workspace_monthly_limit_usd','course_snapshot','network_snapshot'}
+
+
+class FactualOrigin(Strict):
+    archive_sha256:str=Field(pattern=SHA)
+    manifest_digest:str=Field(pattern=SHA)
+    factual_digest:str=Field(pattern=SHA)
+    source_job_id:str=Field(pattern=r'^[a-f0-9]{32}$')
+    local_job_id:str=Field(pattern=r'^[a-f0-9]{32}$')
+    accepted_at:str=Field(min_length=20,max_length=64)
+    authentication:Literal['external_history_not_authenticated']
+
+    @field_validator('accepted_at')
+    @classmethod
+    def timezone(cls,value):
+        from datetime import datetime
+        if datetime.fromisoformat(value.replace('Z','+00:00')).tzinfo is None:raise ValueError('External acceptance needs its original timezone')
+        return value
+
+
+def origin_history(intent):
+    prior=[FactualOrigin.model_validate(row).model_dump() for row in intent.get('factual_history',[])]
+    current=FactualOrigin.model_validate({key:intent.get(key) for key in FactualOrigin.model_fields}).model_dump()
+    result=[*prior,current]
+    if len(result)>50 or len({row['archive_sha256'] for row in result})!=len(result) or any(row['factual_digest']!=current['factual_digest'] for row in result):
+        raise ValueError('External factual origin history is cyclic, too long or refers to another proof')
+    return result
+
+
+def validate_archive_history(history,source,closure,documents):
+    """Foreign receipts describe external history; they never install local authority."""
+    from autotube.models import StoryConfig
+    from autotube.factual_spoken import preparation_identity
+    import re
+    rows=[row.model_dump() if isinstance(row,FactualOrigin) else FactualOrigin.model_validate(row).model_dump() for row in history]
+    if len({row['archive_sha256'] for row in rows})!=len(rows) or any(row['factual_digest']!=closure.digest for row in rows):
+        raise ValueError('External factual history repeats an origin or refers to different proof')
+    context=source['execution_context'];sealed=context.get('sealed_factual');artifact=documents.get('factual-archive-origin.json')
+    if not sealed:
+        if rows or artifact is not None or context.get(LINEAGE_KEY):raise ValueError('Factual external history has no sealed source binding')
+        return
+    if not isinstance(sealed,dict) or set(sealed)!={'version','digest','archive_sha256'} or sealed['version']!=1 or sealed['digest']!=closure.digest or not rows or rows[-1]['archive_sha256']!=sealed['archive_sha256']:
+        raise ValueError('Sealed source is missing its exact external origin history')
+    if {key:rows[-1][key] for key in ('archive_sha256','authentication','accepted_at')}!=context.get('story_archive_import'):
+        raise ValueError('Sealed source acceptance differs from its external history')
+    if not artifact or artifact.get('sealed_factual')!=sealed or artifact.get('authentication')!='external_history_not_authenticated':
+        raise ValueError('Completed factual source is missing its external origin artifact')
+    if artifact.get('external_history',rows if len(rows)==1 else None)!=rows:
+        raise ValueError('Completed factual source changed its prior external history')
+    settings=StoryConfig.model_validate(source['config'])
+    if settings.generation_policy!='cache_only' or settings.paid_generation_approved or settings.budget_override_approved or context.get('publish_policy')!='never':
+        raise ValueError('Sealed source history cannot grant generation or publication authority')
+    claim=context.get(LINEAGE_KEY)
+    keys={'token','version','external_id','child_preparation_sha256','source_job_id','source_revision','source_config_sha256','source_execution_context_sha256'}
+    if not isinstance(claim,dict) or set(claim)!=keys or claim['version']!=1 or not re.fullmatch(r'[a-f0-9]{32}',str(claim['token'])):
+        raise ValueError('Completed sealed source has no exact historical rebuild receipt')
+    if claim['source_job_id']!=context.get('story_rebuild_source_job_id') or not re.fullmatch('story-rebuild:'+re.escape(claim['source_job_id'])+r':[a-f0-9-]{36}',str(claim['external_id'])) or claim['child_preparation_sha256']!=preparation_identity(settings):
+        raise ValueError('Historical rebuild receipt does not describe this completed source')
+    if type(claim['source_revision']) is not int or claim['source_revision']<0 or any(not re.fullmatch(SHA,str(claim[key])) for key in ('source_config_sha256','source_execution_context_sha256')):
+        raise ValueError('Invalid historical rebuild receipt proof hashes')
 
 
 class FrozenEpisode(Strict):
@@ -183,6 +242,12 @@ def validate_dispatch_context(context,closure):
 
 def collect_closure(store,job,story):
     """Read one completed episode and its exact proof; never export scheduler DB."""
+    if job['execution_context'].get('sealed_factual'):
+        from .runtime import JobContext
+        view,_=load_sealed_workflow(story,JobContext(store.directory,job['id'],store.asset,lambda:False,lambda *_:None,execution_context=job['execution_context']))
+        blobs={row.sha256:contained_file(view.directory,name) for name,row in view.closure.files.items()}
+        blobs.update({row.sha256:view.asset_paths[ident] for ident,row in view.closure.assets.items()})
+        return view.closure,blobs,view.external_history
     from autotube.service import AutoTubeService
     binding=job['execution_context']['factual_review']
     service=AutoTubeService(store.directory,lambda _:None,lambda:[],lambda _:None)
@@ -216,7 +281,7 @@ def collect_closure(store,job,story):
     validate_closure(closure,folder,asset_paths,story,store.directory)
     validate_dispatch_context(job['execution_context'],closure)
     if _json((folder/'factual-render-binding.json').read_bytes())!=binding:raise ValueError('Factual execution context differs from the original binding')
-    return closure,blobs
+    return closure,blobs,[]
 
 
 def preflight_closure(directory,closure):
@@ -337,6 +402,11 @@ def load_sealed_workflow(config,ctx):
         job=previous
     if job['external_id']!='story-archive:'+sealed['archive_sha256']:
         raise ValueError('Sealed factual source is not the accepted archive job')
+    if _json(contained_file(directory/'jobs'/job['id'],'archive-import.json').read_bytes())!=intent:
+        raise ValueError('Factual import receipt differs from its immutable job origin')
+    history=origin_history(intent)
+    if job['execution_context'].get('story_archive_import')!={key:history[-1][key] for key in ('archive_sha256','authentication','accepted_at')}:
+        raise ValueError('Factual local import origin changed')
     root=contained_file(directory,'cache/story-factual/'+sealed['digest']+'/manifest.json').parent
     closure=FactualClosure.model_validate(_json((root/'manifest.json').read_bytes()))
     origins=_json(contained_file(root,'external-origins.json').read_bytes())
@@ -345,4 +415,5 @@ def load_sealed_workflow(config,ctx):
     assets={ident:contained_file(root,'assets/'+row.sha256) for ident,row in closure.assets.items()}
     view,original=validate_closure(closure,root/'documents',assets,config,directory,ctx)
     if view._read('factual-render-binding.json')!=binding:raise ValueError('Sealed factual execution binding changed')
+    view.external_history=history
     return view,original

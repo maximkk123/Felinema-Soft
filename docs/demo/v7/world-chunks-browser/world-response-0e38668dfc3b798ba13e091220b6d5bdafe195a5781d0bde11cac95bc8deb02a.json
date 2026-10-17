@@ -1,0 +1,110 @@
+{
+  "identity": "0e38668dfc3b798ba13e091220b6d5bdafe195a5781d0bde11cac95bc8deb02a",
+  "response_kind": "assembled_from_all_parts",
+  "plan_sha256": "bafa7dd820fd261afc6b08ff47f2b220668c852d17d8f1ee9a182dbe2222a046",
+  "part_responses_sha256": "954d04f2291d05b25fb986fe0efd28d564049be7bb2e7a298353ea1b9b0879af",
+  "candidate": {
+    "world": {
+      "schema_version": 1,
+      "id": "story-world",
+      "version": 1,
+      "entities": [
+        {
+          "entity_id": "mara",
+          "name": "Мара",
+          "version": 1,
+          "references": [],
+          "initial": {
+            "clothing": "синее пальто"
+          },
+          "kind": "character",
+          "traits": {
+            "appearance": "",
+            "proportions": "",
+            "distinctive_features": []
+          }
+        }
+      ],
+      "scenes": [
+        {
+          "block_id": "chunk-block-0",
+          "visible_entity_ids": [
+            "mara"
+          ],
+          "transitions": []
+        },
+        {
+          "block_id": "chunk-block-1",
+          "visible_entity_ids": [
+            "mara"
+          ],
+          "transitions": []
+        },
+        {
+          "block_id": "chunk-block-2",
+          "visible_entity_ids": [
+            "mara"
+          ],
+          "transitions": []
+        },
+        {
+          "block_id": "chunk-block-3",
+          "visible_entity_ids": [
+            "mara"
+          ],
+          "transitions": [
+            {
+              "id": "final-cloak",
+              "entity_id": "mara",
+              "moment": "before_scene",
+              "patch": {
+                "clothing": "красный плащ"
+              },
+              "reason": "Fixture final change",
+              "evidence": {
+                "source_sha256": "8e09ff40b568e88fee011fed2ca1b2b289012915f6ed0001f48a7ba2d4fe78a7",
+                "start": 0,
+                "end": 25,
+                "quote": "Мара надела красный плащ."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "covered_block_ids": [
+      "chunk-block-0",
+      "chunk-block-1",
+      "chunk-block-2",
+      "chunk-block-3"
+    ],
+    "field_evidence": [
+      {
+        "entity_id": "mara",
+        "field": "/name",
+        "block_id": "chunk-block-0",
+        "evidence": {
+          "source_sha256": "a51c1747eaa785ed0caa585789cc97d19781805207451de9bd90cdca639db8fe",
+          "start": 0,
+          "end": 742,
+          "quote": "Мара в синем пальто смотрела на море. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. "
+        }
+      },
+      {
+        "entity_id": "mara",
+        "field": "/initial/clothing",
+        "block_id": "chunk-block-0",
+        "evidence": {
+          "source_sha256": "a51c1747eaa785ed0caa585789cc97d19781805207451de9bd90cdca639db8fe",
+          "start": 0,
+          "end": 742,
+          "quote": "Мара в синем пальто смотрела на море. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. Тихий ветер нёс солёный воздух. "
+        }
+      }
+    ],
+    "unresolved": [],
+    "limitations": [
+      "Synthetic predetermined part; no live semantic accuracy claim."
+    ]
+  }
+}

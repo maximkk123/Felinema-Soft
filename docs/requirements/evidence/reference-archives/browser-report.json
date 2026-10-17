@@ -1,19 +1,19 @@
 {
   "scope": "Actual ZIP export, fresh store inspect/explicit accept, exact old approval digests, local asset mapping, new local Story and later cache-only. Existing production media are not transported by this archive.",
   "exported": {
-    "archive_id": "eb81c3d625d74f268862045cae65dabe",
-    "sha256": "6046a264d98c4b889e3102a56b9a4e57492754bd19738bc5b67f478871ccbe3c",
+    "archive_id": "5385af4b3a4645fea97a617657068ac7",
+    "sha256": "ed6243e9c5bd036678c6e4e4faf76e320ab99641babb7b6d7b2de3d99001f04e",
     "bytes": 6741,
-    "manifest_digest": "3d55097daf6f3d07b1504de23c6bf72477aa3ce7e9bc93a28c7eba40816a9673",
+    "manifest_digest": "d571aea5d823d965e0f40e6798eb5f7e50b1d05bbdb0891412229bc313ccbf24",
     "profiles": 1,
     "revisions": 2,
     "source_media_included": 1,
     "paid_calls": 0,
-    "url": "/api/story/references/archives/exports/eb81c3d625d74f268862045cae65dabe"
+    "url": "/api/story/references/archives/exports/5385af4b3a4645fea97a617657068ac7"
   },
   "inspected": {
-    "archive_sha256": "6046a264d98c4b889e3102a56b9a4e57492754bd19738bc5b67f478871ccbe3c",
-    "manifest_digest": "3d55097daf6f3d07b1504de23c6bf72477aa3ce7e9bc93a28c7eba40816a9673",
+    "archive_sha256": "ed6243e9c5bd036678c6e4e4faf76e320ab99641babb7b6d7b2de3d99001f04e",
+    "manifest_digest": "d571aea5d823d965e0f40e6798eb5f7e50b1d05bbdb0891412229bc313ccbf24",
     "profile_count": 1,
     "profiles": [
       {
@@ -27,7 +27,7 @@
       {
         "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revision": 1,
-        "digest": "fe5ff49530c45311f31aabbf2d3c389ca76c74cf3f5ed285decd11fb21eff587",
+        "digest": "32411cb9b7f7491943cebf469b4039604aa87a66684a0109fbca26d2e6831589",
         "fields": [
           "palette"
         ],
@@ -38,7 +38,7 @@
       {
         "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revision": 2,
-        "digest": "85b08338c6c3eb7d2b46f1e79a9df6026fd66907976ffd443aa815e10a0a7b60",
+        "digest": "c409173daad23c70d9b7761aab3047d37189d0115f9da50b04cfc81c9fda7fb9",
         "fields": [
           "palette"
         ],
@@ -53,18 +53,18 @@
     "requires_explicit_acceptance": true,
     "paid_calls": 0,
     "story_media_cache_included": false,
-    "upload_id": "bec728793bc549a5970a023c6faa8f15"
+    "upload_id": "35440143d4e941519f636c6eb2449e7c"
   },
   "imported": {
-    "archive_sha256": "6046a264d98c4b889e3102a56b9a4e57492754bd19738bc5b67f478871ccbe3c",
-    "manifest_digest": "3d55097daf6f3d07b1504de23c6bf72477aa3ce7e9bc93a28c7eba40816a9673",
-    "accepted_at": "2026-10-17T22:09:58.242339+00:00",
+    "archive_sha256": "ed6243e9c5bd036678c6e4e4faf76e320ab99641babb7b6d7b2de3d99001f04e",
+    "manifest_digest": "d571aea5d823d965e0f40e6798eb5f7e50b1d05bbdb0891412229bc313ccbf24",
+    "accepted_at": "2026-10-17T22:59:06.504055+00:00",
     "authentication": "external_history_not_authenticated",
     "bindings": [
       {
         "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revision": 1,
-        "digest": "fe5ff49530c45311f31aabbf2d3c389ca76c74cf3f5ed285decd11fb21eff587",
+        "digest": "32411cb9b7f7491943cebf469b4039604aa87a66684a0109fbca26d2e6831589",
         "fields": [
           "palette"
         ],
@@ -75,7 +75,7 @@
       {
         "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revision": 2,
-        "digest": "85b08338c6c3eb7d2b46f1e79a9df6026fd66907976ffd443aa815e10a0a7b60",
+        "digest": "c409173daad23c70d9b7761aab3047d37189d0115f9da50b04cfc81c9fda7fb9",
         "fields": [
           "palette"
         ],
@@ -85,7 +85,7 @@
       }
     ],
     "source_asset_ids_by_sha256": {
-      "fd2c78290a59dc96c56f28e1662ca0ed443cd6dc59d7f7b893f1ae4a886cfc49": "c488f5ed47064eac82c3ff577ae0f66a"
+      "fd2c78290a59dc96c56f28e1662ca0ed443cd6dc59d7f7b893f1ae4a886cfc49": "70854bc976ce43369e26498e55b28889"
     },
     "profile_count": 1,
     "paid_calls": 0,
@@ -95,7 +95,7 @@
     {
       "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
       "revision": 1,
-      "digest": "fe5ff49530c45311f31aabbf2d3c389ca76c74cf3f5ed285decd11fb21eff587",
+      "digest": "32411cb9b7f7491943cebf469b4039604aa87a66684a0109fbca26d2e6831589",
       "fields": [
         "palette"
       ],
@@ -106,7 +106,7 @@
     {
       "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
       "revision": 2,
-      "digest": "85b08338c6c3eb7d2b46f1e79a9df6026fd66907976ffd443aa815e10a0a7b60",
+      "digest": "c409173daad23c70d9b7761aab3047d37189d0115f9da50b04cfc81c9fda7fb9",
       "fields": [
         "palette"
       ],

@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="28.457618999999998">
+<testsuite name="imported-subtitle-fonts.spec.ts" timestamp="2026-10-17T22:48:58.586Z" hostname="" tests="1" failures="0" skipped="0" time="25.485" errors="0">
+<testcase name="upload custom font, preview CJK, persist selection and export actual ASS font bundle" classname="imported-subtitle-fonts.spec.ts" time="25.485">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,266 @@
+{
+  "code_commit": "513bebae2f915c60e367e039eadd1fb8ab3f7cd2",
+  "tracked_changes": [
+    "TASKS.md",
+    "docs/requirements/evidence/a1-current-software-gaps.md",
+    "docs/requirements/requirements-index.json"
+  ],
+  "groups": {
+    "general": {
+      "files": [
+        "account-admission-v7.spec.ts",
+        "account-dimensional-v7.spec.ts",
+        "account-pricing-v7.spec.ts",
+        "advanced-settings.spec.ts",
+        "brand-projects-v7.spec.ts",
+        "channel-agent-providers-v7.spec.ts",
+        "channel-branding-v7.spec.ts",
+        "creative-presets-v7.spec.ts",
+        "desktop.spec.ts",
+        "factual-claims-v7.spec.ts",
+        "features.spec.ts",
+        "gemini-project-policy-v7.spec.ts",
+        "language-preferences-v7.spec.ts",
+        "local-images-v7.spec.ts",
+        "local-role-profiles-v7.spec.ts",
+        "niche-discovery-v7.spec.ts",
+        "niche-research-v7.spec.ts",
+        "openai-image-scope-v7.spec.ts",
+        "operating-budget-v7.spec.ts",
+        "pronunciation-v7.spec.ts",
+        "story-providers-camera-v7.spec.ts",
+        "subtitle-import-v7.spec.ts",
+        "subtitle-policy-v7.spec.ts",
+        "subtitles-v3.spec.ts",
+        "writer-repair-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/general/data",
+      "url": "http://127.0.0.1:37861",
+      "permanent_worker": true,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/general/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 1,
+      "result": {
+        "tests": 42,
+        "failures": 2,
+        "errors": 1,
+        "skipped": 0
+      },
+      "passed": 39
+    },
+    "isolated": {
+      "files": [
+        "brand-test-video-v7.spec.ts",
+        "camera-composition-v7.spec.ts",
+        "content-languages-v7.spec.ts",
+        "creative-policies-v7.spec.ts",
+        "story-audio-v7.spec.ts",
+        "story-job-revisions-v7.spec.ts",
+        "story-nested-rebuild-v7.spec.ts",
+        "story-pipelines-v7.spec.ts",
+        "story-reference-execution-v7.spec.ts",
+        "story-reference-unified-v7.spec.ts",
+        "story-scene-editor-v7.spec.ts",
+        "story-variant-cancel-v7.spec.ts",
+        "story-video-references-v7.spec.ts",
+        "story-visual-review-v7.spec.ts",
+        "story-world-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data",
+      "url": "http://127.0.0.1:34259",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 1,
+      "result": {
+        "tests": 19,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 17
+    },
+    "course-card-v7": {
+      "files": [
+        "course-card-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/course-card-v7/data",
+      "url": "http://127.0.0.1:56881",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/course-card-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "course-costs-v7": {
+      "files": [
+        "course-costs-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/course-costs-v7/data",
+      "url": "http://127.0.0.1:54947",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/course-costs-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "course-revision-v7": {
+      "files": [
+        "course-revision-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/course-revision-v7/data",
+      "url": "http://127.0.0.1:43273",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/course-revision-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "factual-spoken-v7": {
+      "files": [
+        "factual-spoken-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/factual-spoken-v7/data",
+      "url": "http://127.0.0.1:34353",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/factual-spoken-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "factual-story-archives-v7": {
+      "files": [
+        "factual-story-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/factual-story-archives-v7/fixture/source",
+      "url": "http://127.0.0.1:34433",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/factual-story-archives-v7/tests.xml",
+      "api_model_fixture": "Synthetic editorial replies in fresh native-dispatch seed; real API/worker/media",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "imported-subtitle-fonts": {
+      "files": [
+        "imported-subtitle-fonts.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/imported-subtitle-fonts/imported-font-browser-data",
+      "url": "http://127.0.0.1:60041",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/imported-subtitle-fonts/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "story-job-archives-v7": {
+      "files": [
+        "story-job-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/story-job-archives-v7/data",
+      "url": "http://127.0.0.1:55989",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/story-job-archives-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "story-reference-archives-v7": {
+      "files": [
+        "story-reference-archives-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/story-reference-archives-v7/data",
+      "url": "http://127.0.0.1:40561",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/story-reference-archives-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "story-world-extraction-v7": {
+      "files": [
+        "story-world-extraction-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/story-world-extraction-v7/data",
+      "url": "http://127.0.0.1:37595",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/story-world-extraction-v7/tests.xml",
+      "api_model_fixture": "Explicit synthetic world responses; real API/worker/media",
+      "exit_code": 0,
+      "result": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "passed": 1
+    },
+    "subtitle-delivery-v7": {
+      "files": [
+        "subtitle-delivery-v7.spec.ts"
+      ],
+      "data_dir": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/data",
+      "url": "http://127.0.0.1:54615",
+      "permanent_worker": false,
+      "report": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/tests.xml",
+      "api_model_fixture": null,
+      "exit_code": 1,
+      "result": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 2,
+        "skipped": 0
+      },
+      "passed": 1
+    }
+  },
+  "scope": "Actual local browser/API/worker, no live provider-quality claim",
+  "passed": false
+}

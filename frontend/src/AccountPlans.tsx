@@ -223,6 +223,7 @@ function AccountCard({
             included_credit_usd: 0,
             graduated_rates: [],
             carryover_credits: [],
+            monthly_credit_rollover: null,
             user_estimate: true,
           })
         }
@@ -309,7 +310,7 @@ function AccountCard({
         ]}
         onChange={(v) => {
           setQuotaMode(v);
-          patch({ included_credit_usd: 0, included_units: {},included_model_units:[] });
+          patch({ included_credit_usd: 0, included_units: {},included_model_units:[],monthly_credit_rollover:v==="credit"?a.monthly_credit_rollover:null });
         }}
       />
       {quotaMode === "credit" ? (

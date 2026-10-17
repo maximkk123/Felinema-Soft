@@ -1422,6 +1422,26 @@ missing controls. Actual Adobe не исполнялся. Следующий ш�
 
 Проверено 141 Python /13.20с, 1 настоящий Chromium /6.4с, production frontend build; независимый review34 Python. Evidence docs/demo/v7/account-dimensional-{final,browser-final,independent-review}.xml, браузерный JSON и просмотренный screenshot account-dimensional-browser/. Реальный browser без route mocks подтвердил unknown→точные квоты, $0.60 cash/$1.50 conservative, save/reload. Все тарифы синтетические, внешних API/публикаций нет. B-L005196 остаётся partial. Далее: настоящее Gemini input/output token basis с полным CountTokens preflight и явным thinking cap, затем описываемый перенос monthly unused quota. Официальный баланс/invoice остаются непроверенными; программные пробелы не отнесены к внешним блокерам.
 
+### 2026-10-17 — portable fonts and merged factual/world/account/AE checks
+
+- Reproduced real integration failure: independent ASS tracks did not receive
+  the imported-font resolver. Both tracks now use the same byte-bound bundle;
+  the root portable ZIP includes fallback families for both languages and its
+  checksum/source identity is recorded in subtitle-delivery.json. Config and
+  original font bytes are unchanged; mov_text still uses the player's fonts.
+-24 combined real-font/delivery tests passed /116.11s. Separate artifact run
+  passed /11.29s: imported Latin + CJK/Arabic ASS rendered from the downloaded
+  ZIP matches runtime RGB exactly, full PCM/image SHA preserved, cache hits2/2/2,
+  both MP4 text tracks verified and video decoded. Original failing report retained.
+  Shareable media and evidence:docs/demo/v7/subtitle-font-delivery/.
+-187 combined account/extraction-lineage/factual-archive/AE checks passed /184.03s.
+  Three fresh Chromium groups passed without skips: dimensional quotas, native
+  factual export→clean import→cache-only worker, imported-font UI/preview/export.
+  The runner builds and labels synthetic editorial seeds explicitly; it does not
+  claim live factual truth, trained image quality, Adobe or Windows acceptance.
+- Narrow immutable0.9.2 Ubuntu full validation is running separately. Next:
+  profile-v2 compatibility, numeric completion migration, sealed re-export,
+  long-source extraction, actual Gemini token accounting and pending requirements.
 ## 17 октября — совместимые профили дорожек long/Shorts
 
 В existing codex/v7-factual-spoken после core9a052f1 и merge rootd78d8e4
@@ -1447,6 +1467,149 @@ A-53.5/A-55.4/A-55.5/A-55.8 остаются partial. Новых оплат/пу
 JSON roundtrip), сохранив original production.json SHA и completion proof;
 общий hash платного cache не менять. Остальные неподтверждённые языковые,
 визуальные и Windows требования сохраняются, checkpoint не завершает проект.
+# Checkpoint 2026-10-17: AE host inventory и readback
+
+Следующий approved scope от `7cd450b`: сохранять фактический инвентарь уже
+применённых AE properties и проверять установленное числовое/масочное значение
+до сохранения AEP. Дизайн: `docs/AE_PROPERTY_READBACK_V7_RU.md`. Не предполагаем
+неизвестные параметры новых эффектов. Следующий шаг: код и adversarial strict
+fixture; actual Adobe недоступен, статус остаётся contract-only.
+
+Checkpoint реализации: host metadata/параметры сохраняются в prepare-status,
+readback проверяет точные numeric/Shape значения и matchName до AEP save.
+JSON сохраняет диагностический NaN как строку; coercion не превращается в
+успех. 80 source/recipe/template checks прошли, отдельный missing-protocol
+guard — перед aerender. Доказательства: `docs/demo/v7/ae-property-readback`.
+Следующий шаг: независимый Gemini token-budget review, затем конкретный
+Native layer/mask контракт с реальным видео A/B и контролами; real Adobe
+inventory/quality остаётся внешней проверкой.
+
+
+## 2026-10-17 — immutable 0.9.2 tag and integrated validation
+
+Новый tag v0.9.2 (dbd4ae1340d77613c17225e2f4ffa805ed0facb1) атомарно
+отправлен вместе с main; remote SHA проверен. Старые теги не изменены.
+Точный source snapshot прошёл Ubuntu 24.04: 1276 passed, 2 optional skips,
+0 failed /582.61s. API/worker/FFmpeg headless прошёл; source archive inspected.
+Полные XML, artifact SHA, Dockerfile и tag receipt: docs/demo/v7/release-0.9.2-final.
+Публикация GitHub Release ещё ожидает receipt CI, Windows не проверен.
+Предыдущие source CI ошибки сохранены; v0.9.0 Windows cancelled/publication
+skipped, причина отмены в доступном receipt отсутствует. Полное ТЗ не закрыто.
+
+Объединённый dev snapshot 513beba проходит отдельные full Ubuntu и fresh-store
+Chromium suites. В Docker отсутствует Node: отдельный прогон того же snapshot
+с readonly Node24 дал75 passed/51.00s без skips; это JSX contract, не Adobe.
+Root profile/font/AE integration17 passed/45.58s. Следующий шаг — разобрать
+весь full-suite результат, объединить новые Story/money/film/layer изменения,
+продолжить требования и подтвердить actual publication точного тега.
+
+Full Chromium на513beba завершён с ошибками, исходные XML/logs сохранены в
+docs/demo/v7/integrated-513beba-browser-first. Обнаружены: неоднозначные subtitle
+locators после profile v2 (исправляет claims), nested Faceless rebuild передаёт
+в receipt целый workspace вместо Story (исправляет audit_b2), cold branding
+catalog/kit задержки, отсутствие срока prepaid в старом budget fixture и гонка
+счётчика pronunciation POST с фоновым read-only estimate. Проверки не ослабляются:
+причины разбираются отдельно, полный первый прогон не считается успешным.
+
+Отдельно устранена недетерминированность prefill-cancel test: таймер запускается
+после фактического входа stream в ожидание первого токена, закрытие и задержка
+до2s по-прежнему обязательны.28 provider tests passed/5.96s. Production cancellation
+не изменена; ранняя отмена до транспорта не подменяет проверку prefill.
+## 17 октября — узкий release 0.9.2 после подтверждённой SQLite WAL race
+
+Исходниковое задание v0.9.1 на точном 21e9a5b завершилось с 1 failure / 2 skipped
+из 1265: BudgetLedger.connect одновременно выполнял PRAGMA journal_mode=WAL при
+первом запуске нескольких клиентов. GitHub source receipt 39074618191 содержит
+фактический trace database is locked; публикация skipped. Старые теги неизменяемы.
+
+В отдельной ветке от 21e9a5b применены только studio/cloud.py и новые регрессии
+из root 37cea5b: межпроцессный FileLock на WAL/schema initialization,
+synchronous=FULL и существующие транзакции сохранены. Проверены 8 threads × 12
+новых баз и 6 spawn processes с точными суммами резервов, уникальными операциями
+и integrity check. Root доказал 128 local и 30 Ubuntu проверок; в release branch
+дополнительно 36 focused/version/publication/progress passed / 5.76 с.
+Версии Python/uv/frontend/native/installer = 0.9.2, check_version --tag прошёл,
+production frontend build / 2.71 с. Новые ветки функций, включая imported font
+1f7744b, в узкий выпуск не переносились. ТЗ и пользовательские данные не менялись.
+
+Windows v0.9.0 receipt сообщает cancelled без JUnit/native proof; причина не
+установлена. Для следующего запуска добавлены строго валидируемые checkpoints
+перед установкой зависимостей, перед pytest и always после проверок. Первые два
+сразу загружаются как артефакты. Сохраняются только перечисленные outcomes,
+UTC/elapsed и commit/run; неизвестные поля и чужая identity не попадают в receipt.
+Окружение и логи не копируются, проверки не отключаются, таймаут не увеличен.
+Условия публикации Source/Windows сохранены.
+
+Следующий шаг: commit узкой ветки → неизменяемый Git archive + собранный frontend →
+полный Ubuntu 24.04 / FFmpeg 6 pytest и source API/worker headless. После успешных
+проверок root рассматривает diff и создаёт новый tag v0.9.2; я не push/tag.
+Пока итог полного набора и фактической GitHub-публикации неизвестен, этот checkpoint
+не является приёмкой выпуска. Notes: docs/releases/v0.9.2.md. Первоначальные
+проверки: docs/demo/v7/release-0.9.2/.
+
+## Gemini: полный token preflight и исходный денежный basis — 17 октября 2026
+
+На ветке codex/v7-dimensional-quotas после d4f7323 объединён WAL fix37cea5b (connect/init не менялись). Новый bounded checkpoint B-L005191/5196/5303: paid Gemini требует точные input/output ставки, полный input ceiling, документированный thinking budget и отдельно проверенный allowance CountTokens. Официальные proto/cookbook pin+SHA сохранены, цены ими не подтверждаются. CountTokens получает полный GenerateContentRequest, сохраняет shared project cache/ledger receipt, проходит все money/account/project limits. Затем actual counted input + candidate/thinking bounds резервируются по двум исходным ставкам с immutable pricing basis. Прогноз Story/редакторских ролей использует те же input/output/count компоненты; world quote passthrough согласован с audit_b2, его файл не изменялся. Legacy completed/unknown identities сохранены; unknown не вызывает повторной покупки.
+
+Независимое review нашло и подтвердило исправление production bugs: новое ценообразование после ожидания больше не использует старый меньший денежный резерв; CountTokens allowance increase также блокируется; totalTokenCount/malformed known paid usage сохраняются outcome_unknown без принятия текста и без fake settlement; денежные проверки не исчезают под Python -O. Старые финансовые строки не переписываются, forecast credits не уменьшают money reserve.
+
+Проверено: 223 Python /74.87с, 2 реальных Chromium /56.3с, production build. Четыре отдельных процесса и настоящий loopback HTTP отправили ровно1CountTokens+1generateContent; replay после остановки HTTP прошёл без нового запроса. Original retry/totalcounter repro reviewer повторил на свежем SQLite, 7 independent tests passed. Evidence docs/demo/v7/gemini-token-{budget-final,browser-final,independent-recheck,review-fixes}.xml и JSON/screenshots; инструкции docs/GEMINI_TOKEN_BUDGET_RU.md. Синтетические ставки, 0externalprovider requests, 0публикаций. TASKS/index root пересоберёт после merge из общих audits.
+
+Остаётся: интеграционный world chunk quote test после merge; explicit monthly unused-credit rollover entitlement и другие provider-specificunits; вероятностные LLM ranges, liveGoogle/currentprices/usage semantics/invoices. Следующий software этап — USD monthly rollover по явному сроку/cap, FIFO и неизменяемым grant expiries, без перевода unit quotas в деньги. Это checkpoint, не завершение полного ТЗ; release/push агент не выполнял.
+## B2 world chunks — design checkpoint (2026-10-17)
+
+Root интегрировал lineage; начинаю обязательный полный bounded chunk/reconcile. Контракт docs/STORY_WORLD_CHUNKS_DESIGN_RU.md: owned whole-block coverage+read-only overlap, N+1 заранее оценённых запросов, stable registry/explicit aliases, no silent conflict fixes, immutable raw part proofs/cache/unknown, legacy approved-cache compatibility, child lineage all-proof verification. Overlong authored block явно отказывает до API; prepared idea/adapt проверяется до extraction API. Span-split пока не реализован и не будет скрыт полным статусом. Никаких live model calls или публикации.
+
+## World extraction: finite full-script chunks checkpoint (2026-10-17)
+
+Implemented `studio/story_world_chunks.py`: deterministic whole-block owned coverage and bounded previous-block overlap; prior stable registry/state; N extraction calls plus one reconciliation; exact alias source spans, canonical-ID ordering and conflict refusal. All passes quoted before first provider call; same Story ledger/current total and cumulative extraction caps. Gemini token/call components pass through the shared helper. No permission is granted implicitly, no paid live calls or publication performed.
+
+Frozen part plan, exact input/response hashes, immutable journal, unknown middle/reconcile outcome without second POST, response-ledger crash recovery, keyless completed-response reuse. Existing single-request/approved/completion identities preserved; changing an incomplete plan requires explicit analysis_revision. Cache-only child lineage verifies and copies every raw part/reconcile proof. Partial model coverage remains partial even in the assembled repair draft; full explicit user repair and CAS approval are required before media.
+
+Authored full script now accepts up to1,000,000 characters through schema/runtime. Actual editor/API plus100 prepared blocks/>60000 chars/51 synthetic HTTP model calls keep the final words. Adaptation and generated output retain60000; an individual block above chosen chunk cap explicitly refuses before extraction API (no truncation, automatic span-split remains unfinished).
+
+Verified:20 new Python tests137.72s;2 actual Chromium cases85.54s; TypeScript/Vite build; two independent same-job4-block full eSpeak/FFmpeg/decode videos with synthetic model transport and procedural images. Broader neighbor run86passed/1timing failure in pre-existing local-stream cancellation test under concurrent load; full provider retry28passed11.00s. Failed report retained, code not weakened. Final partial-coverage review regression19passed13.17s, including raw coverage refusal and all non-render contracts; reports overlap. Evidence and instructions: docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-chunks*.xml; world-chunks/ and world-chunks-browser/. Updated six exact audit rows (A-L0360/0364/0372/0376/01280/01286), all remain partial; TASKS/index untouched.
+
+Remaining: automatic overlong-block span splitting; generated/adapt text beyond60000; saved bounded auto-apply policy; cross-episode bible; portable extraction approval/history resolver; live trained-model semantic and artistic/visual consistency acceptance. Next after integration: approved next bounded software gap with root coordination; no hidden analysis charge in cache_only.
+## 17 октября — повторный sealed factual перенос и C2.9 source projection
+
+После merge root d78d8e4 в существующий checkout создана ветка
+codex/v7-sealed-factual-reexport. Реальный первый тест original→fresh1→re-export
+выявил два честных отказа: прежний sealed context whitelist и автоматический C2.9
+source binding, который native rebuild добавляет без человеческого approval.
+Оба исходных отказа сохранены; binding и immutable baseline не удалялись ради ZIP.
+
+Добавлены ordered factual_history и проверка completed origin artifact, exact
+closure сохранён без переписывания episode/source/proof IDs. Предыдущие receipt
+nonce остаются только внешней историей, новая установка выдаёт свой server-owned
+receipt. Локальные import intent и archive-import.json сверяются до replay.
+Unapproved C2.9 binding переносит source context/text/intents и media bytes через
+отдельную normalized projection; original source_id остаётся прежним. Её digest
+закреплён в durable import journal, foreign machine paths отсутствуют, native
+_load сохранил строгий SHA. Changed text с прежними материалами требует review;
+старые human approved_for по-прежнему явно отклоняются.
+
+Проверено 19 adversarial/backend cases /118.85с и actual Chromium second export
+→third store import→native worker /1.4мин на общей текущей нагрузке. 1 audio/1 image/
+1 motion hit, 0 новых providers/search/TTS/image/I2V, exact spoken proof/WAV SHA,
+2 external origins, 0 foreign scheduler episodes, новый local nonce. MP4 полностью
+декодирован с audio; screenshot просмотрен; production frontend build прошёл.
+Independent claims_finish read-only review новых authority/projection boundaries
+не выявил scoped blocker. Дополнительно 2 crash/retry/manual-approval cases прошли
+за56.55с; общая factual/standalone/C2.9 regression —97 passed/581.69с (перекрывает
+часть focused cases, это не сумма уникальных тестов). Полный текущий focused scope
+содержит21 проверку; 19+2 отчёта зафиксированы раздельно без пропусков.
+
+Воспроизводимый builder получил --reexport; source API использует source_data
+из source-info.json, тот же browser spec проверяет prior origin count. Root получил
+contract для своего runner; main/runner не редактировались, собственные API8821/8822
+остановлены. Evidence docs/requirements/evidence/factual-reexport содержит initial
+failures, текущие tests, настоящий ZIP/MP4 и browser report; synthetic editorial
+ответы не объявлены live truth/AI animation/4K quality acceptance.
+
+Следующие миграции: approved courses, редактированные revisions и human approvals,
+world-extraction lineage, внешние Story assets/fonts/world refs. Текущие 4 audit rows
+остаются partial; полный ТЗ и перенос любых проектов не объявлены готовыми.
 
 ## 17 октября — completion identity без повторного рендера из-за 1/1.0
 
@@ -1480,3 +1643,29 @@ Evidence: docs/demo/v7/completion-numbers. Полное ТЗ остаётся pa
 Следующий шаг: передать root checkpoint, объединить новые font-helper и
 sealed re-export изменения, затем
 продолжить оставшиеся программные пункты фактического Story без снятия guards.
+
+## Явный перенос месячных USD-кредитов — 17 октября 2026
+
+В существующем checkout создана ветка codex/v7-monthly-credit-rollover от ba54e4f; дизайн9aba360 сохранён до реализации. AccountPlan теперь описывает период действия условий, фиксированный срок1..24месяца, лимит на остаток нового начисления либо явное отсутствие лимита и источник условий. Null не означает бессрочность; неполные условия дают unknown. Право проверяется на1-е число платёжного месяца. Старые заработанные остатки сохраняют eligibility/expiry после окончания или продления исходных условий. FIFO, Decimal и conservation сохранены; потеря из-за лимита — явно показанная часть expired, не дополнительное списание. Projection переносит только exact remaining в forecast-only bucket; источник до2000символов сохраняется полностью, предел200buckets не обходится. Квоты отдельных единиц не переводятся вUSD. Runtime ledger/reserve/admission не менялись.
+
+Проверено149Python /23.83с, production build, 2 настоящих Chromium /13.7с и независимый review15tests. Сценарий с началом31октября, расходом$.1/день и$1месячной квотой даёт ноябрьский cash$1.1 после переноса$.9; лимит$.5 даёт$1.5. Неизвестные период/лимит/источник не становятся нулём; save/reload и прежние dimensional quotas проходят. JSON/screenshots и reports: docs/demo/v7/monthly-rollover-*. Первый красный round1 — fixture сравнивал меняющийся as_of; исправлено точным сравнением financial accounts/totals/projected state и исходных данных без изменения production checks. Исходное ТЗ неизменно, TASKS/index root регенерирует. Live API, покупки и публикации отсутствуют.
+
+Остаётся software: перенос квот отдельных единиц, лимит совокупного carry balance, автоматическое применение последовательного расчёта scheduler к сохранённой версии бюджета, другие provider-specific units. Provider-confirmed entitlement/balance/invoice отдельно не проверены. Следующий срочный integration fix: CountTokens нужно атрибутировать caller stage, чтобы world_extract cumulative cap видел отдельный расход. Digest и old operations сохраняются; consumer консервативно связывает или блокирует old generic counts. Root/audit_b2 координируют consumer и cache_only guard. Это checkpoint, не выполнение полного ТЗ.
+## 2026-10-17 — typed Story input for nested rebuild receipt guards
+
+Reproduced a Faceless cache-only rebuild HTTP 422 introduced by the new factual
+lineage hook: it attempted to validate the outer ProjectConfig as StoryConfig.
+Both world and factual hooks now receive the same already-normalized nested
+StoryConfig, while retaining the full immutable source job and outer project.
+Guard rejection still stops enqueue; source channel/episode, cache_only and
+publish_policy=never remain enforced. No paid permissions are copied.
+
+Checks: 9 Python source rebuild/receipt tests passed (18.51s); the actual sealed
+factual copied-proof/source-mutation guard passed (34.92s). Both actual Chromium
+Faceless/AutoTube rebuild cases passed (39.2s), with complete MP4 decode, unchanged
+AutoTube episode pointer, 2/2/2 native audio/image/motion cache hits and zero API
+cost. Frontend production build passed. Evidence: docs/demo/v7/nested-rebuild-
+receipts-browser/README.md and adjacent three XML reports. Images are procedural
+demonstrations; this does not establish semantic image quality or live provider
+acceptance. Next: finish the separate Gemini/chunk budget integration review;
+remaining full-spec requirements are unchanged.

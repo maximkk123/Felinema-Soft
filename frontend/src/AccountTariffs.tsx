@@ -4,6 +4,7 @@ import {Field,Select,Toggle,Section} from "./StudioTools";
 
 export function AccountTariffs({value:a,month,onChange}:{value:Config;month:string;onChange:(v:Config)=>void}) {
   const rates:Config[]=a.graduated_rates||[],credits:Config[]=a.carryover_credits||[];
+  const rollover:Config|null=a.monthly_credit_rollover||null;
   const [expiryModes,setExpiryModes]=useState<Record<string,string>>({});
   const patch=(change:Config)=>onChange({...a,...change});
   const rate=(index:number,change:Config)=>patch({graduated_rates:rates.map((r,i)=>i===index?{...r,...change}:r)});
@@ -17,6 +18,30 @@ export function AccountTariffs({value:a,month,onChange}:{value:Config;month:stri
       неизвестная единица и недостаточный резерв останавливают отправку.</p>
     <Field label="Часовой пояс платёжного аккаунта"><input value={a.billing_timezone||"UTC"} maxLength={100}
       placeholder="Europe/Moscow" onChange={e=>patch({billing_timezone:e.target.value})}/></Field>
+    {!Object.keys(a.included_units||{}).length&&!(a.included_model_units||[]).length&&<>
+      <Toggle label="Тариф разрешает перенос месячной квоты USD" value={!!rollover}
+        onChange={v=>patch({monthly_credit_rollover:v?{effective_from:`${month}-01`,effective_through:null,ongoing:false,expires_after_months:null,max_per_grant_usd:null,no_carry_cap:false,source:""}:null})}/>
+      {rollover&&<fieldset className="account-plan"><legend>Условия нового месячного переноса</legend>
+        <Field label="Право переноса действует для начислений с даты"><input type="date" value={rollover.effective_from||""}
+          onChange={e=>patch({monthly_credit_rollover:{...rollover,effective_from:e.target.value||null}})}/></Field>
+        <Toggle label="Условия переноса действуют без даты окончания" value={rollover.ongoing||false}
+          onChange={v=>patch({monthly_credit_rollover:{...rollover,ongoing:v,effective_through:null}})}/>
+        {!rollover.ongoing&&<Field label="Последняя дата начисления с правом переноса"><input type="date" value={rollover.effective_through||""}
+          onChange={e=>patch({monthly_credit_rollover:{...rollover,effective_through:e.target.value||null}})}/></Field>}
+        <p className="microcopy">Право на перенос определяется на дату начисления: первое число месяца платёжного аккаунта. Отсутствующая дата окончания сама по себе не означает бессрочные условия.</p>
+        <Field label="Срок переноса после месяца начисления"><input type="number" min={1} max={24} step={1}
+          placeholder="Неизвестно" value={rollover.expires_after_months??""} onChange={e=>patch({monthly_credit_rollover:{...rollover,expires_after_months:e.target.value===""?null:Number(e.target.value)}})}/></Field>
+        <Toggle label="По условиям нет лимита на новый переносимый остаток" value={rollover.no_carry_cap||false}
+          onChange={v=>patch({monthly_credit_rollover:{...rollover,no_carry_cap:v,max_per_grant_usd:null}})}/>
+        {!rollover.no_carry_cap&&<Field label="Максимум нового переноса за месяц, USD"><input type="number" min={0} step="any"
+          placeholder="Неизвестно" value={rollover.max_per_grant_usd??""} onChange={e=>patch({monthly_credit_rollover:{...rollover,max_per_grant_usd:e.target.value||null}})}/></Field>}
+        <Field label="Источник условий месячного переноса"><input maxLength={2000} value={rollover.source||""}
+          onChange={e=>patch({monthly_credit_rollover:{...rollover,source:e.target.value}})}/></Field>
+        <p className="microcopy">Срок отсчитывается от месяца начисления. Например, один месяц для октябрьской квоты означает действие до конца ноября.
+          Лимит ограничивает только новый остаток этого начисления; прежние остатки не продлеваются. Совместимые модели сохраняются от исходной квоты.
+          Это прогноз по введённым условиям, не подтверждённый баланс провайдера.</p>
+      </fieldset>}
+    </>}
     {rates.map((r,i)=><fieldset key={i} className="account-plan"><legend>Ступенчатый тариф {i+1}</legend>
       <Field label={`Модель ступенчатого тарифа ${i+1}`}><input value={r.model_id} maxLength={200}
         onChange={e=>rate(i,{model_id:e.target.value})}/></Field>
@@ -82,6 +107,12 @@ export function AccountPricingSummary({value}:{value:Config}) {
   return <section aria-label="Ступенчатая цена и перенос кредитов">
     <p className="microcopy">Прогноз условий аккаунта · {value.billing_timezone}. Это не выписка провайдера.
       Цена после квоты единиц: {amount(value.priced_after_unit_quota_usd)}.</p>
+    {value.monthly_credit_flow&&(Number(value.monthly_credit_flow.opening_usd)>0||value.monthly_credit_flow.rollover_declared)&&<section aria-label="Остаток месячной квоты USD">
+      <p className="microcopy">Месячное начисление · до {value.monthly_credit_flow.expires_on||"Неизвестно"}. {value.monthly_credit_flow.rollover_eligible===true?"Начисление имеет право на перенос.":value.monthly_credit_flow.rollover_eligible===null?"Право переноса неизвестно.":"Это начисление не переносится."}</p>
+      <table aria-label="Движение месячной квоты"><thead><tr><th>Начислено</th><th>Использовано</th><th>Истекло</th><th>Осталось</th></tr></thead>
+        <tbody><tr><td>{amount(value.monthly_credit_flow.opening_usd)}</td><td>{amount(value.monthly_credit_flow.used_usd)}</td><td>{amount(value.monthly_credit_flow.expired_usd)}</td><td>{amount(value.monthly_credit_flow.remaining_usd)}</td></tr></tbody></table>
+      <p className="microcopy">В истёкшей сумме потеря из-за лимита: {amount(value.monthly_credit_flow.cap_forfeited_usd)}. Это часть списания, не дополнительный расход.</p>
+    </section>}
     {value.unit_quota_flow?.length>0&&<table aria-label="Квоты по точным единицам"><thead><tr><th>Модель · единица</th><th>Включено</th><th>Использовано</th><th>Не использовано</th></tr></thead>
       <tbody>{value.unit_quota_flow.map((q:Config)=><tr key={`${q.model_id}:${q.unit}`}><td>{q.model_id} · {q.unit}<small> · до {q.expires_on}</small></td>
         <td>{q.opening_units}</td><td>{q.used_units??"Неизвестно"}</td><td>{q.unused_units??"Неизвестно"}</td></tr>)}</tbody></table>}

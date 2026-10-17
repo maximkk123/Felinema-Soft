@@ -69,8 +69,8 @@ image/voice/motion и поддержанными text-stage caches, без вн�
   source/claim/final-spoken/publisher proof. Исходные episode/channel/asset ID внутри
   доказательств не переписываются; отдельная локальная карта разрешает только
   подтверждённые SHA исходных байтов. Scheduler DB, разрешения оплаты и публикации
-  не импортируются. Курсы, прочие AutoTube форматы и повторный экспорт уже
-  импортированной sealed истории пока явно отклоняются.
+  не импортируются. Повторный экспорт готовой локальной sealed пересборки сохраняет
+  всю внешнюю историю. Курсы и прочие AutoTube форматы пока явно отклоняются.
 - Автоматическое извлечение мира требует отдельного approval/history resolver.
 - WorldCards с asset ID, предоставленные картинки/клипы/аудио/шрифты и прочие внешние
   зависимости требуют карты оригинального и локального ID.
@@ -159,3 +159,19 @@ Final focused tests: 35 passed / 107.45s; новый browser: 1 passed / 13.3s. 
 `tests/support/factual_story_archive_fixture.py --directory <new-directory>` делает
 воспроизводимый реальный исходный Story для dedicated browser group без предыдущего
 ручного запуска. Исторические отчёты и текущие native-dispatch/lineage JUnit сохранены.
+
+Повторный перенос поддержан для неизменного локально пересобранного sealed factual
+Story: исходный проект → первая чистая установка → native cache-only пересборка →
+новый ZIP → вторая чистая установка → native cache-only пересборка. Все прежние
+archive SHA/acceptance receipts сохраняются как внешняя история; UI показывает
+число предыдущих переносов. Каждый новый локальный rebuild получает собственный
+серверный nonce. Исторические nonce, scheduler episodes и права не импортируются.
+
+Автоматические source bindings C2.9 без human approval сохраняются, а их context,
+intents и media SHA переносятся отдельной нормализованной projection с явным
+внешним происхождением и pin в локальном import journal. Чужие абсолютные пути
+не исполняются и не попадают в эту projection. Исходный immutable story-config
+не переписывается. Если изменить текст и оставить прежние изображения/клипы,
+проверка по-прежнему требует человека; missing source/media блокирует выполнение.
+Ручные approved_for confirmations, edited revisions, course/world-extraction
+lineage и внешние Story assets/fonts остаются следующими отдельными миграциями.

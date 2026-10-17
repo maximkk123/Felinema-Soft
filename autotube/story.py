@@ -852,8 +852,9 @@ def _prepare_script_uncached(config: StoryConfig, output_dir: Path, ctx, client)
     elif config.adapt_script:
         narration = _generate_narration(config, client, f"Adapt the provided story in {config.language}. Preserve named characters, relationships, event order, meaning and ending. Original:\n{original}{narrative_instruction}",
                                         target_seconds=duration_plan['source_narration_seconds'], stage="adaptation", scene_id="adaptation", output_dir=output_dir, ctx=ctx)
-    if not narration or len(narration) > 60000:
-        raise ValueError("Сценарий должен содержать от 1 до 60000 символов.")
+    source_limit=60000 if config.input_mode=="idea" or config.adapt_script else 1000000
+    if not narration or len(narration) > source_limit:
+        raise ValueError(f"Сценарий должен содержать от 1 до {source_limit} символов; автоматического усечения нет.")
     provided = config.story_blocks
     chunks = [block.text for block in provided] if provided else split_script(narration, config.generation_count)
     scenes = []
@@ -1473,7 +1474,7 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         sealed,_=load_sealed_workflow(config,ctx)
         packaging_metadata=sealed.metadata(plan_scenes,packaging_metadata)
         atomic_json(output_dir/'factual-archive-origin.json',{'authentication':'external_history_not_authenticated',
-            'sealed_factual':ctx.execution_context['sealed_factual'],'truth_guarantee':False,
+            'sealed_factual':ctx.execution_context['sealed_factual'],'external_history':sealed.external_history,'truth_guarantee':False,
             'current_permission':{'paid_generation':False,'publication':False}})
     atomic_json(output_dir/"packaging-translation.json",packaging_translation)
     atomic_json(output_dir / "metadata.json", packaging_metadata)

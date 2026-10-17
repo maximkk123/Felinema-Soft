@@ -1,0 +1,42 @@
+{
+  "job_id": "2c03be35ed97421786187887ca66b354",
+  "same_job": true,
+  "source_blocks": 4,
+  "calls": 3,
+  "complete_owned_coverage": true,
+  "all_source_words_spoken": true,
+  "actual_espeak": true,
+  "actual_ffmpeg_decode": {
+    "type": "video",
+    "duration": 136.133333,
+    "width": 480,
+    "height": 480,
+    "has_audio": true,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "fps": "15/1",
+    "color_transfer": null,
+    "color_primaries": null,
+    "color_space": null,
+    "sample_rate": 48000,
+    "bytes": 4574026,
+    "video_start_time": 0.0,
+    "video_duration": 136.133333,
+    "audio_start_time": 0.0,
+    "audio_duration": 136.133,
+    "decoded": true,
+    "verified": true,
+    "signal_checks": {
+      "black_intervals": [],
+      "audio_rms_db": -18.371169,
+      "audio_silent": false,
+      "av_start_delta_seconds": 0.0,
+      "av_end_delta_seconds": -0.000333,
+      "warnings": [],
+      "semantic_lip_sync_verified": false
+    }
+  },
+  "provider": "synthetic HTTP fixture only",
+  "live_semantic_accuracy_verified": false,
+  "artistic_identity_verified": false
+}

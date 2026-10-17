@@ -103,7 +103,7 @@ for (const parent of ["faceless", "autotube"]) {
     await page.getByText("Сюжетные блоки и ручная раскадровка",{exact:true}).click();
     await expect(page.locator(`[data-story-job-id="${rebuilt.id}"]`)).toHaveAttribute("data-story-job-status","completed");
     await expect(page.getByRole("img",{name:"Исходная картинка: Гавань",exact:true})).toBeVisible();
-    const evidence = resolve(root,"docs/requirements/evidence/a1-nested-story"); mkdirSync(evidence,{recursive:true});
+    const evidence = resolve(process.env.FELINEMA_NESTED_EVIDENCE_DIR || resolve(root,"docs/requirements/evidence/a1-nested-story")); mkdirSync(evidence,{recursive:true});
     await page.getByRole("img",{name:"Исходная картинка: Гавань",exact:true}).scrollIntoViewIfNeeded();
     await page.screenshot({path:resolve(evidence,`${parent}.png`),fullPage:true});
     const output = resolve(data!,"jobs",rebuilt.id,"output.mp4"); copyFileSync(output,resolve(evidence,`${parent}-720p.mp4`));

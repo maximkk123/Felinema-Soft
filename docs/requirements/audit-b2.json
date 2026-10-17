@@ -8625,25 +8625,49 @@
         "end": 5194
       },
       "requirement": "Смета LLM включает нужные входные/выходные токены и контекст, а не только\nтекст финального сценария. До готового сценария используй диапазон,\nпосле — уточнённые данные. Не применяй одну норму символов/минут ко всем\nязыкам. Платные исправления и повторы показывай явной отдельной оценкой.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
         "autotube/story_budget.py",
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "autotube/gemini.py",
+        "autotube/gemini_tokens.py",
+        "studio/account_admission.py",
+        "tests/test_gemini_token_budget_v7.py",
+        "docs/GEMINI_TOKEN_BUDGET_RU.md"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Paid Gemini forecast uses explicit input ceiling, unknown expected usage and documented thinking bound; execution refines full GenerateContentRequest via durable CountTokens before separate input/output money reserve. Real Story/calendar unit quotas, API/UI saved fields, cached restart, paid unknown outcomes and no fabricated settlement.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "token_pricing_runtime_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-budget-final.xml",
+          "note": "223 Python passed; full-request CountTokens, separate input/output frozen basis, actual four processes/loopback HTTP, immutable resume cost, usage bounds. Synthetic tariffs; zero external provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-independent-recheck.xml",
+          "note": "7 independent targeted rechecks; original SQLite retry and totalTokenCount repros closed, evidence in gemini-token-independent-recheck.json."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-browser-final.xml",
+          "note": "2 real Chromium tests passed: shared project policy and paid token settings/estimate/reload. Production UI/API; no generation/upload or paid provider requests."
         }
       ],
       "missing_work": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Software: broader pre-script probabilistic lower/expected/conservative ranges and contextual input/output cost contracts for other LLM providers and unsupported model families. Do not convert reserved_call into unverified token units.",
+        "External: authorized live Google protocol/usage semantics, current model rates/availability and provider invoice reconciliation remain unverified."
       ],
       "blockers": []
     },
@@ -8680,9 +8704,15 @@
         "frontend/tests/account-pricing-v7.spec.ts",
         "tests/test_account_dimensional_v7.py",
         "frontend/tests/account-dimensional-v7.spec.ts",
-        "docs/ACCOUNT_DIMENSIONAL_QUOTAS_RU.md"
+        "docs/ACCOUNT_DIMENSIONAL_QUOTAS_RU.md",
+        "autotube/gemini_tokens.py",
+        "tests/test_gemini_token_budget_v7.py",
+        "docs/GEMINI_TOKEN_BUDGET_RU.md",
+        "tests/test_monthly_credit_rollover_v7.py",
+        "frontend/tests/monthly-credit-rollover-v7.spec.ts",
+        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md"
       ],
-      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review.",
+      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves.",
       "evidence": [
         {
           "kind": "local_process_http_and_financial_regression",
@@ -8731,14 +8761,50 @@
           "status": "passed",
           "path": "docs/demo/v7/account-dimensional-independent-review.xml",
           "note": "34 focused tests passed; no confirmed blockers in bounded dimensional scope."
+        },
+        {
+          "kind": "token_pricing_runtime_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-budget-final.xml",
+          "note": "223 Python passed; full-request CountTokens, separate input/output frozen basis, actual four processes/loopback HTTP, immutable resume cost, usage bounds. Synthetic tariffs; zero external provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-independent-recheck.xml",
+          "note": "7 independent targeted rechecks; original SQLite retry and totalTokenCount repros closed, evidence in gemini-token-independent-recheck.json."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-browser-final.xml",
+          "note": "2 real Chromium tests passed: shared project policy and paid token settings/estimate/reload. Production UI/API; no generation/upload or paid provider requests."
+        },
+        {
+          "kind": "monthly_credit_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-final.xml",
+          "note": "149 Python passed; explicit effective dates/per-new-grant cap/fixed expiry/FIFO/Decimal conservation, source and bucket capacity. Real calculator, synthetic entitlement, zero paid provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-independent-review.xml",
+          "note": "15 independent tests passed, read-only core review including effective dates and unchanged earned grant expiry."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-browser-final.xml",
+          "note": "2 real Chromium UI/API tests: unknown entitlement, explicit grant period/expiry, uncapped1.1 and capped1.5 November cash, save/reload; prior dimensional-quota flow retained. No generation or provider calls."
         }
       ],
       "missing_work": [
         "Verify current official account tariffs, eligible balances, expirations, provider-side request limits and invoices on authorized real accounts; current proofs use explicitly synthetic plans.",
         "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
-        "Software gap: explicit entitlement for carrying unused monthly credits into later periods is not yet implemented; current dated opening and prepaid buckets preserve only their declared terms.",
         "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
-        "Software gap: genuine Gemini input/output pricing basis with full-request token preflight and supported thinking bounds; generic reserved_call is not interchangeable with tokens/search/image units."
+        "Software: provider-specific dimensional contracts outside the supported Gemini text path; generic reserved_call is not interchangeable with tokens/search/image units. Current official usage/settlement remains separate.",
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
       ],
       "blockers": [
         "No authorized provider account balance/invoice evidence available for live settlement verification."
@@ -9629,7 +9695,12 @@
         "studio/pipeline_api.py",
         "tests/test_pipelines_v7.py",
         "studio/network_budget.py",
-        "studio/money_allocation.py"
+        "studio/money_allocation.py",
+        "autotube/gemini.py",
+        "autotube/gemini_tokens.py",
+        "studio/account_admission.py",
+        "tests/test_gemini_token_budget_v7.py",
+        "docs/GEMINI_TOKEN_BUDGET_RU.md"
       ],
       "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. Pipeline quote/readiness/frozen-job integration is covered by current targeted tests; see docs/PIPELINES_V7_RU.md for limits.",
       "evidence": [
@@ -9677,7 +9748,25 @@
           ]
         },
         "docs/demo/v7/operating-review-round4.xml: 87 targeted passed; shared invoice/tax micro-USD allocation, timezone expiry. Annual carryover verified after integration: docs/demo/v7/forecast-integration-round2.xml, 39 passed.",
-        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls."
+        "docs/demo/v7/operating-browser-integrated.xml: 1 actual browser passed; saved forecast/setup/network assumptions, no external calls.",
+        {
+          "kind": "token_pricing_runtime_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-budget-final.xml",
+          "note": "223 Python passed; full-request CountTokens, separate input/output frozen basis, actual four processes/loopback HTTP, immutable resume cost, usage bounds. Synthetic tariffs; zero external provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-independent-recheck.xml",
+          "note": "7 independent targeted rechecks; original SQLite retry and totalTokenCount repros closed, evidence in gemini-token-independent-recheck.json."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/gemini-token-browser-final.xml",
+          "note": "2 real Chromium tests passed: shared project policy and paid token settings/estimate/reload. Production UI/API; no generation/upload or paid provider requests."
+        }
       ],
       "missing_work": [
         "Integrate staged feature branches and run full regression; validate real network billing/traffic and split uploads from other traffic; complete tiered/rollover plan conditions and lower estimate model; link pre-promotion draft setup operations and verify operating scheduler limits."
@@ -10310,25 +10399,49 @@
         "end": 5400
       },
       "requirement": "После перезапуска AutoTube продолжает выбранный курс без повторной настройки.\nНа следующий месяц действует то же расписание и правила; расчёт учитывает\nчисло дней, доступные квоты и текущие тарифы. Пока прогноз укладывается\nв выбранные рамки, отдельное ежемесячное подтверждение не требуется.\nЕсли период длиннее или общая подписка изменилась, нельзя скрыто переносить\nпрежнюю оценку как точную: заранее пересчитай её и примени политику отклонений.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "autotube/config.py",
         "autotube/service.py",
         "autotube/courses.py",
         "studio/budget.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_channel_profiles.py"
+        "tests/test_channel_profiles.py",
+        "studio/account_pricing.py",
+        "frontend/src/AccountTariffs.tsx",
+        "tests/test_monthly_credit_rollover_v7.py",
+        "frontend/tests/monthly-credit-rollover-v7.spec.ts",
+        "docs/MONTHLY_CREDIT_ROLLOVER_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
+      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "monthly_credit_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-final.xml",
+          "note": "149 Python passed; explicit effective dates/per-new-grant cap/fixed expiry/FIFO/Decimal conservation, source and bucket capacity. Real calculator, synthetic entitlement, zero paid provider calls."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-independent-review.xml",
+          "note": "15 independent tests passed, read-only core review including effective dates and unchanged earned grant expiry."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/monthly-rollover-browser-final.xml",
+          "note": "2 real Chromium UI/API tests: unknown entitlement, explicit grant period/expiry, uncapped1.1 and capped1.5 November cash, save/reload; prior dimensional-quota flow retained. No generation or provider calls."
         }
       ],
       "missing_work": [
-        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication."
+        "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication.",
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; unit-denominated monthly rollover and total carry-balance cap semantics are not implemented by the USD per-new-grant policy."
       ],
       "blockers": []
     },

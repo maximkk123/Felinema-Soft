@@ -1,9 +1,10 @@
 # Sealed factual Story transfer — implementation contract
 
-Status: implemented bounded checkpoint for original completed factual Story.
+Status: implemented bounded checkpoint for completed factual Story and repeated
+transfer of an unchanged locally rebuilt sealed result.
 The existing revision ZIP now transfers immutable source/final-spoken/publisher
 proof and permits immediate native cache-only replay in a fresh store. Courses,
-re-export of already imported sealed history, edited history, prior manual approvals,
+edited history, prior manual approvals,
 automatic world extraction and external Story media/font/world assets remain unsupported.
 This is not completion of whole-project migration or live factual/visual acceptance.
 
@@ -85,3 +86,43 @@ its source API with `<fresh-fixture-root>/source`, set FELINEMA_FACTUAL_BROWSER_
 to the fixture root, and give the browser a distinct empty target API/data directory.
 The helper contains no real credentials or upstream API calls. A prior source folder
 is refused. Root browser runner owns group orchestration.
+
+Repeated transfer preserves ordered `factual_history` entries, each explicitly
+`external_history_not_authenticated`. The source closure/episode IDs and every proof
+byte retain their original digest. Export checks its native local receipt chain and
+completed origin artifact; import checks the carried history and source receipt as
+inert evidence, then issues a new local import intent and a new native child nonce.
+Historical nonces are never installed into the destination lineage table. History
+has a bounded length, rejects repeated archive hashes and cannot refer to another
+factual closure. The current origin is recorded together with all previous origins
+in `factual-archive-origin.json`, covered by the new local completion.
+
+Native rebuild attaches a C2.9 source binding even before a human approval exists.
+The archive preserves such `approved_for=null` bindings in immutable configurations
+and transfers their exact context/text hashes, image/motion inputs and verified media
+through a separately digested source projection. Original machine paths are omitted;
+media is content addressed. This projection is external history, not a hash-equivalent
+replacement for the original native payload and not an approval. Its original source
+ID → projection digest mapping is fixed by the local durable import intent. Native
+source lookup keeps its original strict hash check; only an absent native source can
+use this explicit external resolver. Missing/changed media or a rehashed projection
+without the exact local receipt fails closed. Changed words with retained images
+still require local human review. Existing human approvals remain unsupported.
+
+For the browser re-export scenario, run the same fixture builder with `--reexport`.
+It renders the original native source, imports and rebuilds it once into
+`first-transfer/` with every provider call forbidden, and writes that completed child
+to `source-info.json`. Start the source API using the returned `source_data`, then use
+the same browser spec against a third, empty store. The UI displays the count of
+previous external origins before import. No original episode, local human approval,
+paid permission or publication right is created in either destination.
+
+Re-export verification: final 19 focused cases /118.85s plus 2 crash/retry and
+human-approval refusal cases /56.55s; broader factual/standalone/C2.9 regression
+97 passed /581.69s (overlapping coverage, not additive unique counts). Actual
+Chromium second export and third-store replay: 1 passed /77.146s. Native WAV and
+spoken proof were preserved, all provider calls forbidden, full MP4 audio/video
+decode passed. Production frontend build passed. Evidence, retained initial
+failures, actual portable ZIP/video and browser report are under
+`docs/requirements/evidence/factual-reexport/`. This verifies the stated local
+transport contract, not live source truth, AI-animation quality or native Windows.

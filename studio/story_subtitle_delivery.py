@@ -194,6 +194,10 @@ def deliver_story_subtitles(config, directory, video, duration, ctx, *, display_
             rows['display'].append({'start': 0, 'end': config.hook.duration, 'text': hook['display_text']})
     style = config.subtitle_style or Subtitles(size=config.subtitle_font_size, color=config.subtitle_color,
                                                position=config.subtitle_position, animation='fade')
+    from .subtitle_fonts import FILES, prepare_imported_font
+    font_bundle = getattr(ctx, '_subtitle_font_bundle', None)
+    if style.font_asset and font_bundle is None:
+        font_bundle = prepare_imported_font(style, ctx)
     manifest = {
         'schema': 'story-subtitle-delivery-v1', 'settings': delivery.model_dump(),
         'duration_seconds': duration, 'burned_display': config.subtitles, 'tracks': [],
@@ -215,7 +219,8 @@ def deliver_story_subtitles(config, directory, video, duration, ctx, *, display_
             continue
         cues = delivery_cues(rows[role], duration)
         folder = directory / 'subtitle-delivery-work' / role
-        write_subtitles(cues, style, folder, *config.output_size())
+        write_subtitles(cues, style, folder, *config.output_size(),
+                        font_bundle=font_bundle, export_fonts=False)
         files = []
         for extension in choice.files:
             target = directory / f'captions-{role}.{extension}'
@@ -230,6 +235,14 @@ def deliver_story_subtitles(config, directory, video, duration, ctx, *, display_
         manifest['tracks'].append(track)
         if choice.embed:
             embedded.append((track, folder / 'captions.srt'))
+    if font_bundle and any(item['name'].endswith('.ass') for track in manifest['tracks'] for item in track['files']):
+        # One portable bundle serves both languages and the native captions.
+        # Preserve all bundled fallback families even when the spoken track
+        # uses a different script from the display track.
+        filename = font_bundle.export(directory, FILES.keys())
+        manifest['font_bundle'] = {'name': filename, 'sha256': _sha(directory / filename),
+                                   **font_bundle.evidence(),
+                                   'scope': 'ASS sidecars; MP4 text tracks use player fonts'}
     if embedded:
         output = video.with_name('subtitle-delivery.partial.mp4')
         command = [ffmpeg(), '-nostdin', '-v', 'error', '-y', '-i', str(video)]

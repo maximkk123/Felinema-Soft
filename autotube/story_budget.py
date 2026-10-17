@@ -157,6 +157,7 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
             "novelty": 2 if channel_novelty else 0,
             **translation_calls,
         }
+        token_stages=[]
         for stage in stages:
             if stage["stage"] in gemini_calls:
                 calls = gemini_calls[stage["stage"]]
@@ -167,6 +168,14 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
                              provider="gemini", provider_quota_remaining=None)
                 if calls and quote["errors"]:
                     unknown.append(stage["stage"])
+                if quote['components']:
+                    original=dict(stage)
+                    for index,part in enumerate(quote['components']):
+                        item={**original,**{k:v for k,v in part.items() if k!='unit_price_usd'}}
+                        item['stage']=original['stage']+('' if index==0 else '_output_tokens' if index==1 else '_count_tokens')
+                        if index==0:stage.update(item)
+                        else:token_stages.append(item)
+        stages+=token_stages
     if openai_text:
         direct_calls = {
             "script": 1 + config.narration_part_count() if config.input_mode == "idea" else 1 if config.adapt_script else 0,
@@ -185,7 +194,12 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
     from studio.story_world_extraction import extraction_quote
     world_quote=extraction_quote(config,data_dir=data_dir)
     if world_quote['units']:
-        stages.append(world_quote)
+        if world_quote.get('components'):
+            for index,part in enumerate(world_quote['components']):
+                stages.append({**{k:v for k,v in world_quote.items() if k!='components'},
+                    **{k:v for k,v in part.items() if k!='unit_price_usd'},
+                    'stage':'world_extract'+('' if index==0 else '_output_tokens' if index==1 else '_count_tokens')})
+        else:stages.append(world_quote)
         if config.generation_policy!='cache_only':configuration_errors.extend(world_quote['errors'])
         if world_quote['estimated_usd'] is None:unknown.append('world_extract')
     add("local_camera", scene_count, 0, "local_scene", False)

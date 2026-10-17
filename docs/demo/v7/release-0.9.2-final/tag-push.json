@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tag": "v0.9.2",
+  "tag_object": "5a02adee66b3cbd8cc410f4c082adf554d1c57cc",
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "remote_main": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "verified_at": "2026-10-17T23:03:59.943965+00:00",
+  "push": "atomic main and new annotated tag; confirmed by git ls-remote",
+  "github_release_publication": "pending receipt",
+  "windows": "unverified; exact tag CI required",
+  "scope": "narrow release checkpoint; full V7 not complete"
+}

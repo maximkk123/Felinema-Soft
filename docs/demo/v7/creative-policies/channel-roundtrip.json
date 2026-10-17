@@ -216,6 +216,12 @@
         "entities": [],
         "scenes": []
       },
+      "world_extraction": {
+        "mode": "off",
+        "max_source_characters": 30000,
+        "max_output_tokens": 8192,
+        "max_cost_usd": 0.5
+      },
       "reference_profiles": [],
       "visual_references": [],
       "character_lock": false,
@@ -301,6 +307,7 @@
       "subtitle_color": "#FFFFFF",
       "subtitle_position": "bottom",
       "subtitle_cues": null,
+      "subtitle_delivery": null,
       "thumbnail": true,
       "local_python": "",
       "local_model_dir": "",
@@ -590,6 +597,12 @@
             "entities": [],
             "scenes": []
           },
+          "world_extraction": {
+            "mode": "off",
+            "max_source_characters": 30000,
+            "max_output_tokens": 8192,
+            "max_cost_usd": 0.5
+          },
           "reference_profiles": [],
           "visual_references": [],
           "character_lock": false,
@@ -675,6 +688,7 @@
           "subtitle_color": "#FFFFFF",
           "subtitle_position": "bottom",
           "subtitle_cues": null,
+          "subtitle_delivery": null,
           "thumbnail": false,
           "local_python": "",
           "local_model_dir": "",
@@ -991,6 +1005,12 @@
             "entities": [],
             "scenes": []
           },
+          "world_extraction": {
+            "mode": "off",
+            "max_source_characters": 30000,
+            "max_output_tokens": 8192,
+            "max_cost_usd": 0.5
+          },
           "reference_profiles": [],
           "visual_references": [],
           "character_lock": false,
@@ -1076,6 +1096,7 @@
           "subtitle_color": "#FFFFFF",
           "subtitle_position": "bottom",
           "subtitle_cues": null,
+          "subtitle_delivery": null,
           "thumbnail": false,
           "local_python": "",
           "local_model_dir": "",

@@ -26,7 +26,10 @@ def _projection(value, font_bundle=None):
     for key in PERMISSIONS:value.pop(key,None)
     extraction=value.pop('world_extraction',{'mode':'off'})
     if extraction['mode']!='off':
-        value['world_extraction']={key:item for key,item in extraction.items() if key not in {'max_cost_usd','max_source_characters'}}
+        # Match the existing world semantic identity; chunk resource ceilings
+        # cannot invalidate a completed video or rewrite its historical hash.
+        value['world_extraction']={key:extraction[key] for key in ('mode','max_output_tokens')}
+        if extraction.get('analysis_revision'):value['world_extraction']['analysis_revision']=extraction['analysis_revision']
     if value.get('subtitle_delivery') is None:value.pop('subtitle_delivery',None)
     if value.get('subtitle_style') and value['subtitle_style'].get('font_asset'):
         value['subtitle_font_identity']=font_bundle.identity if font_bundle else 'unresolved-imported-font'

@@ -9,8 +9,14 @@ function finite(value) {
   return typeof value === 'number' && Number.isFinite(value);
 }
 function property(name, text = false) {
-  return {name, value: text ? {} : null, keys: [], get numKeys() {return this.keys.length;},
-    setValue(value) {if (!text && !finite(value)) throw Error('Non-numeric '+name); this.value=value;},
+  return {name, matchName:options.wrongPropertyName===name?'unexpected control':name,
+    propertyType:'PROPERTY',propertyValueType:text?'SHAPE_OR_TEXT':'OneD',hasMin:!text,hasMax:!text,minValue:0,maxValue:10000,
+    value: text ? {} : null, keys: [], get numKeys() {return this.keys.length;},
+    setValue(value) {
+      if (!text && !finite(value)) throw Error('Non-numeric '+name);
+      this.value=options.coerceProperty===name?(options.nonfiniteReadback?NaN:0):value;
+      if(name==='ADBE Mask Shape'&&options.coerceShape) this.value={...value,vertices:[[0,0],...value.vertices.slice(1)]};
+    },
     setValuesAtTimes(times, values) {
       if (!times.length || times.length !== values.length || !times.every(Number.isFinite) || !values.every(finite)) throw Error('Invalid keys '+name);
       if (times.some((time,i) => i && time <= times[i-1])) throw Error('Nonmonotonic keys '+name);
@@ -49,7 +55,11 @@ function layer(comp, kind, source, name) {
         }};
       if (group==='ADBE Effect Parade') return {addProperty(name) {
         if (!(name in effectParameters)) throw Error('Unknown effect '+name);
-        const effect={name,values:{},property(key) {
+        const effect={name,matchName:options.wrongEffectName===name?'unexpected effect':name,values:{},get numProperties() {return options.inventoryRows||effectParameters[name].length;},property(key) {
+          if(typeof key==='number') {
+            if(key>effectParameters[name].length&&options.inventoryRows) return property('Synthetic unselected control '+key);
+            key=effectParameters[name][key-1];
+          }
           if (!effectParameters[name].includes(key) || options.missingParameter===key) return null;
           if (!this.values[key]) this.values[key]=property(key);
           return this.values[key];
@@ -76,7 +86,7 @@ const project={numItems:options.occupied?1:0,file:options.occupied?'user-owned.a
   importFile(input) {if (!input.file.exists) throw Error('Missing actual fixture input');const value={name:input.file.path,path:input.file.path,footageMissing:false};trace.imports.push(value);return value;},
   items:{addComp:comp}, save(file) {trace.saved.push(file.path);}};
 const app={project,version:'24.0 CONTRACT FIXTURE',
-  effects:(options.effects || Object.keys(effectParameters)).map(matchName=>({matchName})),
+  effects:(options.effects || Object.keys(effectParameters)).map(matchName=>({matchName,displayName:'Synthetic '+matchName+'\t\u0001',category:'Contract fixture',version:'0 fixture'})),
   fonts:{allFonts:options.noFonts?[]:[[{postScriptName:'DejaVuSans',familyName:'DejaVu Sans',isSubstitute:false}]]},
   beginSuppressDialogs() {trace.dialogs.push('begin');},endSuppressDialogs() {trace.dialogs.push('end');},
   quit() {trace.quit=true;},newProject() {return project;}};

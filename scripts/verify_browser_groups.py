@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # This test writes a completed scene fixture directly, so it also owns its DB.
 ISOLATED_FIXTURES = {"story-variant-cancel-v7.spec.ts"}
 # These scenarios assert an empty initial history, or require two stores.
-DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "course-revision-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts", "story-world-extraction-v7.spec.ts", "subtitle-delivery-v7.spec.ts"}
+DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "course-revision-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts", "story-world-extraction-v7.spec.ts", "subtitle-delivery-v7.spec.ts", "factual-story-archives-v7.spec.ts", "imported-subtitle-fonts.spec.ts"}
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
              "VISUAL_REVIEW", "CREATIVE", "WORLD", "WORLD_EXTRACTION", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "COURSE_REVISION", "SPOKEN_BROWSER", "TRANSFER_SOURCE", "SUBTITLE_DELIVERY")
 
@@ -106,19 +106,33 @@ def main():
     try:
         for group, paths in selected.items():
             directory = output / group; directory.mkdir(exist_ok=True)
-            data = directory / "data"
+            factual_fixture = group == "factual-story-archives-v7"
+            imported_font_fixture = group == "imported-subtitle-fonts"
+            data = directory / ("fixture/source" if factual_fixture else
+                                "imported-font-browser-data" if imported_font_fixture else "data")
             if data.exists():
                 raise ValueError(f"Refusing to reuse previous jobs or user data: {data}")
-            data.mkdir()
             env = os.environ.copy()
+            if factual_fixture:
+                fixture = directory / "fixture"
+                with (directory / "fixture.log").open("w", encoding="utf-8") as log:
+                    subprocess.run([sys.executable, "tests/support/factual_story_archive_fixture.py",
+                                    "--directory", str(fixture)], cwd=ROOT, env=env,
+                                   stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
+                env["FELINEMA_FACTUAL_BROWSER_FIXTURE"] = str(fixture)
+            else:
+                data.mkdir()
             for key in DATA_KEYS:
                 env[f"FELINEMA_{key}_DATA"] = str(data)
+            if imported_font_fixture:
+                env["FELINEMA_TEST_DATA"] = str(data)
+                env["FELINEMA_TEST_EVIDENCE"] = str(directory / "evidence")
             report = directory / "tests.xml"
             env["PLAYWRIGHT_JUNIT_OUTPUT_FILE"] = str(report)
             synthetic_world = group == "story-world-extraction-v7"
             url = start_api(data, directory, env, synthetic_world=synthetic_world)
             env["FELINEMA_TEST_URL"] = url
-            if group in {"story-reference-archives-v7", "story-job-archives-v7"}:
+            if group in {"story-reference-archives-v7", "story-job-archives-v7", "factual-story-archives-v7"}:
                 target = directory / "target"; target.mkdir()
                 target_data = target / "data"; target_data.mkdir()
                 env["FELINEMA_ARCHIVE_TARGET_URL"] = start_api(target_data, target, env)
@@ -132,7 +146,8 @@ def main():
             runners[group] = (test, report)
             summary["groups"][group] = {"files": [p.name for p in paths], "data_dir": str(data), "url": url,
                                        "permanent_worker": group == "general", "report": str(report),
-                                       "api_model_fixture": "Explicit synthetic world responses; real API/worker/media" if synthetic_world else None}
+                                       "api_model_fixture": "Explicit synthetic world responses; real API/worker/media" if synthetic_world else
+                                           "Synthetic editorial replies in fresh native-dispatch seed; real API/worker/media" if factual_fixture else None}
             print(f"Started {group}: {len(paths)} files, {url}, data {data}", flush=True)
         while any(process.poll() is None for process, _ in runners.values()):
             time.sleep(.5)

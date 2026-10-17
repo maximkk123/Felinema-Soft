@@ -71,7 +71,7 @@ class StoryConfig(BaseModel):
     generation_policy: Literal["allow", "cache_only"] = "allow"
     pipeline: PipelineSelection = Field(default_factory=PipelineSelection)
     creative_selection: CreativeSelection = Field(default_factory=CreativeSelection)
-    script_text: str = Field(default="", max_length=60000)
+    script_text: str = Field(default="", max_length=1000000)
     idea: str = Field(default="", max_length=8000)
     adapt_script: bool = Field(default=False, strict=True)
     target_duration_seconds: float = Field(default=1800, ge=1, le=7200)
@@ -188,6 +188,8 @@ class StoryConfig(BaseModel):
 
     @model_validator(mode="after")
     def coherent(self):
+        if self.adapt_script and len(self.script_text)>60000:
+            raise ValueError("Адаптация пока принимает до 60000 символов; длинный готовый сценарий используйте без переписывания.")
         if self.duration_min_seconds > self.duration_max_seconds:
             raise ValueError("Минимальная длительность Story превышает максимальную.")
         if self.story_blocks:

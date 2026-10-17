@@ -1,11 +1,11 @@
 {
-  "job": "0df5712e5e1943b0baf713ee497de516",
-  "project": "ddd45930fbaa44c18daf8933941048c9",
+  "job": "02a74099fe6942499f63d8beda8a2055",
+  "project": "e0427b3d109a4633ae2de09f7d4512be",
   "profile": {
-    "version": 1,
+    "version": 2,
     "policy_sha256": "0332984394793a443e832f484a8e1f39b65d49524931cbb3e0c659a14b5cbd91",
-    "effective_sha256": "dc85a2ead528d48d6d0ea2c271c90f844f18009805a822def0999629241d6c04",
-    "snapshot_sha256": "4744b4b283e82e255415a3d8ffd27e899954e55bca457a68de68fbe21d18a1d3",
+    "effective_sha256": "b3f662b1c6f3149ea5bf410265ef32a9446bf25ff3a43b06e7b900881bf5358d",
+    "snapshot_sha256": "958ff33b694b65469c429bd5404162252b95754e9e29b2c343b33751f85517ce",
     "values": {
       "adapt_script": false,
       "animated_scene_count": null,
@@ -79,6 +79,7 @@
       "speech_speed": 160,
       "story_blocks": [],
       "style_profile": {},
+      "subtitle_delivery": null,
       "subtitle_style": null,
       "subtitles": true,
       "target_duration_seconds": 10,
@@ -600,6 +601,13 @@
         "path": "pipeline.profile_id",
         "reason": "Сохранённое значение; нового автоматического предложения нет.",
         "source": "saved_user_settings"
+      },
+      {
+        "effective": null,
+        "mode": "inherited",
+        "path": "subtitle_delivery",
+        "reason": "Сохранённое значение; нового автоматического предложения нет.",
+        "source": "saved_user_settings"
       }
     ],
     "layers": [
@@ -652,7 +660,7 @@
           "provider": "local_camera",
           "ai_generated": false
         },
-        "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a/image.png",
+        "source_image": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a/image.png",
         "image_key": "6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a",
         "motion_key": null,
         "cached": false,
@@ -666,7 +674,7 @@
           "provider": "local_camera",
           "ai_generated": false
         },
-        "source_image": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f/image.png",
+        "source_image": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f/image.png",
         "image_key": "f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f",
         "motion_key": null,
         "cached": false,
@@ -727,7 +735,7 @@
             "start": 0,
             "end": 2.665770833333333,
             "voice": {
-              "source": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/voice/5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e/voice.wav",
+              "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e/voice.wav",
               "sha256": "23f2de9bcef4a3b4d9a61f89737fea44bd50043f29fbf85abdfb3fe011d2ed7b",
               "cache_key": "5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e",
               "measured_seconds": 2.665770833333333,
@@ -759,7 +767,7 @@
         "duration": 2.665770833333333,
         "voice": {
           "cache_key": "5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e",
-          "source": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/voice/5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e/voice.wav",
+          "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/5733512b66214ed67d3792730d5dd7884c8b81b3d82ed0bc330a41aefee2536e/voice.wav",
           "sha256": "23f2de9bcef4a3b4d9a61f89737fea44bd50043f29fbf85abdfb3fe011d2ed7b",
           "measured_seconds": 2.665770833333333,
           "render_seconds": 2.665770833333333,
@@ -771,7 +779,7 @@
         "motion_generation_seed": 42,
         "visual_references": [],
         "image": {
-          "path": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a/image.png",
+          "path": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a/image.png",
           "sha256": "ba524c65ba908ceff819906de2d71bb614a87f4ceb87a5655b494876fdb9ff33",
           "type": "image",
           "width": 480,
@@ -811,7 +819,7 @@
         "render_start": 0,
         "render_end": 2.6666666666666665,
         "image_cache_key": "6e0c7e523c12ab423b55f40c7546a37093cc0475cf4d6fa67823b2491b010d8a",
-        "rendered_segment": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/jobs/0df5712e5e1943b0baf713ee497de516/scene-001.mp4",
+        "rendered_segment": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/jobs/02a74099fe6942499f63d8beda8a2055/scene-001.mp4",
         "subtitle_file": "scene-001.ass",
         "status": "rendered"
       },
@@ -863,7 +871,7 @@
             "start": 2.665770833333333,
             "end": 5.392729166666666,
             "voice": {
-              "source": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/voice/ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66/voice.wav",
+              "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66/voice.wav",
               "sha256": "6297283283c0d23ce5a28a11dc5bd79796108dac9250b215f917b13a0b7a930c",
               "cache_key": "ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66",
               "measured_seconds": 2.726958333333333,
@@ -895,7 +903,7 @@
         "duration": 2.726958333333333,
         "voice": {
           "cache_key": "ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66",
-          "source": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/voice/ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66/voice.wav",
+          "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/ec7a820cb3a7a53b797cfb4f2988f4d6be61cd4915b71ade5463bfcf8f95ca66/voice.wav",
           "sha256": "6297283283c0d23ce5a28a11dc5bd79796108dac9250b215f917b13a0b7a930c",
           "measured_seconds": 2.726958333333333,
           "render_seconds": 2.726958333333333,
@@ -907,7 +915,7 @@
         "motion_generation_seed": 1042,
         "visual_references": [],
         "image": {
-          "path": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/cache/story/image/f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f/image.png",
+          "path": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f/image.png",
           "sha256": "a7d3e9597fee61f389c87730eabe84ce26e1b84907882f180bcccce104611578",
           "type": "image",
           "width": 480,
@@ -947,7 +955,7 @@
         "render_start": 2.6666666666666665,
         "render_end": 5.416666666666667,
         "image_cache_key": "f24d9bf92d7a0aff2da2ad31e181d5a241cc689641e1e767a46ff51bbf39685f",
-        "rendered_segment": "/workspace/felinema-v7-evidence/release-0.9/browser-clean-final/isolated/data/jobs/0df5712e5e1943b0baf713ee497de516/scene-002.mp4",
+        "rendered_segment": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/jobs/02a74099fe6942499f63d8beda8a2055/scene-002.mp4",
         "subtitle_file": "scene-002.ass",
         "status": "rendered"
       }
@@ -961,8 +969,8 @@
     },
     "duration": 5.416666666666667,
     "config_snapshot": {
-      "file": "story-config-356bcf34f91b9885f7073ef209e90fe684be8bc3a4a62cb7c4389f9717b9a2f6.json",
-      "sha256": "356bcf34f91b9885f7073ef209e90fe684be8bc3a4a62cb7c4389f9717b9a2f6"
+      "file": "story-config-221cfb60f36ed9ffa7ba40aa073d599343818e91042653d81c21362e71f3f9dd.json",
+      "sha256": "221cfb60f36ed9ffa7ba40aa073d599343818e91042653d81c21362e71f3f9dd"
     }
   },
   "scope": "Actual browser/API/local worker. Procedural image with camera, no live AI artistic/style guarantee or paid request."

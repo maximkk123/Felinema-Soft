@@ -1,18 +1,18 @@
 {
   "scope": "Synthetic editorial fixtures; real eSpeak/FFmpeg/browser. No live truth or visual-quality claim.",
   "exported": {
-    "archive_id": "3d62d84a32944f1b9609d96328329be0",
-    "sha256": "fbc9966664acf6489bc2ba1dad600df1be629bee39d635f389db51c94e969c9c",
-    "bytes": 6639741,
-    "manifest_digest": "aeefcf5f04aab678c098467eaca30a172b6b1e914a0950c5b7fde98a5a512a31",
+    "archive_id": "29adeee1a5dc40a8b48c00d792e30b01",
+    "sha256": "3846f540b086e3c386425c58c7826371da86fdf2060fac8bfb56aad61bc88a77",
+    "bytes": 6644421,
+    "manifest_digest": "f0274789f80c35cde5ae7ef1fc0a45c56d96d817d61b70411b8d58d910fad63a",
     "cache_entries": 11,
     "paid_calls": 0,
-    "url": "/api/story/archives/exports/3d62d84a32944f1b9609d96328329be0"
+    "url": "/api/story/archives/exports/29adeee1a5dc40a8b48c00d792e30b01"
   },
   "inspected": {
-    "archive_sha256": "fbc9966664acf6489bc2ba1dad600df1be629bee39d635f389db51c94e969c9c",
-    "manifest_digest": "aeefcf5f04aab678c098467eaca30a172b6b1e914a0950c5b7fde98a5a512a31",
-    "source_job_id": "6e8680d4a1684b98836b0c64190bc8bd",
+    "archive_sha256": "3846f540b086e3c386425c58c7826371da86fdf2060fac8bfb56aad61bc88a77",
+    "manifest_digest": "f0274789f80c35cde5ae7ef1fc0a45c56d96d817d61b70411b8d58d910fad63a",
+    "source_job_id": "339458b140744c829cc78b5a687a6125",
     "title": "Unterricht",
     "cache_entries": 11,
     "profiles_included": false,
@@ -22,10 +22,10 @@
     "paid_calls": 0,
     "source_files_preserved": true,
     "ready_to_generate": false,
-    "upload_id": "3b90dd5fed284f29b72b28d21fdbaf16"
+    "upload_id": "b1ad85a8d1df4a8f955261a60918f69e"
   },
-  "imported_job_id": "2622dffe3ca74a1ba95158744383cacf",
-  "rebuilt_job_id": "0c74d30f418e44bb9b0113f647f42283",
+  "imported_job_id": "f4218f3e9879450a80c8dad5f785c9e3",
+  "rebuilt_job_id": "aa95aa6a156e4fcf9c784e9fe2acbf53",
   "cache_hits": {
     "audio": 1,
     "images": 1,
