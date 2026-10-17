@@ -28,7 +28,7 @@ export function FactualControls({production,onChange,channelId}:{production:Conf
     <Select label="Категория достоверности" value={policy.category||'general'} options={categories} onChange={category=>patch({category})}/>
     {policy.category&&policy.category!=='general'&&<p className="notice">Этот кандидат будет остановлен до расходов: специализированная проверка чувствительной темы ещё не подключена.</p>}
     {production.fiction===false&&<>
-      <p>Сценарий и окончательные слова озвучки, субтитров и оформления проходят две отдельные пары проверок. Позднее переписывание оформления ролью publisher пока отключено и не включается в оплату.</p>
+      <p>Сценарий и окончательные слова озвучки, субтитров и оформления проходят две отдельные пары проверок. Если роль publisher настроена, её единственный запрос выполняется до окончательной проверки и включён в смету; после неё новые слова не генерируются.</p>
       <p>Фактическому выпуску нужны включённые роли исследования и проверки. Сохранённые цитаты подтверждают происхождение материала; автоматический отчёт не гарантирует истинность.</p>
       <Select label="Происхождение источников" value={policy.source_mode||'search'} options={[["search","Поиск Tavily по разрешённому бюджету"],["provided","Мои сохранённые выдержки — без поиска"]]} onChange={source_mode=>{if(source_mode==='search'&&(policy.sources||[]).length){setError('Сначала удалите сохранённые выдержки или экспортируйте профиль.');return}patch({source_mode})}}/>
       <Select label="Как обозначать изображения" value={policy.visual_disclosure||'synthetic_illustration'} options={[["synthetic_illustration","Синтетические иллюстрации"],["reconstruction","Художественная реконструкция"],["documentary_sources","Документальные исходники"]]} onChange={visual_disclosure=>patch({visual_disclosure})}/>
@@ -62,6 +62,7 @@ export function FactualEvidenceReport({metadata}:{metadata:Config}) {
       <p>SHA-256 озвучки: {finalText.accepted.spoken_sha256}</p>
       {(finalText.input.segments||[]).map((segment:Config)=><article key={segment.id}><strong>{segment.id} · {segment.voiced?'Озвучивается':'Только отображается'}</strong><p>Источник: {segment.source_text}</p><p>Отображение: {segment.display_text}</p>{segment.voiced&&<p>Передано синтезатору: {segment.synthesis_text}</p>}</article>)}
     </details>}
+    {metadata.metadata_policy==='publisher_before_final_review'&&<p>Publisher подготовил оформление до окончательной проверки; повторных запросов после рендера нет.</p>}
     {metadata.metadata_policy==='reviewed_packaging_no_late_publisher'&&<p>Оформление сохранено из принятой проверки; поздний publisher не вызывался.</p>}
     {(ledger.claims||[]).map((claim:Config)=><article key={claim.id}><strong>{{fact:'Факт',estimate:'Оценка',hypothesis:'Гипотеза'}[claim.kind as string]}</strong><blockquote>{claim.quote}</blockquote><p>{claim.support==='supported'?'Поддержано указанными выдержками':claim.support==='contradicted'?'Противоречие с выдержками':'Нет поддержки'} · Источники: {claim.citations.map((item:Config)=>item.source_id).join(', ')||'нет'}</p></article>)}
   </details>;

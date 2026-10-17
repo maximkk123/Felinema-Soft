@@ -1,0 +1,18 @@
+{
+  "decoded": true,
+  "full_narration_pcm_samples": 479973,
+  "full_reference_pcm_samples": 479973,
+  "source_pcm_samples": 344220,
+  "full_mux_windows": 23,
+  "minimum_mux_window_correlation": 0.9999539422202717,
+  "mux_samples": 672768,
+  "reference_samples": 672000,
+  "video_sha256": "dd37b3276f9aeb2283d5496970d0e361ca04e3874f0ce02cfad02bedcec11d06",
+  "spoken_sha256": "a0626ff68260c60209545c3a3f591fcd411ce524266209415aeb3aad5e993d76",
+  "replay_additional_role_calls": 0,
+  "late_publisher_calls": 0,
+  "actual_metadata_finalized": true,
+  "editorial_contract_calls": 5,
+  "external_api_calls": 0,
+  "scope": "Real local eSpeak/FFmpeg source and translated PCM, all commentary samples preserved; synthetic editorial HTTP contracts, no live truth/translation certification."
+}

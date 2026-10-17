@@ -1229,8 +1229,8 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
             if not any(item['kind']=='hook' for item in speech_segments) and prepared_factual_hook['selected']['text']:
                 speech_segments.insert(0,{"id":"hook","block_id":None,"kind":"hook","text":prepared_factual_hook['selected']['text'],"origin":"selected_hook"})
         from .factual_spoken import review_spoken, prepare_display
-        display_segments=prepare_display(config,scenes,speech_segments,prepared_factual_hook,ctx,text_client,text_identity,translation_cache)
-        spoken_review=review_spoken(config,speech_segments,ctx,output_dir,hook_manifest=prepared_factual_hook,display_segments=display_segments)
+        display_segments,packaging_record=prepare_display(config,scenes,speech_segments,prepared_factual_hook,ctx,text_client,text_identity,translation_cache)
+        spoken_review=review_spoken(config,speech_segments,ctx,output_dir,hook_manifest=prepared_factual_hook,display_segments=display_segments,packaging_record=packaging_record)
         narration_translation.update(final_synthesis_text=spoken_review['spoken_text'],final_synthesis_sha256=spoken_review['spoken_sha256'],
                                      hook={'text':prepared_factual_hook['selected']['text'] if prepared_factual_hook else None,'spoken':bool(prepared_factual_hook and config.hook.voice_provider!='none')})
         atomic_json(output_dir/'narration-translation.json',narration_translation)
@@ -1396,12 +1396,29 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
                 "chapters": [{"start": round(s["start"]+planned_prefix, 3), "title": s["heading"]} for s in plan_scenes],
                 "contains_synthetic_media": True, "format": "short" if config.orientation != "landscape" and planned_final_duration <=180 else "long",
                 "published": False}
-    prepared_text=prepare_packaging_text(config,narration,[scene['heading'] for scene in plan_scenes],ctx,text_client,text_identity)
-    packaging_metadata.update({key:prepared_text[key] for key in ('title','description','tags')})
-    packaging_sources={f"chapter-{i+1:03d}":languages["script_language"] for i in range(len(packaging_metadata["chapters"]))}
-    if config.resolved_text_provider()=="local_rules":packaging_sources["title"]=languages["script_language"]
-    atomic_json(output_dir/"packaging-inputs.json",{"metadata":packaging_metadata,"source_languages":packaging_sources})
-    packaging_metadata,packaging_translation=localize_packaging(config,packaging_metadata,cache_stage=translation_cache,client=text_client,source_languages=packaging_sources)
+    accepted_packaging=spoken_review['input'].get('packaging') if spoken_review else None
+    if accepted_packaging:
+        prepared=accepted_packaging['content']
+        if len(prepared['chapters'])!=len(packaging_metadata['chapters']):
+            raise ValueError('Actual measured chapter count differs from accepted factual packaging')
+        packaging_metadata.update({key:prepared[key] for key in ('title','description','tags','hashtags')})
+        packaging_metadata['chapters']=[{**timed,'title':label['title']} for timed,label in zip(packaging_metadata['chapters'],prepared['chapters'])]
+        packaging_metadata.update(language=languages['packaging_language'],audio_language=languages['voice_locale'],metadata_policy=accepted_packaging['policy'])
+        packaging_translation=accepted_packaging['translation']|{'final_packaging_policy':accepted_packaging['policy'],
+            'publisher':accepted_packaging['publisher'],'final_content_sha256':_hash(prepared)}
+        from .factual_spoken import metadata_from_segments
+        source_rows=accepted_packaging['translation']['segments']
+        source_metadata=metadata_from_segments([{'id':row['source_id'],'text':row['source_text']} for row in source_rows])
+        source_metadata['chapters']=[{**source,'start':timed['start']} for source,timed in zip(source_metadata['chapters'],packaging_metadata['chapters'])]
+        atomic_json(output_dir/'packaging-inputs.json',{'metadata':source_metadata,'source_languages':{row['source_id']:row['source_language'] for row in source_rows},
+            'accepted_content':prepared,'locked_by_factual_review':True,'source':'final-spoken/input.json','timing_source':'measured_voice'})
+    else:
+        prepared_text=prepare_packaging_text(config,narration,[scene['heading'] for scene in plan_scenes],ctx,text_client,text_identity)
+        packaging_metadata.update({key:prepared_text[key] for key in ('title','description','tags')})
+        packaging_sources={f"chapter-{i+1:03d}":languages["script_language"] for i in range(len(packaging_metadata["chapters"]))}
+        if config.resolved_text_provider()=="local_rules":packaging_sources["title"]=languages["script_language"]
+        atomic_json(output_dir/"packaging-inputs.json",{"metadata":packaging_metadata,"source_languages":packaging_sources})
+        packaging_metadata,packaging_translation=localize_packaging(config,packaging_metadata,cache_stage=translation_cache,client=text_client,source_languages=packaging_sources)
     if spoken_review:
         from .factual_spoken import verify_display, packaging_segments
         verify_display(spoken_review,'packaging',packaging_segments(packaging_metadata))

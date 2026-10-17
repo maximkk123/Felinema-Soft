@@ -726,3 +726,35 @@ v0.9.0-source-39072022122-1.json. Наличие push/tag не означает 
 в отдельной ветке codex/release-portability-fix от опубликованного тега, новый
 выпуск0.9.1. Tag0.9.0 не переписывать. Native zoom failure исследуется отдельно
 на Ubuntu/FFmpeg6; проверки не ослаблять ради зелёного результата.
+
+## 17 октября — publisher восстановлен до общей factual проверки
+
+Продолжено после `362ada4`, без отключения функции навсегда. Новый binding v2
+выполняет ровно один существующий publisher request до final researcher/quality.
+Все реальные synthesis/display слова и источники входят в запрос; возвращаются
+строгие title/description/tags/hashtags/chapter labels без временных меток. Supplied
+packaging variants остаются locked, типы/пределы/число глав проверяются без
+молчаливого удаления. Frozen request/response proof обнаруживает позднюю подмену.
+Финальная пара проверяет также новые publisher слова; renderer, reconcile и
+metadata finalize используют только принятый контент и измеренные timestamps.
+Publisher reserve возвращён в смету; permission/cap перепроверены до каждого
+отсутствующего запроса. Старые v1 bindings сохраняют свою исходную смету.
+
+Проверки: 81 contracts passed; 16 actual-media passed при принудительном default
+ASCII codec (UTF-8 JSON задан явно), две MP4 + полные source/translated/hook WAV,
+весь PCM и весь AAC по окнам, actual metadata finalization, replay и tamper guard.
+Отдельные publisher guards 8 passed. Source eSpeak использует штатный platform/
+FELINEMA_ESPEAK resolver. Самодостаточный Chromium/API: 1 passed / 11.3 с,
+включая собственный actual pytest seed в свежей изолированной базе и receipt check.
+Случайное выполнение на общей базе запрещено guard; команды и доказательства
+сохранены в docs/demo/v7/factual-publisher. Production build прошёл.
+Дополнительно language regression: 24 passed с actual MP4; packaging-inputs
+сохраняет прежние metadata/source_languages для ContentLanguages, отделяя
+принятые publisher слова от исходного текста и measured chapter timestamps.
+
+Полная фактическая достоверность/чувствительная классификация/thumbnail/реальные
+длинные материалы остаются partial; live model quality и Windows native не
+подменяются контрактными HTTP или Linux ASCII-codec проверкой. Следующий шаг:
+root интегрирует checkpoint и объединённые проверки; далее специализированный
+sensitive routing и содержательная оценка реальных factual материалов при наличии
+ресурсов. Исходное ТЗ и generated TASKS/index не изменены.

@@ -81,11 +81,21 @@ review блокирует также completed replay. `spoken-review.json` и U
 Повторная проверка metadata перед upload не разрешает новые title/description/tags
 или произвольные hashtags после принятия. Публикация в проверках не выполняется.
 
-Поздний AutoTube publisher для этого пути временно не вызывается и не резервируется:
-используются заранее принятые слова оформления, измеренные главы и обязательное
-раскрытие источников. Это явно отмечено в смете `metadata_policy`, UI и metadata.
-Следующий отдельный этап — перенести генерацию publisher до общей проверки,
-сохранив его существующий bounded budget. Это ограничение не закрывает полное ТЗ.
+Настроенный AutoTube publisher теперь делает один существующий зарезервированный
+запрос **до** общей финальной пары. Он получает все реальные synthesis/display слова,
+исходное evidence и оформление в packaging language. Ответ — title/description/tags/
+hashtags и ровно столько chapter labels, сколько сцен; никаких выдуманных таймингов.
+Проверяются типы, экспортные пределы без обрезания, точное сохранение supplied
+packaging variants. Request/response и их hashes сохраняются в `final-preparation`.
+Новые слова входят в тот же final ledger до TTS; рендер присоединяет измеренное время,
+а reconcile/finalize сохраняет принятые description и hashtags без поздних запросов.
+
+В смете вновь присутствует ровно один publisher, а общий бюджет media уменьшен на
+его reserve. Текущие разрешение и cap проверяются перед publisher и между ним и
+финальной парой. Cache-only не создаёт отсутствующий publisher checkpoint.
+Уже существующие bindings v1 сохраняют старую смету и прежний отказ от позднего
+publisher; новая версия не добавляет к ним внезапный оплаченный запрос. Новые bindings
+v2 показывают `publisher_before_final_review` в metadata и UI.
 
 ## Проверка
 
@@ -115,8 +125,6 @@ Chromium `frontend/tests/factual-claims-v7.spec.ts` обращается к на
 
 ## Следующее выполнение, не закрытые требования
 
-- Перенести отдельный AutoTube publisher до общей bounded-проверки: поздняя
-  замена проверенного оформления сейчас запрещена и не оплачивается.
 - Thumbnail, визуальные утверждения и фактическая смысловая точность окончательного
   видео нуждаются в содержательной проверке; provenance и строгие citations её
   не заменяют. Adapt-script после исходного factual review пока закрыт.
@@ -136,3 +144,9 @@ Chromium `frontend/tests/factual-claims-v7.spec.ts` обращается к на
 непустого 0.5-секундного окна итогового AAC находятся в
 `docs/demo/v7/factual-spoken/README.md`. Источники — учебные synthetic fixtures;
 HTTP editorial responses явно контрактные. Внешние API не вызваны.
+
+
+Проверка publisher и самодостаточный изолированный browser scenario описаны в
+`docs/demo/v7/factual-publisher/README.md`. Реальные EN/DE аудио и MP4 повторно
+проверены при default codec `ANSI_X3.4-1968` и явном UTF-8 JSON; это переносимость
+чтения данных, а не доказательство нативного запуска Windows.

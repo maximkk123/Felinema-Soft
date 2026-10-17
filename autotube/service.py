@@ -352,7 +352,7 @@ class AutoTubeService:
         if not production.fiction and production.format in {'story','faceless'} and production.mode!='sources':
             roles+=['researcher','quality']  # One bounded final-spoken review, separately from the original script.
         final_text_review=not production.fiction and story_workflow
-        if effective_llm_config(config,'publisher').model and not final_text_review:roles+=['publisher']
+        if effective_llm_config(config,'publisher').model:roles+=['publisher']
         from .agents import role_reservation
         from collections import Counter
         from urllib.parse import urlsplit
@@ -376,7 +376,7 @@ class AutoTubeService:
         readiness_errors=factual['errors']
         return {'effective_story':effective_story,'estimated_usd':amount,'editorial_reservation_usd':editorial,'editorial_stages':editorial_stages,
 
-                'metadata_policy':'reviewed_packaging_no_late_publisher' if final_text_review else 'configured_publisher',
+                'metadata_policy':('publisher_before_final_review' if effective_llm_config(config,'publisher').model else 'reviewed_packaging') if final_text_review else 'configured_publisher',
                 'editorial_profiles':{role:effective_llm_config(config,role).model_dump() for role in set(roles) if effective_llm_config(config,role).model},
                 'hard_cap_usd':channel.budget.hard_per_video_usd,'requires_paid_approval':amount>0,
                 'within_budget':not readiness_errors and estimate.get('within_budget',False) and amount<=channel.budget.hard_per_video_usd,
@@ -822,7 +822,9 @@ class AutoTubeService:
                 editorial_cost=budget_summary(self.data_dir,'autotube:'+episode['id'])['total_accounted_usd']
                 publisher=effective_llm_config(config,'publisher')
                 from .agents import role_reservation
-                future_reserve=role_reservation(config,'publisher',self.data_dir) if publisher.model and production.fiction else 0
+                binding_path=workflow.directory/'factual-render-binding.json'
+                legacy_factual=not production.fiction and binding_path.exists() and json.loads(binding_path.read_text(encoding='utf-8')).get('version',1)==1
+                future_reserve=role_reservation(config,'publisher',self.data_dir) if publisher.model and not legacy_factual else 0
                 if not production.fiction:
                     future_reserve+=sum(role_reservation(config,role,self.data_dir) for role in ('researcher','quality'))
                 remaining=story.max_video_budget_usd-editorial_cost-future_reserve
@@ -1051,6 +1053,7 @@ class AutoTubeService:
                         headings={round(float(item['start']),3):item['title'] for item in saved['chapters'] if isinstance(item,dict) and 'start' in item and 'title' in item}
                         localized=[dict(scene,heading=headings.get(round(float(scene.get('start',0)),3),scene.get('heading',''))) for scene in scenes]
                         metadata=prepare_metadata(scene_timings=localized,duration=measured['duration'],kind=episode['kind'],title=metadata['title'],language=metadata['language'],tags=metadata['tags'],description=saved.get('description',''),attributions=metadata['attributions'])|({'audio_language':saved['audio_language']} if saved.get('audio_language') else {})
+                    if saved.get('hashtags'):metadata['hashtags']=saved['hashtags']
                     from studio.runtime import atomic_json
                     atomic_json(self.directory/'episodes'/episode['id']/'metadata.json',metadata)
                     from .publisher import file_hash

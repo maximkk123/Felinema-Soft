@@ -27,7 +27,7 @@ HOOK='What does the drawing show?'
 HOOK_DE='Was zeigt die Zeichnung?'
 
 
-def prepare(tmp_path,monkeypatch,*,auto=False,reject=False):
+def prepare(tmp_path,monkeypatch,*,auto=False,reject=False,publisher_transform=None):
     service,config,_,_=factual_setup(tmp_path)
     raw=config.production.model_dump()
     raw['story']|={'voice':'de','target_duration_seconds':18,'clip_seconds':6,
@@ -48,6 +48,11 @@ def prepare(tmp_path,monkeypatch,*,auto=False,reject=False):
     episode=service._insert_episode('main','manual:final-spoken-'+str(auto),'custom',config,config.production)
     def reply(prompt):
         data=json.loads(prompt.split('\n',1)[1])
+        if data.get('factual_packaging_provenance'):
+            response=respondent(prompt)
+            if publisher_transform:return publisher_transform(data['factual_packaging_provenance'],response)
+            response['description']='Ein illustriertes Unterrichtsbeispiel. '+response['description'];response['hashtags']=['Unterricht']
+            return response
         if not data.get('final_spoken_provenance'):return respondent(prompt)
         provenance=data['final_spoken_provenance']['provenance']
         assert len([row for row in provenance['segments'] if row['voiced']])==3
@@ -65,7 +70,7 @@ def prepare(tmp_path,monkeypatch,*,auto=False,reject=False):
                     'script_start':start,'script_end':start+len(quote),'scene_index':scene_index,'support':'supported',
                     'citations':[{'source_id':'S1','quote':source_quote,'excerpt_start':EXCERPT.index(source_quote),'excerpt_end':len(EXCERPT)}]}]}}
         assert 'accepted:boolean' in prompt and 'Kasten' in data['script']
-        return {'accepted':not reject,'issues':[{'message':'The commentary is unsupported in this synthetic rejection fixture.','scene_indices':[2]}] if reject else []}
+        return {'accepted':not reject,'issues':[{'message':reject if isinstance(reject,str) else 'The commentary is unsupported in this synthetic rejection fixture.','scene_indices':[] if isinstance(reject,str) else [2]}] if reject else []}
     calls=response_transport(monkeypatch,reply)
     payload=service._payload(episode)
     return service,config,episode,payload,calls
@@ -86,16 +91,16 @@ def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay
     service,config,episode,payload,calls=prepare(tmp_path,monkeypatch,auto=auto)
     original_path=service.directory/'episodes'/episode['id']/'claim-ledger.json'
     before=original_path.read_bytes();assert len(calls)==2
-    out=tmp_path/'render';settings=StoryConfig.model_validate(payload['config'])
+    out=tmp_path/'jobs'/'spoken-render';settings=StoryConfig.model_validate(payload['config'])
     result=run_story(settings,out,context(tmp_path,payload))
-    assert len(calls)==4 and result['duration']>4
+    assert len(calls)==5 and result['duration']>4
     assert original_path.read_bytes()==before
-    report=json.loads((out/'spoken-review.json').read_text())
+    report=json.loads((out/'spoken-review.json').read_text(encoding='utf-8'))
     rows=[row for row in report['input']['segments'] if row['voiced']];assert [row['kind'] for row in rows]==['hook','narration','commentary']
     assert report['spoken_sha256']==digest('\n\n'.join(row['synthesis_text'] for row in rows))
     assert rows[1]['display_text']==DE and rows[1]['synthesis_text']==DE.replace('Box','Kasten')
     assert rows[2]['synthesis_text']==COMMENT_DE
-    blocks=json.loads((out/'blocks.json').read_text())['scenes']
+    blocks=json.loads((out/'blocks.json').read_text(encoding='utf-8'))['scenes']
     segments=blocks[0]['speech_segments'];assert [row['kind'] for row in segments]==['narration','commentary']
     # Compare all decoded PCM samples, including the full final commentary.
     combined=np.concatenate([read_pcm(row['voice']['source']) for row in segments])
@@ -103,9 +108,11 @@ def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay
     assert len(narration)>=len(combined) and len(narration)-len(combined)<48000*.04
     assert np.array_equal(narration[:len(combined)],combined)
     # Full source-language speech is retained as a separate demonstrative PCM.
-    source_text=tmp_path/'source.txt';source_text.write_text(TEXT)
+    source_text=tmp_path/'source.txt';source_text.write_text(TEXT, encoding='utf-8')
     source_raw=tmp_path/'source-raw.wav'
-    subprocess.run(['/workspace/.system/bin/espeak-ng','-v','en-us','-s',str(settings.speech_speed),'-f',str(source_text),'-w',str(source_raw)],check=True,capture_output=True)
+    from studio.languages import espeak_executable
+    source_voice=espeak_executable();assert source_voice,'Configured eSpeak is required for the actual source audio proof'
+    subprocess.run([source_voice,'-v','en-us','-s',str(settings.speech_speed),'-f',str(source_text),'-w',str(source_raw)],check=True,capture_output=True)
     source_wav=tmp_path/'source-full.wav'
     subprocess.run([ffmpeg(),'-v','error','-y','-i',str(source_raw),'-ar','48000','-ac','1',str(source_wav)],check=True,capture_output=True)
     assert len(read_pcm(source_wav))>48000
@@ -127,18 +134,32 @@ def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay
 
     replay=tmp_path/'replay';cache_only=settings.model_copy(update={'generation_policy':'cache_only'})
     run_story(cache_only,replay,context(tmp_path,payload,'spoken-rebuild'))
-    assert len(calls)==4
-    again=json.loads((replay/'spoken-review.json').read_text());assert again['input_sha256']==report['input_sha256']
+    assert len(calls)==5
+    again=json.loads((replay/'spoken-review.json').read_text(encoding='utf-8'));assert again['input_sha256']==report['input_sha256']
     workflow=Workflow(service,episode,config,config.production)
-    metadata=workflow.metadata([],json.loads((out/'metadata.json').read_text()))
+    metadata=workflow.metadata([],json.loads((out/'metadata.json').read_text(encoding='utf-8')))
     assert metadata['final_spoken_review']['accepted']['spoken_sha256']==report['spoken_sha256']
     assert workflow.evidence_metadata(metadata)==metadata
+    assert metadata['description'].startswith('Ein illustriertes Unterrichtsbeispiel.')
+    assert metadata['hashtags']==['Unterricht']
+    packaging_inputs=json.loads((out/'packaging-inputs.json').read_text(encoding='utf-8'))
+    assert packaging_inputs['metadata']['description']==DE+'\n\n'+COMMENT_DE
+    assert packaging_inputs['source_languages']['title']=='en' and packaging_inputs['locked_by_factual_review']
+    assert packaging_inputs['accepted_content']['description'].startswith('Ein illustriertes Unterrichtsbeispiel.')
+    service.get_job=lambda ident:{'id':'spoken-render','status':'completed','mode':'story','config':settings.model_dump(),'result':result}
+    service._update(episode['id'],state='running',job_id='spoken-render')
+    service.reconcile();service._finish_metadata()
+    finalized=service.episode(episode['id'])
+    assert finalized['state']=='ready',finalized['error']
+    actual_metadata=json.loads(finalized['metadata'])
+    assert actual_metadata['description']==metadata['description'] and actual_metadata['hashtags']==['Unterricht']
+    assert actual_metadata['metadata_policy']=='publisher_before_final_review' and len(calls)==5
     for field,value in [('title','New unsupported title'),('description','New unsupported description'),('tags',['unsupported'])]:
         with pytest.raises(ValueError,match='packaging words changed'):
             workflow.evidence_metadata(metadata|{field:value})
     for row in report['input']['segments']:
         assert row['source_sha256']==digest(row['source_text']) and row['synthesis_sha256']==digest(row['synthesis_text'])
-    ledger=BudgetLedger(tmp_path).summary();assert ledger['operation_count']==4 and not ledger['unknown_operations']
+    ledger=BudgetLedger(tmp_path).summary();assert ledger['operation_count']==5 and not ledger['unknown_operations']
     destination=os.environ.get('FELINEMA_SPOKEN_EVIDENCE')
     if destination:
         folder=Path(destination)/('auto-hook' if auto else 'manual-hook');folder.mkdir(parents=True,exist_ok=True)
@@ -146,8 +167,8 @@ def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay
         (folder/'verification.json').write_text(json.dumps({'decoded':True,'full_narration_pcm_samples':len(narration),'full_reference_pcm_samples':len(combined),'source_pcm_samples':len(read_pcm(source_wav)),
             'full_mux_windows':len(correlations),'minimum_mux_window_correlation':min(correlations),'mux_samples':len(final_audio),'reference_samples':len(reference),
             'video_sha256':hashlib.sha256((out/'output.mp4').read_bytes()).hexdigest(),'spoken_sha256':report['spoken_sha256'],
-            'replay_additional_role_calls':0,'editorial_contract_calls':4,'external_api_calls':0,
-            'scope':'Real local eSpeak/FFmpeg source and translated PCM, all commentary samples preserved; synthetic editorial HTTP contracts, no live truth/translation certification.'},indent=2))
+            'replay_additional_role_calls':0,'late_publisher_calls':0,'actual_metadata_finalized':True,'editorial_contract_calls':5,'external_api_calls':0,
+            'scope':'Real local eSpeak/FFmpeg source and translated PCM, all commentary samples preserved; synthetic editorial HTTP contracts, no live truth/translation certification.'},indent=2), encoding='utf-8')
 
     browser_data=os.environ.get('FELINEMA_SPOKEN_BROWSER_DATA')
     if browser_data and not auto:
@@ -157,12 +178,20 @@ def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay
         safe.channels[0].name='Окончательный фактический текст';browser.save_config(safe.model_dump())
         item=browser._insert_episode('main','manual:spoken-browser:'+episode['id'],'custom',safe,safe.production)
         browser._update(item['id'],state='blocked',metadata=json.dumps(metadata),topic='Local spoken review evidence',error='Read-only browser evidence; no publication')
+        (Path(browser_data)/'factual-browser-receipt.json').write_text(json.dumps({'episode_id':item['id'],'spoken_sha256':report['spoken_sha256'],
+            'video_sha256':hashlib.sha256((out/'output.mp4').read_bytes()).hexdigest(),'metadata_policy':metadata['metadata_policy'],'paid_permission':False,'real_media':True}), encoding='utf-8')
+    publisher_path=service.directory/'episodes'/episode['id']/'final-preparation'/'publisher.json'
+    original_publisher=publisher_path.read_bytes();altered=json.loads(original_publisher);altered['description']+=' Unsupported later assertion.';publisher_path.write_text(json.dumps(altered), encoding='utf-8')
+    with pytest.raises(ValueError,match='publisher output changed after checkpoint'):
+        run_story(cache_only,tmp_path/'changed-publisher',context(tmp_path,payload,'changed-publisher'))
+    assert len(calls)==5
+    publisher_path.write_bytes(original_publisher)
     original_report=service.directory/'episodes'/episode['id']/'quality_report.json'
-    raw=json.loads(original_report.read_text());raw['sources'][0]['title']='Changed after accepted output'
-    original_report.write_text(json.dumps(raw))
+    raw=json.loads(original_report.read_text(encoding='utf-8'));raw['sources'][0]['title']='Changed after accepted output'
+    original_report.write_text(json.dumps(raw), encoding='utf-8')
     with pytest.raises(ValueError,match='Original factual evidence changed'):
         run_story(settings,out,context(tmp_path,payload))
-    assert len(calls)==4
+    assert len(calls)==5
 
 
 def test_rejected_final_text_stops_before_first_voice_and_does_not_repair_or_repeat_requests(tmp_path,monkeypatch):
@@ -171,7 +200,7 @@ def test_rejected_final_text_stops_before_first_voice_and_does_not_repair_or_rep
     for _ in range(2):
         with pytest.raises(WorkflowError,match='Editorial review rejected'):
             run_story(StoryConfig.model_validate(payload['config']),tmp_path/'rejected',context(tmp_path,payload))
-    assert len(calls)==4 and not list(tmp_path.glob('cache/story/voice/**/raw.wav'))
+    assert len(calls)==5 and not list(tmp_path.glob('cache/story/voice/**/raw.wav'))
 
 
 @pytest.mark.parametrize('change',['permission','cap','source','commentary','translation','packaging','pronunciation','subtitles'])
@@ -204,8 +233,8 @@ def test_quote_includes_final_pair_with_no_independent_spending_allowance(tmp_pa
     quote=service.test_estimate('main')
     rows={row['stage']:row for row in quote['editorial_stages']}
     assert rows['autotube_researcher']['units']==rows['autotube_quality']['units']==2
-    assert 'autotube_publisher' not in rows and quote['metadata_policy']=='reviewed_packaging_no_late_publisher'
-    assert payload['config']['max_video_budget_usd']==pytest.approx(2-.02-.02) # Source review + final pair; late publisher is explicitly omitted
+    assert rows['autotube_publisher']['units']==1 and quote['metadata_policy']=='publisher_before_final_review'
+    assert payload['config']['max_video_budget_usd']==pytest.approx(2-.02-.02-.01) # Source review + final pair + one publisher before final review
     assert len(calls)==2
 
 
@@ -213,6 +242,20 @@ def test_quote_includes_final_pair_with_no_independent_spending_allowance(tmp_pa
 def test_late_display_change_cannot_complete_output(tmp_path,monkeypatch,kind):
     _,_,_,payload,calls=prepare(tmp_path,monkeypatch)
     import studio.language_profiles as languages
+    if kind=='packaging':
+        from autotube import factual_spoken
+        original=factual_spoken.packaging_segments
+        seen=0
+        def changed(metadata):
+            nonlocal seen
+            values=original(metadata)
+            if metadata.get('metadata_policy'):values[0]['text']='An unreviewed new factual assertion.'
+            return values
+        monkeypatch.setattr(factual_spoken,'packaging_segments',changed)
+        with pytest.raises(ValueError,match='words differ from the accepted factual'):
+            run_story(StoryConfig.model_validate(payload['config']),tmp_path/'tampered',context(tmp_path,payload))
+        assert len(calls)==5 and not (tmp_path/'tampered'/'output.mp4').exists()
+        return
     name='localize_'+kind;original=getattr(languages,name)
     def tamper(*args,**kwargs):
         value,report=original(*args,**kwargs)
@@ -222,7 +265,7 @@ def test_late_display_change_cannot_complete_output(tmp_path,monkeypatch,kind):
     monkeypatch.setattr(languages,name,tamper)
     with pytest.raises(ValueError,match='words differ from the accepted factual'):
         run_story(StoryConfig.model_validate(payload['config']),tmp_path/'tampered',context(tmp_path,payload))
-    assert len(calls)==4 and not (tmp_path/'tampered'/'output.mp4').exists()
+    assert len(calls)==5 and not (tmp_path/'tampered'/'output.mp4').exists()
 
 
 def test_revoked_permission_blocks_missing_paid_preparation_but_reuses_cache(tmp_path,monkeypatch):

@@ -69,7 +69,7 @@ class Workflow:
     def call(self,role,prompt,checkpoint):
         path=self.directory/checkpoint
         if path.exists(): return json.loads(path.read_text(encoding='utf-8'))
-        if checkpoint.startswith('final-spoken/') and hasattr(self,'_final_spoken_context'):
+        if checkpoint.startswith(('final-spoken/','final-preparation/')) and hasattr(self,'_final_spoken_context'):
             self._final_spoken_allowance(role,prompt)
         effective=effective_llm_config(self.config,role)
         if not effective.model: raise WorkflowError('Select an exact model ID for '+role)
@@ -138,7 +138,7 @@ class Workflow:
             **({'factual_policy':self.production.factual.model_dump(mode='json')} if not self.production.fiction or self.production.factual.source_mode=='provided' else {}),
             'roles':{role:effective_llm_config(self.config,role).model_dump() for role in ('researcher','quality')}})
         binding_path=self.directory/(prefix+'review-input.json')
-        binding=json.loads(binding_path.read_text()) if binding_path.exists() else None
+        binding=json.loads(binding_path.read_text(encoding='utf-8')) if binding_path.exists() else None
         if binding is not None and binding.get('request_sha256')!=request_identity:
             raise WorkflowError('Frozen review inputs changed; create an explicit review/project revision instead of reusing a prior acceptance')
         if binding is None:
@@ -207,8 +207,9 @@ class Workflow:
         from studio.cloud import budget_summary
         ids={'autotube:'+self.episode['id'],context['media_job_id']}
         used=sum(budget_summary(self.service.data_dir,ident)['total_accounted_usd'] for ident in ids)
-        pending=sum(role_reservation(self.config,item,self.service.data_dir) for item in ('researcher','quality')
-                    if not (self.directory/'final-spoken'/f'{item}.json').exists())
+        paths={role:self.directory/'final-spoken'/f'{role}.json' for role in ('researcher','quality')}
+        if context.get('publisher_required'):paths['publisher']=self.directory/'final-preparation'/'publisher.json'
+        pending=sum(role_reservation(self.config,item,self.service.data_dir) for item,path in paths.items() if not path.exists())
         cap=min(self.roles.budget_usd,channel.budget.hard_per_video_usd)
         self._write('final-spoken/quote.json',{'used_usd':used,'pending_review_reservation_usd':pending,'hard_cap_usd':cap,
                     'paid_permission':current.budget.paid_operations_approved,'within_budget':used+pending<=cap+1e-9,
@@ -252,7 +253,7 @@ class Workflow:
                               'roles':{role:effective_llm_config(self.config,role).model_dump() for role in ('editor','writer','director','researcher','quality')},
                               'review':self.config.editorial_review.model_dump(),'plan':plan.to_dict()})
         state_path=self.directory/'creative-state.json'
-        state=json.loads(state_path.read_text()) if state_path.exists() else {'version':1,'input_sha256':identity,'max_retries':self.config.editorial_review.max_retries}
+        state=json.loads(state_path.read_text(encoding='utf-8')) if state_path.exists() else {'version':1,'input_sha256':identity,'max_retries':self.config.editorial_review.max_retries}
         if state['input_sha256']!=identity:
             raise WorkflowError('Frozen writer inputs changed; use an explicit project revision instead of replaying different prompts against paid checkpoints')
         self._write('creative-state.json',state)
@@ -264,9 +265,9 @@ class Workflow:
             prefix='' if attempt==0 else f'creative-{attempt:03d}/'
             report_name=f'creative-{attempt:03d}/attempt.json'
             report_path=self.directory/report_name
-            saved=json.loads(report_path.read_text()) if report_path.exists() else None
+            saved=json.loads(report_path.read_text(encoding='utf-8')) if report_path.exists() else None
             if saved:
-                raw=json.loads((self.directory/saved['script_file']).read_text())
+                raw=json.loads((self.directory/saved['script_file']).read_text(encoding='utf-8'))
                 if self._digest(raw)!=saved['script_sha256']:raise WorkflowError('Creative attempt material changed after review; restore the original checkpoint')
                 script=Script.model_validate(raw);topic=saved['topic']
                 if saved['status']=='rejected':
@@ -324,7 +325,7 @@ class Workflow:
             except CreativeRejection as exc:
                 previous_report=report|{'status':'rejected','kind':exc.kind,'reason':str(exc),'issues':exc.issues}
                 review_path=self.directory/(prefix+'quality_report.json')
-                if exc.kind=='quality' and review_path.exists():previous_report['review_evidence']=json.loads(review_path.read_text())
+                if exc.kind=='quality' and review_path.exists():previous_report['review_evidence']=json.loads(review_path.read_text(encoding='utf-8'))
                 self._write(report_name,previous_report)
                 self._write('creative-state.json',state|{'status':'rejected','last_attempt':attempt})
                 previous=script
@@ -339,7 +340,7 @@ class Workflow:
         self._write('script.json',script.model_dump())
         for name in ('quality_report.json','claim-ledger.json','originality.json','originality-semantic.json'):
             source=self.directory/(prefix+name)
-            if prefix and source.exists():self._write(name,json.loads(source.read_text()))
+            if prefix and source.exists():self._write(name,json.loads(source.read_text(encoding='utf-8')))
         direction=self.call('director','Return JSON {scenes:[{scene_index:integer,visual_query:string,motion:string}]}. Give visual direction only for these numbered original scenes. Do not alter narration or invent file paths.\n'+json.dumps({'script':script.model_dump(),'approved_fixed_visual_style':course.get('visual_style',{}),'character_policy':course.get('character_policy','auto'),'recurring_characters':course.get('recurring_characters',[])},ensure_ascii=False),'direction.json')
         directed=direction.get('scenes',[])
         if len(directed)!=len(script.scenes) or any(not isinstance(item,dict) or type(item.get('scene_index')) is not int for item in directed) or {item.get('scene_index') for item in directed}!=set(range(len(script.scenes))): raise WorkflowError('Director scenes must cover each actual script scene exactly once')
@@ -539,7 +540,9 @@ class Workflow:
     def metadata(self,measured_scenes,metadata):
         # A late publisher must not replace words already accepted by the bounded factual review.
         if not self.production.fiction and (self.directory/'factual-render-binding.json').exists():
-            return self.evidence_metadata(metadata)|{'metadata_policy':'reviewed_packaging_no_late_publisher'}
+            result=self.evidence_metadata(metadata)
+            packaging=result['final_spoken_review']['input'].get('packaging')
+            return result|{'metadata_policy':packaging['policy'] if packaging else 'reviewed_packaging_no_late_publisher'}
         # Calls are optional; without an explicitly configured model we use measured local metadata.
         if not effective_llm_config(self.config,'publisher').model: return self.evidence_metadata(metadata)
         value=self.call('publisher','Return JSON {title,description,tags:[],hashtags:[],chapter_labels:[]}. Describe only these selected final scenes and measured times. Do not invent sources. Do not generate timestamps; the program owns chapter timing.\n'+json.dumps({'brief':self.production.master_prompt,'language':self.config.language,'selected_scenes':measured_scenes},ensure_ascii=False),'publisher.json')
@@ -592,9 +595,9 @@ class Workflow:
         if (self.directory/'factual-render-binding.json').exists():
             accepted_path=self.directory/'final-spoken'/'accepted.json'
             if not accepted_path.exists():raise WorkflowError('Final spoken factual review is not accepted; metadata/publication remain blocked')
-            accepted=json.loads(accepted_path.read_text())
-            final_input=json.loads((self.directory/'final-spoken'/'input.json').read_text())
-            final_report=json.loads((self.directory/'final-spoken'/'quality_report.json').read_text())
+            accepted=json.loads(accepted_path.read_text(encoding='utf-8'))
+            final_input=json.loads((self.directory/'final-spoken'/'input.json').read_text(encoding='utf-8'))
+            final_report=json.loads((self.directory/'final-spoken'/'quality_report.json').read_text(encoding='utf-8'))
             if self._digest(final_input['input'])!=accepted['input_sha256'] or self._digest(final_report)!=accepted['review_sha256'] or final_report['status']!='automated_review_passed':
                 raise WorkflowError('Final spoken factual proof changed; metadata/publication remain blocked')
             from .factual_spoken import verify_packaging_metadata

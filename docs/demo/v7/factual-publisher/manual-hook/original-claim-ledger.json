@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "script_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+  "sources_sha256": "951877e24f6531b8565e239319525908f26435ef22bb82989ef3f283abfc474e",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "fact",
+      "quote": "The measured box has three sides in this drawing.",
+      "script_start": 0,
+      "script_end": 49,
+      "scene_index": 0,
+      "support": "supported",
+      "citations": [
+        {
+          "source_id": "S1",
+          "quote": "The measured box has three sides in this drawing.",
+          "excerpt_start": 33,
+          "excerpt_end": 82
+        }
+      ],
+      "qualification": ""
+    }
+  ],
+  "unsupported_claim_ids": [],
+  "integrity_checked": true,
+  "truth_guarantee": false,
+  "coverage": "Declared important claims; reviewer must assess omissions across the full script",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Authored classroom example",
+      "url": "https://example.org/classroom",
+      "asset_id": null,
+      "asset_sha256": null,
+      "excerpt": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing.",
+      "excerpt_sha256": "303aa9dbf4df5250cb2c3e9a20ad446e8d9a12a33fb585f5ec4f4e91450892e9",
+      "observed_at": "2026-10-16T15:00:00+00:00",
+      "data_as_of": "2026-09-01",
+      "date_basis": "dated 2026-09-01",
+      "method": "user_supplied",
+      "content": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing."
+    }
+  ],
+  "factual_policy": {
+    "schema_version": 1,
+    "category": "general",
+    "source_mode": "provided",
+    "sources": [
+      {
+        "id": "S1",
+        "title": "Authored classroom example",
+        "url": "https://example.org/classroom",
+        "asset_id": null,
+        "asset_sha256": null,
+        "excerpt": "Classroom note dated 2026-09-01. The measured box has three sides in this drawing.",
+        "excerpt_sha256": "303aa9dbf4df5250cb2c3e9a20ad446e8d9a12a33fb585f5ec4f4e91450892e9",
+        "observed_at": "2026-10-16T15:00:00+00:00",
+        "data_as_of": "2026-09-01",
+        "date_basis": "dated 2026-09-01",
+        "method": "user_supplied"
+      }
+    ],
+    "provided_claims": {
+      "schema_version": 1,
+      "script_sha256": "6319eaa0042a3f142813994ee409ed5d0df0ba1e6afe994c8940609ea905fa30",
+      "claims": [
+        {
+          "id": "C1",
+          "kind": "fact",
+          "quote": "The measured box has three sides in this drawing.",
+          "script_start": 0,
+          "script_end": 49,
+          "scene_index": 0,
+          "support": "supported",
+          "citations": [
+            {
+              "source_id": "S1",
+              "quote": "The measured box has three sides in this drawing.",
+              "excerpt_start": 33,
+              "excerpt_end": 82
+            }
+          ],
+          "qualification": ""
+        }
+      ]
+    },
+    "visual_disclosure": "synthetic_illustration",
+    "disclosure_text": ""
+  }
+}
