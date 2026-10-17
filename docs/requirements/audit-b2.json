@@ -8645,25 +8645,39 @@
         "end": 5203
       },
       "requirement": "Простое произведение объёма на ставку подходит для линейного pay-as-you-go.\nДля подписок и ступенчатых тарифов нужен расчёт условий плана: включённый\nобъём, совместимые модели, надбавка за превышение, округление пополнений,\nсрок действия и перенос кредитов, ограничения на запросы и параллельность.\nНе начисляй сверху полную API-цену операций, уже оплаченных подпиской.\nНе считай подписку на веб-сервис доступом к API, если такой доступ реально\nне включён. Непригодный для автоматизации план не предлагай как рабочий\nисполнитель AutoTube только из-за привлекательной цены.",
-      "status": "implemented_unverified",
+      "status": "partial",
       "implementation_paths": [
         "studio/budget.py",
-        "autotube/story_budget.py",
+        "studio/account_admission.py",
+        "studio/cloud.py",
+        "studio/cost_attribution.py",
+        "studio/worker.py",
+        "autotube/gemini.py",
         "autotube/service.py",
-        "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_account_admission_v7.py",
+        "docs/ACCOUNT_PLAN_EXECUTION_RU.md"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "197 focused Python tests and 1 real Chromium save/reload/apply test; independent review reproduced and verified four fixed migration/lease/resume/batch cases. Actual four-process SQLite + loopback POST race, durable worker/scheduler/Gemini resume, unknown holds, frozen identity, revoked authority, cached replay, no paid provider requests.",
       "evidence": [
         {
-          "kind": "source_inspection",
-          "status": "reviewed",
-          "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+          "kind": "local_process_http_and_financial_regression",
+          "status": "passed",
+          "path": "docs/demo/v7/account-admission-reviewed-final.xml",
+          "note": "197 passed; synthetic user-entered account terms, no official invoice claim."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/account-admission-browser.xml",
+          "note": "1 passed; nullable limits and API entitlement save/reload/apply; screenshot and JSON in account-admission-browser/."
         }
       ],
       "missing_work": [
-        "Run calendar/subscription/shared-account arithmetic and compare forecast with scheduler reservations; validate current tariffs and all user-visible alternative configurations."
+        "Implement graduated per-model/unit rates and dated rollover credit buckets with exact shared allocation and no duplicate coverage.",
+        "Reconcile tariff entitlements with actual execution and invoices without treating unverified discounts as permission to lower monetary reservations.",
+        "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
+        "Verify current official account terms and provider-side request limits; local synthetic policies are not live account verification."
       ],
       "blockers": []
     },

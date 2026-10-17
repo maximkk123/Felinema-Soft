@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="12" time="8.608" timestamp="2026-10-17T21:30:30.431621+00:00" hostname="289de4c015c2"><testcase classname="tests.test_account_admission_v7" name="test_rpm_is_shared_durable_and_counts_submission_not_reservation_or_cached_replay" time="0.244" /><testcase classname="tests.test_account_admission_v7" name="test_real_processes_share_account_limit_before_actual_loopback_posts" time="6.078" /><testcase classname="tests.test_account_admission_v7" name="test_unknown_http_outcome_keeps_slot_until_explicit_terminal_reconciliation" time="0.477" /><testcase classname="tests.test_account_admission_v7" name="test_reserved_identity_keeps_old_account_and_revision_after_channel_rebinding" time="0.161" /><testcase classname="tests.test_account_admission_v7" name="test_stricter_current_revision_applies_without_rewriting_reserved_identity" time="0.228" /><testcase classname="tests.test_account_admission_v7" name="test_current_permission_and_monetary_caps_can_block_previously_reserved_submission[permission]" time="0.064" /><testcase classname="tests.test_account_admission_v7" name="test_current_permission_and_monetary_caps_can_block_previously_reserved_submission[workspace]" time="0.112" /><testcase classname="tests.test_account_admission_v7" name="test_current_permission_and_monetary_caps_can_block_previously_reserved_submission[channel]" time="0.129" /><testcase classname="tests.test_account_admission_v7" name="test_current_permission_and_monetary_caps_can_block_previously_reserved_submission[video]" time="0.059"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for ChannelBudget&#10;  Value error, Target cost cannot exceed the hard per-video limit [type=value_error, input_value=ChannelBudget(target_per_...d_scenario_id='fixture'), input_type=ChannelBudget]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/value_error">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-61/test_current_permission_and_mo3')
+change = 'video'
+
+    @pytest.mark.parametrize('change', ['permission','workspace','channel','video'])
+    def test_current_permission_and_monetary_caps_can_block_previously_reserved_submission(tmp_path,change):
+        service,_=configured(tmp_path,channels=('main',))
+        ledger,row=reserve(tmp_path,'reserved',amount=.2)
+        config=service.config()
+        if change=='permission':config.budget.paid_operations_approved=False
+        if change=='workspace':config.budget.monthly_limit_usd=.1
+        if change=='channel':config.channels[0].budget.daily_limit_usd=.1
+&gt;       if change=='video':config.channels[0].budget.hard_per_video_usd=.1
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_account_admission_v7.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/pydantic/main.py:1112: in __setattr__
+    setattr_handler(self, name, value)  # call here to not memo on possibly unknown fields
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = ChannelBudget(target_per_video_usd=1.5, hard_per_video_usd=0.1, daily_limit_usd=20.0, monthly_limit_usd=60.0, baseline...ed_variance_pct=15.0, economy_policy='pause', approved_fallbacks=[], limit_scope='api', selected_scenario_id='fixture')
+name = 'hard_per_video_usd', val = 0.1
+
+&gt;       'validate_assignment': lambda model, name, val: model.__pydantic_validator__.validate_assignment(model, name, val),  # pyright: ignore[reportAssignmentType]
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'private': _private_setattr_handler,
+        'cached_property': lambda model, name, val: model.__dict__.__setitem__(name, val),  # pyright: ignore[reportAttributeAccessIssue] (https://github.com/microsoft/pyright/issues/11548)
+        'extra_known': lambda model, name, val: _object_setattr(model, name, val),
+    }
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for ChannelBudget
+E     Value error, Target cost cannot exceed the hard per-video limit [type=value_error, input_value=ChannelBudget(target_per_...d_scenario_id='fixture'), input_type=ChannelBudget]
+E       For further information visit https://errors.pydantic.dev/2.14/v/value_error
+
+.venv/lib/python3.12/site-packages/pydantic/main.py:129: ValidationError</failure></testcase><testcase classname="tests.test_account_admission_v7" name="test_explicit_no_api_blocks_while_unknown_remains_distinct_and_does_not_claim_free_tariff[False]" time="0.079" /><testcase classname="tests.test_account_admission_v7" name="test_explicit_no_api_blocks_while_unknown_remains_distinct_and_does_not_claim_free_tariff[None]" time="0.133" /><testcase classname="tests.test_account_admission_v7" name="test_no_applied_account_preserves_legacy_reservation_and_claim" time="0.010" /></testsuite></testsuites>

@@ -19,7 +19,7 @@ from .metadata import canonical_video_path, prepare_metadata
 from .publisher import YouTubePublisher, PublicationBlocked, UploadUncertain, PublicationConnectionDeferred
 from studio.network_profiles import NetworkProfileError
 from .scheduling import future_slots, next_available_slot
-from .gemini import GeminiDeferred
+from studio.providers import ProviderDeferred
 
 UTC=timezone.utc
 _CURRENT_COURSE=object()
@@ -980,10 +980,10 @@ class AutoTubeService:
             self._update(episode['id'],state='running',job_id=job['id'])
             self.log('Episode '+episode['id'][:8]+' sent to shared render worker')
             return dict(job,episode_id=episode['id'])
-        except GeminiDeferred as exc:
+        except ProviderDeferred as exc:
             self._update(episode['id'],state='waiting_quota',attempts=episode['attempts'],
                          next_attempt_at=exc.retry_at,error=str(exc))
-            self.log('Episode '+episode['id'][:8]+' waits for its selected Gemini project quota')
+            self.log('Episode '+episode['id'][:8]+' waits for its selected provider/account quota')
             return {'id':episode['id'],'episode_id':episode['id'],'job_id':None,
                     'status':'waiting_quota','next_attempt_at':exc.retry_at,'error':str(exc)}
         except Exception as exc:
@@ -1398,7 +1398,7 @@ class AutoTubeService:
                 suggestions=workflow.analyst({'status':'ready','issues':[],'errors':[]})
                 workflow._write('metadata-finalized.json',{'ready':True,'recommendations':suggestions})
                 self._update(episode['id'],state='ready',next_attempt_at=0,error=None)
-            except GeminiDeferred as exc:
+            except ProviderDeferred as exc:
                 self._update(episode['id'],state='waiting_metadata',next_attempt_at=exc.retry_at,error=str(exc))
             except Exception as exc:
                 self._update(episode['id'],state='blocked',error='Metadata: '+str(exc)); self.log(str(exc),'error')
