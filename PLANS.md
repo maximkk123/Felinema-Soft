@@ -1799,3 +1799,27 @@ max_output_tokens. 1 test passed/0.41с; fixture, source-code SHA, chronology no
 конфигурации/функции, не новый video render. Native matcher/paid caches unchanged.
 Следующий шаг — вернуться к root-approved font portability; 10 предварительных
 font closure/render/license tests уже проходят, полная миграция ещё не подключена.
+
+## 2026-10-17 — world CountTokens accounting and unresolved profile guard
+
+From root6fd574c, isolated same checkout branch codex/v7-world-gemini-guard.
+Integrated producer2e4944f without changing request hashes. Reproduced unchanged
+world binding + thinking64→128 producing a second count/generation after the
+first paid outcome was unknown. World now freezes pending request controls and
+blocks new spend across identities/providers until unknown charges are resolved.
+Legacy CountTokens attribution is read-only, exact linked rows or conservative
+unlinked same-job rows. Remaining all-pass reserve subtracts exact cached count
+only, preserves old money and rounds prospective count/generation separately.
+Completed responses require succeeded status; current whole-job/world caps apply
+before the next POST. Existing approval/lineage, source coverage and live-quality
+limitations remain. Details: docs/STORY_WORLD_EXTRACTION_RU.md.
+
+73 combined source/lineage/producer tests passed /111.91с; 40 final focused Gemini checks passed /3.24с;
+report docs/demo/v7/world-gemini-budget-targeted.xml includes currency rounding,
+old immutable rows, no new POST after unknown, explicit new profile version after
+known count, zero duplicated count after crash. Independent read-only helper
+review by asr_finish confirmed attribution/ownership and suggested the same
+per-operation rounding plus receipt nonnegative count validation, both applied.
+No live provider call, account settlement or semantic/artistic claim.
+Next: root integration; independently review managed-group novelty across the
+whole catalog (current semantic window last40), preserving finite paid bounds.

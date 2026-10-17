@@ -230,22 +230,25 @@ def run_extraction(config,narration,scenes,output_dir,ctx,text_client):
             stage='world_extract:'+identity
             from .cloud import BudgetLedger
             ledger=BudgetLedger(ctx.data_dir)
-            with ledger.connect() as db:
-                used=db.execute("SELECT COALESCE(SUM(COALESCE(confirmed_micros,reservation_micros)),0) FROM operations WHERE job_id=? AND stage LIKE 'world_extract:%'",(ctx.job_id,)).fetchone()[0]/1e6
-                operations=[dict(row) for row in db.execute('SELECT * FROM operations WHERE job_id=? AND stage=?',(ctx.job_id,stage))]
-            cached=next((json.loads(op['response_json']) for op in operations if op.get('response_json')),None)
+            from .story_world_budget import world_operations,phase_operations,operation_proofs,accounted,guard_new_request,request_profile,remaining_reserve,request_errors
+            all_operations=world_operations(ledger,ctx.job_id)
+            operations=[row for row in all_operations if row['stage']==stage]
+            cached=next((json.loads(op['response_json']) for op in operations if op['status']=='succeeded' and op.get('response_json')),None)
             text=(cached.get('text') or cached.get('output')) if isinstance(cached,dict) else None
             if not text:
-                if quote['errors']:raise ValueError(' '.join(quote['errors']))
+                if request_errors(quote):raise ValueError(' '.join(request_errors(quote)))
                 if text_client is None:raise ValueError('Для извлечения мира требуется выбранная текстовая модель.')
-                if used+(0 if operations else quote['estimated_usd'] or 0)>config.world_extraction.max_cost_usd:raise ValueError('Общий лимит извлечения мира исчерпан предыдущими версиями.')
-                if ledger.summary(job_id=ctx.job_id)['total_accounted_usd']>config.max_video_budget_usd:raise ValueError('Текущий лимит выпуска ниже уже учтённых расходов; новый запрос мира запрещён.')
-                saved={'job_id':ctx.job_id,'identity':identity,'binding':binding,'source':source,'status':'generating','quote':quote,'decision':None}
+                prior=saved if saved.get('identity')==identity else {'request_profile':request_profile(config)}
+                profile=guard_new_request(config,prior,all_operations)
+                reserve=remaining_reserve(config,quote,[stage],stage,all_operations,prompt,ledger)
+                if accounted(all_operations)+reserve>config.world_extraction.max_cost_usd+1e-9:raise ValueError('Общий лимит извлечения мира исчерпан предыдущими версиями.')
+                if ledger.summary(job_id=ctx.job_id)['total_accounted_usd']+reserve>config.max_video_budget_usd+1e-9:raise ValueError('Бюджет выпуска не покрывает оставшийся запрос анализа мира.')
+                saved={'job_id':ctx.job_id,'identity':identity,'binding':binding,'source':source,'status':'generating','quote':quote,'request_profile':profile,'decision':None}
                 _save_record(root,saved)
                 try:text=text_client.generate_text(prompt,config.text_model,stage=stage,json_mode=True,max_output_tokens=config.world_extraction.max_output_tokens)
                 except Exception as exc:
                     from .runtime import redact
-                    with ledger.connect() as db:saved['provider_operations']=[dict(row) for row in db.execute('SELECT operation_id,request_hash,provider,model,status,stage,reservation_micros,confirmed_micros FROM operations WHERE job_id=? AND stage=?',(ctx.job_id,stage))]
+                    saved['provider_operations']=operation_proofs(phase_operations(world_operations(ledger,ctx.job_id),stage))
                     saved.update(status='interrupted_or_unknown',error=redact(str(exc)));_save_record(root,saved);raise
             response_file='world-response-'+identity+'.json'
             response_path=root/response_file
@@ -253,7 +256,7 @@ def run_extraction(config,narration,scenes,output_dir,ctx,text_client):
             if response_path.exists() and json.loads(response_path.read_text())!=raw_response:raise ValueError('Сохранённый ответ мира не совпадает с ledger; новая оплата запрещена.')
             if not response_path.exists():atomic_json(response_path,raw_response)
             saved.update(job_id=ctx.job_id,identity=identity,binding=binding,source=source,quote=quote,response_file=response_file,response_sha256=hashlib.sha256(response_path.read_bytes()).hexdigest())
-            with ledger.connect() as db:records=[dict(row) for row in db.execute('SELECT operation_id,request_hash,provider,model,status,stage,reservation_micros,confirmed_micros FROM operations WHERE job_id=? AND stage=?',(ctx.job_id,stage))]
+            records=operation_proofs(phase_operations(world_operations(ledger,ctx.job_id),stage))
             saved['provider_operations']=records
             try:
                 proposed=json.loads(text);saved['candidate_draft']=proposed
@@ -265,7 +268,7 @@ def run_extraction(config,narration,scenes,output_dir,ctx,text_client):
             saved={'job_id':ctx.job_id,'identity':identity,'binding':binding,'source':source,'status':'awaiting_review','quote':quote,'candidate':candidate.model_dump(mode='json'),
                 'source_sha256':source['sha256'],'baseline_world_sha256':binding['baseline_world_sha256'],'decision':None,'semantic_accuracy_verified':False,'visual_identity_verified':False}
             saved['candidate_sha256']=digest(saved['candidate'])
-            with ledger.connect() as db:records=[dict(row) for row in db.execute('SELECT operation_id,request_hash,provider,model,status,stage,reservation_micros,confirmed_micros FROM operations WHERE job_id=? AND stage=?',(ctx.job_id,stage))]
+            records=operation_proofs(phase_operations(world_operations(ledger,ctx.job_id),stage))
             response_file='world-response-'+identity+'.json'
             saved.update(provider_operations=records,response_file=response_file,response_sha256=hashlib.sha256((root/response_file).read_bytes()).hexdigest())
             _save_record(root,saved)

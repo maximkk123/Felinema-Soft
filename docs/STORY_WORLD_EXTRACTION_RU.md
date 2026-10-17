@@ -72,3 +72,37 @@ Fixture перехватывает текстовые запросы и возв
 Запуск нового browser набора на том же явно синтетическом fixture: `FELINEMA_TEST_URL=http://127.0.0.1:8940 FELINEMA_WORLD_EXTRACTION_DATA=/tmp/felinema-world-chunks-browser-8940 npx playwright test tests/story-world-chunks-v7.spec.ts` (из frontend; API fixture должен быть запущен с теми же data-dir/port).
 
 `world-chunks-final-coverage-tests.xml`:19 passed после финального исправления partial assembled coverage. Черновик больше не утверждает, что ещё не обработанные блоки покрыты; сохранение такого кандидата без полного ручного исправления отклоняется. Этот набор перекрывает20 основных проверок.
+
+## 17 октября 2026 — единый резерв Gemini анализа мира
+
+`story_world_budget.py` собирает операции всех версий анализа в этом же job.
+Новые CountTokens имеют дочерний stage; старые generic записи связываются через
+неизменный `pricing_basis.count_operation`. Связанные с другим этапом counts
+не попадают в мир; несвязанные старые counts этого job учитываются консервативно
+с явной пометкой. Чужой job остаётся владельцем ранее оплаченного общего cache.
+База старых запросов и их денежные/semantic identity не переписываются.
+
+Перед следующим HTTP учитываются уже зарезервированные/подтверждённые суммы
+и все оставшиеся части/согласование, включая input ceiling, candidate + thinking
+и CountTokens allowance. Каждая будущая операция округляется вверх отдельно
+до micro-USD, как ledger. Цена тарифа не меняется. Точный сохранённый CountTokens
+убирает только будущий повтор того же count из резерва; это не возврат старого
+расхода. Unknown не становится бесплатным. В evidence сохраняются сами count
+и generation операции, исходные stages и способ legacy attribution.
+
+Незавершённая версия закрепляет request profile, включая thinking budget.
+Смена профиля требует явной новой версии; при неизвестном исходе прежней оплаты
+ни новая версия, ни другой model/project/provider не разрешают новый POST до
+сверки. Legacy unfinished record без закреплённого профиля требует явного
+обновления версии после сверки; готовые ответы/решения и cache-only lineage
+сохраняют прежние identity. Это преднамеренный безопасный отказ, не миграция
+финансовых записей. Прежнее неизвестное response_json не принимается за успех.
+
+Проверки: 73 combined world/lineage/producer Python (111.91с), включая реальные
+eSpeak/FFmpeg render paths; затем 40 final Gemini money/regression Python /3.24с (см.
+`docs/demo/v7/world-gemini-budget-targeted.xml`). Новые adversarial cases проходят
+реальный SQLite и синтетический Gemini HTTP transport, включая count-only crash,
+точную смету всех проходов, legacy immutable link, unknown thinking/project/
+provider/revision, микроденежное округление и сохранённый последний блок.
+Настоящие тарифы аккаунта, семантическая точность модели и художественное
+качество этим не подтверждены. Платных внешних запросов не было.

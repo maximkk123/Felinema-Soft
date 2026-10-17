@@ -201,6 +201,7 @@ def read_part_proofs(root,record):
 def run_chunked(config,source,binding,identity,plan,root,ctx,text_client,saved):
     from .story_world_extraction import _save_record,extraction_quote
     from .cloud import BudgetLedger
+    from .story_world_budget import world_operations,phase_operations,operation_proofs,accounted,guard_new_request,request_profile,remaining_reserve,request_errors
     from .store import Store
     from .runtime import Paused,atomic_json,redact
     ledger=BudgetLedger(ctx.data_dir);store=Store(ctx.data_dir)
@@ -213,13 +214,12 @@ def run_chunked(config,source,binding,identity,plan,root,ctx,text_client,saved):
     else:
         saved={'job_id':ctx.job_id,'identity':identity,'binding':binding,'source':source,'source_sha256':source['sha256'],
             'baseline_world_sha256':binding['baseline_world_sha256'],'plan':plan,'part_responses':[],
-            'status':'generating','decision':None,'semantic_accuracy_verified':False,'visual_identity_verified':False}
+            'status':'generating','request_profile':request_profile(config),'decision':None,'semantic_accuracy_verified':False,'visual_identity_verified':False}
     quote=extraction_quote(config,data_dir=ctx.data_dir,source=source,plan=plan);saved['quote']=quote
     phases=['part-'+str(i).zfill(3) for i in range(len(plan['parts']))]+['reconcile']
     prefix='world_extract:'+identity+':'
-    def operations():
-        with ledger.connect() as db:return [dict(row) for row in db.execute('SELECT operation_id,request_hash,provider,model,status,stage,reservation_micros,confirmed_micros,response_json FROM operations WHERE job_id=? AND stage GLOB ? ORDER BY created',(ctx.job_id,prefix+'*'))]
-    def sync_operations():saved['provider_operations']=[{k:v for k,v in row.items() if k!='response_json'} for row in operations()]
+    def operations():return world_operations(ledger,ctx.job_id)
+    def sync_operations():saved['provider_operations']=operation_proofs(phase_operations(operations(),prefix.rstrip(':')))
     def phase_call(phase,prompt):
         if len(prompt)>config.world_extraction.max_source_characters+120000:raise ValueError('Полный запрос части/согласования превышает объявленную границу; данные не усечены.')
         prompt_sha=hashlib.sha256(prompt.encode()).hexdigest();stage=prefix+phase
@@ -230,17 +230,17 @@ def run_chunked(config,source,binding,identity,plan,root,ctx,text_client,saved):
         pending=saved.get('pending_phase')
         if pending and pending['phase']==phase and pending['prompt_sha256']!=prompt_sha:raise ValueError('Входы незавершённого запроса изменились; задайте новую версию анализа явно.')
         ops=operations();same=[r for r in ops if r['stage']==stage]
-        cached=next((json.loads(r['response_json']) for r in same if r['response_json']),None)
+        cached=next((json.loads(r['response_json']) for r in same if r['status']=='succeeded' and r['response_json']),None)
         text=(cached.get('text') or cached.get('output')) if isinstance(cached,dict) else None
         if not text:
-            if quote['errors']:raise ValueError(' '.join(quote['errors']))
+            if request_errors(quote):raise ValueError(' '.join(request_errors(quote)))
             if text_client is None:raise ValueError('Нужна выбранная текстовая модель; локальные правила не извлекают мир.')
-            remaining=[p for p in phases[phases.index(phase):] if not any(r['stage']==prefix+p for r in ops)]
-            reserve=len(remaining)*quote['unit_estimated_usd']
-            with ledger.connect() as db:used=db.execute("SELECT COALESCE(SUM(COALESCE(confirmed_micros,reservation_micros)),0) FROM operations WHERE job_id=? AND stage GLOB 'world_extract:*'",(ctx.job_id,)).fetchone()[0]/1e6
+            profile=guard_new_request(config,saved,ops)
+            reserve=remaining_reserve(config,quote,[prefix+p for p in phases],stage,ops,prompt,ledger)
+            used=accounted(ops)
             if used+reserve>config.world_extraction.max_cost_usd+1e-9:raise ValueError('Лимит извлечения мира не покрывает ВСЕ оставшиеся части и согласование.')
             if ledger.summary(job_id=ctx.job_id)['total_accounted_usd']+reserve>config.max_video_budget_usd+1e-9:raise ValueError('Бюджет выпуска не покрывает ВСЕ оставшиеся части и согласование.')
-            saved.update(status='generating',pending_phase={'phase':phase,'prompt_sha256':prompt_sha,'stage':stage});_save_record(root,saved)
+            saved.update(status='generating',request_profile=profile,pending_phase={'phase':phase,'prompt_sha256':prompt_sha,'stage':stage});_save_record(root,saved)
             try:text=text_client.generate_text(prompt,config.text_model,stage=stage,json_mode=True,max_output_tokens=config.world_extraction.max_output_tokens)
             except Exception as exc:
                 sync_operations();saved.update(status='interrupted_or_unknown',error=redact(str(exc)));_save_record(root,saved);raise

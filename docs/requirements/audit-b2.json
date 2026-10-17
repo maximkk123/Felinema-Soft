@@ -8600,14 +8600,25 @@
         "autotube/service.py",
         "frontend/src/MonthlyBudget.tsx",
         "frontend/src/AccountPlans.tsx",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/story_world_budget.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_gemini_budget_review_v7.py",
+        "docs/STORY_WORLD_EXTRACTION_RU.md"
       ],
-      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic.",
+      "validation": "Deterministic calendar/account tariff tests plus integration with actual job reservations and saved scenario JSON; no paid generation needed for arithmetic. World Gemini finite all-pass reserve includes input ceiling, candidate/thinking, separately rounded CountTokens, immutable legacy attribution and exact cached-count credit; unknown charges block new profiles/revisions before HTTP.",
       "evidence": [
         {
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "world_gemini_budget_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/world-gemini-budget-targeted.xml",
+          "note": "40 focused Python passed /3.24s after final rounding fix; separate combined world/lineage report73 passed /111.91s. Real SQLite with synthetic Gemini transport, plus existing actual local media paths. No live tariff, settlement or semantic-quality claim."
         }
       ],
       "missing_work": [
@@ -8637,9 +8648,14 @@
         "autotube/gemini_tokens.py",
         "studio/account_admission.py",
         "tests/test_gemini_token_budget_v7.py",
-        "docs/GEMINI_TOKEN_BUDGET_RU.md"
+        "docs/GEMINI_TOKEN_BUDGET_RU.md",
+        "studio/story_world_budget.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_chunks.py",
+        "tests/test_world_gemini_budget_review_v7.py",
+        "docs/STORY_WORLD_EXTRACTION_RU.md"
       ],
-      "validation": "Paid Gemini forecast uses explicit input ceiling, unknown expected usage and documented thinking bound; execution refines full GenerateContentRequest via durable CountTokens before separate input/output money reserve. Real Story/calendar unit quotas, API/UI saved fields, cached restart, paid unknown outcomes and no fabricated settlement.",
+      "validation": "Paid Gemini forecast uses explicit input ceiling, unknown expected usage and documented thinking bound; execution refines full GenerateContentRequest via durable CountTokens before separate input/output money reserve. Real Story/calendar unit quotas, API/UI saved fields, cached restart, paid unknown outcomes and no fabricated settlement. World Gemini finite all-pass reserve includes input ceiling, candidate/thinking, separately rounded CountTokens, immutable legacy attribution and exact cached-count credit; unknown charges block new profiles/revisions before HTTP.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -8663,6 +8679,12 @@
           "status": "passed",
           "path": "docs/demo/v7/gemini-token-browser-final.xml",
           "note": "2 real Chromium tests passed: shared project policy and paid token settings/estimate/reload. Production UI/API; no generation/upload or paid provider requests."
+        },
+        {
+          "kind": "world_gemini_budget_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/world-gemini-budget-targeted.xml",
+          "note": "40 focused Python passed /3.24s after final rounding fix; separate combined world/lineage report73 passed /111.91s. Real SQLite with synthetic Gemini transport, plus existing actual local media paths. No live tariff, settlement or semantic-quality claim."
         }
       ],
       "missing_work": [
