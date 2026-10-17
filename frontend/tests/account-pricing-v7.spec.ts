@@ -1,0 +1,104 @@
+import {test,expect} from "@playwright/test";
+import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
+import {resolve} from "node:path";
+
+test("graduated synthetic tariff and dated credit project across months without reissuing opening balance",async({page,request})=>{
+  const headers={"X-Felinema":"1"};
+  const original=await(await request.get("/api/autotube/config")).json();
+  const story=JSON.parse(readFileSync(resolve("../docs/demo/v7/content-languages/config.json"),"utf8"));
+  const config=structuredClone(original);config.editorial_review={...config.editorial_review,enabled:false};
+  config.llm={...config.llm,model:""};config.agent_profiles={};
+  const channel=config.channels[0];channel.llm=null;channel.agent_profiles=null;
+  channel.production={...config.production,format:"story",story};
+  const configured=await request.put("/api/autotube/config",{headers,data:{config}});
+  expect(configured.ok(),await configured.text()).toBeTruthy();
+  const scenario={month:"2026-10",channels:[{channel_id:channel.id,name:channel.name,timezone:"UTC",billing_accounts:{},formats:[{
+    id:"main",format:"story",config:story,schedule:{weekdays:[0]},production_minutes_per_video:0,power_watts:0,electricity_usd_per_kwh:0,
+    supplementary_stages:[{stage:"fixture_plan_usage",provider:"fal",model:"synthetic-rated-image",unit:"image",units:1,estimated_usd:.2,
+      price_verified:true,price_status:"synthetic_fixture",source:"Synthetic arithmetic only; no official price claim"}]}]}],accounts:[]};
+  const seeded=await request.post("/api/budget/scenarios",{headers,data:{name:"Synthetic calendar fixture",scenario}});
+  expect(seeded.ok(),await seeded.text()).toBeTruthy();const fixture=await seeded.json();
+  const paid:string[]=[];
+  page.on("request",r=>{if(r.method()==="POST"&&/\/api\/(jobs$|.*\/test$|.*\/start$|.*\/uploads$)/.test(r.url()))paid.push(r.url());});
+  const open=async()=>{
+    await page.getByRole("button",{name:"AutoTube",exact:true}).click();
+    await page.getByRole("tab",{name:"Каналы и календарь",exact:true}).click();
+    await page.getByRole("button",{name:"API и бюджет",exact:true}).click();
+    await page.getByRole("button",{name:"Рассчитать бюджет на месяц",exact:true}).click();
+    return page.getByRole("dialog");
+  };
+  try {
+    await page.goto("/");let dialog=await open();
+    await dialog.getByLabel("Сохранённая смета").selectOption(fixture.id);
+    await dialog.getByRole("button",{name:"Загрузить смету",exact:true}).click();
+    await dialog.getByText("Общие подписки, балансы и квоты",{exact:true}).click();
+    await dialog.getByRole("button",{name:"Добавить общий аккаунт",exact:true}).click();
+    await dialog.getByLabel("Название общего аккаунта").fill("Синтетические ступени");
+    await dialog.getByLabel("Источник условий тарифа").fill("Synthetic test plan; not provider confirmed");
+    await dialog.getByText("Ступенчатые ставки и переносимые остатки",{exact:true}).click();
+    await dialog.getByRole("button",{name:"Добавить ступенчатый тариф",exact:true}).click();
+    await dialog.getByLabel("Модель ступенчатого тарифа 1",{exact:true}).fill("synthetic-rated-image");
+    await dialog.getByLabel("Граница ступени 1.1",{exact:true}).fill("2");
+    await dialog.getByLabel("Цена ступени 1.1, USD",{exact:true}).fill("0.1");
+    await dialog.getByRole("button",{name:"Добавить следующую ступень 1",exact:true}).click();
+    await dialog.getByLabel("Цена ступени 1.2, USD",{exact:true}).fill("0.05");
+    await dialog.getByRole("button",{name:"Добавить переносимый остаток",exact:true}).click();
+    await dialog.getByLabel("Кредит 1 · сумма, USD",{exact:true}).fill("0.4");
+    await dialog.getByLabel("Кредит 1 · доступен с",{exact:true}).fill("2026-09-01");
+    await dialog.getByLabel("Кредит 1 · срок",{exact:true}).selectOption("date");
+    await expect(dialog.getByLabel("Кредит 1 · последний день",{exact:true})).toHaveValue("");
+    await dialog.getByLabel("Кредит 1 · последний день",{exact:true}).fill("2026-11-30");
+    await dialog.getByLabel("Кредит 1 · источник условий",{exact:true}).fill("Синтетический открывающий остаток; не invoice");
+    const calculating=page.waitForResponse(r=>r.url().endsWith("/api/budget/calculate")&&r.request().method()==="POST");
+    await dialog.getByRole("button",{name:"Рассчитать",exact:true}).click();
+    const response=await calculating;expect(response.ok(),await response.text()).toBeTruthy();const calculation=await response.json();
+    expect(calculation.accounts[0].cash_payment_usd).toBe(0);
+    expect(Number(calculation.accounts[0].plan_pricing.priced_after_unit_quota_usd)).toBe(.3);
+    expect(Number(calculation.accounts[0].plan_pricing.credit_flow[0].remaining_usd)).toBe(.1);
+    const saving=page.waitForResponse(r=>r.url().endsWith("/api/budget/scenarios")&&r.request().method()==="POST");
+    await dialog.getByRole("button",{name:"Сохранить смету без применения",exact:true}).click();
+    const savedResponse=await saving;expect(savedResponse.ok(),await savedResponse.text()).toBeTruthy();const saved=await savedResponse.json();
+    const projecting=page.waitForResponse(r=>r.url().endsWith("/api/budget/projection")&&r.request().method()==="POST");
+    await dialog.getByRole("button",{name:"Прогноз остатков на 2 месяца",exact:true}).click();
+    const projectedResponse=await projecting;expect(projectedResponse.ok(),await projectedResponse.text()).toBeTruthy();const projection=await projectedResponse.json();
+    expect(projection.complete).toBe(true);
+    expect(projection.months.map((m:any)=>m.accounts[0].cash_payment_usd)).toEqual([0,.25]);
+    expect(projection.months[1].accounts[0].plan_pricing.credit_flow[0].basis).toBe("forecast_projection");
+    expect(projection.source_balance_mutated).toBe(false);
+    await expect(dialog.getByRole("region",{name:"Последовательный прогноз остатков"})).toContainText("2026-11");
+    const output=resolve("../docs/demo/v7/account-pricing-browser");mkdirSync(output,{recursive:true});
+    await dialog.getByRole("region",{name:"Последовательный прогноз остатков"}).scrollIntoViewIfNeeded();
+    await page.screenshot({path:resolve(output,"projection.png"),fullPage:true});
+    await dialog.getByRole("button",{name:"Закрыть",exact:true}).click();await page.reload();dialog=await open();
+    await dialog.getByLabel("Сохранённая смета").selectOption(saved.id);
+    await dialog.getByRole("button",{name:"Загрузить смету",exact:true}).click();
+    await dialog.getByText("Общие подписки, балансы и квоты",{exact:true}).click();
+    await dialog.getByText("Ступенчатые ставки и переносимые остатки",{exact:true}).click();
+    await expect(dialog.getByLabel("Кредит 1 · сумма, USD",{exact:true})).toHaveValue("0.4");
+    await expect(dialog.getByLabel("Кредит 1 · начальный месяц",{exact:true})).toHaveValue("2026-10");
+    await expect(dialog.getByLabel("Цена ступени 1.2, USD",{exact:true})).toHaveValue("0.05");
+    await dialog.getByLabel("Календарный месяц",{exact:true}).fill("2026-11");
+    const unknown=page.waitForResponse(r=>r.url().endsWith("/api/budget/calculate")&&r.request().method()==="POST");
+    await dialog.getByRole("button",{name:"Рассчитать",exact:true}).click();
+    const unknownResponse=await unknown;expect(unknownResponse.ok(),await unknownResponse.text()).toBeTruthy();const directFuture=await unknownResponse.json();
+    expect(directFuture.accounts[0].cash_payment_usd).toBeNull();
+    expect(directFuture.warnings.some((s:string)=>s.includes("нельзя повторно начислить"))).toBe(true);
+    await dialog.getByLabel("Календарный месяц",{exact:true}).fill("2026-10");
+    await dialog.getByLabel("Цена ступени 1.1, USD",{exact:true}).fill("2");
+    await dialog.getByLabel("Цена ступени 1.2, USD",{exact:true}).fill("2");
+    await dialog.getByLabel("Мой месячный бюджет, USD",{exact:true}).fill("1");
+    const premiumPending=page.waitForResponse(r=>r.url().endsWith("/api/budget/calculate")&&r.request().method()==="POST");
+    await dialog.getByRole("button",{name:"Рассчитать",exact:true}).click();
+    const premiumResponse=await premiumPending;expect(premiumResponse.ok(),await premiumResponse.text()).toBeTruthy();
+    const premium=await premiumResponse.json();
+    expect(premium.total.conservative_api_usd).toBe(8);
+    expect(premium.channels[0].within_budget).toBe(false);
+    expect(premium.accounts[0].cash_payment_usd).toBe(7.6);
+    await page.screenshot({path:resolve(output,"premium-limit.png"),fullPage:true});
+    expect(paid).toEqual([]);
+    writeFileSync(resolve(output,"browser.json"),JSON.stringify({calculation,projection,directFuture,premium,saved,paid_requests:0,live_provider_verified:false},null,2));
+  } finally {
+    const restore=await request.put("/api/autotube/config",{headers,data:{config:original}});
+    expect(restore.ok(),await restore.text()).toBeTruthy();
+  }
+});

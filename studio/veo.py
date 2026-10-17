@@ -98,7 +98,7 @@ def generate_veo(client,image:Path,prompt,model,resolution,seconds,output:Path,*
             raise UnverifiedPricing('Тариф Veo для '+resolution+' без аудио неизвестен. Сверьте его в API и подключениях перед платным запуском.')
         rate=0 # The saved operation retains its original reservation.
     payload,identity,_=client._prepare_image_payload(payload,model,'animation',{'image_url':image})
-    value,operation,cached=client._queue(payload,model,stage='animation',cost=float(seconds)*float(rate)*1.15,scene_id=scene_id,identity=identity)
+    value,operation,cached=client._queue(payload,model,stage='animation',cost=float(seconds)*float(rate)*1.15,scene_id=scene_id,identity=identity,pricing_basis=quote)
     video=value.get('video')
     if not isinstance(video,dict):raise ProviderError('Veo не вернул видео; оплаченный результат сохранён, повторная генерация не запускается.')
     result=client._download(video.get('url'),output,'animation',operation)

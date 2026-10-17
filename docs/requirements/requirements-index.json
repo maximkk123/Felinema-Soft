@@ -68395,9 +68395,18 @@
         "autotube/service.py",
         "frontend/src/AccountPlans.tsx",
         "tests/test_account_admission_v7.py",
-        "docs/ACCOUNT_PLAN_EXECUTION_RU.md"
+        "docs/ACCOUNT_PLAN_EXECUTION_RU.md",
+        "studio/account_pricing.py",
+        "studio/provider_api.py",
+        "studio/veo.py",
+        "studio/openai_images.py",
+        "autotube/workflows.py",
+        "frontend/src/AccountTariffs.tsx",
+        "frontend/src/MonthlyBudget.tsx",
+        "tests/test_account_pricing_v7.py",
+        "frontend/tests/account-pricing-v7.spec.ts"
       ],
-      "validation": "197 focused Python tests and 1 real Chromium save/reload/apply test; independent review reproduced and verified four fixed migration/lease/resume/batch cases. Actual four-process SQLite + loopback POST race, durable worker/scheduler/Gemini resume, unknown holds, frozen identity, revoked authority, cached replay, no paid provider requests.",
+      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim.",
       "evidence": [
         {
           "kind": "local_process_http_and_financial_regression",
@@ -68410,15 +68419,35 @@
           "status": "passed",
           "path": "docs/demo/v7/account-admission-browser.xml",
           "note": "1 passed; nullable limits and API entitlement save/reload/apply; screenshot and JSON in account-admission-browser/."
+        },
+        {
+          "kind": "pricing_execution_integration",
+          "status": "passed",
+          "path": "docs/demo/v7/account-pricing-final.xml",
+          "note": "Broad financial/provider regression, including exact arithmetic, original tariff race, actual processes/loopback HTTP and pure projection API; synthetic plans only."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/account-pricing-browser-final.xml",
+          "note": "2 actual Chromium tests; compiled production UI + local API, no route mocks or paid calls. Projection and premium cap screenshots/JSON in account-pricing-browser/."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/account-pricing-independent-recheck.xml",
+          "note": "11 independent targeted rechecks; original adapter/SQLite race repeated separately in account-pricing-toctou-recheck.json."
         }
       ],
       "missing_work": [
-        "Implement graduated per-model/unit rates and dated rollover credit buckets with exact shared allocation and no duplicate coverage.",
-        "Reconcile tariff entitlements with actual execution and invoices without treating unverified discounts as permission to lower monetary reservations.",
-        "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
-        "Verify current official account terms and provider-side request limits; local synthetic policies are not live account verification."
+        "Verify current official account tariffs, eligible balances, expirations, provider-side request limits and invoices on authorized real accounts; current proofs use explicitly synthetic plans.",
+        "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
+        "Implicit unused monthly quota is not automatically minted into next-month credit: explicitly dated opening buckets and projected prepaid remainders carry according to their stated terms.",
+        "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented."
       ],
-      "blockers": [],
+      "blockers": [
+        "No authorized provider account balance/invoice evidence available for live settlement verification."
+      ],
       "source_lines": [
         5196,
         5203
@@ -68426,10 +68455,10 @@
       "source_text": "Простое произведение объёма на ставку подходит для линейного pay-as-you-go.\nДля подписок и ступенчатых тарифов нужен расчёт условий плана: включённый\nобъём, совместимые модели, надбавка за превышение, округление пополнений,\nсрок действия и перенос кредитов, ограничения на запросы и параллельность.\nНе начисляй сверху полную API-цену операций, уже оплаченных подпиской.\nНе считай подписку на веб-сервис доступом к API, если такой доступ реально\nне включён. Непригодный для автоматизации план не предлагай как рабочий\nисполнитель AutoTube только из-за привлекательной цены.",
       "audit_file": "docs/requirements/audit-b2.json",
       "remaining": [
-        "Implement graduated per-model/unit rates and dated rollover credit buckets with exact shared allocation and no duplicate coverage.",
-        "Reconcile tariff entitlements with actual execution and invoices without treating unverified discounts as permission to lower monetary reservations.",
-        "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
-        "Verify current official account terms and provider-side request limits; local synthetic policies are not live account verification."
+        "Verify current official account tariffs, eligible balances, expirations, provider-side request limits and invoices on authorized real accounts; current proofs use explicitly synthetic plans.",
+        "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
+        "Implicit unused monthly quota is not automatically minted into next-month credit: explicitly dated opening buckets and projected prepaid remainders carry according to their stated terms.",
+        "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented."
       ]
     },
     {

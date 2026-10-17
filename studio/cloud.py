@@ -128,6 +128,7 @@ class BudgetLedger:
                 CREATE TABLE IF NOT EXISTS channel_billing_bindings(channel_id TEXT NOT NULL,provider TEXT NOT NULL,account_id TEXT NOT NULL,revision INTEGER NOT NULL,scenario_id TEXT NOT NULL,PRIMARY KEY(channel_id,provider));
                 CREATE TABLE IF NOT EXISTS billing_submission_attempts(id INTEGER PRIMARY KEY,operation_id TEXT NOT NULL,account_id TEXT NOT NULL,policy_revision INTEGER NOT NULL,submitted_at REAL NOT NULL);
                 CREATE TABLE IF NOT EXISTS billing_legacy_associations(operation_id TEXT NOT NULL,account_id TEXT NOT NULL,PRIMARY KEY(operation_id,account_id));
+                CREATE TABLE IF NOT EXISTS billing_reservation_tariffs(operation_id TEXT PRIMARY KEY,document TEXT NOT NULL);
                 CREATE INDEX IF NOT EXISTS billing_attempts_account_time ON billing_submission_attempts(account_id,submitted_at);
                 CREATE INDEX IF NOT EXISTS operations_month ON operations(month);
                 CREATE INDEX IF NOT EXISTS operations_job ON operations(job_id);
@@ -156,12 +157,12 @@ class BudgetLedger:
             row = db.execute('SELECT * FROM operations WHERE request_hash=?', (request_hash,)).fetchone()
             return dict(row) if row else None
 
-    def reserve(self, *, request_hash, job_id, scene_id, stage, provider, model, endpoint, amount_usd, budget_usd, monthly_limit_usd=None, channel_id=None,channel_daily_limit_usd=None,channel_monthly_limit_usd=None,channel_timezone='UTC',batch_credit_hash=None,_batch_hold=False):
+    def reserve(self, *, request_hash, job_id, scene_id, stage, provider, model, endpoint, amount_usd, budget_usd, monthly_limit_usd=None, channel_id=None,channel_daily_limit_usd=None,channel_monthly_limit_usd=None,channel_timezone='UTC',batch_credit_hash=None,_batch_hold=False,pricing_basis=None):
         amount = _money(amount_usd)
         limit = _money(budget_usd)
         if _batch_hold and batch_credit_hash:
             raise ProviderError('Нельзя создавать резерв партии за счёт другой партии.')
-        from .account_admission import runtime_snapshot,sync_snapshot,binding_for,policies_for,assert_api_access,assert_current_period
+        from .account_admission import runtime_snapshot,sync_snapshot,binding_for,policies_for,assert_api_access,assert_current_period,reservation_tariff
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             row = db.execute('SELECT * FROM operations WHERE request_hash=?', (request_hash,)).fetchone()
@@ -175,12 +176,17 @@ class BudgetLedger:
                 # A duplicate operation never consumes a second credit, even
                 # after the unused part of its batch has been released.
                 return dict(row), False
-            binding=None
+            binding=None;tariff_basis=None
             if channel_id and not _batch_hold:
                 snapshot=runtime_snapshot(self.root)
                 sync_snapshot(db,snapshot)
                 binding=binding_for(db,channel_id,provider,endpoint)
-                if binding:assert_api_access(policies_for(db,binding['account_id'],binding['revision']))
+                if binding:
+                    policies=policies_for(db,binding['account_id'],binding['revision'])
+                    assert_api_access(policies)
+                    tariff_basis=reservation_tariff(self.root,policies,model,pricing_basis)
+                    if tariff_basis and tariff_basis.get('basis')=='explicit_call_reserve' and _money(tariff_basis['price']['usd'])>amount:
+                        raise ProviderError('Консервативная цена запроса превышает фактический денежный резерв; новая отправка запрещена.')
             if batch_credit_hash:
                 hold=db.execute('SELECT * FROM operations WHERE request_hash=?',(batch_credit_hash,)).fetchone()
                 if (not hold or hold['batch_total_micros'] is None or hold['status']!='batch_reserved'
@@ -234,6 +240,8 @@ class BudgetLedger:
             if binding:
                 db.execute('UPDATE operations SET billing_account_id=?,billing_policy_revision=? WHERE operation_id=?',
                            (binding['account_id'],binding['revision'],ident))
+            if tariff_basis is not None:
+                db.execute('INSERT INTO billing_reservation_tariffs(operation_id,document) VALUES(?,?)',(ident,_canonical(tariff_basis)))
             row = db.execute('SELECT * FROM operations WHERE operation_id=?', (ident,)).fetchone()
             return dict(row), True
 
@@ -298,7 +306,7 @@ class BudgetLedger:
                         operation=db.execute('SELECT * FROM operations WHERE operation_id=?',(ident,)).fetchone()
                 if operation['billing_account_id']:
                     recheck_authority(db,operation,snapshot['authority'])
-                    try:admit(db,operation)
+                    try:admit(db,operation,self.root)
                     except ProviderDeferred as exc:deferred=exc
             if deferred is None:
                 submitted=db.execute("UPDATE operations SET status='submitting',updated=? WHERE operation_id=? AND status='reserved'", (_now(), ident)).rowcount == 1
@@ -545,7 +553,7 @@ class ProviderClient:
                     raise ProviderError('Исходное изображение изменилось во время подготовки; генерация не отправлена.')
         return prepared,identity,prior
 
-    def _queue(self, payload, model, *, stage, cost, scene_id=None, identity=None):
+    def _queue(self, payload, model, *, stage, cost, scene_id=None, identity=None,pricing_basis=None):
         info = get_model(model)
         endpoint = info.get('endpoint', model)
         identity = identity or payload
@@ -557,7 +565,7 @@ class ProviderClient:
             self._preflight(model)
         operation, created = self.ledger.reserve(request_hash=request_hash,job_id=self.job_id,scene_id=scene_id,
                        stage=stage,provider='fal',model=model,endpoint=endpoint,amount_usd=cost,
-                       budget_usd=self.budget_usd,monthly_limit_usd=self.monthly_limit_usd,**self._channel_limits())
+                       budget_usd=self.budget_usd,monthly_limit_usd=self.monthly_limit_usd,pricing_basis=pricing_basis,**self._channel_limits())
         ident = operation['operation_id']
         if operation['status'] in ('submitting','outcome_unknown') and not operation['request_id']:
             raise UnknownOutcome('Исход прежней отправки неизвестен. Резерв сохранён; сверка истории fal нужна перед новой генерацией. operation_id='+ident)
@@ -726,7 +734,7 @@ class ProviderClient:
         payload={'prompt':prompt,'model':model,'max_tokens':max_output_tokens,'enable_web_search':False,'reasoning':False}
         if json_mode:
             payload['system_prompt']='Return only valid JSON matching the requested schema.'
-        value,_,_=self._queue(payload,model,stage=stage,cost=info['price']['usd']*1.15,scene_id=scene_id)
+        value,_,_=self._queue(payload,model,stage=stage,cost=info['price']['usd']*1.15,scene_id=scene_id,pricing_basis=info)
         text=value.get('output')
         if value.get('error') or value.get('partial') or not isinstance(text,str) or not text.strip():
             raise ProviderError('Модель вернула пустой текст; оплаченный ответ сохранён.')
@@ -772,7 +780,8 @@ class ProviderClient:
             payload,identity,_=self._prepare_image_payload(payload,model,operation_stage,{'image_urls':list(references)})
         else:
             identity=payload
-        value,operation,cached=self._queue(payload,model,stage=operation_stage,cost=cost*1.15,scene_id=scene_id,identity=identity)
+        basis={**info,'price':{'usd':cost,'unit':'image_4k'}} if payload.get('resolution')=='4K' else info
+        value,operation,cached=self._queue(payload,model,stage=operation_stage,cost=cost*1.15,scene_id=scene_id,identity=identity,pricing_basis=basis)
         images=value.get('images')
         if not isinstance(images,list) or not images or not isinstance(images[0],dict):
             raise ProviderError('В ответе провайдера нет изображения.')
@@ -811,7 +820,7 @@ class ProviderClient:
         if seed is not None:
             payload['seed']=int(seed)
         payload,identity,_=self._prepare_image_payload(payload,model,'animation',{'image_url':image})
-        value,operation,cached=self._queue(payload,model,stage='animation',cost=(frames/fps)*info['price']['usd']*1.15,scene_id=scene_id,identity=identity)
+        value,operation,cached=self._queue(payload,model,stage='animation',cost=(frames/fps)*info['price']['usd']*1.15,scene_id=scene_id,identity=identity,pricing_basis=info)
         video=value.get('video')
         if not isinstance(video,dict):
             raise ProviderError('В ответе модели нет видео.')
@@ -838,7 +847,7 @@ class ProviderClient:
             for index,chunk in enumerate(chunks):
                 payload={'text':chunk,'voice':voice,'sample_rate_hertz':48000}
                 identity=_voice_request_identity(payload,request_revision)
-                value,operation,cached=self._queue(payload,info['id'],stage='tts',cost=len(chunk)/1000*info['price']['usd']*1.15,scene_id=scene_id,identity=identity)
+                value,operation,cached=self._queue(payload,info['id'],stage='tts',cost=len(chunk)/1000*info['price']['usd']*1.15,scene_id=scene_id,identity=identity,pricing_basis=info)
                 audio=value.get('audio')
                 if not isinstance(audio,dict):
                     raise ProviderError('В ответе TTS нет аудиофайла.')
@@ -927,9 +936,11 @@ class ProviderClient:
             payload['response_format']={'type':'json_object'}
         url=base_url.rstrip('/')+'/chat/completions'
         digest=_hash({'provider':'openai_compatible','url':url,'stage':stage,'payload':payload})
+        from .account_admission import explicit_reservation_basis
         op,_=self.ledger.reserve(request_hash=digest,job_id=self.job_id,scene_id=scene_id,stage=stage,
                     provider='openai_compatible',model=model,endpoint=url,amount_usd=reservation_usd_per_call,
-                    budget_usd=self.budget_usd,monthly_limit_usd=self.monthly_limit_usd,**self._channel_limits())
+                    budget_usd=self.budget_usd,monthly_limit_usd=self.monthly_limit_usd,
+                    pricing_basis=explicit_reservation_basis(model,reservation_usd_per_call,'Configured whole-call conservative allowance'),**self._channel_limits())
         if op['response_json']:
             return json.loads(op['response_json'])['text']
         if not self.ledger.claim_submission(op['operation_id']):
@@ -1062,7 +1073,7 @@ def tariff_catalog(data_dir:Path):
     return [pricing_model(data_dir,item['id']) for item in model_catalog()]
 
 
-def _guarded_direct(client:ProviderClient,*,provider,model,stage,identity,cost,submit):
+def _guarded_direct(client:ProviderClient,*,provider,model,stage,identity,cost,submit,pricing_basis=None):
     digest=_hash({'provider':provider,'model':model,'stage':stage,'version':'1','input':identity})
     existing=client.ledger.get(digest)
     if existing and existing['response_json']:
@@ -1071,7 +1082,7 @@ def _guarded_direct(client:ProviderClient,*,provider,model,stage,identity,cost,s
         raise ProviderError('Платные API-вызовы не разрешены.')
     operation,_=client.ledger.reserve(request_hash=digest,job_id=client.job_id,scene_id=None,stage=stage,
                 provider=provider,model=model,endpoint=provider,amount_usd=cost,budget_usd=client.budget_usd,
-                monthly_limit_usd=client.monthly_limit_usd,**client._channel_limits())
+                monthly_limit_usd=client.monthly_limit_usd,pricing_basis=pricing_basis,**client._channel_limits())
     client._check()
     if not client.ledger.claim_submission(operation['operation_id']):
         raise UnknownOutcome('Платная операция уже отправлялась. Повторный POST без сверки результата запрещён. operation_id='+operation['operation_id'])
@@ -1229,7 +1240,7 @@ def transcribe_cloud(config,ctx,asset_id):
                         data['language']=config.language
                     return client._post('https://api.openai.com/v1/audio/transcriptions',headers={'Authorization':'Bearer '+key},
                                               data=data,files={'file':(chunk.name,audio,'audio/wav')},timeout=180)
-            answer=_guarded_direct(client,provider='openai',model='whisper-1',stage='asr',identity=identity,cost=cost,submit=submit)
+            answer=_guarded_direct(client,provider='openai',model='whisper-1',stage='asr',identity=identity,cost=cost,submit=submit,pricing_basis=model)
             segments=answer.get('segments')
             if not isinstance(segments,list):
                 raise ProviderError('ASR не вернул интервалы субтитров; повторная оплата не выполняется.')
@@ -1539,7 +1550,7 @@ def synthesize_voice(client:ProviderClient,text,voice,output,*,provider='fal',mo
                 if len(raw.content)>64*1024*1024:raise ProviderError('Аудио TTS превышает 64 MiB.')
                 return httpx.Response(200,json={'audio_base64':base64.b64encode(raw.content).decode('ascii')})
             value=_guarded_direct(client,provider=provider,model=registry_id,stage='tts',identity=identity,
-                                  cost=request_cost,submit=submit)
+                                  cost=request_cost,submit=submit,pricing_basis=info)
             try:
                 encoded=value['audio_base64']
                 if not isinstance(encoded,str) or len(encoded)>90*1024*1024:raise ValueError

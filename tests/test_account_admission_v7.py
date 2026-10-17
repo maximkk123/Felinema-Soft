@@ -39,10 +39,10 @@ def configured(path, *, limits=None, api_access=True, account='shared', channels
     return service,scenario
 
 
-def reserve(path,ident,channel='main',amount=.1):
+def reserve(path,ident,channel='main',amount=.1,basis=None):
     ledger=BudgetLedger(path)
     row,_=ledger.reserve(request_hash=ident,job_id='job-'+ident,scene_id=None,stage='image',provider='openai',
-        model='synthetic',endpoint='local',amount_usd=amount,budget_usd=2,channel_id=channel)
+        model='synthetic',endpoint='local',amount_usd=amount,budget_usd=2,channel_id=channel,pricing_basis=basis)
     return ledger,row
 
 
@@ -50,6 +50,107 @@ def revise_scenario(path,service,scenario, *, channel='main', ident='revised'):
     records=Store(path).setting('budget_scenarios',[])
     Store(path).set_setting('budget_scenarios',records+[{'id':ident,'scenario':scenario}])
     service.apply_budget_scenario(channel,ident)
+
+
+def graduated_policy(scenario,price='.1',unit='image',last=None):
+    value=json.loads(json.dumps(scenario))
+    value['accounts'][0]['graduated_rates']=[{'model_id':'synthetic','unit':unit,'quantity':'1',
+        'bands':[{'up_to':last,'price_usd':price}]}]
+    return value
+
+
+def test_premium_runtime_guard_keeps_frozen_basis_and_prevents_actual_http(tmp_path,monkeypatch):
+    from studio import cloud
+    service,scenario=configured(tmp_path,channels=('main',))
+    quoted=[.1]
+    monkeypatch.setattr(cloud,'pricing_model',lambda *a:{'id':'synthetic','pricing_verified':True,'price':{'usd':quoted[0],'unit':'image'},'source':'synthetic test only'})
+    revise_scenario(tmp_path,service,graduated_policy(scenario),ident='initial-rate')
+    ledger,old=reserve(tmp_path,'old',basis=cloud.pricing_model())
+    with ledger.connect() as db:
+        frozen=db.execute('SELECT document FROM billing_reservation_tariffs WHERE operation_id=?',(old['operation_id'],)).fetchone()[0]
+    revise_scenario(tmp_path,service,graduated_policy(scenario,'1'),ident='premium')
+    with pytest.raises(ProviderError,match='дороже'):reserve(tmp_path,'too-cheap',basis=cloud.pricing_model())
+    assert ledger.get('too-cheap') is None
+    quoted[0]=1
+    # Updating the model quote cannot retroactively inflate an old reservation.
+    with pytest.raises(ProviderError,match='дороже'):ledger.claim_submission(old['operation_id'])
+    assert ledger.get('old')['status']=='reserved' and ledger.get('old')['reservation_micros']==100000
+    with ledger.connect() as db:
+        assert db.execute('SELECT document FROM billing_reservation_tariffs WHERE operation_id=?',(old['operation_id'],)).fetchone()[0]==frozen
+        assert db.execute('SELECT COUNT(*) FROM billing_submission_attempts').fetchone()[0]==0
+    calls=[]
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self,*args):pass
+        def do_POST(self):
+            calls.append(self.rfile.read(int(self.headers['Content-Length'])))
+            body=b'{"receipt":"local tariff guard proof"}'
+            self.send_response(200);self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+    server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
+    client=ProviderClient(tmp_path,'new-job',2,approved=True,channel_id='main')
+    try:
+        result=_guarded_direct(client,provider='openai',model='synthetic',stage='image',identity={'new':True},cost=1,pricing_basis=cloud.pricing_model(),
+            submit=lambda:client._post(f'http://127.0.0.1:{server.server_port}',json={'only':'new sufficiently priced operation'}))
+        assert result['receipt']=='local tariff guard proof' and len(calls)==1
+    finally:client.close();server.shutdown();server.server_close()
+    with ledger.connect() as db:assert db.execute('SELECT COUNT(*) FROM billing_submission_attempts').fetchone()[0]==1
+
+
+@pytest.mark.parametrize('unit,last,verified',[('second',None,True),('image',10,True),('image',None,False)])
+def test_uncomparable_or_unverified_plan_cannot_authorize_reserve(tmp_path,monkeypatch,unit,last,verified):
+    service,scenario=configured(tmp_path,channels=('main',))
+    basis={'id':'synthetic','pricing_verified':verified,'price':{'usd':.1,'unit':'image'}}
+    monkeypatch.setattr('studio.cloud.pricing_model',lambda *a:basis)
+    revise_scenario(tmp_path,service,graduated_policy(scenario,unit=unit,last=last))
+    with pytest.raises(ProviderError):reserve(tmp_path,'blocked',basis=basis)
+    assert BudgetLedger(tmp_path).get('blocked') is None
+
+
+def test_preexisting_reserve_without_price_basis_cannot_bypass_new_plan(tmp_path,monkeypatch):
+    service,scenario=configured(tmp_path,channels=('main',))
+    ledger,old=reserve(tmp_path,'old-no-basis')
+    monkeypatch.setattr('studio.cloud.pricing_model',lambda *a:{'pricing_verified':True,'price':{'usd':.1,'unit':'image'}})
+    revise_scenario(tmp_path,service,graduated_policy(scenario))
+    with pytest.raises(ProviderError,match='основы резерва'):ledger.claim_submission(old['operation_id'])
+    assert ledger.get('old-no-basis')['status']=='reserved'
+
+
+def test_whole_call_basis_cannot_exceed_actual_reserved_money(tmp_path):
+    service,scenario=configured(tmp_path,channels=('main',))
+    revise_scenario(tmp_path,service,graduated_policy(scenario,unit='reserved_call'))
+    basis=account_admission.explicit_reservation_basis('synthetic',1,'Synthetic allowance')
+    with pytest.raises(ProviderError,match='превышает фактический'):reserve(tmp_path,'no-inflation',amount=.1,basis=basis)
+    assert BudgetLedger(tmp_path).get('no-inflation') is None
+
+
+@pytest.mark.parametrize('model,unit,size', [('fal-ai/flux/schnell','megapixel_rounded_up',512),('fal-ai/nano-banana-pro','image_4k',4096)])
+def test_adapter_uses_original_cost_basis_when_quote_changes_before_reserve(tmp_path,monkeypatch,model,unit,size):
+    from studio import cloud
+    from studio.providers import get_model
+    service,scenario=configured(tmp_path,channels=('main',))
+    scenario['channels'][0]['billing_accounts']={'fal':'shared'};scenario['accounts'][0]['provider']='fal'
+    scenario['accounts'][0]['graduated_rates']=[{'model_id':model,'unit':unit,'bands':[{'price_usd':'1'}]}]
+    revise_scenario(tmp_path,service,scenario)
+    amount=[.1]
+    def quote(*args):
+        info=get_model(model);info['pricing_verified']=True;info['price']['usd']=amount[0]
+        if unit=='image_4k':info['price_4k_usd']=amount[0]
+        return info
+    monkeypatch.setattr(cloud,'pricing_model',quote)
+    client=ProviderClient(tmp_path,'race',2,approved=True,channel_id='main')
+    original=client.ledger.reserve
+    def racing_reserve(**kwargs):
+        amount[0]=1
+        return original(**kwargs)
+    monkeypatch.setattr(client.ledger,'reserve',racing_reserve)
+    monkeypatch.setattr(client,'_preflight',lambda *a:quote())
+    monkeypatch.setattr(client,'_post',lambda *a,**k:pytest.fail('Underpriced request must never reach HTTP'))
+    try:
+        with pytest.raises(ProviderError,match='дороже'):
+            client.generate_image('synthetic TOCTOU proof',model,size,size,tmp_path/'never.png')
+        with client.ledger.connect() as db:
+            assert db.execute('SELECT COUNT(*) FROM operations').fetchone()[0]==0
+            assert db.execute('SELECT COUNT(*) FROM billing_submission_attempts').fetchone()[0]==0
+    finally:client.close()
 
 
 def test_rpm_is_shared_durable_and_counts_submission_not_reservation_or_cached_replay(tmp_path,monkeypatch):
@@ -72,7 +173,9 @@ def test_rpm_is_shared_durable_and_counts_submission_not_reservation_or_cached_r
 
 
 def test_real_processes_share_account_limit_before_actual_loopback_posts(tmp_path):
-    configured(tmp_path,limits={'max_parallel':1})
+    service,scenario=configured(tmp_path,limits={'max_parallel':1})
+    revise_scenario(tmp_path,service,graduated_policy(scenario,unit='reserved_call'),ident='process-tariff')
+    service.apply_budget_scenario('second','process-tariff')
     entered=threading.Event();release=threading.Event();requests=[]
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
@@ -89,7 +192,8 @@ def test_real_processes_share_account_limit_before_actual_loopback_posts(tmp_pat
 import json,sys,time
 from pathlib import Path
 from studio.cloud import ProviderClient,_guarded_direct
-from studio.providers import ProviderDeferred
+from studio.providers import ProviderDeferred,ProviderError
+from studio.account_admission import explicit_reservation_basis
 data,gate,url,ident,channel=sys.argv[1:]
 end=time.monotonic()+15
 while not Path(gate).exists():
@@ -98,9 +202,10 @@ while not Path(gate).exists():
 client=ProviderClient(Path(data),'job-'+ident,2,approved=True,channel_id=channel)
 try:
     result=_guarded_direct(client,provider='openai',model='synthetic',stage='image',identity={'id':ident},cost=.1,
-        submit=lambda:client._post(url,json={'id':ident}))
+        submit=lambda:client._post(url,json={'id':ident}),pricing_basis=explicit_reservation_basis('synthetic',.1,'Synthetic loopback allowance'))
     print(json.dumps({'status':'complete','result':result}))
 except ProviderDeferred as exc:print(json.dumps({'status':'waiting','retry_at':exc.retry_at}))
+except ProviderError as exc:print(json.dumps({'status':'blocked','reason':str(exc)}))
 finally:client.close()
 ''')
     env=os.environ.copy();env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])
@@ -125,6 +230,11 @@ finally:client.close()
         index=next(i for i,r in enumerate(results) if r['status']=='waiting')
         resumed=subprocess.run(commands[index],env=env,capture_output=True,text=True,check=True,timeout=10)
         assert json.loads(resumed.stdout)['status']=='complete' and len(requests)==2
+        revise_scenario(tmp_path,service,graduated_policy(scenario,'.2',unit='reserved_call'),ident='process-premium')
+        service.apply_budget_scenario('second','process-premium')
+        blocked_index=next(i for i,r in enumerate(results) if r['status']=='waiting' and i!=index)
+        blocked=subprocess.run(commands[blocked_index],env=env,capture_output=True,text=True,check=True,timeout=10)
+        assert json.loads(blocked.stdout)['status']=='blocked' and len(requests)==2
         # A completed response is usable after the HTTP fixture is unavailable.
         server.shutdown();server.server_close()
         cached=subprocess.run(commands[index],env=env,capture_output=True,text=True,check=True,timeout=10)

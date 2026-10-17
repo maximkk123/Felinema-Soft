@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Calculator, Download } from "lucide-react";
 import { api, post } from "./api";
 import { AccountPlans } from "./AccountPlans";
+import { AccountPricingSummary, AccountProjectionSummary } from "./AccountTariffs";
 import type { Config } from "./api";
 import { Modal } from "./StudioIdentity";
 import { Field, NumberField, Select, Toggle, Section } from "./StudioTools";
@@ -39,6 +40,7 @@ export function MonthlyBudget({
   const [marginal, setMarginal] = useState<Config | null>(null);
   const [calculatedScenario, setCalculatedScenario] = useState<Config | null>(null);
   const [workflowPlans, setWorkflowPlans] = useState<Config[]>([]);
+  const [projection, setProjection] = useState<Config|null>(null);
   useEffect(() => {
     setResult(null);
     setVariants([]);
@@ -46,6 +48,7 @@ export function MonthlyBudget({
     setMarginal(null);
     setCalculatedScenario(null);
     setWorkflowPlans([]);
+    setProjection(null);
   }, [scenario]);
   const forecast = scenario.channels?.find(
     (c: Config) => c.channel_id === channel.id,
@@ -173,6 +176,7 @@ export function MonthlyBudget({
   const calculate = async (alternatives = false) => {
     setBusy(true);
     setError("");
+    setProjection(null);
     try {
       const prepared = await prepareScenario(scenario);
       setCalculatedScenario(prepared);
@@ -188,7 +192,7 @@ export function MonthlyBudget({
   };
   const exportReport = () => {
     const url = URL.createObjectURL(
-      new Blob([JSON.stringify({ scenario: calculatedScenario || scenario, result, variants }, null, 2)], {
+      new Blob([JSON.stringify({ scenario: calculatedScenario || scenario, result, variants, projection }, null, 2)], {
         type: "application/json",
       }),
     );
@@ -346,6 +350,14 @@ export function MonthlyBudget({
                 />
               </div>
               <div className="inline-actions">
+                <button className="button subtle" disabled={busy} onClick={async()=>{
+                  setBusy(true);setError("");
+                  try {
+                    const prepared=await prepareScenario(scenario);
+                    const value=await post<Config>("/budget/projection",{scenario:prepared,months:2});
+                    setProjection(value);setCalculatedScenario(prepared);setResult(value.months[0]);
+                  } catch(e) {setError((e as Error).message);} finally {setBusy(false);}
+                }}>Прогноз остатков на 2 месяца</button>
                 {[1, 2, 3].map((n) => (
                   <button
                     className="button subtle"
@@ -699,6 +711,7 @@ export function MonthlyBudget({
                       </p>
                     </section>
                   )}
+                  <AccountProjectionSummary value={projection}/>
                   {(result.warnings || []).map((w: string, i: number) => (
                     <p className="notice" key={i}>
                       {w}
@@ -730,6 +743,7 @@ export function MonthlyBudget({
                               <dd>{money(a.cash_payment_usd)}</dd>
                             </div>
                           </dl>
+                          <AccountPricingSummary value={a.plan_pricing}/>
                         </article>
                       ))}
                     </details>

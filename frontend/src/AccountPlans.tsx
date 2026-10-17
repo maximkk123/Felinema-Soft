@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import type { Config } from "./api";
 import { Field, NumberField, Select, Toggle, Section } from "./StudioTools";
+import { AccountTariffs } from "./AccountTariffs";
 
 export function AccountPlans({
   scenario,
@@ -78,6 +79,7 @@ export function AccountPlans({
         <AccountCard
           key={account.account_id}
           value={account}
+          month={scenario.month}
           services={services}
           onChange={(next) => {
             const channels =
@@ -162,11 +164,13 @@ export function AccountPlans({
 
 function AccountCard({
   value: a,
+  month,
   services,
   onChange,
   onRemove,
 }: {
   value: Config;
+  month: string;
   services: Config[];
   onChange: (v: Config) => void;
   onRemove: () => void;
@@ -215,6 +219,8 @@ function AccountCard({
             eligible_models: [],
             included_units: {},
             included_credit_usd: 0,
+            graduated_rates: [],
+            carryover_credits: [],
             user_estimate: true,
           })
         }
@@ -415,7 +421,7 @@ function AccountCard({
           <input
             type="date"
             value={a.prepaid_expires || ""}
-            onChange={(e) => patch({ prepaid_expires: e.target.value || null })}
+            onChange={(e) => patch({ prepaid_expires: e.target.value || null,...(e.target.value?{prepaid_never_expires:false}:{}) })}
           />
         </Field>
       </div>
@@ -440,6 +446,7 @@ function AccountCard({
         value={a.overage_allowed ?? true}
         onChange={(v) => patch({ overage_allowed: v })}
       />
+      <AccountTariffs value={a} month={month} onChange={onChange}/>
       <Field label="Источник условий тарифа">
         <input
           maxLength={2000}

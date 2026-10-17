@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from contextlib import closing
 from datetime import datetime, timezone
+from decimal import Decimal
 import json
 from pathlib import Path
 import sqlite3
@@ -83,6 +84,7 @@ def runtime_snapshot(directory):
                 candidate = {'provider': provider, 'api_access': plan.api_access if plan else None,
                              'request_limits': plan.request_limits.model_dump() if plan else AccountRequestLimits().model_dump(),
                              'sources': [ident], 'user_estimate': plan.user_estimate if plan else True}
+                candidate['graduated_rates']=[rate.model_dump(mode='json') for rate in plan.graduated_rates] if plan else []
                 prior = policies.get(account_id)
                 if prior:
                     if prior['provider'] != provider:
@@ -98,6 +100,8 @@ def runtime_snapshot(directory):
                         prior['api_access'] = None
                     prior['sources'] = sorted(set(prior['sources']+[ident]))
                     prior['user_estimate'] |= candidate['user_estimate']
+                    merged={json.dumps(rate,sort_keys=True):rate for rate in prior['graduated_rates']+candidate['graduated_rates']}
+                    prior['graduated_rates']=[merged[key] for key in sorted(merged)]
                 else:
                     policies[account_id] = candidate
                 bindings.append((channel.id, provider, account_id, ident))
@@ -153,6 +157,53 @@ def assert_api_access(policies):
         raise ProviderError('Применённый тариф общего аккаунта явно не включает API-доступ; новый запрос не отправлен.')
 
 
+def _registry_model(model):
+    return 'openai/whisper-1' if model=='whisper-1' else model
+
+
+def _rates_for(policies,model):
+    return [rate for policy in policies for rate in policy.get('graduated_rates',[]) if _registry_model(rate['model_id'])==_registry_model(model)]
+
+
+def explicit_reservation_basis(model, amount, source):
+    """An existing conservative whole-request allowance, never a verified rate."""
+    return {'id':_registry_model(model),'basis':'explicit_call_reserve','pricing_verified':False,
+            'price':{'usd':str(amount),'unit':'reserved_call'},'source':source}
+
+
+def assert_tariff_ceiling(policies, model, basis):
+    """No plan discount changes a reserve; an unsupported premium fails closed.
+
+    The existing provider adapter computes quantity and its monetary reserve
+    from a reviewed model tariff. Prove every possible plan band fits that
+    same unit ceiling; no provider consumption/settlement is guessed here.
+    """
+    rates=_rates_for(policies,model)
+    if not rates:return False
+    explicit=basis and basis.get('basis')=='explicit_call_reserve' and basis.get('price',{}).get('unit')=='reserved_call'
+    if not basis or basis.get('id')!=_registry_model(model) or not (basis.get('pricing_verified') or explicit) or basis.get('price',{}).get('usd') is None:
+        raise ProviderError('Для ступенчатого плана нет подтверждённой тарифной основы резерва; новый запрос не отправлен. Нужен проверенный тариф модели и новый план операции.')
+    ceiling=Decimal(str(basis['price']['usd']))
+    for rate in rates:
+        if rate['unit']!=basis['price']['unit'] or rate['bands'][-1]['up_to'] is not None:
+            raise ProviderError('Единица или полное покрытие ступенчатого плана не подтверждает достаточность резерва; новый запрос не отправлен.')
+        if any(Decimal(str(band['price_usd']))/Decimal(str(rate['quantity']))>ceiling for band in rate['bands']):
+            raise ProviderError('Ступенчатый план дороже проверенного тарифа модели; достаточность резерва не подтверждена. Обновите проверенный тариф и создайте новый план операции; новый запрос не отправлен.')
+    return True
+
+
+def reservation_tariff(directory, policies, model, captured):
+    if not _rates_for(policies,model):return None
+    assert_tariff_ceiling(policies,model,captured)
+    if captured.get('basis')=='explicit_call_reserve':return captured
+    from .cloud import pricing_model
+    basis=pricing_model(directory,_registry_model(model))
+    if captured['price']['unit']=='image_4k' and 'price_4k_usd' in basis:
+        basis={**basis,'price':{'usd':basis['price_4k_usd'],'unit':'image_4k'}}
+    assert_tariff_ceiling(policies,model,basis)
+    return captured
+
+
 def assert_current_period(operation, timezone_name):
     from .cloud import _month, BudgetExceeded
     local = datetime.now(timezone.utc).astimezone(ZoneInfo(timezone_name))
@@ -194,11 +245,14 @@ def recheck_authority(db, operation, authority):
             raise BudgetExceeded('Лимит выпуска снижен ниже сохранённых обязательств; новый запрос не отправлен.')
 
 
-def admit(db, operation):
+def admit(db, operation, directory):
     """Atomically consume attempt quota immediately before changing to submitting."""
     account_id, revision = operation['billing_account_id'], operation['billing_policy_revision']
     policies = policies_for(db,account_id,revision)
     assert_api_access(policies)
+    if _rates_for(policies,operation['model']):
+        saved=db.execute('SELECT document FROM billing_reservation_tariffs WHERE operation_id=?',(operation['operation_id'],)).fetchone()
+        reservation_tariff(directory,policies,operation['model'],json.loads(saved[0]) if saved else None)
     limits = {}
     for key in AccountRequestLimits.model_fields:
         known = [policy['request_limits'][key] for policy in policies if policy['request_limits'][key] is not None]

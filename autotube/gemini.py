@@ -319,10 +319,12 @@ class GeminiTextClient:
         ledger = BudgetLedger(Path(self.ctx.data_dir))
         paid = self.config.billing_tier == "paid"
         amount = (len(prompt.encode("utf-8")) * self.config.input_usd_per_million + tokens * self.config.output_usd_per_million) / 1e6 if paid else 0
+        from studio.account_admission import explicit_reservation_basis
         url = ENDPOINT + self.config.model + ":generateContent"
         try:
             op, _ = ledger.reserve(request_hash="gemini:" + digest, job_id=self.ctx.job_id, scene_id=scene_id, stage=stage, provider="gemini",
                                    model=self.config.model, endpoint=url, amount_usd=amount, budget_usd=self.budget_usd,
+                                   pricing_basis=explicit_reservation_basis(self.config.model,amount,'Configured conservative UTF-8 input/output token allowance; not an invoice'),
                                    monthly_limit_usd=(getattr(self.ctx, "execution_context", {}) or {}).get("workspace_monthly_limit_usd"),
                                    channel_id=getattr(self.ctx, "channel_id", None), channel_daily_limit_usd=getattr(self.ctx, "channel_daily_limit_usd", None),
                                    channel_monthly_limit_usd=getattr(self.ctx, "channel_monthly_limit_usd", None), channel_timezone=getattr(self.ctx, "channel_timezone", "UTC"))

@@ -97,7 +97,9 @@ class Workflow:
         ledger=BudgetLedger(self.service.data_dir)
         channel=next((c for c in self.config.channels if c.id==self.episode['channel']),None)
         channel_limits={} if not channel else {'channel_id':channel.id,'channel_daily_limit_usd':channel.budget.daily_limit_usd,'channel_monthly_limit_usd':channel.budget.monthly_limit_usd,'channel_timezone':channel.timezone}
-        operation,_=ledger.reserve(**channel_limits,request_hash='tavily:'+request_hash,job_id='autotube:'+self.episode['id'],scene_id=None,stage='research',provider='tavily',model='search/basic',endpoint='https://api.tavily.com/search',amount_usd=reserve,budget_usd=self.roles.budget_usd,monthly_limit_usd=self.config.budget.monthly_limit_usd)
+        from studio.account_admission import explicit_reservation_basis
+        operation,_=ledger.reserve(**channel_limits,request_hash='tavily:'+request_hash,job_id='autotube:'+self.episode['id'],scene_id=None,stage='research',provider='tavily',model='search/basic',endpoint='https://api.tavily.com/search',amount_usd=reserve,budget_usd=self.roles.budget_usd,monthly_limit_usd=self.config.budget.monthly_limit_usd,
+            pricing_basis=explicit_reservation_basis('search/basic',reserve,'Configured conservative research-call allowance'))
         if operation['response_json']: result=json.loads(operation['response_json'])
         else:
             if not ledger.claim_submission(operation['operation_id']): raise UnknownOutcome('The research request has an uncertain outcome; do not pay for an automatic duplicate')
