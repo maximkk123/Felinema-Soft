@@ -189,6 +189,9 @@ class BudgetLedger:
                 # A duplicate operation never consumes a second credit, even
                 # after the unused part of its batch has been released.
                 return dict(row), False
+            if amount and channel_id:
+                from autotube.budget_versions import assert_first_reservation
+                assert_first_reservation(self.root,db,job_id=job_id,channel_id=channel_id)
             binding=None;tariff_basis=None
             from .account_admission import component_tariff
             if component_tariff(pricing_basis,model,amount) is not None:
@@ -309,6 +312,9 @@ class BudgetLedger:
             db.execute('BEGIN IMMEDIATE')
             operation=db.execute('SELECT * FROM operations WHERE operation_id=?',(ident,)).fetchone()
             if not operation or operation['status']!='reserved':return False
+            if operation['reservation_micros'] and operation['channel_id']:
+                from autotube.budget_versions import assert_first_reservation
+                assert_first_reservation(self.root,db,job_id=operation['job_id'],channel_id=operation['channel_id'],operation_id=ident)
             from .account_admission import component_tariff
             saved_basis=db.execute('SELECT document FROM billing_reservation_tariffs WHERE operation_id=?',(ident,)).fetchone()
             if saved_basis:

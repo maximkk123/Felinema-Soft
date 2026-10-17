@@ -455,23 +455,17 @@ class AutoTubeService:
                     'editorial_reservation_usd':quote['editorial_reservation_usd'],'readiness_errors':quote.get('readiness_errors',[])})
         return {'scenario':scenario.model_dump(mode='json'),'plans':reports,'no_paid_requests':True}
 
-    def channel_forecast(self,channel_id,month=None):
-        from .models import StoryConfig
-        from studio.budget import calculate_budget
-        from zoneinfo import ZoneInfo
-        config,channel=self.channel_config(channel_id)
-        month=month or datetime.now(ZoneInfo(channel.timezone)).strftime('%Y-%m')
+    def _forecast_channel_parts(self,channel_id,month,config,*,production_overrides=None,course=_CURRENT_COURSE):
+        effective,channel=self.channel_config(channel_id,config)
         groups=self._forecast_schedule_groups(channel,month)
         kinds=list(dict.fromkeys(group['kind'] for group in groups))
-        estimates={}
-        course=self.courses.state(channel_id)['active']
-        formats=[]
-        plan_kinds={}
+        estimates={};formats=[];plan_kinds={}
+        if course is _CURRENT_COURSE:course=self.courses.state(channel_id)['active']
         for kind in kinds:
-            production=self._output_production(config.production,kind)
-            estimates[kind]=self.test_estimate(channel_id,production=production,scheduled=True,course=course)
+            production=(production_overrides or {}).get(kind) or self._output_production(effective.production,kind)
+            estimates[kind]=self.test_estimate(channel_id,production=production,config_override=config,scheduled=True,course=course)
         for group in groups:
-            kind=group['kind'];production=self._output_production(config.production,kind)
+            kind=group['kind'];production=(production_overrides or {}).get(kind) or self._output_production(effective.production,kind)
             quote=estimates[kind]
             ident=('schedule-' if len(kinds)==1 else 'schedule-'+kind+'-')+str(group['count'])
             plan_kinds[ident]=kind
@@ -480,45 +474,66 @@ class AutoTubeService:
                 'planning_context':'autotube','supplementary_stages':quote['editorial_stages'],
                 'per_video_budget_usd':channel.budget.hard_per_video_usd,'schedule':group['schedule']})
         scope={'api':'api','operating':'operational','payments':'cash_payment'}[channel.budget.limit_scope]
-        scenario={'month':month,'channels':[{'channel_id':channel_id,'name':channel.name,'timezone':channel.timezone,'formats':formats,'monthly_budget_usd':channel.budget.monthly_limit_usd,'budget_scope':scope,'network_profile_id':channel.network_profile_id,'network_profile_version':channel.network_profile_version}],'workspace_monthly_limit_usd':config.budget.monthly_limit_usd}
-        if channel.schedule_execution:
-            scenario['channels'][0].update({'scenario_id':channel.schedule_execution.scenario_id,'ready_episode_ids':channel.schedule_execution.ready_episode_ids})
+        entry={'channel_id':channel_id,'name':channel.name,'timezone':channel.timezone,'formats':formats,
+            'monthly_budget_usd':channel.budget.monthly_limit_usd,'budget_scope':scope,
+            'network_profile_id':channel.network_profile_id,'network_profile_version':channel.network_profile_version}
+        if channel.schedule_execution:entry.update({'scenario_id':channel.schedule_execution.scenario_id,'ready_episode_ids':channel.schedule_execution.ready_episode_ids})
+        return entry,estimates,plan_kinds
+
+    def channel_forecast(self,channel_id,month=None,*,production_overrides=None,course=_CURRENT_COURSE):
+        from studio.budget import calculate_budget,load_scenario
+        from .budget_versions import config_revision,project_saved,consent_status,pricing_revision
+        from zoneinfo import ZoneInfo
+        with self.db() as db:revision=config_revision(db)
+        tariffs=pricing_revision(self.data_dir)
+        config=self.config();effective,channel=self.channel_config(channel_id,config)
+        month=month or datetime.now(ZoneInfo(channel.timezone)).strftime('%Y-%m')
+        current,estimates,plan_kinds=self._forecast_channel_parts(channel_id,month,config,production_overrides=production_overrides,course=course)
+        scenario={'month':month,'channels':[current],'workspace_monthly_limit_usd':config.budget.monthly_limit_usd}
+        projection=None
         if channel.budget.selected_scenario_id:
-            from studio.budget import load_scenario
-            saved=load_scenario(self.data_dir,channel.budget.selected_scenario_id)['scenario']
-            selected=next((item for item in saved['channels'] if item['channel_id']==channel_id),None)
-            if selected:
-                scenario['accounts']=[account|{'annual_payment_due':bool(account.get('annual_payment_due')) and saved['month']==month} for account in saved.get('accounts',[])]
-                current=scenario['channels'][0]
-                for key in ('include_tax','tax_percent','available_production_hours','available_gpu_hours'):
-                    if key in saved:scenario[key]=saved[key]
-                for key in ('billing_accounts','fixed_monthly_usd','setup_cost_usd'):
-                    if key in selected:current[key]=selected[key]
-                current['include_setup']=bool(selected.get('include_setup')) and saved['month']==month
-                costs=('expected_paid_retries','production_minutes_per_video','gpu_hours_per_video','power_watts','electricity_usd_per_kwh','proxy_gb_per_video','proxy_usd_per_gb')
-                candidates=[item for item in selected['formats'] if item['format']==config.production.format]
-                distinct={json.dumps({key:item[key] for key in costs if key in item},sort_keys=True) for item in candidates}
-                if len(distinct)>1:raise ValueError('Saved formats have different operating costs; select one execution format before forecasting this channel')
-                assumptions=json.loads(next(iter(distinct))) if distinct else {}
-                for plan in current['formats']:plan.update(assumptions)
-                scenario['channels']=[current if item['channel_id']==channel_id else item|{'include_setup':bool(item.get('include_setup')) and saved['month']==month} for item in saved['channels']]
+            record=load_scenario(self.data_dir,channel.budget.selected_scenario_id)
+            saved=record['scenario']
+            if not any(item['channel_id']==channel_id for item in saved['channels']):raise ValueError('Saved budget version does not contain this channel')
+            projected,projection=project_saved(record,month,data_dir=self.data_dir)
+            scenario['accounts']=projected.get('accounts',[])
+            for key in ('include_tax','tax_percent','available_production_hours','available_gpu_hours'):
+                if key in projected:scenario[key]=projected[key]
+            cohort=[]
+            costs=('expected_paid_retries','production_minutes_per_video','gpu_hours_per_video','power_watts','electricity_usd_per_kwh','proxy_gb_per_video','proxy_usd_per_gb')
+            for selected in projected['channels']:
+                if not selected.get('enabled',True):cohort.append(selected);continue
+                ident=selected['channel_id']
+                entry=current if ident==channel_id else self._forecast_channel_parts(ident,month,config)[0]
+                for key in ('billing_accounts','fixed_monthly_usd','setup_cost_usd','include_setup'):
+                    if key in selected:entry[key]=selected[key]
+                for plan in entry['formats']:
+                    candidates=[item for item in selected['formats'] if item['format']==plan['format']]
+                    distinct={json.dumps({key:item[key] for key in costs if key in item},sort_keys=True) for item in candidates}
+                    if len(distinct)>1:raise ValueError('Saved formats have different operating costs; select one execution format before forecasting this channel')
+                    if distinct:plan.update(json.loads(next(iter(distinct))))
+                cohort.append(entry)
+            scenario['channels']=cohort
         forecast=calculate_budget(scenario,data_dir=self.data_dir)
         own=next(row for row in forecast['channels'] if row['channel_id']==channel_id)
-        counts_by_kind={kind:0 for kind in kinds}
+        counts_by_kind={kind:0 for kind in estimates}
         for plan in own['formats']:counts_by_kind[plan_kinds[plan['id']]]+=plan['schedule']['new_productions']
         extra=sum(estimates[kind]['editorial_reservation_usd']*count for kind,count in counts_by_kind.items())
         rates={kind:quote['estimated_usd'] for kind,quote in estimates.items()}
         baseline={'per_video_usd':max(rates.values(),default=0),'per_kind_usd':rates,'new_productions_by_kind':counts_by_kind,'monthly_usd':own['conservative_api_usd'],'operational_monthly_usd':own['operational_usd'],'cash_payment_monthly_usd':own['cash_payment_usd'],'setup_usd':own['setup_usd'],'month':month,'editorial_reservation_monthly_usd':round(extra,6),'prices_known':forecast['prices_known'],'profile_version':channel.profile_version}
-        # A fresh local capability probe has a new observation time, not a new
-        # price/choice. Keep it in the report, but do not invalidate consent
-        # solely because the same deterministic selection was rechecked.
+        # Capability observation timestamps do not invalidate an unchanged quote.
         identity=json.loads(json.dumps(scenario))
         for item in identity['channels']:
             for plan in item['formats']:
                 snapshot=plan.get('config',{}).get('pipeline',{}).get('snapshot')
                 if snapshot:snapshot.pop('checked_at',None)
-        digest=hashlib.sha256(json.dumps({'scenario':identity,'baseline':baseline,'network':forecast['network']},sort_keys=True).encode()).hexdigest()
-        return {'forecast':forecast,'baseline':baseline,'scenario':scenario,'forecast_hash':digest,'no_paid_requests':True}
+        digest=hashlib.sha256(json.dumps({'scenario':identity,'baseline':baseline,'network':forecast['network'],'config_revision':revision,'projection':projection,'pricing_revision':tariffs},sort_keys=True).encode()).hexdigest()
+        with self.db() as db:
+            if config_revision(db)!=revision:raise ValueError('Channel configuration changed while forecasting; retry the current calculation')
+        if pricing_revision(self.data_dir)!=tariffs:raise ValueError('Tariffs changed while forecasting; retry the current calculation')
+        result={'pricing_revision':tariffs,'forecast':forecast,'baseline':baseline,'scenario':scenario,'forecast_hash':digest,'config_revision':revision,'budget_projection':projection,'no_paid_requests':True}
+        result['consent']=consent_status(channel,result)
+        return result
 
     def apply_budget_scenario(self,channel_id,scenario_id):
         from studio.budget import load_scenario
@@ -573,18 +588,43 @@ class AutoTubeService:
         return {'channel':result,'scenario_id':scenario_id,'scheduler_started':False,'publication_started':False,'baseline_preserved':True,'next_step':'Review and accept the current forecast; the original baseline is never silently replaced.'}
 
     def accept_forecast(self,channel_id,forecast_hash,month=None):
+        from .budget_versions import config_revision,SCOPE_KEYS,pricing_revision
+        from studio.runtime import atomic_json
         forecast=self.channel_forecast(channel_id,month)
         if forecast_hash!=forecast['forecast_hash']:raise ValueError('Forecast changed; review the current calculation before accepting')
         if not forecast['baseline']['prices_known']:raise ValueError('Unknown tariffs cannot be accepted as a fixed cost baseline; review current prices first')
-        _,channel=self.channel_config(channel_id)
-        selected={'api':forecast['baseline']['monthly_usd'],'operating':forecast['baseline']['operational_monthly_usd'],'payments':forecast['baseline']['cash_payment_monthly_usd']}[channel.budget.limit_scope]
-        if selected is None:raise ValueError('The selected budget scope has unknown operating costs; complete its traffic, energy and renewal assumptions first')
-        old=channel.budget.baseline or {}
-        baseline=forecast['baseline']|{'accepted_at':now_iso(),'forecast_hash':forecast_hash,'original_forecast_hash':old.get('original_forecast_hash',old.get('forecast_hash',forecast_hash))}
-        from studio.runtime import atomic_json
-        atomic_json(self.directory/'budget_baselines'/(forecast_hash+'.json'),{'channel_id':channel_id,'baseline':baseline,'scenario':forecast['scenario'],'forecast':forecast['forecast']})
-        self.save_channel({'budget':channel.budget.model_dump()|{'baseline':baseline}},channel_id)
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            if config_revision(db)!=forecast['config_revision']:raise ValueError('Configuration changed after the budget quote; review it again before accepting')
+            if pricing_revision(self.data_dir)!=forecast['pricing_revision']:raise ValueError('Tariffs changed after the quote; review the forecast again')
+            raw=json.loads(db.execute("SELECT value FROM settings WHERE key='config'").fetchone()[0])
+            config=AutoTubeConfig.model_validate(raw)
+            channel=next(c for c in config.channels if c.id==channel_id)
+            selected=forecast['baseline'][SCOPE_KEYS[channel.budget.limit_scope]]
+            if selected is None:raise ValueError('The selected budget scope has unknown operating costs; complete its traffic, energy and renewal assumptions first')
+            old=channel.budget.baseline or {}
+            baseline=forecast['baseline']|{'accepted_at':now_iso(),'forecast_hash':forecast_hash,
+                'accepted_scope':channel.budget.limit_scope,'accepted_amount_usd':selected,
+                'selected_scenario_id':channel.budget.selected_scenario_id,'source_projection':forecast['budget_projection'],
+                'original_forecast_hash':old.get('original_forecast_hash',old.get('forecast_hash',forecast_hash))}
+            archive=self.directory/'budget_baselines'/(forecast_hash+'.json')
+            if not archive.exists():atomic_json(archive,{'channel_id':channel_id,'baseline':baseline,'scenario':forecast['scenario'],'forecast':forecast['forecast'],'config_revision':forecast['config_revision']})
+            channel.budget.baseline=baseline;channel.profile_version+=1
+            db.execute("UPDATE settings SET value=? WHERE key='config'",(config.model_dump_json(),))
         return baseline
+
+    def _scheduled_budget_version(self,channel,production,estimate,kind):
+        from .budget_versions import consent_status
+        from zoneinfo import ZoneInfo
+        month=datetime.now(ZoneInfo(channel.timezone)).strftime('%Y-%m')
+        overrides={kind:production} if kind is not None else {group['kind']:production for group in self._forecast_schedule_groups(channel,month)}
+        report=self.channel_forecast(channel.id,month,production_overrides=overrides,course=None)
+        # Frozen jobs retain their accepted version; a new profile cannot widen it.
+        status=consent_status(channel,report)
+        if not status['within_allowed_range']:raise ValueError('Scheduled budget paused before paid requests: '+'; '.join(status['reasons']))
+        estimate['budget_version']={'version':1,'month':month,'timezone':channel.timezone,'config_revision':report['config_revision'],
+            'forecast_hash':report['forecast_hash'],'pricing_revision':report['pricing_revision'],'scenario_id':channel.budget.selected_scenario_id,
+            'source_projection':report['budget_projection'],'consent':status}
 
     def _economy_preflight(self,channel,production,*,scheduled=False,config_override=None,kind=None,course=_CURRENT_COURSE):
         production=self._language_production(channel,production)
@@ -640,6 +680,7 @@ class AutoTubeService:
         if rate is not None:ceiling=min(ceiling,float(rate)*(1+channel.budget.allowed_variance_pct/100))
         if estimate['within_budget'] and estimate['estimated_usd']<=ceiling:
             if scheduled and estimate['requires_paid_approval'] and not baseline:raise ValueError('Accept a current channel budget forecast before recurring paid production')
+            if scheduled and estimate['requires_paid_approval']:self._scheduled_budget_version(channel,production,estimate,kind)
             return production,estimate,('pipeline:'+pipeline_selection['selected_id']) if pipeline_selection else None
         if production.story.get('pipeline',{}).get('mode')=='cheapest':
             raise ValueError('Selected pipeline exceeds the accepted channel baseline; review the candidate comparison and budget. No hidden fallback applied.')
@@ -665,6 +706,7 @@ class AutoTubeService:
                 resolved,_=resolve_pipeline(candidate.story,self.data_dir)
                 candidate.story=resolved.model_dump()
                 candidate.story['pipeline']['snapshot']['approved_fallback_id']=ident
+                if scheduled and price['requires_paid_approval']:self._scheduled_budget_version(channel,candidate,price,kind)
                 return candidate,price,ident
         raise ValueError('Production forecast exceeds the channel budget/baseline or has unverified prices. Paused before paid requests; no quality, scene count or duration was reduced.')
 
@@ -798,7 +840,14 @@ class AutoTubeService:
             # Freeze the selected stages before the first editorial/provider request.
             # A technical retry reuses this choice while current caps still apply.
             frozen['production']=production.model_dump()
-            with self.db() as db:db.execute('UPDATE episodes SET config=? WHERE id=?',(json.dumps(frozen,ensure_ascii=False),episode['id']))
+            from .budget_versions import config_revision
+            proof=preflight.get('budget_version')
+            if proof:frozen['budget_version']=proof
+            with self.db() as db:
+                db.execute('BEGIN IMMEDIATE')
+                if proof and config_revision(db)!=proof['config_revision']:raise ValueError('Budget configuration changed before production; repeat the forecast')
+                changed=db.execute('UPDATE episodes SET config=? WHERE id=? AND config=?',(json.dumps(frozen,ensure_ascii=False),episode['id'],episode['config'])).rowcount
+                if changed!=1:raise ValueError('Episode snapshot changed before production; no paid request sent')
             if fallback:
                 from studio.runtime import atomic_json
                 atomic_json(self.directory/'episodes'/episode['id']/'economy_selection.json',{'approved_fallback_id':fallback,'estimate':preflight,'original_settings_preserved':{'resolution':production.resolution,'target_duration_seconds':production.target_duration_seconds}})

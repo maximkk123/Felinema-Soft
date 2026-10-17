@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="11" time="6.567" timestamp="2026-10-17T23:52:48.858773+00:00" hostname="289de4c015c2"><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_real_api_next_month_matches_whole_chain_and_preserves_immutable_origin[False]" time="0.724" /><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_real_api_next_month_matches_whole_chain_and_preserves_immutable_origin[True]" time="0.618" /><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_shared_account_uses_both_actual_calendars_once" time="0.576"><failure message="assert 3.5500000000000003 == 3.55&#10; +  where 3.5500000000000003 = sum(&lt;generator object test_shared_account_uses_both_actual_calendars_once.&lt;locals&gt;.&lt;genexpr&gt; at 0x7fe64c8c1d80&gt;)">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-356/test_shared_account_uses_both_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fe64e3a67b0&gt;
+
+    def test_shared_account_uses_both_actual_calendars_once(tmp_path,monkeypatch):
+        service,client,saved=setup(tmp_path,monkeypatch,second=True)
+        service.save_channel({'schedule':[{'weekday':0,'time':'12:00','kind':'custom'}]},'second')
+        report=service.channel_forecast('main','2026-11')
+        assert len(report['forecast']['accounts'])==1
+        counts={row['channel_id']:row['new_productions'] for row in report['forecast']['channels']}
+        assert counts=={'main':30,'second':5}
+        # Origin consumed $.30, carried $.70; current two-channel total uses $5.25.
+        assert report['forecast']['total']['cash_payment_usd']==pytest.approx(3.55)
+&gt;       assert sum(row['cash_payment_usd'] for row in report['forecast']['channels'])==report['forecast']['total']['cash_payment_usd']
+E       assert 3.5500000000000003 == 3.55
+E        +  where 3.5500000000000003 = sum(&lt;generator object test_shared_account_uses_both_actual_calendars_once.&lt;locals&gt;.&lt;genexpr&gt; at 0x7fe64c8c1d80&gt;)
+
+tests/test_scheduler_budget_versions_v7.py:92: AssertionError</failure></testcase><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_unknown_rollover_and_out_of_horizon_never_reset_opening" time="0.512" /><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_same_scope_allowance_pauses_larger_month_without_rewriting_baseline" time="0.552" /><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_current_payment_growth_blocks_even_if_api_and_old_api_allowance_fit" time="0.762" /><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_accepted_payment_forecast_continues_without_monthly_reacceptance" time="0.537" /><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_accept_cas_rejects_edit_after_actual_quote" time="0.479" /><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_real_ledger_rechecks_changed_quote_before_first_reserve_and_submit" time="0.700" /><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_started_episode_keeps_frozen_budget_and_existing_unknown_charge" time="0.551" /><testcase classname="tests.test_channel_profiles" name="test_monthly_tariff_overrun_can_use_explicitly_approved_fallback" time="0.041" /></testsuite></testsuites>

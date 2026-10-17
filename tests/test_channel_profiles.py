@@ -404,7 +404,10 @@ def test_monthly_tariff_overrun_can_use_explicitly_approved_fallback(tmp_path,mo
     channel.budget.approved_fallbacks=[{'id':'cheaper','changes':{'voice':'ru+f2'}}]
     def estimate(*args,production,**kwargs):
         cost=.5 if production.story.get('voice')=='ru+f2' else 1.5
-        return {'within_budget':True,'estimated_usd':cost,'requires_paid_approval':True}
+        return {'within_budget':True,'estimated_usd':cost,'requires_paid_approval':True,
+            'effective_story':production.story,'editorial_reservation_usd':cost,
+            'editorial_stages':[{'stage':'autotube_fixture','provider':'openai_compatible','model':'fixture',
+                'unit':'reserved_call','units':1,'estimated_usd':cost,'price_verified':True,'price_status':'synthetic_fixture'}]}
     monkeypatch.setattr(service,'test_estimate',estimate)
     chosen,price,ident=service._economy_preflight(channel,production,scheduled=True)
     assert ident=='cheaper' and price['estimated_usd']==.5

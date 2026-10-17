@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="7.589" timestamp="2026-10-17T23:51:40.405802+00:00" hostname="289de4c015c2"><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_real_api_next_month_matches_whole_chain_and_preserves_immutable_origin[False]" time="2.159"><failure message="assert (True and None == 2.65 ± 2.6e-06&#10;  &#10;  comparison failed&#10;  Obtained: None&#10;  Expected: 2.65 ± 2.6e-06)">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-351/test_real_api_next_month_match0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f25f16ddd00&gt;
+opening = False
+
+    @pytest.mark.parametrize('opening',[False,True])
+    def test_real_api_next_month_matches_whole_chain_and_preserves_immutable_origin(tmp_path,monkeypatch,opening):
+        service,client,saved=setup(tmp_path,monkeypatch,opening=opening)
+        before=deepcopy(load_scenario(tmp_path,saved['id']))
+        chain=project_budget(saved['scenario'],data_dir=tmp_path,months=2)
+        response=client.get('/api/autotube/channels/main/budget?month=2026-11')
+        assert response.status_code==200,response.text
+        current=response.json();expected=chain['months'][1]['total']['cash_payment_usd']
+&gt;       assert current['baseline']['prices_known'] and current['baseline']['cash_payment_monthly_usd']==expected==pytest.approx(2.65)
+E       assert (True and None == 2.65 ± 2.6e-06
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 2.65 ± 2.6e-06)
+
+tests/test_scheduler_budget_versions_v7.py:73: AssertionError</failure></testcase><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_real_api_next_month_matches_whole_chain_and_preserves_immutable_origin[True]" time="1.659"><failure message="assert (True and None == 2.65 ± 2.6e-06&#10;  &#10;  comparison failed&#10;  Obtained: None&#10;  Expected: 2.65 ± 2.6e-06)">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-351/test_real_api_next_month_match1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f25e1732960&gt;
+opening = True
+
+    @pytest.mark.parametrize('opening',[False,True])
+    def test_real_api_next_month_matches_whole_chain_and_preserves_immutable_origin(tmp_path,monkeypatch,opening):
+        service,client,saved=setup(tmp_path,monkeypatch,opening=opening)
+        before=deepcopy(load_scenario(tmp_path,saved['id']))
+        chain=project_budget(saved['scenario'],data_dir=tmp_path,months=2)
+        response=client.get('/api/autotube/channels/main/budget?month=2026-11')
+        assert response.status_code==200,response.text
+        current=response.json();expected=chain['months'][1]['total']['cash_payment_usd']
+&gt;       assert current['baseline']['prices_known'] and current['baseline']['cash_payment_monthly_usd']==expected==pytest.approx(2.65)
+E       assert (True and None == 2.65 ± 2.6e-06
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 2.65 ± 2.6e-06)
+
+tests/test_scheduler_budget_versions_v7.py:73: AssertionError</failure></testcase><testcase classname="tests.test_scheduler_budget_versions_v7" name="test_shared_account_uses_both_actual_calendars_once" time="1.864"><failure message="assert None == 3.55 ± 3.5e-06&#10;  &#10;  comparison failed&#10;  Obtained: None&#10;  Expected: 3.55 ± 3.5e-06">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-351/test_shared_account_uses_both_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f25e21db890&gt;
+
+    def test_shared_account_uses_both_actual_calendars_once(tmp_path,monkeypatch):
+        service,client,saved=setup(tmp_path,monkeypatch,second=True)
+        service.save_channel({'schedule':[{'weekday':0,'time':'12:00','kind':'custom'}]},'second')
+        report=service.channel_forecast('main','2026-11')
+        assert len(report['forecast']['accounts'])==1
+        counts={row['channel_id']:row['new_productions'] for row in report['forecast']['channels']}
+        assert counts=={'main':30,'second':5}
+        # Origin consumed $.30, carried $.70; current two-channel total uses $5.25.
+&gt;       assert report['forecast']['total']['cash_payment_usd']==pytest.approx(3.55)
+E       assert None == 3.55 ± 3.5e-06
+E         
+E         comparison failed
+E         Obtained: None
+E         Expected: 3.55 ± 3.5e-06
+
+tests/test_scheduler_budget_versions_v7.py:91: AssertionError</failure></testcase></testsuite></testsuites>
