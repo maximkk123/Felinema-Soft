@@ -2,6 +2,7 @@ import type {Config} from "./api";
 import {useState} from "react";
 import {Field,Select,Toggle,Section} from "./StudioTools";
 import {UnitOpeningBalances,UnitCreditSummary} from "./UnitCreditControls";
+import {AggregateCarryCaps,AggregateCarrySummary} from "./AggregateCarryCaps";
 
 export function AccountTariffs({value:a,month,onChange}:{value:Config;month:string;onChange:(v:Config)=>void}) {
   const rates:Config[]=a.graduated_rates||[],credits:Config[]=a.carryover_credits||[];
@@ -91,6 +92,7 @@ export function AccountTariffs({value:a,month,onChange}:{value:Config;month:stri
       {id:crypto.randomUUID(),amount_usd:"",opening_month:month,available_on:`${month}-01`,expires_on:null,never_expires:false,
         origin:"included",eligible_models:[],source:"",basis:"user_opening_balance"}]})}>Добавить переносимый остаток</button>
     <UnitOpeningBalances value={a} month={month} onChange={onChange}/>
+    <AggregateCarryCaps value={a} month={month} onChange={onChange}/>
     <Toggle label="Оплаченный баланс и новые пополнения по условиям не сгорают" value={a.prepaid_never_expires||false}
       onChange={v=>patch({prepaid_never_expires:v,...(v?{prepaid_expires:null}:{})})}/>
     <p className="microcopy">Один остаток не включайте одновременно в обычный баланс и в список переносимых кредитов.
@@ -116,6 +118,7 @@ export function AccountPricingSummary({value}:{value:Config}) {
       <p className="microcopy">В истёкшей сумме потеря из-за лимита: {amount(value.monthly_credit_flow.cap_forfeited_usd)}. Это часть списания, не дополнительный расход.</p>
     </section>}
     <UnitCreditSummary monthly={value.unit_quota_flow} opening={value.unit_credit_flow}/>
+    <AggregateCarrySummary value={value.carry_cap_flow}/>
     {value.credit_flow?.length>0&&<table><thead><tr><th>Остаток</th><th>В начале</th><th>Использовано</th><th>Истекло</th><th>Осталось</th></tr></thead>
       <tbody>{value.credit_flow.map((c:Config)=><tr key={c.id}><td>{c.source}<small>{c.basis==="forecast_projection"?" · прогнозный":" · введённый"}</small></td>
         <td>{amount(c.opening_usd)}</td><td>{amount(c.used_usd)}</td><td>{amount(c.expired_usd)}</td><td>{amount(c.remaining_usd)}</td></tr>)}</tbody></table>}

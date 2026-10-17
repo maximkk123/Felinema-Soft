@@ -15,7 +15,7 @@ from .providers import ProviderError,get_model
 from .cloud import pricing_model,_money,BudgetLedger
 from .money_allocation import allocate_usd
 from .account_admission import AccountRequestLimits
-from .account_pricing import GraduatedRate,OpeningCredit,OpeningUnitCredit,UnitQuota,MonthlyCreditRollover,price_account,decimal_report
+from .account_pricing import GraduatedRate,OpeningCredit,OpeningUnitCredit,UnitQuota,MonthlyCreditRollover,AggregateCarryCap,price_account,decimal_report
 
 
 class Strict(BaseModel):
@@ -104,6 +104,7 @@ class AccountPlan(Strict):
     graduated_rates:list[GraduatedRate]=Field(default_factory=list,max_length=100)
     carryover_credits:list[OpeningCredit]=Field(default_factory=list,max_length=200)
     carryover_unit_credits:list[OpeningUnitCredit]=Field(default_factory=list,max_length=200)
+    carry_balance_caps:list[AggregateCarryCap]=Field(default_factory=list,max_length=101)
     monthly_credit_rollover:MonthlyCreditRollover|None=None
     monthly_fee_usd:float=Field(default=0,ge=0,le=1000000)
     annual_upfront_usd:float|None=Field(default=None,ge=0,le=12000000)
@@ -132,6 +133,7 @@ class AccountPlan(Strict):
         if any(quota.model_id in self.included_units for quota in self.included_model_units):raise ValueError('Квота модели не задаётся одновременно без единицы и с явной единицей.')
         if len({credit.id for credit in self.carryover_credits})!=len(self.carryover_credits) or any(credit.id.startswith('@') for credit in self.carryover_credits):raise ValueError('Кредитные остатки должны иметь уникальные ID без служебного префикса @.')
         if len({credit.id for credit in self.carryover_unit_credits})!=len(self.carryover_unit_credits) or any(credit.id.startswith('@') for credit in self.carryover_unit_credits):raise ValueError('Остатки единиц должны иметь уникальные ID без служебного префикса @.')
+        if len({(cap.kind,cap.model_id,cap.unit) for cap in self.carry_balance_caps})!=len(self.carry_balance_caps):raise ValueError('Совокупный cap каждой размерности задаётся один раз.')
         if any(not isinstance(q,(int,float)) or isinstance(q,bool) or not math.isfinite(q) or q<0 for q in self.included_units.values()):raise ValueError('Квоты должны быть конечными неотрицательными количествами.')
         if self.annual_upfront_usd is not None and self.monthly_fee_usd:raise ValueError('Укажите месячный либо годовой тариф, чтобы не учитывать подписку дважды.')
         if self.monthly_credit_rollover is not None and (self.included_units or self.included_model_units):raise ValueError('Перенос monthly credit описан только для USD; квоты модели/единицы нельзя автоматически переводить в деньги.')
@@ -536,7 +538,7 @@ def _calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_accoun
         metered=max(Decimal(0),subtotal-coverage)
         missing=max(Decimal(0),metered-prepaid)
         advanced=None
-        if plan and (plan.graduated_rates or plan.carryover_credits or plan.carryover_unit_credits or plan.prepaid_balance_usd or plan.included_units or plan.included_model_units or plan.monthly_credit_rollover or _exact_account_projection):
+        if plan and (plan.graduated_rates or plan.carryover_credits or plan.carryover_unit_credits or plan.carry_balance_caps or plan.prepaid_balance_usd or plan.included_units or plan.included_model_units or plan.monthly_credit_rollover or _exact_account_projection):
             advanced=price_account(plan,usage,month_start,month_end)
             known &= advanced['known'];warnings.extend(advanced['warnings'])
             coverage,prepaid,metered,missing=(advanced[key] for key in ('coverage','prepaid_used','metered','missing'))
@@ -594,6 +596,7 @@ def _calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_accoun
                 'allocation_order_rule':'billing earliest date, channel local date, stable channel ID, format ID, stage ID, model, unit',
                 'credit_flow':advanced['credit_flow'],'tier_usage':advanced['tier_usage'],
                 'unit_quota_flow':advanced['unit_quota_flow'],'unit_credit_flow':advanced['unit_credit_flow'],'monthly_credit_flow':advanced['monthly_credit_flow'],
+                'carry_cap_flow':advanced['carry_cap_flow'],
                 'allocation_order':advanced['allocation_order'] if known else None,'opening_month':scenario.month,
                 'legacy_prepaid_remaining_usd':advanced['legacy_prepaid_remaining'] if known else None,
                 'forecast_topup_unused_usd':max(Decimal(0),topup-missing) if known else None,

@@ -8736,9 +8736,13 @@
         "frontend/src/UnitCreditControls.tsx",
         "tests/test_unit_quota_rollover_v7.py",
         "frontend/tests/unit-quota-rollover-v7.spec.ts",
-        "docs/UNIT_QUOTA_ROLLOVER_RU.md"
+        "docs/UNIT_QUOTA_ROLLOVER_RU.md",
+        "frontend/src/AggregateCarryCaps.tsx",
+        "tests/test_aggregate_carry_cap_v7.py",
+        "frontend/tests/aggregate-carry-cap-v7.spec.ts",
+        "docs/AGGREGATE_CARRY_CAP_RU.md"
       ],
-      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves. Explicit dimensional monthly grants and dated opening unit balances now project by exact model+unit FIFO, fixed expiry/source, effective dates and per-new-grant cap; bounded dynamic Decimal precision preserves tiny fractions or returns unknown. Existing legacy month-end behavior and runtime money reserves remain unchanged.",
+      "validation": "Durable shared-account admission plus exact Decimal graduated tariffs, dated FIFO credit conservation, sequential pure projection, unknown expiry/unit/timezone, premium money caps and remaining-calendar reconciliation. Captured original adapter tariff reaches immutable reserve basis; rate changes before reserve/claim cannot inflate old money. Real four-process SQLite/loopback HTTP gate, no extra POST after premium revision, cached replay. Independent review reproduced and rechecked seven financial findings. 2 real Chromium save/reload/apply/projection/premium tests; no paid provider requests or official settlement claim. Exact model+unit shared quotas; legacy mixed units produce unknown, zero-quantity monetary padding stays chargeable. Real UI/API save/reload and independent review. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves. Explicit dimensional monthly grants and dated opening unit balances now project by exact model+unit FIFO, fixed expiry/source, effective dates and per-new-grant cap; bounded dynamic Decimal precision preserves tiny fractions or returns unknown. Existing legacy month-end behavior and runtime money reserves remain unchanged. Explicit month-end aggregate carry caps now cover included USD separately from prepaid and exact model+unit pools, with sourced effective dates and user-selected overflow order; losses are part of expired conservation and preserve original grant terms. Unknown/inexact derived arithmetic stops projection without free balance.",
       "evidence": [
         {
           "kind": "local_process_http_and_financial_regression",
@@ -8847,6 +8851,24 @@
           "status": "passed",
           "path": "docs/demo/v7/unit-rollover-rounding-final.xml",
           "note": "164 Python passed /11.16s; exact tiny unit overage persists through subscription addition and single micro-USD rounding/allocation. No runtime ledger changes or provider calls."
+        },
+        {
+          "kind": "aggregate_carry_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/aggregate-carry-cap-final.xml",
+          "note": "179 Python passed /11.47s; both explicit overflow orders, USD/prepaid/future exclusion, dimensional isolation, per-grant versus aggregate limits, dates, unknown terms and product-scale precision. Synthetic arithmetic, no provider requests."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/aggregate-carry-cap-independent-recheck.xml",
+          "note": "15 independent tests passed; original tiny-product conservation repro now unknown/blocked with no next state. Exact repro/recheck in aggregate-carry-cap-precision-recheck.json."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/aggregate-carry-cap-browser-final.xml",
+          "note": "3 actual Chromium tests /17.5s on fresh local API/compiled UI: source/effective dates/explicit overflow, both dimensional and included USD caps, loss-grant attribution and save/reload; prior monthly USD and unit rollover flows retained. Screenshots/JSON in aggregate-carry-cap-browser/. Zero provider/generation/publishing requests."
         }
       ],
       "missing_work": [
@@ -8854,7 +8876,7 @@
         "Provider-confirmed entitlement/settlement reconciliation is not implemented. Forecast credits never reduce monetary execution reserves; unsupported units/finite tariffs/legacy reserves without basis block submission.",
         "Paid reservations across a budget day/month require explicit reconciliation and a new plan; automatic financial-period migration is not implemented.",
         "Software: provider-specific dimensional contracts outside the supported Gemini text path; generic reserved_call is not interchangeable with tokens/search/image units. Current official usage/settlement remains separate.",
-        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; total carry-balance cap semantics are not implemented by the USD/unit per-new-grant policies."
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; other provider-specific assessment intervals/overflow rules remain unsupported rather than inferred from the verified month-end aggregate policies."
       ],
       "blockers": [
         "No authorized provider account balance/invoice evidence available for live settlement verification."
@@ -10465,9 +10487,13 @@
         "frontend/src/UnitCreditControls.tsx",
         "tests/test_unit_quota_rollover_v7.py",
         "frontend/tests/unit-quota-rollover-v7.spec.ts",
-        "docs/UNIT_QUOTA_ROLLOVER_RU.md"
+        "docs/UNIT_QUOTA_ROLLOVER_RU.md",
+        "frontend/src/AggregateCarryCaps.tsx",
+        "tests/test_aggregate_carry_cap_v7.py",
+        "frontend/tests/aggregate-carry-cap-v7.spec.ts",
+        "docs/AGGREGATE_CARRY_CAP_RU.md"
       ],
-      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves. Explicit dimensional monthly grants and dated opening unit balances now project by exact model+unit FIFO, fixed expiry/source, effective dates and per-new-grant cap; bounded dynamic Decimal precision preserves tiny fractions or returns unknown. Existing legacy month-end behavior and runtime money reserves remain unchanged.",
+      "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance. Explicit USD monthly rollover with effective grant dates, fixed expiry and per-new-grant cap; exact forecast-only carry without rewriting source balance or discounting runtime reserves. Explicit dimensional monthly grants and dated opening unit balances now project by exact model+unit FIFO, fixed expiry/source, effective dates and per-new-grant cap; bounded dynamic Decimal precision preserves tiny fractions or returns unknown. Existing legacy month-end behavior and runtime money reserves remain unchanged. Explicit month-end aggregate carry caps now cover included USD separately from prepaid and exact model+unit pools, with sourced effective dates and user-selected overflow order; losses are part of expired conservation and preserve original grant terms. Unknown/inexact derived arithmetic stops projection without free balance.",
       "evidence": [
         {
           "kind": "source_inspection",
@@ -10509,11 +10535,29 @@
           "status": "passed",
           "path": "docs/demo/v7/unit-rollover-browser-final.xml",
           "note": "3 real Chromium tests passed /15.9s against fresh local API and compiled UI: unit grant/opening unknown→cap→2-month projection→save/reload plus prior dimensional and USD rollover scenarios. Screenshots/JSON in unit-rollover-browser/. No route mocks or generation/upload requests."
+        },
+        {
+          "kind": "aggregate_carry_projection",
+          "status": "passed",
+          "path": "docs/demo/v7/aggregate-carry-cap-final.xml",
+          "note": "179 Python passed /11.47s; both explicit overflow orders, USD/prepaid/future exclusion, dimensional isolation, per-grant versus aggregate limits, dates, unknown terms and product-scale precision. Synthetic arithmetic, no provider requests."
+        },
+        {
+          "kind": "independent_review",
+          "status": "passed",
+          "path": "docs/demo/v7/aggregate-carry-cap-independent-recheck.xml",
+          "note": "15 independent tests passed; original tiny-product conservation repro now unknown/blocked with no next state. Exact repro/recheck in aggregate-carry-cap-precision-recheck.json."
+        },
+        {
+          "kind": "browser",
+          "status": "passed",
+          "path": "docs/demo/v7/aggregate-carry-cap-browser-final.xml",
+          "note": "3 actual Chromium tests /17.5s on fresh local API/compiled UI: source/effective dates/explicit overflow, both dimensional and included USD caps, loss-grant attribution and save/reload; prior monthly USD and unit rollover flows retained. Screenshots/JSON in aggregate-carry-cap-browser/. Zero provider/generation/publishing requests."
         }
       ],
       "missing_work": [
         "Verify full persisted course-to-production integration, restart/new-month policies and unchanged baseline; prove multiple distinct rendered episodes and correct publishing destination without unauthorized publication.",
-        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; total carry-balance cap semantics are not implemented by the USD/unit per-new-grant policies."
+        "Software: automatic scheduler use/reassessment of the selected budget version across months remains separate from verified pure sequential projection; other provider-specific assessment intervals/overflow rules remain unsupported rather than inferred from the verified month-end aggregate policies."
       ],
       "blockers": []
     },
