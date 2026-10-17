@@ -1,0 +1,120 @@
+{
+  "type": "video",
+  "duration": 2.75,
+  "width": 640,
+  "height": 360,
+  "has_audio": true,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": "24/1",
+  "color_transfer": null,
+  "color_primaries": null,
+  "color_space": "bt709",
+  "sample_rate": 48000,
+  "bytes": 60482,
+  "video_start_time": 0.0,
+  "video_duration": 2.75,
+  "audio_start_time": 0.0,
+  "audio_duration": 2.75,
+  "decoded": true,
+  "verified": true,
+  "signal_checks": {
+    "black_intervals": [],
+    "audio_rms_db": -34.873366,
+    "audio_silent": false,
+    "av_start_delta_seconds": 0.0,
+    "av_end_delta_seconds": 0.0,
+    "warnings": [],
+    "semantic_lip_sync_verified": false
+  },
+  "checks": [
+    "ffprobe",
+    "full_decode",
+    "duration",
+    "H264_AAC",
+    "resolution",
+    "fps"
+  ],
+  "actual_seconds": 2.75,
+  "content_seconds": 2.75,
+  "final_seconds": 2.75,
+  "preview": false,
+  "source_time_map": [
+    {
+      "asset_id": "out",
+      "src_in": 0.0,
+      "src_out": 1.0,
+      "out_in": 0.0,
+      "out_out": 1.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "in",
+      "src_in": 0.0,
+      "src_out": 1.0,
+      "out_in": 1.0,
+      "out_out": 2.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    },
+    {
+      "asset_id": "out",
+      "src_in": 0.0,
+      "src_out": 1.0,
+      "out_in": 1.75,
+      "out_out": 2.75,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "warnings": [],
+  "render_performance": {
+    "total_seconds": 5.296419368009083,
+    "cache_hits": 0,
+    "segment_count": 3,
+    "final_video_reencoded": false,
+    "stages": [
+      {
+        "stage": "segment-1",
+        "seconds": 0.7861887410108466,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-2",
+        "seconds": 1.036846147995675,
+        "video_reencoded": true
+      },
+      {
+        "stage": "segment-3",
+        "seconds": 0.9824759809998795,
+        "video_reencoded": true
+      }
+    ]
+  },
+  "human_artistic_review": false
+}

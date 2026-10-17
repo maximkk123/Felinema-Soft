@@ -1,0 +1,58 @@
+<testsuites id="" name="" tests="1" failures="1" skipped="0" errors="0" time="9.198739999999999">
+<testsuite name="native-mask-transitions-v7.spec.ts" timestamp="2026-10-17T23:27:33.986Z" hostname="" tests="1" failures="1" skipped="0" time="8.216" errors="0">
+<testcase name="authored mask saves and renders only after explicit source audio choice" classname="native-mask-transitions-v7.spec.ts" time="8.216">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|felinema-native-mask-browser-round2/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/test-failed-1.png]]
+
+[[ATTACHMENT|felinema-native-mask-browser-round2/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/error-context.md]]
+
+[[ATTACHMENT|felinema-native-mask-browser-round2/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/trace.zip]]
+]]>
+</system-out>
+<system-err>
+</system-err>
+<failure message="expect(locator).toHaveValue(expected) failed" type="expect.toHaveValue">
+<![CDATA[  native-mask-transitions-v7.spec.ts:6:1 › authored mask saves and renders only after explicit source audio choice 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel(/^Звук исходника/)
+    Expected: "0"
+    Received: "1"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByLabel(/^Звук исходника/) with timeout 5000ms
+      - waiting for getByLabel(/^Звук исходника/)
+        13 × locator resolved to <input min="0" max="2" value="1" step="0.01" type="range"/>
+           - unexpected value "1"
+
+
+      45 |  expect((await(await request.get(`/api/projects/${project.id}`)).json()).config.source_volume).toBe(1);
+      46 |  await page.getByLabel(/^Звук исходника/).press('Home');
+    > 47 |  await expect(page.getByLabel(/^Звук исходника/)).toHaveValue('0');
+         |                                                   ^
+      48 |  const update=page.waitForResponse(r=>r.url().endsWith(`/api/projects/${project.id}`)&&r.request().method()==='PUT');
+      49 |  await page.getByRole('button',{name:'Сохранить',exact:true}).click();expect((await update).ok()).toBeTruthy();
+      50 |  const complete=await run();expect(complete.status,complete.error).toBe('completed');
+        at /workspace/felinema-next-branding/frontend/tests/native-mask-transitions-v7.spec.ts:47:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-native-mask-browser-round2/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-native-mask-browser-round2/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-native-mask-browser-round2/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-native-mask-browser-round2/native-mask-transitions-v7-7be62-xplicit-source-audio-choice/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

@@ -129,6 +129,11 @@ def preflight(config: ProjectConfig,kind,ctx):
     for asset_id in filter(None,references):
         try: ctx.asset(asset_id)
         except Exception as exc: errors.append(str(exc))
+    if config.transition=='author_mask':
+        try:
+            from .mask_transitions import inspect_mask
+            inspect_mask(config,ctx)
+        except Exception as exc: errors.append(str(exc))
     from .overlay_layers import inspect_layer
     layer_width,layer_height=dimensions(config.resolution,config.format)
     for number,overlay in enumerate(config.overlays,1):
@@ -272,6 +277,10 @@ def _render_span(config,span,output,ctx,width,height,preview=False,motion='none'
 
 def _concat(paths,spans,config,output,ctx,preview=False):
     if len(paths)==1: shutil.copyfile(paths[0],output);return
+    if config.transition=='author_mask':
+        from .mask_transitions import compose
+        compose(config,paths,spans,output,ctx,preview,_base(),_codec(config,preview))
+        return
     if config.transition=='cut':
         manifest=output.parent/'concat.txt'
         manifest.write_text(''.join("file '"+str(p.resolve()).replace("'","'\\''")+"'\n" for p in paths),encoding='utf-8')
@@ -514,6 +523,9 @@ def _render(config,output_dir,ctx,kind,plan=None):
     if plan is not None:
         if not isinstance(plan,dict) or plan.get('version')!=1 or not plan.get('clips'): raise ValueError('Требуется непустой монтажный план версии 1')
         config.clips=[Clip.model_validate(c) for c in plan['clips']];warnings+=plan.get('warnings',[])
+    if config.transition=='author_mask':
+        from .mask_transitions import inspect_mask
+        inspect_mask(config,ctx)
     execution=getattr(ctx,'execution_context',{})
     if config.mode in ('edits','autocut') and execution.get('autotube_episode_id') and execution.get('channel_id'):
         from autotube.source_pool import reserve_channel_source_clips
@@ -539,6 +551,10 @@ def _render(config,output_dir,ctx,kind,plan=None):
             Clip.model_validate(clip.model_dump())
 
     timeline=build_timeline(config,ctx.asset)
+    mask_report=None
+    if config.transition=='author_mask':
+        from .mask_transitions import guarded_overlaps
+        mask_report=guarded_overlaps(config,timeline,ctx)
     if kind=='automatic' and plan and plan.get('candidate'):
         from .film_index import _settings
         _,target,minimum,maximum,_=_settings(config)
@@ -568,6 +584,10 @@ def _render(config,output_dir,ctx,kind,plan=None):
     if config.edits.drop.enabled: timeline=apply_drop(timeline,config,ctx)
     output_dir.mkdir(parents=True,exist_ok=True);atomic_json(output_dir/'timeline.json',timeline.model_dump())
     files=['timeline.json'];captions=[]
+    if mask_report:
+        atomic_json(output_dir/'mask-transitions.json',mask_report);files.append('mask-transitions.json')
+    else:
+        (output_dir/'mask-transitions.json').unlink(missing_ok=True)
     if hook_manifest:
         atomic_json(output_dir/'hook.json',hook_manifest);files+=['hook.json']+hook_manifest.get('files',[])
         if hook_voice:files.append('hook-voice.wav')

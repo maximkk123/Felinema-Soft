@@ -6449,7 +6449,12 @@
         "studio/edits_pipeline.py",
         "studio/analysis.py",
         "studio/render.py",
-        "studio/subtitles.py"
+        "studio/subtitles.py",
+        "studio/mask_transitions.py",
+        "studio/models.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6460,10 +6465,23 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
+        }
       },
       "missing_work_or_blockers": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "numbered_id": "A1-23.4"
     },
@@ -6797,7 +6815,11 @@
         "studio/overlay_layers.py",
         "frontend/src/OverlayControls.tsx",
         "tests/test_native_cutout_layers_v7.py",
-        "frontend/tests/native-cutout-layers-v7.spec.ts"
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6820,11 +6842,24 @@
             "docs/demo/v7/native-cutout-layers/browser-round2.xml"
           ],
           "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ]
     },
     {
@@ -6998,7 +7033,11 @@
         "studio/overlay_layers.py",
         "frontend/src/OverlayControls.tsx",
         "tests/test_native_cutout_layers_v7.py",
-        "frontend/tests/native-cutout-layers-v7.spec.ts"
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -7046,13 +7085,26 @@
             "docs/demo/v7/native-cutout-layers/browser-round2.xml"
           ],
           "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
         "Source AE: remaining LUT/color, RGB/grain, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
         "Vignette has an executable documented mask recipe; actual Adobe feather/color/compositing and visual acceptance remain unverified. LUT/color/RGB/grain/arbitrary object masks remain unsupported.",
-        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "numbered_id": "A1-24.3"
     },
@@ -7142,7 +7194,11 @@
         "studio/overlay_layers.py",
         "frontend/src/OverlayControls.tsx",
         "tests/test_native_cutout_layers_v7.py",
-        "frontend/tests/native-cutout-layers-v7.spec.ts"
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -7165,11 +7221,24 @@
             "docs/demo/v7/native-cutout-layers/browser-round2.xml"
           ],
           "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "numbered_id": "A1-24.6"
     },
@@ -8776,7 +8845,11 @@
         "studio/overlay_layers.py",
         "frontend/src/OverlayControls.tsx",
         "tests/test_native_cutout_layers_v7.py",
-        "frontend/tests/native-cutout-layers-v7.spec.ts"
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -8807,12 +8880,25 @@
             "docs/demo/v7/native-cutout-layers/browser-round2.xml"
           ],
           "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
         "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness.",
-        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "acceptance_id": "A1-E14"
     },
@@ -8869,7 +8955,11 @@
         "studio/overlay_layers.py",
         "frontend/src/OverlayControls.tsx",
         "tests/test_native_cutout_layers_v7.py",
-        "frontend/tests/native-cutout-layers-v7.spec.ts"
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -8892,11 +8982,24 @@
             "docs/demo/v7/native-cutout-layers/browser-round2.xml"
           ],
           "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "acceptance_id": "A1-E16"
     },
@@ -8920,7 +9023,11 @@
         "studio/overlay_layers.py",
         "frontend/src/OverlayControls.tsx",
         "tests/test_native_cutout_layers_v7.py",
-        "frontend/tests/native-cutout-layers-v7.spec.ts"
+        "frontend/tests/native-cutout-layers-v7.spec.ts",
+        "studio/mask_transitions.py",
+        "frontend/src/Editor.tsx",
+        "tests/test_native_mask_transitions_v7.py",
+        "frontend/tests/native-mask-transitions-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -8943,11 +9050,24 @@
             "docs/demo/v7/native-cutout-layers/browser-round2.xml"
           ],
           "command": ".venv/bin/python -m pytest tests/test_native_cutout_layers_v7.py -q"
+        },
+        "native_author_mask_review": {
+          "date": "2026-10-17",
+          "scope": "Manually authored static PNG grayscale/alpha reveal with exact RGB endpoints, linear/smoothstep/feather, full incoming tail, mixed and repeated boundaries. Original audio allowed only at decoded digital silence; actual/imported has_audio mismatch fails before source outputs. Actual FFmpeg A/B, 4K, PCM and Chromium save/reload/worker; no auto segmentation/tracking or Adobe acceptance.",
+          "result": "12 scoped tests and 88 existing editor/cutout/font/source-AE tests passed; 1 actual browser test passed.",
+          "evidence": "docs/demo/v7/native-mask-transitions/README.md",
+          "junit": [
+            "docs/demo/v7/native-mask-transitions/curated-final.xml",
+            "docs/demo/v7/native-mask-transitions/regression.xml",
+            "docs/demo/v7/native-mask-transitions/browser-round3.xml"
+          ],
+          "command": ".venv/bin/python -m pytest tests/test_native_mask_transitions_v7.py -q"
         }
       },
       "missing_work_or_blockers": [
         "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
-        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта."
+        "Авторский PNG alpha/keyed слой проверен отдельно. Автоматическая сегментация/трекинг, alpha video, произвольные объектные переходы, автоматическое назначение по замыслу, полный профиль референсов и source AE для overlays остаются вне реализованного рецепта.",
+        "PNG reveal is a bounded manually authored Native transition. Automatic assignment/segmentation/tracking, alpha video, arbitrary object/mask recipes, original-audio overlaps with nonzero samples, retiming/DROP/layout combinations, source AE and artistic/reference acceptance remain unsupported or unverified."
       ],
       "acceptance_id": "A1-E17"
     },

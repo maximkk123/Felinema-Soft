@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="11" time="22.028" timestamp="2026-10-17T23:28:52.435442+00:00" hostname="289de4c015c2"><testcase classname="tests.test_native_mask_transitions_v7" name="test_actual_mask_endpoints_motion_tail_progress_music_and_cache" time="5.661" /><testcase classname="tests.test_native_mask_transitions_v7" name="test_nonzero_source_audio_rejected_before_segment_output" time="0.775"><failure message="AssertionError: assert not [PosixPath('/workspace/felinema-v7-evidence/native-mask-final/data/cache/editor/9f4fd3dd21ff9a125ffe85b8189ca44a64d85e...v7-evidence/native-mask-final/data/cache/editor/bc292f091dcac94fa72f2a05f4aaacc588b8e226db6f90ec2cb8b48a138296ac.mp4')]&#10; +  where [PosixPath('/workspace/felinema-v7-evidence/native-mask-final/data/cache/editor/9f4fd3dd21ff9a125ffe85b8189ca44a64d85e...v7-evidence/native-mask-final/data/cache/editor/bc292f091dcac94fa72f2a05f4aaacc588b8e226db6f90ec2cb8b48a138296ac.mp4')] = list(&lt;generator object Path.glob at 0x7f91526317a0&gt;)&#10; +    where &lt;generator object Path.glob at 0x7f91526317a0&gt; = glob('*.mp4')&#10; +      where glob = (PosixPath('/workspace/felinema-v7-evidence/native-mask-final') / 'data/cache/editor').glob">media = (PosixPath('/workspace/felinema-v7-evidence/native-mask-final'), {'alpha': {'category': 'image', 'hash': 'd364b8efb1cf...model='', local_endpoint='http://127.0.0.1:11434/v1', approved=False, budget_usd=2, request_estimate=0, generation=0)))
+
+    def test_nonzero_source_audio_rejected_before_segment_output(media):
+        root,assets,ctx,cfg=media
+        cfg.source_volume=1
+        with pytest.raises(ValueError,match='ненулевой исходный звук'):
+            execute(cfg,'export',root/'blocked',ctx)
+&gt;       assert not list((root/'data/cache/editor').glob('*.mp4'))
+E       AssertionError: assert not [PosixPath('/workspace/felinema-v7-evidence/native-mask-final/data/cache/editor/9f4fd3dd21ff9a125ffe85b8189ca44a64d85e...v7-evidence/native-mask-final/data/cache/editor/bc292f091dcac94fa72f2a05f4aaacc588b8e226db6f90ec2cb8b48a138296ac.mp4')]
+E        +  where [PosixPath('/workspace/felinema-v7-evidence/native-mask-final/data/cache/editor/9f4fd3dd21ff9a125ffe85b8189ca44a64d85e...v7-evidence/native-mask-final/data/cache/editor/bc292f091dcac94fa72f2a05f4aaacc588b8e226db6f90ec2cb8b48a138296ac.mp4')] = list(&lt;generator object Path.glob at 0x7f91526317a0&gt;)
+E        +    where &lt;generator object Path.glob at 0x7f91526317a0&gt; = glob('*.mp4')
+E        +      where glob = (PosixPath('/workspace/felinema-v7-evidence/native-mask-final') / 'data/cache/editor').glob
+
+tests/test_native_mask_transitions_v7.py:91: AssertionError</failure></testcase><testcase classname="tests.test_native_mask_transitions_v7" name="test_exact_silence_can_overlap_but_original_dialogue_outside_windows_survives[False]" time="3.130" /><testcase classname="tests.test_native_mask_transitions_v7" name="test_exact_silence_can_overlap_but_original_dialogue_outside_windows_survives[True]" time="0.858"><failure message="AssertionError: assert not [PosixPath('/workspace/felinema-v7-evidence/native-mask-final/data/cache/editor/d8c1402c987e3398c49fe9e7f9bc7dc3033646...v7-evidence/native-mask-final/data/cache/editor/bc292f091dcac94fa72f2a05f4aaacc588b8e226db6f90ec2cb8b48a138296ac.mp4')]&#10; +  where [PosixPath('/workspace/felinema-v7-evidence/native-mask-final/data/cache/editor/d8c1402c987e3398c49fe9e7f9bc7dc3033646...v7-evidence/native-mask-final/data/cache/editor/bc292f091dcac94fa72f2a05f4aaacc588b8e226db6f90ec2cb8b48a138296ac.mp4')] = list(&lt;generator object Path.glob at 0x7f9141d948c0&gt;)&#10; +    where &lt;generator object Path.glob at 0x7f9141d948c0&gt; = glob('*.mp4')&#10; +      where glob = (PosixPath('/workspace/felinema-v7-evidence/native-mask-final') / 'data/cache/editor').glob">media = (PosixPath('/workspace/felinema-v7-evidence/native-mask-final'), {'alpha': {'category': 'image', 'hash': 'd364b8efb1cf...model='', local_endpoint='http://127.0.0.1:11434/v1', approved=False, budget_usd=2, request_estimate=0, generation=0)))
+metadata_mismatch = True
+
+    @pytest.mark.parametrize('metadata_mismatch',[False,True])
+    def test_exact_silence_can_overlap_but_original_dialogue_outside_windows_survives(media,metadata_mismatch):
+        root,assets,ctx,cfg=media
+        for name in ('out','in'):
+            path=root/(name+'-silence.mkv')
+            # Voice-like tone is strictly away from both protected windows.
+            subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-y','-i',assets[name]['path'],'-f','lavfi','-i',
+                            "aevalsrc=if(between(t\\,0.65\\,1.25)\\,0.1*sin(2*PI*330*t)\\,0):s=48000:d=2",
+                            '-map','0:v','-map','1:a','-c:v','copy','-c:a','pcm_s16le',str(path)],check=True)
+            assets[name]={**assets[name],'path':str(path),'metadata':probe(path),'hash':hashlib.sha256(path.read_bytes()).hexdigest()}
+        cfg.source_volume=1;cfg.music_id=None
+        if metadata_mismatch:
+            assets['out']['metadata']['has_audio']=False
+            with pytest.raises(ValueError,match='аудиодорожке расходятся'):
+                execute(cfg,'export',root/'mismatched-audio',ctx)
+&gt;           assert not list((root/'data/cache/editor').glob('*.mp4'))
+E           AssertionError: assert not [PosixPath('/workspace/felinema-v7-evidence/native-mask-final/data/cache/editor/d8c1402c987e3398c49fe9e7f9bc7dc3033646...v7-evidence/native-mask-final/data/cache/editor/bc292f091dcac94fa72f2a05f4aaacc588b8e226db6f90ec2cb8b48a138296ac.mp4')]
+E            +  where [PosixPath('/workspace/felinema-v7-evidence/native-mask-final/data/cache/editor/d8c1402c987e3398c49fe9e7f9bc7dc3033646...v7-evidence/native-mask-final/data/cache/editor/bc292f091dcac94fa72f2a05f4aaacc588b8e226db6f90ec2cb8b48a138296ac.mp4')] = list(&lt;generator object Path.glob at 0x7f9141d948c0&gt;)
+E            +    where &lt;generator object Path.glob at 0x7f9141d948c0&gt; = glob('*.mp4')
+E            +      where glob = (PosixPath('/workspace/felinema-v7-evidence/native-mask-final') / 'data/cache/editor').glob
+
+tests/test_native_mask_transitions_v7.py:111: AssertionError</failure></testcase><testcase classname="tests.test_native_mask_transitions_v7" name="test_actual_alpha_4k_and_mixed_cut_chain" time="10.635" /><testcase classname="tests.test_native_mask_transitions_v7" name="test_typed_mask_rejects_unimplemented_controls[patch0]" time="0.000" /><testcase classname="tests.test_native_mask_transitions_v7" name="test_typed_mask_rejects_unimplemented_controls[patch1]" time="0.000" /><testcase classname="tests.test_native_mask_transitions_v7" name="test_typed_mask_rejects_unimplemented_controls[patch2]" time="0.000" /><testcase classname="tests.test_native_mask_transitions_v7" name="test_typed_mask_rejects_unimplemented_controls[patch3]" time="0.000" /><testcase classname="tests.test_native_mask_transitions_v7" name="test_typed_mask_rejects_unimplemented_controls[patch4]" time="0.000" /><testcase classname="tests.test_native_mask_transitions_v7" name="test_invalid_actual_mask_and_unsupported_combinations" time="0.722" /></testsuite></testsuites>

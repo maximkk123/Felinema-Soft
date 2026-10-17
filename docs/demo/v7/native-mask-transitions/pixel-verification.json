@@ -1,0 +1,9 @@
+{
+  "frames": 84,
+  "first_endpoint_error": 1.008951099537037,
+  "last_endpoint_error": 1.3459201388888888,
+  "tail_error": 1.0044198495370371,
+  "curve_feather_difference": 30.276728877314813,
+  "source_cache_reused": true,
+  "music_start_and_tail_nonzero": true
+}

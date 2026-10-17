@@ -1,0 +1,8 @@
+{
+  "project": "6813bb9bfc1a4e93b9e054c8c1b6ef87",
+  "blocked_job": "f56ee3e0483d465fae823d0c04447607",
+  "completed_job": "f8fef68e709e4a5ebc15ef142906c3c1",
+  "blocked_reason": "Масочный overlap затрагивает ненулевой исходный звук. Речь не будет приглушена автоматически: выберите тихие границы, другой переход либо явно сохраните source_volume=0",
+  "explicit_source_volume": 0,
+  "full_decode": true
+}
