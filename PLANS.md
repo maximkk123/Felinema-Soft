@@ -2118,3 +2118,15 @@ B-L005196/B-L005395 остаются partial. Поддержана месячн�
   общий audio finish, затем реальные лица/pose/identity/re-identification,
   speaker/reactions, длинные сцены, совместную геометрию эффектов/AE, Windows и
   художественную приёмку нового фильма. Это не завершение полного V7.
+## 2026-10-17 — managed novelty coverage design checkpoint
+
+After integrated world/Gemini guard, identified last40 semantic / last10000
+exact-window gaps and loose editor review reuse. Design saved in
+docs/MANAGED_NOVELTY_COVERAGE_DESIGN_RU.md for B5484/B5506/B5514: this data_dir's
+whole owned catalog, explicit full coverage, stable source/group/version binding,
+bounded staged quote, unknown/cached-page safety, CAS reservation. No external
+history authority, no new paid permission. Source requirements unchanged.
+This checkpoint is design only. Next: shared snapshot/planner, regressions,
+Workflow+forecast integration, actual local render proof with synthetic semantic
+fixtures clearly distinguished from live quality. Root approved exact module
+ownership; no other current writer in these regions.
