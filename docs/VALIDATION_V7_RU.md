@@ -105,3 +105,27 @@ npx playwright test tests/story-job-revisions-v7.spec.ts --reporter=list,junit -
 `PLANS.md`, audit-файлы и выполните `python scripts/build_tasks.py`.
 Скрипт реестра проверяет исходный SHA256, уникальные ID и покрытие именованных
 критериев, но не заменяет функциональную проверку.
+
+## Объединённые Chromium-группы после интеграции V7
+
+Из корня, после сборки frontend и с установленными Chromium/FFmpeg/eSpeak:
+
+```sh
+PATH="/workspace/.system/bin:$PATH" .venv/bin/python scripts/verify_browser_groups.py --output /workspace/felinema-browser-new-run
+```
+
+Каталог `--output` должен быть новым. Скрипт запускает две группы с разными
+API, данными и Playwright output, запускает постоянный worker только для общей
+группы и завершает собственные процессы после проверки. Тест отмены вариантов
+также относится к изолированной группе: он сам записывает PNG scene fixture,
+хотя не содержит `--once`. Нельзя направлять этот fixture в другую базу, чем API.
+`summary.json` записывает коммит, изменённые tracked paths, состав групп и точные
+passed/failed/skipped; `tests.xml`, browser/API/worker logs и traces сохраняются
+отдельно. Для проверки локальных изображений нужны явно заданные
+FELINEMA_LOCAL_IMAGE_PYTHON и FELINEMA_LOCAL_IMAGE_MODEL; без них соответствующий
+skip остаётся видимым и не означает готовность модели. Случайная tiny-SD fixture
+проверяет изолированный inference, не качество обученной модели.
+
+Текущие browser fixtures используют Linux-пути venv. Windows проверяется
+отдельным packaging workflow, API/worker/GUI и готовым Story MP4. Перед переносом
+отчётов в Git проверяйте завершение процесса и фактическое число тестов.
