@@ -1,0 +1,21 @@
+{
+  "commit": "dbd4ae1340d77613c17225e2f4ffa805ed0facb1",
+  "command": "python -m desktop.app --headless-check --data-dir /evidence/release-092-headless",
+  "exit_code": 0,
+  "runtime": "felinema-ci-ubuntu24; no network; immutable source snapshot",
+  "observed_stdout": {
+    "ok": true,
+    "version": "0.9.2",
+    "worker": {
+      "active_job": null,
+      "active_jobs": [],
+      "alive": true,
+      "at": 1792277282.3141785,
+      "concurrency": 1,
+      "pid": 10
+    },
+    "ffmpeg": true,
+    "ffprobe": true
+  },
+  "note": "API and worker source startup; this is not a Windows executable or GUI acceptance."
+}

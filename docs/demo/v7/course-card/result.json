@@ -1,6 +1,6 @@
 {
   "candidate": {
-    "id": "648da71041274552adf8806019e47c07",
+    "id": "90715786b221401aaffe6e3f61963e0e",
     "channel": "main",
     "version": 3,
     "state": "candidate",
@@ -46,7 +46,7 @@
       "text": "Истории морского берега",
       "references": [
         {
-          "asset_id": "a9668d37554f43268798e61579e8739d",
+          "asset_id": "16376e35c3f344f3ae2b51171e9abdbb",
           "observed": {
             "analysis_version": 1,
             "hash": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",
@@ -130,12 +130,12 @@
       "replaces_rejected_versions": []
     },
     "method": "manual_edit",
-    "created": "2026-10-17T21:45:04+00:00",
+    "created": "2026-10-17T22:57:27+00:00",
     "approved": null,
     "approval_method": null,
     "approval": null
   },
-  "active_id": "8c1e5f208a06424bb2171713f0762fe4",
+  "active_id": "26dfd2a3fe254e1f86767b60d32012fc",
   "quote": {
     "effective_story": {
       "mode": "story",
@@ -171,10 +171,10 @@
         "version": 1,
         "policies": {},
         "snapshot": {
-          "version": 1,
+          "version": 2,
           "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-          "effective_sha256": "e70cc71535ae03cf16a98b87ff14e5d8f412b8baa493bc1f9c7e0a8eebc1227a",
-          "snapshot_sha256": "14b16dd2237ad05437f8cb82c92bbf8e573182c2d7cb8ed78239828a0e496cca",
+          "effective_sha256": "10f4468bd540154d8d8442aae3a0a315718321c5b2329dba3a0efb4183e850bf",
+          "snapshot_sha256": "825ac387818c3319986e925c223bf38bd8f31e97b67192784ffece01f180a52a",
           "values": {
             "visual_style": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
             "style_profile": {
@@ -195,8 +195,8 @@
             "character_lock": false,
             "visual_references": [],
             "image_asset_ids": [
-              "a9668d37554f43268798e61579e8739d",
-              "a9668d37554f43268798e61579e8739d"
+              "16376e35c3f344f3ae2b51171e9abdbb",
+              "16376e35c3f344f3ae2b51171e9abdbb"
             ],
             "input_mode": "script",
             "script_text": "На берегу стоял старый маяк. Его свет отражался в тихой воде.\n\nТуман рассеялся, и лодка вернулась в гавань. Маяк продолжал светить над морем.",
@@ -290,21 +290,22 @@
             },
             "scene_camera": {},
             "seed": 42,
-            "pipeline.profile_id": "P6"
+            "pipeline.profile_id": "P6",
+            "subtitle_delivery": null
           },
           "decisions": [
             {
               "path": "visual_style",
               "mode": "auto",
-              "source": "approved_course:648da71041274552adf8806019e47c07@3",
+              "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
               "effective": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
               "proposed": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
-              "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+              "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
             },
             {
               "path": "style_profile",
               "mode": "auto",
-              "source": "approved_course:648da71041274552adf8806019e47c07@3",
+              "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
               "effective": {
                 "composition": "Readable subjects, clean negative space, stable visual hierarchy.",
                 "description": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
@@ -329,15 +330,15 @@
                   "#243B58"
                 ]
               },
-              "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+              "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
             },
             {
               "path": "character_mode",
               "mode": "auto",
-              "source": "approved_course:648da71041274552adf8806019e47c07@3",
+              "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
               "effective": "none",
               "proposed": "none",
-              "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+              "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
             },
             {
               "path": "characters",
@@ -349,10 +350,10 @@
             {
               "path": "recurring_characters",
               "mode": "auto",
-              "source": "approved_course:648da71041274552adf8806019e47c07@3",
+              "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
               "effective": [],
               "proposed": [],
-              "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+              "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
             },
             {
               "path": "character_lock",
@@ -373,8 +374,8 @@
               "mode": "inherited",
               "source": "saved_user_settings",
               "effective": [
-                "a9668d37554f43268798e61579e8739d",
-                "a9668d37554f43268798e61579e8739d"
+                "16376e35c3f344f3ae2b51171e9abdbb",
+                "16376e35c3f344f3ae2b51171e9abdbb"
               ],
               "reason": "Сохранённое значение; нового автоматического предложения нет."
             },
@@ -605,10 +606,10 @@
             {
               "path": "language",
               "mode": "auto",
-              "source": "approved_course:648da71041274552adf8806019e47c07@3",
+              "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
               "effective": "ru",
               "proposed": "ru",
-              "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+              "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
             },
             {
               "path": "language_profile.script_language",
@@ -817,12 +818,19 @@
               "source": "saved_user_settings",
               "effective": "P6",
               "reason": "Сохранённое значение; нового автоматического предложения нет."
+            },
+            {
+              "path": "subtitle_delivery",
+              "mode": "inherited",
+              "source": "saved_user_settings",
+              "effective": null,
+              "reason": "Сохранённое значение; нового автоматического предложения нет."
             }
           ],
           "layers": [
             "saved_user_settings",
             "channel_language:main",
-            "approved_course:648da71041274552adf8806019e47c07@3",
+            "approved_course:90715786b221401aaffe6e3f61963e0e@3",
             "channel_language:main"
           ]
         }
@@ -898,8 +906,8 @@
       "image_width": 1280,
       "image_height": 720,
       "image_asset_ids": [
-        "a9668d37554f43268798e61579e8739d",
-        "a9668d37554f43268798e61579e8739d"
+        "16376e35c3f344f3ae2b51171e9abdbb",
+        "16376e35c3f344f3ae2b51171e9abdbb"
       ],
       "output_resolution": "480p",
       "orientation": "landscape",
@@ -987,6 +995,12 @@
         "entities": [],
         "scenes": []
       },
+      "world_extraction": {
+        "mode": "off",
+        "max_source_characters": 30000,
+        "max_output_tokens": 8192,
+        "max_cost_usd": 0.5
+      },
       "reference_profiles": [],
       "visual_references": [],
       "character_lock": false,
@@ -1072,6 +1086,7 @@
       "subtitle_color": "#FFFFFF",
       "subtitle_position": "bottom",
       "subtitle_cues": null,
+      "subtitle_delivery": null,
       "thumbnail": false,
       "local_python": "",
       "local_model_dir": "",
@@ -1301,13 +1316,13 @@
     },
     "publishing": "never",
     "scheduler_started": false,
-    "candidate_id": "648da71041274552adf8806019e47c07",
+    "candidate_id": "90715786b221401aaffe6e3f61963e0e",
     "candidate_version": 3,
-    "configuration_sha256": "c6b1ca3d69f5e20c80e3a2eb87d8c916be99ba2cb9d7df5809613f5732043038",
-    "candidate_sha256": "d5f115be83d4b7c92edcf8bdb95dd4b5a7e26dd1cfc47bf41c4e78d3804f3cf0",
+    "configuration_sha256": "49d3f6d829c0435baabe843138ceaab53d5b4a65f89239a737d609f70262791f",
+    "candidate_sha256": "39065a578a2fcad15b41fab32f26bd85db116ed8c713de8d4d34d12c4bdf2d8f",
     "references": [
       {
-        "asset_id": "a9668d37554f43268798e61579e8739d",
+        "asset_id": "16376e35c3f344f3ae2b51171e9abdbb",
         "sha256": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",
         "name": "owned-lighthouse-reference.png",
         "category": "image"
@@ -1412,10 +1427,10 @@
             "version": 1,
             "policies": {},
             "snapshot": {
-              "version": 1,
+              "version": 2,
               "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-              "effective_sha256": "e70cc71535ae03cf16a98b87ff14e5d8f412b8baa493bc1f9c7e0a8eebc1227a",
-              "snapshot_sha256": "14b16dd2237ad05437f8cb82c92bbf8e573182c2d7cb8ed78239828a0e496cca",
+              "effective_sha256": "10f4468bd540154d8d8442aae3a0a315718321c5b2329dba3a0efb4183e850bf",
+              "snapshot_sha256": "825ac387818c3319986e925c223bf38bd8f31e97b67192784ffece01f180a52a",
               "values": {
                 "visual_style": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
                 "style_profile": {
@@ -1436,8 +1451,8 @@
                 "character_lock": false,
                 "visual_references": [],
                 "image_asset_ids": [
-                  "a9668d37554f43268798e61579e8739d",
-                  "a9668d37554f43268798e61579e8739d"
+                  "16376e35c3f344f3ae2b51171e9abdbb",
+                  "16376e35c3f344f3ae2b51171e9abdbb"
                 ],
                 "input_mode": "script",
                 "script_text": "На берегу стоял старый маяк. Его свет отражался в тихой воде.\n\nТуман рассеялся, и лодка вернулась в гавань. Маяк продолжал светить над морем.",
@@ -1531,21 +1546,22 @@
                 },
                 "scene_camera": {},
                 "seed": 42,
-                "pipeline.profile_id": "P6"
+                "pipeline.profile_id": "P6",
+                "subtitle_delivery": null
               },
               "decisions": [
                 {
                   "path": "visual_style",
                   "mode": "auto",
-                  "source": "approved_course:648da71041274552adf8806019e47c07@3",
+                  "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
                   "effective": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
                   "proposed": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
-                  "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+                  "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
                 },
                 {
                   "path": "style_profile",
                   "mode": "auto",
-                  "source": "approved_course:648da71041274552adf8806019e47c07@3",
+                  "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
                   "effective": {
                     "composition": "Readable subjects, clean negative space, stable visual hierarchy.",
                     "description": "Consistent cinematic miniature look, tactile materials, restrained contrast, careful depth of field. Use the measured reference palette #273E59, #6E8282, #243B58. The palette is measured; genre and subject remain the approved creative direction, not inferred facts.",
@@ -1570,15 +1586,15 @@
                       "#243B58"
                     ]
                   },
-                  "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+                  "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
                 },
                 {
                   "path": "character_mode",
                   "mode": "auto",
-                  "source": "approved_course:648da71041274552adf8806019e47c07@3",
+                  "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
                   "effective": "none",
                   "proposed": "none",
-                  "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+                  "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
                 },
                 {
                   "path": "characters",
@@ -1590,10 +1606,10 @@
                 {
                   "path": "recurring_characters",
                   "mode": "auto",
-                  "source": "approved_course:648da71041274552adf8806019e47c07@3",
+                  "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
                   "effective": [],
                   "proposed": [],
-                  "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+                  "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
                 },
                 {
                   "path": "character_lock",
@@ -1614,8 +1630,8 @@
                   "mode": "inherited",
                   "source": "saved_user_settings",
                   "effective": [
-                    "a9668d37554f43268798e61579e8739d",
-                    "a9668d37554f43268798e61579e8739d"
+                    "16376e35c3f344f3ae2b51171e9abdbb",
+                    "16376e35c3f344f3ae2b51171e9abdbb"
                   ],
                   "reason": "Сохранённое значение; нового автоматического предложения нет."
                 },
@@ -1846,10 +1862,10 @@
                 {
                   "path": "language",
                   "mode": "auto",
-                  "source": "approved_course:648da71041274552adf8806019e47c07@3",
+                  "source": "approved_course:90715786b221401aaffe6e3f61963e0e@3",
                   "effective": "ru",
                   "proposed": "ru",
-                  "reason": "Разрешённое автоматическое решение: approved_course:648da71041274552adf8806019e47c07@3"
+                  "reason": "Разрешённое автоматическое решение: approved_course:90715786b221401aaffe6e3f61963e0e@3"
                 },
                 {
                   "path": "language_profile.script_language",
@@ -2058,12 +2074,19 @@
                   "source": "saved_user_settings",
                   "effective": "P6",
                   "reason": "Сохранённое значение; нового автоматического предложения нет."
+                },
+                {
+                  "path": "subtitle_delivery",
+                  "mode": "inherited",
+                  "source": "saved_user_settings",
+                  "effective": null,
+                  "reason": "Сохранённое значение; нового автоматического предложения нет."
                 }
               ],
               "layers": [
                 "saved_user_settings",
                 "channel_language:main",
-                "approved_course:648da71041274552adf8806019e47c07@3",
+                "approved_course:90715786b221401aaffe6e3f61963e0e@3",
                 "channel_language:main"
               ]
             }
@@ -2139,8 +2162,8 @@
           "image_width": 1280,
           "image_height": 720,
           "image_asset_ids": [
-            "a9668d37554f43268798e61579e8739d",
-            "a9668d37554f43268798e61579e8739d"
+            "16376e35c3f344f3ae2b51171e9abdbb",
+            "16376e35c3f344f3ae2b51171e9abdbb"
           ],
           "output_resolution": "480p",
           "orientation": "landscape",
@@ -2228,6 +2251,12 @@
             "entities": [],
             "scenes": []
           },
+          "world_extraction": {
+            "mode": "off",
+            "max_source_characters": 30000,
+            "max_output_tokens": 8192,
+            "max_cost_usd": 0.5
+          },
           "reference_profiles": [],
           "visual_references": [],
           "character_lock": false,
@@ -2313,6 +2342,7 @@
           "subtitle_color": "#FFFFFF",
           "subtitle_position": "bottom",
           "subtitle_cues": null,
+          "subtitle_delivery": null,
           "thumbnail": false,
           "local_python": "",
           "local_model_dir": "",
@@ -2553,7 +2583,7 @@
       },
       "no_generation": true,
       "no_permission_changes": true,
-      "configuration_sha256": "c6b1ca3d69f5e20c80e3a2eb87d8c916be99ba2cb9d7df5809613f5732043038",
+      "configuration_sha256": "49d3f6d829c0435baabe843138ceaab53d5b4a65f89239a737d609f70262791f",
       "requirements": null,
       "rights_verified": false,
       "artistic_quality_verified": false
@@ -2564,11 +2594,11 @@
     "limitations": [
       "Local/provided images demonstrate the configured pipeline; they do not verify generated artistic style or future episode quality."
     ],
-    "quote_sha256": "16dd7fa8ae5acc8e7bf24a304a0283cf7906f283ec1de2168bbabdb25009bb57"
+    "quote_sha256": "778104884d032dc3fb0bd658ae66811582291ee9868544d76ab8d6bdd5bb465e"
   },
   "reference_sha256": "e60aa1c97bde62f9203b1b302e7087a52c0de2b5beb14ba902c153ea5dcb2fff",
-  "episode_id": "b19d4aa4599b43679c20db9d9284433f",
-  "job_id": "9ac86445c927423eb7481a9dedd47b4c",
+  "episode_id": "8099e9942ef74c67bf3bd9e998e3a7ac",
+  "job_id": "5c1695c66b69485da46fcad792260053",
   "paid_api_calls": 0,
   "source_script": "На берегу стоял старый маяк. Его свет отражался в тихой воде.\n\nТуман рассеялся, и лодка вернулась в гавань. Маяк продолжал светить над морем.",
   "narration_script": "На берегу стоял старый маяк. Его свет отражался в тихой воде.\n\nТуман рассеялся, и лодка вернулась в гавань. Маяк продолжал светить над морем.",

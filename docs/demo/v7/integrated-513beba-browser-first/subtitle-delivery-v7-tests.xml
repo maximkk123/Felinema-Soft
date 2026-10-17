@@ -1,0 +1,99 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="2" time="58.337842">
+<testsuite name="subtitle-delivery-v7.spec.ts" timestamp="2026-10-17T22:58:55.119Z" hostname="" tests="3" failures="0" skipped="0" time="40.517" errors="2">
+<testcase name="independent subtitle tracks persist, render and download through the real API" classname="subtitle-delivery-v7.spec.ts" time="13.355">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright/subtitle-delivery-v7-indep-d4fbb-wnload-through-the-real-API/test-failed-1.png]]
+
+[[ATTACHMENT|playwright/subtitle-delivery-v7-indep-d4fbb-wnload-through-the-real-API/error-context.md]]
+
+[[ATTACHMENT|playwright/subtitle-delivery-v7-indep-d4fbb-wnload-through-the-real-API/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Error: strict mode violation: getByText(&apos;Дорожки и экспорт субтитров&apos;, { exact: true }) resolved to 2 elements:" type="Error">
+<![CDATA[  subtitle-delivery-v7.spec.ts:6:1 › independent subtitle tracks persist, render and download through the real API 
+
+    Error: locator.click: Error: strict mode violation: getByText('Дорожки и экспорт субтитров', { exact: true }) resolved to 2 elements:
+        1) <option value="subtitle_delivery">Дорожки и экспорт субтитров</option> aka getByRole('option', { name: 'Дорожки и экспорт субтитров' })
+        2) <summary>Дорожки и экспорт субтитров</summary> aka locator('summary').filter({ hasText: 'Дорожки и экспорт субтитров' })
+
+    Call log:
+      - waiting for getByText('Дорожки и экспорт субтитров', { exact: true })
+
+
+      16 |     await page.getByText('Озвучка и субтитры',{exact:true}).click();
+      17 |     await page.getByText('Языки сценария, речи, субтитров и оформления',{exact:true}).click();
+    > 18 |     await page.getByText('Дорожки и экспорт субтитров',{exact:true}).click();
+         |                                                                      ^
+      19 |   };
+      20 |   await open();
+      21 |   await page.getByLabel('Независимые дорожки субтитров',{exact:true}).check();
+        at open (/workspace/Felinema-Soft/frontend/tests/subtitle-delivery-v7.spec.ts:18:70)
+        at /workspace/Felinema-Soft/frontend/tests/subtitle-delivery-v7.spec.ts:20:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/playwright/subtitle-delivery-v7-indep-d4fbb-wnload-through-the-real-API/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/playwright/subtitle-delivery-v7-indep-d4fbb-wnload-through-the-real-API/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/playwright/subtitle-delivery-v7-indep-d4fbb-wnload-through-the-real-API/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/playwright/subtitle-delivery-v7-indep-d4fbb-wnload-through-the-real-API/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="channel delivery choices persist independently of the voice and translation settings" classname="subtitle-delivery-v7.spec.ts" time="8.586">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright/subtitle-delivery-v7-chann-5dff9-ce-and-translation-settings/test-failed-1.png]]
+
+[[ATTACHMENT|playwright/subtitle-delivery-v7-chann-5dff9-ce-and-translation-settings/error-context.md]]
+
+[[ATTACHMENT|playwright/subtitle-delivery-v7-chann-5dff9-ce-and-translation-settings/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Error: strict mode violation: getByText(&apos;Дорожки и экспорт субтитров&apos;, { exact: true }) resolved to 2 elements:" type="Error">
+<![CDATA[  subtitle-delivery-v7.spec.ts:63:1 › channel delivery choices persist independently of the voice and translation settings 
+
+    Error: locator.click: Error: strict mode violation: getByText('Дорожки и экспорт субтитров', { exact: true }) resolved to 2 elements:
+        1) <option value="subtitle_delivery">Дорожки и экспорт субтитров</option> aka getByRole('option', { name: 'Дорожки и экспорт субтитров' })
+        2) <summary>Дорожки и экспорт субтитров</summary> aka locator('summary').filter({ hasText: 'Дорожки и экспорт субтитров' })
+
+    Call log:
+      - waiting for getByText('Дорожки и экспорт субтитров', { exact: true })
+
+
+      73 |     await page.getByRole('tab',{name:'Каналы и календарь',exact:true}).click();
+      74 |     await page.getByRole('button',{name:'Стиль',exact:true}).click();
+    > 75 |     await page.getByText('Дорожки и экспорт субтитров',{exact:true}).click();
+         |                                                                      ^
+      76 |     await page.getByLabel('Независимые дорожки субтитров',{exact:true}).check();
+      77 |     await page.getByLabel('Текст озвучки до словаря произношения: в MP4',{exact:true}).check();
+      78 |     await page.getByLabel('Дорожка MP4 по умолчанию',{exact:true}).selectOption('spoken');
+        at /workspace/Felinema-Soft/frontend/tests/subtitle-delivery-v7.spec.ts:75:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/playwright/subtitle-delivery-v7-chann-5dff9-ce-and-translation-settings/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/playwright/subtitle-delivery-v7-chann-5dff9-ce-and-translation-settings/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/playwright/subtitle-delivery-v7-chann-5dff9-ce-and-translation-settings/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../felinema-v7-evidence/browser-integrated-513beba-all/subtitle-delivery-v7/playwright/subtitle-delivery-v7-chann-5dff9-ce-and-translation-settings/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="short and long delivery overrides preview and persist as separate v2 profiles" classname="subtitle-delivery-v7.spec.ts" time="18.576">
+</testcase>
+</testsuite>
+</testsuites>

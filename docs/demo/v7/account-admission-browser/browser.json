@@ -1,8 +1,8 @@
 {
   "saved": {
-    "id": "23f9b9a722e24f14971ccea60e411f87",
+    "id": "3e1bd80be384419982f1a0f2ab0e8141",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T22:29:04.634810+00:00",
+    "created": "2026-10-17T22:57:07.431035+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -51,10 +51,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "bb4e69197a731a46f56da652414f5c0b607c4f3d66b2864343cd9c96efd0de0c",
-                    "snapshot_sha256": "51a6e2931d12c0ac43fe679166396ac7c335c156b7e32ec32dedb4f98e5da4d9",
+                    "effective_sha256": "a91d6125ff79dfbb3352c872f155a61c5035d3a3a488fc384de1478dc6f02e3b",
+                    "snapshot_sha256": "dde88aaa3f73318f5febbb691efacf2877b7a0ea9a32e71f7104754ee0c0d2f3",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -156,7 +156,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -653,6 +654,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -898,6 +906,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -926,7 +935,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "8bb96ef8-8832-43c2-86bb-92b5392f107a"
+            "fal": "04ab05fc-9b9f-46ab-ab32-45807fb630e6"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -939,7 +948,7 @@
       ],
       "accounts": [
         {
-          "account_id": "8bb96ef8-8832-43c2-86bb-92b5392f107a",
+          "account_id": "04ab05fc-9b9f-46ab-ab32-45807fb630e6",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "api_access": null,
@@ -955,6 +964,7 @@
           "annual_payment_due": false,
           "included_credit_usd": 0,
           "included_units": {},
+          "included_model_units": [],
           "eligible_models": [],
           "included_expires": null,
           "prepaid_balance_usd": 0,
@@ -1266,10 +1276,10 @@
                     "version": 1,
                     "policies": {},
                     "snapshot": {
-                      "version": 1,
+                      "version": 2,
                       "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                      "effective_sha256": "bb4e69197a731a46f56da652414f5c0b607c4f3d66b2864343cd9c96efd0de0c",
-                      "snapshot_sha256": "51a6e2931d12c0ac43fe679166396ac7c335c156b7e32ec32dedb4f98e5da4d9",
+                      "effective_sha256": "a91d6125ff79dfbb3352c872f155a61c5035d3a3a488fc384de1478dc6f02e3b",
+                      "snapshot_sha256": "dde88aaa3f73318f5febbb691efacf2877b7a0ea9a32e71f7104754ee0c0d2f3",
                       "values": {
                         "visual_style": "cinematic animation",
                         "style_profile": {},
@@ -1371,7 +1381,8 @@
                         },
                         "scene_camera": {},
                         "seed": 42,
-                        "pipeline.profile_id": "P6"
+                        "pipeline.profile_id": "P6",
+                        "subtitle_delivery": null
                       },
                       "decisions": [
                         {
@@ -1868,6 +1879,13 @@
                           "source": "saved_user_settings",
                           "effective": "P6",
                           "reason": "Сохранённое значение; нового автоматического предложения нет."
+                        },
+                        {
+                          "path": "subtitle_delivery",
+                          "mode": "inherited",
+                          "source": "saved_user_settings",
+                          "effective": null,
+                          "reason": "Сохранённое значение; нового автоматического предложения нет."
                         }
                       ],
                       "layers": [
@@ -2113,6 +2131,7 @@
                   "subtitle_color": "#FFFFFF",
                   "subtitle_position": "bottom",
                   "subtitle_cues": null,
+                  "subtitle_delivery": null,
                   "thumbnail": true,
                   "local_python": "",
                   "local_model_dir": "",
@@ -2340,7 +2359,7 @@
           "per_video_limits_satisfied": true,
           "local_resources_known": false,
           "billing_accounts": {
-            "fal": "8bb96ef8-8832-43c2-86bb-92b5392f107a"
+            "fal": "04ab05fc-9b9f-46ab-ab32-45807fb630e6"
           },
           "actual": {
             "currency": "USD",
@@ -2451,7 +2470,7 @@
       ],
       "accounts": [
         {
-          "account_id": "8bb96ef8-8832-43c2-86bb-92b5392f107a",
+          "account_id": "04ab05fc-9b9f-46ab-ab32-45807fb630e6",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "known": true,
@@ -2485,7 +2504,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T22:29:04.633026+00:00",
+        "as_of": "2026-10-17T22:57:07.413809+00:00",
         "channels": [
           {
             "channel_id": "main",
@@ -2666,9 +2685,9 @@
     }
   },
   "revised": {
-    "id": "43018d214849444d8f06919adb791fb2",
+    "id": "20cff96d479346a1bce8bde53b47c5bd",
     "name": "Мой канал · 2026-10",
-    "created": "2026-10-17T22:29:06.022314+00:00",
+    "created": "2026-10-17T22:57:18.623530+00:00",
     "scenario": {
       "month": "2026-10",
       "channels": [
@@ -2717,10 +2736,10 @@
                   "version": 1,
                   "policies": {},
                   "snapshot": {
-                    "version": 1,
+                    "version": 2,
                     "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                    "effective_sha256": "bb4e69197a731a46f56da652414f5c0b607c4f3d66b2864343cd9c96efd0de0c",
-                    "snapshot_sha256": "51a6e2931d12c0ac43fe679166396ac7c335c156b7e32ec32dedb4f98e5da4d9",
+                    "effective_sha256": "a91d6125ff79dfbb3352c872f155a61c5035d3a3a488fc384de1478dc6f02e3b",
+                    "snapshot_sha256": "dde88aaa3f73318f5febbb691efacf2877b7a0ea9a32e71f7104754ee0c0d2f3",
                     "values": {
                       "visual_style": "cinematic animation",
                       "style_profile": {},
@@ -2822,7 +2841,8 @@
                       },
                       "scene_camera": {},
                       "seed": 42,
-                      "pipeline.profile_id": "P6"
+                      "pipeline.profile_id": "P6",
+                      "subtitle_delivery": null
                     },
                     "decisions": [
                       {
@@ -3319,6 +3339,13 @@
                         "source": "saved_user_settings",
                         "effective": "P6",
                         "reason": "Сохранённое значение; нового автоматического предложения нет."
+                      },
+                      {
+                        "path": "subtitle_delivery",
+                        "mode": "inherited",
+                        "source": "saved_user_settings",
+                        "effective": null,
+                        "reason": "Сохранённое значение; нового автоматического предложения нет."
                       }
                     ],
                     "layers": [
@@ -3564,6 +3591,7 @@
                 "subtitle_color": "#FFFFFF",
                 "subtitle_position": "bottom",
                 "subtitle_cues": null,
+                "subtitle_delivery": null,
                 "thumbnail": true,
                 "local_python": "",
                 "local_model_dir": "",
@@ -3592,7 +3620,7 @@
             }
           ],
           "billing_accounts": {
-            "fal": "8bb96ef8-8832-43c2-86bb-92b5392f107a"
+            "fal": "04ab05fc-9b9f-46ab-ab32-45807fb630e6"
           },
           "monthly_budget_usd": 60,
           "budget_scope": "api",
@@ -3605,7 +3633,7 @@
       ],
       "accounts": [
         {
-          "account_id": "8bb96ef8-8832-43c2-86bb-92b5392f107a",
+          "account_id": "04ab05fc-9b9f-46ab-ab32-45807fb630e6",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "api_access": false,
@@ -3621,6 +3649,7 @@
           "annual_payment_due": false,
           "included_credit_usd": 0,
           "included_units": {},
+          "included_model_units": [],
           "eligible_models": [],
           "included_expires": null,
           "prepaid_balance_usd": 0,
@@ -3932,10 +3961,10 @@
                     "version": 1,
                     "policies": {},
                     "snapshot": {
-                      "version": 1,
+                      "version": 2,
                       "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-                      "effective_sha256": "bb4e69197a731a46f56da652414f5c0b607c4f3d66b2864343cd9c96efd0de0c",
-                      "snapshot_sha256": "51a6e2931d12c0ac43fe679166396ac7c335c156b7e32ec32dedb4f98e5da4d9",
+                      "effective_sha256": "a91d6125ff79dfbb3352c872f155a61c5035d3a3a488fc384de1478dc6f02e3b",
+                      "snapshot_sha256": "dde88aaa3f73318f5febbb691efacf2877b7a0ea9a32e71f7104754ee0c0d2f3",
                       "values": {
                         "visual_style": "cinematic animation",
                         "style_profile": {},
@@ -4037,7 +4066,8 @@
                         },
                         "scene_camera": {},
                         "seed": 42,
-                        "pipeline.profile_id": "P6"
+                        "pipeline.profile_id": "P6",
+                        "subtitle_delivery": null
                       },
                       "decisions": [
                         {
@@ -4534,6 +4564,13 @@
                           "source": "saved_user_settings",
                           "effective": "P6",
                           "reason": "Сохранённое значение; нового автоматического предложения нет."
+                        },
+                        {
+                          "path": "subtitle_delivery",
+                          "mode": "inherited",
+                          "source": "saved_user_settings",
+                          "effective": null,
+                          "reason": "Сохранённое значение; нового автоматического предложения нет."
                         }
                       ],
                       "layers": [
@@ -4779,6 +4816,7 @@
                   "subtitle_color": "#FFFFFF",
                   "subtitle_position": "bottom",
                   "subtitle_cues": null,
+                  "subtitle_delivery": null,
                   "thumbnail": true,
                   "local_python": "",
                   "local_model_dir": "",
@@ -5006,7 +5044,7 @@
           "per_video_limits_satisfied": true,
           "local_resources_known": false,
           "billing_accounts": {
-            "fal": "8bb96ef8-8832-43c2-86bb-92b5392f107a"
+            "fal": "04ab05fc-9b9f-46ab-ab32-45807fb630e6"
           },
           "actual": {
             "currency": "USD",
@@ -5117,7 +5155,7 @@
       ],
       "accounts": [
         {
-          "account_id": "8bb96ef8-8832-43c2-86bb-92b5392f107a",
+          "account_id": "04ab05fc-9b9f-46ab-ab32-45807fb630e6",
           "provider": "fal",
           "name": "Синтетический общий предел",
           "known": true,
@@ -5151,7 +5189,7 @@
         "available": true,
         "autotube_history_connected": true,
         "month": "2026-10",
-        "as_of": "2026-10-17T22:29:06.020210+00:00",
+        "as_of": "2026-10-17T22:57:18.621346+00:00",
         "channels": [
           {
             "channel_id": "main",
@@ -5378,7 +5416,7 @@
         "economy_policy": "pause",
         "approved_fallbacks": [],
         "limit_scope": "api",
-        "selected_scenario_id": "43018d214849444d8f06919adb791fb2"
+        "selected_scenario_id": "20cff96d479346a1bce8bde53b47c5bd"
       },
       "publishing": {
         "enabled": false,
@@ -5460,10 +5498,10 @@
             "version": 1,
             "policies": {},
             "snapshot": {
-              "version": 1,
+              "version": 2,
               "policy_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-              "effective_sha256": "bb4e69197a731a46f56da652414f5c0b607c4f3d66b2864343cd9c96efd0de0c",
-              "snapshot_sha256": "51a6e2931d12c0ac43fe679166396ac7c335c156b7e32ec32dedb4f98e5da4d9",
+              "effective_sha256": "a91d6125ff79dfbb3352c872f155a61c5035d3a3a488fc384de1478dc6f02e3b",
+              "snapshot_sha256": "dde88aaa3f73318f5febbb691efacf2877b7a0ea9a32e71f7104754ee0c0d2f3",
               "values": {
                 "visual_style": "cinematic animation",
                 "style_profile": {},
@@ -5565,7 +5603,8 @@
                 },
                 "scene_camera": {},
                 "seed": 42,
-                "pipeline.profile_id": "P6"
+                "pipeline.profile_id": "P6",
+                "subtitle_delivery": null
               },
               "decisions": [
                 {
@@ -6062,6 +6101,13 @@
                   "source": "saved_user_settings",
                   "effective": "P6",
                   "reason": "Сохранённое значение; нового автоматического предложения нет."
+                },
+                {
+                  "path": "subtitle_delivery",
+                  "mode": "inherited",
+                  "source": "saved_user_settings",
+                  "effective": null,
+                  "reason": "Сохранённое значение; нового автоматического предложения нет."
                 }
               ],
               "layers": [
@@ -6307,6 +6353,7 @@
           "subtitle_color": "#FFFFFF",
           "subtitle_position": "bottom",
           "subtitle_cues": null,
+          "subtitle_delivery": null,
           "thumbnail": true,
           "local_python": "",
           "local_model_dir": "",
@@ -6323,7 +6370,7 @@
         }
       ],
       "schedule_execution": {
-        "scenario_id": "43018d214849444d8f06919adb791fb2",
+        "scenario_id": "20cff96d479346a1bce8bde53b47c5bd",
         "scenario_month": "2026-10",
         "start_date": null,
         "stop_date": null,
@@ -6332,7 +6379,7 @@
       },
       "monthly_limit_usd": null
     },
-    "scenario_id": "43018d214849444d8f06919adb791fb2",
+    "scenario_id": "20cff96d479346a1bce8bde53b47c5bd",
     "scheduler_started": false,
     "publication_started": false,
     "baseline_preserved": true,

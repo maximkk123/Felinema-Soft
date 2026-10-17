@@ -280,18 +280,22 @@ def test_local_streamed_json_collects_only_complete_sse_and_bounds_tokens(tmp_pa
 def test_local_stream_cancels_during_prefill_without_waiting_for_token(tmp_path):
     import threading,time
     from studio.runtime import Cancelled
-    closed=threading.Event();started=time.monotonic()
+    closed=threading.Event();prefill_started=threading.Event();started=[]
     class SlowStream(httpx.SyncByteStream):
         def __iter__(self):
+            # Start cancellation only once the provider is actually waiting for
+            # its first token. Slow preflight is a different cancellation path.
+            started.append(time.monotonic());prefill_started.set()
             closed.wait(10)
             if False:yield b''
         def close(self):closed.set()
     def cancel():
-        if time.monotonic()-started>.05:raise Cancelled('Cancelled local model')
+        if prefill_started.is_set() and time.monotonic()-started[0]>.05:
+            raise Cancelled('Cancelled local model')
     context=ctx(tmp_path);context.check_cancel=cancel
     transport=httpx.MockTransport(lambda request:httpx.Response(200,stream=SlowStream(),headers={'Content-Type':'text/event-stream'}))
     with pytest.raises(Cancelled):semantic_json('wait',model='local',ctx=context,transport=transport,timeout_seconds=30)
-    assert time.monotonic()-started<2
+    assert prefill_started.is_set() and time.monotonic()-started[0]<2
     assert closed.is_set() and not list((tmp_path/'cache'/'local-llm').glob('*.json'))
 
 

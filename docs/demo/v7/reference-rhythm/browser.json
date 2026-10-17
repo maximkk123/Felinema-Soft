@@ -223,14 +223,14 @@
     "cost": {
       "api_usd": 0,
       "paid_requests": 0,
-      "local_compute_seconds": 0.86
+      "local_compute_seconds": 1.429
     },
     "limitations": [
       "Bounded sample, not exhaustive semantic review.",
       "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
       "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
     ],
-    "digest": "6837440bd6c8716fbd1d4096f4e2d286a784aac57bd0422292e2451ed8f4754f",
+    "digest": "389c6807716d5ba747f78cb5778085b144158d113a6316027ce1a565f64196f6",
     "cache_hit": false,
     "archive_origin": []
   },
@@ -239,7 +239,7 @@
     "revision": 1,
     "title": "Измеренный ритм",
     "analysis_id": "54527d9f91e53d30f796277be774a5d676429563c4301e46b2b7c0d46786dbb6",
-    "analysis_digest": "6837440bd6c8716fbd1d4096f4e2d286a784aac57bd0422292e2451ed8f4754f",
+    "analysis_digest": "389c6807716d5ba747f78cb5778085b144158d113a6316027ce1a565f64196f6",
     "source_sha256": "16dba6bf2ed79fd0a436b268b2cd890f6cd98348118c2dd4bd794e384ae88d2e",
     "interval": [
       0,
@@ -281,17 +281,17 @@
     "cost": {
       "api_usd": 0,
       "paid_requests": 0,
-      "local_compute_seconds": 0.86
+      "local_compute_seconds": 1.429
     },
-    "digest": "93a50b90f06f20551a9bff006a9ecb2835db22c94bced0ecfbe042d10d6baba4",
+    "digest": "02692c2eaf21e6c0de1686876b3662bd4efd37c2a1e07f57db49594def50d973",
     "archive_origin": []
   },
   "preview": {
     "mappings": [
       {
         "version": "reference-rhythm-repeat-v1",
-        "analysis_digest": "6837440bd6c8716fbd1d4096f4e2d286a784aac57bd0422292e2451ed8f4754f",
-        "profile_digest": "93a50b90f06f20551a9bff006a9ecb2835db22c94bced0ecfbe042d10d6baba4",
+        "analysis_digest": "389c6807716d5ba747f78cb5778085b144158d113a6316027ce1a565f64196f6",
+        "profile_digest": "02692c2eaf21e6c0de1686876b3662bd4efd37c2a1e07f57db49594def50d973",
         "block_ids": [
           "gate",
           "harbor"
@@ -311,7 +311,7 @@
         "visual_policy": "restart_existing_media_and_selected_camera_per_shot",
         "source_media_inserted": false,
         "voice_policy": "unchanged_complete_pcm",
-        "digest": "6d6b00032202ed2a10c00a7f521890bb867fb50f903f49a39e9d1cb7f6bacc4c",
+        "digest": "20e4ff5f9b7ae4df7a3d2c874a895ac1f771632582e203c7ad7e8f7cac58fa7f",
         "binding_index": 0
       }
     ],
@@ -321,7 +321,7 @@
         "estimated": true,
         "timing_source": "text_length_or_requested_duration_not_measured_voice",
         "version": "reference-rhythm-repeat-v1",
-        "mapping_digest": "6d6b00032202ed2a10c00a7f521890bb867fb50f903f49a39e9d1cb7f6bacc4c",
+        "mapping_digest": "20e4ff5f9b7ae4df7a3d2c874a895ac1f771632582e203c7ad7e8f7cac58fa7f",
         "block_id": "gate",
         "fps": 24,
         "total_frames": 78,
@@ -432,13 +432,13 @@
           "block_timing_changes": [],
           "visual_handle_frames": 5
         },
-        "digest": "5363e0120794c0e010c3cfabd4efd13714faa6f513c127b909a2a6951a3da48a"
+        "digest": "348779edd8a3f77549d51d5740ae0a6950fe021deca2ffc64a1d6d3dff8615c3"
       },
       {
         "estimated": true,
         "timing_source": "text_length_or_requested_duration_not_measured_voice",
         "version": "reference-rhythm-repeat-v1",
-        "mapping_digest": "6d6b00032202ed2a10c00a7f521890bb867fb50f903f49a39e9d1cb7f6bacc4c",
+        "mapping_digest": "20e4ff5f9b7ae4df7a3d2c874a895ac1f771632582e203c7ad7e8f7cac58fa7f",
         "block_id": "harbor",
         "fps": 24,
         "total_frames": 63,
@@ -534,7 +534,7 @@
           "block_timing_changes": [],
           "visual_handle_frames": 4
         },
-        "digest": "fae30d1662fbd0ba4d4aa89c2be3572498e799119f32e6f011f47b3e9fd21dbd"
+        "digest": "4d3fde14e955c4dfb19c068817c36e0a7ee3a75f66d956a95df3e833ecba8312"
       }
     ],
     "preserved": [
@@ -748,11 +748,17 @@
       "entities": [],
       "scenes": []
     },
+    "world_extraction": {
+      "mode": "off",
+      "max_source_characters": 30000,
+      "max_output_tokens": 8192,
+      "max_cost_usd": 0.5
+    },
     "reference_profiles": [
       {
         "profile_id": "54527d9f91e53d30f796277be774a5d676429563c4301e46b2b7c0d46786dbb6",
         "revision": 1,
-        "digest": "93a50b90f06f20551a9bff006a9ecb2835db22c94bced0ecfbe042d10d6baba4",
+        "digest": "02692c2eaf21e6c0de1686876b3662bd4efd37c2a1e07f57db49594def50d973",
         "fields": [
           "rhythm"
         ],
@@ -761,7 +767,7 @@
           "mode": "repeat_within_block",
           "transition": "crossfade",
           "transition_seconds": 0.05,
-          "accepted_mapping_digest": "6d6b00032202ed2a10c00a7f521890bb867fb50f903f49a39e9d1cb7f6bacc4c"
+          "accepted_mapping_digest": "20e4ff5f9b7ae4df7a3d2c874a895ac1f771632582e203c7ad7e8f7cac58fa7f"
         }
       }
     ],
@@ -849,13 +855,14 @@
     "subtitle_color": "#FFFFFF",
     "subtitle_position": "bottom",
     "subtitle_cues": null,
+    "subtitle_delivery": null,
     "thumbnail": false,
     "local_python": "",
     "local_model_dir": "",
     "local_device": "auto"
   },
-  "job_id": "7b293d3335d54d84b42a4b0945e8195b",
-  "replay_id": "7c0c555ab3ed4ba4ad6cbff53df0d309",
+  "job_id": "082543ab17b84216955ddbb05f9212cb",
+  "replay_id": "657c4918a2dc42aaaf241e5437135337",
   "scenes": [
     {
       "block_id": "harbor",
@@ -892,7 +899,7 @@
         "format": "PNG",
         "has_audio": false,
         "height": 320,
-        "path": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data/cache/story/image/397e64ecc3617921490714de1f11abaa14b7c7f95e83fd55141a0c48923d5f5a/image.png",
+        "path": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/397e64ecc3617921490714de1f11abaa14b7c7f95e83fd55141a0c48923d5f5a/image.png",
         "reference_conditioning_applied": false,
         "sha256": "09d085a7d669054667aef01782ae5f4bdd1c3dae969a55a084cc8cd0d01465e2",
         "source_provider": "demo",
@@ -914,7 +921,7 @@
       "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
       "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Мара зажгла фонарь у тихой гавани.",
       "reference_execution": {
-        "cache_key": "9743e70aff36745a17854f16e845afb877878fb28bcbab312e930867c789cf7b",
+        "cache_key": "dcdd7f0d0fe39a294a2efc3f1c91e514ea450ddb5543d7e39f929df393037fd6",
         "cached": true,
         "metadata": {
           "audio_codec": null,
@@ -966,10 +973,10 @@
             "visual_handle_frames": 3,
             "visual_shots": 4
           },
-          "digest": "f25b1cbd6e6138c02f146f2fc886395650d0e9d825d3c2a89100c4a3f1c5799f",
+          "digest": "7a4e408ce5d44b78fae2e612c6d6829ee88feeb31371942989d64450f4bd4949",
           "duration_seconds": 2.0416666666666665,
           "fps": 24,
-          "mapping_digest": "6d6b00032202ed2a10c00a7f521890bb867fb50f903f49a39e9d1cb7f6bacc4c",
+          "mapping_digest": "20e4ff5f9b7ae4df7a3d2c874a895ac1f771632582e203c7ad7e8f7cac58fa7f",
           "shots": [
             {
               "actual_seconds": 0.5,
@@ -1038,7 +1045,7 @@
       },
       "reference_palette": [],
       "reference_profile_application": {
-        "mapping_digest": "6d6b00032202ed2a10c00a7f521890bb867fb50f903f49a39e9d1cb7f6bacc4c",
+        "mapping_digest": "20e4ff5f9b7ae4df7a3d2c874a895ac1f771632582e203c7ad7e8f7cac58fa7f",
         "motion_fields": [],
         "rhythm_execution": "repeat_within_block",
         "source_media_inserted": false,
@@ -1046,7 +1053,7 @@
       },
       "render_end": 2.0416666666666665,
       "render_start": 0,
-      "rendered_segment": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data/jobs/7c0c555ab3ed4ba4ad6cbff53df0d309/scene-001.mp4",
+      "rendered_segment": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/jobs/657c4918a2dc42aaaf241e5437135337/scene-001.mp4",
       "requested_motion_mode": "camera",
       "source_end": null,
       "source_narration": "Мара зажгла фонарь у тихой гавани.",
@@ -1085,7 +1092,7 @@
               "warnings": []
             },
             "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
-            "source": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav"
           }
         }
       ],
@@ -1103,7 +1110,7 @@
         "render_seconds": 2.0068125,
         "request_revision": null,
         "sha256": "5b2f4441552b4529ce07bcd39510b63a04a4028ddff6b366346ca85822fe6511",
-        "source": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav",
+        "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/d54a6359e9042624f8f5157c5ae965f6e8d99fcae4c3cd8e02630b4bd9affd2b/voice.wav",
         "tempo_ratio": 1
       },
       "voice_revision": 0,
@@ -1152,7 +1159,7 @@
         "format": "PNG",
         "has_audio": false,
         "height": 320,
-        "path": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data/cache/story/image/43fe057bcf1075da93efa0e1c94bd500b60f5279d90b52c50181129005f9633e/image.png",
+        "path": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/image/43fe057bcf1075da93efa0e1c94bd500b60f5279d90b52c50181129005f9633e/image.png",
         "reference_conditioning_applied": false,
         "sha256": "6707e17ee4f675b678753da09f14b38cc4d0b96a3f3e26a794a803b7b71f5c9a",
         "source_provider": "demo",
@@ -1174,7 +1181,7 @@
       "reference_base_motion_prompt": "Subtle breathing, soft wind in the environment, gently moving light. Stable framing; repeatable cyclic motion, no irreversible actions.",
       "reference_base_visual_prompt": "cozy cinematic illustration. Рыжий кот Феликс. Ворота открылись, и путник вернулся домой.",
       "reference_execution": {
-        "cache_key": "2d1253274230cea38ffb9db11780d9536da9eabc1e5588292a662bc31103c82e",
+        "cache_key": "e2e2e2f8fc4cb24d5fea169755bb259394b542dfc5cf45efcf9f0f9b707ce9dc",
         "cached": true,
         "metadata": {
           "audio_codec": null,
@@ -1227,10 +1234,10 @@
             "visual_handle_frames": 4,
             "visual_shots": 5
           },
-          "digest": "5c41fb51b4ca3e93c4383f67033e9d9840013abedce2ef8788c362fc1e8697a9",
+          "digest": "299bc2ac2ffc9cc0b1a4a4eea9b8ee466315732127ff0a418d84e14336b8910c",
           "duration_seconds": 2.7083333333333335,
           "fps": 24,
-          "mapping_digest": "6d6b00032202ed2a10c00a7f521890bb867fb50f903f49a39e9d1cb7f6bacc4c",
+          "mapping_digest": "20e4ff5f9b7ae4df7a3d2c874a895ac1f771632582e203c7ad7e8f7cac58fa7f",
           "shots": [
             {
               "actual_seconds": 0.5,
@@ -1313,7 +1320,7 @@
       },
       "reference_palette": [],
       "reference_profile_application": {
-        "mapping_digest": "6d6b00032202ed2a10c00a7f521890bb867fb50f903f49a39e9d1cb7f6bacc4c",
+        "mapping_digest": "20e4ff5f9b7ae4df7a3d2c874a895ac1f771632582e203c7ad7e8f7cac58fa7f",
         "motion_fields": [],
         "rhythm_execution": "repeat_within_block",
         "source_media_inserted": false,
@@ -1321,7 +1328,7 @@
       },
       "render_end": 4.75,
       "render_start": 2.0416666666666665,
-      "rendered_segment": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data/jobs/7c0c555ab3ed4ba4ad6cbff53df0d309/scene-002.mp4",
+      "rendered_segment": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/jobs/657c4918a2dc42aaaf241e5437135337/scene-002.mp4",
       "requested_motion_mode": "camera",
       "source_end": null,
       "source_narration": "Ворота открылись, и путник вернулся домой.",
@@ -1360,7 +1367,7 @@
               "warnings": []
             },
             "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
-            "source": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav"
+            "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav"
           }
         }
       ],
@@ -1378,7 +1385,7 @@
         "render_seconds": 2.708125,
         "request_revision": null,
         "sha256": "84a4d90398e3c1038416042acc91cc019cadb8bed70e7777f1989a22da27183a",
-        "source": "/workspace/felinema-v7-evidence/browser-transfer-merged-20261017/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav",
+        "source": "/workspace/felinema-v7-evidence/browser-integrated-513beba-all/isolated/data/cache/story/voice/e7c0ca45913a880da63688addfed4a5a1d4a4696249f5b7ed4f79b8611d340a6/voice.wav",
         "tempo_ratio": 1
       },
       "voice_revision": 0,
@@ -1394,5 +1401,5 @@
     }
   ],
   "narration_sha256": "dba2c6585042f46dc00791bb18d3d86c979d9d2b56c1cf45ced2bd66ebd3fe0f",
-  "output_sha256": "36f342cd5cfbb59e042630990a2c43df2be74323ee22c7fbccc5c9f311d4b561"
+  "output_sha256": "7be91fbed6806803b1eb624adbef7cad344120f97948661c2289242c3adc5081"
 }

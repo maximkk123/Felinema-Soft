@@ -1484,3 +1484,34 @@ guard — перед aerender. Доказательства: `docs/demo/v7/ae-pr
 Native layer/mask контракт с реальным видео A/B и контролами; real Adobe
 inventory/quality остаётся внешней проверкой.
 
+
+## 2026-10-17 — immutable 0.9.2 tag and integrated validation
+
+Новый tag v0.9.2 (dbd4ae1340d77613c17225e2f4ffa805ed0facb1) атомарно
+отправлен вместе с main; remote SHA проверен. Старые теги не изменены.
+Точный source snapshot прошёл Ubuntu 24.04: 1276 passed, 2 optional skips,
+0 failed /582.61s. API/worker/FFmpeg headless прошёл; source archive inspected.
+Полные XML, artifact SHA, Dockerfile и tag receipt: docs/demo/v7/release-0.9.2-final.
+Публикация GitHub Release ещё ожидает receipt CI, Windows не проверен.
+Предыдущие source CI ошибки сохранены; v0.9.0 Windows cancelled/publication
+skipped, причина отмены в доступном receipt отсутствует. Полное ТЗ не закрыто.
+
+Объединённый dev snapshot 513beba проходит отдельные full Ubuntu и fresh-store
+Chromium suites. В Docker отсутствует Node: отдельный прогон того же snapshot
+с readonly Node24 дал75 passed/51.00s без skips; это JSX contract, не Adobe.
+Root profile/font/AE integration17 passed/45.58s. Следующий шаг — разобрать
+весь full-suite результат, объединить новые Story/money/film/layer изменения,
+продолжить требования и подтвердить actual publication точного тега.
+
+Full Chromium на513beba завершён с ошибками, исходные XML/logs сохранены в
+docs/demo/v7/integrated-513beba-browser-first. Обнаружены: неоднозначные subtitle
+locators после profile v2 (исправляет claims), nested Faceless rebuild передаёт
+в receipt целый workspace вместо Story (исправляет audit_b2), cold branding
+catalog/kit задержки, отсутствие срока prepaid в старом budget fixture и гонка
+счётчика pronunciation POST с фоновым read-only estimate. Проверки не ослабляются:
+причины разбираются отдельно, полный первый прогон не считается успешным.
+
+Отдельно устранена недетерминированность prefill-cancel test: таймер запускается
+после фактического входа stream в ожидание первого токена, закрытие и задержка
+до2s по-прежнему обязательны.28 provider tests passed/5.96s. Production cancellation
+не изменена; ранняя отмена до транспорта не подменяет проверку prefill.

@@ -1,34 +1,35 @@
 {
   "scope": "Standalone Story revision ZIP, fresh immediate cache_only. Procedural motion is not AI object motion or paid visual quality evidence.",
   "exported": {
-    "archive_id": "04a3dc9f392947bbb6b714d7828ac751",
-    "sha256": "74e4062af24b8b73f774791bb03eabc283b408fdf1141cfbf3e8f3e459295f9b",
-    "bytes": 2105098,
-    "manifest_digest": "1e4ee1780c9dc980a38562351745dabffa6eca2161ff7b62ef34d2229a82e331",
+    "archive_id": "7ecdeec83b29439a8ca5bf106b9d3041",
+    "sha256": "77a8f1ea1e84b36e8526fe495f61cb4038e737010bb0694e933f646e460a92f2",
+    "bytes": 2108157,
+    "manifest_digest": "30a7041db59bc231ba0bd6ae4d4573df01faa4ee12da7b834c7ca9b00ae8638e",
     "cache_entries": 9,
     "paid_calls": 0,
-    "url": "/api/story/archives/exports/04a3dc9f392947bbb6b714d7828ac751"
+    "url": "/api/story/archives/exports/7ecdeec83b29439a8ca5bf106b9d3041"
   },
   "inspected": {
-    "archive_sha256": "74e4062af24b8b73f774791bb03eabc283b408fdf1141cfbf3e8f3e459295f9b",
-    "manifest_digest": "1e4ee1780c9dc980a38562351745dabffa6eca2161ff7b62ef34d2229a82e331",
-    "source_job_id": "55d6760ae4274fada71899c277d2f3a6",
+    "archive_sha256": "77a8f1ea1e84b36e8526fe495f61cb4038e737010bb0694e933f646e460a92f2",
+    "manifest_digest": "30a7041db59bc231ba0bd6ae4d4573df01faa4ee12da7b834c7ca9b00ae8638e",
+    "source_job_id": "fded636d87c14450903eff1a839a9255",
     "title": "Перенос готового Story",
     "cache_entries": 9,
     "profiles_included": true,
+    "factual_proof_included": false,
     "authentication": "external_history_not_authenticated",
     "requires_explicit_acceptance": true,
     "paid_calls": 0,
     "source_files_preserved": true,
     "ready_to_generate": false,
-    "upload_id": "ee82bb2207cc4c96990a54aa4e6d788e"
+    "upload_id": "cf5de496f31f43e18aa97bcf2c0908c5"
   },
-  "imported_job_id": "8ac380681e8346f28f2deadd6126bbda",
-  "rebuilt_job_id": "de403a0340514a33a506c92029e0b25d",
+  "imported_job_id": "363bfbaf09344d1d8f74ae23873468d2",
+  "rebuilt_job_id": "0504eb5a3d63448c8166448b87cee7a8",
   "reference_profile": {
     "id": "9cbed17ba5b3ded303542cb6af2dc7c2f7ecde1be30b2596778ea44dda1221d1",
     "revision": 1,
-    "digest": "96872be9b389857d31c8eb89a47b28d25249a4dcf7da47d20a13c7772b285ec3"
+    "digest": "b68706a3e410ef44acb6ea8e047a889ebfb314c81ef7de554d239df7628ce913"
   },
   "cache_hits": {
     "audio": 2,
