@@ -67,3 +67,21 @@ Initial unsupported baseline and three expanded-test fixture mistakes remain rec
 Native regression is recorded separately in `native-regression.xml`. Editorial/source
 search response fixtures are synthetic; real upstream search/model quality, native
 Windows, paid 4K and artistic object-motion quality remain unverified here.
+
+Native dispatch/lineage correction (2026-10-17): the original source fixture now
+uses actual `AutoTubeService._dispatch`, including historical channel/budget/course/
+network context. Its exact known fields must match the frozen episode snapshot;
+none become active permissions in the imported job. A copied public execution_context
+is insufficient: native rebuild alone issues a persisted `story_factual_lineage`
+nonce tied to unique external_id, source revision/config/context hashes and child
+preparation identity. An interrupted enqueue reuses its receipt; copied contexts
+with another job ID, source changes and missing receipts fail before providers.
+Parent→child→grandchild real cache-only replay is tested.
+
+Final focused suite: 35 passed / 107.45s; native-dispatch browser: 1 passed / 13.3s.
+`tests/support/factual_story_archive_fixture.py --directory <fresh-fixture-root>`
+builds the real source data and source-info.json without prior manual state. Start
+its source API with `<fresh-fixture-root>/source`, set FELINEMA_FACTUAL_BROWSER_FIXTURE
+to the fixture root, and give the browser a distinct empty target API/data directory.
+The helper contains no real credentials or upstream API calls. A prior source folder
+is refused. Root browser runner owns group orchestration.

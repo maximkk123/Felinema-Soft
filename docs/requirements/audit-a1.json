@@ -1161,7 +1161,8 @@
         "autotube/factual_spoken.py",
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
-        "frontend/tests/factual-story-archives-v7.spec.ts"
+        "frontend/tests/factual-story-archives-v7.spec.ts",
+        "tests/support/factual_story_archive_fixture.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -1198,7 +1199,9 @@
           "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
           "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
           "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
-          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
+          "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
+          "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
         }
       },
       "missing_work_or_blockers": [
@@ -3679,7 +3682,8 @@
         "autotube/factual_spoken.py",
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
-        "frontend/tests/factual-story-archives-v7.spec.ts"
+        "frontend/tests/factual-story-archives-v7.spec.ts",
+        "tests/support/factual_story_archive_fixture.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3716,7 +3720,9 @@
           "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
           "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
           "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
-          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
+          "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
+          "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
         }
       },
       "missing_work_or_blockers": [
@@ -3758,7 +3764,8 @@
         "autotube/factual_spoken.py",
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
-        "frontend/tests/factual-story-archives-v7.spec.ts"
+        "frontend/tests/factual-story-archives-v7.spec.ts",
+        "tests/support/factual_story_archive_fixture.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3795,7 +3802,9 @@
           "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
           "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
           "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
-          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
+          "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
+          "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
         }
       },
       "missing_work_or_blockers": [
@@ -3890,7 +3899,8 @@
         "autotube/factual_spoken.py",
         "autotube/workflows.py",
         "tests/test_factual_story_archives_v7.py",
-        "frontend/tests/factual-story-archives-v7.spec.ts"
+        "frontend/tests/factual-story-archives-v7.spec.ts",
+        "tests/support/factual_story_archive_fixture.py"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -3927,7 +3937,9 @@
           "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
           "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
           "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
-          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review.",
+          "native_dispatch_and_receipt": "docs/requirements/evidence/factual-transfer/lineage.xml; 35 passed / 107.45s; actual _dispatch, source frozen context equality, server-issued DB receipt, forged public contexts rejected, child/grandchild cache-only",
+          "fresh_builder_browser": "docs/requirements/evidence/factual-transfer/native-dispatch-browser.xml; 1 passed / 13.3s; tests/support/factual_story_archive_fixture.py"
         }
       },
       "missing_work_or_blockers": [

@@ -147,3 +147,15 @@ proof и source bytes, подменённые даты/ID/пути/секрет�
 frontend/tests/factual-story-archives-v7.spec.ts. Артефакты:
 docs/requirements/evidence/factual-transfer/. Native factual/standalone/archive
 регрессия сохранена отдельно. Точное описание: STORY_FACTUAL_TRANSFER_CONTRACT.md.
+
+Уточнение native dispatch: исходный factual пример теперь проходит настоящий
+AutoTubeService._dispatch с его channel/budget/network snapshot. Архив сверяет
+точный исторический context со frozen episode, затем оставляет его только в
+истории. Public execution_context из /api/jobs не выдаёт право на lineage:
+серверный rebuild endpoint записывает DB receipt с nonce, unique external_id,
+source revision/config/context SHA и child preparation identity. Child/grandchild
+перепроверяют receipt; чужая копия context и изменение исходной версии блокируются.
+Final focused tests: 35 passed / 107.45s; новый browser: 1 passed / 13.3s. CLI builder
+`tests/support/factual_story_archive_fixture.py --directory <new-directory>` делает
+воспроизводимый реальный исходный Story для dedicated browser group без предыдущего
+ручного запуска. Исторические отчёты и текущие native-dispatch/lineage JUnit сохранены.

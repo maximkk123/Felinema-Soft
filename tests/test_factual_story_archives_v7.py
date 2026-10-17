@@ -37,7 +37,10 @@ def completed_factual(tmp_path,monkeypatch,*,asset=False,search=False):
             return workflow._write(checkpoint,{'sources':rows,'method':'declared saved search response fixture; no live search performed'})
         monkeypatch.setattr('autotube.workflows.Workflow.search',saved_search)
     service,_,episode,payload,calls=prepare(directory,monkeypatch,policy_changes=policy_changes)
-    source=Store(directory);job=source.enqueue(payload);settings=StoryConfig.model_validate(job['config'])
+    source=Store(directory);service.enqueue=source.enqueue
+    job=service._dispatch(service.episode(episode['id']));settings=StoryConfig.model_validate(job['config'])
+    assert job['execution_context']['autotube_episode_id']==episode['id']
+    assert job['execution_context']['channel_daily_limit_usd']>0
     root=directory/'jobs'/job['id'];root.mkdir(parents=True)
     atomic_json(root/'config.json',{key:job[key] for key in ('mode','kind','config','execution_context')})
     result=run_story(settings,root,JobContext(directory,job['id'],source.asset,lambda:False,lambda *_:None,execution_context=job['execution_context']))
@@ -83,6 +86,8 @@ def test_completed_factual_source_and_final_proof_survive_fresh_immediate_cache_
     imported=receipt['job'];assert imported['id']!=job['id']
     assert imported['execution_context']['factual_review']==job['execution_context']['factual_review']
     assert imported['execution_context']['publish_policy']=='never'
+    from studio.story_factual_archives import DISPATCH_FIELDS
+    assert not set(imported['execution_context'])&DISPATCH_FIELDS
     assert imported['config']['generation_policy']=='cache_only' and not imported['config']['paid_generation_approved']
     client=TestClient(app,headers={'X-Felinema':'1'})
     response=client.post('/api/story/jobs/'+imported['id']+'/rebuild',json={'config':imported['config'],'request_id':str(uuid4())})
@@ -228,3 +233,64 @@ def test_factual_install_crash_keeps_origin_and_retry_converges(completed_factua
     proof=sealed/'documents/final-spoken/accepted.json';proof.write_text('{}')
     with pytest.raises(Conflict,match='not overwritten'):import_job_archive(store,path,expected_sha256=exported['sha256'],accept_external_history=True)
     assert proof.read_text()=='{}' and len(store.jobs())==1
+
+
+@pytest.mark.parametrize('field',['channel_id','autotube_episode_id','channel_daily_limit_usd','network_snapshot','course_snapshot','publish_policy'])
+def test_original_dispatch_context_is_bound_to_exact_frozen_snapshot(completed_factual_cases,tmp_path,field):
+    from test_story_job_archives_v7 import altered_archive
+    path,_=archive_of(completed_factual_cases['url'])
+    def mutate(files,manifest):
+        value=json.loads(files['revision-config.json']);context=value['execution_context']
+        context[field]={'id':'foreign'} if field.endswith('snapshot') else 99999 if field.endswith('_usd') else 'scheduled' if field=='publish_policy' else 'foreign'
+        files['revision-config.json']=json.dumps(value).encode()
+    hostile=altered_archive(path,tmp_path/'dispatch.zip',mutate);store=Store(tmp_path/'fresh')
+    with pytest.raises(ValueError,match='Historical AutoTube dispatch'):import_job_archive(store,hostile,expected_sha256=file_hash(hostile),accept_external_history=True)
+    assert not store.jobs() and not list((store.directory/'cache/story-factual').rglob('manifest.json'))
+
+
+def test_copied_public_lineage_cannot_create_new_factual_job_and_source_mutation_blocks_replay(completed_factual_cases,tmp_path,monkeypatch):
+    from autotube.factual_spoken import check_preparation_binding
+    from studio.store import encoded
+    from studio.story_factual_archives import LINEAGE_KEY,issue_lineage
+    path,exported=archive_of(completed_factual_cases['url'])
+    app=create_app(tmp_path/'fresh');store=app.state.store
+    source=import_job_archive(store,path,expected_sha256=exported['sha256'],accept_external_history=True)['job']
+    client=TestClient(app,headers={'X-Felinema':'1'});request_id=str(uuid4())
+    # A receipt persisted before an interrupted enqueue converges on the same nonce.
+    pending=issue_lineage(store.directory,source,StoryConfig.model_validate(source['config']),f"story-rebuild:{source['id']}:{request_id}")
+    reply=client.post('/api/story/jobs/'+source['id']+'/rebuild',json={'config':source['config'],'request_id':request_id})
+    assert reply.status_code==200,reply.text
+    child=reply.json();assert child['execution_context'][LINEAGE_KEY]==pending
+    duplicate=client.post('/api/story/jobs/'+source['id']+'/rebuild',json={'config':source['config'],'request_id':request_id})
+    assert duplicate.status_code==200 and duplicate.json()['id']==child['id']
+    no_requests(monkeypatch)
+    def checked(job):
+        return check_preparation_binding(StoryConfig.model_validate(job['config']),JobContext(store.directory,job['id'],store.asset,lambda:False,lambda *_:None,execution_context=job['execution_context']))
+    checked(child)
+    # /api/jobs accepts public contexts. A new external ID must not reuse the server receipt.
+    forged=client.post('/api/jobs',json={'mode':'story','config':child['config'],'execution_context':child['execution_context'],'external_id':'forged:'+str(uuid4())})
+    assert forged.status_code==200,forged.text
+    with pytest.raises(ValueError,match='receipt belongs to another job'):checked(forged.json())
+    # Copying the older unreceipted public parent pointer is also insufficient.
+    context=dict(source['execution_context'],story_rebuild_source_job_id=source['id'])
+    unbound=store.enqueue({'mode':'story','config':source['config'],'execution_context':context})
+    with pytest.raises(ValueError,match='no server-issued'):checked(unbound)
+    with store.connection(write=True) as db:db.execute('UPDATE jobs SET revision=revision+1 WHERE id=?',(source['id'],))
+    with pytest.raises(ValueError,match='source revision or context changed'):checked(child)
+
+
+def test_real_child_and_grandchild_keep_server_owned_lineage_without_generators(completed_factual_cases,tmp_path,monkeypatch):
+    path,exported=archive_of(completed_factual_cases['url'])
+    app=create_app(tmp_path/'fresh');store=app.state.store
+    source=import_job_archive(store,path,expected_sha256=exported['sha256'],accept_external_history=True)['job']
+    client=TestClient(app,headers={'X-Felinema':'1'});no_requests(monkeypatch)
+    roots=[]
+    for _ in range(2):
+        response=client.post('/api/story/jobs/'+source['id']+'/rebuild',json={'config':source['config'],'request_id':str(uuid4())})
+        assert response.status_code==200,response.text
+        child=response.json();root=store.directory/'jobs'/child['id']
+        result=run_story(StoryConfig.model_validate(child['config']),root,JobContext(store.directory,child['id'],store.asset,lambda:False,lambda *_:None,execution_context=child['execution_context']))
+        assert result['cache_hits']['audio']==1 and result['cache_hits']['images']==1
+        store.finish_job(child['id'],'completed',result=result);source=store.job(child['id']);roots.append(root)
+    assert (roots[0]/'spoken-review.json').read_bytes()==(roots[1]/'spoken-review.json').read_bytes()
+    assert file_hash(roots[0]/'narration.wav')==file_hash(roots[1]/'narration.wav')

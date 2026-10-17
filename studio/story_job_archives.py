@@ -25,7 +25,7 @@ from .store import Conflict,encoded,timestamp
 from .story_reference_archives import (Strict,Blob,MAX_BYTES,MAX_MANIFEST,SHA,
     _json,_copy_new,_lock,ArchiveRequest,ArchiveImport,export_archive,inspect_archive,import_archive)
 from .story_reference_analysis import file_hash,digest
-from .story_factual_archives import FactualClosure
+from .story_factual_archives import FactualClosure,DISPATCH_FIELDS
 
 NATIVE_FILE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,180}$')
 CACHE_DIR=re.compile(r'^(?:image|motion|reference-montage|voice|voice/phrase-cache|hook-voice|hook-voice/phrase-cache|prepared-script|thumbnail-source|stages/[a-z][a-z0-9_-]{0,70})/[a-f0-9]{64}$')
@@ -74,13 +74,13 @@ def _supported(value,*,factual=False):
         raise ValueError('Перенос подтверждения извлечённого мира ещё не поддержан: нужны точный источник, история кандидата и проверяемое решение. Исходный Story сохранён; подтверждение не удаляется и не подделывается.')
     context=value.get('execution_context',{})
     safe_context={'publish_policy','story_rebuild_source_job_id','pipeline_frozen','story_archive_import'}
-    if factual:safe_context.add('factual_review')
+    if factual:safe_context|={'factual_review',*DISPATCH_FIELDS}
     if set(value)!={'id','mode','kind','revision','config','execution_context'}:
         raise ValueError('Неизвестный контракт исходного задания архива.')
     if value.get('mode')!='story' or config.mode!='story' or (not factual and (config.channel_id or config.episode_id)) or set(context)-safe_context:
         raise ValueError('Этот тип Story или execution context пока не поддерживает перенос. Исходное задание и его доказательства сохранены; чужие полномочия не импортируются.')
     if factual and not context.get('factual_review'):raise ValueError('Factual proof has no native execution binding')
-    if ('publish_policy' in context and context['publish_policy']!='never') or ('pipeline_frozen' in context and type(context['pipeline_frozen']) is not bool):
+    if ('publish_policy' in context and context['publish_policy'] not in ({'never','scheduled'} if factual else {'never'})) or ('pipeline_frozen' in context and type(context['pipeline_frozen']) is not bool):
         raise ValueError('Архив не переносит полномочия выполнения или публикации.')
     if 'story_rebuild_source_job_id' in context and not re.fullmatch(r'[a-f0-9]{32}',str(context['story_rebuild_source_job_id'])):
         raise ValueError('Некорректная ссылка на исходное задание; чужое задание не импортируется.')
@@ -321,7 +321,7 @@ def _stage_job_contents(store,path,staging):
         documents[name]=_json(source.read_bytes())
     source=documents['revision-config.json'];config=_supported(source,factual=manifest.portable.factual is not None)
     if manifest.portable.factual:
-        from .story_factual_archives import validate_closure
+        from .story_factual_archives import validate_closure,validate_dispatch_context
         closure=manifest.portable.factual;proof_root=staging/'factual-documents';proof_root.mkdir()
         for name,row in closure.files.items():
             destination=contained_file(proof_root,name,required=False);destination.parent.mkdir(parents=True,exist_ok=True)
@@ -330,6 +330,7 @@ def _stage_job_contents(store,path,staging):
         view,_=validate_closure(closure,proof_root,assets,config,store.directory)
         if view._read('factual-render-binding.json')!=source['execution_context']['factual_review']:
             raise ValueError('Factual closure does not match the source execution binding')
+        validate_dispatch_context(source['execution_context'],closure)
         _check_tokens(closure.model_dump(),set())
     if source['id']!=manifest.job_id or source['revision']!=manifest.revision:raise ValueError('Revision ZIP относится к другому исходному заданию.')
     from autotube.story import _completed_story_identity

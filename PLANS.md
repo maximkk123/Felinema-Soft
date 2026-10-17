@@ -1365,3 +1365,35 @@ acceptance, AE или перенос внешнего font asset ID в архи�
 Независимый read-only review world_finish подтвердил source-before-restore guard,
 полный SHA bundle identity, изоляцию одинаковых family names и отсутствие нового
 paid-generation пути в cache_only; визуальную/Windows приёмку review не подменяет.
+
+## 17 октября — native AutoTube dispatch и серверное владение sealed rebuild
+
+После checkpoint630ac16 собственный boundary review обнаружил два конкретных
+ограничения: source fixture шёл из native _payload, а реальный _dispatch добавляет
+channel/budget/course/network context; кроме того /api/jobs принимает public context,
+поэтому одной цепочки story_rebuild_source_job_id недостаточно. Первый случай давал
+безопасный отказ; второй не разрешал оплату, но не доказывал server-owned lineage.
+
+Исправлено: строгий whitelist всех исторических dispatch полей с exact frozen
+snapshot сравнением; импорт активирует только cache_only/paid=false/publish=never,
+исторические полномочия остаются inert. Native rebuild теперь до enqueue выдаёт
+persisted DB receipt (nonce + unique external_id + source revision/config/context
+SHA + child preparation identity). Retry после receipt-before-enqueue возвращает
+тот же nonce; copied public context с чужим job/external_id, старый unreceipted
+parent pointer, изменение исходной revision и semantic preparation отклоняются.
+Parent→child→grandchild реально пересобраны без новых генераторов, исходные слова
+и WAV SHA совпадают. World extraction receipts и их ZIP guard остаются отдельными.
+
+Проверено: actual _dispatch scope33 passed/78.82s, final receipt suite35 passed/107.45s,
+checked-in fresh builder CLI, затем Chromium source export→fresh import→real worker
+1 passed/13.3s, full media decode. tests/support/factual_story_archive_fixture.py
+создаёт source/ и source-info.json из пустой папки; реальные API/store + FFmpeg,
+редакционные ответы явно synthetic. Parent root получил точный contract для своего
+verify_browser_groups.py; runner не редактировался. Собственные API8813/8814 остановлены.
+Доказательства native-dispatch/lineage и новый browser report сохранены в factual-transfer.
+
+Следующий шаг после root merge: следующий migration gap; approved course, повторный
+sealed re-export, edited/manual/extraction/external asset history остаются открыты.
+Также сделан read-only review font fallback для forecast_finish: source SHA before
+restore, runtime alias и bundle identity проверены по коду, нового blocker в scope
+не найдено; visual/Windows готовность этим review не заявлена.

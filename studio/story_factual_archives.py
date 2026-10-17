@@ -23,6 +23,9 @@ BASE_FILES={'review-input.json','researcher.json','quality.json','claim-ledger.j
             'final-spoken/input.json','final-spoken/review-input.json','final-spoken/researcher.json','final-spoken/quality.json',
             'final-spoken/claim-ledger.json','final-spoken/quality_report.json','final-spoken/accepted.json'}
 PUBLISHER_FILES={'final-preparation/publisher-request.json','final-preparation/publisher.json','final-preparation/publisher-proof.json'}
+LINEAGE_KEY='sealed_factual_lineage'
+DISPATCH_FIELDS={'channel_id','autotube_episode_id','media_reuse_policy','channel_daily_limit_usd','channel_monthly_limit_usd',
+                 'channel_timezone','workspace_monthly_limit_usd','course_snapshot','network_snapshot'}
 
 
 class FrozenEpisode(Strict):
@@ -159,6 +162,25 @@ def validate_closure(closure,documents_root,asset_paths,story,data_dir,ctx=None)
     return view,original
 
 
+def validate_dispatch_context(context,closure):
+    """Historical native dispatch authority is verified, then never activated."""
+    present=set(context)&DISPATCH_FIELDS
+    if not present:return  # Earlier native _payload-only jobs remain readable.
+    frozen=closure.episode.config;channel=frozen.get('channel_profile')
+    if present!=DISPATCH_FIELDS or not isinstance(channel,dict):
+        raise ValueError('Incomplete historical AutoTube dispatch context')
+    expected={'channel_id':channel['id'],'autotube_episode_id':closure.episode.id,
+              'media_reuse_policy':channel.get('media_reuse_policy','unused_intervals'),
+              'channel_daily_limit_usd':channel['budget']['daily_limit_usd'],
+              'channel_monthly_limit_usd':channel['budget']['monthly_limit_usd'],
+              'channel_timezone':channel['timezone'],'workspace_monthly_limit_usd':frozen['config']['budget']['monthly_limit_usd'],
+              'course_snapshot':frozen.get('course'),'network_snapshot':frozen.get('network_profile'),
+              'publish_policy':frozen.get('publish_policy','never')}
+    actual={key:context.get(key) for key in expected}
+    if channel['id']!=closure.episode.channel or digest(actual)!=digest(expected):
+        raise ValueError('Historical AutoTube dispatch context differs from its frozen episode/channel snapshot')
+
+
 def collect_closure(store,job,story):
     """Read one completed episode and its exact proof; never export scheduler DB."""
     from autotube.service import AutoTubeService
@@ -192,6 +214,7 @@ def collect_closure(store,job,story):
     value={'version':1,'authentication':'external_history_not_authenticated','episode':selected,'files':files,'assets':assets}
     value['digest']=closure_digest(value);closure=FactualClosure.model_validate(value)
     validate_closure(closure,folder,asset_paths,story,store.directory)
+    validate_dispatch_context(job['execution_context'],closure)
     if _json((folder/'factual-render-binding.json').read_bytes())!=binding:raise ValueError('Factual execution context differs from the original binding')
     return closure,blobs
 
@@ -227,6 +250,61 @@ def install_closure(directory,closure,blobs,origin):
     if not manifest.exists():atomic_json(manifest,expected)
 
 
+def _lineage_pins(job):
+    return {'source_job_id':job['id'],'source_revision':job['revision'],
+            'source_config_sha256':digest(job['config']),
+            'source_execution_context_sha256':digest(job.get('execution_context') or {})}
+
+
+def issue_lineage(directory,source,config,external_id):
+    """Only the native rebuild route issues receipts; public context is not authority."""
+    if not source.get('execution_context',{}).get('sealed_factual'):return None
+    from uuid import uuid4
+    from .job_revisions import _edit_lock
+    from .store import Store,Conflict
+    from .runtime import JobContext
+    store=Store(directory)
+    with _edit_lock(Path(directory)/'jobs'/source['id']):
+        current=store.job(source['id'])
+        if current['status'] in {'queued','running'} or _lineage_pins(current)!=_lineage_pins(source):
+            raise Conflict('Sealed factual source changed while preparing a local rebuild')
+        context=current['execution_context']
+        load_sealed_workflow(config,JobContext(Path(directory),current['id'],store.asset,lambda:False,lambda *_:None,execution_context=context))
+        from autotube.factual_spoken import preparation_identity
+        receipt={'version':1,'external_id':external_id,'child_preparation_sha256':preparation_identity(config),**_lineage_pins(current)}
+        with store.connection(write=True) as db:
+            db.execute('CREATE TABLE IF NOT EXISTS story_factual_lineage(token TEXT PRIMARY KEY,external_id TEXT UNIQUE NOT NULL,receipt_json TEXT NOT NULL)')
+            prior=db.execute('SELECT token,receipt_json FROM story_factual_lineage WHERE external_id=?',(external_id,)).fetchone()
+            if prior:
+                if _json(prior['receipt_json'])!=receipt:raise Conflict('This rebuild request is already bound to different factual source history')
+                token=prior['token']
+            else:
+                token=uuid4().hex
+                db.execute('INSERT INTO story_factual_lineage VALUES(?,?,?)',(token,external_id,json.dumps(receipt,sort_keys=True)))
+    return {'token':token,**receipt}
+
+
+def _validate_lineage_receipt(store,job,previous,config):
+    from .store import Conflict
+    from autotube.factual_spoken import preparation_identity
+    import re
+    claim=job.get('execution_context',{}).get(LINEAGE_KEY)
+    if not isinstance(claim,dict) or not re.fullmatch(r'[a-f0-9]{32}',str(claim.get('token',''))):
+        raise Conflict('Sealed factual child has no server-issued rebuild receipt')
+    with store.connection() as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='story_factual_lineage'").fetchone():
+            raise Conflict('Server-issued factual rebuild receipts are missing')
+        row=db.execute('SELECT receipt_json FROM story_factual_lineage WHERE token=?',(claim['token'],)).fetchone()
+    if not row:raise Conflict('Unknown server-issued factual rebuild receipt')
+    receipt=_json(row['receipt_json'])
+    if claim!={'token':claim['token'],**receipt} or job.get('external_id')!=receipt['external_id'] or receipt['source_job_id']!=previous['id']:
+        raise Conflict('Factual rebuild receipt belongs to another job or was changed')
+    if _lineage_pins(previous)!={key:receipt.get(key) for key in _lineage_pins(previous)}:
+        raise Conflict('Factual source revision or context changed after the rebuild was queued')
+    if preparation_identity(config)!=receipt['child_preparation_sha256']:
+        raise Conflict('Factual child preparation changed after its server-issued rebuild receipt')
+
+
 def load_sealed_workflow(config,ctx):
     """Only a locally installed archive lineage can activate the proof view."""
     from .store import Store
@@ -243,6 +321,8 @@ def load_sealed_workflow(config,ctx):
         raise ValueError('Sealed factual replay lacks its local import receipt')
     store=Store(directory);job=store.job(ctx.job_id);visited=set()
     binding=ctx.execution_context.get('factual_review')
+    if ctx.execution_context.get(LINEAGE_KEY)!=job.get('execution_context',{}).get(LINEAGE_KEY):
+        raise ValueError('Factual runtime lineage differs from the persisted local job')
     while True:
         if job['id'] in visited or len(visited)>=50:raise ValueError('Invalid sealed factual local rebuild lineage')
         visited.add(job['id']);context=job.get('execution_context',{})
@@ -251,7 +331,10 @@ def load_sealed_workflow(config,ctx):
         if job['id']==intent['local_job_id']:break
         previous=context.get('story_rebuild_source_job_id')
         if not previous:raise ValueError('Sealed factual replay has no imported source lineage')
-        job=store.job(previous)
+        previous=store.job(previous)
+        from autotube.models import StoryConfig
+        _validate_lineage_receipt(store,job,previous,config if job['id']==ctx.job_id else StoryConfig.model_validate(job['config']))
+        job=previous
     if job['external_id']!='story-archive:'+sealed['archive_sha256']:
         raise ValueError('Sealed factual source is not the accepted archive job')
     root=contained_file(directory,'cache/story-factual/'+sealed['digest']+'/manifest.json').parent
