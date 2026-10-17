@@ -280,7 +280,9 @@ def main(argv: list[str] | None = None) -> int:
         sys.argv = [f"studio.{arguments.engine}", *remaining]
         if arguments.data_dir and arguments.engine in {"api", "worker"}:
             sys.argv.extend(["--data-dir", str(arguments.data_dir)])
-        runpy.run_module(f"studio.{arguments.engine}", run_name="__main__")
+        # Pydantic resolves postponed annotations through sys.modules. Match
+        # `python -m`: the running engine must own __main__ for its lifetime.
+        runpy.run_module(f"studio.{arguments.engine}", run_name="__main__", alter_sys=True)
         return 0
     if arguments.install:
         from desktop.install import main as install_main

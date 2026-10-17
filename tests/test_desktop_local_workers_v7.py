@@ -23,10 +23,10 @@ def test_frozen_asr_command_selects_internal_engine_and_preserves_request(tmp_pa
     recorded = []
     monkeypatch.setattr(app, "configure_environment", lambda _: None)
     monkeypatch.setattr(app, "configure_logging", lambda *args: None)
-    monkeypatch.setattr(app.runpy, "run_module", lambda name, run_name: recorded.append((name, run_name, list(sys.argv))))
+    monkeypatch.setattr(app.runpy, "run_module", lambda name, run_name, alter_sys: recorded.append((name, run_name, alter_sys, list(sys.argv))))
     monkeypatch.setattr(sys, "argv", ["Felinema.exe"])
     assert app.main(command[1:]) == 0
-    assert recorded == [("studio.local_asr_worker", "__main__", ["studio.local_asr_worker", str(request)])]
+    assert recorded == [("studio.local_asr_worker", "__main__", True, ["studio.local_asr_worker", str(request)])]
 
 
 def test_desktop_asr_dispatch_runs_actual_worker_and_commits_result(tmp_path):

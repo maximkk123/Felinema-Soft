@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="30" time="1.939" timestamp="2026-10-17T21:02:20.974323+00:00" hostname="289de4c015c2"><testcase classname="tests.test_desktop_api_dispatch_v7" name="test_desktop_engine_api_can_validate_and_enqueue_story" time="0.969" /><testcase classname="tests.test_desktop_local_workers_v7" name="test_frozen_asr_command_selects_internal_engine_and_preserves_request" time="0.001" /><testcase classname="tests.test_desktop_local_workers_v7" name="test_desktop_asr_dispatch_runs_actual_worker_and_commits_result" time="0.267" /><testcase classname="tests.test_desktop_local_workers_v7" name="test_external_image_worker_source_executes_isolated_from_checkout" time="0.065" /><testcase classname="tests.test_desktop_local_workers_v7" name="test_package_runtime_requirements_match_native_binary_and_keep_windows_voice_mandatory[Felinema.exe-.exe]" time="0.002" /><testcase classname="tests.test_desktop_local_workers_v7" name="test_package_runtime_requirements_match_native_binary_and_keep_windows_voice_mandatory[Felinema-]" time="0.001" /><testcase classname="tests.test_desktop" name="test_single_instance_uses_os_lock_and_recovers" time="0.000" /><testcase classname="tests.test_desktop" name="test_user_data_override_and_legacy" time="0.000" /><testcase classname="tests.test_desktop" name="test_install_verifies_bytes_preserves_user_data_and_repairs" time="0.021" /><testcase classname="tests.test_desktop" name="test_corrupt_payload_fails_before_copy" time="0.005" /><testcase classname="tests.test_desktop" name="test_hash_mismatch_even_with_same_size" time="0.006" /><testcase classname="tests.test_desktop" name="test_installer_rejects_unsafe_manifest_paths[../outside]" time="0.000" /><testcase classname="tests.test_desktop" name="test_installer_rejects_unsafe_manifest_paths[/tmp/escape]" time="0.000" /><testcase classname="tests.test_desktop" name="test_installer_rejects_unsafe_manifest_paths[_internal/../escape]" time="0.000" /><testcase classname="tests.test_desktop" name="test_installer_rejects_unsafe_manifest_paths[_internal/a:stream]" time="0.000" /><testcase classname="tests.test_desktop" name="test_installer_rejects_unsafe_manifest_paths[_internal/CON.txt]" time="0.000" /><testcase classname="tests.test_desktop" name="test_installer_rejects_unsafe_manifest_paths[_internal/a.]" time="0.000" /><testcase classname="tests.test_desktop" name="test_installer_rejects_unsafe_manifest_paths[_internal\\bad]" time="0.000" /><testcase classname="tests.test_desktop" name="test_installer_rejects_unsafe_manifest_paths[unknown.txt]" time="0.000" /><testcase classname="tests.test_desktop" name="test_symlink_is_rejected" time="0.007" /><testcase classname="tests.test_desktop" name="test_shortcut_failure_preserves_verified_release_without_success" time="0.013" /><testcase classname="tests.test_desktop" name="test_copy_failure_removes_only_staging" time="0.008" /><testcase classname="tests.test_desktop" name="test_source_archive_contains_project_and_omits_local_private_files" time="0.005" /><testcase classname="tests.test_desktop" name="test_packaged_voice_requires_complete_data_and_license" time="0.001" /><testcase classname="tests.test_desktop" name="test_packaged_voice_environment_uses_bundled_data" time="0.001" /><testcase classname="tests.test_desktop" name="test_windowed_engine_initializes_streams_before_uvicorn" time="0.001"><failure message="TypeError: test_windowed_engine_initializes_streams_before_uvicorn.&lt;locals&gt;.run_module() got an unexpected keyword argument 'alter_sys'">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-29/test_windowed_engine_initializ0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f4d89f658b0&gt;
+
+    def test_windowed_engine_initializes_streams_before_uvicorn(tmp_path, monkeypatch):
+        import sys
+        recorded = []
+        monkeypatch.setattr(app, "configure_environment", lambda _: None)
+        monkeypatch.setattr(sys, "stdout", None)
+        monkeypatch.setattr(sys, "stderr", None)
+        def run_module(name, run_name):
+            recorded.append((name, run_name, list(sys.argv), sys.stdout is not None, sys.stderr is not None))
+        monkeypatch.setattr(app.runpy, "run_module", run_module)
+        monkeypatch.setattr(sys, "argv", ["Felinema.exe"])
+        try:
+&gt;           assert app.main(["--engine", "api", "--data-dir", str(tmp_path), "--port", "9123"]) == 0
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_desktop.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['--engine', 'api', '--data-dir', '/tmp/pytest-of-agent/pytest-29/test_windowed_engine_initializ0', '--port', '9123']
+
+    def main(argv: list[str] | None = None) -&gt; int:
+        parser = argparse.ArgumentParser(description="Felinema desktop")
+        parser.add_argument("--engine", choices=("api", "worker", "local_asr_worker"))
+        parser.add_argument("--install", action="store_true")
+        parser.add_argument("--data-dir", type=Path)
+        parser.add_argument("--headless-check", action="store_true", help="Check owned API/worker startup, then exit.")
+        parser.add_argument("--smoke-test", action="store_true", help="Open the native window, verify DOM, then exit.")
+        parser.add_argument("--smoke-seconds", type=float, default=5)
+        arguments, remaining = parser.parse_known_args(argv)
+        if arguments.engine:
+            engine_data = (arguments.data_dir or data_directory()).resolve()
+            configure_environment(engine_data)
+            configure_logging(engine_data, arguments.engine)
+            sys.argv = [f"studio.{arguments.engine}", *remaining]
+            if arguments.data_dir and arguments.engine in {"api", "worker"}:
+                sys.argv.extend(["--data-dir", str(arguments.data_dir)])
+            # Pydantic resolves postponed annotations through sys.modules. Match
+            # `python -m`: the running engine must own __main__ for its lifetime.
+&gt;           runpy.run_module(f"studio.{arguments.engine}", run_name="__main__", alter_sys=True)
+E           TypeError: test_windowed_engine_initializes_streams_before_uvicorn.&lt;locals&gt;.run_module() got an unexpected keyword argument 'alter_sys'
+
+desktop/app.py:285: TypeError</failure></testcase><testcase classname="tests.test_release_version" name="test_release_metadata_and_imported_runtime_versions_agree" time="0.046" /><testcase classname="tests.test_release_version" name="test_wrong_tag_is_rejected_before_packaging" time="0.032" /><testcase classname="tests.test_release_version" name="test_stale_native_version_is_rejected" time="0.026" /><testcase classname="tests.test_release_version" name="test_source_archive_is_identical_after_checkout_mtimes_change" time="0.008" /></testsuite></testsuites>

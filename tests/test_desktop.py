@@ -186,7 +186,8 @@ def test_windowed_engine_initializes_streams_before_uvicorn(tmp_path, monkeypatc
     monkeypatch.setattr(app, "configure_environment", lambda _: None)
     monkeypatch.setattr(sys, "stdout", None)
     monkeypatch.setattr(sys, "stderr", None)
-    def run_module(name, run_name):
+    def run_module(name, run_name, alter_sys):
+        assert alter_sys is True
         recorded.append((name, run_name, list(sys.argv), sys.stdout is not None, sys.stderr is not None))
     monkeypatch.setattr(app.runpy, "run_module", run_module)
     monkeypatch.setattr(sys, "argv", ["Felinema.exe"])

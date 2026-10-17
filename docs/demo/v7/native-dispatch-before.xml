@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.081" timestamp="2026-10-17T21:01:58.805659+00:00" hostname="289de4c015c2"><testcase classname="tests.test_desktop_api_dispatch_v7" name="test_desktop_engine_api_can_validate_and_enqueue_story" time="0.971"><failure message="AssertionError: API /api/story/run: HTTP 500: {&quot;detail&quot;:&quot;`JobPayload` is not fully defined; you should define `Mode`, then call `JobPayload.model_rebuild()`.\n\nFor further information visit https://errors.pydantic.dev/2.14/u/class-not-fully-defined&quot;,&quot;error_id&quot;:&quot;01a807d507d54450&quot;}">path = '/api/story/run'
+value = {'adapt_script': False, 'animated_scene_count': None, 'animation_block_ids': None, 'animation_mode': 'loop', ...}
+
+    def request(path,value=None):
+        req=Request(f'http://127.0.0.1:{port}'+path,data=None if value is None else json.dumps(value).encode(),
+            headers={'Content-Type':'application/json','X-Felinema':'1'})
+        try:
+&gt;           with client.open(req,timeout=3) as response:return json.load(response)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_desktop_api_dispatch_v7.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:521: in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:630: in http_response
+    response = self.parent.error(
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:559: in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:492: in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;urllib.request.HTTPDefaultErrorHandler object at 0x7f17d1bd5700&gt;
+req = &lt;urllib.request.Request object at 0x7f17d1bd5970&gt;
+fp = &lt;http.client.HTTPResponse object at 0x7f17d1c67a30&gt;, code = 500
+msg = 'Internal Server Error'
+hdrs = &lt;http.client.HTTPMessage object at 0x7f17d1cad940&gt;
+
+    def http_error_default(self, req, fp, code, msg, hdrs):
+&gt;       raise HTTPError(req.full_url, code, msg, hdrs, fp)
+E       urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py:639: HTTPError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-28/test_desktop_engine_api_can_va0')
+
+    def test_desktop_engine_api_can_validate_and_enqueue_story(tmp_path):
+        with socket.socket() as listener:
+            listener.bind(('127.0.0.1',0));port=listener.getsockname()[1]
+        log=(tmp_path/'api-process.log').open('wb')
+        process=subprocess.Popen([sys.executable,'-m','desktop.app','--engine','api',
+            '--data-dir',str(tmp_path/'data'),'--port',str(port)],stdout=log,stderr=subprocess.STDOUT)
+        client=build_opener(ProxyHandler({}))
+        def request(path,value=None):
+            req=Request(f'http://127.0.0.1:{port}'+path,data=None if value is None else json.dumps(value).encode(),
+                headers={'Content-Type':'application/json','X-Felinema':'1'})
+            try:
+                with client.open(req,timeout=3) as response:return json.load(response)
+            except HTTPError as exc:
+                raise AssertionError(f'API {path}: HTTP {exc.code}: {exc.read().decode()}') from exc
+        try:
+            deadline=time.monotonic()+20
+            while True:
+                assert process.poll() is None,(tmp_path/'api-process.log').read_text()
+                try:request('/api/health');break
+                except (URLError,TimeoutError):
+                    if time.monotonic()&gt;deadline:raise
+                    time.sleep(.05)
+            config=request('/api/story/demo')
+            config.update(script_text='The cat returned home.',language='en',voice='en',generation_count=1,
+                target_duration_seconds=3,clip_seconds=3,output_resolution='480p')
+&gt;           job=request('/api/story/run',config)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_desktop_api_dispatch_v7.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/api/story/run'
+value = {'adapt_script': False, 'animated_scene_count': None, 'animation_block_ids': None, 'animation_mode': 'loop', ...}
+
+    def request(path,value=None):
+        req=Request(f'http://127.0.0.1:{port}'+path,data=None if value is None else json.dumps(value).encode(),
+            headers={'Content-Type':'application/json','X-Felinema':'1'})
+        try:
+            with client.open(req,timeout=3) as response:return json.load(response)
+        except HTTPError as exc:
+&gt;           raise AssertionError(f'API {path}: HTTP {exc.code}: {exc.read().decode()}') from exc
+E           AssertionError: API /api/story/run: HTTP 500: {"detail":"`JobPayload` is not fully defined; you should define `Mode`, then call `JobPayload.model_rebuild()`.\n\nFor further information visit https://errors.pydantic.dev/2.14/u/class-not-fully-defined","error_id":"01a807d507d54450"}
+
+tests/test_desktop_api_dispatch_v7.py:26: AssertionError</failure></testcase></testsuite></testsuites>
