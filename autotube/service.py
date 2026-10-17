@@ -1311,10 +1311,23 @@ class AutoTubeService:
                 self.log('Thumbnail: YouTube account changed after this episode was created','error');continue
             attempted+=1
             try:
-                self.publisher_for(channel,frozen.get('network_profile') or {'id':None,'version':0,'mode':'direct','scope':'publishing'}).upload_thumbnail(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video_id=episode['video_id'],thumbnail=self.thumbnail_file(episode['id']),journal=journal,kind=episode['kind'])
+                self.publisher_for(channel,frozen.get('network_profile') or {'id':None,'version':0,'mode':'direct','scope':'publishing'}).upload_thumbnail(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video_id=episode['video_id'],thumbnail=self.thumbnail_file(episode['id']),journal=journal,kind=episode['kind'],authorize_mutation=self._material_authorizer(episode,config))
                 self._update(episode['id'],next_attempt_at=0,error=None)
             except (NetworkProfileError,PublicationConnectionDeferred,httpx.HTTPError) as exc:self._wait_connection(episode,exc,config,now,preserve_state=True)
             except (ValueError,FileNotFoundError) as exc: self.log('Thumbnail: '+str(exc),'error')
+
+    def _material_authorizer(self,episode,config):
+        from studio.rights_closure import authorize_publication,MaterialAuthorizationError
+        from studio.store import Store
+        def authorize(action):
+            # Long AutoTube episodes require their generated thumbnail. Until
+            # its derivative lineage is bound, block the whole proposed package
+            # before even creating a private video or changing its visibility.
+            if episode['kind'] not in {'short','shorts'}:
+                raise MaterialAuthorizationError('У обязательной обложки ещё нет проверяемой привязки материалов; новая отправка пакета недоступна, существующий video ID и журнал сохранены.')
+            return authorize_publication(Store(self.data_dir),episode['job_id'],self.video_file(episode['id']),
+                json.loads(episode['metadata']).get('description',''),commercial=config.publishing.commercial_use)
+        return authorize
 
     def _publish(self,episode,config,now):
         frozen=json.loads(episode['config'])
@@ -1338,13 +1351,17 @@ class AutoTubeService:
             workflow=Workflow(self,episode,AutoTubeConfig.model_validate(frozen['config']),Production.model_validate(frozen['production']))
             checked=workflow.evidence_metadata(publication_metadata)
             if checked!=publication_metadata:raise PublicationBlocked('Factual publication metadata has no current exact review; finalize the episode again')
-        result=publisher.upload(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video=video,metadata=publication_metadata,journal=journal,publishing_enabled=config.publishing.enabled,publish_at=episode['slot'],made_for_kids=config.publishing.made_for_kids,contains_synthetic_media=config.publishing.contains_synthetic_media or bool(json.loads(episode['metadata']).get('factual_disclosure',{}).get('kind') in {'synthetic_illustration','reconstruction'}),category_id=config.publishing.category_id)
+        authorize=self._material_authorizer(episode,config)
+        previous=json.loads(journal.read_text(encoding='utf-8')) if journal.is_file() else {}
+        if not previous.get('video_id'):authorize('video_upload')
+        result=publisher.upload(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video=video,metadata=publication_metadata,journal=journal,publishing_enabled=config.publishing.enabled,publish_at=episode['slot'],made_for_kids=config.publishing.made_for_kids,contains_synthetic_media=config.publishing.contains_synthetic_media or bool(json.loads(episode['metadata']).get('factual_disclosure',{}).get('kind') in {'synthetic_illustration','reconstruction'}),category_id=config.publishing.category_id,authorize_mutation=authorize)
         self._update(episode['id'],state=result['state'],video_id=result['video_id'],next_attempt_at=0,error=None)
         try:
             thumbnail=self.thumbnail_file(episode['id'])
-            publisher.upload_thumbnail(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video_id=result['video_id'],thumbnail=thumbnail,journal=journal,kind=episode['kind'])
+            publisher.upload_thumbnail(channel=channel.id,youtube_channel_id=channel.youtube_channel_id,video_id=result['video_id'],thumbnail=thumbnail,journal=journal,kind=episode['kind'],authorize_mutation=authorize)
         except (NetworkProfileError,PublicationConnectionDeferred,httpx.HTTPError) as exc:self._wait_connection(episode,exc,config,now,preserve_state=True)
-        except (ValueError,FileNotFoundError): pass
+        except ValueError as exc:self.log('Thumbnail: '+str(exc),'error')
+        except FileNotFoundError:pass
 
     def retry(self,ident):
         episode=self.episode(ident)

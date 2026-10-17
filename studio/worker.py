@@ -118,6 +118,8 @@ class Worker:
             # The engine commits and verifies output before returning. Do not turn a
             # committed success into cancellation because of a late cancel click.
             status = "partial" if result.get("partial") else "completed"
+            from .rights_closure import OutputBindings
+            OutputBindings(self.directory).bind_current(context, result)
             atomic_json(directory / "result.json", result)
             self.store.finish_job(ident, status, result=result)
         except Paused:

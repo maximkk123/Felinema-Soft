@@ -1,0 +1,44 @@
+{
+  "contract": "felinema-native-material-use-v1",
+  "job_id": "343f4d2c8488476c939689585a519c33",
+  "mode": "general",
+  "coverage": "complete",
+  "missing": [],
+  "uses": [
+    {
+      "asset_id": "source",
+      "sha256": "99d194bb1114bcec597f6338e7f4897da3a34428f6ba7011cda830cb86e95818",
+      "role": "source_video",
+      "source_start": 0.0,
+      "source_end": 0.5,
+      "source_looped": false,
+      "output_intervals": [
+        [
+          0.0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "asset_id": "source",
+      "sha256": "99d194bb1114bcec597f6338e7f4897da3a34428f6ba7011cda830cb86e95818",
+      "role": "source_audio",
+      "source_start": 0.0,
+      "source_end": 0.5,
+      "source_looped": false,
+      "output_intervals": [
+        [
+          0.0,
+          0.5
+        ]
+      ]
+    }
+  ],
+  "output": {
+    "filename": "output.mp4",
+    "sha256": "82b92eecbb3710c6c96cd6c5f1032578566d99b08f58f64df8aacdc49e915709",
+    "size": 60290
+  },
+  "rights_assessed": false,
+  "legal_verification": false
+}

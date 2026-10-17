@@ -186,6 +186,7 @@ class PublishingConfig(ConfigModel):
     enabled: bool = False
     made_for_kids: bool = False
     contains_synthetic_media: bool = True
+    commercial_use: bool = False
     category_id: str = '22'
     default_language: str = Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
 

@@ -118,6 +118,8 @@ def compose(config,paths,spans,output,ctx,preview,base,codec):
     mask_inputs={}
     for i in range(1,len(spans)):
         if spans[i-1].out_out-spans[i].out_in>.5/config.fps:
+            from .rights_closure import use
+            use(ctx,mask,'transition_mask',spans[i].out_in,spans[i-1].out_out)
             mask_inputs[i]=len(paths)+len(mask_inputs)
             cmd+=['-loop','1','-framerate',str(config.fps),'-i',str(mask['path'])]
     filters=[]

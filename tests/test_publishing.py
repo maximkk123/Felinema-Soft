@@ -21,14 +21,24 @@ class MemorySecrets:
 
 @pytest.fixture
 def completed_job(tmp_path):
-    store=Store(tmp_path/'data'); job=store.enqueue({'mode':'general','kind':'export','config':{'name':'My local film'}})
-    directory=store.directory/'jobs'/job['id']; directory.mkdir(parents=True)
-    output=directory/'output.mp4'
-    subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-nostdin','-y','-f','lavfi','-i','testsrc2=s=160x90:r=24:d=0.5','-f','lavfi','-i','sine=frequency=440:duration=0.5','-c:v','libx264','-preset','ultrafast','-c:a','aac','-shortest',str(output)],check=True,capture_output=True)
-    atomic_json(directory/'verification.json',verify_video(output))
-    atomic_json(directory/'timeline.json',{'spans':[{'out_in':0,'out_out':.5}],'cues':[{'start':0,'end':.5,'text':'A real caption.'}]})
-    store.finish_job(job['id'],'completed',result={'output':'output.mp4','outputs':[{'filename':'output.mp4'}]})
-    return store,store.job(job['id'])
+    # A completed job now needs the actual worker's material receipt. Fabricating
+    # output.json must never stand in for render provenance in publication tests.
+    from studio.asset_rights import AssetRights,file_hash
+    from studio.media import probe
+    from studio.models import ProjectConfig
+    from studio.worker import Worker
+    from test_asset_rights_v7 import declaration
+    store=Store(tmp_path/'data')
+    source=store.directory/'assets'/'source.mp4'
+    subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-nostdin','-y','-f','lavfi','-i','testsrc2=s=160x90:r=24:d=0.5','-f','lavfi','-i','sine=frequency=440:duration=0.5','-c:v','libx264','-preset','ultrafast','-c:a','aac','-shortest',str(source)],check=True,capture_output=True)
+    asset=store.add_asset({'id':'source','name':'source.mp4','path':str(source),'category':'video','hash':file_hash(source),'metadata':probe(source)})
+    AssetRights(store.directory).save(asset,declaration(asset,attribution=''))
+    config=ProjectConfig(name='My local film',format='16:9',resolution=360,fps=24,normalize=False,
+        clips=[{'asset_id':'source','end':.5}],subtitles={'enabled':False,'export':True,'cues':[{'start':0,'end':.5,'text':'A real caption.'}]})
+    job=store.enqueue({'mode':'general','kind':'export','config':config.model_dump()})
+    Worker(store.directory).execute_job(job)
+    completed=store.job(job['id']);assert completed['status']=='completed',completed.get('error')
+    return store,completed
 
 
 def publisher(handler):
@@ -148,7 +158,10 @@ def test_manual_thumbnail_pending_and_restart_recover_only_identified_video(comp
     from PIL import Image
     store,job=completed_job;calls=[];remote={}
     image=store.directory/'thumbnail.png';Image.new('RGB',(1280,720),'navy').save(image)
-    monkeypatch.setattr(store,'asset',lambda ident:{'path':str(image),'metadata':{'type':'image'},'category':'image'})
+    from studio.asset_rights import AssetRights,file_hash
+    from test_asset_rights_v7 import declaration
+    thumb=store.add_asset({'id':'thumb','name':'thumbnail.png','path':str(image),'hash':file_hash(image),'metadata':{'type':'image'},'category':'image'})
+    AssetRights(store.directory).save(thumb,declaration(thumb,attribution=''))
     def handle(request):
         calls.append(request)
         if request.method=='POST':

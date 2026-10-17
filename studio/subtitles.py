@@ -393,7 +393,7 @@ def write_subtitles(cues: list[Cue], config: Subtitles, output_dir: Path, width:
             if layout: font_families_used.update(layout.used)
             renderer_cues.append({'start':start,'end':end,'text':visible,'font':family,
                                   'font_size':round(fitted*font_scale,2),'automatic_font_scale':round(font_scale,4),
-                                  **({'font_families':layout.evidence(),'imported_font':font_bundle.evidence()} if layout else {})})
+                                  **({'font_families':layout.evidence(),'render_font_families':sorted(layout.used),'imported_font':font_bundle.evidence()} if layout else {})})
     metadata={'cue_timing':'final','cues':[c.model_dump() for c in cues], 'style':config.model_dump(), 'style_selection':selection,
               'renderer':'libass','renderer_cues':renderer_cues,'warnings':sorted(set(warnings)),
               'word_timing_source':'provided' if any(c.words for c in cues) else 'unavailable_phrase_fallback'}

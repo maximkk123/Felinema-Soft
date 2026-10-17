@@ -13,6 +13,7 @@ from .subtitles import parse_subtitles, write_subtitles
 from .analysis import make_plan, autocut_plans, transcribe_asset, remove_word_pauses
 from .runtime import Cancelled, atomic_json, ffmpeg
 from .media import probe, verify_video
+from .rights_closure import use as rights_use, unknown as rights_unknown
 
 VERSION='native-editor-0.8.0-v2'
 
@@ -204,7 +205,10 @@ def _effects(config,ctx,span,width,height):
     if e.vignette: filters.append(f'vignette=angle={e.vignette*math.pi/4}')
     if e.grain: filters.append(f'noise=alls={round(e.grain*30)}:allf=t+u')
     if e.motion_blur: filters.append("tmix=frames=3:weights='1 2 1'")
-    if e.lut_id: filters.append(f"lut3d=file='{_quote_filter(ctx.asset(e.lut_id)['path'])}'")
+    if e.lut_id:
+        lut=ctx.asset(e.lut_id)
+        filters.append(f"lut3d=file='{_quote_filter(lut['path'])}'")
+        rights_use(ctx,lut,'color_lut',span.out_in,span.out_out)
     if e.contrast!=1 or e.saturation!=1 or e.brightness: filters.append(f'eq=contrast={e.contrast}:saturation={e.saturation}:brightness={e.brightness}')
     return filters
 
@@ -219,6 +223,7 @@ def _render_span(config,span,output,ctx,width,height,preview=False,motion='none'
         if start: cmd.extend(['-ss',str(start)])
         cmd.extend(['-i',str(source['path'])]);return index
     add(asset,span.src_in)
+    rights_use(ctx,asset,'source_video',span.out_in,span.out_out,source_start=span.src_in,source_end=span.src_out)
     main_height=height if b.template=='one' else max(2,round(height*b.main_height/2)*2)
     webcam_height=max(2,round(height*b.webcam_height/2)*2) if b.template=='reaction' else 0
     tracked_filter=None
@@ -252,12 +257,15 @@ def _render_span(config,span,output,ctx,width,height,preview=False,motion='none'
         wi=add(webcam,begin);speech_index=wi if b.audio_source=='webcam' else 0
         if b.template=='reaction':
             filters.append(f'[{wi}:v]setpts=PTS-STARTPTS,'+f"setpts='{_speed_expr(span)}',"+_fit(width,webcam_height,config.fit,b.webcam_crop)+f',fps={config.fps},setsar=1,format=yuv420p,settb=AVTB,trim=duration={duration}[webcam]')
+            rights_use(ctx,webcam,'webcam_video',span.out_in,span.out_out,source_start=begin,source_end=end)
     gi=None
     if b.template!='one':
         gameplay=ctx.asset(b.gameplay_id)
         if _image(gameplay) or not gameplay['metadata'].get('width'): raise ValueError('Для gameplay требуется видео')
         if b.gameplay_start>=gameplay['metadata']['duration']: raise ValueError('Начало gameplay находится после конца файла')
         gi=add(gameplay,(b.gameplay_start+span.out_in)%gameplay['metadata']['duration'],True)
+        game_start=(b.gameplay_start+span.out_in)%gameplay['metadata']['duration']
+        rights_use(ctx,gameplay,'gameplay_video',span.out_in,span.out_out,source_start=game_start,source_end=game_start+duration,loop=True)
         game_height=height-main_height-webcam_height
         filters.append(f'[{gi}:v]setpts=PTS-STARTPTS,'+_fit(width,game_height,config.fit)+f',fps={config.fps},setsar=1,format=yuv420p,settb=AVTB,trim=duration={duration}[game]')
         filters.append(('[webcam][main][game]vstack=inputs=3' if b.template=='reaction' else '[main][game]vstack=inputs=2')+'[layout]');visual='layout'
@@ -266,9 +274,13 @@ def _render_span(config,span,output,ctx,width,height,preview=False,motion='none'
     else: audio_speed=span.speed
     if inputs[speech_index]['metadata'].get('has_audio') and config.source_volume>0 and b.audio_source!='none':
         filters.append(f'[{speech_index}:a]asetpts=PTS-STARTPTS,{_atempo(audio_speed)},volume={config.source_volume},aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration={duration}[speech]')
+        audio_start=0 if scene_audio else span.src_in+(b.webcam_offset if b.audio_source=='webcam' else 0)
+        rights_use(ctx,inputs[speech_index],'source_audio',span.out_in,span.out_out,source_start=audio_start,
+                   source_end=min(inputs[speech_index]['metadata']['duration'],audio_start+duration*audio_speed))
     else: filters.append(f'anullsrc=r=48000:cl=stereo,atrim=duration={duration}[speech]')
     audio='speech'
     if gi is not None and b.gameplay_volume>0 and inputs[gi]['metadata'].get('has_audio') and not (b.ad.enabled and b.ad.gameplay=='continue'):
+        rights_use(ctx,inputs[gi],'gameplay_audio',span.out_in,span.out_out,source_start=game_start,source_end=game_start+duration,loop=True)
         filters.append(f'[{gi}:a]asetpts=PTS-STARTPTS,volume={b.gameplay_volume},aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration={duration}[ga]')
         filters.append('[speech][ga]amix=inputs=2:duration=first:normalize=0[mix]');audio='mix'
     cmd+=['-filter_complex',';'.join(filters),'-map',f'[{visual}]','-map',f'[{audio}]','-t',str(duration),*_codec(config,preview),str(output)]
@@ -307,11 +319,14 @@ def _restore_drop_audio(config,base,original_timeline,output,ctx):
     """Encode original contiguous speech once, avoiding AAC seams at every beat."""
     cmd=_base()+['-i',str(base)];filters=[];labels=[];index=1
     b=config.banners
+    if getattr(ctx,'_rights_usage',None):ctx._rights_usage.replaced_roles.update({'source_audio','gameplay_audio'})
     for i,span in enumerate(original_timeline.spans):
         duration=span.out_out-span.out_in
         asset=ctx.asset(b.webcam_id if b.audio_source=='webcam' else span.asset_id)
         start=span.src_in+(b.webcam_offset if b.audio_source=='webcam' else 0)
         if asset['metadata'].get('has_audio') and config.source_volume>0 and b.audio_source!='none':
+            rights_use(ctx,asset,'restored_source_audio',span.out_in,span.out_out,source_start=start,
+                       source_end=min(asset['metadata']['duration'],start+duration*span.speed))
             cmd+=['-ss',str(start),'-i',str(asset['path'])]
             filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,{_atempo(span.speed)},volume={config.source_volume},aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration={duration}[sa{i}]');index+=1
         else:filters.append(f'anullsrc=r=48000:cl=stereo,atrim=duration={duration}[sa{i}]')
@@ -325,6 +340,8 @@ def _restore_drop_audio(config,base,original_timeline,output,ctx):
     if b.template!='one' and b.gameplay_volume>0 and not(b.ad.enabled and b.ad.gameplay=='continue'):
         game=ctx.asset(b.gameplay_id)
         if game['metadata'].get('has_audio'):
+            rights_use(ctx,game,'restored_gameplay_audio',0,original_timeline.content_duration,
+                       source_start=b.gameplay_start,source_end=b.gameplay_start+original_timeline.content_duration,loop=True)
             cmd+=['-stream_loop','-1','-ss',str(b.gameplay_start),'-i',str(game['path'])]
             filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,volume={b.gameplay_volume},aresample=48000,aformat=channel_layouts=stereo,atrim=duration={original_timeline.content_duration}[gameaudio]')
             filters.append('[speech][gameaudio]amix=inputs=2:normalize=0:duration=first[all_audio]');audio='all_audio'
@@ -335,6 +352,11 @@ def _restore_drop_audio(config,base,original_timeline,output,ctx):
 def _ad_insert(config,base,timeline,output,ctx,preview,width,height):
     ad=config.banners.ad; duration=timeline.ad_duration; at=timeline.ad_start
     asset=ctx.asset(ad.asset_id); cmd=_base()+['-i',str(base)]
+    rights_use(ctx,asset,'advertisement_video',at,at+duration,source_start=ad.source_start,
+               source_end=None if _image(asset) else ad.source_start+duration,clock='final')
+    if asset['metadata'].get('has_audio') and ad.volume>0:
+        rights_use(ctx,asset,'advertisement_audio',at,at+duration,source_start=ad.source_start,
+                   source_end=min(asset['metadata']['duration'],ad.source_start+duration),clock='final')
     if _image(asset): cmd+=['-loop','1','-framerate',str(config.fps)]
     cmd+=['-ss',str(ad.source_start),'-i',str(asset['path'])]
     w=max(2,round(width*ad.width/2)*2)
@@ -359,13 +381,18 @@ def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None,hook
     has_visual=False
     b=config.banners
     if b.ad.enabled and b.ad.gameplay=='continue' and b.template!='one':
+        if getattr(ctx,'_rights_usage',None):ctx._rights_usage.replaced_roles.add('gameplay_video')
         gameplay=ctx.asset(b.gameplay_id); game_index=index
         start=b.gameplay_start%gameplay['metadata']['duration']
+        rights_use(ctx,gameplay,'continuous_gameplay_video',0,timeline.final_duration,source_start=start,
+                   source_end=start+timeline.final_duration,clock='final',loop=True)
         cmd+=['-stream_loop','-1','-ss',str(start),'-i',str(gameplay['path'])];index+=1
         game_height=height-round(height*b.main_height/2)*2-(round(height*b.webcam_height/2)*2 if b.template=='reaction' else 0)
         filters.append(f'[{game_index}:v]setpts=PTS-STARTPTS,'+_fit(width,game_height,config.fit)+f',fps={config.fps},setsar=1[continuous_game]')
         filters.append(f'[{v}][continuous_game]overlay=0:{height-game_height}:shortest=1[continuous_layout]');v='continuous_layout';has_visual=True
         if b.gameplay_volume>0 and gameplay['metadata'].get('has_audio'):
+            rights_use(ctx,gameplay,'continuous_gameplay_audio',0,timeline.final_duration,source_start=start,
+                       source_end=start+timeline.final_duration,clock='final',loop=True)
             filters.append(f'[{game_index}:a]asetpts=PTS-STARTPTS,volume={b.gameplay_volume},aresample=48000,aformat=channel_layouts=stereo,atrim=duration={timeline.final_duration}[continuous_ga]')
             filters.append(f'[{a}][continuous_ga]amix=inputs=2:normalize=0:duration=first[continuous_audio]');a='continuous_audio'
         # Restore the advertisement above the new bottom layer during its actual interval.
@@ -391,6 +418,14 @@ def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None,hook
             label=f'ov{i}'
             if overlay.asset_id:
                 asset=ctx.asset(overlay.asset_id)
+                first=math.ceil(overlay.start*config.fps-1e-8)
+                last=min(round(timeline.final_duration*config.fps)-1,
+                         math.ceil(overlay.end*config.fps)-1 if overlay.keyframes else math.floor(overlay.end*config.fps+1e-8))
+                visible=first<=last and (max(k.opacity for k in overlay.keyframes)>0 if overlay.keyframes else overlay.opacity>0 and overlay.x<1 and overlay.y<1)
+                if visible:
+                    rights_use(ctx,asset,'overlay_'+order,first/config.fps,(last+1)/config.fps,
+                               source_start=None if _image(asset) else 0,source_end=None if _image(asset) else overlay.end-overlay.start,
+                               clock='final',loop=not _image(asset))
                 if _image(asset): cmd+=['-loop','1','-framerate',str(config.fps)]
                 else: cmd+=['-stream_loop','-1']
                 cmd+=['-i',str(asset['path'])]
@@ -403,6 +438,8 @@ def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None,hook
                     filters.append(f'[{v}][layer{i}]overlay=x={round(width*overlay.x)}:y={round(height*overlay.y)}:enable=\'between(t,{overlay.start},{overlay.end})\':eof_action=pass[{label}]')
                 index+=1
             elif overlay.text:
+                if overlay.opacity>0 and overlay.start<timeline.final_duration:
+                    rights_unknown(ctx,'manual_overlay_text_and_font_license_adapter_missing')
                 from .subtitles import measure_font,_wrap,fallback_font
                 font_size=max(8,round(overlay.font_size*min(width,height)/1080));font=measure_font(fallback_font(overlay.text),font_size)
                 wrapped='\n'.join(line for paragraph in overlay.text.splitlines() for line in _wrap(paragraph,font,max(20,width*overlay.width-16)))
@@ -419,20 +456,39 @@ def _finish(config,base,output,ctx,timeline,width,height,preview,voice=None,hook
         font_bundle=getattr(ctx,'_subtitle_font_bundle',None)
         fonts_dir=font_bundle.directory if font_bundle else resource_root()/'assets/fonts'
         filters.append(f"[{v}]ass=filename='{_quote_filter(output.parent/'captions.ass')}':fontsdir='{_quote_filter(fonts_dir)}'[captions]");v='captions';has_visual=True
+        caption_report=json.loads((output.parent/'captions.json').read_text(encoding='utf-8'))
+        for cue in caption_report.get('renderer_cues',[]):
+            start,end=max(0,cue['start']),min(timeline.final_duration,cue['end'])
+            if math.ceil(start*config.fps)>=min(round(timeline.final_duration*config.fps),math.ceil(end*config.fps)):continue
+            if config.subtitles.source=='file':
+                rights_use(ctx,ctx.asset(config.subtitles.asset_id),'subtitle_text',start,end,clock='final')
+            elif config.subtitles.source=='manual':
+                rights_unknown(ctx,'manual_subtitle_text_basis_adapter_missing')
+            else:
+                rights_unknown(ctx,'transcribed_subtitle_lineage_adapter_missing')
+            runtime_families=cue.get('render_font_families',[])
+            if font_bundle and font_bundle.alias in runtime_families:
+                rights_use(ctx,ctx.asset(config.subtitles.font_asset),'subtitle_font',start,end,clock='final')
+            if not font_bundle or not runtime_families or any(f!=font_bundle.alias for f in runtime_families):
+                rights_unknown(ctx,'bundled_font_license_adapter_missing')
     compose_layers('after_subtitles')
     if voice:
+        rights_unknown(ctx,'generated_or_external_voice_adapter_missing')
         cmd+=['-i',str(voice['path'])];filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={config.source_volume}[voice]');a='voice';index+=1
     if hook_parameters:
         factor=hook_parameters['source_volume']/config.source_volume if config.source_volume else 0
         if hook_voice:factor*=.15
         filters.append(f"[{a}]volume='if(lt(t,{hook_parameters['duration']}),{factor},1)':eval=frame[hookduck]");a='hookduck'
     if hook_voice:
+        rights_unknown(ctx,'generated_hook_voice_adapter_missing')
         cmd+=['-i',str(hook_voice['path'])]
         filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[hookvoice]')
         filters.append(f'[{a}][hookvoice]amix=inputs=2:normalize=0:duration=first[hookmixed]');a='hookmixed';index+=1
     if config.music_id:
         music=ctx.asset(config.music_id)
         if not music['metadata'].get('has_audio'): raise ValueError('В музыкальном файле отсутствует аудиодорожка')
+        if config.music_volume>0 or hook_parameters and hook_parameters['music_volume']>0:
+            rights_use(ctx,music,'music_audio',0,timeline.content_duration,source_start=0,source_end=timeline.content_duration,loop=True)
         cmd+=['-stream_loop','-1','-i',str(music['path'])]
         music_volume=str(config.music_volume) if not hook_parameters else f"'if(lt(t,{hook_parameters['duration']}),{hook_parameters['music_volume']},{config.music_volume})':eval=frame"
         filters.append(f'[{index}:a]asetpts=PTS-STARTPTS,volume={music_volume},aresample=48000,aformat=channel_layouts=stereo,atrim=duration={timeline.content_duration},afade=t=in:d=0.08,afade=t=out:st={max(0,timeline.content_duration-.15)}:d=0.15[musicsource]')
@@ -551,6 +607,9 @@ def _render(config,output_dir,ctx,kind,plan=None):
             Clip.model_validate(clip.model_dump())
 
     timeline=build_timeline(config,ctx.asset)
+    from .rights_closure import NativeUsage
+    ctx._rights_usage=NativeUsage(ctx,config,timeline)
+    if hook_manifest:ctx._rights_usage.unknown('generated_hook_lineage_adapter_missing')
     mask_report=None
     if config.transition=='author_mask':
         from .mask_transitions import guarded_overlaps
@@ -582,6 +641,7 @@ def _render(config,output_dir,ctx,kind,plan=None):
     timeline.warnings=warnings
     original_timeline=timeline.model_copy(deep=True)
     if config.edits.drop.enabled: timeline=apply_drop(timeline,config,ctx)
+    ctx._rights_usage.timeline=timeline
     output_dir.mkdir(parents=True,exist_ok=True);atomic_json(output_dir/'timeline.json',timeline.model_dump())
     files=['timeline.json'];captions=[]
     if mask_report:
@@ -614,12 +674,17 @@ def _render(config,output_dir,ctx,kind,plan=None):
                 info=probe(cached)
                 if info.get('width')!=width or info.get('height')!=height: raise ValueError('Stale cache')
                 cache_hits+=1
-                ctx._face_tracks+=json.loads(marker.read_text(encoding='utf-8')).get('face_tracks',[])
+                cached_marker=json.loads(marker.read_text(encoding='utf-8'))
+                ctx._face_tracks+=cached_marker.get('face_tracks',[])
+                ctx._rights_usage.reuse_segment(cached_marker.get('material_use'),key,cached)
             except Exception: cached.unlink(missing_ok=True);marker.unlink(missing_ok=True)
         if not cached.is_file() or not marker.is_file():
             stage_start=time.monotonic();face_count=len(ctx._face_tracks);partial=cache_dir/(key+'.partial.mp4')
+            rights_mark=ctx._rights_usage.segment_start()
             _render_span(config,span,partial,ctx,width,height,preview,motions.get(i,'none'),scene_audio.get(i))
-            verify_video(partial,ctx=ctx);os.replace(partial,cached);atomic_json(marker,{'version':VERSION,'duration':span.out_out-span.out_in,'face_tracks':ctx._face_tracks[face_count:]})
+            verify_video(partial,ctx=ctx);os.replace(partial,cached)
+            rights_receipt=ctx._rights_usage.segment_receipt(rights_mark,key,cached)
+            atomic_json(marker,{'version':VERSION,'duration':span.out_out-span.out_in,'face_tracks':ctx._face_tracks[face_count:],'material_use':rights_receipt})
             stages.append({'stage':f'segment-{i+1}','seconds':time.monotonic()-stage_start,'video_reencoded':True})
         paths.append(cached)
     if not paths: raise ValueError('Монтажный таймлайн пуст')
@@ -647,6 +712,7 @@ def _render(config,output_dir,ctx,kind,plan=None):
     atomic_json(output_dir/'verification.json',verification)
     atomic_json(output_dir/'execution.json',{'engine':VERSION,'cloud_requests':'see provider ledger' if config.automation.planner=='cloud' or config.subtitles.provider!='local' else 0,'planner':plan.get('method') if plan else None,'asr':('local faster-whisper' if config.subtitles.provider=='local' else config.subtitles.provider+'/'+str(config.subtitles.cloud_model or 'whisper-1')) if config.subtitles.source=='asr' and (config.subtitles.enabled or config.subtitles.export) else None,'elapsed_seconds':time.monotonic()-started,'warnings':warnings})
     files+=['output.mp4','verification.json','execution.json']
+    files.append(ctx._rights_usage.finish(final))
     if plan and plan.get('pipeline_report'):
         report=plan['pipeline_report'];report['render_seconds']=time.monotonic()-started;report['technical_verification']=verification
         report['output_intervals']=[s.model_dump() for s in original_timeline.spans]

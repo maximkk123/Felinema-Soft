@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="8.694" timestamp="2026-10-17T23:52:39.347845+00:00" hostname="289de4c015c2"><testcase classname="tests.test_native_rights_closure_v7" name="test_actual_lut_webcam_gameplay_and_ad_dependencies_keep_final_clock" time="3.242" /><testcase classname="tests.test_native_rights_closure_v7" name="test_actual_mask_is_recorded_only_at_composed_overlap" time="0.520"><failure message="pydantic_core._pydantic_core.ValidationError: 1 validation error for ProjectConfig&#10;transition_mask&#10;  Object has no attribute 'transition_mask' [type=no_such_attribute, input_value={'asset_id': 'mask', 'channel': 'luma'}, input_type=dict]&#10;    For further information visit https://errors.pydantic.dev/2.14/v/no_such_attribute">material_project = (&lt;studio.store.Store object at 0x7ff4caa611f0&gt;, {'music': {'category': 'video', 'created': '2026-10-17T23:52:43.588798...model='', local_endpoint='http://127.0.0.1:11434/v1', approved=False, budget_usd=2, request_estimate=0, generation=0)))
+
+    def test_actual_mask_is_recorded_only_at_composed_overlap(material_project):
+        from PIL import ImageDraw
+        store,assets,cfg=material_project
+        path=store.directory/'assets'/'mask.png';im=Image.new('RGB',(320,180),'white');ImageDraw.Draw(im).ellipse((60,10,260,170),fill='black');im.save(path)
+        store.add_asset({'id':'mask','name':path.name,'path':str(path),'hash':file_hash(path),'category':'image','metadata':probe(path)})
+        cfg.clips=[{'asset_id':'source'},{'asset_id':'source'}];cfg.source_volume=0
+&gt;       cfg.transition='author_mask';cfg.transition_duration=.25;cfg.transition_mask={'asset_id':'mask','channel':'luma'}
+                                                                 ^^^^^^^^^^^^^^^^^^^
+
+tests/test_native_rights_closure_v7.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../Felinema-Soft/.venv/lib/python3.12/site-packages/pydantic/main.py:1112: in __setattr__
+    setattr_handler(self, name, value)  # call here to not memo on possibly unknown fields
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = ProjectConfig(version=2, name='Новый проект', mode='general', clips=[Clip(asset_id='source', start=0, end=None, speed=... model='', local_endpoint='http://127.0.0.1:11434/v1', approved=False, budget_usd=2, request_estimate=0, generation=0))
+name = 'transition_mask', val = {'asset_id': 'mask', 'channel': 'luma'}
+
+&gt;       'validate_assignment': lambda model, name, val: model.__pydantic_validator__.validate_assignment(model, name, val),  # pyright: ignore[reportAssignmentType]
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'private': _private_setattr_handler,
+        'cached_property': lambda model, name, val: model.__dict__.__setitem__(name, val),  # pyright: ignore[reportAttributeAccessIssue] (https://github.com/microsoft/pyright/issues/11548)
+        'extra_known': lambda model, name, val: _object_setattr(model, name, val),
+    }
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for ProjectConfig
+E   transition_mask
+E     Object has no attribute 'transition_mask' [type=no_such_attribute, input_value={'asset_id': 'mask', 'channel': 'luma'}, input_type=dict]
+E       For further information visit https://errors.pydantic.dev/2.14/v/no_such_attribute
+
+../Felinema-Soft/.venv/lib/python3.12/site-packages/pydantic/main.py:129: ValidationError</failure></testcase><testcase classname="tests.test_native_rights_closure_v7" name="test_actual_file_subtitles_bind_imported_font_alias_and_identify_fallback" time="4.338" /></testsuite></testsuites>

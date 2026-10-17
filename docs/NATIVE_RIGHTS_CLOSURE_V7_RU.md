@@ -13,7 +13,8 @@ ad. Указывается asset ID, реальные SHA, роль, source/outp
 слои не считаются доказательством использования.
 
 Новые cache markers сохраняют operation receipt с SHA самих segment bytes и
-исходных ресурсов. Cache key остаётся прежним. Hit допускает перенос только
+исходных ресурсов. Весь receipt дополнительно связан серверным digest с recipe
+и SHA сегмента; изменение или импорт JSON не создаёт такую запись. Cache key остаётся прежним. Hit допускает перенос только
 совпадающего receipt/current recipe. Старый cache без доказательства получает
 incomplete; локальное видео продолжает создаваться. Отдельный явный локальный
 refresh старых receipts можно добавить следующим этапом; скрытого платного
@@ -44,3 +45,10 @@ license/content adapter; имя family и наличие файла не даю�
 отзыв после очереди, локальный рендер без деклараций, attribution в HTTP payload,
 старый/imported/Story/AE fail-closed и существующие duplicate/retry journals.
 Loopback transport подтверждает локальный контракт отправки, не живую публикацию.
+
+## Состояние при остановке
+
+WIP, не включать в срочный установочный релиз. Реализация и известные failures
+сохранены в `docs/demo/v7/native-material-rights/README.md`. Требуется завершить
+обязательную AutoTube thumbnail lineage, actual networking fixtures и frontend
+проверки. Неполное покрытие не повышено до готовности исходных требований.

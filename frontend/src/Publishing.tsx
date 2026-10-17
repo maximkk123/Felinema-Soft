@@ -34,6 +34,7 @@ export function Publishing({
     privacy: "private",
     made_for_kids: false,
     contains_synthetic_media: true,
+    commercial_use: false,
   });
   const [accountName, setAccountName] = useState("Мой YouTube");
   const [channel, setChannel] = useState("");
@@ -41,6 +42,7 @@ export function Publishing({
   const [connection, setConnection] = useState<Config | null>(null);
   const [uploads, setUploads] = useState<Config[]>([]);
   const [busy, setBusy] = useState(false);
+  const [materialRights, setMaterialRights] = useState<Config | null>(null);
   const [confirm, setConfirm] = useState(false);
   const job = eligible.find((value) => value.id === selected);
   const currentJob = useRef(selected);
@@ -102,6 +104,7 @@ export function Publishing({
         output_index: 0,
       });
       if (currentJob.current !== requestedJob) return;
+      setMaterialRights(value.material_rights || null);
       setMetadata((current) => ({
         ...current,
         title: value.title || "",
@@ -169,10 +172,12 @@ export function Publishing({
           ]}
           onChange={(v) => {
             setSelected(v);
+            setMaterialRights(null);
             setMetadata((current) => ({ ...current, ...jobLanguages(eligible.find((value) => value.id === v)) }));
             setConfirm(false);
           }}
         />
+        {materialRights && <p role="status" className="microcopy">{materialRights.status === "declared_permitted" ? "Основания для фактически использованных материалов указаны. Они будут проверены ещё раз при отправке, включая коммерческий режим и обложку." : materialRights.detail}</p>}
         {job ? (
           <>
             <div className="publish-preview">
@@ -342,6 +347,11 @@ export function Publishing({
           }
         />
         <Toggle
+          label="Коммерческое использование видео"
+          value={metadata.commercial_use}
+          onChange={(v) => setMetadata({ ...metadata, commercial_use: v })}
+        />
+        <Toggle
           label="Подтверждаю отправку на выбранный канал"
           value={confirm}
           onChange={setConfirm}
@@ -366,7 +376,7 @@ export function Publishing({
                 {upload.error && (
                   <span className="error-text">{upload.error}</span>
                 )}
-                {["metadata_pending", "privacy_pending", "privacy_failed", "thumbnail_pending", "thumbnail_failed", "failed", "unknown", "upload_uncertain"].includes(upload.status) && <button
+                {["metadata_pending", "privacy_pending", "privacy_failed", "thumbnail_pending", "thumbnail_failed", "failed", "unknown", "upload_uncertain", "rights_blocked"].includes(upload.status) && <button
                   type="button" className="button subtle" disabled={busy}
                   onClick={async () => {
                     setBusy(true);

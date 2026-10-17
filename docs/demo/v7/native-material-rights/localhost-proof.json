@@ -1,0 +1,44 @@
+{
+  "transport": "actual localhost HTTP socket",
+  "external_publication": false,
+  "video_bytes_equal": true,
+  "attribution_exact": true,
+  "revoked_readback_only": true,
+  "session_posts": 1,
+  "payload": {
+    "snippet": {
+      "title": "My local film",
+      "description": "A real caption.\n\nКадры и музыка: Автор © 2026",
+      "tags": [],
+      "defaultLanguage": "ru",
+      "categoryId": "22"
+    },
+    "status": {
+      "privacyStatus": "private",
+      "selfDeclaredMadeForKids": false,
+      "containsSyntheticMedia": true
+    }
+  },
+  "requests": [
+    [
+      "POST",
+      "/upload/youtube/v3/videos?uploadType=resumable&part=snippet%2Cstatus"
+    ],
+    [
+      "PUT",
+      "/upload/session/local-rights"
+    ],
+    [
+      "PUT",
+      "/upload/session/local-rights"
+    ],
+    [
+      "GET",
+      "/youtube/v3/videos?part=snippet%2Cstatus%2CprocessingDetails&id=local-rights-video"
+    ],
+    [
+      "GET",
+      "/youtube/v3/videos?part=snippet%2Cstatus%2CprocessingDetails&id=local-rights-video"
+    ]
+  ]
+}

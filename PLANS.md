@@ -2,6 +2,34 @@
 
 Начало продолжения: 15 октября 2026. Исходный HEAD: `715a63cd4496cc9694f4575a05d85e0b5e670390`. Рабочее дерево при старте чистое. Приложение продолжается на основе существующей версии 0.8.0; прежние реализации, доказательства и пользовательские данные сохраняются.
 
+## 2026-10-17 — WIP Native materials, остановка ради установочного релиза
+
+Пользователь остановил расширение: сохранить работу и выпустить свежий installer.
+Ветка `codex/v7-native-rights-closure` сохраняет незавершённый scope после design
+d323e23; **в срочный релиз не интегрировать**. Native operation receipts и текущие
+publication checks реализованы, source cache keys не изменены. Independent review
+нашёл authority gap editable cache marker; теперь весь receipt связан серверным
+digest с recipe/actual segment SHA, а final worker — с output/manifest SHA.
+
+Проверено 14 scoped actual tests (Native Worker/cache/binding/rights/retry и полный
+MP4 через localhost HTTP), ранние13 и6 проходили; component run2passed/1failed
+(опечатка имени нового mask test исправлена, не перезапущена). Publishing regression
+63passed/4failed: synthetic network fixtures требуют actual output closure.
+Ничего не удалено/ослаблено ради статуса. New frontend build/browser не выполнены.
+
+Обязательная generated AutoTube long-thumbnail пока без trusted lineage, поэтому
+новая отправка всего пакета fail-closed; это существенная незавершённая интеграция,
+не готовая замена существующей публикации. Existing video/journal readback сохранён.
+Manual optional thumbnail неизвестных прав блокирует весь первый upload; local
+render разрешён. Story/AE/imported/legacy и неизвестные text/font adapters остаются
+неполными. Реальных внешних публикаций и платных вызовов не выполнялось.
+
+Полные границы, сырые JUnit с failures и actual localhost MP4/proof:
+`docs/demo/v7/native-material-rights/README.md`. Следующий шаг после релиза —
+thumbnail lineage, actual network fixtures, browser/build и независимый rereview.
+Свой старый API8925 остановлен; data/evidence сохранены. Registry a05907e уже есть
+у root, локальный fd6a2e3 не нужно интегрировать повторно.
+
 ## 2026-10-17 — Native author cutout layer, фактический checkpoint
 
 Реализован дизайн caca89e от production513beba: typed 2–16 x/y/width/opacity keys,
@@ -63,8 +91,6 @@ slider→worker export (7.4 s). Build прошёл. A/B endpoints/tail/curve/fea
 unit quota rollover и tiny monetary rounding: последние 15 tests прошли,
 новых bounded blockers не найдено; provider entitlement этим не подтверждён.
 
-## Источник и правила учёта
-
 ## 2026-10-17 — actual-use rights closure, дизайн следующего этапа
 
 После mask 7bb0f1e в existing checkout создана codex/v7-native-rights-closure;
@@ -77,7 +103,7 @@ license provenance не получают complete; неизвестные пра
 Следующий шаг — код receipts/binding, сохранение upload recovery semantics,
 реальный MP4/HTTP/browser и independent review. Это ещё не upload enforcement.
 
-## Источник и правила учёта (продолжение)
+## Источник и правила учёта
 
 - Полный неизменённый TXT: `docs/requirements/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt`, 6074 строки, SHA-256 `5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60`.
 - Инструкция исполнения сохранена отдельно: `docs/requirements/Felinema_Codex_Work_Until_Verified_Result.txt`.

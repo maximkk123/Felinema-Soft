@@ -1274,6 +1274,11 @@ export function ChannelWorkspace({
                   }
                 />
                 <Toggle
+                  label="Коммерческое использование видео"
+                  value={channel.publishing?.commercial_use || false}
+                  onChange={(v) => patch({ publishing: { ...c.publishing, ...channel.publishing, commercial_use: v } })}
+                />
+                <Toggle
                   label="Контент для детей"
                   value={channel.publishing?.made_for_kids || false}
                   onChange={(v) =>

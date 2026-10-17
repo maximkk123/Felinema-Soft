@@ -229,7 +229,7 @@ class YouTubePublisher:
         try:return datetime.fromisoformat(actual.replace('Z','+00:00'))==datetime.fromisoformat(expected.replace('Z','+00:00'))
         except (ValueError,TypeError,AttributeError):return False
 
-    def upload(self, *, channel:str,youtube_channel_id:str,video:Path,metadata:dict,journal:Path,publishing_enabled:bool,publish_at:str|None=None,made_for_kids:bool=False,contains_synthetic_media:bool=True,category_id:str='22',chunk_size:int=8*1024*1024)->dict:
+    def upload(self, *, channel:str,youtube_channel_id:str,video:Path,metadata:dict,journal:Path,publishing_enabled:bool,publish_at:str|None=None,made_for_kids:bool=False,contains_synthetic_media:bool=True,category_id:str='22',chunk_size:int=8*1024*1024,authorize_mutation=None)->dict:
         if not publishing_enabled: raise PublicationBlocked('Publication is disabled')
         if not video.is_file(): raise PublicationBlocked('The rendered video is unavailable')
         from .factual_spoken import verify_publication_metadata
@@ -243,6 +243,8 @@ class YouTubePublisher:
                 raise PublicationBlocked('Video or metadata changed after upload started; restore the frozen files')
             if state.get('state') in {'upload_uncertain','upload_blocked'}:
                 raise UploadUncertain('Upload outcome is uncertain. Check YouTube Studio; ordinary retry cannot create another upload')
+        if authorize_mutation and (not state or not state.get('video_id')):
+            authorize_mutation('video_upload')
         token=self._token(channel,youtube_channel_id); headers={'Authorization':'Bearer '+token}
         if not state:
             state={'channel':channel,'youtube_channel_id':youtube_channel_id,'sha256':digest,'size':size,'metadata':metadata,'snippet':snippet,'requested_publish_at':publish_at,'created_at':datetime.now(timezone.utc).isoformat(),'uploaded_bytes':0,'state':'initializing','video_id':None,'thumbnail_status':'pending','thumbnail_attempts':0}
@@ -271,6 +273,7 @@ class YouTubePublisher:
                     while state['uploaded_bytes']<size:
                         start=state['uploaded_bytes']; stream.seek(start); chunk=stream.read(chunk_size); end=start+len(chunk)-1
                         if not chunk: raise PublicationBlocked('Video ended before its frozen byte size')
+                        if authorize_mutation:authorize_mutation('video_upload')
                         try: response=self.client.put(session,headers={**headers,'Content-Type':'video/mp4','Content-Length':str(len(chunk)),'Content-Range':f'bytes {start}-{end}/{size}'},content=chunk)
                         except httpx.HTTPError as exc:
                             state['state']='upload_uncertain' if end+1==size else 'upload_paused'; _atomic(journal,state)
@@ -302,6 +305,7 @@ class YouTubePublisher:
                     state['state']='schedule_pending';_atomic(journal,state);raise PublicationBlocked('YouTube publication time differs from the requested slot; inspect YouTube Studio')
                 state['state']='scheduled'
             else:
+                if authorize_mutation:authorize_mutation('schedule_video')
                 response=self.client.put(API+'/videos',params={'part':'status'},headers=headers,json={'id':video_id,'status':{'privacyStatus':'private','publishAt':publish_at,'selfDeclaredMadeForKids':made_for_kids,'containsSyntheticMedia':contains_synthetic_media}})
                 if response.status_code!=200:
                     state['state']='schedule_pending'; _atomic(journal,state); raise PublicationBlocked(f'Video uploaded, scheduling pending (HTTP {response.status_code})')
@@ -380,7 +384,7 @@ class YouTubePublisher:
         if not match:raise PublicationBlocked('YouTube still serves a thumbnail that differs from the requested image; read-back remains pending')
         return {'verified':True,'method':'image_readback_perceptual','verified_at':datetime.now(timezone.utc).isoformat(),'video_id':video_id,'youtube_channel_id':youtube_channel_id,'source_sha256':hashlib.sha256(thumbnail_bytes).hexdigest(),'observed_sha256':hashlib.sha256(content).hexdigest(),'mean_pixel_error':round(mean_error,6),'rms_pixel_error':round(rms_error,6),'mean_error_limit':3,'rms_error_limit':8,'observed_width':observed.width,'observed_height':observed.height,'limitation':'Comparison allows image resizing/re-encoding; it is not proof of byte-identical platform storage.'}
 
-    def upload_thumbnail(self, *,channel:str,youtube_channel_id:str,video_id:str,thumbnail:Path,journal:Path,kind:str='long')->dict:
+    def upload_thumbnail(self, *,channel:str,youtube_channel_id:str,video_id:str,thumbnail:Path,journal:Path,kind:str='long',authorize_mutation=None)->dict:
         state=json.loads(journal.read_text(encoding='utf-8'))
         if state.get('video_id')!=video_id or state.get('channel')!=channel or state.get('youtube_channel_id')!=youtube_channel_id: raise PublicationBlocked('Thumbnail video or channel does not match the upload journal')
         if kind in {'short','shorts'}: state['thumbnail_status']='skipped_short'; _atomic(journal,state); return state
@@ -399,10 +403,11 @@ class YouTubePublisher:
         digest=hashlib.sha256(thumbnail_bytes).hexdigest()
         if state.get('thumbnail_sha256') and state['thumbnail_sha256']!=digest:raise PublicationBlocked('Thumbnail changed after submission; restore the frozen artwork before retrying')
         if state.get('thumbnail_status')=='uploaded' and state.get('thumbnail_readback',{}).get('verified') is True:return state
-        headers={'Authorization':'Bearer '+self._token(channel,youtube_channel_id)}
         # A legacy "uploaded" record only proves an old HTTP 200. Read it back
         # before upgrading it; never upload again merely to obtain evidence.
         needs_post=state.get('thumbnail_status') not in {'uploaded','readback_pending','upload_uncertain'}
+        if needs_post and authorize_mutation:authorize_mutation('thumbnail_upload')
+        headers={'Authorization':'Bearer '+self._token(channel,youtube_channel_id)}
         if needs_post:
             if state.get('thumbnail_attempts',0)>=3:raise PublicationBlocked('Thumbnail retry limit reached; video remains uploaded')
             state.update(thumbnail_sha256=digest,thumbnail_attempts=state.get('thumbnail_attempts',0)+1,thumbnail_updated_at=datetime.now(timezone.utc).isoformat(),thumbnail_status='upload_uncertain')

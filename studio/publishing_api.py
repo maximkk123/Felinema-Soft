@@ -25,6 +25,7 @@ from autotube.publisher import YouTubePublisher,SecureStore,PublicationBlocked,U
 from .paths import contained_file
 from .media import probe,verify_video
 from .runtime import atomic_json,redact
+from .rights_closure import authorize_publication, publication_materials, MaterialAuthorizationError
 
 
 def timestamp(): return datetime.now(timezone.utc).isoformat()
@@ -43,6 +44,7 @@ class UploadRequest(BaseModel):
     privacy:Literal['private','unlisted','public']='private'
     made_for_kids:bool=Field(default=False,strict=True)
     contains_synthetic_media:bool=Field(default=True,strict=True)
+    commercial_use:bool=Field(default=False,strict=True)
     thumbnail_asset_id:str|None=None
     confirm:bool=Field(default=False,strict=True)
 
@@ -232,6 +234,15 @@ class PublishingService:
                     metadata.update({field:getattr(reviewed,field) for field in ('title','description','tags','language','audio_language')})
                     method='saved production metadata with measured duration'
         metadata.update({'job_id':job_id,'output_index':index,'paid_api_calls':0,'method':method,'duration':measured['duration']})
+        try:
+            materials=publication_materials(self.store,job_id,path)
+            additions=[text for text in materials['attribution'] if text not in metadata['description']]
+            description=metadata['description']+('\n\n'+'\n'.join(additions) if additions else '')
+            if len(description.encode('utf-8'))>5000:raise ValueError('Описание с обязательной атрибуцией превышает 5000 UTF-8 bytes.')
+            metadata['description']=description
+            metadata['material_rights']={'status':'declared_permitted',**materials}
+        except (ValueError,OSError,KeyError,LookupError) as exc:
+            metadata['material_rights']={'status':'unresolved','detail':str(exc),'legal_verification':False}
         return metadata
 
     def uploads(self):
@@ -260,8 +271,12 @@ class PublishingService:
             existing=db.execute('SELECT * FROM uploads WHERE account_id=? AND job_id=? AND output_index=?',(request.account_id,request.job_id,request.output_index)).fetchone()
             if existing:
                 if existing['status'] in {'unknown','upload_uncertain'}: raise ValueError('Check this upload in YouTube Studio; its unknown outcome cannot create a second video')
-                return {key:value for key,value in dict(existing).items() if key!='request'}
-            db.execute('INSERT INTO uploads VALUES(?,?,?,?,?,NULL,NULL,?,?,?)',(ident,request.account_id,request.job_id,request.output_index,'queued',request.model_dump_json(),timestamp(),timestamp()))
+                journal=self.root/'uploads'/existing['id']/'upload_state.json'
+                if existing['status']=='rights_blocked' and not journal.exists():
+                    ident=existing['id']
+                    db.execute("UPDATE uploads SET request=?,status='queued',error=NULL,updated=? WHERE id=?",(request.model_dump_json(),timestamp(),ident))
+                else:return {key:value for key,value in dict(existing).items() if key!='request'}
+            else:db.execute('INSERT INTO uploads VALUES(?,?,?,?,?,NULL,NULL,?,?,?)',(ident,request.account_id,request.job_id,request.output_index,'queued',request.model_dump_json(),timestamp(),timestamp()))
         if background:
             thread=threading.Thread(target=self._run,args=(ident,request,account,path,thumbnail),daemon=True,name='youtube-'+ident[:8]); self._threads.append(thread); thread.start()
         else: self._run(ident,request,account,path,thumbnail)
@@ -275,15 +290,16 @@ class PublishingService:
         with self.db() as db:
             row=db.execute('SELECT * FROM uploads WHERE id=?',(ident,)).fetchone()
         if not row:raise ValueError('Upload was not found')
-        if row['status'] not in {'metadata_pending','privacy_pending','privacy_failed','thumbnail_pending','thumbnail_failed','failed','unknown','upload_uncertain'}:
+        if row['status'] not in {'metadata_pending','privacy_pending','privacy_failed','thumbnail_pending','thumbnail_failed','failed','unknown','upload_uncertain','rights_blocked'}:
             return self.upload_record(ident)
         journal=self.root/'uploads'/ident/'upload_state.json'
         state=json.loads(journal.read_text(encoding='utf-8')) if journal.is_file() else {}
-        if not state.get('video_id'):
+        safe_preflight_retry=row['status']=='rights_blocked' and not journal.exists()
+        if not state.get('video_id') and not safe_preflight_retry:
             raise ValueError('No confirmed video ID is available; inspect YouTube Studio before recovery. A second upload will not be created.')
         request=UploadRequest.model_validate_json(row['request'])
         account=self.account(request.account_id)
-        if account['youtube_channel_id']!=state.get('youtube_channel_id'):
+        if not safe_preflight_retry and account['youtube_channel_id']!=state.get('youtube_channel_id'):
             raise ValueError('The connected YouTube channel changed; restore the original account before checking this video')
         _,path=self.output(request.job_id,request.output_index)
         thumbnail=str(self.store.asset(request.thumbnail_asset_id)['path']) if request.thumbnail_asset_id else None
@@ -308,6 +324,11 @@ class PublishingService:
                 if request.audio_language:metadata['audio_language']=request.audio_language
                 journal=self.root/'uploads'/ident/'upload_state.json'
                 previous=json.loads(journal.read_text(encoding='utf-8')) if journal.is_file() else {}
+                short=measured.get('height',0)>measured.get('width',0) and measured.get('duration',0)<=180
+                def authorize(action):
+                    extra=[self.store.asset(request.thumbnail_asset_id)] if request.thumbnail_asset_id and not short else []
+                    return authorize_publication(self.store,request.job_id,path,metadata['description'],
+                                                 extra_assets=extra,commercial=request.commercial_use)
                 if previous.get('video_id'):
                     from autotube.publisher import file_hash
                     if (previous.get('sha256')!=file_hash(path) or previous.get('size')!=path.stat().st_size
@@ -321,7 +342,8 @@ class PublishingService:
                         raise PublicationBlocked('The existing video visibility differs from the requested private state; inspect YouTube Studio')
                     atomic_json(journal,previous);result=previous
                 else:
-                    result=publisher.upload(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video=path,metadata=metadata,journal=journal,publishing_enabled=request.confirm,made_for_kids=request.made_for_kids,contains_synthetic_media=request.contains_synthetic_media)
+                    authorize('video_upload')
+                    result=publisher.upload(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video=path,metadata=metadata,journal=journal,publishing_enabled=request.confirm,made_for_kids=request.made_for_kids,contains_synthetic_media=request.contains_synthetic_media,authorize_mutation=authorize)
                 video_id=result['video_id']; self._update(ident,'uploaded_private',video_id=video_id)
                 if request.privacy!='private':
                     token=publisher._token(account['id'],account['youtube_channel_id'])
@@ -329,6 +351,7 @@ class PublishingService:
                     state=json.loads(journal.read_text(encoding='utf-8'))
                     privacy=state.get('manual_privacy',{})
                     if privacy.get('state') not in {'submitted','uncertain','verified'}:
+                        authorize('change_visibility')
                         state['manual_privacy']={'requested':request.privacy,'state':'uncertain'};atomic_json(journal,state)
                         try:
                             response=publisher.client.put(API+'/videos',params={'part':'status'},headers=headers,json={'id':video_id,'status':{'privacyStatus':request.privacy,'selfDeclaredMadeForKids':request.made_for_kids,'containsSyntheticMedia':request.contains_synthetic_media}})
@@ -347,11 +370,14 @@ class PublishingService:
                         self._update(ident,'privacy_pending','Visibility read-back is pending; retry checks the existing video without another upload or privacy request.',video_id);return
                     state['manual_privacy']={'requested':request.privacy,'state':'verified','verified_at':timestamp()};atomic_json(journal,state)
                 if thumbnail:
-                    result=publisher.upload_thumbnail(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video_id=video_id,thumbnail=Path(thumbnail),journal=journal,kind='short' if measured.get('height',0)>measured.get('width',0) and measured.get('duration',0)<=180 else 'long')
+                    result=publisher.upload_thumbnail(channel=account['id'],youtube_channel_id=account['youtube_channel_id'],video_id=video_id,thumbnail=Path(thumbnail),journal=journal,kind='short' if short else 'long',authorize_mutation=authorize)
                     if result.get('thumbnail_status') not in {'uploaded','skipped_short'}:
                         self._update(ident,'thumbnail_failed' if result.get('thumbnail_status')=='failed' else 'thumbnail_pending','Video exists; thumbnail read-back is not confirmed. The MP4 will not be uploaded again.',video_id); return
                 self._update(ident,'published' if request.privacy=='public' else 'uploaded_'+request.privacy,video_id=video_id)
             except UploadUncertain as exc: self._update(ident,'upload_uncertain',str(exc))
+            except MaterialAuthorizationError as exc:
+                journal=self.root/'uploads'/ident/'upload_state.json'
+                self._update(ident,'rights_blocked' if not journal.exists() else 'failed',str(exc))
             except Exception as exc: self._update(ident,'failed',str(exc))
 
 
