@@ -166,6 +166,11 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
         try:return service.apply_budget_scenario(channel_id,body['scenario_id'])
         except (ValueError,RuntimeError,KeyError) as exc:raise error(exc) from None
 
+    @router.post('/budget/prepare-scenario')
+    def prepare_channel_scenario(body:dict=Body(...)):
+        try:return service.prepare_budget_scenario(body)
+        except (ValueError,RuntimeError) as exc:raise error(exc) from None
+
     @router.post('/channels/{channel_id}/budget/accept')
     def accept_channel_budget(channel_id:str,body:dict=Body(...)):
         try:return service.accept_forecast(channel_id,body['forecast_hash'],body.get('month'))

@@ -407,6 +407,42 @@ class AutoTubeService:
         return groups
 
 
+    def prepare_budget_scenario(self,value):
+        """Quote edited calculator plans with the same channel workflow as execution.
+
+        A standalone Story estimate intentionally excludes AutoTube research and
+        packaging. The channel calculator must explicitly bind those stages
+        before calculate/save/apply; neither user settings nor saved versions
+        are changed by this read-only preparation.
+        """
+        from studio.budget import BudgetScenario,SupplementaryStage
+        from .models import StoryConfig
+        scenario=BudgetScenario.model_validate(value).model_copy(deep=True)
+        reports=[]
+        for item in scenario.channels:
+            if not item.enabled:continue
+            config,channel=self.channel_config(item.channel_id)
+            course=self.courses.state(item.channel_id)['active']
+            for plan in item.formats:
+                production=config.production.model_copy(deep=True)
+                production.format=plan.format
+                if plan.format in {'story','faceless'}:
+                    story=StoryConfig.model_validate(plan.config)
+                    production.story=story.model_dump()
+                    production.resolution=story.output_resolution
+                    production.target_duration_seconds=story.target_duration_seconds
+                    production.aspect_ratio={'landscape':'horizontal','portrait':'vertical','square':'square'}[story.orientation]
+                else:production.project_config=plan.config
+                quote=self.test_estimate(item.channel_id,production=production,scheduled=True,course=course)
+                if quote.get('effective_story'):plan.config=quote['effective_story']
+                plan.planning_context='autotube'
+                plan.supplementary_stages=[stage for stage in plan.supplementary_stages if not stage.stage.startswith('autotube_')]
+                plan.supplementary_stages.extend(SupplementaryStage.model_validate(stage) for stage in quote['editorial_stages'])
+                plan.per_video_budget_usd=min(plan.per_video_budget_usd,channel.budget.hard_per_video_usd) if plan.per_video_budget_usd is not None else channel.budget.hard_per_video_usd
+                reports.append({'channel_id':item.channel_id,'channel_name':channel.name,'plan_id':plan.id,'editorial_stages':quote['editorial_stages'],
+                    'editorial_reservation_usd':quote['editorial_reservation_usd'],'readiness_errors':quote.get('readiness_errors',[])})
+        return {'scenario':scenario.model_dump(mode='json'),'plans':reports,'no_paid_requests':True}
+
     def channel_forecast(self,channel_id,month=None):
         from .models import StoryConfig
         from studio.budget import calculate_budget
