@@ -1944,3 +1944,11 @@ GitHub recovery39079205146: publication success, source archive SHA cbcec8fe2391
 ## Точные основания материалов — реестр и медиатека
 
 Root0064e85:добавлен AssetRights registry с реальным SHA файла, append-only CAS history/revoke, явными действиями/периодом/source/author/terms/attribution, отдельной SQLite и fresh-store separation.5 Python passed /1.52s,1 Chromium passed после исправления доступного имени предзаполненного textarea; первый failing report сохранён. Рестарт/отзыв/stale edit/изменённые байты проверены, production build прошёл. Evidence docs/demo/v7/asset-rights-registry. Реестр не объявлен автоматической юридической проверкой или готовой upload-защитой: следующий checkpoint связывает его с реально использованными Native компонентами и отправкой. Старые конфиги/платные hashes не изменены; локальный рендер не блокируется новой декларацией.
+Actual39079205146 recovery succeeded: GitHub source prerelease v0.9.2 is visible,
+original exact manifest/ZIP/JUnit verified after upload, same release ID and tag
+confirmed. Saved actual-publication-39079205146.json; root independently checked
+the receipt and informed the user. The tracked recovery request is now reset to
+inspect/null to prevent incidental repeat mutation on future branch pushes.
+17 selection/diagnostic checks passed /0.08s. Original publication error remains
+unknown because the old log is unavailable. Windows is not claimed ready;
+next read-only diagnostic will retain its finite job/step outcomes.

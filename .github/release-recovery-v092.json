@@ -1,4 +1,4 @@
 {
-  "mode": "retry",
-  "approved_manifest_sha256": "f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1"
+  "mode": "inspect",
+  "approved_manifest_sha256": null
 }
