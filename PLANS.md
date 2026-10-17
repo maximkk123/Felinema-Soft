@@ -2074,3 +2074,18 @@ approvals, extraction lineage, другие external image/audio/world assets, �
 Проверено **179 Python /11.47 с**, **3 настоящих Chromium /17.5 с**, production frontend build; independent **15 tests /0.54 с**. Browser fresh API data `/workspace/felinema-v7-evidence/release-0.9/aggregate-carry-cap`: unknown terms/order → обе политики потерь → separate input/USD caps → actual grant losses → save/reload; прежние USD/unit UI сценарии проходят. Conservative API остаётся прежним. Evidence `docs/demo/v7/aggregate-carry-cap-*`, просмотрены screenshots. Все тарифы синтетические; внешние запросы, покупки и публикация отсутствуют. Исходное ТЗ не менялось, TASKS/index оставлены root.
 
 B-L005196/B-L005395 остаются partial. Поддержана месячная граница; другие assessment intervals/overflow rules не угадываются. Главный следующий software пункт — автоматическая последовательная переоценка сохранённой версии бюджета scheduler с политикой отклонений и неизменным baseline; также другие provider-specific contracts. Официальные balances/entitlements/invoices отдельно не проверены. Это coherent checkpoint, не завершение полного проекта и не release/push этого агента.
+# Следующий этап: выбранное появление → Native crop
+
+- После `bf2fd84` root поручил продолжить A1 selected-character crop в том же
+  checkout/ветке. TASKS.md и requirements-index.json в этом этапе принадлежат root.
+- Read-only аудит подтвердил: Haar face_track выбирает largest/proximity и не
+  получает `edits.character`/source-bound appearance. Renderer cache тоже не
+  содержит выбранное появление. Это программная недоработка, не ресурсный blocker.
+- До реализации сохранён bounded дизайн
+  `docs/SELECTED_SUBJECT_CROP_DESIGN_RU.md`: opt-in typed boxes/provenance,
+  однозначный seed, локальная геометрическая связь одного shot, явный wide fallback
+  при ambiguity/loss/cut/unsupported, source/cache guard, фактические пиксели
+  каждого выходного кадра и полная PCM проверка. Face identity не заявляется.
+- Следующий шаг: согласовать concrete контракт с root, реализовать поддерживаемую
+  область, затем actual media/browser и точечный audit без записи TASKS/index.
+
