@@ -226,3 +226,17 @@ def dated_search_sources(sources: list[dict], *, observed_at: str) -> list[dict]
             data_as_of=None, method='tavily_excerpt')
         result.append(source.model_dump(mode='json') | {'content': source.excerpt})
     return result
+
+
+def evidence_disclosure(policy):
+    labels={'synthetic_illustration':'Synthetic illustrations; not documentary footage.',
+            'reconstruction':'Visual reconstruction; not documentary footage.',
+            'documentary_sources':'Documentary source media; source attribution retained.'}
+    return labels[policy.visual_disclosure]+(' '+policy.disclosure_text if policy.disclosure_text else '')
+
+
+def evidence_appendix(disclosure, sources):
+    lines=[disclosure,'Sources (capture date is not the date of the underlying data):']
+    for source in sources:
+        lines.append(source['id']+': '+source['title']+' — '+(source.get('url') or 'asset SHA256 '+source['asset_sha256'])+'; data as of '+str(source.get('data_as_of') or 'unknown')+'; captured '+source['observed_at'])
+    return '\n'.join(lines)

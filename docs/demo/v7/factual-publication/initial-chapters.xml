@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="77" time="32.510" timestamp="2026-10-17T22:02:57.081876+00:00" hostname="289de4c015c2"><testcase classname="tests.test_factual_publisher_v7" name="test_invalid_publisher_stops_before_final_review_or_media[locked_title]" time="0.229" /><testcase classname="tests.test_factual_publisher_v7" name="test_invalid_publisher_stops_before_final_review_or_media[chapter_count]" time="0.190" /><testcase classname="tests.test_factual_publisher_v7" name="test_invalid_publisher_stops_before_final_review_or_media[new_settings]" time="0.200" /><testcase classname="tests.test_factual_publisher_v7" name="test_invalid_publisher_stops_before_final_review_or_media[tags_dropped]" time="0.267" /><testcase classname="tests.test_factual_publisher_v7" name="test_unsupported_publisher_assertion_reaches_full_final_review_and_blocks_voice" time="0.277" /><testcase classname="tests.test_factual_publisher_v7" name="test_current_cap_rechecked_between_publisher_and_final_pair" time="0.266" /><testcase classname="tests.test_factual_publisher_v7" name="test_cache_only_does_not_request_missing_publisher" time="0.308" /><testcase classname="tests.test_factual_publisher_v7" name="test_existing_v1_binding_keeps_original_quote_and_publisher_omission" time="0.269" /><testcase classname="tests.test_factual_spoken_v7" name="test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay[False]" time="9.211"><failure message="AssertionError: assert ('Ein illustri...5:00:00+00:00' == 'Ein illustri...5:00:00+00:00'&#10;  &#10;  Skipping 194 identical leading characters in diff, use -v to show&#10;    tration.&#10;  - &#10;  - 00:04 Unterricht&#10;    &#10;    #Unterricht...&#10;  &#10;  ...Full output truncated (4 lines hidden), use '-vv' to show)">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-128/test_real_full_translated_spee0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f246d60c470&gt;
+auto = False
+
+    @pytest.mark.parametrize('auto',[False,True])
+    def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay(tmp_path,monkeypatch,auto):
+        service,config,episode,payload,calls=prepare(tmp_path,monkeypatch,auto=auto)
+        original_path=service.directory/'episodes'/episode['id']/'claim-ledger.json'
+        before=original_path.read_bytes();assert len(calls)==2
+        out=tmp_path/'jobs'/'spoken-render';settings=StoryConfig.model_validate(payload['config'])
+        result=run_story(settings,out,context(tmp_path,payload))
+        assert len(calls)==5 and result['duration']&gt;4
+        assert original_path.read_bytes()==before
+        report=json.loads((out/'spoken-review.json').read_text(encoding='utf-8'))
+        rows=[row for row in report['input']['segments'] if row['voiced']];assert [row['kind'] for row in rows]==['hook','narration','commentary']
+        assert report['spoken_sha256']==digest('\n\n'.join(row['synthesis_text'] for row in rows))
+        assert rows[1]['display_text']==DE and rows[1]['synthesis_text']==DE.replace('Box','Kasten')
+        assert rows[2]['synthesis_text']==COMMENT_DE
+        blocks=json.loads((out/'blocks.json').read_text(encoding='utf-8'))['scenes']
+        segments=blocks[0]['speech_segments'];assert [row['kind'] for row in segments]==['narration','commentary']
+        # Compare all decoded PCM samples, including the full final commentary.
+        combined=np.concatenate([read_pcm(row['voice']['source']) for row in segments])
+        narration=read_pcm(out/'narration.wav')
+        assert len(narration)&gt;=len(combined) and len(narration)-len(combined)&lt;48000*.04
+        assert np.array_equal(narration[:len(combined)],combined)
+        # Full source-language speech is retained as a separate demonstrative PCM.
+        source_text=tmp_path/'source.txt';source_text.write_text(TEXT, encoding='utf-8')
+        source_raw=tmp_path/'source-raw.wav'
+        from studio.languages import espeak_executable
+        source_voice=espeak_executable();assert source_voice,'Configured eSpeak is required for the actual source audio proof'
+        subprocess.run([source_voice,'-v','en-us','-s',str(settings.speech_speed),'-f',str(source_text),'-w',str(source_raw)],check=True,capture_output=True)
+        source_wav=tmp_path/'source-full.wav'
+        subprocess.run([ffmpeg(),'-v','error','-y','-i',str(source_raw),'-ar','48000','-ac','1',str(source_wav)],check=True,capture_output=True)
+        assert len(read_pcm(source_wav))&gt;48000
+        subprocess.run([ffmpeg(),'-v','error','-i',str(out/'output.mp4'),'-f','null','-'],check=True,capture_output=True,timeout=60)
+        # Inspect the WHOLE AAC output, not only a favorable beginning or middle.
+        from autotube.story import _narration_export_filter
+        def floats(path,filters=()):
+            raw=subprocess.run([ffmpeg(),'-v','error','-i',str(path),*filters,'-ar','48000','-ac','1','-f','f32le','-'],check=True,capture_output=True).stdout
+            return np.frombuffer(raw,dtype='&lt;f4').astype(np.float64)
+        final_audio=floats(out/'output.mp4')
+        reference=floats(out/'narration-with-hook.wav',['-af',_narration_export_filter(result['duration'])])
+        assert len(final_audio)&gt;=len(reference)-1
+        correlations=[]
+        for start in range(0,len(reference),24000):
+            expected=reference[start:start+24000];actual=final_audio[start:start+len(expected)]
+            if np.sqrt(np.mean(expected**2))&gt;.003:
+                correlations.append(float(np.corrcoef(expected,actual)[0,1]))
+        assert len(correlations)&gt;=10 and min(correlations)&gt;.97
+    
+        replay=tmp_path/'replay';cache_only=settings.model_copy(update={'generation_policy':'cache_only'})
+        run_story(cache_only,replay,context(tmp_path,payload,'spoken-rebuild'))
+        assert len(calls)==5
+        again=json.loads((replay/'spoken-review.json').read_text(encoding='utf-8'));assert again['input_sha256']==report['input_sha256']
+        workflow=Workflow(service,episode,config,config.production)
+        metadata=workflow.metadata([],json.loads((out/'metadata.json').read_text(encoding='utf-8')))
+        assert metadata['final_spoken_review']['accepted']['spoken_sha256']==report['spoken_sha256']
+        assert workflow.evidence_metadata(metadata)==metadata
+        assert metadata['description'].startswith('Ein illustriertes Unterrichtsbeispiel.')
+        assert metadata['hashtags']==['Unterricht']
+        packaging_inputs=json.loads((out/'packaging-inputs.json').read_text(encoding='utf-8'))
+        assert packaging_inputs['metadata']['description']==DE+'\n\n'+COMMENT_DE
+        assert packaging_inputs['source_languages']['title']=='en' and packaging_inputs['locked_by_factual_review']
+        assert packaging_inputs['accepted_content']['description'].startswith('Ein illustriertes Unterrichtsbeispiel.')
+        service.get_job=lambda ident:{'id':'spoken-render','status':'completed','mode':'story','config':settings.model_dump(),'result':result}
+        service._update(episode['id'],state='running',job_id='spoken-render')
+        service.reconcile();service._finish_metadata()
+        finalized=service.episode(episode['id'])
+        assert finalized['state']=='ready',finalized['error']
+        actual_metadata=json.loads(finalized['metadata'])
+&gt;       assert actual_metadata['description']==metadata['description'] and actual_metadata['hashtags']==['Unterricht']
+E       AssertionError: assert ('Ein illustri...5:00:00+00:00' == 'Ein illustri...5:00:00+00:00'
+E         
+E         Skipping 194 identical leading characters in diff, use -v to show
+E           tration.
+E         - 
+E         - 00:04 Unterricht
+E           
+E           #Unterricht...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show)
+
+tests/test_factual_spoken_v7.py:155: AssertionError</failure></testcase><testcase classname="tests.test_factual_spoken_v7" name="test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay[True]" time="8.625"><failure message="AssertionError: assert ('Ein illustri...5:00:00+00:00' == 'Ein illustri...5:00:00+00:00'&#10;  &#10;  Skipping 194 identical leading characters in diff, use -v to show&#10;    tration.&#10;  - &#10;  - 00:04 Unterricht&#10;    &#10;    #Unterricht...&#10;  &#10;  ...Full output truncated (4 lines hidden), use '-vv' to show)">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-128/test_real_full_translated_spee1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f247e2cf140&gt;
+auto = True
+
+    @pytest.mark.parametrize('auto',[False,True])
+    def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay(tmp_path,monkeypatch,auto):
+        service,config,episode,payload,calls=prepare(tmp_path,monkeypatch,auto=auto)
+        original_path=service.directory/'episodes'/episode['id']/'claim-ledger.json'
+        before=original_path.read_bytes();assert len(calls)==2
+        out=tmp_path/'jobs'/'spoken-render';settings=StoryConfig.model_validate(payload['config'])
+        result=run_story(settings,out,context(tmp_path,payload))
+        assert len(calls)==5 and result['duration']&gt;4
+        assert original_path.read_bytes()==before
+        report=json.loads((out/'spoken-review.json').read_text(encoding='utf-8'))
+        rows=[row for row in report['input']['segments'] if row['voiced']];assert [row['kind'] for row in rows]==['hook','narration','commentary']
+        assert report['spoken_sha256']==digest('\n\n'.join(row['synthesis_text'] for row in rows))
+        assert rows[1]['display_text']==DE and rows[1]['synthesis_text']==DE.replace('Box','Kasten')
+        assert rows[2]['synthesis_text']==COMMENT_DE
+        blocks=json.loads((out/'blocks.json').read_text(encoding='utf-8'))['scenes']
+        segments=blocks[0]['speech_segments'];assert [row['kind'] for row in segments]==['narration','commentary']
+        # Compare all decoded PCM samples, including the full final commentary.
+        combined=np.concatenate([read_pcm(row['voice']['source']) for row in segments])
+        narration=read_pcm(out/'narration.wav')
+        assert len(narration)&gt;=len(combined) and len(narration)-len(combined)&lt;48000*.04
+        assert np.array_equal(narration[:len(combined)],combined)
+        # Full source-language speech is retained as a separate demonstrative PCM.
+        source_text=tmp_path/'source.txt';source_text.write_text(TEXT, encoding='utf-8')
+        source_raw=tmp_path/'source-raw.wav'
+        from studio.languages import espeak_executable
+        source_voice=espeak_executable();assert source_voice,'Configured eSpeak is required for the actual source audio proof'
+        subprocess.run([source_voice,'-v','en-us','-s',str(settings.speech_speed),'-f',str(source_text),'-w',str(source_raw)],check=True,capture_output=True)
+        source_wav=tmp_path/'source-full.wav'
+        subprocess.run([ffmpeg(),'-v','error','-y','-i',str(source_raw),'-ar','48000','-ac','1',str(source_wav)],check=True,capture_output=True)
+        assert len(read_pcm(source_wav))&gt;48000
+        subprocess.run([ffmpeg(),'-v','error','-i',str(out/'output.mp4'),'-f','null','-'],check=True,capture_output=True,timeout=60)
+        # Inspect the WHOLE AAC output, not only a favorable beginning or middle.
+        from autotube.story import _narration_export_filter
+        def floats(path,filters=()):
+            raw=subprocess.run([ffmpeg(),'-v','error','-i',str(path),*filters,'-ar','48000','-ac','1','-f','f32le','-'],check=True,capture_output=True).stdout
+            return np.frombuffer(raw,dtype='&lt;f4').astype(np.float64)
+        final_audio=floats(out/'output.mp4')
+        reference=floats(out/'narration-with-hook.wav',['-af',_narration_export_filter(result['duration'])])
+        assert len(final_audio)&gt;=len(reference)-1
+        correlations=[]
+        for start in range(0,len(reference),24000):
+            expected=reference[start:start+24000];actual=final_audio[start:start+len(expected)]
+            if np.sqrt(np.mean(expected**2))&gt;.003:
+                correlations.append(float(np.corrcoef(expected,actual)[0,1]))
+        assert len(correlations)&gt;=10 and min(correlations)&gt;.97
+    
+        replay=tmp_path/'replay';cache_only=settings.model_copy(update={'generation_policy':'cache_only'})
+        run_story(cache_only,replay,context(tmp_path,payload,'spoken-rebuild'))
+        assert len(calls)==5
+        again=json.loads((replay/'spoken-review.json').read_text(encoding='utf-8'));assert again['input_sha256']==report['input_sha256']
+        workflow=Workflow(service,episode,config,config.production)
+        metadata=workflow.metadata([],json.loads((out/'metadata.json').read_text(encoding='utf-8')))
+        assert metadata['final_spoken_review']['accepted']['spoken_sha256']==report['spoken_sha256']
+        assert workflow.evidence_metadata(metadata)==metadata
+        assert metadata['description'].startswith('Ein illustriertes Unterrichtsbeispiel.')
+        assert metadata['hashtags']==['Unterricht']
+        packaging_inputs=json.loads((out/'packaging-inputs.json').read_text(encoding='utf-8'))
+        assert packaging_inputs['metadata']['description']==DE+'\n\n'+COMMENT_DE
+        assert packaging_inputs['source_languages']['title']=='en' and packaging_inputs['locked_by_factual_review']
+        assert packaging_inputs['accepted_content']['description'].startswith('Ein illustriertes Unterrichtsbeispiel.')
+        service.get_job=lambda ident:{'id':'spoken-render','status':'completed','mode':'story','config':settings.model_dump(),'result':result}
+        service._update(episode['id'],state='running',job_id='spoken-render')
+        service.reconcile();service._finish_metadata()
+        finalized=service.episode(episode['id'])
+        assert finalized['state']=='ready',finalized['error']
+        actual_metadata=json.loads(finalized['metadata'])
+&gt;       assert actual_metadata['description']==metadata['description'] and actual_metadata['hashtags']==['Unterricht']
+E       AssertionError: assert ('Ein illustri...5:00:00+00:00' == 'Ein illustri...5:00:00+00:00'
+E         
+E         Skipping 194 identical leading characters in diff, use -v to show
+E           tration.
+E         - 
+E         - 00:04 Unterricht
+E           
+E           #Unterricht...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show)
+
+tests/test_factual_spoken_v7.py:155: AssertionError</failure></testcase><testcase classname="tests.test_factual_spoken_v7" name="test_rejected_final_text_stops_before_first_voice_and_does_not_repair_or_repeat_requests" time="0.336" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[permission]" time="0.206" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[cap]" time="0.200" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[source]" time="0.132" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[commentary]" time="0.134" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[translation]" time="0.134" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[packaging]" time="0.131" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[pronunciation]" time="0.140" /><testcase classname="tests.test_factual_spoken_v7" name="test_changed_authority_or_preparation_cannot_spend_again_before_review[subtitles]" time="0.188" /><testcase classname="tests.test_factual_spoken_v7" name="test_quote_includes_final_pair_with_no_independent_spending_allowance" time="0.129" /><testcase classname="tests.test_factual_spoken_v7" name="test_late_display_change_cannot_complete_output[subtitles]" time="1.103" /><testcase classname="tests.test_factual_spoken_v7" name="test_late_display_change_cannot_complete_output[packaging]" time="1.165" /><testcase classname="tests.test_factual_spoken_v7" name="test_revoked_permission_blocks_missing_paid_preparation_but_reuses_cache" time="0.243" /><testcase classname="tests.test_factual_spoken_v7" name="test_measured_chapter_subset_retains_reviewed_order_without_duplicates" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_dates_are_distinct_and_unknown_is_never_filled_from_capture" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change0-timezone]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change1-day is out of range]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change2-date-basis]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change3-digest]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change4-without credentials]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change5-attributed URL]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change6-together]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_source_integrity_rejects_invalid_material[change7-Extra inputs]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_actual_imported_asset_bytes_checked_not_database_hash" time="0.004" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-entire current script]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-script quote]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-actual narration scene]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-unknown source]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-evidence quote0]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-evidence quote1]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_claim_ledger_binds_complete_script_and_exact_scene_and_source_spans[&lt;lambda&gt;-actual spoken quote]" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_scene_assignment_requires_complete_narration_and_preserves_unicode_offsets" time="0.000" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[children]" time="0.074" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[medical]" time="0.074" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[financial]" time="0.080" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[legal]" time="0.067" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[political]" time="0.070" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[news]" time="0.072" /><testcase classname="tests.test_factual_claims_v7" name="test_sensitive_candidate_blocks_before_any_paid_call_in_workflow_quote_doctor[other_sensitive]" time="0.089" /><testcase classname="tests.test_factual_claims_v7" name="test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label[change0-adapted after]" time="0.045" /><testcase classname="tests.test_factual_claims_v7" name="test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label[change1-exact final script]" time="0.041" /><testcase classname="tests.test_factual_claims_v7" name="test_review_cannot_be_bypassed_by_later_adapter_or_false_visual_label[change2-documentary source footage]" time="0.040" /><testcase classname="tests.test_factual_claims_v7" name="test_manual_bundle_quotes_no_search_fee_and_keeps_two_review_roles" time="0.072" /><testcase classname="tests.test_factual_claims_v7" name="test_changed_policy_source_dates_cannot_reuse_acceptance" time="0.057" /><testcase classname="tests.test_factual_claims_v7" name="test_missing_and_unsupported_claims_cannot_reach_media_generation" time="0.049" /><testcase classname="tests.test_factual_claims_v7" name="test_actual_api_reports_sensitive_block_without_mutation_or_calls" time="0.130" /><testcase classname="tests.test_factual_claims_v7" name="test_real_local_render_and_durable_claim_report" time="4.356" /><testcase classname="tests.test_factual_claims_v7" name="test_real_api_loads_factual_evidence_lazily_without_spending" time="0.199" /><testcase classname="tests.test_autotube" name="test_defaults_and_strict_validation" time="0.001" /><testcase classname="tests.test_autotube" name="test_role_inheritance" time="0.001" /><testcase classname="tests.test_autotube" name="test_minsk_utc_and_missed_slot" time="0.000" /><testcase classname="tests.test_autotube" name="test_short_and_measured_chapters" time="0.000" /><testcase classname="tests.test_autotube" name="test_metadata_byte_limits_keep_attribution" time="0.000" /><testcase classname="tests.test_autotube" name="test_canonical_actual_output" time="0.001" /><testcase classname="tests.test_autotube" name="test_budget_caps_and_idempotent_reservation" time="0.033" /><testcase classname="tests.test_autotube" name="test_calendar_no_duplicates_and_stop_is_not_cancel" time="0.104" /><testcase classname="tests.test_autotube" name="test_source_intervals_remain_reserved_after_failure" time="0.018" /><testcase classname="tests.test_autotube" name="test_resumable_upload_and_no_duplicate_after_thumbnail_failure" time="0.013" /><testcase classname="tests.test_autotube" name="test_final_chunk_lost_response_blocks_new_upload" time="0.002" /><testcase classname="tests.test_autotube" name="test_publication_requires_optin_before_any_http" time="0.001" /><testcase classname="tests.test_autotube" name="test_oauth_pkce_and_channel_mismatch" time="0.001" /><testcase classname="tests.test_autotube" name="test_workflow_roles_review_off_no_search" time="0.040" /><testcase classname="tests.test_autotube" name="test_optin_review_validates_source_ids" time="0.028" /><testcase classname="tests.test_autotube" name="test_real_source_episode_preview_endpoint" time="1.964" /><testcase classname="tests.test_autotube" name="test_autotube_nested_story_4k_and_orientation_are_preserved" time="0.043" /><testcase classname="tests.test_autotube" name="test_semantic_source_plan_uses_transcript_and_rejects_fabricated_interval" time="0.024" /><testcase classname="tests.test_autotube" name="test_duplicate_source_bytes_do_not_bypass_interval_reservation" time="0.020" /></testsuite></testsuites>

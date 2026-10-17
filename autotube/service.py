@@ -1001,15 +1001,14 @@ class AutoTubeService:
                     saved_path=self.data_dir/'jobs'/job['id']/'metadata.json'
                     saved=json.loads(saved_path.read_text(encoding='utf-8')) if saved_path.is_file() and job.get('mode')=='story' else {}
                     legacy_language=job.get('config',{}).get('language',json.loads(episode['config'])['config'].get('language','ru'))
-                    metadata=prepare_metadata(scene_timings=scenes,duration=measured['duration'],kind=episode['kind'],title=saved.get('title') or job.get('config',{}).get('title',''),language=saved.get('language') or legacy_language,
-                                              tags=saved.get('tags'),description=saved.get('description',''),attributions=saved.get('attributions'))
-                    if saved.get('audio_language'):metadata['audio_language']=saved['audio_language']
-                    # The Story metadata has already localized the chapter labels;
-                    # retain those labels against this same measured timeline.
+                    # Localized labels already belong to the reviewed Story words.
                     if saved.get('chapters'):
                         headings={round(float(item['start']),3):item['title'] for item in saved['chapters'] if isinstance(item,dict) and 'start' in item and 'title' in item}
-                        localized=[dict(scene,heading=headings.get(round(float(scene.get('start',0)),3),scene.get('heading',''))) for scene in scenes]
-                        metadata=prepare_metadata(scene_timings=localized,duration=measured['duration'],kind=episode['kind'],title=metadata['title'],language=metadata['language'],tags=metadata['tags'],description=saved.get('description',''),attributions=metadata['attributions'])|({'audio_language':saved['audio_language']} if saved.get('audio_language') else {})
+                        scenes=[dict(scene,heading=headings.get(round(float(scene.get('start',0)),3),scene.get('heading',''))) for scene in scenes]
+                    strict=not json.loads(episode['config'])['production'].get('fiction',True)
+                    metadata=prepare_metadata(scene_timings=scenes,duration=measured['duration'],kind=episode['kind'],title=saved.get('title') or job.get('config',{}).get('title',''),language=saved.get('language') or legacy_language,
+                                              tags=saved.get('tags'),description=saved.get('description',''),attributions=saved.get('attributions'),strict=strict)
+                    if saved.get('audio_language'):metadata['audio_language']=saved['audio_language']
                     if saved.get('hashtags'):metadata['hashtags']=saved['hashtags']
                     from studio.runtime import atomic_json
                     atomic_json(self.directory/'episodes'/episode['id']/'metadata.json',metadata)
@@ -1341,8 +1340,21 @@ class AutoTubeService:
         with self.db() as db: episodes=[dict(row) for row in db.execute("SELECT * FROM episodes WHERE state IN ('ready','waiting_metadata') AND channel<>'demo' AND next_attempt_at<=?",(time.time(),))]
         for episode in episodes:
             directory=self.directory/'episodes'/episode['id']; checkpoint=directory/'metadata-finalized.json'
-            if checkpoint.exists(): continue
             frozen=json.loads(episode['config']); config=AutoTubeConfig.model_validate(frozen['config']); production=Production.model_validate(frozen['production'])
+            if checkpoint.exists():
+                # Upgrade only the deterministic export format of untouched,
+                # accepted factual metadata. An active upload stays immutable.
+                previous=json.loads(episode['metadata'])
+                if production.fiction or previous.get('publication_metadata') or not (directory/'factual-render-binding.json').exists() or (directory/'upload_state.json').exists():continue
+                try:
+                    from .workflows import Workflow
+                    workflow=Workflow(self,episode,config,production)
+                    updated=workflow.evidence_metadata(previous)
+                    self._update(episode['id'],metadata=json.dumps(updated,ensure_ascii=False),topic=updated['title'])
+                    workflow._write('metadata.json',updated)
+                    workflow._write('metadata-finalized.json',json.loads(checkpoint.read_text(encoding='utf-8'))|{'publication_format_version':1})
+                except Exception as exc:self._update(episode['id'],state='blocked',error='Metadata export refresh: '+str(exc))
+                continue
             if config.mode=='demo': continue
             try:
                 from .workflows import Workflow

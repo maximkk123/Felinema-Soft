@@ -3493,9 +3493,12 @@
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_factual_publisher_v7.py"
+        "tests/test_factual_publisher_v7.py",
+        "autotube/metadata.py",
+        "autotube/publisher.py",
+        "tests/test_factual_publication_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Existing workflow format routing and trusted typed provider adapters support Story, source montage, local graphics and camera/native rendering. No arbitrary plugin execution is generated from niche text.",
         "docs/demo/v7/python-regression.xml",
@@ -3518,7 +3521,10 @@
         "docs/demo/v7/factual-publisher/contracts.xml",
         "docs/demo/v7/factual-publisher/ascii-media.xml",
         "docs/demo/v7/factual-publisher/browser.xml",
-        "docs/demo/v7/factual-publisher/language-regression.xml"
+        "docs/demo/v7/factual-publisher/language-regression.xml",
+        "docs/demo/v7/factual-publication/README.md",
+        "docs/demo/v7/factual-publication/regression.xml",
+        "docs/demo/v7/factual-publication/ownership.xml"
       ],
       "missing_work": "Automatic reliable classification of arbitrary topics, specialized verification routes, and autonomous selection of another eligible candidate remain. The explicit general category cannot by itself prove an arbitrary topic is non-sensitive.",
       "blockers": [],
@@ -3765,9 +3771,12 @@
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_factual_publisher_v7.py"
+        "tests/test_factual_publisher_v7.py",
+        "autotube/metadata.py",
+        "autotube/publisher.py",
+        "tests/test_factual_publication_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -3790,11 +3799,14 @@
         "docs/demo/v7/factual-publisher/contracts.xml",
         "docs/demo/v7/factual-publisher/ascii-media.xml",
         "docs/demo/v7/factual-publisher/browser.xml",
-        "docs/demo/v7/factual-publisher/language-regression.xml"
+        "docs/demo/v7/factual-publisher/language-regression.xml",
+        "docs/demo/v7/factual-publication/README.md",
+        "docs/demo/v7/factual-publication/regression.xml",
+        "docs/demo/v7/factual-publication/ownership.xml"
       ],
       "missing_work": "Automatic complete claim coverage, live sources/model semantic quality, real long-form factual acceptance and visual/thumbnail factual review remain. Sensitive capability classification is incomplete.",
       "blockers": [],
-      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth. A distinct immutable final ledger now binds all prepared narration/commentary/hook/alias synthesis plus captions and packaging to the original proof before TTS; quoted bounded review, exact late checks and no-new-call replay are exercised with real local media. The configured publisher is restored before the same final pair: one quoted frozen request, locked supplied variants, strict export limits, exact renderer/reconcile metadata, no late generation. Existing v1 bindings retain their original quote. Real ASCII-default-codec media and self-seeding real-API Chromium proofs pass.",
+      "current_state": "Production.factual now retains immutable dated source snapshots, actual asset-byte SHA, nullable data dates distinct from observation timestamps, and whole-script/scene/exact source spans for fact/estimate/hypothesis claims. Supplied evidence avoids Tavily only; mandatory researcher/quality review, replay binding, metadata and actual local video/UI proofs are implemented. Integrity is explicitly not factual truth. A distinct immutable final ledger now binds all prepared narration/commentary/hook/alias synthesis plus captions and packaging to the original proof before TTS; quoted bounded review, exact late checks and no-new-call replay are exercised with real local media. The configured publisher is restored before the same final pair: one quoted frozen request, locked supplied variants, strict export limits, exact renderer/reconcile metadata, no late generation. Existing v1 bindings retain their original quote. Real ASCII-default-codec media and self-seeding real-API Chromium proofs pass. Accepted hashtag tokens now become the exact HTTP description footer; a prevoice UTF-8 envelope and strict measured metadata prevent late truncation. The accepted final input/review binds the complete publication fields; actual localhost upload/readback preserves the full MP4 and snippet, while tampering and invalid export sizes send no requests.",
       "last_reconciled": "2026-10-17"
     },
     {
@@ -6033,9 +6045,12 @@
         "autotube/factual_spoken.py",
         "tests/test_factual_spoken_v7.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "tests/test_factual_publisher_v7.py"
+        "tests/test_factual_publisher_v7.py",
+        "autotube/metadata.py",
+        "autotube/publisher.py",
+        "tests/test_factual_publication_v7.py"
       ],
-      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
+      "validation_command": "PATH=\"/workspace/.system/bin:$PATH\" .venv/bin/python -m pytest -q tests/test_factual_publication_v7.py tests/test_factual_publisher_v7.py tests/test_factual_spoken_v7.py tests/test_factual_claims_v7.py tests/test_writer_repair_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Canonical causal-plot comparison, local text overlap, cross-channel recent-history checks and atomic uniqueness reservations exist. Reviews distinguish model judgments from platform or factual guarantees.",
         "docs/demo/v7/python-regression.xml",
@@ -6054,11 +6069,14 @@
         "docs/demo/v7/factual-publisher/contracts.xml",
         "docs/demo/v7/factual-publisher/ascii-media.xml",
         "docs/demo/v7/factual-publisher/browser.xml",
-        "docs/demo/v7/factual-publisher/language-regression.xml"
+        "docs/demo/v7/factual-publisher/language-regression.xml",
+        "docs/demo/v7/factual-publication/README.md",
+        "docs/demo/v7/factual-publication/regression.xml",
+        "docs/demo/v7/factual-publication/ownership.xml"
       ],
       "missing_work": "Independent truth and fabricated-experience assessment, visual/thumbnail review, live long-form factual quality and reliable sensitive-topic routing remain. Automated acceptance is not expert certification.",
       "blockers": [],
-      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text. Final source/display/synthesis provenance, full translated audio and hook/commentary reach the actual local MP4; late new packaging words and changed publication metadata are blocked. Original ledger remains separate. Publisher-generated description/hashtags now enter the same bound final review and actual finalized metadata; stale response or new post-review packaging is blocked before completion/publication.",
+      "current_state": "The actual full script and exact sources are bound to mandatory factual review; unsupported declared claims block media production. Synthetic Story/Faceless cannot use the documentary_sources label; mandatory reconstruction/illustration disclosure and source dates survive metadata, even without a publisher role. Actual local MP4 preserves the reviewed source text. Final source/display/synthesis provenance, full translated audio and hook/commentary reach the actual local MP4; late new packaging words and changed publication metadata are blocked. Original ledger remains separate. Publisher-generated description/hashtags now enter the same bound final review and actual finalized metadata; stale response or new post-review packaging is blocked before completion/publication. Accepted hashtag tokens now become the exact HTTP description footer; a prevoice UTF-8 envelope and strict measured metadata prevent late truncation. The accepted final input/review binds the complete publication fields; actual localhost upload/readback preserves the full MP4 and snippet, while tampering and invalid export sizes send no requests.",
       "last_reconciled": "2026-10-17"
     },
     {

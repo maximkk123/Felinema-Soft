@@ -580,17 +580,11 @@ class Workflow:
             raise WorkflowError('Final factual metadata does not match the reviewed script and source material')
         if policy.source_mode=='provided' and self._digest(source_rows(policy,self.service.data_dir))!=report['sources_sha256']:
             raise WorkflowError('Provided sources changed before final factual metadata; create an explicit new review')
-        labels={'synthetic_illustration':'Synthetic illustrations; not documentary footage.',
-                'reconstruction':'Visual reconstruction; not documentary footage.',
-                'documentary_sources':'Documentary source media; source attribution retained.'}
-        disclosure=labels[policy.visual_disclosure]+(' '+policy.disclosure_text if policy.disclosure_text else '')
-        lines=[disclosure,'Sources (capture date is not the date of the underlying data):']
-        for source in report['sources']:
-            lines.append(source['id']+': '+source['title']+' — '+(source.get('url') or 'asset SHA256 '+source['asset_sha256'])+'; data as of '+str(source.get('data_as_of') or 'unknown')+'; captured '+source['observed_at'])
-        appendix='\n'.join(lines)
+        from .factual import evidence_disclosure, evidence_appendix
+        disclosure=evidence_disclosure(policy)
+        appendix=evidence_appendix(disclosure,report['sources'])
         description=metadata.get('description','')
         if appendix not in description:description=description.rstrip()+'\n\n'+appendix
-        if len(description)>5000:raise WorkflowError('Description plus full evidence disclosure exceeds 5000 characters; shorten the description explicitly, never silently drop sources')
         result=metadata|{'description':description.strip(),'editorial_review':report,'factual_disclosure':{'kind':policy.visual_disclosure,'text':disclosure,'truth_guarantee':False}}
         if (self.directory/'factual-render-binding.json').exists():
             accepted_path=self.directory/'final-spoken'/'accepted.json'
@@ -600,9 +594,12 @@ class Workflow:
             final_report=json.loads((self.directory/'final-spoken'/'quality_report.json').read_text(encoding='utf-8'))
             if self._digest(final_input['input'])!=accepted['input_sha256'] or self._digest(final_report)!=accepted['review_sha256'] or final_report['status']!='automated_review_passed':
                 raise WorkflowError('Final spoken factual proof changed; metadata/publication remain blocked')
-            from .factual_spoken import verify_packaging_metadata
-            verify_packaging_metadata(final_input['input'],metadata,appendix)
+            from .factual_spoken import verify_packaging_metadata, bind_publication_metadata
+            result['description']=verify_packaging_metadata(final_input['input'],metadata,appendix)
             result['final_spoken_review']={'accepted':accepted,'input':final_input['input'],'review':final_report,'truth_guarantee':False}
+            result['publication_metadata']=bind_publication_metadata(result)
+        from .metadata import video_metadata_fields
+        video_metadata_fields(result)
         return result
 
     def analyst(self,issues):

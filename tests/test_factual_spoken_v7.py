@@ -27,8 +27,8 @@ HOOK='What does the drawing show?'
 HOOK_DE='Was zeigt die Zeichnung?'
 
 
-def prepare(tmp_path,monkeypatch,*,auto=False,reject=False,publisher_transform=None):
-    service,config,_,_=factual_setup(tmp_path)
+def prepare(tmp_path,monkeypatch,*,auto=False,reject=False,publisher_transform=None,policy_changes=None):
+    service,config,_,_=factual_setup(tmp_path,**(policy_changes or {}))
     raw=config.production.model_dump()
     raw['story']|={'voice':'de','target_duration_seconds':18,'clip_seconds':6,
         'language_profile':{'script_language':'en','voice_locale':'de','subtitle_language':'de','packaging_language':'de'},
@@ -141,7 +141,8 @@ def test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay
     assert metadata['final_spoken_review']['accepted']['spoken_sha256']==report['spoken_sha256']
     assert workflow.evidence_metadata(metadata)==metadata
     assert metadata['description'].startswith('Ein illustriertes Unterrichtsbeispiel.')
-    assert metadata['hashtags']==['Unterricht']
+    assert metadata['hashtags']==['Unterricht'] and '\n\n#Unterricht\n\n' in metadata['description']
+    assert metadata['publication_metadata']['fields']['description']==metadata['description']
     packaging_inputs=json.loads((out/'packaging-inputs.json').read_text(encoding='utf-8'))
     assert packaging_inputs['metadata']['description']==DE+'\n\n'+COMMENT_DE
     assert packaging_inputs['source_languages']['title']=='en' and packaging_inputs['locked_by_factual_review']

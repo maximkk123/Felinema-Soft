@@ -487,3 +487,31 @@ FELINEMA_ESPEAK resolver. Самодостаточный Chromium/API: 1 passed 
 root интегрирует checkpoint и объединённые проверки; далее специализированный
 sensitive routing и содержательная оценка реальных factual материалов при наличии
 ресурсов. Исходное ТЗ и generated TASKS/index не изменены.
+
+
+## 17 октября — factual hashtags и полный экспортный UTF-8 бюджет
+
+Independent read-only review branding_finish нашёл две конкретные проблемы после
+`a16ebe1`: metadata.hashtags не попадали в YouTube description, а большой полный
+source appendix/chapters мог отклонить либо обрезать слова уже после TTS. Исправлено:
+prevoice conservative envelope, strict factual reconcile, deterministic #footer,
+точные publication fields с input/review SHA и повторная проверка прямо до OAuth/
+HTTP. Legacy finalized metadata можно локально обновить без нового publisher,
+thumbnail или review; активный upload journal не меняется.
+
+Проверено: 117 passed (factual/publisher/AutoTube/publishing/readback), затем 5 passed
+ownership regression с реальной MP4→localhost HTTP→полный snippet/video readback.
+Проверены прежний checkpoint refresh без запросов, запрет его применения к начатому
+upload, UTF-8 пределы, source disclosure, chapter budget и подмена языка/слов/proof.
+Initial failures сохранены: моя лишняя single-chapter вставка исправлена, а synthetic
+editor DNS fixture заменён loopback-only реальным resolver перед socket test.
+Ни внешний upload, ни платный API, ни пользовательский OAuth не выполнялись.
+Доказательства: docs/demo/v7/factual-publication. Три delegated audit rows partial.
+
+Также завершён независимый read-only review portable Story ZIP world_finish:
+Windows path tokenization, recovery после mkdir до origin marker и tampered inert
+revision-config/completion на retry были переданы автору и исправлены им с tests.
+Согласован будущий sealed factual перенос: неизменные original IDs/hashes,
+отдельная local mapping, cache-only/no-publication, никакого переноса paid authority.
+Следующий шаг: интеграция root и общий regression; работа по sensitive routing,
+complete claim coverage и реальному long-form качеству остаётся открытой.
