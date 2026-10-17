@@ -93,7 +93,14 @@ def preflight(config: ProjectConfig,kind,ctx):
             if not config.renderer.template:validate_source_config(config)
         except ValueError as exc:errors.append(str(exc))
     if config.mode!='faceless' and not config.clips and not (kind=='plan' and config.automation.storyboard): errors.append('Добавьте хотя бы один исходный клип')
-    if config.edits.face_tracking:
+    if config.edits.subject_tracking:
+        if config.mode!='edits':errors.append('По наблюдаемому персонажу доступно только в Edits.')
+        if config.edits.face_tracking:errors.append('Выберите один режим: Haar или наблюдаемое появление.')
+        if config.renderer.engine!='native':errors.append('По наблюдаемому персонажу пока поддерживается только Native.')
+        if config.effects.zoom or config.effects.shake:errors.append('По наблюдаемому персонажу не поддерживает post-crop zoom/shake; настройки не изменены.')
+        if config.banners.template!='one':errors.append('По наблюдаемому персонажу пока требуется один исходный кадр без составного макета.')
+        if kind in ('plan','automatic','film_index') and (not config.automation.index_enabled or config.automation.visual_analyzer=='none' or not config.automation.visual_model):errors.append('Для выбора наблюдаемого появления нужны индекс фильма и явно выбранная VLM; экспорт сохранённого плана модель не вызывает.')
+    if config.edits.face_tracking or config.edits.subject_tracking:
         try: import cv2
         except ImportError: errors.append('Для слежения за лицом установите дополнительный пакет Felinema [vision] либо используйте ручной crop')
     if config.effects.speed_ramp=='impact' and (config.source_volume>0 or config.mode=='faceless'): errors.append('Impact speed ramp требует source_volume=0 и недоступен для Faceless')
@@ -111,6 +118,9 @@ def preflight(config: ProjectConfig,kind,ctx):
         try:
             asset=ctx.asset(clip.asset_id);meta=asset['metadata']
             if not meta.get('width'): errors.append(f'{asset["name"]}: source is not video/image')
+            if config.edits.subject_tracking:
+                from .film_subject_crop import validate_source_geometry
+                validate_source_geometry(asset,ctx)
             if meta.get('color_transfer') in ('smpte2084','arib-std-b67'): errors.append(f'{asset["name"]}: HDR must be tone mapped to SDR before import')
             if clip.speed_curve and config.source_volume>0: errors.append('Нелинейная скорость требует явно отключённый исходный звук; речь не отключается автоматически')
             if not _image(asset):
@@ -212,7 +222,7 @@ def _effects(config,ctx,span,width,height):
     return filters
 
 
-def _render_span(config,span,output,ctx,width,height,preview=False,motion='none',scene_audio=None):
+def _render_span(config,span,output,ctx,width,height,preview=False,motion='none',scene_audio=None,subject_track=None):
     asset=ctx.asset(span.asset_id);duration=span.out_out-span.out_in; b=config.banners
     cmd=_base();filters=[];inputs=[]
     def add(source,start=0,loop=False):
@@ -225,7 +235,11 @@ def _render_span(config,span,output,ctx,width,height,preview=False,motion='none'
     main_height=height if b.template=='one' else max(2,round(height*b.main_height/2)*2)
     webcam_height=max(2,round(height*b.webcam_height/2)*2) if b.template=='reaction' else 0
     tracked_filter=None
-    if config.edits.face_tracking and not _image(asset) and config.fit=='fill':
+    if subject_track is not None:
+        from .film_subject_crop import crop_filter
+        tracked_filter=crop_filter(subject_track,width,main_height) if subject_track['status']=='tracked_local_geometry' else _fit(width,main_height,'fit',span.crop)
+        ctx._face_tracks.append({'asset_id':span.asset_id,'source_start':span.src_in,'source_end':span.src_out,'method':'source_bound_local_geometry',**subject_track})
+    elif config.edits.face_tracking and not _image(asset) and config.fit=='fill':
         from .analysis import face_track
         track=face_track(asset,Clip(asset_id=span.asset_id,start=span.src_in,end=span.src_out,crop=span.crop),width/main_height,config.edits.face_target_x,ctx)
         ctx._face_tracks.append({'asset_id':span.asset_id,'source_start':span.src_in,'source_end':span.src_out,**track})
@@ -605,6 +619,12 @@ def _render(config,output_dir,ctx,kind,plan=None):
         ctx.check_cancel();ctx.progress(i/max(1,len(timeline.spans)), 'segments',f'Клип {i+1}/{len(timeline.spans)}')
         asset=ctx.asset(span.asset_id)
         key_data={'version':VERSION,'effect_recipe_version':2,'span':span.model_dump(),'asset':asset.get('hash',str(asset['path'])),'width':width,'height':height,'fps':config.fps,'quality':config.quality,'preview':preview,'effects':config.effects.model_dump(),'banners':config.banners.model_dump(),'source_volume':config.source_volume,'fit':config.fit,'face_tracking':config.edits.face_tracking,'face_target_x':config.edits.face_target_x,'motion':motions.get(i),'audio':scene_audio.get(i,{}).get('hash')}
+        subject_track=None
+        if config.edits.subject_tracking:
+            from .film_subject_crop import resolve,track,digest
+            resolved=resolve(asset,span,config,plan,ctx)
+            subject_track=track(asset,span,config,resolved,ctx,width/height) if config.fit=='fill' else {**resolved,'status':'full_context','reason':'contain_selected','detected':False}
+            key_data['subject_crop']=digest(subject_track)
         # Every secondary resource participates in the cache key.
         for key in ('webcam_id','gameplay_id'):
             identifier=getattr(config.banners,key)
@@ -616,14 +636,27 @@ def _render(config,output_dir,ctx,kind,plan=None):
             try:
                 info=probe(cached)
                 if info.get('width')!=width or info.get('height')!=height: raise ValueError('Stale cache')
+                saved=json.loads(marker.read_text(encoding='utf-8'))
+                if subject_track is not None:
+                    from .film_observations import file_hash
+                    if saved.get('video_sha256')!=file_hash(cached) or saved.get('subject_trace_digest')!=digest(subject_track):raise ValueError('Changed subject render cache')
+                    ctx._face_tracks.append({'asset_id':span.asset_id,'source_start':span.src_in,'source_end':span.src_out,'method':'source_bound_local_geometry',**subject_track})
+                else:ctx._face_tracks+=saved.get('face_tracks',[])
                 cache_hits+=1
-                ctx._face_tracks+=json.loads(marker.read_text(encoding='utf-8')).get('face_tracks',[])
             except Exception: cached.unlink(missing_ok=True);marker.unlink(missing_ok=True)
         if not cached.is_file() or not marker.is_file():
             stage_start=time.monotonic();face_count=len(ctx._face_tracks);partial=cache_dir/(key+'.partial.mp4')
-            _render_span(config,span,partial,ctx,width,height,preview,motions.get(i,'none'),scene_audio.get(i))
-            verify_video(partial,ctx=ctx);os.replace(partial,cached);atomic_json(marker,{'version':VERSION,'duration':span.out_out-span.out_in,'face_tracks':ctx._face_tracks[face_count:]})
+            _render_span(config,span,partial,ctx,width,height,preview,motions.get(i,'none'),scene_audio.get(i),subject_track)
+            verify_video(partial,ctx=ctx);os.replace(partial,cached)
+            saved={'version':VERSION,'duration':span.out_out-span.out_in,'face_tracks':ctx._face_tracks[face_count:]}
+            if subject_track is not None:
+                from .film_observations import file_hash
+                saved.update(video_sha256=file_hash(cached),subject_trace_digest=digest(subject_track))
+            atomic_json(marker,saved)
             stages.append({'stage':f'segment-{i+1}','seconds':time.monotonic()-stage_start,'video_reencoded':True})
+        if subject_track is not None:
+            from .film_observations import file_hash
+            if file_hash(asset['path'])!=subject_track['source_sha256']:raise ValueError('Исходный фильм изменился во время кадрирования.')
         paths.append(cached)
     if not paths: raise ValueError('Монтажный таймлайн пуст')
     ctx.progress(0,'compose','Сборка таймлайна')
@@ -647,6 +680,13 @@ def _render(config,output_dir,ctx,kind,plan=None):
     final=output_dir/'output.mp4';os.replace(partial,final)
     verification.update({'checks':['ffprobe','full_decode','duration','H264_AAC','resolution','fps'],'actual_seconds':duration,'content_seconds':timeline.content_duration,'final_seconds':timeline.final_duration,'width':width,'height':height,'preview':preview,'source_time_map':[s.model_dump() for s in timeline.spans],'warnings':warnings,'render_performance':{'total_seconds':time.monotonic()-started,'cache_hits':cache_hits,'segment_count':len(paths),'final_video_reencoded':visual_pass,'stages':stages},'human_artistic_review':False})
     if config.mode=='autocut' and config.autocut.selection=='continuous': verification['continuous_source_interval']={'asset_id':timeline.spans[0].asset_id,'start':timeline.spans[0].src_in,'end':timeline.spans[0].src_out}
+    if config.edits.subject_tracking:
+        verification['subject_crop_observations']=ctx._face_tracks
+        from .film_subject_crop import reason_text
+        warnings.extend('Сохранён весь исходный ROI с полями. '+reason_text(t['reason']) for t in ctx._face_tracks if t['status']=='full_context')
+        from .film_observations import file_hash
+        for observation in ctx._face_tracks:
+            if file_hash(ctx.asset(observation['asset_id'])['path'])!=observation['source_sha256']:raise ValueError('Исходный фильм изменился до завершения экспорта.')
     atomic_json(output_dir/'verification.json',verification)
     atomic_json(output_dir/'execution.json',{'engine':VERSION,'cloud_requests':'see provider ledger' if config.automation.planner=='cloud' or config.subtitles.provider!='local' else 0,'planner':plan.get('method') if plan else None,'asr':('local faster-whisper' if config.subtitles.provider=='local' else config.subtitles.provider+'/'+str(config.subtitles.cloud_model or 'whisper-1')) if config.subtitles.source=='asr' and (config.subtitles.enabled or config.subtitles.export) else None,'elapsed_seconds':time.monotonic()-started,'warnings':warnings})
     files+=['output.mp4','verification.json','execution.json']
@@ -662,6 +702,9 @@ def _render(config,output_dir,ctx,kind,plan=None):
             row['timing_scope']='shared native segment pass' if stage in ('effects','face_tracking','color','beat_sync','final_drop') else 'shared finishing pass' if stage in ('music','text_layout') else 'independent measured stage' if stage in stage_times else 'index/preparation cache; see preparation_seconds'
             if row['state']=='enabled':row['state']='complete'
             if stage=='speech_recognition' and ctx._pause_asr_used:row['state']='complete_asr_for_pause_guard';row['performer']='ASR words intersected with measured quiet audio; imported caption text retained';row['processing_seconds']=stage_times.get('pause_removal');row['timing_scope']='shared pause analysis/ASR stage'
+            if stage=='face_tracking' and config.edits.subject_tracking:
+                row['state']='complete_local_geometry' if all(t['status']=='tracked_local_geometry' for t in ctx._face_tracks) else 'full_context_fallback'
+                row['performer']='Source-bound rigid pixel association, no identity verification; unknown spans keep complete source ROI.'
             if stage=='face_tracking' and config.edits.face_tracking and not any(x['detected'] for x in ctx._face_tracks):row['state']='not_applicable_no_detected_face';row['performer']='No detected face; crop fallback kept. No identity claim.'
         report['frame_validation']='full_decode, chosen dimensions/fps/duration; semantic quality remains reviewable'
         from .cloud import budget_summary

@@ -18809,16 +18809,26 @@
       "studio/edits_pipeline.py",
       "studio/film_index.py",
       "studio/analysis.py",
-      "studio/render.py"
+      "studio/render.py",
+      "studio/film_subject_crop.py",
+      "studio/film_observations.py",
+      "frontend/src/FilmControls.tsx",
+      "tests/test_selected_subject_crop_v7.py",
+      "frontend/tests/selected-subject-v7.spec.ts",
+      "docs/SELECTED_SUBJECT_CROP_RU.md"
     ],
-    "validation": "Automatically render multiple distinct source-grounded edits; inspect all twelve stage outputs, music synchronization, tracking, effects, final DROP and reusable plan.",
+    "validation": "Run tests/test_selected_subject_crop_v7.py plus real browser selected-subject-v7.spec.ts; inspect every decoded marker frame, scene/loss full-ROI fallback, source clocks, full PCM, cache and budget guards.",
     "evidence": [
       {
         "type": "source_inspection",
         "description": "Relevant implementation and existing tests found; no fresh execution result implied."
+      },
+      {
+        "type": "actual_media_contract",
+        "description": "docs/demo/v7/selected-subject/README.md: bounded source-appearance geometry verified with synthetic actual decoded objects and controlled localization. Actual trained face identity on a new film remains unverified."
       }
     ],
-    "missing_work": "Current implementation exists but this individual obligation has not yet been independently exercised in this session. Automatically render multiple distinct source-grounded edits; inspect all twelve stage outputs, music synchronization, tracking, effects, final DROP and reusable plan.",
+    "missing_work": "Смена/потеря геометрии проверены на реальном синтетическом видео; это не приёмка узнавания человеческого лица. Нужны обученная модель, видео с реальными лицами/позами/перекрытиями, identity/re-identification через склейки и проверка удержания выбранного героя на новом полном фильме.",
     "blockers": []
   },
   {

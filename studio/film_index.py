@@ -400,6 +400,10 @@ def _raw_candidates(index,config):
     settings,target,minimum,maximum,count=_settings(config);cues=index['cues'];result=[]
     query=' '.join([settings.topic,settings.character,settings.storyline,*getattr(settings,'concepts',[])])
     query_tokens=tokens(query);semantic=index.get('semantic_annotations')
+    def appearance_matches(intervals):
+        if config.mode!='edits' or not config.edits.subject_tracking:return []
+        from .film_subject_crop import matching_appearances
+        return matching_appearances(index,intervals,settings.character)
     if semantic is not None:
         known={s['id']:s for s in index['scenes']}
         for arc in semantic['arcs']:
@@ -431,7 +435,7 @@ def _raw_candidates(index,config):
                 dependence=bool(re.match(r'^(но|поэтому|он|она|они|это|but|therefore|he|she|they|this|because)\b',first['text'],re.I))
                 if dependence and i>0:continue
                 phrase_tokens=tokens(text);matching=query_tokens&phrase_tokens
-                if query_tokens and not matching:continue
+                if query_tokens and not matching and not appearance_matches([{'start':first['start'],'end':last['end']}]):continue
                 result.append({'id':f'utterance-{i}-{j}','title':first['text'][:100],'summary':text[:600],'text':text,'scene_ids':[s['id'] for s in index['scenes'] if min(s['end'],last['end'])>max(s['start'],first['start'])],'intervals':[{'start':max(0,first['start']-.12),'end':min(index['duration'],last['end']+.12)}],'theme':', '.join(sorted(matching or phrase_tokens)[:8]),'characters':[],'closure':'complete','closure_reason':'Полные фразы по предоставленным таймкодам; конец не является открытым вопросом. Смысловая оценка — локальная эвристика, не LLM.','context_dependencies':([before[:200]] if dependence else []),'context_before':before,'context_after':after,'evidence_quotes':[first['text'],last['text']],'semantic_verified':False,'method':'local-complete-utterance-rules'})
         if not cues:
             # Visual-only files remain editable without invented transcripts/characters.
@@ -456,15 +460,18 @@ def _raw_candidates(index,config):
         if config.mode=='autocut' and config.autocut.selection=='montage':
             candidate['montage_status']='non_contiguous_evidence_selection' if any(b['start']-a['end']>.1 for a,b in zip(candidate['intervals'],candidate['intervals'][1:])) else 'adjacent_scene_cuts_without_semantic_jump'
             candidate['montage_limitation']='Локальные правила не подтвердили безопасные сюжетные пропуски; сохранён непрерывный отрезок с границами сцен.' if candidate['montage_status']=='adjacent_scene_cuts_without_semantic_jump' else None
-        relevant=len(tokens(candidate.get('text','')+' '+candidate.get('theme',''))&query_tokens)
+        observed=appearance_matches(candidate['intervals'])
+        if observed:candidate['visual_query_evidence']={'appearances':observed,'scope':'sample_instants_only','identity_verified':False}
+        relevant=len(tokens(candidate.get('text','')+' '+candidate.get('theme',''))&query_tokens)+(1 if observed else 0)
         candidate['interest_reason']=('Совпадение с выбранной темой и полные исходные реплики' if relevant else 'Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется')
+        if observed:candidate['interest_reason']='Совпадение запроса с описанием наблюдаемого появления в отдельных кадрах; личность и непрерывное присутствие не подтверждены.'
         candidate['selection_used']=('montage' if candidate.get('montage_status')=='non_contiguous_evidence_selection' else 'continuous_with_scene_boundaries') if config.mode=='autocut' and config.autocut.selection=='montage' else 'continuous' if config.mode=='autocut' else 'edits'
         candidate['score']=relevant*4+min(2,len(tokens(candidate.get('text','')))/20)-abs(duration-target)/max(target,1)-(2 if candidate['closure']=='unknown' else 0)
     filtered=[]
     for c in result:
         if not minimum-.05<=c['duration']<=maximum+.05:continue
         if settings.duration_priority=='strict' and abs(c['duration']-target)>max(1/config.fps,.15):continue
-        if query_tokens and not(tokens(c.get('text','')+' '+c.get('theme','')+' '+c.get('title',''))&query_tokens):continue
+        if query_tokens and not(tokens(c.get('text','')+' '+c.get('theme','')+' '+c.get('title',''))&query_tokens) and not c.get('visual_query_evidence'):continue
         filtered.append(c)
     return sorted(filtered,key=lambda c:-c['score'])
 
@@ -516,6 +523,9 @@ def plans(config,ctx):
         output={'version':1,'method':candidate['method'],'clips':[c.model_dump() for c in clips],'candidate':candidate,'title':candidate['title'],'summary':candidate['summary'],'storyline':candidate.get('theme',''),'completion':{'status':candidate['closure'],'reason':candidate['closure_reason'],'human_reviewed':False},'index_ids':[i['id'] for i in selection['indexes']],'duration':timeline.content_duration,'warnings':selection['warnings'],
                 'analysis_coverage':{i['id']:i.get('coverage',{}) for i in selection['indexes']},
                 'batch_selection':{'requested_count':selection['requested_count'],'selected_count':len(selection['candidates']),'source_overlap_limit':settings.max_overlap,'reuse_allowed':settings.allow_reuse}}
+        if config.mode == 'edits' and config.edits.subject_tracking:
+            from .film_subject_crop import plan_bindings
+            output['subject_crop'] = plan_bindings(config, clips, selection['indexes'])
         outputs.append(output)
     if not outputs:raise ValueError('Скорость и переходы вывели кандидатов за допустимую длительность; измените диапазон или параметры монтажа.')
     return outputs,selection

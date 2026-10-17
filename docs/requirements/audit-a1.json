@@ -6059,9 +6059,15 @@
         "studio/film_observations.py",
         "tests/test_film_observations_v7.py",
         "frontend/tests/film-observations-v7.spec.ts",
-        "docs/FILM_OBSERVATIONS_RU.md"
+        "docs/FILM_OBSERVATIONS_RU.md",
+        "studio/film_subject_crop.py",
+        "studio/render.py",
+        "frontend/src/FilmControls.tsx",
+        "tests/test_selected_subject_crop_v7.py",
+        "frontend/tests/selected-subject-v7.spec.ts",
+        "docs/SELECTED_SUBJECT_CROP_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor_features.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_selected_subject_crop_v7.py tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor.py",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -6075,10 +6081,14 @@
         "film_observations": {
           "file": "docs/demo/v7/film-observations/README.md",
           "scope": "Actual decode/PTS, source-bound registry, bounded refinement and honest gaps, cache/no-repeat, actual ledger with controlled model HTTP, browser upload/index and two short rendered MP4. Not trained VLM, new whole film or artistic acceptance."
+        },
+        "selected_subject_crop": {
+          "file": "docs/demo/v7/selected-subject/README.md",
+          "scope": "Source-bound opt-in appearance localization, exact seed/frame SHA/PTS, conservative bounded local rigid tracking; every-frame synthetic pixels, full PCM, real upload/plan/worker/cache, source/tamper/ledger guards. No trained identity or full-film artistic acceptance."
         }
       },
       "missing_work_or_blockers": [
-        "Ограниченное углубление выбранных сцен, source/PTS/pixel provenance, registry появлений/событий и точные промежутки без наблюдений реализованы. Реальная идентичность/непрерывные действия, автоматическое восстановление не декодируемых sparse/VFR точек, удержание выбранного героя и художественное обобщение на полном новом фильме остаются незавершёнными; обученная модель и новый фильм отдельно не проверены."
+        "Реализовано ограниченное удержание одного source-bound появления внутри одного shot с полным ROI при неопределённости/потере. Идентичность между сценами, смена говорящего/реакции, сложные позы/перекрытие, длинные сцены, эффекты/AE, Windows native и художественная приёмка нового полного фильма остаются непроверенными или незавершёнными. Углубление наблюдений и точные gaps не доказывают непрерывную семантическую идентичность; sparse/VFR восстановление пропущенных точек отдельного индекса также остаётся открытым."
       ],
       "numbered_id": "A1-21.4"
     },
@@ -9584,9 +9594,16 @@
         "studio/edits_pipeline.py",
         "studio/analysis.py",
         "studio/render.py",
-        "studio/subtitles.py"
+        "studio/subtitles.py",
+        "studio/film_subject_crop.py",
+        "studio/film_observations.py",
+        "studio/film_index.py",
+        "frontend/src/FilmControls.tsx",
+        "tests/test_selected_subject_crop_v7.py",
+        "frontend/tests/selected-subject-v7.spec.ts",
+        "docs/SELECTED_SUBJECT_CROP_RU.md"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_selected_subject_crop_v7.py tests/test_film_observations_v7.py tests/test_film_semantic_selection.py tests/test_editor.py",
       "evidence": {
         "inspection": "Source contract inspection 2026-10-15; execution pending for this requirement.",
         "historical_only": [
@@ -9595,10 +9612,14 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "selected_subject_crop": {
+          "file": "docs/demo/v7/selected-subject/README.md",
+          "scope": "Source-bound opt-in appearance localization, exact seed/frame SHA/PTS, conservative bounded local rigid tracking; every-frame synthetic pixels, full PCM, real upload/plan/worker/cache, source/tamper/ledger guards. No trained identity or full-film artistic acceptance."
+        }
       },
       "missing_work_or_blockers": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Реализовано ограниченное удержание одного source-bound появления внутри одного shot с полным ROI при неопределённости/потере. Идентичность между сценами, смена говорящего/реакции, сложные позы/перекрытие, длинные сцены, эффекты/AE, Windows native и художественная приёмка нового полного фильма остаются непроверенными или незавершёнными. Углубление наблюдений и точные gaps не доказывают непрерывную семантическую идентичность; sparse/VFR восстановление пропущенных точек отдельного индекса также остаётся открытым."
       ],
       "acceptance_id": "A1-E25"
     },

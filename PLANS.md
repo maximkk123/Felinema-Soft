@@ -2089,3 +2089,32 @@ B-L005196/B-L005395 остаются partial. Поддержана месячн�
 - Следующий шаг: согласовать concrete контракт с root, реализовать поддерживаемую
   область, затем actual media/browser и точечный audit без записи TASKS/index.
 
+
+### 2026-10-17 — выбранное source-bound появление в Native Edits (ограниченный этап)
+
+- Отдельный дизайн сохранён в `8306832` перед реализацией. Реализован opt-in
+  `edits.subject_tracking`, строгие optional subject boxes в прежнем per-frame
+  VLM workflow, appearance retrieval по фактическим кадрам, pin index/observation/
+  source/image/PTS, conservative local rigid flow внутри одного shot, bounded
+  30с/600 frames/480×480 proxy и full-ROI whole-span fallback при любом loss/conflict.
+- Старый Haar и старый observation cache без boxes сохранены. Новый запрос на
+  локализацию допускается только явным анализом с прежними approval/budget guards;
+  export моделей не вызывает. Source provenance проверяется до cache hit,
+  derived schema/geometry и MP4 SHA/digest защищают новый cache.
+- Actual local 78 tests +3 admission tests прошли; actual Ubuntu24.04/FFmpeg6 offline
+  весь набор 81 passed. Браузер upload→UI opt-in→saved config/reload→plan→worker→MP4→cache
+  прошёл 1/1; измерены все 72 кадра, PTS, source mapping и полная decoded PCM equality
+  с обычным fit baseline. Дополнительные crossing/blue every-frame проверки сохранены
+  отдельно. Доказательства в `docs/demo/v7/selected-subject/`.
+- Вскрыт независимый старый аудио-дефект финального `_finish` с normalize=true:
+  source/segment/base 142 AAC packets без gaps, оба финальных экспорта 138 packets,
+  gap 0.106667→0.220000, PCM 2.922667с при metadata3с. Новый crop не добавляет
+  расхождения, но исходная full audio acceptance **не выполнена**; основной агент
+  получил точные файлы/локализацию для общего renderer fix. Не маскировать это
+  успешной сборкой или одной equality с прежним baseline.
+- Обновлены только owned audit rows A-L0713, A1-E25, B-T058, все **partial**;
+  TASKS.md/index не менялись (основной агент владеет общей матрицей).
+- Следующее: интегрировать scoped checkpoint, отдельно исправить/перепроверить
+  общий audio finish, затем реальные лица/pose/identity/re-identification,
+  speaker/reactions, длинные сцены, совместную геометрию эффектов/AE, Windows и
+  художественную приёмку нового фильма. Это не завершение полного V7.

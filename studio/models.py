@@ -182,6 +182,7 @@ class Edits(StrictModel):
     pause_silence_db: float = Field(-42,ge=-80,le=-15)
     preserve_sentence_pauses: bool = True
     face_tracking: bool = False
+    subject_tracking: bool = False
     face_target_x: float = Field(.5, ge=0, le=1)
     drop: Drop = Field(default_factory=Drop)
 

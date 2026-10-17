@@ -1,0 +1,114 @@
+{
+  "type": "video",
+  "duration": 3.0,
+  "width": 360,
+  "height": 640,
+  "has_audio": true,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "fps": "24/1",
+  "color_transfer": "bt709",
+  "color_primaries": "bt709",
+  "color_space": "bt709",
+  "sample_rate": 48000,
+  "bytes": 82940,
+  "format_start_time": 0.0,
+  "video_start_time": 0.0,
+  "video_duration": 3.0,
+  "audio_start_time": 0.0,
+  "audio_duration": 3.0,
+  "decoded": true,
+  "verified": true,
+  "signal_checks": {
+    "black_intervals": [],
+    "audio_rms_db": -17.936781,
+    "audio_silent": false,
+    "av_start_delta_seconds": 0.0,
+    "av_end_delta_seconds": 0.0,
+    "warnings": [],
+    "semantic_lip_sync_verified": false
+  },
+  "checks": [
+    "ffprobe",
+    "full_decode",
+    "duration",
+    "H264_AAC",
+    "resolution",
+    "fps"
+  ],
+  "actual_seconds": 3.0,
+  "content_seconds": 3.0,
+  "final_seconds": 3.0,
+  "preview": false,
+  "source_time_map": [
+    {
+      "asset_id": "film",
+      "src_in": 0.0,
+      "src_out": 3.0,
+      "out_in": 0.0,
+      "out_out": 3.0,
+      "speed": 1.0,
+      "crop": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "speed_curve": [],
+      "effect": "",
+      "reason": "manual"
+    }
+  ],
+  "warnings": [
+    "Сохранён весь исходный ROI с полями: forward_backward_flow_rejected"
+  ],
+  "render_performance": {
+    "total_seconds": 3.60980942597962,
+    "cache_hits": 0,
+    "segment_count": 1,
+    "final_video_reencoded": false,
+    "stages": [
+      {
+        "stage": "segment-1",
+        "seconds": 1.4493635079998057,
+        "video_reencoded": true
+      }
+    ]
+  },
+  "human_artistic_review": false,
+  "subject_crop_observations": [
+    {
+      "asset_id": "film",
+      "source_start": 0.0,
+      "source_end": 3.0,
+      "method": "source_bound_local_geometry",
+      "version": 1,
+      "source_sha256": "e7f1a6aae110980db6c4d4bcc93ec86a86c1f0d451e5d392f7309d0b93714186",
+      "query": "red marker",
+      "binding": {
+        "index_id": "f3445637ba2614dfeef54c074237e083f75d4352c59116a9413936f5fa964e20",
+        "observation_id": "18526e7e7df4adb19bfedbb9698a6db07c29b89e0cc03845fcc0c2c05ca1b44b",
+        "frame_id": "frame-000",
+        "appearance_id": "appearance-e729b9093c3e3346d4df6ef5",
+        "character_index": 0,
+        "source_sha256": "e7f1a6aae110980db6c4d4bcc93ec86a86c1f0d451e5d392f7309d0b93714186",
+        "image_sha256": "d7d303695b364179d6952fe4e39856fd3d6c3c70487d09c54776a0733a66487c",
+        "at": 1.5,
+        "scene_id": "s00000"
+      },
+      "status": "full_context",
+      "reason": "forward_backward_flow_rejected",
+      "limitation": "One observed appearance, rigid local pixel geometry only; identity and unobserved continuity are not verified.",
+      "bbox": {
+        "x": 0.375,
+        "y": 0.19444444444444445,
+        "w": 0.0625,
+        "h": 0.2222222222222222
+      },
+      "seed_time": 1.5,
+      "timestamp_origin_seconds": 0.0,
+      "detected": false,
+      "decoded_frames": 36
+    }
+  ]
+}

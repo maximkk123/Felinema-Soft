@@ -1,0 +1,893 @@
+{
+  "source_sha256": "8512840859f5a44592c65fca0c3cac866069d92df6869d5092d7617b11b3bccb",
+  "model_calls": [
+    "7f13786f577f52b4354269dc8bffbe85101f071a22834734ba56cfc11e51bec4"
+  ],
+  "plan": {
+    "analysis_coverage": {
+      "9fc3b43e5e522a202d07863412da31d38d36ccc8245df30ce7644dc12effe872": {
+        "container_duration_seconds": 3,
+        "duration_seconds": 3,
+        "failed_intervals": [],
+        "limitations": [
+          "Whole-source shot/audio measurements are not whole-source semantic understanding. Sparse still frames cannot prove events between samples."
+        ],
+        "measured_intervals": [
+          {
+            "end": 3,
+            "operations": [
+              "shot_boundaries",
+              "audio_energy"
+            ],
+            "start": 0
+          }
+        ],
+        "refined_intervals": [],
+        "sampled_frame_times": [
+          1.5
+        ],
+        "semantic_scene_ids": [],
+        "transcript_intervals": [],
+        "unobserved_visual_intervals": [
+          {
+            "boundary_samples_excluded": true,
+            "end": 1.5,
+            "start": 0
+          },
+          {
+            "boundary_samples_excluded": true,
+            "end": 3,
+            "start": 1.5
+          }
+        ],
+        "video_stream_interval": {
+          "end": 3,
+          "start": 0
+        },
+        "visual_interval_semantics": "Only listed frame instants were observed. Open gaps between them remain unknown, including inside refined intervals.",
+        "visual_observations": [
+          {
+            "frame_id": "frame-000",
+            "human_verified": false,
+            "id": "22af7c6a3e363f780108334eeb022bf6b371000e83ca73a22fb99113876e4059",
+            "image_sha256": "7f13786f577f52b4354269dc8bffbe85101f071a22834734ba56cfc11e51bec4",
+            "scene_id": "s00000",
+            "source_sha256": "8512840859f5a44592c65fca0c3cac866069d92df6869d5092d7617b11b3bccb",
+            "time": 1.5
+          }
+        ],
+        "visually_unobserved_scene_ids": []
+      }
+    },
+    "batch_selection": {
+      "requested_count": 1,
+      "reuse_allowed": false,
+      "selected_count": 1,
+      "source_overlap_limit": 0.15
+    },
+    "candidate": {
+      "asset_id": "572454f92816434eb29c27c62bbdd159",
+      "characters": [],
+      "closure": "unknown",
+      "closure_reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+      "context_dependencies": [
+        "no_transcript"
+      ],
+      "duration": 3,
+      "id": "visual-0-s00000",
+      "interest_reason": "Совпадение запроса с описанием наблюдаемого появления в отдельных кадрах; личность и непрерывное присутствие не подтверждены.",
+      "intervals": [
+        {
+          "end": 3,
+          "start": 0
+        }
+      ],
+      "method": "local-measured-visual-boundaries",
+      "scene_ids": [
+        "s00000"
+      ],
+      "score": 2,
+      "selection_used": "edits",
+      "semantic_verified": false,
+      "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+      "text": "",
+      "theme": "visual-only",
+      "title": "Визуальная последовательность 0.0–3.0",
+      "visual_query_evidence": {
+        "appearances": [
+          {
+            "character_index": 0,
+            "confidence": 0.99,
+            "evidence": {
+              "frame_id": "frame-000",
+              "id": "22af7c6a3e363f780108334eeb022bf6b371000e83ca73a22fb99113876e4059",
+              "image_sha256": "7f13786f577f52b4354269dc8bffbe85101f071a22834734ba56cfc11e51bec4",
+              "scene_id": "s00000",
+              "source_pts": 18432,
+              "source_sha256": "8512840859f5a44592c65fca0c3cac866069d92df6869d5092d7617b11b3bccb",
+              "time": 1.5,
+              "time_base": "1/12288"
+            },
+            "human_verified": false,
+            "id": "appearance-2b7fe07e8cd182f17dbb50a9",
+            "identity_status": "unresolved",
+            "label": "red marker",
+            "localization": {
+              "bbox": {
+                "h": 0.2222222222222222,
+                "w": 0.0625,
+                "x": 0.375,
+                "y": 0.19444444444444445
+              },
+              "character_index": 0,
+              "confidence": 0.99
+            }
+          }
+        ],
+        "identity_verified": false,
+        "scope": "sample_instants_only"
+      }
+    },
+    "clips": [
+      {
+        "asset_id": "572454f92816434eb29c27c62bbdd159",
+        "crop": {
+          "h": 1,
+          "w": 1,
+          "x": 0,
+          "y": 0
+        },
+        "end": 3,
+        "speed": 1,
+        "speed_curve": [],
+        "start": 0,
+        "transition_before": "inherit"
+      }
+    ],
+    "completion": {
+      "human_reviewed": false,
+      "reason": "Подтверждены только границы кадров; завершённость истории требует просмотра.",
+      "status": "unknown"
+    },
+    "duration": 3,
+    "index_ids": [
+      "9fc3b43e5e522a202d07863412da31d38d36ccc8245df30ce7644dc12effe872"
+    ],
+    "method": "local-measured-visual-boundaries",
+    "storyline": "visual-only",
+    "subject_crop": [
+      {
+        "asset_id": "572454f92816434eb29c27c62bbdd159",
+        "binding": {
+          "appearance_id": "appearance-2b7fe07e8cd182f17dbb50a9",
+          "at": 1.5,
+          "character_index": 0,
+          "frame_id": "frame-000",
+          "image_sha256": "7f13786f577f52b4354269dc8bffbe85101f071a22834734ba56cfc11e51bec4",
+          "index_id": "9fc3b43e5e522a202d07863412da31d38d36ccc8245df30ce7644dc12effe872",
+          "observation_id": "22af7c6a3e363f780108334eeb022bf6b371000e83ca73a22fb99113876e4059",
+          "scene_id": "s00000",
+          "source_sha256": "8512840859f5a44592c65fca0c3cac866069d92df6869d5092d7617b11b3bccb"
+        },
+        "end": 3,
+        "query": "red marker",
+        "reason": "one_localized_appearance_in_seed_frame",
+        "source_sha256": "8512840859f5a44592c65fca0c3cac866069d92df6869d5092d7617b11b3bccb",
+        "start": 0,
+        "status": "seed_bound"
+      }
+    ],
+    "summary": "Целые измеренные сцены, без расшифровки и неподтверждённого сюжетного описания.",
+    "title": "Визуальная последовательность 0.0–3.0",
+    "version": 1,
+    "warnings": [
+      "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+    ]
+  },
+  "verification": {
+    "actual_seconds": 3,
+    "audio_codec": "aac",
+    "audio_duration": 3,
+    "audio_start_time": 0,
+    "bytes": 91983,
+    "checks": [
+      "ffprobe",
+      "full_decode",
+      "duration",
+      "H264_AAC",
+      "resolution",
+      "fps"
+    ],
+    "color_primaries": null,
+    "color_space": "bt709",
+    "color_transfer": null,
+    "content_seconds": 3,
+    "decoded": true,
+    "duration": 3,
+    "final_seconds": 3,
+    "format_start_time": 0,
+    "fps": "24/1",
+    "has_audio": true,
+    "height": 640,
+    "human_artistic_review": false,
+    "preview": false,
+    "render_performance": {
+      "cache_hits": 0,
+      "final_video_reencoded": false,
+      "segment_count": 1,
+      "stages": [
+        {
+          "seconds": 2.3454219679988455,
+          "stage": "segment-1",
+          "video_reencoded": true
+        }
+      ],
+      "total_seconds": 8.215791106020333
+    },
+    "sample_rate": 48000,
+    "signal_checks": {
+      "audio_rms_db": -17.936781,
+      "audio_silent": false,
+      "av_end_delta_seconds": 0,
+      "av_start_delta_seconds": 0,
+      "black_intervals": [],
+      "semantic_lip_sync_verified": false,
+      "warnings": []
+    },
+    "source_time_map": [
+      {
+        "asset_id": "572454f92816434eb29c27c62bbdd159",
+        "crop": {
+          "h": 1,
+          "w": 1,
+          "x": 0,
+          "y": 0
+        },
+        "effect": "",
+        "out_in": 0,
+        "out_out": 3,
+        "reason": "manual",
+        "speed": 1,
+        "speed_curve": [],
+        "src_in": 0,
+        "src_out": 3
+      }
+    ],
+    "subject_crop_observations": [
+      {
+        "asset_id": "572454f92816434eb29c27c62bbdd159",
+        "bbox": {
+          "h": 0.2222222222222222,
+          "w": 0.0625,
+          "x": 0.375,
+          "y": 0.19444444444444445
+        },
+        "binding": {
+          "appearance_id": "appearance-2b7fe07e8cd182f17dbb50a9",
+          "at": 1.5,
+          "character_index": 0,
+          "frame_id": "frame-000",
+          "image_sha256": "7f13786f577f52b4354269dc8bffbe85101f071a22834734ba56cfc11e51bec4",
+          "index_id": "9fc3b43e5e522a202d07863412da31d38d36ccc8245df30ce7644dc12effe872",
+          "observation_id": "22af7c6a3e363f780108334eeb022bf6b371000e83ca73a22fb99113876e4059",
+          "scene_id": "s00000",
+          "source_sha256": "8512840859f5a44592c65fca0c3cac866069d92df6869d5092d7617b11b3bccb"
+        },
+        "camera": {
+          "height": 360,
+          "margin_pixels": 12.12,
+          "points": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.16666666666666666,
+              0,
+              0
+            ],
+            [
+              0.25,
+              3.1608289082845067,
+              0
+            ],
+            [
+              0.4166666666666667,
+              15.821729078292849,
+              0
+            ],
+            [
+              0.5833333333333334,
+              32.72078084685802,
+              0
+            ],
+            [
+              1.0833333333333333,
+              90.60545575837642,
+              0
+            ],
+            [
+              2.9166666666666665,
+              310.4755942505793,
+              0
+            ]
+          ],
+          "width": 202
+        },
+        "coverage": "Every decoded frame in this bounded span; rigid pixel association, not identity proof.",
+        "decoded_frames": 36,
+        "detected": true,
+        "limitation": "One observed appearance, rigid local pixel geometry only; identity and unobserved continuity are not verified.",
+        "method": "source_bound_local_geometry",
+        "query": "red marker",
+        "reason": "all_decoded_frames_passed_local_guards",
+        "seed_time": 1.5,
+        "source_boxes": [
+          [
+            60.04518381754557,
+            69.83509318033855,
+            40,
+            80
+          ],
+          [
+            70.03153483072917,
+            69.84431966145833,
+            40,
+            80
+          ],
+          [
+            80.0438232421875,
+            69.85307312011719,
+            40,
+            80
+          ],
+          [
+            90.03093973795573,
+            69.86238606770833,
+            40,
+            80
+          ],
+          [
+            100.03211466471355,
+            69.87106323242188,
+            40,
+            80
+          ],
+          [
+            110.01849365234375,
+            69.88033548990886,
+            40,
+            80
+          ],
+          [
+            120.03068033854167,
+            69.88906351725261,
+            40,
+            80
+          ],
+          [
+            130.01891581217447,
+            69.8980204264323,
+            40,
+            80
+          ],
+          [
+            140.0188446044922,
+            69.9072977701823,
+            40,
+            80
+          ],
+          [
+            150.0073699951172,
+            69.91547139485677,
+            40,
+            80
+          ],
+          [
+            160.0173543294271,
+            69.92543538411458,
+            40,
+            80
+          ],
+          [
+            170.00676472981772,
+            69.93361409505208,
+            40,
+            80
+          ],
+          [
+            180.0056355794271,
+            69.94346618652344,
+            40,
+            80
+          ],
+          [
+            189.99666341145834,
+            69.95246887207031,
+            40,
+            80
+          ],
+          [
+            200.00643920898438,
+            69.96236165364583,
+            40,
+            80
+          ],
+          [
+            209.99992879231772,
+            69.97139485677083,
+            40,
+            80
+          ],
+          [
+            219.9990437825521,
+            69.98109436035156,
+            40,
+            80
+          ],
+          [
+            229.9901326497396,
+            69.99006652832031,
+            40,
+            80
+          ],
+          [
+            240,
+            70,
+            40,
+            80
+          ],
+          [
+            249.99038696289062,
+            69.98998006184895,
+            40,
+            80
+          ],
+          [
+            259.9992980957031,
+            69.9810282389323,
+            40,
+            80
+          ],
+          [
+            270.00159708658856,
+            69.97058614095052,
+            40,
+            80
+          ],
+          [
+            280.01222737630206,
+            69.9624532063802,
+            40,
+            80
+          ],
+          [
+            290.00274658203125,
+            69.95243326822917,
+            40,
+            80
+          ],
+          [
+            300.0145263671875,
+            69.94429016113281,
+            40,
+            80
+          ],
+          [
+            310.0168050130208,
+            69.93396504720052,
+            40,
+            80
+          ],
+          [
+            320.02744547526044,
+            69.92578125,
+            40,
+            80
+          ],
+          [
+            330.0177408854167,
+            69.91578165690105,
+            40,
+            80
+          ],
+          [
+            340.02935791015625,
+            69.90768941243489,
+            40,
+            80
+          ],
+          [
+            350.0316569010417,
+            69.89725748697917,
+            40,
+            80
+          ],
+          [
+            360.04254150390625,
+            69.88907877604167,
+            40,
+            80
+          ],
+          [
+            370.032958984375,
+            69.87908426920573,
+            40,
+            80
+          ],
+          [
+            380.044677734375,
+            69.87083943684895,
+            40,
+            80
+          ],
+          [
+            390.0472412109375,
+            69.86004638671875,
+            40,
+            80
+          ],
+          [
+            400.05800374348956,
+            69.8517557779948,
+            40,
+            80
+          ],
+          [
+            410.04819742838544,
+            69.84034220377605,
+            40,
+            80
+          ]
+        ],
+        "source_end": 3,
+        "source_frame_times": [
+          0,
+          0.08333333333333333,
+          0.16666666666666666,
+          0.25,
+          0.3333333333333333,
+          0.4166666666666667,
+          0.5,
+          0.5833333333333334,
+          0.6666666666666666,
+          0.75,
+          0.8333333333333334,
+          0.9166666666666666,
+          1,
+          1.0833333333333333,
+          1.1666666666666667,
+          1.25,
+          1.3333333333333333,
+          1.4166666666666667,
+          1.5,
+          1.5833333333333333,
+          1.6666666666666667,
+          1.75,
+          1.8333333333333333,
+          1.9166666666666667,
+          2,
+          2.0833333333333335,
+          2.1666666666666665,
+          2.25,
+          2.3333333333333335,
+          2.4166666666666665,
+          2.5,
+          2.5833333333333335,
+          2.6666666666666665,
+          2.75,
+          2.8333333333333335,
+          2.9166666666666665
+        ],
+        "source_sha256": "8512840859f5a44592c65fca0c3cac866069d92df6869d5092d7617b11b3bccb",
+        "source_start": 0,
+        "status": "tracked_local_geometry",
+        "timestamp_origin_seconds": 0,
+        "version": 1
+      }
+    ],
+    "type": "video",
+    "verified": true,
+    "video_codec": "h264",
+    "video_duration": 3,
+    "video_start_time": 0,
+    "warnings": [
+      "Расшифровка отсутствует: доступны измеренные визуальные границы; понимание сюжета не подтверждено."
+    ],
+    "width": 360
+  },
+  "repeat_cache": 1,
+  "config": {
+    "version": 2,
+    "name": "Новый проект",
+    "mode": "edits",
+    "clips": [
+      {
+        "asset_id": "572454f92816434eb29c27c62bbdd159",
+        "start": 0,
+        "end": 3,
+        "speed": 1
+      }
+    ],
+    "format": "9:16",
+    "resolution": 360,
+    "fps": 24,
+    "quality": "standard",
+    "fit": "fill",
+    "source_volume": 1,
+    "music_id": null,
+    "music_volume": 0.18,
+    "ducking": true,
+    "normalize": true,
+    "transition": "cut",
+    "transition_duration": 0.25,
+    "subtitles": {
+      "enabled": false,
+      "export": false,
+      "source": "manual",
+      "cue_timing": "timeline",
+      "cue_asset_id": null,
+      "asset_id": null,
+      "cues": [],
+      "language": "auto",
+      "provider": "local",
+      "model_path": null,
+      "cloud_model": null,
+      "audio_channel": "mix",
+      "approved": false,
+      "budget_usd": 0,
+      "estimate_usd": 0,
+      "template_id": "clean",
+      "template_version": 1,
+      "selection_mode": "pinned",
+      "allowed_families": [],
+      "auto_keywords": false,
+      "style_locks": [],
+      "preset": "clean",
+      "word_mode": "phrase",
+      "keywords": [],
+      "show_speaker": false,
+      "exit_animation": "none",
+      "font": "DejaVu Sans",
+      "font_asset": null,
+      "size": 42,
+      "bold": true,
+      "italic": false,
+      "uppercase": false,
+      "spacing": 0,
+      "line_spacing": 1.15,
+      "color": "#ffffff",
+      "accent_color": "#e9b19b",
+      "outline_color": "#151716",
+      "outline": 2,
+      "shadow": 1,
+      "background": false,
+      "background_color": "#151716",
+      "background_opacity": 0.6,
+      "max_lines": 2,
+      "margin_horizontal": 55,
+      "animation_speed": 1,
+      "animation_intensity": 1,
+      "glow": 0,
+      "word_timing_fallback": "phrase",
+      "font_weight": 700,
+      "animation": "none",
+      "position": "bottom",
+      "max_words": 10,
+      "margin": 55
+    },
+    "effects": {
+      "speed_ramp": "none",
+      "dynamic_accents": false,
+      "accent_duration": 0.28,
+      "motion_blur": false,
+      "lut_id": null,
+      "zoom": 0,
+      "shake": 0,
+      "blur": 0,
+      "glow": 0,
+      "rgb_split": 0,
+      "vignette": 0,
+      "grain": 0,
+      "flash": false,
+      "contrast": 1,
+      "saturation": 1,
+      "brightness": 0
+    },
+    "edits": {
+      "count": 1,
+      "target_duration": 3,
+      "min_duration": 2,
+      "max_duration": 4,
+      "duration_priority": "completion",
+      "topic": "",
+      "character": "red marker",
+      "storyline": "",
+      "concepts": [],
+      "allow_reuse": false,
+      "max_overlap": 0.15,
+      "effect_intensity": 1,
+      "selection": "all",
+      "remove_pauses": false,
+      "pause_padding": 0.12,
+      "pause_threshold": 0.6,
+      "pause_silence_db": -42,
+      "preserve_sentence_pauses": true,
+      "face_tracking": false,
+      "subject_tracking": true,
+      "face_target_x": 0.5,
+      "drop": {
+        "enabled": false,
+        "bpm": 120,
+        "phase": 0,
+        "start": 0,
+        "density": "balanced",
+        "allow_repeats": false,
+        "beat_sync": "onsets",
+        "preserve_speech": true,
+        "placement": "end",
+        "duration": null,
+        "require_distinct_shots": true,
+        "minimum_shot_duration": 0.16
+      }
+    },
+    "banners": {
+      "template": "one",
+      "webcam_id": null,
+      "webcam_crop": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "webcam_offset": 0,
+      "webcam_height": 0.25,
+      "main_height": 0.53,
+      "gameplay_id": null,
+      "gameplay_start": 0,
+      "gameplay_volume": 0,
+      "audio_source": "main",
+      "ad": {
+        "enabled": false,
+        "asset_id": null,
+        "image_duration": 5,
+        "source_start": 0,
+        "source_end": null,
+        "at": 0,
+        "width": 0.8,
+        "x": 0.1,
+        "y": 0.3,
+        "volume": 1,
+        "gameplay": "freeze"
+      }
+    },
+    "faceless": {
+      "source_mode": "own",
+      "story_config": {},
+      "target_duration": 60,
+      "strict": true,
+      "tolerance": 0.5,
+      "topic": "",
+      "language": "ru",
+      "script": "",
+      "script_mode": "manual",
+      "image_mode": "own",
+      "voice_mode": "none",
+      "voice_id": "",
+      "audio_id": null,
+      "text_provider": "openai",
+      "image_provider": "openai",
+      "style_reference_id": null,
+      "duration_mode": "fit_audio",
+      "text_model": "",
+      "image_model": "",
+      "tts_model": "",
+      "style": "Flat illustration, black outlines, ivory, sand and teal, no embedded text",
+      "sources": "",
+      "scenes": [],
+      "budget_usd": 2,
+      "approved": false,
+      "max_images": 20
+    },
+    "automation": {
+      "execution_mode": "local",
+      "planner": "local",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "index_enabled": true,
+      "index_sample_interval": 10,
+      "scene_threshold": 0.12,
+      "minimum_scene_seconds": 0.2,
+      "visual_analyzer": "local_model",
+      "visual_model": "controlled-pixel-model",
+      "visual_endpoint": "http://127.0.0.1:46089/v1",
+      "visual_provider": "openai",
+      "max_index_frames": 1,
+      "max_refinement_frames": 0,
+      "max_refinement_scenes": 3,
+      "refinement_sample_interval": 1,
+      "context_seconds": 3,
+      "transcript_required": false,
+      "style_id": "",
+      "style_applied_id": "",
+      "reuse_analysis": true,
+      "enabled": false,
+      "mode": "auto",
+      "prompt": "",
+      "provider": "openai",
+      "model": "",
+      "target_duration": 30,
+      "storyboard": [],
+      "auto_music": false,
+      "music_asset_ids": [],
+      "visual_analysis": true,
+      "approved": false,
+      "budget_usd": 0,
+      "approved_estimate_usd": 0,
+      "request_estimate": 0
+    },
+    "autocut": {
+      "target_duration": null,
+      "duration_priority": "completion",
+      "topic": "",
+      "character": "",
+      "storyline": "",
+      "allow_reuse": false,
+      "max_overlap": 0.15,
+      "kind": "short",
+      "selection": "continuous",
+      "count": 3,
+      "min_duration": 15,
+      "max_duration": 60
+    },
+    "overlays": [],
+    "publishing": {
+      "title": "",
+      "description": "",
+      "thumbnail_text": "",
+      "prompt": "",
+      "asset_id": null,
+      "chapters": []
+    },
+    "renderer": {
+      "engine": "native",
+      "afterfx": "",
+      "aerender": "",
+      "template": "",
+      "template_comp": "",
+      "placeholder_layer": "FELINEMA_EDIT",
+      "required_effects": [],
+      "minimum_ae_version": "",
+      "allow_template_resize": false,
+      "timeout": null,
+      "output_module": ""
+    },
+    "hook": {
+      "mode": "off",
+      "type": "quote",
+      "duration": 3,
+      "variants": 3,
+      "executor": "rules",
+      "format": "text_overlay",
+      "duration_mode": "within",
+      "text": "",
+      "selected_id": null,
+      "candidates": [],
+      "allow_spoilers": false,
+      "intensity": 1,
+      "voice_provider": "none",
+      "voice_model": "fal-ai/inworld-tts",
+      "voice_id": "",
+      "source_volume": 1,
+      "music_volume": 0.18,
+      "provider": "openai",
+      "model": "",
+      "local_endpoint": "http://127.0.0.1:11434/v1",
+      "approved": false,
+      "budget_usd": 2,
+      "request_estimate": 0,
+      "generation": 0
+    }
+  },
+  "model_acceptance": false
+}

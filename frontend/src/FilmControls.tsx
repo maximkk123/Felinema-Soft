@@ -381,10 +381,16 @@ export function FilmControls({
             onChange={(n) => patch({ effect_intensity: n })}
           />
           <Toggle
-            label="Face Tracking"
+            label="Haar: ближайшее лицо (без выбора личности)"
             value={v.face_tracking || false}
-            onChange={(n) => patch({ face_tracking: n })}
+            onChange={(n) => patch({ face_tracking: n, subject_tracking: false })}
           />
+          <Toggle
+            label="По наблюдаемому персонажу"
+            value={v.subject_tracking || false}
+            onChange={(n) => change({ edits: { ...v, subject_tracking: n, face_tracking: false }, automation: { ...a, approved: false, approved_estimate_usd: 0 } })}
+          />
+          {v.subject_tracking && <p className="microcopy">Поле «Персонаж» выбирает единственное видимое описание в кадре VLM. Это локальная геометрия одного появления, без распознавания личности: до 30 с / 600 кадров. Потеря, неизвестная область или склейка сохраняют весь исходный ROI с полями. Для нового выбора нужен новый план; экспорт модели не вызывает. Native, без zoom/shake.</p>}
           <Select
             label="Рендерер"
             value={c.renderer?.engine || "native"}

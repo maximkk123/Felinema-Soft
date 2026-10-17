@@ -233,6 +233,7 @@ def validate_source_config(config):
         if getattr(effects,name):missing.append(name)
     if effects.contrast!=1 or effects.saturation!=1 or effects.brightness:missing.append('цветокоррекция')
     if config.edits.face_tracking:missing.append('face tracking')
+    if config.edits.subject_tracking:missing.append('геометрия наблюдаемого появления')
     if (effects.dynamic_accents or effects.flash) and not config.edits.drop.enabled:missing.append('акценты без DROP-маркеров')
     if config.banners.template!='one' or config.banners.ad.enabled:missing.append('баннер/рекламный layout')
     if config.overlays:missing.append('overlay')

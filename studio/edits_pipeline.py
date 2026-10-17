@@ -110,7 +110,7 @@ def prepare_edit(config,plan,indexes,ctx):
         'subtitles':('enabled' if cfg.subtitles.enabled else 'disabled',cfg.subtitles.preset),
         'text_layout':('enabled' if cfg.subtitles.enabled else 'not_applicable','shared libass safe-area fitting'),
         'effects':('enabled' if any(getattr(cfg.effects,k) for k in ('zoom','shake','blur','glow','rgb_split','vignette','grain','flash')) else 'disabled','native FFmpeg; actual source/beat timing'),
-        'face_tracking':('enabled' if cfg.edits.face_tracking else 'disabled','OpenCV Haar proximity tracker; no identity recognition'),
+        'face_tracking':('enabled' if cfg.edits.face_tracking or cfg.edits.subject_tracking else 'disabled','source-bound local appearance geometry; no identity recognition' if cfg.edits.subject_tracking else 'OpenCV Haar proximity tracker; no identity recognition'),
         'color':('enabled','LUT' if cfg.effects.lut_id else 'SDR contrast/saturation/brightness'),
         'music':('enabled' if cfg.music_id else 'disabled','selected library track' if cfg.music_id else 'no track selected'),
         'beat_sync':('enabled' if cfg.edits.drop.enabled and cfg.music_id else 'disabled','measured energy onsets; grid remains labeled'),
