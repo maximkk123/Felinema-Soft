@@ -852,8 +852,9 @@ def _prepare_script_uncached(config: StoryConfig, output_dir: Path, ctx, client)
     elif config.adapt_script:
         narration = _generate_narration(config, client, f"Adapt the provided story in {config.language}. Preserve named characters, relationships, event order, meaning and ending. Original:\n{original}{narrative_instruction}",
                                         target_seconds=duration_plan['source_narration_seconds'], stage="adaptation", scene_id="adaptation", output_dir=output_dir, ctx=ctx)
-    if not narration or len(narration) > 60000:
-        raise ValueError("Сценарий должен содержать от 1 до 60000 символов.")
+    source_limit=60000 if config.input_mode=="idea" or config.adapt_script else 1000000
+    if not narration or len(narration) > source_limit:
+        raise ValueError(f"Сценарий должен содержать от 1 до {source_limit} символов; автоматического усечения нет.")
     provided = config.story_blocks
     chunks = [block.text for block in provided] if provided else split_script(narration, config.generation_count)
     scenes = []
@@ -1018,7 +1019,8 @@ def _completed_story_identity(config, font_bundle=None):
     value = config.model_dump(exclude={"generation_policy", "paid_generation_approved", "budget_override_approved", "max_video_budget_usd", "llm_reserve_usd", "safety_margin"})
     extraction=value.pop("world_extraction", {"mode":"off"})
     if extraction["mode"]!="off":
-        value["world_extraction"]={key:item for key,item in extraction.items() if key not in {"max_cost_usd","max_source_characters"}}
+        from studio.story_world_extraction import semantic_settings
+        value["world_extraction"]=semantic_settings(config.world_extraction)
     # Disabled extraction preserves completion identities predating this field.
     # Legacy completions predate independent track delivery. An unset option
     # preserves their exact identity; an explicit change requires local export.

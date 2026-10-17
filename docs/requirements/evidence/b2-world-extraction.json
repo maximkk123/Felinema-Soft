@@ -16,7 +16,9 @@
     "autotube/story_budget.py",
     "studio/api.py",
     "frontend/src/StoryWorldExtractionControls.tsx",
-    "frontend/src/Story.tsx"
+    "frontend/src/Story.tsx",
+    "studio/story_world_chunks.py",
+    "studio/story_world_lineage.py"
   ],
   "verified": [
     "authored and idea/adapt prepared full source, original job/config preserved",
@@ -28,7 +30,12 @@
     "immutable candidate/decision/raw-response provenance; corrupt data refusal",
     "actual eSpeak/FFmpeg and decode, synthetic model responses",
     "actual Chromium UI edit/review/resume with persisted source and exact same job",
-    "server-issued pinned receipt; parent config/context/revision/approval integrity rechecked; cache-only parent-child-grandchild real renders with no key/generator/ledger operations"
+    "server-issued pinned receipt; parent config/context/revision/approval integrity rechecked; cache-only parent-child-grandchild real renders with no key/generator/ledger operations",
+    "finite owned/overlap full-source chunks and one reconciliation; all-pass quote and current caps",
+    "22 blocks/12 calls and100 blocks/51 calls including last state; actual >60k API/editor/preparation",
+    "middle/reconcile unknown single POST and received final response keyless recovery",
+    "exact all-part raw proof lineage; incompatible aliases/traits refused; manual full repair separate from model coverage",
+    "actual independent multi-pass Chromium/eSpeak/FFmpeg same-job render"
   ],
   "evidence": [
     "docs/demo/v7/world-extraction-tests.xml",
@@ -41,7 +48,14 @@
     "docs/demo/v7/world-extraction-render-tests.xml",
     "docs/demo/v7/world-extraction-lineage-tests.xml",
     "docs/demo/v7/world-extraction-lineage-context-tests.xml",
-    "docs/demo/v7/world-extraction-browser/lineage-result.json"
+    "docs/demo/v7/world-extraction-browser/lineage-result.json",
+    "docs/demo/v7/world-chunks-tests.xml",
+    "docs/demo/v7/world-chunks-regression-tests.xml",
+    "docs/demo/v7/world-chunks-browser-tests.xml",
+    "docs/demo/v7/world-chunks/result.json",
+    "docs/demo/v7/world-chunks-browser/result.json",
+    "docs/demo/v7/world-chunks-provider-regression-tests.xml",
+    "docs/demo/v7/world-chunks-final-coverage-tests.xml"
   ],
   "not_verified": [
     "live trained-model semantics",
@@ -49,12 +63,13 @@
     "4K quality of depicted entity identity"
   ],
   "remaining_implementation": [
-    "multi-chunk extraction/reconcile beyond bounded single request",
     "saved bounded auto-approval policy",
     "portable extraction approval/history archive resolver",
-    "cross-episode serialized world bible"
+    "cross-episode serialized world bible",
+    "overlong single-block automatic span split",
+    "generated/adapt source above60000"
   ],
   "paid_live_calls": 0,
   "publication_performed": false,
-  "notes": "Exact quotes prove provenance rather than entailment; procedural video images intentionally do not demonstrate extracted-character appearance."
+  "notes": "Exact quotes prove provenance rather than entailment; procedural video images intentionally do not demonstrate extracted-character appearance. Broader neighbor run retained86pass/1timingfail in local cancellation test; full provider-only retry28passed with production unchanged. Final coverage regression forbids saving a partial assembled draft as complete without explicit full repair. Reports overlap."
 }

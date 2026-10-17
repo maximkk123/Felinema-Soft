@@ -3,7 +3,7 @@ import { api,post,put,type Config,type Job } from './api';
 import { Field,NumberField,Select,Toggle } from './StudioTools';
 
 export function StoryWorldExtractionControls({value,onChange,job,onJob}:{value:Config;onChange:(patch:Config)=>void;job?:Job;onJob:(job:Job)=>void}) {
-  const settings:Config={mode:'off',max_source_characters:30000,max_output_tokens:8192,max_cost_usd:.5,...value.world_extraction};
+  const settings:Config={mode:'off',max_source_characters:30000,max_output_tokens:8192,max_cost_usd:.5,chunk_source_characters:6000,max_chunks:20,overlap_blocks:1,analysis_revision:0,...value.world_extraction};
   const [record,setRecord]=useState<Config|null>(null),[text,setText]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[confirmed,setConfirmed]=useState(false);
   const accept=(next:Config)=>{setRecord(next);setText(JSON.stringify(next.candidate||next.candidate_draft||{},null,2));setConfirmed(false);};
   useEffect(()=>{let live=true;setConfirmed(false);if(!job){setRecord(null);return;}void api<Config>(`/story/jobs/${job.id}/world/extraction`).then(next=>{if(live)accept(next);}).catch(e=>{if(live)setError(e.message);});return()=>{live=false;};},[job?.id,job?.status,job?.revision]);
@@ -19,11 +19,17 @@ export function StoryWorldExtractionControls({value,onChange,job,onJob}:{value:C
     <Select label="Извлечение мира" value={settings.mode} options={[["off","Только авторские карточки"],["review","Модель → моя проверка → продолжение"]]} onChange={mode=>patch({mode})}/>
     {settings.mode==='review'&&<div className="form-grid">
       <NumberField label="Лимит извлечения мира, USD" value={settings.max_cost_usd} min={.01} max={100} step={.1} onChange={max_cost_usd=>patch({max_cost_usd})}/>
-      <NumberField label="Максимум символов полного сценария" value={settings.max_source_characters} min={100} max={60000} onChange={max_source_characters=>patch({max_source_characters})}/>
+      <NumberField label="Максимум символов полного сценария" value={settings.max_source_characters} min={100} max={1000000} onChange={max_source_characters=>patch({max_source_characters})}/>
+      <NumberField label="Символов в части (целые блоки)" value={settings.chunk_source_characters} min={1000} max={60000} onChange={chunk_source_characters=>patch({chunk_source_characters})}/>
+      <NumberField label="Максимум частей анализа" value={settings.max_chunks} min={1} max={200} onChange={max_chunks=>patch({max_chunks})}/>
+      <NumberField label="Предыдущих блоков контекста" value={settings.overlap_blocks} min={0} max={3} onChange={overlap_blocks=>patch({overlap_blocks})}/>
+      <NumberField label="Версия нового анализа (0 — исходная)" value={settings.analysis_revision} min={0} max={1000000} onChange={analysis_revision=>patch({analysis_revision})}/>
+      <p className="microcopy">Для нескольких частей заранее учитываются все запросы и одно согласование. Слишком длинный отдельный блок нужно разделить явно. Изменение версии разрешает новый анализ в прежнем общем бюджете; повтор неизвестного запроса автоматически не отправляется.</p>
       <NumberField label="Предел токенов ответа о мире" value={settings.max_output_tokens} min={1024} max={32768} onChange={max_output_tokens=>patch({max_output_tokens})}/>
     </div>}
     {record&&record.status!=='not_started'&&<>
       <p>Анализ: {record.status}. Художественное постоянство и точность смысла не подтверждены автоматически.</p>
+      {record.plan&&<p data-testid="world-extraction-plan">Полный план: {record.plan.parts.length} частей + {record.plan.reconcile_calls} согласование. Сохранено ответов: {record.part_responses?.length||0}/{record.plan.calls}. {record.response_kind==='partial_provider_responses'?'Покрытие ответами модели неполное; полный кандидат требует явного исправления и проверки.':''}</p>}
       {inherited&&<p>Мир уже проверен в исходном задании; пересборка не вызывает модель. Смысловые изменения требуют отдельной проверки исходного выпуска.</p>}
       {record.error&&<p role="alert">{record.error}</p>}
       <details><summary>Полный источник анализа и ID блоков</summary>{record.source?.blocks?.map((block:Config)=><div key={block.block_id}><strong>{block.block_id}</strong><p>{block.text}</p></div>)}</details>

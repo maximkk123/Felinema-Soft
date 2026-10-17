@@ -10,3 +10,5 @@
 6. После assembly действует уже проверенная пауза→CAS approval→same-job resume. Cache-only parent lineage должен проверять и переносить **все** raw part/reconcile proofs, а не только итоговый JSON. ZIP пока отклоняет extraction context.
 
 Проверки: последняя часть/последний блок; точные ordered coverage и overlap hashes;6k+blocks,20+scenes; oversized block/unknown tariff/current caps before request; lost response на средней части и reconcile без второго POST; crash после ответа/cache restore; стабильные IDs через части; ambiguous aliases и conflicting state refusal; manual complete repair; lineage tampering любого raw part; реальные authored и idea/adapt eSpeak/FFmpeg/render при synthetic model HTTP. Live semantic/visual/artistic accuracy остаётся отдельной непроверенной приёмкой.
+
+Реализация этого дизайна: studio/story_world_chunks.py, текущий контракт и доказательства — docs/STORY_WORLD_EXTRACTION_RU.md. Сохранены явные ограничения: overlong отдельный блок требует authored split, generated/adapt остаётся до60000, живой semantic/artistic review не выполнен.
