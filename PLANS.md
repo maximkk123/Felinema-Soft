@@ -1266,3 +1266,18 @@ RGB/grain/vignette/overlays/другие caption presets и настоящая W
 Проверено:17 Python/34.00s existing rebuild+newlineage, затем8 Python/18.70s pinned config/context + parent/child/grandchild (частичное перекрытие); финальный actual Chromium1/14.1s теперь включает настоящую кнопку cache-only, серверный receipt, все cache hits и0 новых paid calls. TypeScript/Vite build прошёл. Evidence в world-extraction-lineage*-tests.xml и world-extraction-browser/lineage-result.json. Обновлены только6 точных audit строк A-L0360/0364/0372/0376/01280/01286, прежние proofs сохранены, partial не повышен до полной готовности. TASKS/index оставлены root-интегратору.
 
 Следующий обязательный доступный этап: deterministic complete-block chunk plan с overlap, bounded quotes всех extraction/reconcile passes до HTTP, устойчивое объединение entity IDs и явная обработка неоднозначностей. Сохранить single-request/approved cache compatibility. Потом отдельно auto-apply policy и сериализованная межсерийная память. Live trained semantics и художественная приёмка остаются внешней проверкой.
+
+### 2026-10-17 — integrated world lineage, AE recipes and WAL verification
+
+- Combined source-world reuse, extraction, AE span recipes and existing AE/provider
+  contracts:87 passed /36.45s; frontend production build passed. Adobe itself is
+  unavailable; the strict JSX fixture is contract execution only.
+- Actual Ubuntu24.04/FFmpeg6 image:30 ledger/provider tests passed /9.57s. Independent
+  reviewer ran both real concurrency tests and inspected the lock/transaction
+  call graph without finding a new deadlock/durability issue. Exact narrow release
+  full run remains next; no tag or published Release is claimed by this checkpoint.
+- Preserved the preceding merged world browser evidence under
+  world-extraction-integration/source-browser before importing newer lineage proof.
+- Rebuilt TASKS/index from source-linked audits; full V7 is still partial. Next:
+  integrate subtitle delivery and imported fonts, sealed factual native-dispatch
+  and server-lineage fixes, then fresh merged browser/media verification.

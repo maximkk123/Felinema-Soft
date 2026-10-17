@@ -3,9 +3,9 @@
   "sha256": "5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60",
   "line_count": 6074,
   "status_counts": {
-    "partial": 1128,
+    "partial": 1129,
     "implemented_unverified": 655,
-    "external_blocker": 31,
+    "external_blocker": 30,
     "verified": 8,
     "in_progress": 40
   },
@@ -5067,7 +5067,13 @@
         "studio/story_editor.py",
         "frontend/src/StoryJobArchives.tsx",
         "tests/test_story_job_archives_v7.py",
-        "frontend/tests/story-job-archives-v7.spec.ts"
+        "frontend/tests/story-job-archives-v7.spec.ts",
+        "studio/story_factual_archives.py",
+        "autotube/factual.py",
+        "autotube/factual_spoken.py",
+        "autotube/workflows.py",
+        "tests/test_factual_story_archives_v7.py",
+        "frontend/tests/factual-story-archives-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -5096,10 +5102,20 @@
           "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
           "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
           "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
+        },
+        "factual_transfer_checkpoint": {
+          "scope": "Original completed factual Story, provided URL/source assets and saved search closure; fresh cache-only with immutable source/final/publisher proof, zero imported scheduler episodes or current spending/publication authority. Synthetic editorial contracts, real eSpeak/FFmpeg. No course, full edited history, AI quality or native Windows acceptance.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-transfer/backend.xml",
+          "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
+          "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
+          "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
         }
       },
       "missing_work_or_blockers": [
-        "Standalone prepared/image/voice/motion cache переносится без повторного анализа и генерации; exact profile IDs/digests сохранены. Live VLM, единый paid budget и cache/proof перенос AutoTube/factual остаются открыты."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Live VLM, художественная точность анализа и единый paid budget анализа/выпуска остаются открыты."
       ],
       "source_lines": [
         342,
@@ -5108,7 +5124,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone prepared/image/voice/motion cache переносится без повторного анализа и генерации; exact profile IDs/digests сохранены. Live VLM, единый paid budget и cache/proof перенос AutoTube/factual остаются открыты."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Live VLM, художественная точность анализа и единый paid budget анализа/выпуска остаются открыты."
       ]
     },
     {
@@ -5393,9 +5410,15 @@
         "autotube/courses.py",
         "studio/story_world.py",
         "frontend/src/StoryWorldControls.tsx",
-        "tests/test_story_world_v7.py"
+        "tests/test_story_world_v7.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_lineage.py",
+        "autotube/story_budget.py",
+        "frontend/src/StoryWorldExtractionControls.tsx",
+        "tests/test_world_extraction_v7.py",
+        "tests/test_world_extraction_lineage_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5406,21 +5429,25 @@
         "current_reconciliation": "docs/verification/openai-references-v7.json; studio/visual_references.py; docs/requirements/evidence/a1-current-software-gaps.md",
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
-        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml",
+        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
       },
       "missing_work_or_blockers": [
-        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
-        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
+        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
+        "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ],
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         360,
         360
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "remaining": [
-        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
-        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
+        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
+        "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ]
     },
     {
@@ -5495,9 +5522,15 @@
         "autotube/courses.py",
         "studio/story_world.py",
         "frontend/src/StoryWorldControls.tsx",
-        "tests/test_story_world_v7.py"
+        "tests/test_story_world_v7.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_lineage.py",
+        "autotube/story_budget.py",
+        "frontend/src/StoryWorldExtractionControls.tsx",
+        "tests/test_world_extraction_v7.py",
+        "tests/test_world_extraction_lineage_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5508,21 +5541,25 @@
         "current_reconciliation": "docs/verification/openai-references-v7.json; studio/visual_references.py; docs/requirements/evidence/a1-current-software-gaps.md",
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
-        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml",
+        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
       },
       "missing_work_or_blockers": [
-        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
-        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
+        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
+        "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ],
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         364,
         364
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "remaining": [
-        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
-        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
+        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
+        "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ]
     },
     {
@@ -5595,9 +5632,15 @@
         "autotube/originality.py",
         "studio/story_world.py",
         "frontend/src/StoryWorldControls.tsx",
-        "tests/test_story_world_v7.py"
+        "tests/test_story_world_v7.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_lineage.py",
+        "autotube/story_budget.py",
+        "frontend/src/StoryWorldExtractionControls.tsx",
+        "tests/test_world_extraction_v7.py",
+        "tests/test_world_extraction_lineage_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5608,21 +5651,25 @@
         "current_reconciliation": "docs/validation/v7/story/README.md; docs/CHANNEL_PROFILES_V7_RU.md",
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
-        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml",
+        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
       },
       "missing_work_or_blockers": [
-        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
-        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
+        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
+        "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ],
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         372,
         372
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "remaining": [
-        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
-        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
+        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
+        "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ]
     },
     {
@@ -5682,9 +5729,15 @@
         "autotube/originality.py",
         "studio/story_world.py",
         "frontend/src/StoryWorldControls.tsx",
-        "tests/test_story_world_v7.py"
+        "tests/test_story_world_v7.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_lineage.py",
+        "autotube/story_budget.py",
+        "frontend/src/StoryWorldExtractionControls.tsx",
+        "tests/test_world_extraction_v7.py",
+        "tests/test_world_extraction_lineage_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "evidence": {
         "inspection": "Current implementation/evidence reconciliation 2026-10-15. Only the explicitly linked scopes are verified; unrelated live/artistic acceptance remains open.",
         "historical_only": [
@@ -5695,21 +5748,25 @@
         "current_reconciliation": "docs/validation/v7/story/README.md; docs/CHANNEL_PROFILES_V7_RU.md",
         "reviewed_at": "2026-10-17",
         "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
-        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml"
+        "world_state_core": "docs/STORY_WORLD_STATE_RU.md; docs/requirements/evidence/world-state/backend-tests.xml; docs/requirements/evidence/world-state/browser-tests.xml; docs/requirements/evidence/world-state/browser-report.json; docs/requirements/evidence/world-state/final-core-tests.xml",
+        "world_extraction_checkpoint": "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
       },
       "missing_work_or_blockers": [
-        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
-        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
+        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
+        "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ],
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         376,
         376
       ],
       "audit_file": "docs/requirements/audit-a1.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_story_world_v7.py; cd frontend && FELINEMA_WORLD_DATA=/tmp/felinema-world-browser-data FELINEMA_TEST_URL=http://127.0.0.1:8926 npx playwright test tests/story-world-v7.spec.ts",
       "remaining": [
-        "Автоматическое извлечение и подтверждение переходов для генерируемых длинных историй, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
-        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют."
+        "Multi-chunk extraction/reconcile, saved bounded auto-approval policy, межсерийная память, генерация/отдельный учёт исходных эталонов, bounded paid visual-consistency review с основаниями и ограниченными повторами остаются программной работой.",
+        "Нет художественной приёмки реальных выходов обученных image/I2V моделей и проверки визуального постоянства во всех сценах; local procedural и HTTP fixtures её не заменяют.",
+        "ZIP-перенос extraction approval/history требует отдельного immutable resolver; одни цитаты и reducer не доказывают смысловую или художественную точность."
       ]
     },
     {
@@ -8149,7 +8206,13 @@
         "studio/story_editor.py",
         "frontend/src/StoryJobArchives.tsx",
         "tests/test_story_job_archives_v7.py",
-        "frontend/tests/story-job-archives-v7.spec.ts"
+        "frontend/tests/story-job-archives-v7.spec.ts",
+        "studio/story_factual_archives.py",
+        "autotube/factual.py",
+        "autotube/factual_spoken.py",
+        "autotube/workflows.py",
+        "tests/test_factual_story_archives_v7.py",
+        "frontend/tests/factual-story-archives-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8178,10 +8241,19 @@
           "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
           "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
           "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
+        },
+        "factual_transfer_checkpoint": {
+          "scope": "Original completed factual Story, provided URL/source assets and saved search closure; fresh cache-only with immutable source/final/publisher proof, zero imported scheduler episodes or current spending/publication authority. Synthetic editorial contracts, real eSpeak/FFmpeg. No course, full edited history, AI quality or native Windows acceptance.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-transfer/backend.xml",
+          "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
+          "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
+          "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
         }
       },
       "missing_work_or_blockers": [
-        "Существующий revision ZIP/UI/API/native worker связаны точным cache receipt; новый локальный ID без чужих полномочий. Внешние asset IDs/WorldCards, sealed factual evidence resolver и весь контракт edited history ещё не перенесены."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ],
       "source_lines": [
         517,
@@ -8190,7 +8262,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Существующий revision ZIP/UI/API/native worker связаны точным cache receipt; новый локальный ID без чужих полномочий. Внешние asset IDs/WorldCards, sealed factual evidence resolver и весь контракт edited history ещё не перенесены."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -8222,7 +8294,13 @@
         "studio/story_editor.py",
         "frontend/src/StoryJobArchives.tsx",
         "tests/test_story_job_archives_v7.py",
-        "frontend/tests/story-job-archives-v7.spec.ts"
+        "frontend/tests/story-job-archives-v7.spec.ts",
+        "studio/story_factual_archives.py",
+        "autotube/factual.py",
+        "autotube/factual_spoken.py",
+        "autotube/workflows.py",
+        "tests/test_factual_story_archives_v7.py",
+        "frontend/tests/factual-story-archives-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8251,10 +8329,19 @@
           "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
           "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
           "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
+        },
+        "factual_transfer_checkpoint": {
+          "scope": "Original completed factual Story, provided URL/source assets and saved search closure; fresh cache-only with immutable source/final/publisher proof, zero imported scheduler episodes or current spending/publication authority. Synthetic editorial contracts, real eSpeak/FFmpeg. No course, full edited history, AI quality or native Windows acceptance.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-transfer/backend.xml",
+          "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
+          "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
+          "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
         }
       },
       "missing_work_or_blockers": [
-        "Standalone Story fresh import и немедленная cache-only пересборка с полным сохранением проверенных media SHA, baseline C2.9 и crash retry проверены. Whole-project migration: AutoTube/factual, edited history, прежние human approvals, external assets, платные результаты/4K и реальный Windows ещё требуют реализации/проверки."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ],
       "source_lines": [
         519,
@@ -8263,7 +8350,7 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Standalone Story fresh import и немедленная cache-only пересборка с полным сохранением проверенных media SHA, baseline C2.9 и crash retry проверены. Whole-project migration: AutoTube/factual, edited history, прежние human approvals, external assets, платные результаты/4K и реальный Windows ещё требуют реализации/проверки."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой."
       ]
     },
     {
@@ -8358,7 +8445,13 @@
         "studio/story_editor.py",
         "frontend/src/StoryJobArchives.tsx",
         "tests/test_story_job_archives_v7.py",
-        "frontend/tests/story-job-archives-v7.spec.ts"
+        "frontend/tests/story-job-archives-v7.spec.ts",
+        "studio/story_factual_archives.py",
+        "autotube/factual.py",
+        "autotube/factual_spoken.py",
+        "autotube/workflows.py",
+        "tests/test_factual_story_archives_v7.py",
+        "frontend/tests/factual-story-archives-v7.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "evidence": {
@@ -8387,10 +8480,20 @@
           "browser": "docs/requirements/evidence/story-transfer/browser-tests.log",
           "actual_media_and_cache": "docs/requirements/evidence/story-transfer/browser-report.json",
           "independent_review": "Windows path separators, empty-directory crash retry, immutable external source evidence tamper fixed and regression-tested; original completion inert; artifact-bound baseline preserved."
+        },
+        "factual_transfer_checkpoint": {
+          "scope": "Original completed factual Story, provided URL/source assets and saved search closure; fresh cache-only with immutable source/final/publisher proof, zero imported scheduler episodes or current spending/publication authority. Synthetic editorial contracts, real eSpeak/FFmpeg. No course, full edited history, AI quality or native Windows acceptance.",
+          "instruction": "docs/STORY_FACTUAL_TRANSFER_CONTRACT.md",
+          "backend": "docs/requirements/evidence/factual-transfer/backend.xml",
+          "saved_search": "docs/requirements/evidence/factual-transfer/search.xml",
+          "native_regression": "docs/requirements/evidence/factual-transfer/native-regression.xml",
+          "browser": "docs/requirements/evidence/factual-transfer/browser/report.json",
+          "independent_review": "claims_finish read-only native validator parity and local authority/network boundary review; no new bypass found in scoped review."
         }
       },
       "missing_work_or_blockers": [
-        "Story ZIP проверяет состав/SHA/размеры и фактическое декодирование native media; Windows path flavour проверен контрактным тестом, runtime Windows ещё не выполнен. Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами; этот proof resolver не загружает source URLs."
       ],
       "source_lines": [
         523,
@@ -8399,7 +8502,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_story_job_archives_v7.py tests/test_story_cache_dependencies_v7.py tests/test_story_job_revisions_v7.py tests/test_story_visual_guard_v7.py tests/test_story_scene_editor.py tests/test_story_reference_archives_v7.py",
       "remaining": [
-        "Story ZIP проверяет состав/SHA/размеры и фактическое декодирование native media; Windows path flavour проверен контрактным тестом, runtime Windows ещё не выполнен. Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами."
+        "Standalone и original completed factual Story fresh import→immediate cache-only проверены с immutable proof/baseline/media; whole-project migration всё ещё требует approved courses, повторного sealed re-export, edited history, прежних human approvals, extraction history, external Story assets/fonts/world bindings, платных результатов/4K и native Windows. Live truth/artistic quality остаются отдельной проверкой.",
+        "Общая adversarial/URL приемка и полная декодируемость всех optional reference originals остаются отдельными пунктами; этот proof resolver не загружает source URLs."
       ]
     },
     {
@@ -11356,7 +11460,11 @@
         "studio/edits_pipeline.py",
         "studio/analysis.py",
         "studio/render.py",
-        "studio/subtitles.py"
+        "studio/subtitles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -11367,10 +11475,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-23.1",
       "source_lines": [
@@ -11380,7 +11497,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -11571,7 +11689,11 @@
         "studio/edits_pipeline.py",
         "studio/analysis.py",
         "studio/render.py",
-        "studio/subtitles.py"
+        "studio/subtitles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -11582,10 +11704,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-23.6",
       "source_lines": [
@@ -11595,7 +11726,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны."
+        "Есть измеренные onset/тайминг и речь; музыкальные фразы/настроение, слои/маски и художественная приёмка ещё неполны.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -11824,7 +11956,11 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -11835,10 +11971,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "source_lines": [
         830,
@@ -11847,7 +11992,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -11947,7 +12093,11 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -11958,10 +12108,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "source_lines": [
         836,
@@ -11970,7 +12129,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -12029,7 +12189,11 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -12040,10 +12204,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-24.3",
       "source_lines": [
@@ -12053,7 +12226,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -12374,7 +12548,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -12388,10 +12565,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-25.4",
       "source_lines": [
@@ -12401,7 +12587,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "remaining": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -12419,7 +12606,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -12433,10 +12623,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-25.5",
       "source_lines": [
@@ -12446,7 +12645,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "remaining": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -12464,7 +12664,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -12478,10 +12681,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-25.6",
       "source_lines": [
@@ -12491,7 +12703,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "remaining": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -12509,7 +12722,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -12523,10 +12739,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "numbered_id": "A1-25.7",
       "source_lines": [
@@ -12536,7 +12761,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "remaining": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -14027,7 +14253,11 @@
       "implementation_paths": [
         "studio/render.py",
         "studio/analysis.py",
-        "studio/reference_profiles.py"
+        "studio/reference_profiles.py",
+        "studio/ae_recipes.py",
+        "studio/after_effects.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "evidence": {
@@ -14038,10 +14268,19 @@
         ],
         "current_verification": null,
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "acceptance_id": "A1-E14",
       "source_lines": [
@@ -14051,7 +14290,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_editor_features.py tests/test_editor.py",
       "remaining": [
-        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены."
+        "Native FFmpeg-эффекты есть; optical flow/силуэтные маски/2.5D/3D/партиклы и покрытие всех референсов не подтверждены.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -14234,11 +14474,14 @@
       },
       "requirement": "Если есть совместимый AE, другой полный путь самостоятельно создаёт проект, импортирует выбранное, применяет эффекты и выдаёт видео без ручного монтажа/Render",
       "source_text": "E19. Если есть совместимый AE, другой полный путь самостоятельно создаёт\nпроект, импортирует выбранное, применяет эффекты и выдаёт видео без ручного\nмонтажа/Render. Просто создание JSX или рендер готового .aep не достаточно.",
-      "status": "external_blocker",
+      "status": "partial",
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -14252,10 +14495,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "acceptance_id": "A1-E19",
       "source_lines": [
@@ -14265,7 +14517,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "remaining": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -14283,7 +14536,10 @@
       "implementation_paths": [
         "studio/after_effects.py",
         "tests/test_after_effects_source.py",
-        "docs/AFTER_EFFECTS_RU.md"
+        "docs/AFTER_EFFECTS_RU.md",
+        "studio/ae_recipes.py",
+        "tests/test_ae_span_recipes_v7.py",
+        "tests/fixtures/ae_source_runtime.cjs"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -14297,10 +14553,19 @@
           "scope": "Contract tests and JSX syntax only. Adobe not installed; no live composition/render/visual acceptance."
         },
         "reviewed_at": "2026-10-15",
-        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md"
+        "software_gap_review": "docs/requirements/evidence/a1-current-software-gaps.md",
+        "ae_span_recipe_review": {
+          "date": "2026-10-17",
+          "scope": "Source-spec2 per-span DROP/accent flags, ADD-white flash keys, clean phrase none/fade/pop/rise and fade exit; executed JSX strict fixture, not Adobe",
+          "result": "47 targeted Python checks passed; procedural actual input MP4/WAV and exact JSX trace; no live Adobe, AEP or Adobe MP4",
+          "command": ".venv/bin/python -m pytest -q tests/test_ae_span_recipes_v7.py tests/test_after_effects_source.py tests/test_provider_ae.py",
+          "evidence": "docs/demo/v7/ae-span-recipes/README.md",
+          "junit": "docs/demo/v7/ae-span-recipes/final.xml"
+        }
       },
       "missing_work_or_blockers": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ],
       "acceptance_id": "A1-E20",
       "source_lines": [
@@ -14310,7 +14575,8 @@
       "audit_file": "docs/requirements/audit-a1.json",
       "validation": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "remaining": [
-        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux."
+        "Добавлен source-layer путь с precompose, crop, общей кривой времени, поддержанными ключами/эффектами/текстом и aerender. Охват частичный; сложные слои/маски/плагины блокируются явно. Реальный Adobe/Windows и художественная приёмка недоступны в Linux.",
+        "Source AE: remaining LUT/color, RGB/grain/vignette, masks/tracking/overlays and other caption/plugin recipes; installed Adobe/font/RTL/live render and visual acceptance are still unverified. DROP keys do not prove musical dramaturgy; ADD-white differs from Native luma brightness."
       ]
     },
     {
@@ -15885,26 +16151,33 @@
         "autotube/service.py",
         "studio/visual_references.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "autotube/models.py"
+        "autotube/models.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_lineage.py",
+        "autotube/story_budget.py",
+        "frontend/src/StoryWorldExtractionControls.tsx",
+        "tests/test_world_extraction_v7.py",
+        "tests/test_world_extraction_lineage_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs.",
         "docs/verification/autopilot-v7.json",
-        "docs/demo/v7/B2_COURSES_NETWORK_RU.md"
+        "docs/demo/v7/B2_COURSES_NETWORK_RU.md",
+        "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
       ],
-      "missing_work": "Reference conditioning and optional characters are implemented; live serialized character identity/state versus new-character/noncharacter stories need reviewed outputs.",
+      "missing_work": "Reference conditioning and optional characters are implemented; live serialized character identity/state versus new-character/noncharacter stories need reviewed outputs. Multi-chunk extraction/reconcile, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work.",
       "blockers": [],
-      "current_state": "Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs.",
-      "last_reconciled": "2026-10-15",
+      "current_state": "Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs. 2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls.",
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         1280,
         1284
       ],
       "source_text": "32.4. Добавляй новых персонажей, места и предметы самостоятельно, соблюдая стиль.\nПостоянные персонажи необязательны. В сериальном режиме сохраняй идентичность\nи состояние героев, в несериальном — придумывай новых; допустимы истории без\nгероев. Внутри одного выпуска сохраняются причинность, одежда, предметы и мир.\nНе выдавай постоянство описания за гарантированное визуальное совпадение.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
-      "remaining": "Reference conditioning and optional characters are implemented; live serialized character identity/state versus new-character/noncharacter stories need reviewed outputs."
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
+      "remaining": "Reference conditioning and optional characters are implemented; live serialized character identity/state versus new-character/noncharacter stories need reviewed outputs. Multi-chunk extraction/reconcile, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work."
     },
     {
       "id": "A-L01286",
@@ -15924,26 +16197,33 @@
         "autotube/service.py",
         "studio/visual_references.py",
         "frontend/src/ChannelWorkspace.tsx",
-        "autotube/models.py"
+        "autotube/models.py",
+        "studio/story_world_extraction.py",
+        "studio/story_world_lineage.py",
+        "autotube/story_budget.py",
+        "frontend/src/StoryWorldExtractionControls.tsx",
+        "tests/test_world_extraction_v7.py",
+        "tests/test_world_extraction_lineage_v7.py"
       ],
-      "validation_command": ".venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
+      "validation_command": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
       "evidence": [
         "Current source reconciliation 2026-10-15: Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs.",
         "docs/verification/autopilot-v7.json",
-        "docs/demo/v7/B2_COURSES_NETWORK_RU.md"
+        "docs/demo/v7/B2_COURSES_NETWORK_RU.md",
+        "2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls. docs/STORY_WORLD_EXTRACTION_RU.md; docs/demo/v7/world-extraction-tests.xml; docs/demo/v7/world-extraction-wire-tests.xml; docs/demo/v7/world-extraction-render-tests.xml; docs/demo/v7/world-extraction-browser-tests.xml; docs/demo/v7/world-extraction-lineage-tests.xml; docs/requirements/evidence/b2-world-extraction.json"
       ],
-      "missing_work": "Versioned course/reference snapshots exist; full story-bible continuity and compatibility checks across actual model switches remain unverified.",
+      "missing_work": "Versioned course/reference snapshots exist; full story-bible continuity and compatibility checks across actual model switches remain unverified. Multi-chunk extraction/reconcile, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work.",
       "blockers": [],
-      "current_state": "Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs.",
-      "last_reconciled": "2026-10-15",
+      "current_state": "Versioned creative course and channel production profile exist. Role-specific providers, actual image reference bindings and immutable episode snapshots preserve started jobs. 2026-10-17: полный frozen prepared script → bounded same-job extraction candidate → explicit CAS review → resume before TTS/media реализован для authored/idea/adapt. Exact initial/name/traits and transition source SHA/spans, full ordered coverage incl20th/last block, corrupt/unknown/caps/restart checks. Реальные eSpeak/FFmpeg/Chromium, synthetic model responses; no semantic/artistic/visual identity claim. Cache-only child uses server-issued pinned parent-approval receipt, current parent proof revalidation and zero new generator calls.",
+      "last_reconciled": "2026-10-17",
       "source_lines": [
         1286,
         1289
       ],
       "source_text": "32.5. Храни versioned style bible, story bible при необходимости, визуальные\nэталоны и зависимости. Общая рисовка не равна одной композиции, одинаковому\nконфликту и одному финалу всех выпусков. При смене модели проверяй совместимость\nреференсов и сохранение стиля в пределах заранее разрешённого бюджета.",
       "audit_file": "docs/requirements/audit-a2.json",
-      "validation": ".venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
-      "remaining": "Versioned course/reference snapshots exist; full story-bible continuity and compatibility checks across actual model switches remain unverified."
+      "validation": ".venv/bin/python -m pytest -q tests/test_world_extraction_v7.py tests/test_world_extraction_lineage_v7.py; .venv/bin/python -m pytest -q tests/test_visual_references_v7.py tests/test_channel_profiles.py tests/test_autopilot_v7.py",
+      "remaining": "Versioned course/reference snapshots exist; full story-bible continuity and compatibility checks across actual model switches remain unverified. Multi-chunk extraction/reconcile, saved bounded auto-approval, cross-episode bible and portable extraction approval/history remain software work."
     },
     {
       "id": "A-L01291",
