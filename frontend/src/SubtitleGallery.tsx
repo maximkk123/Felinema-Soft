@@ -339,7 +339,7 @@ export function SubtitleGallery({
                       .map((a) => [a.id, a.name] as [string, string]),
                   ]}
                   onChange={(v) => patch({ font_asset: v || null })}
-                  hint="Добавьте TTF/OTF через медиатеку. Файл используется и в preview, и в экспорте."
+                  hint="Добавьте TTF/OTF через медиатеку. Недостающие символы показываются резервным шрифтом. Предпросмотр и экспорт используют одинаковые шрифты; к ASS прилагается комплект шрифтов."
                 />
                 <div className="fields-row">
                   <NumberField

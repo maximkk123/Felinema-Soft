@@ -1,0 +1,118 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "text": "猫回家",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    }
+  ],
+  "style": {
+    "enabled": true,
+    "export": false,
+    "source": "manual",
+    "cue_timing": "timeline",
+    "cue_asset_id": null,
+    "asset_id": null,
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 1.0,
+        "text": "猫回家",
+        "words": [],
+        "accent": false,
+        "speaker": ""
+      }
+    ],
+    "language": "auto",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "audio_channel": "mix",
+    "approved": false,
+    "budget_usd": 0.0,
+    "estimate_usd": 0.0,
+    "template_id": "clean",
+    "template_version": 1,
+    "selection_mode": "pinned",
+    "allowed_families": [],
+    "auto_keywords": false,
+    "style_locks": [],
+    "preset": "clean",
+    "word_mode": "phrase",
+    "keywords": [],
+    "show_speaker": false,
+    "exit_animation": "none",
+    "font": "DejaVu Sans",
+    "font_asset": "c274c7bd174843aab5f4fcd150187bec",
+    "size": 72,
+    "bold": false,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 0.0,
+    "line_spacing": 1.15,
+    "color": "#ffffff",
+    "accent_color": "#e9b19b",
+    "outline_color": "#151716",
+    "outline": 0.0,
+    "shadow": 0.0,
+    "background": false,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1.0,
+    "animation_intensity": 1.0,
+    "glow": 0.0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "none",
+    "position": "bottom",
+    "max_words": 10,
+    "margin": 55
+  },
+  "style_selection": {
+    "policy_version": 1,
+    "mode": "pinned",
+    "template_id": "clean",
+    "reason": "Пользователь закрепил шаблон; оформление сохранено.",
+    "keywords": [],
+    "changed": false
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.0,
+      "end": 1.0,
+      "text": "猫回家",
+      "font": "Feln8cb29f7db250ebb2551a6ce2c1",
+      "font_size": 48.0,
+      "automatic_font_scale": 1.0,
+      "font_families": [
+        "Noto Sans CJK SC"
+      ],
+      "imported_font": {
+        "version": "imported-subtitle-fonts-v1",
+        "source_sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+        "family": "DejaVu Serif",
+        "render_family": "Feln8cb29f7db250ebb2551a6ce2c1",
+        "bundle_identity": "63d88b4b272cc826c5fb011db322506c9ee37f85d1efae3c30f31f4868ad7164"
+      }
+    }
+  ],
+  "warnings": [
+    "Отсутствующие в выбранном шрифте символы отображаются поставляемыми резервными шрифтами; текст и время сохранены."
+  ],
+  "word_timing_source": "unavailable_phrase_fallback",
+  "font_bundle_file": "subtitle-fonts.zip",
+  "imported_font": {
+    "version": "imported-subtitle-fonts-v1",
+    "source_sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+    "family": "DejaVu Serif",
+    "render_family": "Feln8cb29f7db250ebb2551a6ce2c1",
+    "bundle_identity": "63d88b4b272cc826c5fb011db322506c9ee37f85d1efae3c30f31f4868ad7164"
+  }
+}

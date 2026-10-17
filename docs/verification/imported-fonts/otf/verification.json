@@ -1,0 +1,13 @@
+{
+  "source": "system-installed NimbusRoman-Regular.otf",
+  "source_sha256": "fd41669443616a7ae890c42e53a58f47fa24a940fd1e367acaff665cf5b6e9d8",
+  "font_bundle": {
+    "version": "imported-subtitle-fonts-v1",
+    "source_sha256": "fd41669443616a7ae890c42e53a58f47fa24a940fd1e367acaff665cf5b6e9d8",
+    "family": "Nimbus Roman",
+    "render_family": "Felnfd41669443616a7ae890c42e53",
+    "bundle_identity": "a816f43eb414204a25f601cfc5c051f4ae5144d60ee341b494a182bbfb76cd75"
+  },
+  "pixel_bytes": 1555200,
+  "original_unchanged": true
+}

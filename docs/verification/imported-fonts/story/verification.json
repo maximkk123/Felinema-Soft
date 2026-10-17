@@ -1,0 +1,127 @@
+{
+  "runs": [
+    {
+      "stage": "story-first",
+      "narration": "The cat saw a bright light. Then the cat returned home.",
+      "narration_wav_sha256": "80e620cdd2f094a016925ceb2ed2d0137690a03124a0478b9b664009216b33a5",
+      "audio": {
+        "frames": 180229,
+        "rate": 48000,
+        "channels": 1,
+        "sample_width": 2,
+        "pcm_sha256": "843edf9db0a36f05acb3c53303b47283d5eeb1dcd23ec5fb848ef874aa98d84e"
+      },
+      "image_sha256": [
+        "9387a40103e21cf4a81f0d8822af7398bd9bbacd27f1ac6553f77a914e58b20f",
+        "0ad9dcba26056f399bce1077c48f50680d1589febfc40ddb6ba4c1b2fee4fc24"
+      ],
+      "cache_hits": {
+        "audio": 0,
+        "images": 0,
+        "motion": 0
+      },
+      "completed_result_files": {
+        "blocks.json": "64e04fdd4298cc286a1f9427c1a97275d7df5738461ec168e7f99c23630da360",
+        "captions.ass": "efc5e7b9f67dada85b3280f0cfc615b12ff23a841bdf44ab9deee118c7578c3a",
+        "captions.json": "5aaacbba8784d7cf8ac019e2f8aa4942f8f8b5b8989181059397670e8927f069",
+        "captions.srt": "2fe6438208001720874b4414bd939e1bce399e3f7014e99c847f6dd9d6957988",
+        "creative-profile.json": "b21f34043e20b794c2dadb464f04ed70c73eb44aed01fc751451945fc83555f6",
+        "estimate.json": "adf62a6e4553eb65089bbb76289bbfed128a351366e7eb90e7ab317608c6e50b",
+        "metadata.json": "6886d1ef5c77dfcab786e40b719d3e1d32738f867bb1502fc869f1c0f8511b03",
+        "narration-inputs.json": "c70b8ff852472704fd2d226147e6e60208933013a42b156144414f9da1e41a53",
+        "narration-translation.json": "6cd10b73ef3b8acdd8e06ae35b11749c13d4139f9cfd5ce63ccf0343758101d5",
+        "narration.wav": "80e620cdd2f094a016925ceb2ed2d0137690a03124a0478b9b664009216b33a5",
+        "output.mp4": "3ab84a316ed2a55c870ef2b85e486da470e2b3a4470733821655fbb113af1992",
+        "packaging-inputs.json": "6f08e281df0568b301920670974a0f24e6e756a0f5301957695decb193757b4b",
+        "packaging-translation.json": "1d62769affe51785f2d69de630afdbec213fca9fc58b92b3ca4db616ddae909a",
+        "plan.json": "3fe7e8d1a5c6d64d9914a59a1635d348e5e60f1a4327c7ce251f9b2d3ad48a60",
+        "production.json": "d50aa66b40e59d47d02795ccd3bd207a4bc0929765b1547ff3096f4d768976d0",
+        "pronunciation.json": "1ff459f1d027f0f7bd577b4fef6b0fffead3e67c3320270c7945c74593eea284",
+        "provenance.json": "2f2d95923dfbbec6bb0d4320a91cbbaf29655b295bbd5510dda16b195e130d79",
+        "reference-profiles.json": "205828f5c81892a396ac068f84acbc71bfd43d43aaf075cc3349d12d3f764fc1",
+        "scene-001.ass": "0b911584881bf5ebb4f489a481607df14a96bc0ebfc6d72d8ccff2b320da9c00",
+        "scene-001.mp4": "c8c40980501672de23acb0c6faa9a36d3d3d0eda2f9f54ddaf4cd7d66ef14126",
+        "scene-001.srt": "e018f86114a339a64d8a2645e1580ac984505f4929b1aa634156580ccf303b63",
+        "scene-002.ass": "52e52cb1c451f8258e691ca3e2b34529a4d0d55a857c6b01041b7a154d8f45d6",
+        "scene-002.mp4": "03f0517fcc3418248d2998eca2c3d999b3a53534e2944e3d91e92985ee838a72",
+        "scene-002.srt": "c686e71901069eb4b93bfdfed168c17c9916b0716f52612082bbeab1a2116566",
+        "script.json": "e8714252d1a714b25e87633265480722ef9f854aff27480a1f9c31b6ea49a0ed",
+        "spoken-cues.json": "a49a80172f25c40e80e7ce51dfa1e78c3c4cb57063c37b4bc5e376d78f14092b",
+        "story-config-95cbb94dfd39fb39c2728a32db68098a5f86fa264507b926dd8a058656d6e8d4.json": "95cbb94dfd39fb39c2728a32db68098a5f86fa264507b926dd8a058656d6e8d4",
+        "story_budget.json": "9555bd8eb0bc6254f65c8a0c5a4e66ab03d1f93819fbc4aa58194769e590eee1",
+        "subtitle-fonts.zip": "fb16621b91855b10591965777b18ee2f4c8d55117f0af1f4300c38a04ebde713",
+        "subtitle-inputs.json": "ac82c94b16b9743a144eeeb67f278e47994e718dfaf8122ca50f16a949157de8",
+        "subtitle-translation.json": "7b580554ba4e1860d44c34437586c7f7f0799f277d1bde4cb6599ef51876b06e",
+        "subtitle_cues.json": "230a36c37f4a74d1830f26936460c524aca60aa49a8908440e206f4790888cb8",
+        "timeline.json": "3fe7e8d1a5c6d64d9914a59a1635d348e5e60f1a4327c7ce251f9b2d3ad48a60",
+        "verification.json": "56084c8fe908f49e13896e1ce55e81da0b0d5313c358d01817f6b23926050d60",
+        "visual-references.json": "a99704bed2b127b90c3bb0b5b4181857510fa65de796bec15c63e4578e75ec53",
+        "visual-review.json": "39bece99aaa86f956559871cfcea88284016964f9c518647e71eba5f3808ddb8",
+        "world-state.json": "b54ef8f26d531c9fbf32ae9b9fb8d2ea2f6afe806fcd0cff07b2949f6da393fb",
+        "cache-inputs.json": "e816fd0297e40f00ff17245ebb287b4cee8ca601ff666b5b350fb405b6167d44"
+      }
+    },
+    {
+      "stage": "story-second",
+      "narration": "The cat saw a bright light. Then the cat returned home.",
+      "narration_wav_sha256": "80e620cdd2f094a016925ceb2ed2d0137690a03124a0478b9b664009216b33a5",
+      "audio": {
+        "frames": 180229,
+        "rate": 48000,
+        "channels": 1,
+        "sample_width": 2,
+        "pcm_sha256": "843edf9db0a36f05acb3c53303b47283d5eeb1dcd23ec5fb848ef874aa98d84e"
+      },
+      "image_sha256": [
+        "9387a40103e21cf4a81f0d8822af7398bd9bbacd27f1ac6553f77a914e58b20f",
+        "0ad9dcba26056f399bce1077c48f50680d1589febfc40ddb6ba4c1b2fee4fc24"
+      ],
+      "cache_hits": {
+        "audio": 2,
+        "images": 2,
+        "motion": 0
+      },
+      "completed_result_files": {
+        "blocks.json": "da92370b3b69bcf7809c8c5063866869c7b5739238ca89aa3dd06ed100f0046b",
+        "captions.ass": "5b217bddaebe605f457b0c7677aac03fc9939bc959067107472b0b1c95431570",
+        "captions.json": "3321d60e94c0fddc8335cbcfa582b56191ecb486d0e111a5fd0de1dc0a0ee729",
+        "captions.srt": "2fe6438208001720874b4414bd939e1bce399e3f7014e99c847f6dd9d6957988",
+        "creative-profile.json": "12c07a05f1245eb7e9c44687e0175e5719c598ade0b5519e39e78fdcdc00ba4a",
+        "estimate.json": "adf62a6e4553eb65089bbb76289bbfed128a351366e7eb90e7ab317608c6e50b",
+        "metadata.json": "6886d1ef5c77dfcab786e40b719d3e1d32738f867bb1502fc869f1c0f8511b03",
+        "narration-inputs.json": "c70b8ff852472704fd2d226147e6e60208933013a42b156144414f9da1e41a53",
+        "narration-translation.json": "6cd10b73ef3b8acdd8e06ae35b11749c13d4139f9cfd5ce63ccf0343758101d5",
+        "narration.wav": "80e620cdd2f094a016925ceb2ed2d0137690a03124a0478b9b664009216b33a5",
+        "output.mp4": "a1f25f529f544b3838c4c38d22d294df6eea24ad1850a37aeee6b035e863b47d",
+        "packaging-inputs.json": "6f08e281df0568b301920670974a0f24e6e756a0f5301957695decb193757b4b",
+        "packaging-translation.json": "1d62769affe51785f2d69de630afdbec213fca9fc58b92b3ca4db616ddae909a",
+        "plan.json": "943fb4d1d0b920fbff1dd5a33394af59bf3fd4a193a154097a60422320a83b43",
+        "production.json": "eda2da72120156b5bce51af92f87d88621b38a488ed09847ac47c7234360086c",
+        "pronunciation.json": "1ff459f1d027f0f7bd577b4fef6b0fffead3e67c3320270c7945c74593eea284",
+        "provenance.json": "2f2d95923dfbbec6bb0d4320a91cbbaf29655b295bbd5510dda16b195e130d79",
+        "reference-profiles.json": "205828f5c81892a396ac068f84acbc71bfd43d43aaf075cc3349d12d3f764fc1",
+        "scene-001.ass": "e9baa469b350988967b32376bd35492588010cdc7f76718576107e20ab20142a",
+        "scene-001.mp4": "ea8a8627c5ef947400099300b65e237c11bff117a448e27737c10a24afb2d6b2",
+        "scene-001.srt": "e018f86114a339a64d8a2645e1580ac984505f4929b1aa634156580ccf303b63",
+        "scene-002.ass": "b591e029452762708ef741ef987bd5f7af5e0d0cd27dacabd5f5554cd35a8a68",
+        "scene-002.mp4": "757dae56eacf0a9fcf93ee2c76c8c6ccf4710564d40c53e8d91866e06a6df970",
+        "scene-002.srt": "c686e71901069eb4b93bfdfed168c17c9916b0716f52612082bbeab1a2116566",
+        "script.json": "b5d965bae52343e72e69aabbb8ea7c0c8bbb1cd04d9d6f61bd9946d1c6c6cc29",
+        "spoken-cues.json": "a49a80172f25c40e80e7ce51dfa1e78c3c4cb57063c37b4bc5e376d78f14092b",
+        "story-config-0b0ef1367d859427095b25bffccbd0325a9c22000d6d746d3b302950b23546ac.json": "0b0ef1367d859427095b25bffccbd0325a9c22000d6d746d3b302950b23546ac",
+        "story_budget.json": "9555bd8eb0bc6254f65c8a0c5a4e66ab03d1f93819fbc4aa58194769e590eee1",
+        "subtitle-fonts.zip": "abaeddbc8292fe221b8f0cf80847e84fd2f81e24c10463414d5511b0407c216a",
+        "subtitle-inputs.json": "ac82c94b16b9743a144eeeb67f278e47994e718dfaf8122ca50f16a949157de8",
+        "subtitle-translation.json": "7b580554ba4e1860d44c34437586c7f7f0799f277d1bde4cb6599ef51876b06e",
+        "subtitle_cues.json": "230a36c37f4a74d1830f26936460c524aca60aa49a8908440e206f4790888cb8",
+        "timeline.json": "943fb4d1d0b920fbff1dd5a33394af59bf3fd4a193a154097a60422320a83b43",
+        "verification.json": "f15e9febb115d01efbefefc33a9d07125b30850105fe15511f664599459e4fcd",
+        "visual-references.json": "a99704bed2b127b90c3bb0b5b4181857510fa65de796bec15c63e4578e75ec53",
+        "visual-review.json": "39bece99aaa86f956559871cfcea88284016964f9c518647e71eba5f3808ddb8",
+        "world-state.json": "b54ef8f26d531c9fbf32ae9b9fb8d2ea2f6afe806fcd0cff07b2949f6da393fb",
+        "cache-inputs.json": "3eacc6148e4a6cb2ee0368c8125be5e9f66ef7eb3598c3f01b121d71eaeea752"
+      }
+    }
+  ],
+  "original_changed_after_completed_restore": "failure.json was deliberately produced after successful completed reuse by corrupting the original font; no paid retry allowed."
+}

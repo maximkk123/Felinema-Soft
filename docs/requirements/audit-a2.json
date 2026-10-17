@@ -991,7 +991,10 @@
         "frontend/src/SubtitleGallery.tsx",
         "frontend/src/SubtitleCueEditor.tsx",
         "tests/test_subtitle_v3.py",
-        "frontend/tests/subtitles-v3.spec.ts"
+        "frontend/tests/subtitles-v3.spec.ts",
+        "studio/subtitle_fonts.py",
+        "tests/test_imported_subtitle_fonts.py",
+        "frontend/tests/imported-subtitle-fonts.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_subtitle_v3.py tests/test_story_features.py tests/test_story_layout_paths.py tests/test_editor.py",
       "evidence": [
@@ -1001,12 +1004,21 @@
         "Current source reconciliation 2026-10-15: 32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
         "docs/demo/v7/subtitles/README.md",
         "docs/demo/v7/subtitles/manifest.json",
-        "docs/verification/captions-v3/tests.xml"
+        "docs/verification/captions-v3/tests.xml",
+        {
+          "kind": "actual_imported_font_render",
+          "date": "2026-10-17",
+          "report": "docs/IMPORTED_SUBTITLE_FONTS_RU.md",
+          "artifacts": "docs/verification/imported-fonts/manifest.json",
+          "scope": "91 Linux regressions, 17 Ubuntu FFmpeg6 actual glyph/pixel/export/cache tests, Chromium actual upload/preview/export; exact original SHA/words/timing, full PCM/image reuse on font change. No Windows/macOS/AE/live-provider or native-language acceptance claim."
+        }
       ],
       "missing_work": "Editable font/size/colors/outline/glow/background/margins/anchor/line+letter spacing/entry+exit/word/speaker controls and saved styles are tested; emoji is optional, per-language font appearance remains separately reviewed.",
       "blockers": [],
       "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence.",
-      "last_reconciled": "2026-10-15"
+      "last_reconciled": "2026-10-15",
+      "current_imported_font_scope": "SHA-bound source guard and alias, bundled glyph fallback using measured actual font bytes, cached preview/completed source checks, portable ASS/font ZIP, unchanged words/timing/images/full voice. Independent original bdcdbbc baseline repeated with identical fixture bytes.",
+      "imported_font_remaining": "Native Windows/macOS, arbitrary imported fonts, native-language/artistic quality, face/object safe areas, AE and completed Story external-font asset remapping remain open."
     },
     {
       "id": "A-L01372",
@@ -1029,7 +1041,10 @@
         "tests/test_subtitle_v3.py",
         "frontend/tests/subtitles-v3.spec.ts",
         "tests/test_subtitle_script_size.py",
-        "scripts/verify_multilingual_story.py"
+        "scripts/verify_multilingual_story.py",
+        "studio/subtitle_fonts.py",
+        "tests/test_imported_subtitle_fonts.py",
+        "frontend/tests/imported-subtitle-fonts.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_subtitle_v3.py tests/test_story_features.py tests/test_story_layout_paths.py tests/test_editor.py",
       "evidence": [
@@ -1044,12 +1059,21 @@
         "docs/demo/v7/subtitles/footage-contact-sheet.jpg",
         "docs/demo/v7/subtitle-script-size-tests.xml",
         "Seven real libass pixel tests passed; combined policy/multilingual/Story focused run: 34 passed, 5 unrelated expensive render cases deselected.",
-        "docs/demo/v7/multilingual/verification.json"
+        "docs/demo/v7/multilingual/verification.json",
+        {
+          "kind": "actual_imported_font_render",
+          "date": "2026-10-17",
+          "report": "docs/IMPORTED_SUBTITLE_FONTS_RU.md",
+          "artifacts": "docs/verification/imported-fonts/manifest.json",
+          "scope": "91 Linux regressions, 17 Ubuntu FFmpeg6 actual glyph/pixel/export/cache tests, Chromium actual upload/preview/export; exact original SHA/words/timing, full PCM/image reuse on font change. No Windows/macOS/AE/live-provider or native-language acceptance claim."
+        }
       ],
       "missing_work": "All supported scripts, selected custom fonts, face/important-object avoidance and native-language reading quality remain incompletely reviewed. Current glyph-size checks establish selected technical fixtures, not semantic/native language acceptance.",
       "blockers": [],
       "current_state": "Russian long-name/number and selected 1080p/4K layouts rendered; automatic Noto fallback now compensates actual libass font-cell metrics for Arabic/CJK/Hebrew/Devanagari while preserving explicitly selected/imported font sizing. Real pixel tests cover readable glyph heights, Arabic two-line baseline spacing, original cue preservation and bounds.",
-      "last_reconciled": "2026-10-15"
+      "last_reconciled": "2026-10-15",
+      "current_imported_font_scope": "SHA-bound source guard and alias, bundled glyph fallback using measured actual font bytes, cached preview/completed source checks, portable ASS/font ZIP, unchanged words/timing/images/full voice. Independent original bdcdbbc baseline repeated with identical fixture bytes.",
+      "imported_font_remaining": "Native Windows/macOS, arbitrary imported fonts, native-language/artistic quality, face/object safe areas, AE and completed Story external-font asset remapping remain open."
     },
     {
       "id": "A-L01378",
@@ -1163,7 +1187,10 @@
         "frontend/src/SubtitleGallery.tsx",
         "frontend/src/SubtitleCueEditor.tsx",
         "tests/test_subtitle_v3.py",
-        "frontend/tests/subtitles-v3.spec.ts"
+        "frontend/tests/subtitles-v3.spec.ts",
+        "studio/subtitle_fonts.py",
+        "tests/test_imported_subtitle_fonts.py",
+        "frontend/tests/imported-subtitle-fonts.spec.ts"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_subtitle_v3.py tests/test_story_features.py tests/test_story_layout_paths.py tests/test_editor.py",
       "evidence": [
@@ -1178,12 +1205,21 @@
         "docs/validation/v7/story/manual-cache-tests.xml",
         "docs/validation/v7/story/manual-revision-tests.xml",
         "docs/validation/v7/story/voice-revision-tests.xml",
-        "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json"
+        "docs/requirements/evidence/a1-story-scene-editor/browser-evidence.json",
+        {
+          "kind": "actual_imported_font_render",
+          "date": "2026-10-17",
+          "report": "docs/IMPORTED_SUBTITLE_FONTS_RU.md",
+          "artifacts": "docs/verification/imported-fonts/manifest.json",
+          "scope": "91 Linux regressions, 17 Ubuntu FFmpeg6 actual glyph/pixel/export/cache tests, Chromium actual upload/preview/export; exact original SHA/words/timing, full PCM/image reuse on font change. No Windows/macOS/AE/live-provider or native-language acceptance claim."
+        }
       ],
       "missing_work": "Native cache-only compositing behavior is tested on local/adapter fixtures. Actual After Effects parity, advanced reference parity and live-provider asset reuse remain unverified.",
       "blockers": [],
       "current_state": "32 preserved/expanded presets, 27 behavior families, 15 animation modes; actual offline MP4 previews; custom style and cue editing, source-audio preview, undo/redo and safe timestamp validation. Real phrase audio plus 1080p/4K technical render evidence. Completed Story cache-only compositing can reuse measured speech/images/motion when subtitle styling or output resolution changes; missing cache stages stop instead of invoking generation. Agent C supplied real poisoned-generator regression evidence.",
-      "last_reconciled": "2026-10-15"
+      "last_reconciled": "2026-10-15",
+      "current_imported_font_scope": "SHA-bound source guard and alias, bundled glyph fallback using measured actual font bytes, cached preview/completed source checks, portable ASS/font ZIP, unchanged words/timing/images/full voice. Independent original bdcdbbc baseline repeated with identical fixture bytes.",
+      "imported_font_remaining": "Native Windows/macOS, arbitrary imported fonts, native-language/artistic quality, face/object safe areas, AE and completed Story external-font asset remapping remain open."
     },
     {
       "id": "A-L01397",

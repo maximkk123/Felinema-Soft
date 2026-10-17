@@ -1334,3 +1334,34 @@ contract review, не подтверждение настоящего Adobe ре
   Narrow0.9.2 adds bounded stage evidence to diagnose another interruption.
 - Next: imported-font/two-track integration, native factual dispatch/server receipts,
   dimensional account quotas and remaining source AE mappings, then merged checks.
+## 17 октября — импортированные шрифты без потери CJK/RTL, проверенный checkpoint
+
+Подтверждён production-дефект исходного bdcdbbc: на Ubuntu 24.04 импорт DejaVu Serif
+давал побайтно одинаковые PNG для «猫回家» и «灯照路». Editor/preview передавали libass
+каталог только импортированного шрифта; Story измеряла его через имя семейства ОС.
+Теперь единый resolver проверяет SHA исходного материала, готовит копию с уникальным
+внутренним именем и полным bundled fallback, измеряет те же реальные файлы и пишет
+явные ASS font runs. Исходные слова/тайминги/TTF не меняются. Unknown glyph и другой
+asset ID дают явный отказ; cached gallery/completed Story сначала проверяют исходник.
+Кэш font bundle имеет SHA всех зависимостей и атомарную замену каждого файла.
+Native output содержит переносимый ASS font ZIP с manifest и лицензиями.
+
+Проверено: 91 focused Linux тест /43.19 с; 17 Ubuntu FFmpeg 6 тестов /24.50 с без skip;
+actual Chromium API/worker /12.4 с; TypeScript/Vite build /2.72 с. Реальные 4K кадры
+landscape/portrait, шесть групп письменностей, libass selection, safe bounds,
+PNG/MP4 mask IoU >.95 и exact RGB после распаковки ASS/font ZIP. Смена шрифта Story
+в cache_only сохранила обе image SHA и полные 180229 PCM-сэмплов (48kHz), 2 audio+
+2 image hits, генератор изображения запрещён тестом. Изменённый оригинал после
+completed restore снова отказал без регенерации. Доказательства и воспроизведение:
+docs/IMPORTED_SUBTITLE_FONTS_RU.md и docs/verification/imported-fonts/.
+
+Источник ТЗ не изменён. A-L01366/A-L01372/A-L01390, B-S02-L3186-2/B-L004933 дополнены
+точным partial scope; TASKS/index пересобирает root после объединения. Не заявлены
+готовыми Windows/macOS этого изменения, arbitrary OTF, native-language/artistic
+acceptance, AE или перенос внешнего font asset ID в архив Story. Следующий шаг —
+объединение с root, независимые оставшиеся требования; release 0.9.1 frozen 21e9a5b
+не менялся. Узкий следующий release 0.9.2 для ledger WAL race ведётся отдельно.
+
+Независимый read-only review world_finish подтвердил source-before-restore guard,
+полный SHA bundle identity, изоляцию одинаковых family names и отсутствие нового
+paid-generation пути в cache_only; визуальную/Windows приёмку review не подменяет.

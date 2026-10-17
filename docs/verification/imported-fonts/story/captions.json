@@ -1,0 +1,133 @@
+{
+  "cue_timing": "final",
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 1.8115833333333333,
+      "text": "The cat saw a bright light.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    },
+    {
+      "start": 1.8115833333333333,
+      "end": 3.7547708333333336,
+      "text": "Then the cat returned home.",
+      "words": [],
+      "accent": false,
+      "speaker": ""
+    }
+  ],
+  "style": {
+    "enabled": false,
+    "export": false,
+    "source": "manual",
+    "cue_timing": "timeline",
+    "cue_asset_id": null,
+    "asset_id": null,
+    "cues": [],
+    "language": "auto",
+    "provider": "local",
+    "model_path": null,
+    "cloud_model": null,
+    "audio_channel": "mix",
+    "approved": false,
+    "budget_usd": 0,
+    "estimate_usd": 0,
+    "template_id": "clean",
+    "template_version": 1,
+    "selection_mode": "pinned",
+    "allowed_families": [],
+    "auto_keywords": false,
+    "style_locks": [],
+    "preset": "clean",
+    "word_mode": "phrase",
+    "keywords": [],
+    "show_speaker": false,
+    "exit_animation": "none",
+    "font": "DejaVu Sans",
+    "font_asset": "second",
+    "size": 52,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "spacing": 0,
+    "line_spacing": 1.15,
+    "color": "#ffffff",
+    "accent_color": "#e9b19b",
+    "outline_color": "#151716",
+    "outline": 2,
+    "shadow": 1,
+    "background": false,
+    "background_color": "#151716",
+    "background_opacity": 0.6,
+    "max_lines": 2,
+    "margin_horizontal": 55,
+    "animation_speed": 1,
+    "animation_intensity": 1,
+    "glow": 0,
+    "word_timing_fallback": "phrase",
+    "font_weight": 700,
+    "animation": "none",
+    "position": "bottom",
+    "max_words": 10,
+    "margin": 55
+  },
+  "style_selection": {
+    "policy_version": 1,
+    "mode": "pinned",
+    "template_id": "clean",
+    "reason": "Пользователь закрепил шаблон; оформление сохранено.",
+    "keywords": [],
+    "changed": false
+  },
+  "renderer": "libass",
+  "renderer_cues": [
+    {
+      "start": 0.0,
+      "end": 1.8115833333333333,
+      "text": "The cat saw a bright light.",
+      "font": "Feln208c0b867d8d2b786081230f4f",
+      "font_size": 23.11,
+      "automatic_font_scale": 1.0,
+      "font_families": [
+        "FelinemaFixtureFont"
+      ],
+      "imported_font": {
+        "version": "imported-subtitle-fonts-v1",
+        "source_sha256": "208c0b867d8d2b786081230f4f78030630923a97f0998033d96eb75ecc4759e1",
+        "family": "FelinemaFixtureFont",
+        "render_family": "Feln208c0b867d8d2b786081230f4f",
+        "bundle_identity": "1249dffa19c11174727b2d468b176208d055cef0c8ae6b69feab2d73e44e2992"
+      }
+    },
+    {
+      "start": 1.8115833333333333,
+      "end": 3.7547708333333336,
+      "text": "Then the cat returned home.",
+      "font": "Feln208c0b867d8d2b786081230f4f",
+      "font_size": 23.11,
+      "automatic_font_scale": 1.0,
+      "font_families": [
+        "FelinemaFixtureFont"
+      ],
+      "imported_font": {
+        "version": "imported-subtitle-fonts-v1",
+        "source_sha256": "208c0b867d8d2b786081230f4f78030630923a97f0998033d96eb75ecc4759e1",
+        "family": "FelinemaFixtureFont",
+        "render_family": "Feln208c0b867d8d2b786081230f4f",
+        "bundle_identity": "1249dffa19c11174727b2d468b176208d055cef0c8ae6b69feab2d73e44e2992"
+      }
+    }
+  ],
+  "warnings": [],
+  "word_timing_source": "unavailable_phrase_fallback",
+  "font_bundle_file": "subtitle-fonts.zip",
+  "imported_font": {
+    "version": "imported-subtitle-fonts-v1",
+    "source_sha256": "208c0b867d8d2b786081230f4f78030630923a97f0998033d96eb75ecc4759e1",
+    "family": "FelinemaFixtureFont",
+    "render_family": "Feln208c0b867d8d2b786081230f4f",
+    "bundle_identity": "1249dffa19c11174727b2d468b176208d055cef0c8ae6b69feab2d73e44e2992"
+  }
+}

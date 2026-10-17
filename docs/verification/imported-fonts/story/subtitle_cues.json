@@ -1,0 +1,21 @@
+{
+  "text_source": "narration_script",
+  "timing_source": "measured_phrase_audio",
+  "word_alignment": false,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 1.8115833333333333,
+      "text": "The cat saw a bright light.",
+      "block_id": "scene-001",
+      "words": []
+    },
+    {
+      "start": 1.8115833333333333,
+      "end": 3.7547708333333336,
+      "text": "Then the cat returned home.",
+      "block_id": "scene-002",
+      "words": []
+    }
+  ]
+}

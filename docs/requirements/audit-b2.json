@@ -6676,7 +6676,10 @@
         "autotube/models.py",
         "autotube/story.py",
         "studio/subtitles.py",
-        "tests/test_provider_features.py"
+        "tests/test_provider_features.py",
+        "studio/subtitle_fonts.py",
+        "tests/test_imported_subtitle_fonts.py",
+        "frontend/tests/imported-subtitle-fonts.spec.ts"
       ],
       "validation": "Inspect implementation and run focused tests, then verify the described end-user workflow with saved outputs; source inspection alone is not acceptance.",
       "evidence": [
@@ -6684,12 +6687,21 @@
           "kind": "source_inspection",
           "status": "reviewed",
           "note": "Relevant implementation paths exist and were inspected; historical demonstrations and test reports are not fresh verification."
+        },
+        {
+          "kind": "actual_imported_font_render",
+          "date": "2026-10-17",
+          "report": "docs/IMPORTED_SUBTITLE_FONTS_RU.md",
+          "artifacts": "docs/verification/imported-fonts/manifest.json",
+          "scope": "91 Linux regressions, 17 Ubuntu FFmpeg6 actual glyph/pixel/export/cache tests, Chromium actual upload/preview/export; exact original SHA/words/timing, full PCM/image reuse on font change. No Windows/macOS/AE/live-provider or native-language acceptance claim."
         }
       ],
       "missing_work": [
         "Add/verify missing language favorites/recent, separate subtitle/publication-language paths and paid voice samples; render and inspect five RU/EN/Latin/CJK/RTL examples including actual glyphs and audio."
       ],
-      "blockers": []
+      "blockers": [],
+      "current_imported_font_scope": "SHA-bound source guard and alias, bundled glyph fallback using measured actual font bytes, cached preview/completed source checks, portable ASS/font ZIP, unchanged words/timing/images/full voice. Independent original bdcdbbc baseline repeated with identical fixture bytes.",
+      "imported_font_remaining": "Native Windows/macOS, arbitrary imported fonts, native-language/artistic quality, face/object safe areas, AE and completed Story external-font asset remapping remain open."
     },
     {
       "id": "B-L004941",
