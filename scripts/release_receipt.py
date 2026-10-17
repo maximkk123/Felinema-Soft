@@ -21,7 +21,7 @@ def summary(evidence: Path) -> dict:
     for path in sorted(evidence.rglob('*tests.xml')):
         try: cases = list(ET.parse(path).getroot().iter('testcase'))
         except (ET.ParseError, OSError): continue
-        result['reports'].append({'name': path.name, 'tests': len(cases),
+        result['reports'].append({'name': path.name, 'artifact_path': path.relative_to(evidence).as_posix(), 'tests': len(cases),
             'skipped': sum(case.find('skipped') is not None for case in cases),
             'failures': sum(case.find('failure') is not None or case.find('error') is not None for case in cases),
             'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
@@ -31,7 +31,8 @@ def summary(evidence: Path) -> dict:
             if failure is not None:
                 # Test names identify the exact failing fixture without copying
                 # arbitrary exception text, environment, project text or logs.
-                result['failures'].append({'test': case.get('name', '')[:180], 'class': case.get('classname', '')[:180]})
+                result['failures'].append({'test': case.get('name', '')[:180], 'class': case.get('classname', '')[:180],
+                                           'artifact_path': path.relative_to(evidence).as_posix()})
     result['failures'] = result['failures'][:20]
     return result
 
@@ -103,7 +104,8 @@ def main():
     for name in ('desktop-smoke.json', 'packaged-story-verification.json'):
         for path in args.evidence.rglob(name):
             data = json.loads(path.read_text(encoding='utf-8'))
-            receipt['native_proofs'].append({'name': name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+            receipt['native_proofs'].append({'name': name, 'artifact_path': path.relative_to(args.evidence).as_posix(),
+                'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                 'dom_loaded': bool(data.get('root') and data.get('text')) if name == 'desktop-smoke.json' else None,
                 'video_decoded': data.get('decoded') if name == 'packaged-story-verification.json' else None})
     if args.publish_result == 'success':

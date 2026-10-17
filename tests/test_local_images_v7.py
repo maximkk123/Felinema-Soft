@@ -12,6 +12,7 @@ import venv
 from fastapi.testclient import TestClient
 from PIL import Image
 import pytest
+import psutil
 
 from studio.api import create_app
 from studio import local_images as images
@@ -182,7 +183,7 @@ def test_cancellation_terminates_real_child_without_publishing_image(connected, 
             images.generate_local_image(connected, "Gate.", tmp_path / "output.png", context(tmp_path, cancelled.is_set), width=256, height=256, seed=1, scene_id="scene")
     finally: thread.join(timeout=12)
     assert pid and not (tmp_path / "output.png").exists()
-    with pytest.raises(ProcessLookupError): os.kill(pid[0], 0)
+    assert not psutil.pid_exists(pid[0]), 'Cancelled image worker is still running'
 
 
 def test_actual_worker_missing_dependencies_never_downloads(tmp_path):

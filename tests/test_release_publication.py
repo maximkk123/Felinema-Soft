@@ -69,25 +69,35 @@ def test_changed_checkout_and_moved_local_tag_cannot_prepare_release(checked):
         release.prepare('source', TAG, report, manifest.parent, root)
 
 
-def publisher(monkeypatch, checked, *, published=None, remote_commit=None):
+def publisher(monkeypatch, checked, *, published=None, remote_commit=None, missing=False, paginated=False, corrupt_upload=False):
     root, _, path = checked
     manifest = release.verify_manifest(path, TAG)
     monkeypatch.setattr(release, 'ROOT', root)
     commands = []
-    response = {'id': 7, 'draft': True, 'prerelease': True, 'assets': published or []}
+    response = {'id': 7, 'tag_name': TAG, 'draft': True, 'prerelease': True}
+    state = {'created': not missing, 'assets': [dict(row) for row in published or []]}
+    for row in state['assets']:
+        row.setdefault('size', (path.parent / row['name']).stat().st_size)
+        row.setdefault('state', 'uploaded')
     def api(endpoint):
-        assert endpoint.endswith('/git/ref/tags/' + TAG)
-        return {'object': {'type': 'commit', 'sha': remote_commit or manifest['commit']}}
+        if endpoint.endswith('/git/ref/tags/' + TAG):
+            return {'object': {'type': 'commit', 'sha': remote_commit or manifest['commit']}}
+        if '/releases/7/assets?' in endpoint: return state['assets']
+        if endpoint.startswith('repos/owner/repository/releases?'):
+            if paginated and endpoint.endswith('page=1'):
+                return [{'id': 100 + i, 'tag_name': f'other-{i}', 'draft': False} for i in range(100)]
+            return [response] if state['created'] else []
+        raise AssertionError('Unexpected endpoint; published-only tag lookup cannot read drafts: ' + endpoint)
     monkeypatch.setattr(release, 'api', api)
     real_run = subprocess.run
-    def process(args, **kwargs):
-        if args[0] == 'git': return real_run(args, **kwargs)
-        assert args[:2] == ['gh', 'api']
-        return subprocess.CompletedProcess(args, 0, json.dumps(response), '')
-    monkeypatch.setattr(release.subprocess, 'run', process)
     def run(*args, **kwargs):
         if args[0] == 'git': return real_run(args, check=True, capture_output=True, **kwargs).stdout
         commands.append(args)
+        if args[:3] == ('gh', 'release', 'create'): state['created'] = True
+        if args[:3] == ('gh', 'release', 'upload'):
+            asset = Path(args[4])
+            state['assets'].append({'id': 1000 + len(state['assets']), 'name': asset.name, 'state': 'uploaded',
+                'size': asset.stat().st_size, 'digest': 'sha256:' + ('0' * 64 if corrupt_upload else release.sha(asset))})
         return b''
     monkeypatch.setattr(release, 'run', run)
     return path, commands
@@ -100,6 +110,38 @@ def test_successful_source_uploads_then_publishes_draft(checked, monkeypatch):
     assert commands[-1][:4] == ('gh', 'release', 'edit', TAG)
     assert '--draft=false' in commands[-1]
     assert all('--clobber' not in command for command in commands)
+
+
+def test_first_creation_rediscovers_draft_without_published_tag_endpoint(checked, monkeypatch):
+    path, commands = publisher(monkeypatch, checked, missing=True)
+    release.publish(path, TAG, 'owner/repository')
+    assert commands[0][:4] == ('gh', 'release', 'create', TAG)
+    assert '--draft' in commands[0]
+    assert commands[-1][:3] == ('gh', 'release', 'edit')
+
+
+def test_interrupted_paginated_draft_resumes_without_replacing_existing_asset(checked, monkeypatch):
+    _, _, manifest = checked
+    name = f'Felinema-{__version__}-source.zip'
+    saved = {'name': name, 'digest': 'sha256:' + release.sha(manifest.parent / name)}
+    path, commands = publisher(monkeypatch, checked, published=[saved], paginated=True)
+    release.publish(path, TAG, 'owner/repository')
+    assert all(command[:3] != ('gh', 'release', 'create') for command in commands)
+    uploads = [command for command in commands if command[:3] == ('gh', 'release', 'upload')]
+    assert len(uploads) == 3 and all(Path(command[4]).name != name for command in uploads)
+
+
+def test_incorrect_post_upload_readback_never_publishes_draft(checked, monkeypatch):
+    path, commands = publisher(monkeypatch, checked, corrupt_upload=True)
+    with pytest.raises(ValueError, match='immutable'):
+        release.publish(path, TAG, 'owner/repository')
+    assert all(command[:3] != ('gh', 'release', 'edit') for command in commands)
+
+
+def test_duplicate_tagged_drafts_require_manual_resolution(monkeypatch):
+    monkeypatch.setattr(release, 'api', lambda _: [{'id': 1, 'tag_name': TAG}, {'id': 2, 'tag_name': TAG}])
+    with pytest.raises(ValueError, match='More than one release'):
+        release.find_release('owner/repository', TAG)
 
 
 def test_published_asset_with_different_bytes_is_never_overwritten(checked, monkeypatch):
@@ -130,8 +172,19 @@ def test_receipt_summarizes_failure_without_copying_exception_body(tmp_path):
     report.write_text('<testsuite><testcase name="broken" classname="test_fixture"><failure>api_key=SECRET_VALUE private user text</failure></testcase></testsuite>')
     result = receipts.summary(tmp_path)
     assert result['reports'][0]['failures'] == 1
-    assert result['failures'] == [{'test': 'broken', 'class': 'test_fixture'}]
+    assert result['failures'] == [{'test': 'broken', 'class': 'test_fixture', 'artifact_path': 'source-tests.xml'}]
     assert 'SECRET_VALUE' not in json.dumps(result)
+
+
+def test_receipts_distinguish_failed_and_successful_attempt_reports(tmp_path):
+    failed = tmp_path / 'source-evidence-123-1/source-tests.xml'; failed.parent.mkdir()
+    failed.write_text('<testsuite><testcase name="fixed-later"><failure>old failure</failure></testcase></testsuite>')
+    passed = tmp_path / 'source-evidence-123-2/source-tests.xml'; passed.parent.mkdir()
+    passed.write_text('<testsuite><testcase name="fixed-later"/></testsuite>')
+    result = receipts.summary(tmp_path)
+    assert [(row['artifact_path'], row['failures']) for row in result['reports']] == [
+        ('source-evidence-123-1/source-tests.xml', 1), ('source-evidence-123-2/source-tests.xml', 0)]
+    assert result['failures'][0]['artifact_path'] == 'source-evidence-123-1/source-tests.xml'
 
 
 def test_concurrent_receipts_preserve_both_jobs_and_reject_rewrites(tmp_path, monkeypatch):

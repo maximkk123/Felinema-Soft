@@ -198,6 +198,22 @@ browser UI/API/save/apply/reload и production build прошли. Исходн�
 изменения с учётом указанных конфликтов, выполнить общий прогон и продолжить
 оставшиеся требования. Остановка по лимитам не является завершением проекта.
 
+## Release second pass перед тегом 0.9.0
+
+- Повторный независимый review выявил опубликованный-only endpoint при чтении
+  нового draft, незащищённый повтор artifact upload и POSIX-команды в Windows
+  suite. Draft теперь ищется через авторизованный paginated список; все upload
+  проверяются readback/hash до публикации. Подробности и границы:
+  `docs/RELEASE_0.9_SECOND_PASS_RU.md`.
+- Actions checked artifacts поддерживают retry, evidence каждой попытки сохраняется
+  отдельно. GitHub Release assets никогда не заменяются другими байтами.
+  Pause/process проверки остаются реальными и переносимыми, TLS использует
+  настоящий сертификат без внешнего openssl, metadata явно UTF-8. Новых skip нет.
+  Целевой прогон: 66 passed, 14,01 с, без skip.
+- Следующий шаг: интеграция scoped review, согласованный прогон точного release
+  commit и фактическая проверка remote Actions/receipts. Локальные fixture API
+  не являются доказательством состоявшейся публикации или Windows QA.
+
 ## Release regression: сохранённая правка Story после паузы
 
 - Общий browser обнаружил настоящий дефект: редакция блока сохранялась с digest

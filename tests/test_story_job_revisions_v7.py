@@ -4,6 +4,7 @@ from copy import deepcopy
 from io import BytesIO
 import json
 import sqlite3
+import sys
 import threading
 import zipfile
 
@@ -74,7 +75,7 @@ def test_running_pause_is_not_editable_until_worker_drains_and_cancel_wins(tmp_p
 def test_pause_does_not_interrupt_transport_checks_or_ffmpeg_context(tmp_path):
     ctx=JobContext(tmp_path,"context",lambda _:None,lambda:False,lambda *_:None,pause_check=lambda:True)
     ctx.check_cancel() # active provider transports keep calling this unchanged
-    completed=ctx.run(["/bin/echo","active stage drained"])
+    completed=ctx.run([sys.executable,"-c","print('active stage drained')"])
     assert completed.returncode==0 and b"active stage drained" in completed.stdout
     with pytest.raises(Paused):ctx.check_pause()
 

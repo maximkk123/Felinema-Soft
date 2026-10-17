@@ -17,21 +17,21 @@ def check_version(root: Path = ROOT, tag: str | None = None) -> str:
                    if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == '__version__' for target in node.targets))
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         raise ValueError('Release version must contain three numeric components')
-    expected = {'pyproject.toml': tomllib.loads((root / 'pyproject.toml').read_text())['project']['version']}
-    lock = tomllib.loads((root / 'uv.lock').read_text())
+    expected = {'pyproject.toml': tomllib.loads((root / 'pyproject.toml').read_text(encoding='utf-8'))['project']['version']}
+    lock = tomllib.loads((root / 'uv.lock').read_text(encoding='utf-8'))
     expected['uv.lock'] = next(row['version'] for row in lock['package'] if row['name'] == 'felinema')
     for name in ('frontend/package.json', 'frontend/package-lock.json'):
-        data = json.loads((root / name).read_text())
+        data = json.loads((root / name).read_text(encoding='utf-8'))
         expected[name] = data['version']
         if 'packages' in data: expected[name + ':root'] = data['packages']['']['version']
-    info = (root / 'desktop/version_info.txt').read_text()
+    info = (root / 'desktop/version_info.txt').read_text(encoding='utf-8')
     for name in ('FileVersion', 'ProductVersion'):
         expected['native:' + name] = re.search(r"StringStruct\('" + name + r"', '([^']+)'\)", info)[1]
     native = tuple(map(int, version.split('.'))) + (0,)
     for name in ('filevers', 'prodvers'):
         actual = ast.literal_eval(re.search(name + r'=(\([^)]*\))', info)[1])
         if actual != native: raise ValueError('Native numeric version differs: ' + name)
-    expected['installer'] = re.search(r'#define AppVersion "([^"]+)"', (root / 'desktop/installer.iss').read_text())[1]
+    expected['installer'] = re.search(r'#define AppVersion "([^"]+)"', (root / 'desktop/installer.iss').read_text(encoding='utf-8'))[1]
     for name, actual in expected.items():
         if actual != version: raise ValueError(f'Version mismatch in {name}: {actual} != {version}')
     for name in ('app', 'build', 'install', 'installer_progress'):
