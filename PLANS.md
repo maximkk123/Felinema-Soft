@@ -1930,3 +1930,7 @@ f72550470cf771e976d4894026a3cf5a2f978d1c2109c029c638af72ca2e7ef1.62 checks
 passed /1.30s, including binding this selection to the recorded successful
 inspection. Root owns push; this agent performed no publication, retag, rebuild
 or overwrite. Actual publication remains unconfirmed pending the new receipt.
+
+### Follow-up: точность до общего денежного округления
+
+После355298d собственная проверка выявила соседний крайний случай: price_account сохранял metered1E-101, но сложение с подпиской$1 в calculate_budget возвращалось к globalprecision28 и теряло положительный остаток. Локальный контекст теперь сохраняется до общего ceiling/allocation: результат$1.000001, дополнительный микродоллар делится между каналами один раз. Ledger _money/reserve не менялись. Actual calculator single/shared account regression и все прежние financial checks: **164 passed /11.16 с**, docs/demo/v7/unit-rollover-rounding-final.xml. Глобальная precision по завершении остаётся исходной; это узкий follow-up, не новый тариф или invoice proof.

@@ -177,3 +177,21 @@ def test_high_precision_units_are_conserved_in_local_context_and_excess_is_unkno
     assert not excessive['complete'] and excessive['projected_next_scenario'] is None
     assert excessive['months'][0]['accounts'][0]['cash_payment_usd'] is None
     assert any('512' in warning for warning in excessive['months'][0]['warnings'])
+
+
+def test_tiny_metered_remainder_survives_subscription_addition_and_shared_micro_rounding(tmp_path):
+    value=scenario();production=value['channels'][0]['formats'][0]
+    production['supplementary_stages']=production['supplementary_stages'][:1]
+    plan=value['accounts'][0];plan['included_model_units']=plan['included_model_units'][:1]
+    plan['included_model_units'][0]['units']='0.'+'9'*100;plan['monthly_fee_usd']=1
+    original=getcontext().prec
+    first=calculate_budget(value,data_dir=tmp_path);account=first['accounts'][0]
+    assert account['plan_pricing']['priced_after_unit_quota_usd']=='1E-101'
+    assert account['cash_payment_usd']==first['total']['cash_payment_usd']==1.000001
+    assert first['total']['operational_usd']==1.000001
+    assert account['allocated_to_channels']['a']['cash_payment_usd']==1.000001
+    second=deepcopy(value['channels'][0]);second['channel_id']='b';value['channels'].append(second)
+    shared=calculate_budget(value,data_dir=tmp_path)
+    assert shared['accounts'][0]['cash_payment_usd']==1.100001
+    assert sum(Decimal(str(row['cash_payment_usd'])) for row in shared['accounts'][0]['allocated_to_channels'].values())==Decimal('1.100001')
+    assert getcontext().prec==original

@@ -257,7 +257,7 @@ def price_account(plan,usage,month_start,month_end):
     scale=max([0]+[max(0,-value.as_tuple().exponent) for value in decimals])
     precision=max(80,integer+scale+16)
     with localcontext() as context:
-        context.prec=min(512,precision)
+        context.prec=max(context.prec,min(512,precision))
         return _price_account(plan,usage,month_start,month_end,unit_precision_known=precision<=512)
 
 

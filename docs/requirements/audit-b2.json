@@ -8841,6 +8841,12 @@
           "status": "passed",
           "path": "docs/demo/v7/unit-rollover-browser-final.xml",
           "note": "3 real Chromium tests passed /15.9s against fresh local API and compiled UI: unit grant/opening unknown→cap→2-month projection→save/reload plus prior dimensional and USD rollover scenarios. Screenshots/JSON in unit-rollover-browser/. No route mocks or generation/upload requests."
+        },
+        {
+          "kind": "exact_shared_payment_rounding",
+          "status": "passed",
+          "path": "docs/demo/v7/unit-rollover-rounding-final.xml",
+          "note": "164 Python passed /11.16s; exact tiny unit overage persists through subscription addition and single micro-USD rounding/allocation. No runtime ledger changes or provider calls."
         }
       ],
       "missing_work": [

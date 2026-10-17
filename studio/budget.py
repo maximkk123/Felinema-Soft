@@ -6,7 +6,7 @@ Existing Story estimates and model tariffs are the same ones used at job preflig
 from __future__ import annotations
 import calendar,copy,json,math,uuid,sqlite3,hashlib
 from datetime import date,datetime,timedelta,timezone
-from decimal import Decimal,ROUND_CEILING
+from decimal import Decimal,ROUND_CEILING,localcontext
 from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -409,6 +409,16 @@ def reconcile_forecast(scenario,channel_rows,*,data_dir,as_of=None):
 
 
 def calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_account_projection=False):
+    # Exact unit coverage can leave a very small positive metered amount. Keep
+    # the bounded account precision through subscription addition and the one
+    # shared micro-USD ceiling/allocation; returning to global precision 28 here
+    # would silently erase that charge before rounding.
+    with localcontext() as context:
+        context.prec=max(context.prec,512)
+        return _calculate_budget(scenario,data_dir=data_dir,_exact_account_projection=_exact_account_projection)
+
+
+def _calculate_budget(scenario:BudgetScenario|dict,*,data_dir:Path,_exact_account_projection=False):
     scenario=scenario if isinstance(scenario,BudgetScenario) else BudgetScenario.model_validate(scenario)
     from .network_budget import resolve_network_costs
     scenario,network=resolve_network_costs(scenario,data_dir=data_dir)
