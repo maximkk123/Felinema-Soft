@@ -146,6 +146,34 @@ def test_source_archive_contains_project_and_omits_local_private_files(tmp_path,
     assert archive.with_name(archive.name + '.sha256').read_text(encoding="utf-8").split()[0] == hashlib.sha256(archive.read_bytes()).hexdigest()
 
 
+def test_public_source_excludes_test_media_and_untracked_private_files(tmp_path, monkeypatch):
+    import subprocess
+    import zipfile
+    root = tmp_path / 'project'
+    root.mkdir()
+    included = ['studio/app.py', 'desktop/felinema.png', 'frontend/public/cat.svg',
+                'assets/fonts/Example.ttf', 'docs/demo/verification.json', 'tests/test_story.py']
+    excluded = ['docs/demo/output.MP4', 'docs/demo/contact.png', 'tests/fixtures/voice.wav',
+                'examples/reference.mov', 'docs/evidence/project.zip', 'assets/test-movie.mkv',
+                'docs/private/notes.txt', 'studio/credentials.json']
+    for name in included + excluded:
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(b'fixture')
+    subprocess.run(['git', 'init', '--quiet', str(root)], check=True)
+    subprocess.run(['git', '-C', str(root), 'add', '.'], check=True)
+    private = root / 'studio/local-customer-notes.txt'
+    private.write_text('private untracked material', encoding='utf-8')
+    monkeypatch.setattr(build, 'ROOT', root)
+    archive = build.source_archive(tmp_path / 'source.zip')
+    with zipfile.ZipFile(archive) as stream:
+        names = {name.split('/', 1)[1] for name in stream.namelist()}
+    assert set(included) <= names
+    assert not set(excluded) & names
+    assert 'studio/local-customer-notes.txt' not in names
+    assert all((root / name).is_file() for name in included + excluded)
+
+
 def test_packaged_voice_requires_complete_data_and_license(tmp_path):
     from desktop.runtime_payloads import espeak_payload
     voice = tmp_path / 'espeak-ng.exe'

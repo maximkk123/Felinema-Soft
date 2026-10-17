@@ -25,21 +25,21 @@ references, creative policies и branding. Дополнительно объед
 - исправление native API dispatch: runpy alter_sys=True;
 - исправление creative snapshot после явного сохранения правок Story.
 
-Последний полный Python-прогон на `b1662a0`: **1241 passed, 0 skipped**,
-495.99 с, `docs/demo/v7/python-release-integrated-round1.xml`.
-Этот коммит предшествует следующим browser fixes. Первый объединённый
-Chromium-прогон: общая группа 30 passed / 8 failed, изолированная 15 passed /
-3 failed; отчёты `browser-release-{general,isolated}-round1.xml` сохранены.
-Ошибки исправляются по фактическим trace и повторным сценариям; не считать
-этот прогон успешным по наличию прошедших Python-тестов.
+Общий Python-прогон на production-коде `4ebe7c7`: **1256 passed, 0 skipped**,
+843.06 с, `docs/demo/v7/python-release-final.xml`. Свежие браузерные базы:
+**39 general + 18 isolated passed**, без пропусков. Отчёты:
+`browser-release-clean-{general,isolated}-final.xml`. Прежние failed reports
+сохранены. Тест 100 профилей сохраняет прежние stable IDs при добавлении новых:
+удалённый ID нельзя восстановить, потому что история бюджета должна сохраняться.
+`verify_browser_groups.py` управляет свежими API/data-dir/worker группами.
 
-Linux frozen package на `b1662a0` действительно создал полностью декодируемый
-H.264/AAC MP4 и прошёл GUI smoke. Данные:
-`/workspace/felinema-v7-evidence/release-0.9/native-package-round2` и
-`native-package-gui`. Linux использует системный eSpeak; это явно учитывается
-проверкой, не выдаётся за вложенный Windows runtime. Финальный пакет после
-исправлений требует повторной сборки. Ошибочный native preflight и его
-исправление сохранены в Git и отчётах.
+Финальный frozen Linux package на том же production-коде действительно создал
+полностью декодируемый H.264/AAC MP4 и прошёл GUI smoke. Переносимые доказательства:
+`docs/demo/v7/native-release-final/`. Linux использует системный eSpeak;
+это не утверждение о проверенном Windows runtime. Source.zip дополнительно
+исправлен по A-L0521: без тестовых медиа/архивов/моделей/приватных файлов,
+с сохранением кодов, шрифтов и штатных иконок. 43 packaging/release checks passed;
+красный регрессионный тест до исправления также сохранён.
 
 ## Выпуск и GitHub
 
@@ -70,14 +70,18 @@ GitHub API из этой облачной среды запрещён текущ
 - `/workspace/felinema-next-writer`: final-spoken factual review после hook,
   commentary, перевода и pronunciation. Original source ledger сохраняется;
   дополнительная пара researcher/quality входит в единый лимит и смету.
+  `362ada4` ожидает интеграции; configured publisher переносится до final review.
 - `/workspace/felinema-next-pronunciation`: перенос утверждённых Story reference
   profiles, analysis, revisions и assets с проверкой SHA. Импорт истории не
   означает подтверждение достоверности чужого согласования; свежий cache-only
-  требует отдельного переноса готового render cache.
-- `/workspace/felinema-next-local-roles`: согласование channel calculator и
-  применённого прогноза при активных editorial stages.
-- `/workspace/felinema-next-branding`: регрессии актуального browser-мастера.
-- `/workspace/felinema-next-creative-policies`: portability/release review.
+  требует отдельного переноса готового render cache. `eb9a711` готов, перенос
+  cache closure в существующем Story ZIP продолжается отдельной веткой.
+- `/workspace/felinema-next-local-roles`: AccountPlan runtime admission, общие
+  RPM/active-operation пределы, текущие разрешения и денежные периоды.
+- `/workspace/felinema-next-branding`: кандидат курса с первыми темами/референсами
+  и точной сметой, `6528ab2`, ожидает интеграции после 0.9.0.
+- `/workspace/felinema-next-creative-policies`: измеренный ритм референса и
+  реальные cut/crossfade без изменения полной озвучки.
 
 Сначала проверить Git HEAD/status этих checkout и сообщения/PLANS: коммит
 мог быть уже перенесён. Не заменять всё дерево main деревом побочной ветки.

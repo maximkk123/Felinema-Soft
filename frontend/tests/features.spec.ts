@@ -277,7 +277,7 @@ test("100 channel profiles stay isolated, course approval is versioned, calendar
     },
     channels: Array.from({ length: 100 }, (_, i) => ({
       ...structuredClone(base),
-      id: `${fixturePrefix}-${i + 1}`,
+      id: original.channels[i]?.id || `${fixturePrefix}-${i + 1}`,
       name: `Тестовый профиль ${String(i + 1).padStart(3, "0")}`,
       operating_mode: "manual",
       scheduler_enabled: false,

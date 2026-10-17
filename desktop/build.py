@@ -25,6 +25,14 @@ from studio.version import __version__ as VERSION
 PROJECT_DIRS = ("studio", "autotube", "desktop", "frontend", "scripts", "tests", "docs", "assets", "examples", ".github")
 PROJECT_FILES = ("pyproject.toml", "uv.lock", "requirements.lock.txt", "README.md", "README_RU.md", "README_DESKTOP.md", "THIRD_PARTY_NOTICES.md", "LICENSE", ".gitignore", ".gitattributes", ".python-version", "run.py")
 EXCLUDED = {".git", ".venv", ".bootstrap", ".aws", ".ssh", ".gnupg", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".cache", "node_modules", "dist", "build", "outputs", "data", "logs", ".idea", ".vscode", "test-results", "playwright-report", ".vite"}
+# V7 A-L0521: demonstration/test media belong in repository evidence, not the
+# public source distribution. Only these reviewed application icons are media
+# dependencies; fonts and their licences remain part of the runnable source.
+RUNTIME_MEDIA = {"desktop/felinema.ico", "desktop/felinema.png", "desktop/felinema.svg", "frontend/public/cat.svg"}
+MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".svg", ".ico", ".avif",
+                  ".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v", ".mpeg", ".mpg", ".ts",
+                  ".wav", ".mp3", ".aac", ".m4a", ".flac", ".ogg", ".opus", ".aiff"}
+PAYLOAD_SUFFIXES = {".zip", ".7z", ".rar", ".tar", ".gz", ".bz2", ".xz", ".safetensors", ".ckpt", ".pt", ".pth", ".onnx", ".bin"}
 START_NOTES = f"""Felinema {VERSION} — настольная студия
 
 Готовый Windows-пакет: распакуйте архив целиком. Запустите Felinema.exe.
@@ -40,6 +48,9 @@ START_NOTES = f"""Felinema {VERSION} — настольная студия
 
 Данные и проекты хранятся отдельно от приложения; обновление их не удаляет.
 Подробная инструкция и ограничения: README_DESKTOP.md и README.md.
+Тестовые медиа и архивы проектов исключены из source.zip по ТЗ A-L0521.
+Для воспроизведения проверок с готовыми медиа используйте Git checkout:
+https://github.com/maximkk123/Felinema-Soft
 """
 
 
@@ -61,16 +72,16 @@ def materialize_bundle_links(bundle: Path) -> None:
 
 
 def source_archive(output: Path) -> Path:
-    candidates = {ROOT / name for name in PROJECT_FILES}
-    # Also preserve less common tracked source/configuration files. The explicit
-    # paths above still make re-packaging work after extraction without Git.
+    # A Git checkout publishes tracked files only: unrelated local notes must
+    # not become public merely because they live under a source directory.
     try:
         tracked = subprocess.run(["git", "ls-files", "--cached", "-z"], cwd=ROOT, capture_output=True, check=True)
-        candidates.update(ROOT / os.fsdecode(name) for name in tracked.stdout.split(b"\0") if name)
+        candidates = {ROOT / os.fsdecode(name) for name in tracked.stdout.split(b"\0") if name}
     except (OSError, subprocess.CalledProcessError):
-        pass
-    for directory in PROJECT_DIRS:
-        candidates.update((ROOT / directory).rglob("*"))
+        # Re-packaging an extracted source archive does not require Git.
+        candidates = {ROOT / name for name in PROJECT_FILES}
+        for directory in PROJECT_DIRS:
+            candidates.update((ROOT / directory).rglob("*"))
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(candidates):
@@ -85,6 +96,16 @@ def source_archive(output: Path) -> Path:
                 continue
             if path.name in {".DS_Store", "credentials.json", "secrets.json", "id_rsa", "id_ed25519"}:
                 continue
+            if any(part.lower() in {"private", ".private", "secrets", "credentials"} for part in relative.parts):
+                continue
+            if path.suffix.lower() in PAYLOAD_SUFFIXES:
+                continue
+            # .ts is also TypeScript, so only transport-stream media outside
+            # the source trees are excluded by that ambiguous extension.
+            media = path.suffix.lower() in MEDIA_SUFFIXES and not (
+                path.suffix.lower() == ".ts" and relative.parts[0] in {"frontend", "scripts", "tests"})
+            if media and relative.as_posix() not in RUNTIME_MEDIA:
+                continue
             # Checkout mtimes differ between runners. Fixed ZIP timestamps and
             # modes keep identical source commits byte-for-byte reproducible.
             info = zipfile.ZipInfo((Path(f"Felinema-{VERSION}") / relative).as_posix())
@@ -96,7 +117,8 @@ def source_archive(output: Path) -> Path:
         info.compress_type = zipfile.ZIP_DEFLATED
         info.external_attr = 0o100644 << 16
         archive.writestr(info, START_NOTES)
-    digest = hashlib.sha256(output.read_bytes()).hexdigest()
+    with output.open('rb') as source:
+        digest = hashlib.file_digest(source, 'sha256').hexdigest()
     output.with_name(output.name + ".sha256").write_text(f"{digest}  {output.name}\n", encoding="utf-8")
     return output
 

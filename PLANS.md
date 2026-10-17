@@ -536,3 +536,30 @@ Subscription browser fixture теперь создаёт два собствен
 Финальный frozen Linux package на production-коде `4ebe7c7` повторно прошёл
 реальный Story verifier и GUI smoke (оба exit0). Сборка frontend прошла.
 Это не подтверждает Windows, платные API, Adobe или полное выполнение ТЗ.
+
+## Общие проверки и исправление публичного source.zip, 17 октября 2026
+
+1256 Python passed / 843.06 s, 0 skipped; свежие Chromium группы 39 + 18 passed,
+0 skipped. Финальный Linux пакет создал полностью декодируемый H264/AAC Story,
+GUI smoke exit0. Production-код 4ebe7c7, позднее менялись тесты/документы и recipe
+source.zip. Доказательства: docs/demo/v7/python-release-final.xml,
+browser-release-clean-{general,isolated}-final.xml, native-release-final/.
+
+Уточнение предыдущего checkpoint: fixture 100 профилей должен сохранять stable
+IDs имеющихся каналов, новые UUID использовать только для добавленных. Временное
+удаление всех прежних ID правильно активировало production retired-ID guard при
+restore и загрязняло следующий niche test. Исправлен fixture, guard сохранён;
+полный fresh general повтор прошёл. Все неуспешные отчёты сохранены отдельно.
+
+Аудит source distribution выявил нарушение A-L0521: прежний архив включал
+проверочные MP4/PNG и project ZIP из Git. Исправлен recipe, медиа не удалены из Git.
+Новый test сначала красный, затем 43 packaging/release checks passed. Публичный
+архив включает tracked исходники, штатные иконки и шрифты, но не тестовые медиа,
+модели, архивы или известные private paths; untracked файлы checkout не попадают.
+A-L0521 остаётся partial: это не полная проверка всех cloud disclosures/секретов.
+
+Следующий шаг: инспекция фактического source.zip, сохранить этот проверенный
+checkpoint, fast-forward main и неизменяемый v0.9.0; проверить receipts реального
+Actions Release. Затем интегрировать final-spoken ledger 362ada4, portable
+reference archives eb9a711, course card 6528ab2 и последующие независимые работы.
+Полное ТЗ не завершено; выпуск не является остановкой разработки.

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.088" timestamp="2026-10-17T21:38:07.830642+00:00" hostname="289de4c015c2"><testcase classname="tests.test_desktop" name="test_public_source_excludes_test_media_and_untracked_private_files" time="0.014"><failure message="AssertionError: assert not ({'assets/test-movie.mkv', 'docs/demo/contact.png', 'docs/demo/output.MP4', 'docs/evidence/project.zip', 'docs/private/notes.txt', 'examples/reference.mov', ...} &amp; {'START-HERE-RU.txt', 'assets/fonts/Example.ttf', 'assets/test-movie.mkv', 'desktop/felinema.png', 'docs/demo/contact.png', 'docs/demo/output.MP4', ...})&#10; +  where {'assets/test-movie.mkv', 'docs/demo/contact.png', 'docs/demo/output.MP4', 'docs/evidence/project.zip', 'docs/private/notes.txt', 'examples/reference.mov', ...} = set(['docs/demo/output.MP4', 'docs/demo/contact.png', 'tests/fixtures/voice.wav', 'examples/reference.mov', 'docs/evidence/project.zip', 'assets/test-movie.mkv', ...])">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-78/test_public_source_excludes_te0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f57d2076f90&gt;
+
+    def test_public_source_excludes_test_media_and_untracked_private_files(tmp_path, monkeypatch):
+        import subprocess
+        import zipfile
+        root = tmp_path / 'project'
+        root.mkdir()
+        included = ['studio/app.py', 'desktop/felinema.png', 'frontend/public/cat.svg',
+                    'assets/fonts/Example.ttf', 'docs/demo/verification.json', 'tests/test_story.py']
+        excluded = ['docs/demo/output.MP4', 'docs/demo/contact.png', 'tests/fixtures/voice.wav',
+                    'examples/reference.mov', 'docs/evidence/project.zip', 'assets/test-movie.mkv',
+                    'docs/private/notes.txt', 'studio/credentials.json']
+        for name in included + excluded:
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b'fixture')
+        subprocess.run(['git', 'init', '--quiet', str(root)], check=True)
+        subprocess.run(['git', '-C', str(root), 'add', '.'], check=True)
+        private = root / 'studio/local-customer-notes.txt'
+        private.write_text('private untracked material', encoding='utf-8')
+        monkeypatch.setattr(build, 'ROOT', root)
+        archive = build.source_archive(tmp_path / 'source.zip')
+        with zipfile.ZipFile(archive) as stream:
+            names = {name.split('/', 1)[1] for name in stream.namelist()}
+        assert set(included) &lt;= names
+&gt;       assert not set(excluded) &amp; names
+E       AssertionError: assert not ({'assets/test-movie.mkv', 'docs/demo/contact.png', 'docs/demo/output.MP4', 'docs/evidence/project.zip', 'docs/private/notes.txt', 'examples/reference.mov', ...} &amp; {'START-HERE-RU.txt', 'assets/fonts/Example.ttf', 'assets/test-movie.mkv', 'desktop/felinema.png', 'docs/demo/contact.png', 'docs/demo/output.MP4', ...})
+E        +  where {'assets/test-movie.mkv', 'docs/demo/contact.png', 'docs/demo/output.MP4', 'docs/evidence/project.zip', 'docs/private/notes.txt', 'examples/reference.mov', ...} = set(['docs/demo/output.MP4', 'docs/demo/contact.png', 'tests/fixtures/voice.wav', 'examples/reference.mov', 'docs/evidence/project.zip', 'assets/test-movie.mkv', ...])
+
+tests/test_desktop.py:172: AssertionError</failure></testcase></testsuite></testsuites>

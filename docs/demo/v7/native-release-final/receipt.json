@@ -1,0 +1,11 @@
+{
+  "production_commit": "4ebe7c7817b110f193f9a45cbb5db8681ef30db7",
+  "version": "0.9.0",
+  "packaged_story_exit": 0,
+  "frozen_gui_exit": 0,
+  "platform": "Linux x86_64",
+  "external_voice": true,
+  "windows_tested": false,
+  "video_sha256": "634cbb83df66724d95bbf803026bc2719e369c3e0cb28f4c038b4de41df8a43d",
+  "scope": "Actual frozen API/worker, H264/AAC full decode; local procedural image and eSpeak only. Not neural quality or full V7 acceptance."
+}

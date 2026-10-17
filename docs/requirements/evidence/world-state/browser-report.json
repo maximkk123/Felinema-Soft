@@ -191,7 +191,7 @@
       "version": 8,
       "entities": [
         {
-          "entity_id": "character-17f70152",
+          "entity_id": "character-a2a97fe0",
           "kind": "character",
           "name": "Мара",
           "version": 4,
@@ -208,19 +208,19 @@
         {
           "block_id": "arrival",
           "visible_entity_ids": [
-            "character-17f70152"
+            "character-a2a97fe0"
           ],
           "transitions": []
         },
         {
           "block_id": "storm",
           "visible_entity_ids": [
-            "character-17f70152"
+            "character-a2a97fe0"
           ],
           "transitions": [
             {
-              "id": "change-38e5e7de",
-              "entity_id": "character-17f70152",
+              "id": "change-20088c00",
+              "entity_id": "character-a2a97fe0",
               "moment": "before_scene",
               "patch": {
                 "clothing": "red cloak"
@@ -333,7 +333,7 @@
     "world_version": 8,
     "entities": [
       {
-        "entity_id": "character-17f70152",
+        "entity_id": "character-a2a97fe0",
         "name": "Мара",
         "version": 4,
         "references": [],
@@ -352,17 +352,17 @@
       {
         "block_id": "arrival",
         "entry": {
-          "character-17f70152": {
+          "character-a2a97fe0": {
             "clothing": "blue coat"
           }
         },
         "rendered": {
-          "character-17f70152": {
+          "character-a2a97fe0": {
             "clothing": "blue coat"
           }
         },
         "exit": {
-          "character-17f70152": {
+          "character-a2a97fe0": {
             "clothing": "blue coat"
           }
         },
@@ -370,7 +370,7 @@
         "properties": {
           "entities": [
             {
-              "entity_id": "character-17f70152",
+              "entity_id": "character-a2a97fe0",
               "kind": "character",
               "name": "Мара",
               "traits": {
@@ -387,31 +387,31 @@
           ]
         },
         "references": [],
-        "properties_sha256": "f45b7a50fcfcd8927b3ec271ed671f09a40c8d9ccf785c81a3aeba775a2b50de",
+        "properties_sha256": "456942f8e4ac0b94abbe2ebd25d5db1a5365bd6b85f3e7112d7e8d0db2af412c",
         "visual_identity_verified": false
       },
       {
         "block_id": "storm",
         "entry": {
-          "character-17f70152": {
+          "character-a2a97fe0": {
             "clothing": "blue coat"
           }
         },
         "rendered": {
-          "character-17f70152": {
+          "character-a2a97fe0": {
             "clothing": "red cloak"
           }
         },
         "exit": {
-          "character-17f70152": {
+          "character-a2a97fe0": {
             "clothing": "red cloak"
           }
         },
         "events": [
           {
             "transition": {
-              "id": "change-38e5e7de",
-              "entity_id": "character-17f70152",
+              "id": "change-20088c00",
+              "entity_id": "character-a2a97fe0",
               "moment": "before_scene",
               "patch": {
                 "clothing": "red cloak"
@@ -435,7 +435,7 @@
         "properties": {
           "entities": [
             {
-              "entity_id": "character-17f70152",
+              "entity_id": "character-a2a97fe0",
               "kind": "character",
               "name": "Мара",
               "traits": {
@@ -452,7 +452,7 @@
           ]
         },
         "references": [],
-        "properties_sha256": "41d2b3665f4ca51ffafce991cfdb249a62672db227f8d2d9a5e6770354232208",
+        "properties_sha256": "9ef18a9449fc19b6ec509e0200910d29c00630e6234b817785328b0d6440a18c",
         "visual_identity_verified": false
       }
     ],
@@ -468,5 +468,5 @@
     "images": 2,
     "motion": 0
   },
-  "output_sha256": "1c8a3d246438b2377f5c61ba1edd9896bcb2973f94700e8e6ef5c602702c653e"
+  "output_sha256": "01c689b47957dee9ac8b2266a5f311ec416e5476384e1d2ffe82fbc87017b0a2"
 }

@@ -1,0 +1,225 @@
+<testsuites id="" name="" tests="17" failures="2" skipped="0" errors="0" time="369.854587">
+<testsuite name="brand-test-video-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="0" skipped="0" time="15.716" errors="0">
+<testcase name="brand draft to own-script estimate and decoded test video survives reload" classname="brand-test-video-v7.spec.ts" time="15.716">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="camera-composition-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="0" skipped="0" time="11.36" errors="0">
+<testcase name="CPU camera uses actual block/result images, persists regions and ignores stale preview" classname="camera-composition-v7.spec.ts" time="11.36">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="content-languages-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="2" failures="0" skipped="0" time="22.102" errors="0">
+<testcase name="four independent Story languages preserve the original through real playback and reload" classname="content-languages-v7.spec.ts" time="16.503">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel default language profile persists without rewriting source language or episode overrides" classname="content-languages-v7.spec.ts" time="5.599">
+</testcase>
+</testsuite>
+<testsuite name="creative-policies-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="2" failures="0" skipped="0" time="26.399" errors="0">
+<testcase name="Story pins and ranges persist in project and actual frozen local render" classname="creative-policies-v7.spec.ts" time="16.615">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="channel policies and independent Shorts/long overrides survive save and reload" classname="creative-policies-v7.spec.ts" time="9.784">
+</testcase>
+</testsuite>
+<testsuite name="story-audio-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="0" skipped="0" time="25.179" errors="0">
+<testcase name="Story music and commentary survive real rendering and local volume rebuild" classname="story-audio-v7.spec.ts" time="25.179">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-job-revisions-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="0" skipped="0" time="13.283" errors="0">
+<testcase name="same Story job pauses, saves one scene with CAS history and resumes to a real complete video" classname="story-job-revisions-v7.spec.ts" time="13.283">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-nested-rebuild-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="2" failures="0" skipped="0" time="40.74" errors="0">
+<testcase name="faceless: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="18.863">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="autotube: saved scene cards survive reload and rebuild locally without changing the episode" classname="story-nested-rebuild-v7.spec.ts" time="21.877">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-pipelines-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="2" failures="0" skipped="0" time="54.313" errors="0">
+<testcase name="pipeline preview, constraints and templates persist; actual P7/P8 retain authored source IDs" classname="story-pipelines-v7.spec.ts" time="44.239">
+<system-err>
+</system-err>
+</testcase>
+<testcase name="finite cheapest proposal and two-scene P8 selection persist without starting generation" classname="story-pipelines-v7.spec.ts" time="10.074">
+</testcase>
+</testsuite>
+<testsuite name="story-reference-unified-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="1" skipped="0" time="2.045" errors="0">
+<testcase name="Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild" classname="story-reference-unified-v7.spec.ts" time="2.045">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-final/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-final/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-final/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip]]
+]]>
+</system-out>
+<failure message="{&quot;detail&quot;:&quot;Профиль уже изменён. Загрузите последнюю версию перед утверждением.&quot;}" type="expect.toBeTruthy">
+<![CDATA[  story-reference-unified-v7.spec.ts:7:1 › Reference profiles, pinned creative snapshot and pronunciation survive real scene import and cache-only rebuild 
+
+    Error: {"detail":"Профиль уже изменён. Загрузите последнюю версию перед утверждением."}
+
+    expect(received).toBeTruthy()
+
+    Received: false
+
+      21 |   const approval = await request.post("/api/story/references/profiles", { headers, data: { analysis_id: analysis.id, expected_revision: 0,
+      22 |     title: "Sintel interval palette", observations: analysis.observations } });
+    > 23 |   expect(approval.ok(), await approval.text()).toBeTruthy(); const profile = await approval.json();
+         |                                                ^
+      24 |   const defaults = await (await request.get("/api/story/demo")).json();
+      25 |   const blocks = [
+      26 |     { block_id: "gate", text: "Mara opened the gate.", visual_prompt: "The harbor gate under a distant lighthouse.", motion_prompt: "The water ripples." },
+        at /workspace/Felinema-Soft/frontend/tests/story-reference-unified-v7.spec.ts:23:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated-final/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-isolated-final/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated-final/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-isolated-final/story-reference-unified-v7-4d09e-port-and-cache-only-rebuild/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="story-scene-editor-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="0" skipped="0" time="59.789" errors="0">
+<testcase name="Story scene cards edit one clip, reuse other materials and rebuild without generation" classname="story-scene-editor-v7.spec.ts" time="59.789">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-video-references-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="1" skipped="0" time="12.739" errors="0">
+<testcase name="Real reference interval, approve palette, new Story and generation-free rebuild" classname="story-video-references-v7.spec.ts" time="12.739">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-final/story-video-references-v7--7d4ec-and-generation-free-rebuild/test-failed-1.png]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-final/story-video-references-v7--7d4ec-and-generation-free-rebuild/error-context.md]]
+
+[[ATTACHMENT|../../../../../tmp/felinema-release-playwright-isolated-final/story-video-references-v7--7d4ec-and-generation-free-rebuild/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toContainText(expected) failed" type="expect.toContainText">
+<![CDATA[  story-video-references-v7.spec.ts:7:1 › Real reference interval, approve palette, new Story and generation-free rebuild 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('reference-analysis')
+    Timeout: 5000ms
+    - Expected substring  -  1
+    + Received string     + 23
+
+    - Анализ завершён
+    + Проверенный кэш анализа7962907 байт · 6 кадров · интервал 3.3–9 с · смен планов: 6 · полный проход интервала: даframe-000 · PTS 3.333333 сframe-001 · PTS 5.375 сframe-002 · PTS 8.083333 сframe-003 · PTS 8.583333 сframe-004 · PTS 8.916667 сframe-005 · PTS 8.958333 сНеизвестно: нет в выбранных свойствах. Ритм — подсказка I2V, не копирование монтажной шкалы. Камера и procedural demo не исполняют motion prompt. Процедурные изображения применяют только палитру из HEX-цветов; другие свойства требуют модели изображений.Измерения, покрытие и ограничения{
+    +   "motion": [],
+    +   "coverage": {
+    +     "scene_scan_complete": true,
+    +     "scene_scan_interval": [
+    +       3.3,
+    +       9
+    +     ],
+    +     "representative_frames": 6,
+    +     "motion_pair_count": 0,
+    +     "all_frames_semantically_reviewed": false
+    +   },
+    +   "cost": {
+    +     "api_usd": 0,
+    +     "paid_requests": 0,
+    +     "local_compute_seconds": 2.999
+    +   },
+    +   "limitations": [
+    +     "Bounded sample, not exhaustive semantic review.",
+    +     "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
+    +     "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
+    +   ]
+    + }Название утверждаемого профиляПрофиль: Палитра (measured)Palette colours: #E0EBEE, #252525, #EAF6F8, #3A4244, #373C3C, #D4DFE1, #EBF5F6, #26231FMeasurements describe the sampled frames only. frame-000, frame-001, frame-002, frame-003, frame-004, frame-005Утвердить профиль v2
+
+    Call log:
+      - Expect "toContainText" getByTestId('reference-analysis') with timeout 5000ms
+      - waiting for getByTestId('reference-analysis')
+        13 × locator resolved to <div class="channel-card" data-testid="reference-analysis">…</div>
+           - unexpected value "Проверенный кэш анализа7962907 байт · 6 кадров · интервал 3.3–9 с · смен планов: 6 · полный проход интервала: даframe-000 · PTS 3.333333 сframe-001 · PTS 5.375 сframe-002 · PTS 8.083333 сframe-003 · PTS 8.583333 сframe-004 · PTS 8.916667 сframe-005 · PTS 8.958333 сНеизвестно: нет в выбранных свойствах. Ритм — подсказка I2V, не копирование монтажной шкалы. Камера и procedural demo не исполняют motion prompt. Процедурные изображения применяют только палитру из HEX-цветов; другие свойства требуют модели изображений.Измерения, покрытие и ограничения{
+      "motion": [],
+      "coverage": {
+        "scene_scan_complete": true,
+        "scene_scan_interval": [
+          3.3,
+          9
+        ],
+        "representative_frames": 6,
+        "motion_pair_count": 0,
+        "all_frames_semantically_reviewed": false
+      },
+      "cost": {
+        "api_usd": 0,
+        "paid_requests": 0,
+        "local_compute_seconds": 2.999
+      },
+      "limitations": [
+        "Bounded sample, not exhaustive semantic review.",
+        "No character identity, genre, rendering technique, narrative, transition type or speech fraction is inferred from pixels/flow alone.",
+        "Rhythm and motion are prompt guidance; they do not copy an edit timeline or produce neural object animation."
+      ]
+    }Название утверждаемого профиляПрофиль: Палитра (measured)Palette colours: #E0EBEE, #252525, #EAF6F8, #3A4244, #373C3C, #D4DFE1, #EBF5F6, #26231FMeasurements describe the sampled frames only. frame-000, frame-001, frame-002, frame-003, frame-004, frame-005Утвердить профиль v2"
+
+
+      28 |   await page.getByRole("button",{name:"Анализировать выбранный интервал",exact:true}).click();
+      29 |   const analyzed=await analysisReply;expect(analyzed.ok(),await analyzed.text()).toBeTruthy();const analysis=await analyzed.json();
+    > 30 |   await expect(page.getByTestId("reference-analysis")).toContainText("Анализ завершён");
+         |                                                        ^
+      31 |   expect(analysis.frames.length).toBe(6);expect(analysis.frames[0].pts_seconds).toBeCloseTo(3.333333,5);
+      32 |   expect(analysis.cost.paid_requests).toBe(0);expect(analysis.measurements.audio.mode).toBe("off");
+      33 |   for(const frame of analysis.frames){expect(frame.pts_seconds).toBeGreaterThanOrEqual(3.3);expect(frame.pts_seconds).toBeLessThan(9);}
+        at /workspace/Felinema-Soft/frontend/tests/story-video-references-v7.spec.ts:30:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated-final/story-video-references-v7--7d4ec-and-generation-free-rebuild/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../tmp/felinema-release-playwright-isolated-final/story-video-references-v7--7d4ec-and-generation-free-rebuild/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../tmp/felinema-release-playwright-isolated-final/story-video-references-v7--7d4ec-and-generation-free-rebuild/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../tmp/felinema-release-playwright-isolated-final/story-video-references-v7--7d4ec-and-generation-free-rebuild/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="story-visual-review-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="0" skipped="0" time="35.023" errors="0">
+<testcase name="changed narration requires human source review, then keeps actual image/clip bytes and refreshes voice" classname="story-visual-review-v7.spec.ts" time="35.023">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="story-world-v7.spec.ts" timestamp="2026-10-17T21:22:27.588Z" hostname="" tests="1" failures="0" skipped="0" time="42.406" errors="0">
+<testcase name="World cards and exact Unicode evidence persist and reach actual Story and cache-only render" classname="story-world-v7.spec.ts" time="42.406">
+<system-err>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>
