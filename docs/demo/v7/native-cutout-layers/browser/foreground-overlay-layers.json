@@ -1,0 +1,46 @@
+{
+  "layers": [
+    {
+      "index": 0,
+      "asset_id": "d2294d1c46f14bbabbd945fdc7a7868e",
+      "contract": "felinema-native-image-layer-v1",
+      "role": "author_cutout",
+      "source_sha256": "0465f0be6cf5d2dd4bdcc3c283d990a70c1a734105c63f227fbc0e53af1e5383",
+      "source_format": "PNG",
+      "source_width": 200,
+      "source_height": 200,
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_verified": true,
+      "compositing": "after_subtitles",
+      "start": 0.0,
+      "end": 2.0,
+      "static_pose": {
+        "x": 0.05,
+        "y": 0.05,
+        "width": 0.3,
+        "opacity": 1.0
+      },
+      "keyframes": [
+        {
+          "at": 0.0,
+          "x": 0.1,
+          "y": 0.1,
+          "width": 0.2,
+          "opacity": 1.0,
+          "easing": "smoothstep"
+        },
+        {
+          "at": 2.0,
+          "x": 0.6,
+          "y": 0.2,
+          "width": 0.3,
+          "opacity": 0.5,
+          "easing": "linear"
+        }
+      ]
+    }
+  ]
+}

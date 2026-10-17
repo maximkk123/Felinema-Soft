@@ -2,6 +2,32 @@
 
 Начало продолжения: 15 октября 2026. Исходный HEAD: `715a63cd4496cc9694f4575a05d85e0b5e670390`. Рабочее дерево при старте чистое. Приложение продолжается на основе существующей версии 0.8.0; прежние реализации, доказательства и пользовательские данные сохраняются.
 
+## 2026-10-17 — Native author cutout layer, фактический checkpoint
+
+Реализован дизайн caca89e от production513beba: typed 2–16 x/y/width/opacity keys,
+linear/smoothstep/hold, проверка actual PNG alpha, явный before/after ASS,
+сохранение UI/проекта и runtime source SHA/contract report. Legacy статические
+overlays, source segment cache identity и imported-font bundle сохранены.
+Ключи используют общую frame grid даже при off-frame start; двухпиксельное
+округление не позволяет очень узкой высокой маске выйти за границу молча.
+
+Проверено: 16 scoped Python + 54 существующих editor/font/AE checks, затем
+узкие проверки удаления stale report и pixel rounding; 3 actual MP4 scenarios
+сохранены отдельно (A/B occlusion/motion/alpha/audio/cache, 3840×2160 hold,
+off-frame .26–.78). Chromium1passed: контролы→save/reload→реальный worker A/B.
+Build/typecheck прошли. Доказательства: docs/demo/v7/native-cutout-layers/README.md.
+
+Осталось: автоматическая сегментация/трекинг, alpha video, объектные переходы,
+автоматическое назначение эффектов, artistic/reference/full-film и actual AE
+приёмка. Source IDs A-L0778/0828/0832/0836/0842/0859 и A1-E14/E16/E17 остаются
+partial. Следующий шаг — интеграция проверенного рецепта и отдельный bounded
+контракт следующего отсутствующего приёма, без расширения заявлений по mocks.
+
+Параллельный независимый review monthly credit rollover у asr_finish: актуальные
+15 tests прошли /tmp/felinema-rollover-independent-review-effective.xml; expiry,
+effective grant dates, exact FIFO/cap/conservation/projection проверены read-only,
+новых подтверждённых blockers не найдено. Это не provider entitlement/settlement.
+
 ## Источник и правила учёта
 
 - Полный неизменённый TXT: `docs/requirements/Felinema_Combined_Prompts_v7_No_Loss_Story_4K_AE_GitHub.txt`, 6074 строки, SHA-256 `5a1c68dc2980df8b9c387ca0d1eba9e933c2f61a075546c824232a62a8597d60`.

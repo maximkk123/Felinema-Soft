@@ -27,6 +27,7 @@ import { VideoPreview } from "./VideoPreview";
 import { SubtitleGallery } from "./SubtitleGallery";
 import { HookControls } from "./HookControls";
 import { FilmControls } from "./FilmControls";
+import { OverlayControls } from "./OverlayControls";
 import { Story } from "./Story";
 import { api } from "./api";
 const titles: Record<string, string> = {
@@ -999,90 +1000,7 @@ export function Editor({
               )}
             </Section>
             <Section title="Надписи и наложения" open={false}>
-              {c.overlays.map((overlay: Config, i: number) => (
-                <div className="cue" key={i}>
-                  <Field label={`Надпись ${i + 1}`}>
-                    <input
-                      value={overlay.text}
-                      onChange={(e) =>
-                        change({
-                          overlays: c.overlays.map((o: Config, j: number) =>
-                            i === j ? { ...o, text: e.target.value } : o,
-                          ),
-                        })
-                      }
-                    />
-                  </Field>
-                  <div className="fields-row">
-                    <NumberField
-                      label="Начало"
-                      value={overlay.start}
-                      min={0}
-                      step={0.1}
-                      onChange={(v) =>
-                        change({
-                          overlays: c.overlays.map((o: Config, j: number) =>
-                            i === j ? { ...o, start: v } : o,
-                          ),
-                        })
-                      }
-                    />
-                    <NumberField
-                      label="Конец"
-                      value={overlay.end}
-                      min={0.1}
-                      step={0.1}
-                      onChange={(v) =>
-                        change({
-                          overlays: c.overlays.map((o: Config, j: number) =>
-                            i === j ? { ...o, end: v } : o,
-                          ),
-                        })
-                      }
-                    />
-                    <button
-                      className="icon-button"
-                      aria-label={`Удалить надпись ${i + 1}`}
-                      onClick={() =>
-                        change({
-                          overlays: c.overlays.filter(
-                            (_: unknown, j: number) => i !== j,
-                          ),
-                        })
-                      }
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                </div>
-              ))}
-              <button
-                className="button subtle full"
-                onClick={() =>
-                  change({
-                    overlays: [
-                      ...c.overlays,
-                      {
-                        text: "Ваша надпись",
-                        start: 0,
-                        end: 5,
-                        x: 0.05,
-                        y: 0.05,
-                        width: 0.5,
-                        opacity: 1,
-                        font_size: 40,
-                        color: "#ffffff",
-                        background: true,
-                        background_color: "#151716",
-                        asset_id: null,
-                      },
-                    ],
-                  })
-                }
-              >
-                <Plus size={14} />
-                Добавить надпись
-              </button>
+              <OverlayControls overlays={c.overlays} assets={assets} onChange={overlays => change({ overlays })} />
             </Section>
           </div>
         </aside>
