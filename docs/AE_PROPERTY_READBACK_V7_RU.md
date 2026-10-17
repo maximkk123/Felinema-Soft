@@ -30,3 +30,9 @@ A-L0897, A-L0904, A-L0910, A-L1081-E20. `setEffect` сейчас проверя�
 `property/propertygroup.md` (`numProperties`, `property`),
 `property/propertybase.md` (`matchName`, `name`), `general/application.md`
 (`effects`). Это документированные обращения, не live acceptance.
+
+Реализовано: prepare-status хранит `runtime_properties` с именами/версиями
+установленных эффектов, bounded деревом уже применённых свойств и exact
+requested/actual readbacks. При mismatch подготовка не сохраняет AEP;
+runtime manifest обязателен перед aerender. 80 целевых проверок прошли;
+дополнительный protocol guard проверен отдельно. [Артефакты](demo/v7/ae-property-readback/README.md).

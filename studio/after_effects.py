@@ -321,21 +321,83 @@ def build_source_jsx(spec):
 (function () {
     var spec = '''+literal+r''';
     var owned = false;
-    function quote(v) { return '"' + String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\r/g,'\\r').replace(/\n/g,'\\n') + '"'; }
+    var runtime={schema:"felinema-ae-property-readback-v1",installed_effects:[],applied_effects:[],applied_masks:[],inventory_limit:1024,inventory_truncated:false};
+    var inventoryCount=0;
+    function quote(v) {
+        return '"' + String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/[\u0000-\u001f\u2028\u2029]/g,function(ch) {
+            var hex=ch.charCodeAt(0).toString(16);while(hex.length<4) { hex="0"+hex; }return "\\u"+hex;
+        }) + '"';
+    }
+    function json(v) {
+        if(v===null || typeof v==="undefined") { return "null"; }
+        if(typeof v==="string") { return quote(v); }
+        if(typeof v==="boolean") { return v?"true":"false"; }
+        if(typeof v==="number") { if(!isFinite(v)) { throw new Error("Nonfinite runtime report"); }return String(v); }
+        var parts=[],i,key;
+        if(v instanceof Array) { for(i=0;i<v.length;i++) { parts.push(json(v[i])); }return "["+parts.join(",")+"]"; }
+        for(key in v) { if(v.hasOwnProperty(key)) { parts.push(quote(key)+":"+json(v[key])); } }
+        return "{"+parts.join(",")+"}";
+    }
+    function metadataValue(object,key,errors) {
+        try { var value=object[key];return typeof value==="undefined"?null:String(value); }
+        catch(error) { errors.push(key+": "+String(error));return null; }
+    }
+    function numericSnapshot(value) {
+        if(value && typeof value!=="string" && typeof value.length==="number") {
+            var output=[];for(var i=0;i<value.length;i++) { output.push(numericSnapshot(value[i])); }return output;
+        }
+        if(typeof value==="number" && isFinite(value)) { return value; }
+        return String(value);
+    }
+    function propertyInventory(group,depth) {
+        var result=[],count=group.numProperties||0;
+        if(depth>4) { runtime.inventory_truncated=true;return result; }
+        for(var i=1;i<=count;i++) {
+            if(inventoryCount>=runtime.inventory_limit) { runtime.inventory_truncated=true;break; }
+            inventoryCount++;
+            try {
+                var control=group.property(i),errors=[];
+                var row={index:i,match_name:metadataValue(control,"matchName",errors),display_name:metadataValue(control,"name",errors),
+                         property_type:metadataValue(control,"propertyType",errors),value_type:metadataValue(control,"propertyValueType",errors),errors:errors};
+                try { if(control.hasMin) { row.minimum=numericSnapshot(control.minValue); }if(control.hasMax) { row.maximum=numericSnapshot(control.maxValue); } }
+                catch(rangeError) { errors.push("range: "+String(rangeError)); }
+                if(control.numProperties) { row.children=propertyInventory(control,depth+1); }
+                result.push(row);
+            } catch(error) { result.push({index:i,error:String(error)}); }
+        }
+        return result;
+    }
+    function numericEqual(actual,expected) {
+        if(expected instanceof Array) {
+            if(!actual || typeof actual.length!=="number" || actual.length!==expected.length) { return false; }
+            for(var i=0;i<expected.length;i++) { if(!numericEqual(actual[i],expected[i])) { return false; } }return true;
+        }
+        return typeof actual==="number" && isFinite(actual) && Math.abs(actual-expected)<=.000001*Math.max(1,Math.abs(expected));
+    }
+    function setVerified(property,key,expected,records) {
+        if(!property || property.matchName!==key) { throw new Error("Property matchName differs from requested control: "+key); }
+        property.setValue(expected);
+        var actual=property.value;
+        records.push({match_name:key,value_type:String(property.propertyValueType),requested:expected,actual:numericSnapshot(actual),tolerance:"1e-6 * max(1, abs(requested))"});
+        if(!numericEqual(actual,expected)) { throw new Error("Adobe property readback differs from requested value: "+key); }
+    }
     function report(ok, message) {
         var f = new File(spec.status); f.encoding = "UTF-8";
         if (!f.open("w")) { throw new Error("Cannot write Adobe source status"); }
-        f.write('{"ok":'+(ok?'true':'false')+',"message":'+quote(message)+',"ae_version":'+quote(app.version)+'}'); f.close();
+        f.write(json({ok:ok,message:message,ae_version:String(app.version),runtime_properties:runtime})); f.close();
     }
     function setEffect(layer, matchName, parameters) {
         var effect = layer.property("ADBE Effect Parade").addProperty(matchName);
         if (!effect) { throw new Error("Cannot apply effect: " + matchName); }
+        var applied={layer:layer.name,match_name:effect.matchName,parameters:[],properties:[]};runtime.applied_effects.push(applied);
+        if(effect.matchName!==matchName) { throw new Error("Effect matchName differs from requested effect: "+matchName); }
         for (var key in parameters) {
             if (!parameters.hasOwnProperty(key)) { continue; }
             var property = effect.property(key);
             if (!property) { throw new Error("Missing effect parameter matchName: " + key); }
-            property.setValue(parameters[key]);
+            setVerified(property,key,parameters[key],applied.parameters);
         }
+        applied.properties=propertyInventory(effect,0);
     }
     function numericKeys(property, times, values) {
         if (!property || times.length !== values.length || !times.length) { throw new Error("Invalid numeric recipe keys"); }
@@ -366,7 +428,12 @@ def build_source_jsx(spec):
         owned=true; app.beginSuppressDialogs();
         if (!versionAtLeast(app.version,spec.minimum_version)) { throw new Error("Adobe version below source recipe minimum"); }
         var installed={};
-        for (var e=0;e<app.effects.length;e++) { installed[app.effects[e].matchName]=true; }
+        for (var e=0;e<app.effects.length;e++) {
+            var effectInfo=app.effects[e],effectErrors=[];installed[effectInfo.matchName]=true;
+            if(e<5000) { runtime.installed_effects.push({match_name:String(effectInfo.matchName),display_name:metadataValue(effectInfo,"displayName",effectErrors),
+                category:metadataValue(effectInfo,"category",effectErrors),version:metadataValue(effectInfo,"version",effectErrors),errors:effectErrors}); }
+            else { runtime.inventory_truncated=true; }
+        }
         for (var r=0;r<spec.required_effects.length;r++) {
             if (!installed[spec.required_effects[r]]) { throw new Error("Missing effect matchName: "+spec.required_effects[r]); }
         }
@@ -425,7 +492,8 @@ def build_source_jsx(spec):
             var v=spec.vignette;
             var shade=comp.layers.addSolid([0,0,0],"Felinema vignette",spec.width,spec.height,1,spec.duration);
             shade.startTime=v.start;shade.inPoint=v.start;shade.outPoint=v.end;shade.blendingMode=BlendingMode.NORMAL;
-            shade.property("ADBE Transform Group").property("ADBE Opacity").setValue(v.opacity);
+            var maskReport={layer:shade.name,parameters:[],shape:null};runtime.applied_masks.push(maskReport);
+            setVerified(shade.property("ADBE Transform Group").property("ADBE Opacity"),"ADBE Opacity",v.opacity,maskReport.parameters);
             var masks=shade.property("ADBE Mask Parade");
             if(!masks || !masks.canAddProperty("ADBE Mask Atom")) { throw new Error("Cannot create vignette mask: ADBE Mask Atom"); }
             var mask=masks.addProperty("ADBE Mask Atom");
@@ -437,8 +505,17 @@ def build_source_jsx(spec):
                 if(!maskValues.hasOwnProperty(maskName)) { continue; }
                 var maskControl=mask.property(maskName);
                 if(!maskControl) { throw new Error("Missing vignette mask property matchName: "+maskName); }
-                maskControl.setValue(maskValues[maskName]);
+                if(maskName==="ADBE Mask Shape") {
+                    if(maskControl.matchName!==maskName) { throw new Error("Property matchName differs from requested control: "+maskName); }
+                    maskControl.setValue(shape);
+                    var readShape=maskControl.value;
+                    maskReport.shape={vertices:numericSnapshot(readShape.vertices),in_tangents:numericSnapshot(readShape.inTangents),out_tangents:numericSnapshot(readShape.outTangents),closed:!!readShape.closed};
+                    if(readShape.closed!==shape.closed || !numericEqual(readShape.vertices,shape.vertices) || !numericEqual(readShape.inTangents,shape.inTangents) || !numericEqual(readShape.outTangents,shape.outTangents)) {
+                        throw new Error("Adobe mask shape readback differs from requested geometry");
+                    }
+                } else { setVerified(maskControl,maskName,maskValues[maskName],maskReport.parameters); }
             }
+            if(mask.inverted!==v.inverted || mask.maskMode!==MaskMode.ADD || mask.rotoBezier!==false) { throw new Error("Adobe mask mode readback differs from requested recipe"); }
         }
         if(spec.captions.length) {
             var style=spec.subtitle_style, hex=style.color.substring(1), textScale=Math.min(spec.width,spec.height)/1080;
@@ -533,6 +610,8 @@ def render_source_configured(settings,native_video,timeline,output_dir,ctx):
     if not status.exists():raise ValueError('AfterFX не подтвердил создание исходной композиции')
     report=json.loads(status.read_text(encoding='utf-8-sig'))
     if report.get('ok') is not True or not Path(spec['prepared']).is_file():raise ValueError('Adobe source composition: '+str(report.get('message','AEP отсутствует'))[:1500])
+    if not isinstance(report.get('runtime_properties'),dict) or report['runtime_properties'].get('schema')!='felinema-ae-property-readback-v1':
+        raise ValueError('Adobe source composition не вернул ожидаемую проверку свойств; рендер не запущен.')
     intermediate=work/f'adobe-source-{attempt}.partial.mov'
     command=[settings.aerender,'-project',spec['prepared'],'-comp',spec['comp'],'-output',str(intermediate.resolve())]
     if settings.output_module:command+=['-OMtemplate',settings.output_module]
@@ -552,11 +631,11 @@ def render_source_configured(settings,native_video,timeline,output_dir,ctx):
         if path.stat().st_size!=source['size'] or path.stat().st_mtime_ns!=source['mtime_ns']:
             raise ValueError('Исходник изменился во время Adobe render; результат не подтверждён')
     ctx.check_cancel();os.replace(partial,output)
-    verification.update(engine='after_effects_source_layers',adobe_execution_verified=True,source_layers=len(spec['layers']),human_artistic_review=False)
+    verification.update(engine='after_effects_source_layers',adobe_execution_verified=True,source_layers=len(spec['layers']),property_readback_verified=True,human_artistic_review=False)
     atomic_json(work/'verification.json',verification)
     return {'output':str(output),'files':[str(f) for f in work.iterdir() if f.is_file()],
             'verification':verification,'adobe_execution_verified':True,'effects_checked':spec['required_effects'],
-            'ae_version':report.get('ae_version'),'composition_mode':'source_layers','capabilities':source_capabilities()}
+            'ae_version':report.get('ae_version'),'runtime_properties':report['runtime_properties'],'composition_mode':'source_layers','capabilities':source_capabilities()}
 
 
 def render_configured(renderer,native_video,timeline,output_dir,ctx):

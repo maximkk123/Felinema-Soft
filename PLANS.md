@@ -1475,3 +1475,12 @@ JSON roundtrip), сохранив original production.json SHA и completion pro
 неизвестные параметры новых эффектов. Следующий шаг: код и adversarial strict
 fixture; actual Adobe недоступен, статус остаётся contract-only.
 
+Checkpoint реализации: host metadata/параметры сохраняются в prepare-status,
+readback проверяет точные numeric/Shape значения и matchName до AEP save.
+JSON сохраняет диагностический NaN как строку; coercion не превращается в
+успех. 80 source/recipe/template checks прошли, отдельный missing-protocol
+guard — перед aerender. Доказательства: `docs/demo/v7/ae-property-readback`.
+Следующий шаг: независимый Gemini token-budget review, затем конкретный
+Native layer/mask контракт с реальным видео A/B и контролами; real Adobe
+inventory/quality остаётся внешней проверкой.
+

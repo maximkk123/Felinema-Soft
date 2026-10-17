@@ -6919,7 +6919,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_editor.py tests/test_editor_features.py",
       "evidence": {
@@ -6948,6 +6950,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -7278,7 +7287,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7310,6 +7321,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -7339,7 +7357,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7371,6 +7391,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -7400,7 +7427,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -7432,6 +7461,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [
@@ -8868,7 +8904,9 @@
         "tests/test_ae_span_recipes_v7.py",
         "tests/fixtures/ae_source_runtime.cjs",
         "tests/test_ae_vignette_v7.py",
-        "docs/AE_VIGNETTE_V7_RU.md"
+        "docs/AE_VIGNETTE_V7_RU.md",
+        "tests/test_ae_property_readback_v7.py",
+        "docs/AE_PROPERTY_READBACK_V7_RU.md"
       ],
       "validation_command": ".venv/bin/python -m pytest -q tests/test_after_effects_source.py tests/test_provider_ae.py",
       "evidence": {
@@ -8900,6 +8938,13 @@
             "docs/demo/v7/ae-vignette/round3.xml",
             "docs/demo/v7/ae-vignette/template-regression.xml"
           ]
+        },
+        "ae_property_readback_review": {
+          "date": "2026-10-17",
+          "scope": "Actual host inventory and applied values captured by generated JSX; strict numerical and mask readback fails before AEP save; synthetic-host execution only in this environment",
+          "result": "80 targeted checks passed; coerced values, wrong property/effect IDs, nonfinite readback, changed mask shape and bounded inventory diagnostics",
+          "junit": "docs/demo/v7/ae-property-readback/round1.xml",
+          "evidence": "docs/demo/v7/ae-property-readback/README.md"
         }
       },
       "missing_work_or_blockers": [

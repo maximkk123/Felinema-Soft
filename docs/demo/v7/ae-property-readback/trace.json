@@ -1,0 +1,3554 @@
+{
+  "kind": "synthetic Adobe API contract fixture",
+  "adobe_executed": false,
+  "imports": [
+    {
+      "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+      "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+      "footageMissing": false
+    },
+    {
+      "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/mix.wav",
+      "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/mix.wav",
+      "footageMissing": false
+    }
+  ],
+  "comps": [
+    {
+      "name": "FELINEMA_RENDER",
+      "width": 640,
+      "height": 360,
+      "pixelAspect": 1,
+      "duration": 2,
+      "fps": 24,
+      "records": [
+        {
+          "kind": "footage",
+          "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/mix.wav",
+          "source": {
+            "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/mix.wav",
+            "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/mix.wav",
+            "footageMissing": false
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "startTime": 0,
+          "inPoint": 0,
+          "outPoint": 2,
+          "audioEnabled": true
+        },
+        {
+          "kind": "text",
+          "name": "Вторая реплика",
+          "source": {
+            "name": "Вторая реплика"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                0,
+                -3.150000000000002
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                320,
+                314.95
+              ],
+              "keys": [
+                {
+                  "time": 0.8,
+                  "value": [
+                    320,
+                    332.95
+                  ]
+                },
+                {
+                  "time": 0.8333333333333334,
+                  "value": [
+                    320,
+                    326.2833333333333
+                  ]
+                },
+                {
+                  "time": 0.875,
+                  "value": [
+                    320,
+                    317.95
+                  ]
+                },
+                {
+                  "time": 0.89,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.9166666666666666,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.9583333333333334,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.0416666666666667,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.0833333333333333,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.125,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.1666666666666667,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.2083333333333333,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.25,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.2916666666666667,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.3333333333333333,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.375,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.4166666666666667,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.4583333333333333,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.5,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.5416666666666667,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.5833333333333333,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.625,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.6666666666666667,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.7083333333333333,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.725,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.75,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.7916666666666667,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 1.8,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                }
+              ],
+              "numKeys": 28
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [
+                {
+                  "time": 0.8,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.8333333333333334,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.875,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.89,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.9166666666666666,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.9583333333333334,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.0416666666666667,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.0833333333333333,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.125,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.1666666666666667,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.2083333333333333,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.25,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.2916666666666667,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.3333333333333333,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.375,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.4166666666666667,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.4583333333333333,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.5,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.5416666666666667,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.5833333333333333,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.625,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.6666666666666667,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.7083333333333333,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.725,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.75,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.7916666666666667,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 1.8,
+                  "value": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "numKeys": 28
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [
+                {
+                  "time": 0.8,
+                  "value": 0
+                },
+                {
+                  "time": 0.8333333333333334,
+                  "value": 37.03703703703703
+                },
+                {
+                  "time": 0.875,
+                  "value": 83.33333333333329
+                },
+                {
+                  "time": 0.89,
+                  "value": 99.99999999999997
+                },
+                {
+                  "time": 0.9166666666666666,
+                  "value": 100
+                },
+                {
+                  "time": 0.9583333333333334,
+                  "value": 100
+                },
+                {
+                  "time": 1,
+                  "value": 100
+                },
+                {
+                  "time": 1.0416666666666667,
+                  "value": 100
+                },
+                {
+                  "time": 1.0833333333333333,
+                  "value": 100
+                },
+                {
+                  "time": 1.125,
+                  "value": 100
+                },
+                {
+                  "time": 1.1666666666666667,
+                  "value": 100
+                },
+                {
+                  "time": 1.2083333333333333,
+                  "value": 100
+                },
+                {
+                  "time": 1.25,
+                  "value": 100
+                },
+                {
+                  "time": 1.2916666666666667,
+                  "value": 100
+                },
+                {
+                  "time": 1.3333333333333333,
+                  "value": 100
+                },
+                {
+                  "time": 1.375,
+                  "value": 100
+                },
+                {
+                  "time": 1.4166666666666667,
+                  "value": 100
+                },
+                {
+                  "time": 1.4583333333333333,
+                  "value": 100
+                },
+                {
+                  "time": 1.5,
+                  "value": 100
+                },
+                {
+                  "time": 1.5416666666666667,
+                  "value": 100
+                },
+                {
+                  "time": 1.5833333333333333,
+                  "value": 100
+                },
+                {
+                  "time": 1.625,
+                  "value": 100
+                },
+                {
+                  "time": 1.6666666666666667,
+                  "value": 100
+                },
+                {
+                  "time": 1.7083333333333333,
+                  "value": 100
+                },
+                {
+                  "time": 1.725,
+                  "value": 99.99999999999994
+                },
+                {
+                  "time": 1.75,
+                  "value": 66.66666666666673
+                },
+                {
+                  "time": 1.7916666666666667,
+                  "value": 11.111111111111072
+                },
+                {
+                  "time": 1.8,
+                  "value": 0
+                }
+              ],
+              "numKeys": 28
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {
+              "font": "DejaVuSans",
+              "fontSize": 14,
+              "fillColor": [
+                1,
+                1,
+                1
+              ],
+              "applyFill": true,
+              "justification": "center",
+              "fauxBold": true,
+              "fauxItalic": false,
+              "autoLeading": false,
+              "leading": 16.099999999999998,
+              "tracking": 0,
+              "applyStroke": true,
+              "strokeWidth": 0.6666666666666666,
+              "strokeColor": [
+                0.08235294117647059,
+                0.09019607843137255,
+                0.08627450980392157
+              ]
+            },
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "content": "Вторая реплика",
+          "measuredBounds": {
+            "left": -53.900000000000006,
+            "top": -11.200000000000001,
+            "width": 107.80000000000001,
+            "height": 16.099999999999998
+          },
+          "inPoint": 0.8,
+          "outPoint": 1.8
+        },
+        {
+          "kind": "text",
+          "name": "Кавычки \"; app.quit(); // — данные",
+          "source": {
+            "name": "Кавычки \"; app.quit(); // — данные"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                0,
+                -3.150000000000002
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                320,
+                314.95
+              ],
+              "keys": [
+                {
+                  "time": 0.1,
+                  "value": [
+                    320,
+                    332.95
+                  ]
+                },
+                {
+                  "time": 0.125,
+                  "value": [
+                    320,
+                    327.95
+                  ]
+                },
+                {
+                  "time": 0.16666666666666666,
+                  "value": [
+                    320,
+                    319.6166666666667
+                  ]
+                },
+                {
+                  "time": 0.19,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.20833333333333334,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.25,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.2916666666666667,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.325,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.3333333333333333,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.375,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                },
+                {
+                  "time": 0.4,
+                  "value": [
+                    320,
+                    314.95
+                  ]
+                }
+              ],
+              "numKeys": 11
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [
+                {
+                  "time": 0.1,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.125,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.16666666666666666,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.19,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.20833333333333334,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.25,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.2916666666666667,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.325,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.3333333333333333,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.375,
+                  "value": [
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "time": 0.4,
+                  "value": [
+                    100,
+                    100
+                  ]
+                }
+              ],
+              "numKeys": 11
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [
+                {
+                  "time": 0.1,
+                  "value": 0
+                },
+                {
+                  "time": 0.125,
+                  "value": 27.777777777777775
+                },
+                {
+                  "time": 0.16666666666666666,
+                  "value": 74.07407407407406
+                },
+                {
+                  "time": 0.19,
+                  "value": 100
+                },
+                {
+                  "time": 0.20833333333333334,
+                  "value": 100
+                },
+                {
+                  "time": 0.25,
+                  "value": 100
+                },
+                {
+                  "time": 0.2916666666666667,
+                  "value": 100
+                },
+                {
+                  "time": 0.325,
+                  "value": 100
+                },
+                {
+                  "time": 0.3333333333333333,
+                  "value": 88.88888888888896
+                },
+                {
+                  "time": 0.375,
+                  "value": 33.333333333333364
+                },
+                {
+                  "time": 0.4,
+                  "value": 0
+                }
+              ],
+              "numKeys": 11
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {
+              "font": "DejaVuSans",
+              "fontSize": 14,
+              "fillColor": [
+                1,
+                1,
+                1
+              ],
+              "applyFill": true,
+              "justification": "center",
+              "fauxBold": true,
+              "fauxItalic": false,
+              "autoLeading": false,
+              "leading": 16.099999999999998,
+              "tracking": 0,
+              "applyStroke": true,
+              "strokeWidth": 0.6666666666666666,
+              "strokeColor": [
+                0.08235294117647059,
+                0.09019607843137255,
+                0.08627450980392157
+              ]
+            },
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "content": "Кавычки \"; app.quit(); // — данные",
+          "measuredBounds": {
+            "left": -130.9,
+            "top": -11.200000000000001,
+            "width": 261.8,
+            "height": 16.099999999999998
+          },
+          "inPoint": 0.1,
+          "outPoint": 0.4
+        },
+        {
+          "kind": "solid",
+          "name": "Felinema vignette",
+          "source": {
+            "name": "Felinema vignette",
+            "width": 640,
+            "height": 360,
+            "duration": 2
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": 48,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [
+            {
+              "name": "ADBE Mask Atom",
+              "controls": {
+                "ADBE Mask Shape": {
+                  "name": "ADBE Mask Shape",
+                  "matchName": "ADBE Mask Shape",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "SHAPE_OR_TEXT",
+                  "hasMin": false,
+                  "hasMax": false,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": {
+                    "vertices": [
+                      [
+                        320,
+                        25.19999999999999
+                      ],
+                      [
+                        595.2,
+                        180
+                      ],
+                      [
+                        320,
+                        334.8
+                      ],
+                      [
+                        44.80000000000001,
+                        180
+                      ]
+                    ],
+                    "inTangents": [
+                      [
+                        -151.98876315343438,
+                        0
+                      ],
+                      [
+                        0,
+                        -85.49367927380685
+                      ],
+                      [
+                        151.98876315343438,
+                        0
+                      ],
+                      [
+                        0,
+                        85.49367927380685
+                      ]
+                    ],
+                    "outTangents": [
+                      [
+                        151.98876315343438,
+                        0
+                      ],
+                      [
+                        0,
+                        85.49367927380685
+                      ],
+                      [
+                        -151.98876315343438,
+                        0
+                      ],
+                      [
+                        0,
+                        -85.49367927380685
+                      ]
+                    ],
+                    "closed": true
+                  },
+                  "keys": [],
+                  "numKeys": 0
+                },
+                "ADBE Mask Feather": {
+                  "name": "ADBE Mask Feather",
+                  "matchName": "ADBE Mask Feather",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": [
+                    57.6,
+                    57.6
+                  ],
+                  "keys": [],
+                  "numKeys": 0
+                },
+                "ADBE Mask Opacity": {
+                  "name": "ADBE Mask Opacity",
+                  "matchName": "ADBE Mask Opacity",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 100,
+                  "keys": [],
+                  "numKeys": 0
+                },
+                "ADBE Mask Offset": {
+                  "name": "ADBE Mask Offset",
+                  "matchName": "ADBE Mask Offset",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 0,
+                  "keys": [],
+                  "numKeys": 0
+                }
+              },
+              "maskMode": "add",
+              "inverted": true,
+              "rotoBezier": false
+            }
+          ],
+          "canSetTimeRemapEnabled": true,
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "startTime": 0,
+          "inPoint": 0,
+          "outPoint": 2,
+          "blendingMode": "normal"
+        },
+        {
+          "kind": "footage",
+          "name": "Felinema shot 7",
+          "source": {
+            "comp": "Felinema shot 7"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                200,
+                200
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "startTime": 1.7916666666666667,
+          "inPoint": 1.7916666666666667,
+          "outPoint": 2,
+          "motionBlur": false
+        },
+        {
+          "kind": "solid",
+          "name": "Felinema shot 6 DROP flash",
+          "source": {
+            "name": "Felinema shot 6 DROP flash",
+            "width": 640,
+            "height": 360,
+            "duration": 0.29166666666666674
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [
+                {
+                  "time": 1.5,
+                  "value": 70
+                },
+                {
+                  "time": 1.5416666666666667,
+                  "value": 20.055335780213262
+                },
+                {
+                  "time": 1.5833333333333333,
+                  "value": 5.745949903672929
+                },
+                {
+                  "time": 1.625,
+                  "value": 1.6462422099206375
+                },
+                {
+                  "time": 1.6666666666666667,
+                  "value": 0.47165628993598185
+                },
+                {
+                  "time": 1.7083333333333333,
+                  "value": 0.1351317895359399
+                },
+                {
+                  "time": 1.75,
+                  "value": 0.038715905910348354
+                },
+                {
+                  "time": 1.7916666666666667,
+                  "value": 0.011092292758102567
+                }
+              ],
+              "numKeys": 8
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "startTime": 1.5,
+          "inPoint": 1.5,
+          "outPoint": 1.7916666666666667,
+          "blendingMode": "add"
+        },
+        {
+          "kind": "footage",
+          "name": "Felinema shot 6",
+          "source": {
+            "comp": "Felinema shot 6"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0,
+              "expression": "var t=Math.max(0,time-inPoint);var d=Math.max(.001,outPoint-inPoint);var a=2.3040000000000003*Math.exp(-4*t/d);value+[Math.sin(t*47+6)*a,Math.sin(t*61+6)*a];"
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                200,
+                200
+              ],
+              "keys": [
+                {
+                  "time": 1.5,
+                  "value": [
+                    200,
+                    200
+                  ]
+                },
+                {
+                  "time": 1.5416666666666667,
+                  "value": [
+                    206,
+                    206
+                  ]
+                },
+                {
+                  "time": 1.5833333333333333,
+                  "value": [
+                    218.00000000000003,
+                    218.00000000000003
+                  ]
+                },
+                {
+                  "time": 1.625,
+                  "value": [
+                    224.00000000000003,
+                    224.00000000000003
+                  ]
+                },
+                {
+                  "time": 1.6666666666666667,
+                  "value": [
+                    218.00000000000003,
+                    218.00000000000003
+                  ]
+                },
+                {
+                  "time": 1.7083333333333333,
+                  "value": [
+                    206,
+                    206
+                  ]
+                },
+                {
+                  "time": 1.75,
+                  "value": [
+                    200,
+                    200
+                  ]
+                }
+              ],
+              "numKeys": 7
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [
+            {
+              "name": "ADBE Gaussian Blur 2",
+              "matchName": "ADBE Gaussian Blur 2",
+              "values": {
+                "ADBE Gaussian Blur 2-0001": {
+                  "name": "ADBE Gaussian Blur 2-0001",
+                  "matchName": "ADBE Gaussian Blur 2-0001",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 2,
+                  "keys": [],
+                  "numKeys": 0
+                }
+              },
+              "numProperties": 1
+            },
+            {
+              "name": "ADBE Glo2",
+              "matchName": "ADBE Glo2",
+              "values": {
+                "ADBE Glo2-0003": {
+                  "name": "ADBE Glo2-0003",
+                  "matchName": "ADBE Glo2-0003",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 12,
+                  "keys": [],
+                  "numKeys": 0
+                },
+                "ADBE Glo2-0004": {
+                  "name": "ADBE Glo2-0004",
+                  "matchName": "ADBE Glo2-0004",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 0.4,
+                  "keys": [],
+                  "numKeys": 0
+                }
+              },
+              "numProperties": 2
+            }
+          ],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "startTime": 1.5,
+          "inPoint": 1.5,
+          "outPoint": 1.7916666666666667,
+          "motionBlur": true
+        },
+        {
+          "kind": "footage",
+          "name": "Felinema shot 5",
+          "source": {
+            "comp": "Felinema shot 5"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                200,
+                200
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "startTime": 1.2916666666666667,
+          "inPoint": 1.2916666666666667,
+          "outPoint": 1.5,
+          "motionBlur": false
+        },
+        {
+          "kind": "footage",
+          "name": "Felinema shot 4",
+          "source": {
+            "comp": "Felinema shot 4"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0,
+              "expression": "var t=Math.max(0,time-inPoint);var d=Math.max(.001,outPoint-inPoint);var a=2.3040000000000003*Math.exp(-4*t/d);value+[Math.sin(t*47+4)*a,Math.sin(t*61+4)*a];"
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                200,
+                200
+              ],
+              "keys": [
+                {
+                  "time": 1,
+                  "value": [
+                    200,
+                    200
+                  ]
+                },
+                {
+                  "time": 1.0416666666666667,
+                  "value": [
+                    206,
+                    206
+                  ]
+                },
+                {
+                  "time": 1.0833333333333333,
+                  "value": [
+                    218.00000000000003,
+                    218.00000000000003
+                  ]
+                },
+                {
+                  "time": 1.125,
+                  "value": [
+                    224.00000000000003,
+                    224.00000000000003
+                  ]
+                },
+                {
+                  "time": 1.1666666666666667,
+                  "value": [
+                    218.00000000000003,
+                    218.00000000000003
+                  ]
+                },
+                {
+                  "time": 1.2083333333333333,
+                  "value": [
+                    206,
+                    206
+                  ]
+                },
+                {
+                  "time": 1.25,
+                  "value": [
+                    200,
+                    200
+                  ]
+                }
+              ],
+              "numKeys": 7
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [
+            {
+              "name": "ADBE Gaussian Blur 2",
+              "matchName": "ADBE Gaussian Blur 2",
+              "values": {
+                "ADBE Gaussian Blur 2-0001": {
+                  "name": "ADBE Gaussian Blur 2-0001",
+                  "matchName": "ADBE Gaussian Blur 2-0001",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 2,
+                  "keys": [],
+                  "numKeys": 0
+                }
+              },
+              "numProperties": 1
+            },
+            {
+              "name": "ADBE Glo2",
+              "matchName": "ADBE Glo2",
+              "values": {
+                "ADBE Glo2-0003": {
+                  "name": "ADBE Glo2-0003",
+                  "matchName": "ADBE Glo2-0003",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 12,
+                  "keys": [],
+                  "numKeys": 0
+                },
+                "ADBE Glo2-0004": {
+                  "name": "ADBE Glo2-0004",
+                  "matchName": "ADBE Glo2-0004",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 0.4,
+                  "keys": [],
+                  "numKeys": 0
+                }
+              },
+              "numProperties": 2
+            }
+          ],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "startTime": 1,
+          "inPoint": 1,
+          "outPoint": 1.2916666666666667,
+          "motionBlur": true
+        },
+        {
+          "kind": "footage",
+          "name": "Felinema shot 3",
+          "source": {
+            "comp": "Felinema shot 3"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                200,
+                200
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "startTime": 0.7916666666666666,
+          "inPoint": 0.7916666666666666,
+          "outPoint": 1,
+          "motionBlur": false
+        },
+        {
+          "kind": "solid",
+          "name": "Felinema shot 2 DROP flash",
+          "source": {
+            "name": "Felinema shot 2 DROP flash",
+            "width": 640,
+            "height": 360,
+            "duration": 0.29166666666666663
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [
+                {
+                  "time": 0.5,
+                  "value": 70
+                },
+                {
+                  "time": 0.5416666666666666,
+                  "value": 20.05533578021333
+                },
+                {
+                  "time": 0.5833333333333334,
+                  "value": 5.74594990367291
+                },
+                {
+                  "time": 0.625,
+                  "value": 1.6462422099206375
+                },
+                {
+                  "time": 0.6666666666666666,
+                  "value": 0.47165628993598313
+                },
+                {
+                  "time": 0.7083333333333334,
+                  "value": 0.13513178953593952
+                },
+                {
+                  "time": 0.75,
+                  "value": 0.038715905910348354
+                },
+                {
+                  "time": 0.7916666666666666,
+                  "value": 0.011092292758102607
+                }
+              ],
+              "numKeys": 8
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "startTime": 0.5,
+          "inPoint": 0.5,
+          "outPoint": 0.7916666666666666,
+          "blendingMode": "add"
+        },
+        {
+          "kind": "footage",
+          "name": "Felinema shot 2",
+          "source": {
+            "comp": "Felinema shot 2"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0,
+              "expression": "var t=Math.max(0,time-inPoint);var d=Math.max(.001,outPoint-inPoint);var a=2.3040000000000003*Math.exp(-4*t/d);value+[Math.sin(t*47+2)*a,Math.sin(t*61+2)*a];"
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                200,
+                200
+              ],
+              "keys": [
+                {
+                  "time": 0.5,
+                  "value": [
+                    200,
+                    200
+                  ]
+                },
+                {
+                  "time": 0.5416666666666666,
+                  "value": [
+                    206,
+                    206
+                  ]
+                },
+                {
+                  "time": 0.5833333333333334,
+                  "value": [
+                    218.00000000000003,
+                    218.00000000000003
+                  ]
+                },
+                {
+                  "time": 0.625,
+                  "value": [
+                    224.00000000000003,
+                    224.00000000000003
+                  ]
+                },
+                {
+                  "time": 0.6666666666666666,
+                  "value": [
+                    218.00000000000003,
+                    218.00000000000003
+                  ]
+                },
+                {
+                  "time": 0.7083333333333334,
+                  "value": [
+                    206,
+                    206
+                  ]
+                },
+                {
+                  "time": 0.75,
+                  "value": [
+                    200,
+                    200
+                  ]
+                }
+              ],
+              "numKeys": 7
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [
+            {
+              "name": "ADBE Gaussian Blur 2",
+              "matchName": "ADBE Gaussian Blur 2",
+              "values": {
+                "ADBE Gaussian Blur 2-0001": {
+                  "name": "ADBE Gaussian Blur 2-0001",
+                  "matchName": "ADBE Gaussian Blur 2-0001",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 2,
+                  "keys": [],
+                  "numKeys": 0
+                }
+              },
+              "numProperties": 1
+            },
+            {
+              "name": "ADBE Glo2",
+              "matchName": "ADBE Glo2",
+              "values": {
+                "ADBE Glo2-0003": {
+                  "name": "ADBE Glo2-0003",
+                  "matchName": "ADBE Glo2-0003",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 12,
+                  "keys": [],
+                  "numKeys": 0
+                },
+                "ADBE Glo2-0004": {
+                  "name": "ADBE Glo2-0004",
+                  "matchName": "ADBE Glo2-0004",
+                  "propertyType": "PROPERTY",
+                  "propertyValueType": "OneD",
+                  "hasMin": true,
+                  "hasMax": true,
+                  "minValue": 0,
+                  "maxValue": 10000,
+                  "value": 0.4,
+                  "keys": [],
+                  "numKeys": 0
+                }
+              },
+              "numProperties": 2
+            }
+          ],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "startTime": 0.5,
+          "inPoint": 0.5,
+          "outPoint": 0.7916666666666666,
+          "motionBlur": true
+        },
+        {
+          "kind": "footage",
+          "name": "Felinema shot 1",
+          "source": {
+            "comp": "Felinema shot 1"
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                200,
+                200
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 1,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "startTime": 0,
+          "inPoint": 0,
+          "outPoint": 0.5,
+          "motionBlur": false
+        }
+      ],
+      "layers": {},
+      "motionBlur": true,
+      "shutterAngle": 180
+    },
+    {
+      "name": "Felinema shot 1",
+      "width": 320,
+      "height": 180,
+      "pixelAspect": 1,
+      "duration": 0.5,
+      "fps": 24,
+      "records": [
+        {
+          "kind": "footage",
+          "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+          "source": {
+            "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "footageMissing": false
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0
+              },
+              {
+                "time": 0.5,
+                "value": 0.5
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "audioEnabled": false,
+          "timeRemapEnabled": true,
+          "inPoint": 0,
+          "outPoint": 0.5
+        }
+      ],
+      "layers": {}
+    },
+    {
+      "name": "Felinema shot 2",
+      "width": 320,
+      "height": 180,
+      "pixelAspect": 1,
+      "duration": 0.29166666666666663,
+      "fps": 24,
+      "records": [
+        {
+          "kind": "footage",
+          "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+          "source": {
+            "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "footageMissing": false
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0.5
+              },
+              {
+                "time": 0.29166666666666663,
+                "value": 0.7916666666666666
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "audioEnabled": false,
+          "timeRemapEnabled": true,
+          "inPoint": 0,
+          "outPoint": 0.29166666666666663
+        }
+      ],
+      "layers": {}
+    },
+    {
+      "name": "Felinema shot 3",
+      "width": 320,
+      "height": 180,
+      "pixelAspect": 1,
+      "duration": 0.20833333333333337,
+      "fps": 24,
+      "records": [
+        {
+          "kind": "footage",
+          "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+          "source": {
+            "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "footageMissing": false
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 0.7916666666666666
+              },
+              {
+                "time": 0.20833333333333337,
+                "value": 1
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "audioEnabled": false,
+          "timeRemapEnabled": true,
+          "inPoint": 0,
+          "outPoint": 0.20833333333333337
+        }
+      ],
+      "layers": {}
+    },
+    {
+      "name": "Felinema shot 4",
+      "width": 320,
+      "height": 180,
+      "pixelAspect": 1,
+      "duration": 0.29166666666666674,
+      "fps": 24,
+      "records": [
+        {
+          "kind": "footage",
+          "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+          "source": {
+            "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "footageMissing": false
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 1
+              },
+              {
+                "time": 0.29166666666666674,
+                "value": 1.2916666666666667
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "audioEnabled": false,
+          "timeRemapEnabled": true,
+          "inPoint": 0,
+          "outPoint": 0.29166666666666674
+        }
+      ],
+      "layers": {}
+    },
+    {
+      "name": "Felinema shot 5",
+      "width": 320,
+      "height": 180,
+      "pixelAspect": 1,
+      "duration": 0.20833333333333326,
+      "fps": 24,
+      "records": [
+        {
+          "kind": "footage",
+          "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+          "source": {
+            "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "footageMissing": false
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 1.2916666666666667
+              },
+              {
+                "time": 0.20833333333333326,
+                "value": 1.5
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "audioEnabled": false,
+          "timeRemapEnabled": true,
+          "inPoint": 0,
+          "outPoint": 0.20833333333333326
+        }
+      ],
+      "layers": {}
+    },
+    {
+      "name": "Felinema shot 6",
+      "width": 320,
+      "height": 180,
+      "pixelAspect": 1,
+      "duration": 0.29166666666666674,
+      "fps": 24,
+      "records": [
+        {
+          "kind": "footage",
+          "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+          "source": {
+            "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "footageMissing": false
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 1.5
+              },
+              {
+                "time": 0.29166666666666674,
+                "value": 1.7916666666666667
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "audioEnabled": false,
+          "timeRemapEnabled": true,
+          "inPoint": 0,
+          "outPoint": 0.29166666666666674
+        }
+      ],
+      "layers": {}
+    },
+    {
+      "name": "Felinema shot 7",
+      "width": 320,
+      "height": 180,
+      "pixelAspect": 1,
+      "duration": 0.20833333333333326,
+      "fps": 24,
+      "records": [
+        {
+          "kind": "footage",
+          "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+          "source": {
+            "name": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "path": "/workspace/felinema-next-branding/docs/demo/v7/ae-vignette/source.mp4",
+            "footageMissing": false
+          },
+          "props": {
+            "ADBE Anchor Point": {
+              "name": "ADBE Anchor Point",
+              "matchName": "ADBE Anchor Point",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Position": {
+              "name": "ADBE Position",
+              "matchName": "ADBE Position",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": [
+                160,
+                90
+              ],
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Scale": {
+              "name": "ADBE Scale",
+              "matchName": "ADBE Scale",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            },
+            "ADBE Opacity": {
+              "name": "ADBE Opacity",
+              "matchName": "ADBE Opacity",
+              "propertyType": "PROPERTY",
+              "propertyValueType": "OneD",
+              "hasMin": true,
+              "hasMax": true,
+              "minValue": 0,
+              "maxValue": 10000,
+              "value": null,
+              "keys": [],
+              "numKeys": 0
+            }
+          },
+          "text": {
+            "name": "ADBE Text Document",
+            "matchName": "ADBE Text Document",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "SHAPE_OR_TEXT",
+            "hasMin": false,
+            "hasMax": false,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": {},
+            "keys": [],
+            "numKeys": 0
+          },
+          "remap": {
+            "name": "ADBE Time Remapping",
+            "matchName": "ADBE Time Remapping",
+            "propertyType": "PROPERTY",
+            "propertyValueType": "OneD",
+            "hasMin": true,
+            "hasMax": true,
+            "minValue": 0,
+            "maxValue": 10000,
+            "value": null,
+            "keys": [
+              {
+                "time": 0,
+                "value": 1.7916666666666667
+              },
+              {
+                "time": 0.20833333333333326,
+                "value": 2
+              }
+            ],
+            "numKeys": 2
+          },
+          "effects": [],
+          "masks": [],
+          "canSetTimeRemapEnabled": true,
+          "audioEnabled": false,
+          "timeRemapEnabled": true,
+          "inPoint": 0,
+          "outPoint": 0.20833333333333326
+        }
+      ],
+      "layers": {}
+    }
+  ],
+  "saved": [
+    "/workspace/felinema-next-branding/docs/demo/v7/ae-property-readback/not-an-actual-project.aep"
+  ],
+  "quit": true,
+  "dialogs": [
+    "begin",
+    "end"
+  ]
+}
