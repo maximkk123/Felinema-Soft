@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="12.431" timestamp="2026-10-17T22:11:19.349812+00:00" hostname="289de4c015c2"><testcase classname="tests.test_story_reference_execution_v7" name="test_completed_story_transfer_preserves_rhythm_montage_and_all_native_media" time="11.925"><failure message="ValueError: Неизвестная native cache directory; перенос не угадывает её смысл.">measured = ({'cache_hit': False, 'cost': {'api_usd': 0, 'local_compute_seconds': 0.608, 'paid_requests': 0}, 'coverage': {'all_fr...mExecution(mode='repeat_within_block', transition='crossfade', transition_seconds=0.05, accepted_mapping_digest=None)))
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-147/test_completed_story_transfer_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f6dc656ebd0&gt;
+
+    def test_completed_story_transfer_preserves_rhythm_montage_and_all_native_media(measured, tmp_path, monkeypatch):
+        from studio.store import Store
+        from studio.runtime import atomic_json
+        from studio.story_job_archives import ExportRequest, export_job, import_job_archive
+        _, _, binding = measured
+        config = config_for(binding)
+        config.reference_profiles[0].execution.transition = 'crossfade'
+        config.reference_profiles[0].execution.transition_seconds = .05
+        config = accept(config, tmp_path)
+        source = Store(tmp_path)
+        job = source.enqueue({'mode': 'story', 'config': config.model_dump()})
+        config = StoryConfig.model_validate(job['config'])
+        root = tmp_path/'jobs'/job['id']; root.mkdir(parents=True)
+        atomic_json(root/'config.json', {'mode': 'story', 'kind': 'automatic', 'config': config.model_dump(), 'execution_context': {}})
+        first = run_story(config, root, JobContext(tmp_path, job['id'], source.asset, lambda: False, lambda *_: None))
+        source.finish_job(job['id'], 'completed', result=first)
+&gt;       exported = export_job(source, job['id'], ExportRequest())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_story_reference_execution_v7.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+store = &lt;studio.store.Store object at 0x7f6dc65cfa40&gt;
+ident = 'd4559ef216464578929be879b9bfcef3'
+request = ExportRequest(include_reference_sources=False)
+
+    def export_job(store,ident,request:ExportRequest):
+        from .job_revisions import _edit_lock
+        from autotube.story import _restore_completed_story
+        directory=store.directory;job=store.job(ident);root=directory/'jobs'/ident
+        source={key:job[key] for key in ('id','mode','kind','revision','config','execution_context')}
+        config=_supported(source)
+        if job['status']!='completed':raise Conflict('Для переносимого архива нужен завершённый Story.')
+        with _edit_lock(root):
+            completed=_restore_completed_story(config,root,JobContext(directory,ident,store.asset,lambda:False,lambda *_:None))
+            if completed is None:raise ValueError('Нет проверенного completion исходного Story.')
+            try:receipt=_json(contained_file(root,'cache-inputs.json').read_bytes())
+            except FileNotFoundError:raise ValueError('В старом результате нет точного списка cache inputs. Сначала выполните обычную cache-only пересборку в новое задание; генерация не нужна.') from None
+            if receipt.get('schema_version')!=1 or receipt.get('scope')!='exact_native_story_cache_dependencies':raise ValueError('Версия cache receipt не поддерживается.')
+            canonical={key:value for key,value in receipt.items() if key!='digest'}
+            if hashlib.sha256(json.dumps(canonical,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()!=receipt['digest']:raise ValueError('Cache receipt повреждён.')
+            contents={};files=[];blobs={};entries=[]
+            for row in receipt['entries']:
+                relative=row['directory']
+&gt;               if not CACHE_DIR.fullmatch(relative):raise ValueError('Неизвестная native cache directory; перенос не угадывает её смысл.')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               ValueError: Неизвестная native cache directory; перенос не угадывает её смысл.
+
+studio/story_job_archives.py:173: ValueError</failure></testcase></testsuite></testsuites>

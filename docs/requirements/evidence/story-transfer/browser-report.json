@@ -1,18 +1,18 @@
 {
   "scope": "Standalone Story revision ZIP, fresh immediate cache_only. Procedural motion is not AI object motion or paid visual quality evidence.",
   "exported": {
-    "archive_id": "a1b85696ae2645c2a1016789e427f0ad",
-    "sha256": "24dbde470b8ec8b36271c73585c3bbbd43c4f57142a3f2509fdaa6d1ca1524f7",
-    "bytes": 2105095,
-    "manifest_digest": "8a60efd031918f4f2bbb7d3a265c9804f3292208f4958e517cb303749f125a55",
+    "archive_id": "04a3dc9f392947bbb6b714d7828ac751",
+    "sha256": "74e4062af24b8b73f774791bb03eabc283b408fdf1141cfbf3e8f3e459295f9b",
+    "bytes": 2105098,
+    "manifest_digest": "1e4ee1780c9dc980a38562351745dabffa6eca2161ff7b62ef34d2229a82e331",
     "cache_entries": 9,
     "paid_calls": 0,
-    "url": "/api/story/archives/exports/a1b85696ae2645c2a1016789e427f0ad"
+    "url": "/api/story/archives/exports/04a3dc9f392947bbb6b714d7828ac751"
   },
   "inspected": {
-    "archive_sha256": "24dbde470b8ec8b36271c73585c3bbbd43c4f57142a3f2509fdaa6d1ca1524f7",
-    "manifest_digest": "8a60efd031918f4f2bbb7d3a265c9804f3292208f4958e517cb303749f125a55",
-    "source_job_id": "6388e94d566a4a23b788672123aa6d7c",
+    "archive_sha256": "74e4062af24b8b73f774791bb03eabc283b408fdf1141cfbf3e8f3e459295f9b",
+    "manifest_digest": "1e4ee1780c9dc980a38562351745dabffa6eca2161ff7b62ef34d2229a82e331",
+    "source_job_id": "55d6760ae4274fada71899c277d2f3a6",
     "title": "Перенос готового Story",
     "cache_entries": 9,
     "profiles_included": true,
@@ -21,14 +21,14 @@
     "paid_calls": 0,
     "source_files_preserved": true,
     "ready_to_generate": false,
-    "upload_id": "480c2c5cb4d04e919953774a309c07b2"
+    "upload_id": "ee82bb2207cc4c96990a54aa4e6d788e"
   },
-  "imported_job_id": "43a8f86ddd8548b6b8964ed62b5107bc",
-  "rebuilt_job_id": "c92b8c0cb7d74582aee66f090ee35dab",
+  "imported_job_id": "8ac380681e8346f28f2deadd6126bbda",
+  "rebuilt_job_id": "de403a0340514a33a506c92029e0b25d",
   "reference_profile": {
-    "id": "a2d0045b00c8f46ebafa211a672263dec4ec8cab40b479b52013714a733f148f",
+    "id": "9cbed17ba5b3ded303542cb6af2dc7c2f7ecde1be30b2596778ea44dda1221d1",
     "revision": 1,
-    "digest": "ec8a4025aaea6a28a269092f70c28e669f936e64dfe2139b6f6b7af99dd9a2e9"
+    "digest": "96872be9b389857d31c8eb89a47b28d25249a4dcf7da47d20a13c7772b285ec3"
   },
   "cache_hits": {
     "audio": 2,

@@ -896,3 +896,25 @@ edited revision history, прежние C2.9 approvals и local model identities
 это атомарность по файлам/retry, не общая транзакция. Windows end-to-end, paid API/4K
 остаются непроверенными. Полный проект по ТЗ не объявляется готовым; root объединяет
 scoped commits после freeze и продолжает остальные обязательные пункты.
+
+### 2026-10-17 — merged native Story transfer and executable reference rhythm
+
+- Integrated completed Story revision ZIP and exact cache dependency recording
+  without losing existing factual-spoken, publisher or reference-rhythm code.
+- Merged backend scenario group: 81 passed / 204.30 s. Three actual Chromium
+  scenarios passed with no skips in separate fresh stores: Story ZIP transfer,
+  reference profile transfer and executable rhythm. Portable browser runner now
+  creates the required second API/store automatically.
+- Added a combined real-media regression. It first reproduced refusal to export
+  a completed Story containing native `reference-montage` cache; the explicit
+  cache-directory contract now includes that existing type. Fresh import and
+  immediate cache-only rebuild passed /15.84 s with unchanged full PCM, image
+  and montage SHA, crossfade and fully decoded video/audio.
+- Evidence: docs/demo/v7/story-transfer-integration, story-transfer-merged.xml,
+  story-transfer-rhythm-first.xml and story-transfer-rhythm-final.xml. Synthetic
+  procedural media are not evidence of neural object animation quality.
+- The prior integration commit 4196051 is safely pushed to the development
+  branch; receipt is in docs/demo/v7/release-receipts/git-integration-checkpoint.json.
+  Main/release publication is separate and still awaits all release checks.
+- Next: active-course editing, reviewed publisher export and sealed factual
+  transfer; final Ubuntu release rerun is in progress. Full V7 remains incomplete.

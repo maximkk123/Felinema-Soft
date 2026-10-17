@@ -95,3 +95,10 @@ Chromium: `frontend/tests/story-job-archives-v7.spec.ts`, два независ�
 import → немедленный cache_only: 2 audio / 2 image / 2 motion hits. Narration и все
 image/voice/clip SHA совпадают; готовый H.264/AAC MP4 полностью декодирован с audio.
 Артефакты и фактические отчёты: `docs/requirements/evidence/story-transfer/`.
+
+После интеграции с исполняемым ритмом добавлен native cache `reference-montage`.
+Отдельный объединённый сценарий переносит готовый Story с принятым crossfade в
+чистую базу: полная PCM-озвучка, image SHA и montage SHA совпадают, монтаж берётся
+из перенесённого кэша, MP4 с обеими дорожками полностью декодируется. Исходное
+видео референса для этого не требуется. Первый отказ и исправленный прогон
+сохранены в `docs/demo/v7/story-transfer-rhythm-{first,final}.xml`.

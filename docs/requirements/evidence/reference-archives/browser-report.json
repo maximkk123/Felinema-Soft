@@ -1,23 +1,23 @@
 {
   "scope": "Actual ZIP export, fresh store inspect/explicit accept, exact old approval digests, local asset mapping, new local Story and later cache-only. Existing production media are not transported by this archive.",
   "exported": {
-    "archive_id": "f723c6062f94462f81b14a7d790c8331",
-    "sha256": "6576d3b88cf86671202a1a24819b7fa476f0717261085062bbe6b165624ba88c",
+    "archive_id": "eb81c3d625d74f268862045cae65dabe",
+    "sha256": "6046a264d98c4b889e3102a56b9a4e57492754bd19738bc5b67f478871ccbe3c",
     "bytes": 6741,
-    "manifest_digest": "f85e00c718c991706e0501c53f025b1a03ef64d3d32c1975576835cd3e910fec",
+    "manifest_digest": "3d55097daf6f3d07b1504de23c6bf72477aa3ce7e9bc93a28c7eba40816a9673",
     "profiles": 1,
     "revisions": 2,
     "source_media_included": 1,
     "paid_calls": 0,
-    "url": "/api/story/references/archives/exports/f723c6062f94462f81b14a7d790c8331"
+    "url": "/api/story/references/archives/exports/eb81c3d625d74f268862045cae65dabe"
   },
   "inspected": {
-    "archive_sha256": "6576d3b88cf86671202a1a24819b7fa476f0717261085062bbe6b165624ba88c",
-    "manifest_digest": "f85e00c718c991706e0501c53f025b1a03ef64d3d32c1975576835cd3e910fec",
+    "archive_sha256": "6046a264d98c4b889e3102a56b9a4e57492754bd19738bc5b67f478871ccbe3c",
+    "manifest_digest": "3d55097daf6f3d07b1504de23c6bf72477aa3ce7e9bc93a28c7eba40816a9673",
     "profile_count": 1,
     "profiles": [
       {
-        "id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revisions": 2,
         "title": "Гавань — вторая версия",
         "source_sha256": "fd2c78290a59dc96c56f28e1662ca0ed443cd6dc59d7f7b893f1ae4a886cfc49"
@@ -25,9 +25,9 @@
     ],
     "bindings": [
       {
-        "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revision": 1,
-        "digest": "964531ba700f246b848994ed28d53269709293c79206b8d7738d5cc311d6fc07",
+        "digest": "fe5ff49530c45311f31aabbf2d3c389ca76c74cf3f5ed285decd11fb21eff587",
         "fields": [
           "palette"
         ],
@@ -36,9 +36,9 @@
         ]
       },
       {
-        "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revision": 2,
-        "digest": "f5e2ea396eee233c23bf29ab6bd8d52f1e438f657bd4bc0e94486ebdfcc15696",
+        "digest": "85b08338c6c3eb7d2b46f1e79a9df6026fd66907976ffd443aa815e10a0a7b60",
         "fields": [
           "palette"
         ],
@@ -53,18 +53,18 @@
     "requires_explicit_acceptance": true,
     "paid_calls": 0,
     "story_media_cache_included": false,
-    "upload_id": "7f48d7c7f0b94d66a144a70bbb01743f"
+    "upload_id": "bec728793bc549a5970a023c6faa8f15"
   },
   "imported": {
-    "archive_sha256": "6576d3b88cf86671202a1a24819b7fa476f0717261085062bbe6b165624ba88c",
-    "manifest_digest": "f85e00c718c991706e0501c53f025b1a03ef64d3d32c1975576835cd3e910fec",
-    "accepted_at": "2026-10-17T21:45:08.492994+00:00",
+    "archive_sha256": "6046a264d98c4b889e3102a56b9a4e57492754bd19738bc5b67f478871ccbe3c",
+    "manifest_digest": "3d55097daf6f3d07b1504de23c6bf72477aa3ce7e9bc93a28c7eba40816a9673",
+    "accepted_at": "2026-10-17T22:09:58.242339+00:00",
     "authentication": "external_history_not_authenticated",
     "bindings": [
       {
-        "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revision": 1,
-        "digest": "964531ba700f246b848994ed28d53269709293c79206b8d7738d5cc311d6fc07",
+        "digest": "fe5ff49530c45311f31aabbf2d3c389ca76c74cf3f5ed285decd11fb21eff587",
         "fields": [
           "palette"
         ],
@@ -73,9 +73,9 @@
         ]
       },
       {
-        "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+        "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
         "revision": 2,
-        "digest": "f5e2ea396eee233c23bf29ab6bd8d52f1e438f657bd4bc0e94486ebdfcc15696",
+        "digest": "85b08338c6c3eb7d2b46f1e79a9df6026fd66907976ffd443aa815e10a0a7b60",
         "fields": [
           "palette"
         ],
@@ -85,7 +85,7 @@
       }
     ],
     "source_asset_ids_by_sha256": {
-      "fd2c78290a59dc96c56f28e1662ca0ed443cd6dc59d7f7b893f1ae4a886cfc49": "c5bca389b19746469a7a5cf8bab9e76a"
+      "fd2c78290a59dc96c56f28e1662ca0ed443cd6dc59d7f7b893f1ae4a886cfc49": "c488f5ed47064eac82c3ff577ae0f66a"
     },
     "profile_count": 1,
     "paid_calls": 0,
@@ -93,9 +93,9 @@
   },
   "bindings": [
     {
-      "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+      "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
       "revision": 1,
-      "digest": "964531ba700f246b848994ed28d53269709293c79206b8d7738d5cc311d6fc07",
+      "digest": "fe5ff49530c45311f31aabbf2d3c389ca76c74cf3f5ed285decd11fb21eff587",
       "fields": [
         "palette"
       ],
@@ -104,9 +104,9 @@
       ]
     },
     {
-      "profile_id": "b66ffe6e2e881a51f8d0ceaa34ab952f1b1148c8f34c020f53d4e2b4e1d30d84",
+      "profile_id": "93954709500803ec96f0290acc11a217f83d3ffcaa058e74697569c4e93da0ce",
       "revision": 2,
-      "digest": "f5e2ea396eee233c23bf29ab6bd8d52f1e438f657bd4bc0e94486ebdfcc15696",
+      "digest": "85b08338c6c3eb7d2b46f1e79a9df6026fd66907976ffd443aa815e10a0a7b60",
       "fields": [
         "palette"
       ],

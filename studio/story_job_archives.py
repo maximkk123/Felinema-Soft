@@ -27,7 +27,7 @@ from .story_reference_archives import (Strict,Blob,MAX_BYTES,MAX_MANIFEST,SHA,
 from .story_reference_analysis import file_hash,digest
 
 NATIVE_FILE=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,180}$')
-CACHE_DIR=re.compile(r'^(?:image|motion|voice|voice/phrase-cache|hook-voice|hook-voice/phrase-cache|prepared-script|thumbnail-source|stages/[a-z][a-z0-9_-]{0,70})/[a-f0-9]{64}$')
+CACHE_DIR=re.compile(r'^(?:image|motion|reference-montage|voice|voice/phrase-cache|hook-voice|hook-voice/phrase-cache|prepared-script|thumbnail-source|stages/[a-z][a-z0-9_-]{0,70})/[a-f0-9]{64}$')
 SUFFIXES={'.json','.mp4','.wav','.png','.jpg','.srt','.vtt','.ass','.diff','.ffconcat'}
 
 

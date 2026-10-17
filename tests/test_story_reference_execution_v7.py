@@ -230,3 +230,53 @@ def test_imported_profile_keeps_explicit_rhythm_and_runs_without_source_video(me
         assert execution['plan']['transition'] == 'crossfade'
         assert execution['source_audio_used'] is False and execution['source_media_inserted'] is False
     subprocess.run([ffmpeg(), '-v', 'error', '-xerror', '-i', str(destination/'repeat/output.mp4'), '-f', 'null', '-'], check=True, capture_output=True)
+
+
+def test_completed_story_transfer_preserves_rhythm_montage_and_all_native_media(measured, tmp_path, monkeypatch):
+    from studio.store import Store
+    from studio.runtime import atomic_json
+    from studio.story_job_archives import ExportRequest, export_job, import_job_archive
+    _, _, binding = measured
+    config = config_for(binding)
+    config.reference_profiles[0].execution.transition = 'crossfade'
+    config.reference_profiles[0].execution.transition_seconds = .05
+    config = accept(config, tmp_path)
+    source = Store(tmp_path)
+    job = source.enqueue({'mode': 'story', 'config': config.model_dump()})
+    config = StoryConfig.model_validate(job['config'])
+    root = tmp_path/'jobs'/job['id']; root.mkdir(parents=True)
+    atomic_json(root/'config.json', {'mode': 'story', 'kind': 'automatic', 'config': config.model_dump(), 'execution_context': {}})
+    first = run_story(config, root, JobContext(tmp_path, job['id'], source.asset, lambda: False, lambda *_: None))
+    source.finish_job(job['id'], 'completed', result=first)
+    exported = export_job(source, job['id'], ExportRequest())
+    path = tmp_path/'cache/story-archives/exports'/(exported['archive_id']+'.zip')
+    target = Store(tmp_path/'fresh')
+    imported = import_job_archive(target, path, expected_sha256=exported['sha256'], accept_external_history=True)['job']
+    assert target.assets() == []
+    from fastapi.testclient import TestClient
+    from studio.api import create_app
+    from uuid import uuid4
+    with TestClient(create_app(target.directory), headers={'X-Felinema': '1'}) as client:
+        response = client.post('/api/story/jobs/'+imported['id']+'/rebuild', json={
+            'config': imported['config'], 'request_id': str(uuid4())})
+    assert response.status_code == 200, response.text
+    queued = response.json()
+    def forbidden(*a, **k):
+        pytest.fail('Portable rhythm rebuild must use the original native materials')
+    monkeypatch.setattr('autotube.story._local_speech', forbidden)
+    monkeypatch.setattr('autotube.illustrations.render_illustration', forbidden)
+    monkeypatch.setattr('studio.story_reference_analysis._Session.run', forbidden)
+    output = target.directory/'jobs'/queued['id']
+    rebuilt = run_story(StoryConfig.model_validate(queued['config']), output,
+        JobContext(target.directory, queued['id'], target.asset, lambda: False, lambda *_: None))
+    assert rebuilt['duration'] == first['duration']
+    assert file_hash(output/'narration.wav') == file_hash(root/'narration.wav')
+    assert rebuilt['cache_hits']['audio'] == rebuilt['cache_hits']['images'] == 2
+    for before, after in zip(first['plan']['scenes'], rebuilt['plan']['scenes']):
+        assert after['source_narration'] == before['source_narration']
+        assert after['reference_execution']['cached']
+        assert after['reference_execution']['sha256'] == before['reference_execution']['sha256']
+        assert after['reference_execution']['plan']['transition'] == 'crossfade'
+        assert after['image']['sha256'] == before['image']['sha256']
+    subprocess.run([ffmpeg(), '-v', 'error', '-xerror', '-i', str(output/'output.mp4'),
+                    '-map', '0:v:0', '-map', '0:a:0', '-f', 'null', '-'], check=True, capture_output=True)
