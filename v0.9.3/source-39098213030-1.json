@@ -1,0 +1,50 @@
+{
+  "checks": "failure",
+  "commit": "e91430de9bfe122479a71285acde046156c83767",
+  "kind": "source",
+  "native_proofs": [],
+  "progress": {
+    "checkpoints": [],
+    "rejected": 0
+  },
+  "publication": "skipped",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39098213030/attempts/1",
+  "schema": 1,
+  "tag": "v0.9.3",
+  "test_execution": {
+    "rejected": 0,
+    "snapshots": []
+  },
+  "tests": {
+    "failures": [
+      {
+        "artifact_path": "source/source-evidence-39098213030-1/source-tests.xml",
+        "class": "tests.test_native_cutout_layers_v7",
+        "diagnostic": "assert np.float64(246.0) == 231.23076923076923 ± 10\n  \n  comparison failed\n  Obtained: 246.0\n  Expected: 231.23076923076923 ± 10\nmedia = (PosixPath('/tmp/pytest-of-runner/pytest-0/test_off_frame_interval_curves0'), {'cutout': {'category': 'image', 'hash':...tion': 2.5, 'audio_start_time': 0.0, 'bytes': 27212, ...}, ...}}, <studio.runtime.JobContext object at 0x7f86d9f74980>)\n\n    def test_off_frame_interval_curves_share_composition_grid(media):\n        root,assets,ctx=media\n        cfg=ProjectConfig(clips=[{'asset_id':'source','end':1}],format='16:9',resolution=360,fps=24,normalize=False,\n            overlays=[{'asset_id':'cutout','role':'author_cutout','start':.26,'end':.78,\n                'keyframes':[key(0,x=.1,y=.1,width=.1),key(.52,x=.4,y=.1,width=.4,opacity=.4)]}])\n        execute(cfg,'export',root/'off-frame',ctx)\n        path=root/'off-frame/output.mp4'\n        def at_frame(n):\n            raw=subprocess.check_output([ffmpeg(),'-hide_banner','-loglevel','error','-i',str(path),'-vf',f'select=eq(n\\\\,{n})','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])\n            return np.frombuffer(raw,dtype=np.uint8).reshape(360,640,3)\n        assert not red(at_frame(6)).any()\n        assert not red(at_frame(19)).any()\n        for n in (7,12,18):\n            pixels=at_frame(n);ys,xs=np.where(red(pixels))\n            u=(n/24-.26)/.52;scale=.1+.3*u\n            assert xs.mean()==pytest.approx(640*scale*1.5,abs=3)\n            assert xs.max()-xs.min()+1==pytest.approx(640*scale*.96,abs=5)\n            # RGB alpha on a black background. Ignore antialiased edges.\n>           assert np.percentile(pixels[ys,xs,0],75)==pytest.approx(240*(1-.6*u),abs=10)\nE           assert np.float64(246.0) == 231.23076923076923 ± 10\nE             \nE             comparison failed\nE             Obtained: 246.0\nE             Expected: 231.23076923076923 ± 10\n\ntests/test_native_cutout_layers_v7.py:159: AssertionError",
+        "test": "test_off_frame_interval_curves_share_composition_grid"
+      },
+      {
+        "artifact_path": "source/source-evidence-39098213030-1/source-tests.xml",
+        "class": "tests.test_native_mask_transitions_v7",
+        "diagnostic": "assert 8.283057002314814 < 5\n +  where 8.283057002314814 = error(array([[[255,  23,   0],\\n        [255,  23,   0],\\n        [255,  23,   0],\\n        ...,\\n        [255,  23,   0],\\n     ...    ...,\\n        [255,  23,   0],\\n        [255,  23,   0],\\n        [255,  23,   0]]], shape=(360, 640, 3), dtype=uint8), array([[[253,   0,   0],\\n        [253,   0,   0],\\n        [253,   0,   0],\\n        ...,\\n        [253,   0,   0],\\n     ...    ...,\\n        [253,   0,   0],\\n        [253,   0,   0],\\n        [253,   0,   0]]], shape=(360, 640, 3), dtype=uint8))\nmedia = (PosixPath('/tmp/pytest-of-runner/pytest-0/test_actual_mask_endpoints_mot0'), {'alpha': {'category': 'image', 'hash': ...model='', local_endpoint='http://127.0.0.1:11434/v1', approved=False, budget_usd=2, request_estimate=0, generation=0)))\n\n    def test_actual_mask_endpoints_motion_tail_progress_music_and_cache(media):\n        root,assets,ctx,cfg=media\n        first=execute(cfg,'export',root/'linear',ctx)\n        a,b,out=frames(root/'out.mp4'),frames(root/'in.mp4'),frames(root/'linear/output.mp4')\n        assert len(out)==84 #2+2-.5s,24fps\n>       assert error(out[0],a[0])<5\nE       assert 8.283057002314814 < 5\nE        +  where 8.283057002314814 = error(array([[[255,  23,   0],\\n        [255,  23,   0],\\n        [255,  23,   0],\\n        ...,\\n        [255,  23,   0],\\n     ...    ...,\\n        [255,  23,   0],\\n        [255,  23,   0],\\n        [255,  23,   0]]], shape=(360, 640, 3), dtype=uint8), array([[[253,   0,   0],\\n        [253,   0,   0],\\n        [253,   0,   0],\\n        ...,\\n        [253,   0,   0],\\n     ...    ...,\\n        [253,   0,   0],\\n        [253,   0,   0],\\n        [253,   0,   0]]], shape=(360, 640, 3), dtype=uint8))\n\ntests/test_native_mask_transitions_v7.py:56: AssertionError",
+        "test": "test_actual_mask_endpoints_motion_tail_progress_music_and_cache"
+      },
+      {
+        "artifact_path": "source/source-evidence-39098213030-1/source-tests.xml",
+        "class": "tests.test_native_mask_transitions_v7",
+        "diagnostic": "y='draft';cfg.transition_duration=.25\n        cfg.mask_transition.asset_id='alpha';cfg.mask_transition.channel='alpha'\n        result=execute(cfg,'export',root/'4k-alpha',ctx)\n        assert (result['verification']['width'],result['verification']['height'])==(3840,2160)\n        assert result['verification']['actual_seconds']==pytest.approx(10/24,abs=.02)\n        cfg.resolution=360;cfg.clips=[{'asset_id':'out','end':1},{'asset_id':'in','end':1,'transition_before':'cut'},{'asset_id':'out','end':1}]\n        result=execute(cfg,'export',root/'mixed-chain',ctx)\n        assert result['verification']['actual_seconds']==pytest.approx(2.75,abs=.02)\n        report=json.loads((root/'mixed-chain/mask-transitions.json').read_text())\n        assert len(report['boundaries'])==1 and report['boundaries'][0]['incoming_span']==2\n        cfg.clips[1].transition_before='inherit'\n        execute(cfg,'export',root/'two-overlaps',ctx)\n        complete=frames(root/'two-overlaps/output.mp4')\n>       assert len(complete)==60 and error(complete[-1],frames(root/'out.mp4')[23])<5\nE       assert (60 == 60 and 8.279225983796296 < 5)\nE        +  where 60 = len(array([[[[255,  23,   0],\\n         [255,  23,   0],\\n         [255,  23,   0],\\n         ...,\\n         [255,  23,   0],\\n...\\n         [255,  23,   0],\\n         [255,  23,   0],\\n         [255,  23,   0]]]], shape=(60, 360, 640, 3), dtype=uint8))\nE        +  and   8.279225983796296 = error(array([[[255,  23,   0],\\n        [255,  23,   0],\\n        [255,  23,   0],\\n        ...,\\n        [255,  23,   0],\\n     ...    ...,\\n        [255,  23,   0],\\n        [255,  23,   0],\\n        [255,  23,   0]]], shape=(360, 640, 3), dtype=uint8), array([[[253,   0,   0],\\n        [253,   0,   0],\\n        [253,   0,   0],\\n        ...,\\n        [253,   0,   0],\\n     ...    ...,\\n        [253,   0,   0],\\n        [253,   0,   0],\\n        [253,   0,   0]]], shape=(360, 640, 3), dtype=uint8))\n\ntests/test_native_mask_transitions_v7.py:150: AssertionError",
+        "test": "test_actual_alpha_4k_and_mixed_cut_chain"
+      }
+    ],
+    "reports": [
+      {
+        "artifact_path": "source/source-evidence-39098213030-1/source-tests.xml",
+        "failures": 3,
+        "name": "source-tests.xml",
+        "sha256": "35016231b385534919def0d6cd2f3fa9c9d00badd75f3e1b6188da26659cb0df",
+        "skipped": 2,
+        "tests": 2039
+      }
+    ]
+  }
+}
