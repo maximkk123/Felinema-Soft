@@ -28,7 +28,7 @@ jobs:
           root = Path.cwd()
           commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True, timeout=10).strip()
           branch = 'codex/windows-package-diagnostic-0.9.3'
-          baseline = '295dd38ff62b380b492eaf55055fe0522139edfe'
+          baseline = '5a5c1d352709df74fce6ca22638d180e5dabf004'
           repo, run, attempt = (os.environ[key] for key in ('GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT'))
           if (os.environ['GITHUB_REF_NAME'] != branch or os.environ['GITHUB_SHA'] != commit
                   or not re.fullmatch(r'[a-f0-9]{40}', commit)
@@ -184,6 +184,24 @@ jobs:
           $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--smoke-test','--smoke-seconds','3','--data-dir',"$env:RUNNER_TEMP/felinema-gui") -PassThru
           if (-not $process.WaitForExit(90000)) { $process.Kill(); throw 'Native GUI smoke timeout' }
           if ($process.ExitCode -ne 0) { throw "Native GUI smoke failed: $($process.ExitCode)" }
+      - name: Capture bounded application crash events after a GUI failure
+        if: failure() && steps.gui_smoke.outcome == 'failure'
+        timeout-minutes: 1
+        shell: pwsh
+        run: |
+          $events = @()
+          $queryStatus = 'complete'
+          try {
+            $events = @(Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1026; StartTime=(Get-Date).AddMinutes(-5)} -MaxEvents 30 -ErrorAction Stop)
+          } catch {
+            $queryStatus = 'unavailable'
+          }
+          $rows = @($events | Where-Object { $_.ProviderName -in @('Application Error','.NET Runtime') -and $_.Message -match '(?i)\bFelinema\.exe\b' } | Select-Object -First 5 | ForEach-Object {
+            $message = $_.Message
+            if ($message.Length -gt 4000) { $message = $message.Substring(0,4000) }
+            @{event_id=$_.Id;created_utc=$_.TimeCreated.ToUniversalTime().ToString('o');provider=$_.ProviderName;message=$message}
+          })
+          @{schema=1;query_status=$queryStatus;lookback_minutes=5;events=$rows} | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'felinema-gui-events.json')
       - name: Free Story using only packaged engines and voice
         id: story_smoke
         timeout-minutes: 6
@@ -215,6 +233,7 @@ jobs:
             dist/*.sha256
             ${{ runner.temp }}/felinema-smoke/logs
             ${{ runner.temp }}/felinema-gui/logs
+            ${{ runner.temp }}/felinema-gui-events.json
             ${{ runner.temp }}/felinema-story
             ${{ runner.temp }}/espeak-install.log
             ${{ runner.temp }}/windows-build.log
@@ -268,7 +287,7 @@ jobs:
           root = Path.cwd()
           commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True, timeout=10).strip()
           branch = 'codex/windows-package-diagnostic-0.9.3'
-          baseline = '295dd38ff62b380b492eaf55055fe0522139edfe'
+          baseline = '5a5c1d352709df74fce6ca22638d180e5dabf004'
           repo, run, attempt = (os.environ[key] for key in ('GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT'))
           if (os.environ['GITHUB_REF_NAME'] != branch or os.environ['GITHUB_SHA'] != commit
                   or not re.fullmatch(r'[a-f0-9]{40}', commit)
