@@ -57,6 +57,14 @@ RELEASE_JOBS = {'source', 'reuse-windows', 'windows', 'publish-source', 'publish
 RECOVERY_BRANCH = 'codex/release-recovery-v093'
 RECOVERY_WORKFLOW = '.github/workflows/release-recovery-v093.yml'
 RECOVERY_JOBS = {'recover'}
+RELEASE_COMMIT = 'e91430de9bfe122479a71285acde046156c83767'
+RELEASE_ASSETS = {
+    'Felinema-0.9.3-source.zip': 'source', 'Felinema-0.9.3-source.zip.sha256': 'checksum',
+    'Felinema-0.9.3-source-tests.xml': 'test_report', 'Felinema-0.9.3-source-manifest.json': 'manifest',
+    'Felinema-0.9.3-win32-AMD64.zip': 'portable', 'Felinema-0.9.3-win32-AMD64.zip.sha256': 'checksum',
+    'Felinema-0.9.3-Windows-x64-Setup.exe': 'installer', 'Felinema-0.9.3-Windows-x64-Setup.exe.sha256': 'checksum',
+    'Felinema-0.9.3-windows-tests.xml': 'test_report', 'Felinema-0.9.3-windows-manifest.json': 'manifest',
+}
 STAGES = STAGES | {'Install the Windows setup and verify the installed application': 'installer_smoke',
     'Record candidate workflow launch without claiming Windows results': 'candidate_started',
     'Save Windows candidate evidence without publishing a release': 'candidate_receipt',
@@ -517,6 +525,56 @@ def package_gui_annotations():
         return result | {'reason': 'annotations_unavailable'}
 
 
+def published_release_snapshot():
+    tag = 'v0.9.3'
+    result = {'tag': tag, 'commit': RELEASE_COMMIT, 'available': False, 'complete': False}
+    try:
+        reference = api(f'repos/{REPO}/git/ref/tags/{tag}')
+        target = reference.get('object', {})
+        if (reference.get('ref') != f'refs/tags/{tag}' or target.get('type') not in {'tag', 'commit'}
+                or not re.fullmatch(r'[0-9a-f]{40}', target.get('sha', ''))):
+            return result | {'reason': 'tag_identity_mismatch'}
+        if target['type'] == 'tag':
+            annotation = api(f'repos/{REPO}/git/tags/{target["sha"]}')
+            if annotation.get('sha') != target['sha'] or annotation.get('tag') != tag:
+                return result | {'reason': 'tag_identity_mismatch'}
+            target = annotation.get('object', {})
+        if target.get('type') != 'commit' or target.get('sha') != RELEASE_COMMIT:
+            return result | {'reason': 'tag_commit_mismatch'}
+        release = api(f'repos/{REPO}/releases/tags/{tag}')
+        url = f'https://github.com/{REPO}/releases/tag/{tag}'
+        if (release.get('tag_name') != tag or release.get('html_url') != url
+                or release.get('draft') is not False or release.get('prerelease') is not True
+                or not number(release.get('id'))):
+            return result | {'reason': 'release_identity_or_visibility_mismatch'}
+        rows = api(f'repos/{REPO}/releases/{release["id"]}/assets?per_page=100')
+        if not isinstance(rows, list) or len(rows) > 10:
+            return result | {'reason': 'asset_set_mismatch'}
+        assets, seen = [], set()
+        for row in rows:
+            name = row.get('name')
+            if name not in RELEASE_ASSETS or name in seen or not number(row.get('id')):
+                return result | {'reason': 'asset_identity_mismatch'}
+            seen.add(name)
+            download = f'https://github.com/{REPO}/releases/download/{tag}/{name}'
+            if (row.get('browser_download_url') != download
+                    or row.get('url') != f'https://api.github.com/repos/{REPO}/releases/assets/{row["id"]}'):
+                return result | {'reason': 'asset_url_mismatch'}
+            size = row.get('size')
+            digest = row.get('digest')
+            assets.append({'name': name, 'kind': RELEASE_ASSETS[name], 'id': row['id'],
+                'bytes': size if type(size) is int and 0 < size <= 10 * 1024**3 else None,
+                'sha256': digest[7:] if isinstance(digest, str) and re.fullmatch(r'sha256:[0-9a-f]{64}', digest) else None,
+                'state': row.get('state') if row.get('state') in {'uploaded', 'open', 'starter'} else 'unknown',
+                'download_url': download})
+        complete = seen == set(RELEASE_ASSETS) and all(row['state'] == 'uploaded' and row['bytes'] and row['sha256'] for row in assets)
+        return result | {'available': True, 'complete': bool(complete), 'release_id': release['id'],
+                         'release_url': url, 'prerelease': True, 'draft': False,
+                         'published_at': timestamp(release.get('published_at')), 'assets': sorted(assets, key=lambda row: row['name'])}
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return result | {'reason': 'metadata_unavailable'}
+
+
 def failed_source_engine():
     run_id, job_id = 39098213030, 117588936057
     commit = 'e91430de9bfe122479a71285acde046156c83767'
@@ -563,6 +621,7 @@ def main():
     parser.add_argument('--include-release-tag', choices=['v0.9.3'])
     parser.add_argument('--read-failed-source-engine', action='store_true')
     parser.add_argument('--include-release-recovery', metavar='COMMIT')
+    parser.add_argument('--include-published-release', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -575,6 +634,7 @@ def main():
     if args.include_release_recovery:
         result['release_recovery'] = snapshot(branch=RECOVERY_BRANCH, workflow=RECOVERY_WORKFLOW,
             job_names=RECOVERY_JOBS, expected_commit=args.include_release_recovery)
+    if args.include_published_release: result['published_release'] = published_release_snapshot()
     if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.read_package_story_failure:

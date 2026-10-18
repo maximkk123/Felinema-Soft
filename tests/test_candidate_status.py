@@ -11,6 +11,46 @@ import pytest
 from scripts import candidate_status as status
 
 
+@pytest.mark.parametrize('variant', ['complete', 'partial', 'missing_digest', 'wrong_tag', 'draft', 'foreign_asset', 'duplicate', 'wrong_url'])
+def test_published_release_snapshot_requires_immutable_tag_and_exact_uploaded_assets(monkeypatch, variant):
+    calls = []
+    def api(endpoint):
+        calls.append(endpoint)
+        if '/git/ref/tags/' in endpoint:
+            return {'ref': 'refs/tags/v0.9.3', 'object': {'type': 'tag', 'sha': 'a' * 40}}
+        if '/git/tags/' in endpoint:
+            return {'sha': 'a' * 40, 'tag': 'v0.9.3',
+                    'object': {'type': 'commit', 'sha': 'b' * 40 if variant == 'wrong_tag' else status.RELEASE_COMMIT}}
+        if '/releases/tags/' in endpoint:
+            return {'id': 123, 'tag_name': 'v0.9.3', 'draft': variant == 'draft', 'prerelease': True,
+                    'html_url': f'https://github.com/{status.REPO}/releases/tag/v0.9.3',
+                    'body': 'DO_NOT_COPY_SECRET', 'published_at': '2026-10-18T05:00:00Z'}
+        assert endpoint == f'repos/{status.REPO}/releases/123/assets?per_page=100'
+        rows = [{'id': index + 1, 'name': name, 'size': 100 + index, 'state': 'uploaded',
+                 'digest': 'sha256:' + 'c' * 64,
+                 'url': f'https://api.github.com/repos/{status.REPO}/releases/assets/{index + 1}',
+                 'browser_download_url': f'https://github.com/{status.REPO}/releases/download/v0.9.3/{name}',
+                 'label': 'DO_NOT_COPY_SECRET'} for index, name in enumerate(status.RELEASE_ASSETS)]
+        if variant == 'partial': rows = rows[:4]
+        if variant == 'missing_digest': rows[0]['digest'] = None
+        if variant == 'foreign_asset': rows[0]['name'] = 'DO_NOT_COPY_SECRET'
+        if variant == 'duplicate': rows[1] = dict(rows[0])
+        if variant == 'wrong_url': rows[0]['browser_download_url'] = 'https://other.invalid/DO_NOT_COPY_SECRET'
+        return rows
+    monkeypatch.setattr(status, 'api', api)
+    result = status.published_release_snapshot()
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result)
+    assert result['complete'] is (variant == 'complete')
+    if variant in {'complete', 'partial', 'missing_digest'}:
+        assert result['available'] and not result['draft'] and result['prerelease']
+        assert len(result['assets']) == (4 if variant == 'partial' else 10)
+        if variant == 'missing_digest': assert any(row['sha256'] is None for row in result['assets'])
+    else:
+        assert not result['available']
+        if variant == 'wrong_tag': assert len(calls) == 2
+        if variant == 'draft': assert len(calls) == 3
+
+
 @pytest.mark.parametrize('invalid', [None, 'run', 'job', 'logs'])
 def test_source_engine_only_reads_exact_failed_job_and_emits_versions(monkeypatch, invalid):
     calls = []
