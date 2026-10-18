@@ -1,0 +1,53 @@
+{
+  "baseline_commit": "fb72d834b18d4a45f226732aaa9d8c4dc90f4c6c",
+  "build_failure": null,
+  "commit": "490202a06beea85be70be85ce5bdcebbcbb3625e",
+  "diagnostic_only": true,
+  "full_tests": "not_run",
+  "kind": "windows-package-diagnostic",
+  "native_checks": "passed",
+  "native_proofs": [
+    {
+      "name": "desktop-smoke.json",
+      "sha256": "1f88adb89f2e9bb8236ad0bd155aa692dd6a24443324cd236b8a505ae94248be",
+      "status": "passed",
+      "verified": true
+    },
+    {
+      "name": "packaged-story-verification.json",
+      "sha256": "89037bc611dc07e7fe7a7bb2c67182c99a5ee23d503cfcaebff8cea2514a5279",
+      "status": "passed",
+      "verified": true
+    },
+    {
+      "name": "installer-smoke.json",
+      "sha256": "16abfa604c0f651d817a911cfc435a099cfadf3ff2e54f62562a3f46d8205ff9",
+      "status": "passed",
+      "verified": true
+    }
+  ],
+  "packaging_result": "success",
+  "publication": "not_requested",
+  "ref_name": "codex/windows-package-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39091457286",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39091457286/attempts/1",
+  "schema": 1,
+  "steps": {
+    "api_smoke": "success",
+    "checkout": "success",
+    "dependencies": "success",
+    "ffmpeg": "success",
+    "frontend": "success",
+    "gui_smoke": "success",
+    "installer_smoke": "success",
+    "node": "success",
+    "package": "success",
+    "python": "success",
+    "story_smoke": "success",
+    "uv": "success",
+    "version": "success",
+    "voice": "success"
+  },
+  "story_failure": null
+}
