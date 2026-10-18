@@ -106,28 +106,59 @@ def main():
     parser.add_argument('--check-result', required=True)
     parser.add_argument('--publish-result', required=True)
     parser.add_argument('--evidence', type=Path, required=True)
+    parser.add_argument('--candidate', action='store_true',
+                        help='Record a checked branch candidate without claiming release publication')
+    parser.add_argument('--started', action='store_true',
+                        help='Record only that the candidate workflow launched, before Windows results exist')
     parser.add_argument('--include-test-diagnostics', action='store_true',
                         help='Include redacted bounded failures from this workflow synthetic test suite only')
     args = parser.parse_args()
     repo, tag = os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_REF_NAME']
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
-    if not re.fullmatch(r'v\d+\.\d+\.\d+', tag) or not run.isdecimal() or not attempt.isdecimal():
+    ref_pattern = r'codex/windows-release-[A-Za-z0-9][A-Za-z0-9._-]{0,99}' if args.candidate else r'v\d+\.\d+\.\d+'
+    if (not re.fullmatch(ref_pattern, tag) or not re.fullmatch(r'[1-9][0-9]{0,29}', run)
+            or not re.fullmatch(r'[1-9][0-9]{0,5}', attempt)
+            or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo)):
         raise ValueError('Invalid receipt identity')
+    if args.candidate and (args.kind != 'windows' or args.publish_result != 'not_requested'):
+        raise ValueError('Candidate receipts cannot claim a published release')
+    if args.started and (not args.candidate or args.check_result != 'in_progress'):
+        raise ValueError('Start receipts require an in-progress candidate workflow')
     root = Path(__file__).resolve().parents[1]
     commit = git('rev-parse', 'HEAD', cwd=root).stdout.strip()
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise ValueError('Invalid receipt commit')
+    if args.started:
+        event = os.environ.get('GITHUB_EVENT_NAME')
+        if event not in ('push', 'workflow_dispatch'):
+            raise ValueError('Invalid candidate workflow event')
+        relative = f'candidates/{commit}/started-{run}-{attempt}.json'
+        receipt = {'schema': 1, 'candidate': True, 'kind': 'workflow', 'phase': 'started',
+                   'checks': 'in_progress', 'event': event, 'ref_name': tag, 'commit': commit,
+                   'run_id': run, 'run_attempt': attempt,
+                   'run_url': f'https://github.com/{repo}/actions/runs/{run}/attempts/{attempt}'}
+        append_receipt(root, relative, receipt)
+        print('Saved workflow launch receipt:', relative)
+        return
     receipt = {'schema': 1, 'tag': tag, 'commit': commit, 'kind': args.kind,
         'checks': args.check_result, 'publication': args.publish_result,
         'run_url': f'https://github.com/{repo}/actions/runs/{run}/attempts/{attempt}',
         'tests': summary(args.evidence, include_test_diagnostics=args.include_test_diagnostics), 'native_proofs': []}
-    from scripts.release_progress import summarize as progress_summary
+    if args.candidate:
+        receipt.pop('tag')
+        receipt['ref_name'] = tag
+        receipt['candidate'] = True
+    from scripts.release_progress import summarize as progress_summary, summarize_tests
     receipt['progress'] = progress_summary(args.evidence, kind=args.kind, tag=tag, commit=commit, run=run)
-    for name in ('desktop-smoke.json', 'packaged-story-verification.json'):
+    receipt['test_execution'] = summarize_tests(args.evidence, kind=args.kind, ref=tag, commit=commit, run=run)
+    for name in ('desktop-smoke.json', 'packaged-story-verification.json', 'installer-smoke.json'):
         for path in args.evidence.rglob(name):
             data = json.loads(path.read_text(encoding='utf-8'))
             receipt['native_proofs'].append({'name': name, 'artifact_path': path.relative_to(args.evidence).as_posix(),
                 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                 'dom_loaded': bool(data.get('root') and data.get('text')) if name == 'desktop-smoke.json' else None,
-                'video_decoded': data.get('decoded') if name == 'packaged-story-verification.json' else None})
+                'video_decoded': data.get('decoded') if name == 'packaged-story-verification.json' else None,
+                'installer_verified': data.get('setup_exit_code') == 0 and data.get('headless_exit_code') == 0 if name == 'installer-smoke.json' else None})
     if args.publish_result == 'success':
         from scripts.release_assets import verify_manifest
         manifests = list(args.evidence.rglob(f'Felinema-{tag[1:]}-{args.kind}-manifest.json'))
@@ -137,8 +168,10 @@ def main():
         receipt['release_url'] = f'https://github.com/{repo}/releases/tag/{tag}'
         receipt['assets'] = manifest['assets']
         receipt['manifest_sha256'] = hashlib.sha256(manifests[0].read_bytes()).hexdigest()
-    append_receipt(root, f'{tag}/{args.kind}-{run}-{attempt}.json', receipt)
-    print('Saved workflow receipt:', f'{tag}/{args.kind}-{run}-{attempt}.json')
+    directory = f'candidates/{commit}' if args.candidate else tag
+    relative = f'{directory}/{args.kind}-{run}-{attempt}.json'
+    append_receipt(root, relative, receipt)
+    print('Saved workflow receipt:', relative)
 
 
 if __name__ == '__main__': main()

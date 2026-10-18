@@ -2,7 +2,7 @@ name: Desktop checks and Windows packages
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'codex/windows-release-*']
     tags: ['v*']
     paths-ignore:
       - 'docs/**'
@@ -18,9 +18,20 @@ concurrency:
   group: desktop-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  receipt-candidate-start:
+    if: startsWith(github.ref, 'refs/heads/codex/windows-release-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record candidate workflow launch without claiming Windows results
+        run: python scripts/release_receipt.py --candidate --started --kind windows --check-result in_progress --publish-result not_requested --evidence "$RUNNER_TEMP"
+
   windows:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - id: checkout
         uses: actions/checkout@v4
@@ -164,7 +175,10 @@ jobs:
           if-no-files-found: error
       - name: Python checks
         id: pytest
-        run: uv run --no-sync pytest -q --junitxml="$env:RUNNER_TEMP/windows-tests.xml"
+        timeout-minutes: 30
+        env:
+          FELINEMA_TEST_PROGRESS: ${{ runner.temp }}/release-progress/windows-test-progress.json
+        run: uv run --no-sync pytest -vv -p scripts.release_progress --timeout=180 --timeout-method=thread --junitxml="$env:RUNNER_TEMP/windows-tests.xml"
       - name: Publish actionable test failure annotations
         if: failure()
         shell: pwsh
@@ -195,6 +209,7 @@ jobs:
           }
       - name: Verify packaged API and worker startup
         id: api_smoke
+        timeout-minutes: 3
         shell: pwsh
         run: |
           $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--headless-check','--data-dir',"$env:RUNNER_TEMP/felinema-smoke") -Wait -PassThru
@@ -208,7 +223,26 @@ jobs:
           if ($process.ExitCode -ne 0) { throw "Native GUI smoke failed: $($process.ExitCode)" }
       - name: Free Story using only packaged engines and voice
         id: story_smoke
+        timeout-minutes: 6
         run: uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir "$env:RUNNER_TEMP/felinema-story"
+      - name: Install the Windows setup and verify the installed application
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = python scripts/check_version.py
+          if ($LASTEXITCODE -ne 0) { throw 'Installer version is inconsistent' }
+          $installer = (Resolve-Path "dist/Felinema-$version-Windows-x64-Setup.exe").Path
+          $installRoot = Join-Path $env:RUNNER_TEMP 'felinema-installed'
+          $installLog = Join-Path $env:RUNNER_TEMP 'installer-smoke.log'
+          $dataRoot = Join-Path $env:RUNNER_TEMP 'felinema-installed-data'
+          $setup = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$installRoot`"","/LOG=`"$installLog`"") -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Windows installer failed: $($setup.ExitCode)" }
+          $installed = @(Get-ChildItem (Join-Path $installRoot 'releases') -Filter Felinema.exe -Recurse)
+          if ($installed.Count -ne 1) { throw 'Installer did not produce exactly one application release' }
+          $startup = Start-Process -FilePath $installed[0].FullName -ArgumentList @('--headless-check','--data-dir',"`"$dataRoot`"") -Wait -PassThru
+          if ($startup.ExitCode -ne 0) { throw "Installed application startup failed: $($startup.ExitCode)" }
+          @{schema=1;version=$version;installer_sha256=(Get-FileHash $installer -Algorithm SHA256).Hash.ToLower();setup_exit_code=$setup.ExitCode;headless_exit_code=$startup.ExitCode} | ConvertTo-Json | Set-Content (Join-Path $env:RUNNER_TEMP 'installer-smoke.json')
       - name: Prepare verified Windows release artifacts
         id: prepare_artifacts
         if: startsWith(github.ref, 'refs/tags/v')
@@ -254,6 +288,9 @@ jobs:
             ${{ runner.temp }}/espeak-install.log
             ${{ runner.temp }}/windows-tests.xml
             ${{ runner.temp }}/windows-build.log
+            ${{ runner.temp }}/installer-smoke.json
+            ${{ runner.temp }}/installer-smoke.log
+            ${{ runner.temp }}/felinema-installed-data/logs
             ${{ runner.temp }}/release-progress/*.json
           if-no-files-found: warn
 
@@ -390,3 +427,21 @@ jobs:
           CHECK_RESULT: ${{ needs.windows.result }}
           PUBLISH_RESULT: ${{ needs.publish-windows.result }}
         run: python scripts/release_receipt.py --kind windows --check-result "$CHECK_RESULT" --publish-result "$PUBLISH_RESULT" --evidence evidence --include-test-diagnostics
+
+  receipt-windows-candidate:
+    if: always() && startsWith(github.ref, 'refs/heads/codex/windows-release-')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: windows-evidence-${{ github.run_id }}-*
+          path: evidence/windows
+      - name: Save Windows candidate evidence without publishing a release
+        env:
+          CHECK_RESULT: ${{ needs.windows.result }}
+        run: python scripts/release_receipt.py --candidate --kind windows --check-result "$CHECK_RESULT" --publish-result not_requested --evidence evidence --include-test-diagnostics

@@ -94,3 +94,125 @@ def test_cli_reads_only_explicit_ci_identity_and_finite_outcomes(tmp_path, monke
     assert saved[0]['checks'] == 'cancelled' and saved[0]['tests']['reports'] == []
     assert saved[0]['progress']['checkpoints'][0]['steps']['pytest'] == 'failure'
     assert 'DO_NOT_COPY_SECRET' not in json.dumps(saved)
+
+
+def run_progress_fixture(tmp_path, body):
+    """Exercise the real plugin in a separate process, including abrupt exit."""
+    import os
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parents[1]
+    fixture = tmp_path / 'tests' / 'test_ci_fixture.py'
+    fixture.parent.mkdir()
+    fixture.write_text(body, encoding='utf-8')
+    snapshot = tmp_path / 'windows-test-progress.json'
+    report = tmp_path / 'fixture-tests.xml'
+    environment = os.environ.copy()
+    environment.update(FELINEMA_TEST_PROGRESS=str(snapshot), GITHUB_REF_NAME=IDENTITY['ref_name'],
+                       GITHUB_RUN_ID='123', GITHUB_RUN_ATTEMPT='1')
+    result = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'scripts.release_progress',
+                             '-p', 'no:cacheprovider', '--rootdir', str(tmp_path), '--junitxml', str(report), str(fixture)],
+                            cwd=root, env=environment, capture_output=True, text=True, timeout=30)
+    return result, snapshot, report
+
+
+def test_abrupt_pytest_exit_retains_actual_running_test_without_junit_or_parameters(tmp_path):
+    result, snapshot, report = run_progress_fixture(tmp_path, '''import os
+import pytest
+@pytest.mark.parametrize("value", ["DO_NOT_COPY_SECRET"])
+def test_abrupt_exit(value):
+    os._exit(7)
+''')
+    assert result.returncode == 7, result.stdout + result.stderr
+    data = progress.validate_test_progress(json.loads(snapshot.read_text()))
+    assert data['current'] == 'tests/test_ci_fixture.py::test_abrupt_exit'
+    assert data['state'] == 'running' and data['exit_code'] is None
+    assert data['collected'] == 1 and data['completed'] == 0
+    assert not report.exists()
+    summary = progress.summarize_tests(tmp_path, kind='windows', ref=IDENTITY['ref_name'], commit=data['commit'], run='123')
+    assert summary['snapshots'] == [data] and summary['rejected'] == 0
+    assert 'DO_NOT_COPY_SECRET' not in snapshot.read_text()
+
+
+def test_real_pytest_failure_keeps_failure_identity_and_nonzero_session_exit(tmp_path):
+    result, snapshot, report = run_progress_fixture(tmp_path, '''def test_pass():
+    assert True
+def test_fail():
+    assert False
+''')
+    assert result.returncode == 1, result.stdout + result.stderr
+    data = progress.validate_test_progress(json.loads(snapshot.read_text()))
+    assert data['state'] == 'finished' and data['exit_code'] == 1
+    assert data['completed'] == data['collected'] == 2
+    assert data['failures'] == ['tests/test_ci_fixture.py::test_fail']
+    assert report.is_file()
+
+
+@pytest.mark.parametrize('mutation', [
+    {'commit': 'b'*40}, {'environment': {'PRIVATE': 'DO_NOT_COPY_SECRET'}},
+    {'current': 'tests/test_fixture.py::test_value[DO_NOT_COPY_SECRET]'},
+    {'failures': ['../private.txt::DO_NOT_COPY_SECRET']}, {'exit_code': 0},
+    {'completed': True}, {'state': 'passed'},
+])
+def test_test_progress_rejects_unknown_identity_arbitrary_data_and_false_completion(tmp_path, mutation):
+    current = progress.PytestProgress(tmp_path / 'windows-test-progress.json', IDENTITY)
+    data = json.loads(current.path.read_text())
+    data.update(mutation)
+    current.path.write_text(json.dumps(data))
+    summary = progress.summarize_tests(tmp_path, kind='windows', ref=IDENTITY['ref_name'], commit=IDENTITY['commit'], run='123')
+    assert summary == {'snapshots': [], 'rejected': 1}
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(summary)
+
+
+def test_candidate_receipt_is_bound_to_commit_and_cannot_claim_publication(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from scripts import release_receipt
+    for name, value in {'GITHUB_REPOSITORY': 'owner/repository', 'GITHUB_REF_NAME': 'codex/windows-release-0.9.3',
+                        'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1'}.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setattr(release_receipt, 'git', lambda *_, **__: SimpleNamespace(stdout=IDENTITY['commit']))
+    saved = []
+    monkeypatch.setattr(release_receipt, 'append_receipt', lambda _root, relative, payload: saved.append((relative, payload)))
+    args = ['release_receipt.py', '--candidate', '--kind', 'windows', '--check-result', 'failure',
+            '--publish-result', 'not_requested', '--evidence', str(tmp_path)]
+    monkeypatch.setattr('sys.argv', args)
+    release_receipt.main()
+    relative, data = saved[0]
+    assert relative == f'candidates/{IDENTITY["commit"]}/windows-123-1.json'
+    assert data['ref_name'] == 'codex/windows-release-0.9.3' and data['candidate'] is True
+    assert data['checks'] == 'failure' and data['publication'] == 'not_requested'
+    assert 'tag' not in data and 'release_url' not in data
+    monkeypatch.setattr('sys.argv', [value if value != 'not_requested' else 'success' for value in args])
+    with pytest.raises(ValueError, match='cannot claim'):
+        release_receipt.main()
+    assert len(saved) == 1
+
+
+def test_candidate_launch_receipt_is_distinct_and_never_reads_test_evidence(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from scripts import release_receipt
+    for name, value in {'GITHUB_REPOSITORY': 'owner/repository', 'GITHUB_REF_NAME': 'codex/windows-release-0.9.3',
+                        'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_EVENT_NAME': 'push'}.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setattr(release_receipt, 'git', lambda *_, **__: SimpleNamespace(stdout=IDENTITY['commit']))
+    monkeypatch.setattr(release_receipt, 'summary', lambda *_, **__: pytest.fail('Launch cannot inspect test evidence'))
+    saved = []
+    monkeypatch.setattr(release_receipt, 'append_receipt', lambda _root, relative, payload: saved.append((relative, payload)))
+    args = ['release_receipt.py', '--candidate', '--started', '--kind', 'windows', '--check-result', 'in_progress',
+            '--publish-result', 'not_requested', '--evidence', str(tmp_path)]
+    monkeypatch.setattr('sys.argv', args)
+    release_receipt.main()
+    relative, data = saved[0]
+    assert relative == f'candidates/{IDENTITY["commit"]}/started-123-1.json'
+    assert data['kind'] == 'workflow' and data['phase'] == 'started' and data['checks'] == 'in_progress'
+    assert data['event'] == 'push' and data['run_id'] == '123' and data['run_attempt'] == '1'
+    assert data['run_url'] == 'https://github.com/owner/repository/actions/runs/123/attempts/1'
+    assert 'tests' not in data and 'publication' not in data and 'native_proofs' not in data
+    monkeypatch.setenv('GITHUB_EVENT_NAME', 'DO_NOT_COPY_SECRET')
+    with pytest.raises(ValueError, match='workflow event'):
+        release_receipt.main()
+    monkeypatch.setenv('GITHUB_EVENT_NAME', 'push')
+    monkeypatch.setattr('sys.argv', [value if value != 'in_progress' else 'success' for value in args])
+    with pytest.raises(ValueError, match='in-progress'):
+        release_receipt.main()
+    assert len(saved) == 1

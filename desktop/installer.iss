@@ -1,4 +1,4 @@
-#define AppVersion "0.9.2"
+#define AppVersion "0.9.3"
 #ifndef ReleaseId
   #error ReleaseId must be supplied by desktop.build after manifest verification
 #endif

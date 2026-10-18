@@ -26,6 +26,7 @@ ISOLATED_FIXTURES = {"story-variant-cancel-v7.spec.ts"}
 DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "course-revision-v7.spec.ts", "factual-spoken-v7.spec.ts", "story-reference-archives-v7.spec.ts", "story-job-archives-v7.spec.ts", "story-world-extraction-v7.spec.ts", "story-world-chunks-v7.spec.ts", "subtitle-delivery-v7.spec.ts", "factual-story-archives-v7.spec.ts", "imported-subtitle-fonts.spec.ts"}
 DEDICATED_FIXTURES.update({"native-cutout-layers-v7.spec.ts", "film-observations-v7.spec.ts"})
 DEDICATED_FIXTURES.update({"native-mask-transitions-v7.spec.ts", "story-font-archives-v7.spec.ts"})
+DEDICATED_FIXTURES.add("selected-subject-v7.spec.ts")
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
              "VISUAL_REVIEW", "CREATIVE", "WORLD", "WORLD_EXTRACTION", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "COURSE_REVISION", "SPOKEN_BROWSER", "TRANSFER_SOURCE", "SUBTITLE_DELIVERY")
 
@@ -123,11 +124,13 @@ def main():
             cutout_fixture = group == "native-cutout-layers-v7"
             film_fixture = group == "film-observations-v7"
             mask_fixture = group == "native-mask-transitions-v7"
+            subject_fixture = group == "selected-subject-v7"
             data = directory / ("fixture/source" if factual_fixture or font_transfer_fixture else
                                 "imported-font-browser-data" if imported_font_fixture else
                                 "native-cutout-browser-data" if cutout_fixture else
                                 "film-observations-browser-data" if film_fixture else
-                                "native-mask-browser-data" if mask_fixture else "data")
+                                "native-mask-browser-data" if mask_fixture else
+                                "selected-subject-browser-data" if subject_fixture else "data")
             if data.exists():
                 raise ValueError(f"Refusing to reuse previous jobs or user data: {data}")
             env = os.environ.copy()
@@ -155,7 +158,7 @@ def main():
                 data.mkdir()
             for key in DATA_KEYS:
                 env[f"FELINEMA_{key}_DATA"] = str(data)
-            if imported_font_fixture or cutout_fixture or film_fixture or mask_fixture:
+            if imported_font_fixture or cutout_fixture or film_fixture or mask_fixture or subject_fixture:
                 env["FELINEMA_TEST_DATA"] = str(data)
                 env["FELINEMA_TEST_EVIDENCE"] = str(directory / "evidence")
             report = directory / "tests.xml"
