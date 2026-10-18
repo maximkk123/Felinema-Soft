@@ -1,4 +1,4 @@
-name: Observe immutable 0.9.4 release workflow
+name: Diagnose immutable 0.9.4 publication failure
 on:
   push:
     branches: [codex/release-status-0.9.4]
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Record one read-only release workflow status snapshot
+      - name: Record bounded publication failure metadata
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/candidate_status_094.py
+        run: python scripts/publication_diagnostic_094.py
