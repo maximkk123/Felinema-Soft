@@ -525,7 +525,7 @@ def package_gui_annotations():
         return result | {'reason': 'annotations_unavailable'}
 
 
-def published_release_snapshot():
+def published_release_snapshot(include_drafts=False):
     tag = 'v0.9.3'
     result = {'tag': tag, 'commit': RELEASE_COMMIT, 'available': False, 'complete': False}
     try:
@@ -541,10 +541,20 @@ def published_release_snapshot():
             target = annotation.get('object', {})
         if target.get('type') != 'commit' or target.get('sha') != RELEASE_COMMIT:
             return result | {'reason': 'tag_commit_mismatch'}
-        release = api(f'repos/{REPO}/releases/tags/{tag}')
+        if include_drafts:
+            releases = api(f'repos/{REPO}/releases?per_page=100')
+            if not isinstance(releases, list) or len(releases) > 100:
+                return result | {'reason': 'release_list_invalid'}
+            matches = [row for row in releases if row.get('tag_name') == tag]
+            if len(matches) != 1:
+                return result | {'reason': 'release_absent_or_ambiguous', 'matching_releases': min(len(matches), 2)}
+            release = matches[0]
+        else:
+            release = api(f'repos/{REPO}/releases/tags/{tag}')
         url = f'https://github.com/{REPO}/releases/tag/{tag}'
         if (release.get('tag_name') != tag or release.get('html_url') != url
-                or release.get('draft') is not False or release.get('prerelease') is not True
+                or type(release.get('draft')) is not bool or (release['draft'] and not include_drafts)
+                or release.get('prerelease') is not True
                 or not number(release.get('id'))):
             return result | {'reason': 'release_identity_or_visibility_mismatch'}
         rows = api(f'repos/{REPO}/releases/{release["id"]}/assets?per_page=100')
@@ -567,12 +577,77 @@ def published_release_snapshot():
                 'sha256': digest[7:] if isinstance(digest, str) and re.fullmatch(r'sha256:[0-9a-f]{64}', digest) else None,
                 'state': row.get('state') if row.get('state') in {'uploaded', 'open', 'starter'} else 'unknown',
                 'download_url': download})
-        complete = seen == set(RELEASE_ASSETS) and all(row['state'] == 'uploaded' and row['bytes'] and row['sha256'] for row in assets)
+        complete = not release['draft'] and seen == set(RELEASE_ASSETS) and all(row['state'] == 'uploaded' and row['bytes'] and row['sha256'] for row in assets)
         return result | {'available': True, 'complete': bool(complete), 'release_id': release['id'],
-                         'release_url': url, 'prerelease': True, 'draft': False,
+                         'release_url': url, 'prerelease': True, 'draft': release['draft'],
                          'published_at': timestamp(release.get('published_at')), 'assets': sorted(assets, key=lambda row: row['name'])}
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
         return result | {'reason': 'metadata_unavailable'}
+
+
+def publication_step_diagnostic(body):
+    selected = ready = False
+    lines = []
+    for line in body.splitlines():
+        line = re.sub(r'^\d{4}-\d\d-\d\dT[0-9:.]+Z\s+', '', line)
+        if line.startswith('##[group]'):
+            if selected: break
+            selected = bool(re.match(r'^##\[group\]Run python scripts/release_recovery_v093.py --stage publish-source(?:\s|$)', line))
+        elif selected and line == '##[endgroup]':
+            ready = True
+        elif selected and ready:
+            lines.append(line)
+    scoped = '\n'.join(lines)
+    return {'step_found': selected and ready, 'categories': categories(scoped),
+            'diagnostic': diagnostic_excerpt(scoped, 4000)}
+
+
+def recovery_publication_failure():
+    run_id, job_id = 39100386037, 117595279259
+    commit = '5a00fd9d1361dcb34fdab02b4e011bdd80cf6df9'
+    result = {'run_id': run_id, 'attempt': 1, 'job_id': job_id, 'commit': commit, 'available': False}
+    try:
+        run = api(f'repos/{REPO}/actions/runs/{run_id}/attempts/1')
+        if (run.get('id') != run_id or run.get('run_attempt') != 1 or run.get('head_sha') != commit
+                or run.get('head_branch') != RECOVERY_BRANCH or run.get('path') != RECOVERY_WORKFLOW
+                or run.get('event') != 'push' or run.get('head_repository', {}).get('full_name') != REPO
+                or run.get('status') != 'completed' or run.get('conclusion') != 'failure'):
+            return result | {'reason': 'run_identity_mismatch'}
+        job = api(f'repos/{REPO}/actions/jobs/{job_id}')
+        if (job.get('id') != job_id or job.get('run_id') != run_id or job.get('head_sha') != commit
+                or job.get('name') != 'recover' or job.get('status') != 'completed'
+                or job.get('conclusion') != 'failure'
+                or not any(STAGES.get(row.get('name')) == 'publish_source' and row.get('conclusion') == 'failure'
+                           for row in job.get('steps', [])[:100])):
+            return result | {'reason': 'job_identity_mismatch'}
+        rows = api(f'repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100')
+        name = f'release-recovery-v093-{run_id}-1'
+        matches = [row for row in rows['artifacts'] if row.get('name') == name]
+        if rows.get('total_count', 101) > 100 or len(matches) != 1:
+            return result | {'reason': 'artifact_identity_mismatch'}
+        artifact = matches[0]
+        origin = artifact.get('workflow_run', {})
+        if (origin.get('id') != run_id or origin.get('head_sha') != commit or origin.get('head_branch') != RECOVERY_BRANCH
+                or not number(artifact.get('id')) or artifact.get('expired') is not False
+                or datetime.fromisoformat(artifact['expires_at'].replace('Z', '+00:00')) <= datetime.now(timezone.utc)
+                or not re.fullmatch(r'sha256:[0-9a-f]{64}', artifact.get('digest', ''))
+                or type(artifact.get('size_in_bytes')) is not int or not 0 < artifact['size_in_bytes'] <= 10 * 1024**3):
+            return result | {'reason': 'artifact_identity_mismatch'}
+        result |= {'available': True, 'artifact': {'id': artifact['id'], 'name': name, 'sha256': artifact['digest'][7:],
+            'bytes': artifact['size_in_bytes'], 'expired': False, 'expires_at': timestamp(artifact['expires_at'])},
+            'release': published_release_snapshot(include_drafts=True)}
+        with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+            response = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/jobs/{job_id}/logs'],
+                                      stdout=output, stderr=errors, timeout=30)
+            size = output.tell()
+            if response.returncode or size > 16 * 1024**2:
+                errors.seek(0)
+                return result | {'log': {'available': False, 'reason': 'logs_unavailable', 'categories': categories(errors.read(65536))}}
+            output.seek(0)
+            return result | {'log': {'available': True, 'bytes': size,
+                **publication_step_diagnostic(output.read().decode('utf-8', errors='replace'))}}
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return result | {'reason': 'metadata_or_logs_unavailable'}
 
 
 def failed_source_engine():
@@ -622,6 +697,7 @@ def main():
     parser.add_argument('--read-failed-source-engine', action='store_true')
     parser.add_argument('--include-release-recovery', metavar='COMMIT')
     parser.add_argument('--include-published-release', action='store_true')
+    parser.add_argument('--read-recovery-publication-failure', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -635,6 +711,7 @@ def main():
         result['release_recovery'] = snapshot(branch=RECOVERY_BRANCH, workflow=RECOVERY_WORKFLOW,
             job_names=RECOVERY_JOBS, expected_commit=args.include_release_recovery)
     if args.include_published_release: result['published_release'] = published_release_snapshot()
+    if args.read_recovery_publication_failure: result['recovery_publication_failure'] = recovery_publication_failure()
     if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.read_package_story_failure:

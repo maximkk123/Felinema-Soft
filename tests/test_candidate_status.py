@@ -11,6 +11,79 @@ import pytest
 from scripts import candidate_status as status
 
 
+def test_publication_log_parser_copies_only_failed_step_output():
+    body = '\n'.join([
+        '##[group]Run uv sync', 'DO_NOT_COPY_SECRET', '##[endgroup]',
+        '##[group]Run python scripts/release_recovery_v093.py --stage publish-source --source-root checked-source',
+        'env: GH_TOKEN: DO_NOT_COPY_SECRET', '##[endgroup]',
+        'Traceback (most recent call last):',
+        'CommandFailure: Release command failed: gh_release_create; categories=http_422',
+        '##[group]Run next step', 'DO_NOT_COPY_SECRET'])
+    result = status.publication_step_diagnostic(body)
+    assert result['step_found'] and 'gh_release_create' in result['diagnostic']
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result)
+
+
+@pytest.mark.parametrize('invalid', [None, 'run', 'artifact', 'logs'])
+def test_recovery_failure_reads_exact_artifact_metadata_and_publish_step(monkeypatch, invalid):
+    calls = []
+    commit = '5a00fd9d1361dcb34fdab02b4e011bdd80cf6df9'
+    def api(endpoint):
+        calls.append(endpoint)
+        if '/attempts/' in endpoint:
+            return {'id': 39100386037, 'run_attempt': 1, 'head_sha': commit,
+                    'head_branch': 'other' if invalid == 'run' else status.RECOVERY_BRANCH,
+                    'path': status.RECOVERY_WORKFLOW, 'event': 'push',
+                    'head_repository': {'full_name': status.REPO}, 'status': 'completed', 'conclusion': 'failure'}
+        if '/artifacts?' in endpoint:
+            return {'total_count': 1, 'artifacts': [{'id': 123, 'name': 'release-recovery-v093-39100386037-1',
+                    'expired': invalid == 'artifact', 'expires_at': '2100-01-01T00:00:00Z',
+                    'size_in_bytes': 999, 'digest': 'sha256:' + 'c' * 64,
+                    'workflow_run': {'id': 39100386037, 'head_sha': commit, 'head_branch': status.RECOVERY_BRANCH}}]}
+        return {'id': 117595279259, 'run_id': 39100386037, 'head_sha': commit, 'name': 'recover',
+                'status': 'completed', 'conclusion': 'failure', 'steps': [
+                    {'name': 'Publish the checked source preview without replacing assets', 'conclusion': 'failure'}]}
+    def run(command, **kwargs):
+        calls.append(command)
+        assert command == ['gh', 'api', f'repos/{status.REPO}/actions/jobs/117595279259/logs']
+        assert kwargs['timeout'] == 30
+        if invalid == 'logs':
+            kwargs['stderr'].write(b'gh: Not Found (HTTP 404) DO_NOT_COPY_SECRET')
+            return SimpleNamespace(returncode=1)
+        kwargs['stdout'].write(b'##[group]Run python scripts/release_recovery_v093.py --stage publish-source\n'
+                               b'env: GH_TOKEN: DO_NOT_COPY_SECRET\n##[endgroup]\n'
+                               b'CommandFailure: Release command failed: gh_release_create; categories=http_422\n')
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(status, 'api', api)
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    monkeypatch.setattr(status, 'published_release_snapshot', lambda **kw: {'available': True, 'draft': True})
+    result = status.recovery_publication_failure()
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result)
+    if invalid in {'run', 'artifact'}:
+        assert not result['available'] and len(calls) == {'run': 1, 'artifact': 3}[invalid]
+    else:
+        assert result['available'] and result['artifact']['sha256'] == 'c' * 64
+        assert result['artifact']['expired'] is False and result['release']['draft']
+        if invalid == 'logs': assert result['log']['categories'] == ['http_404', 'not_found']
+        else: assert result['log']['step_found'] and 'gh_release_create' in result['log']['diagnostic']
+
+
+def test_draft_lookup_is_explicit_and_never_reports_complete(monkeypatch):
+    calls = []
+    def api(endpoint):
+        calls.append(endpoint)
+        if '/git/ref/tags/' in endpoint:
+            return {'ref': 'refs/tags/v0.9.3', 'object': {'type': 'commit', 'sha': status.RELEASE_COMMIT}}
+        if endpoint.endswith('releases?per_page=100'):
+            return [{'id': 123, 'tag_name': 'v0.9.3', 'draft': True, 'prerelease': True,
+                     'html_url': f'https://github.com/{status.REPO}/releases/tag/v0.9.3'}]
+        return []
+    monkeypatch.setattr(status, 'api', api)
+    result = status.published_release_snapshot(include_drafts=True)
+    assert result['available'] and result['draft'] and not result['complete']
+    assert len(calls) == 3 and all('/releases/tags/' not in call for call in calls)
+
+
 @pytest.mark.parametrize('variant', ['complete', 'partial', 'missing_digest', 'wrong_tag', 'draft', 'foreign_asset', 'duplicate', 'wrong_url'])
 def test_published_release_snapshot_requires_immutable_tag_and_exact_uploaded_assets(monkeypatch, variant):
     calls = []
