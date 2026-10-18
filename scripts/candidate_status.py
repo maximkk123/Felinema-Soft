@@ -21,6 +21,9 @@ from scripts.release_diagnostics import categories
 REPO = 'maximkk123/Felinema-Soft'
 BRANCH = 'codex/windows-release-0.9.3'
 WORKFLOW = '.github/workflows/desktop.yml'
+PACKAGE_BRANCH = 'codex/windows-package-diagnostic-0.9.3'
+PACKAGE_WORKFLOW = '.github/workflows/windows-package-diagnostic.yml'
+PACKAGE_JOBS = {'started', 'windows', 'receipt'}
 OBSOLETE_RUN = 39084113691
 OBSOLETE_WINDOWS_JOB = 117551722127
 OBSOLETE_SHA = 'ded736a3f1622590d44b7287d8330647cbbf2be2'
@@ -168,12 +171,14 @@ def cancel_obsolete():
     return result
 
 
-def snapshot(read_running_tests=False, include_pytest_diagnostic=False):
-    result = {'schema': 1, 'branch': BRANCH, 'observed_at': datetime.now(timezone.utc).isoformat(), 'runs': []}
+def snapshot(read_running_tests=False, include_pytest_diagnostic=False, *,
+             branch=BRANCH, workflow=WORKFLOW, job_names=JOBS):
+    result = {'schema': 1, 'branch': branch, 'observed_at': datetime.now(timezone.utc).isoformat(), 'runs': []}
     try:
-        runs = api(f'repos/{REPO}/actions/workflows/desktop.yml/runs?branch={BRANCH}&event=push&per_page=5')['workflow_runs']
+        workflow_name = workflow.rsplit('/', 1)[-1]
+        runs = api(f'repos/{REPO}/actions/workflows/{workflow_name}/runs?branch={branch}&event=push&per_page=5')['workflow_runs']
         for run in runs[:5]:
-            if (run.get('head_branch') != BRANCH or run.get('event') != 'push' or run.get('path') != WORKFLOW
+            if (run.get('head_branch') != branch or run.get('event') != 'push' or run.get('path') != workflow
                     or run.get('head_repository', {}).get('full_name') != REPO
                     or not number(run.get('id')) or not number(run.get('run_attempt'))
                     or not re.fullmatch(r'[0-9a-f]{40}', run.get('head_sha', ''))): continue
@@ -185,12 +190,13 @@ def snapshot(read_running_tests=False, include_pytest_diagnostic=False):
                 jobs = api(f'repos/{REPO}/actions/runs/{ident}/attempts/{attempt}/jobs?per_page=100')
                 if jobs['total_count'] > 100: raise ValueError('too_many_jobs')
                 for job in jobs['jobs'][:100]:
-                    if job.get('name') not in JOBS or job.get('run_id') != ident or job.get('head_sha') != run['head_sha'] or not number(job.get('id')): continue
+                    if job.get('name') not in job_names or job.get('run_id') != ident or job.get('head_sha') != run['head_sha'] or not number(job.get('id')): continue
                     saved = {**states(job), 'id': job['id'], 'name': job['name'],
                         'runner_assigned': number(job.get('runner_id')), 'steps': [
                             {**states(step), 'number': step['number'], 'stage': STAGES.get(step.get('name'), 'other')}
                             for step in job.get('steps', [])[:100] if number(step.get('number'))]}
-                    if read_running_tests and job['name'] == 'windows' and job.get('status') in {'in_progress', 'completed'}:
+                    if (read_running_tests and branch == BRANCH and workflow == WORKFLOW
+                            and job['name'] == 'windows' and job.get('status') in {'in_progress', 'completed'}):
                         saved['test_log'] = running_tests(job['id'], include_pytest_diagnostic=include_pytest_diagnostic,
                             fallback_run=run if job.get('status') == 'completed' else None)
                     record['jobs'].append(saved)
@@ -210,6 +216,7 @@ def main():
             or not re.fullmatch(r'[1-9][0-9]{0,29}', run) or not re.fullmatch(r'[1-9][0-9]{0,5}', attempt)):
         raise ValueError('Invalid diagnostic identity')
     result = snapshot(args.read_running_tests, include_pytest_diagnostic=args.include_pytest_diagnostic)
+    result['package_diagnostic'] = snapshot(branch=PACKAGE_BRANCH, workflow=PACKAGE_WORKFLOW, job_names=PACKAGE_JOBS)
     if args.cancel_obsolete: result['obsolete_cancellation'] = cancel_obsolete()
     result['diagnostic_url'] = f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}'
     append_receipt(ROOT, f'status/windows-0.9.3/{run}-{attempt}.json', result)

@@ -66,13 +66,58 @@ def test_transport_only_invokes_read_api_and_never_exports_error_body(monkeypatc
 def test_only_new_status_receipt_is_written(monkeypatch):
     for key, value in {'GITHUB_REPOSITORY': status.REPO, 'GITHUB_REF_NAME': 'codex/release-status-0.9.3',
                        'GITHUB_RUN_ID': '999', 'GITHUB_RUN_ATTEMPT': '1'}.items(): monkeypatch.setenv(key, value)
-    monkeypatch.setattr(sys, 'argv', ['candidate_status.py'])
-    monkeypatch.setattr(status, 'snapshot', lambda *args, **kwargs: {'schema': 1, 'runs': []})
+    monkeypatch.setattr(sys, 'argv', ['candidate_status.py', '--read-running-tests', '--include-pytest-diagnostic'])
+    calls = []
+    monkeypatch.setattr(status, 'snapshot', lambda *args, **kwargs: calls.append((args, kwargs)) or {'schema': 1, 'runs': []})
+    monkeypatch.setattr(status, 'cancel_obsolete', lambda: pytest.fail('Read-only refresh must not cancel runs'))
     saved = []
     monkeypatch.setattr(status, 'append_receipt', lambda root, path, body: saved.append((path, body)))
     status.main()
     assert saved[0][0] == 'status/windows-0.9.3/999-1.json'
     assert saved[0][1]['diagnostic_url'].endswith('/runs/999/attempts/1')
+    assert saved[0][1]['package_diagnostic'] == {'schema': 1, 'runs': []}
+    assert calls == [((True,), {'include_pytest_diagnostic': True}),
+                     ((), {'branch': status.PACKAGE_BRANCH, 'workflow': status.PACKAGE_WORKFLOW,
+                           'job_names': status.PACKAGE_JOBS})]
+
+
+def test_package_snapshot_uses_exact_endpoint_and_only_native_jobs_without_logs_or_post(monkeypatch):
+    native_run = run_fixture() | {'head_branch': status.PACKAGE_BRANCH, 'path': status.PACKAGE_WORKFLOW}
+    jobs = [{'id': 456 + i, 'run_id': 123, 'head_sha': 'a' * 40, 'name': name,
+             'status': 'in_progress', 'steps': [{'number': 1, 'name': 'Build Windows installer', 'status': 'in_progress'}]}
+            for i, name in enumerate(('started', 'windows', 'receipt', 'receipt-windows-candidate'))]
+    calls = []
+    def run(command, **kwargs):
+        calls.append(command)
+        value = {'workflow_runs': [native_run]} if '/workflows/' in command[-1] else {'total_count': len(jobs), 'jobs': jobs}
+        return SimpleNamespace(returncode=0, stdout=json.dumps(value).encode())
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    monkeypatch.setattr(status, 'running_tests', lambda *args, **kwargs: pytest.fail('No package diagnostic log reads'))
+    monkeypatch.setattr(status, 'cancel_obsolete', lambda: pytest.fail('No package diagnostic cancellation'))
+    result = status.snapshot(True, True, branch=status.PACKAGE_BRANCH,
+                             workflow=status.PACKAGE_WORKFLOW, job_names=status.PACKAGE_JOBS)
+    assert result['branch'] == status.PACKAGE_BRANCH
+    assert [job['name'] for job in result['runs'][0]['jobs']] == ['started', 'windows', 'receipt']
+    assert result['runs'][0]['jobs'][1]['steps'][0]['status'] == 'in_progress'
+    assert calls == [
+        ['gh', 'api', f'repos/{status.REPO}/actions/workflows/windows-package-diagnostic.yml/runs?branch={status.PACKAGE_BRANCH}&event=push&per_page=5'],
+        ['gh', 'api', f'repos/{status.REPO}/actions/runs/123/attempts/2/jobs?per_page=100']]
+
+
+@pytest.mark.parametrize('changes', [
+    {'head_branch': status.BRANCH}, {'path': status.WORKFLOW}, {'event': 'pull_request'},
+    {'head_repository': {'full_name': 'other/repository'}},
+])
+def test_package_snapshot_rejects_foreign_identity_before_reading_jobs(monkeypatch, changes):
+    native_run = run_fixture() | {'head_branch': status.PACKAGE_BRANCH, 'path': status.PACKAGE_WORKFLOW} | changes
+    calls = []
+    def api(endpoint):
+        calls.append(endpoint)
+        assert '/workflows/windows-package-diagnostic.yml/runs?' in endpoint
+        return {'workflow_runs': [native_run]}
+    monkeypatch.setattr(status, 'api', api)
+    result = status.snapshot(branch=status.PACKAGE_BRANCH, workflow=status.PACKAGE_WORKFLOW, job_names=status.PACKAGE_JOBS)
+    assert result['runs'] == [] and len(calls) == 1
 
 
 def test_log_summary_strips_parameters_and_only_keeps_known_test_sources():
@@ -200,11 +245,11 @@ def test_explicit_cancel_happens_after_log_snapshot(monkeypatch):
                        'GITHUB_RUN_ID': '999', 'GITHUB_RUN_ATTEMPT': '1'}.items(): monkeypatch.setenv(key, value)
     calls = []
     monkeypatch.setattr(sys, 'argv', ['candidate_status.py', '--read-running-tests', '--cancel-obsolete'])
-    monkeypatch.setattr(status, 'snapshot', lambda flag, **kwargs: calls.append(('snapshot', flag)) or {'runs': []})
+    monkeypatch.setattr(status, 'snapshot', lambda flag=False, **kwargs: calls.append(('snapshot', flag)) or {'runs': []})
     monkeypatch.setattr(status, 'cancel_obsolete', lambda: calls.append(('cancel',)) or {'outcome': 'accepted'})
     monkeypatch.setattr(status, 'append_receipt', lambda *args: calls.append(('receipt',)))
     status.main()
-    assert calls == [('snapshot', True), ('cancel',), ('receipt',)]
+    assert calls == [('snapshot', True), ('snapshot', False), ('cancel',), ('receipt',)]
 
 
 def test_log_summary_retains_first_twenty_known_failures_separately_from_last_five():
