@@ -22,6 +22,7 @@ REPO = 'maximkk123/Felinema-Soft'
 BRANCH = 'codex/windows-release-0.9.3'
 WORKFLOW = '.github/workflows/desktop.yml'
 OBSOLETE_RUN = 39082802426
+OBSOLETE_WINDOWS_JOB = 117543094600
 OBSOLETE_SHA = '866b2ac9bb5961b7a35b8181b5f4af2ef77d4c95'
 STATUSES = {'queued', 'waiting', 'pending', 'requested', 'in_progress', 'completed', None}
 JOBS = {'windows', 'reuse-windows', 'receipt-candidate-start', 'receipt-windows-candidate'}
@@ -108,11 +109,10 @@ def parse_test_log(body, known, include_pytest_diagnostic=False):
     return result
 
 
-def running_tests(job_id, include_pytest_diagnostic=False):
+def read_test_log(command, include_pytest_diagnostic=False, cli=False):
     try:
         with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
-            result = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/jobs/{job_id}/logs'],
-                                    stdout=output, stderr=errors, timeout=30)
+            result = subprocess.run(command, stdout=output, stderr=errors, timeout=30)
             size = output.tell()
             if result.returncode or size > 16 * 1024 * 1024:
                 error_size = errors.tell()
@@ -123,8 +123,28 @@ def running_tests(job_id, include_pytest_diagnostic=False):
                     'stdout_bytes': min(size, 16 * 1024 * 1024), 'stderr_bytes': min(error_size, 16 * 1024 * 1024),
                     'categories': categories(output.read(65536) + b'\n' + errors.read(65536))}}
             output.seek(0)
-            return parse_test_log(output.read().decode('utf-8', errors='replace'), source_tests(), include_pytest_diagnostic)
+            body = output.read().decode('utf-8', errors='replace')
+            if cli:
+                rows = [line.split('\t', 2) for line in body.splitlines()]
+                body = '\n'.join(row[2] for row in rows if len(row) == 3
+                                 and row[0].strip() == 'windows' and row[1].strip() == 'Python checks')
+            return parse_test_log(body, source_tests(), include_pytest_diagnostic)
     except (OSError, ValueError, subprocess.SubprocessError): return {'available': False}
+
+
+def running_tests(job_id, include_pytest_diagnostic=False, fallback_run=None):
+    primary = read_test_log(['gh', 'api', f'repos/{REPO}/actions/jobs/{job_id}/logs'], include_pytest_diagnostic)
+    run = fallback_run or {}
+    if (primary.get('available') or 'http_404' not in primary.get('transport', {}).get('categories', [])
+            or job_id != OBSOLETE_WINDOWS_JOB or run.get('id') != OBSOLETE_RUN or run.get('run_attempt') != 1
+            or run.get('head_sha') != OBSOLETE_SHA or run.get('status') != 'completed'
+            or run.get('head_branch') != BRANCH or run.get('path') != WORKFLOW or run.get('event') != 'push'
+            or run.get('head_repository', {}).get('full_name') != REPO): return primary
+    fallback = read_test_log(['gh', 'run', 'view', str(OBSOLETE_RUN), '--repo', REPO,
+        '--attempt', '1', '--job', str(OBSOLETE_WINDOWS_JOB), '--log'], include_pytest_diagnostic, cli=True)
+    if fallback.get('available'):
+        return fallback | {'source': 'gh_run_view', 'primary_transport': primary['transport']}
+    return primary | {'fallback': fallback}
 
 
 def cancel_obsolete():
@@ -166,7 +186,8 @@ def snapshot(read_running_tests=False, include_pytest_diagnostic=False):
                             {**states(step), 'number': step['number'], 'stage': STAGES.get(step.get('name'), 'other')}
                             for step in job.get('steps', [])[:100] if number(step.get('number'))]}
                     if read_running_tests and job['name'] == 'windows' and job.get('status') in {'in_progress', 'completed'}:
-                        saved['test_log'] = running_tests(job['id'], include_pytest_diagnostic=include_pytest_diagnostic)
+                        saved['test_log'] = running_tests(job['id'], include_pytest_diagnostic=include_pytest_diagnostic,
+                            fallback_run=run if job.get('status') == 'completed' else None)
                     record['jobs'].append(saved)
             except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): record['jobs_error'] = 'metadata_unavailable'
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): result['runs_error'] = 'metadata_unavailable'

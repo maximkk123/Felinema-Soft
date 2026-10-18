@@ -236,3 +236,77 @@ def test_optional_pytest_diagnostic_excludes_other_steps_and_headers_and_redacts
     '##[group]Run uv run --no-sync pytest_extra\n##[endgroup]\nPRIVATE'])
 def test_pytest_diagnostic_requires_exact_group_and_finished_command_header(body):
     assert status.parse_test_log(body, set(), include_pytest_diagnostic=True)['pytest_diagnostic'] == ''
+
+
+def completed_obsolete_run():
+    return run_fixture() | {'id': status.OBSOLETE_RUN, 'head_sha': status.OBSOLETE_SHA,
+                             'run_attempt': 1, 'status': 'completed'}
+
+
+def test_completed_exact_candidate_404_uses_cli_job_logs_and_normalizes_only_pytest(monkeypatch):
+    ident = 'tests/test_release_progress.py::test_real_pytest_failure_keeps_failure_identity_and_nonzero_session_exit'
+    calls = []
+    def run(command, **kwargs):
+        calls.append(command)
+        if command[1] == 'api':
+            kwargs['stderr'].write(b'gh: Not Found (HTTP 404) DO_NOT_COPY_SECRET')
+            return SimpleNamespace(returncode=1)
+        lines = ['windows\tPython checks\t##[group]Run uv run --no-sync pytest -vv',
+                 'windows\tPython checks\tenv: PRIVATE_HEADER_MUST_NOT_APPEAR',
+                 'windows\tPython checks\t##[endgroup]',
+                 f'windows\tPython checks\t2026-10-18T01:00:00.000Z {ident}[private_param] FAILED [ 1%]',
+                 'windows\tPython checks\tValueError: startup unavailable; token=DO_NOT_COPY_SECRET',
+                 'windows\tCleanup\tCLEANUP_MUST_NOT_APPEAR',
+                 'other\tPython checks\tOTHER_JOB_MUST_NOT_APPEAR']
+        kwargs['stdout'].write('\n'.join(lines).encode())
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    result = status.running_tests(status.OBSOLETE_WINDOWS_JOB, True, completed_obsolete_run())
+    assert calls == [['gh', 'api', f'repos/{status.REPO}/actions/jobs/{status.OBSOLETE_WINDOWS_JOB}/logs'],
+                     ['gh', 'run', 'view', str(status.OBSOLETE_RUN), '--repo', status.REPO,
+                      '--attempt', '1', '--job', str(status.OBSOLETE_WINDOWS_JOB), '--log']]
+    assert result['source'] == 'gh_run_view' and result['available']
+    assert result['failed_tests'] == [ident]
+    assert result['primary_transport']['categories'] == ['http_404', 'not_found']
+    assert 'ValueError: startup unavailable' in result['pytest_diagnostic']
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result) and 'MUST_NOT_APPEAR' not in json.dumps(result)
+
+
+@pytest.mark.parametrize('changes', [
+    {'id': 999}, {'run_attempt': 2}, {'head_sha': 'b' * 40}, {'status': 'in_progress'},
+    {'head_branch': 'main'}, {'path': 'other.yml'}, {'event': 'pull_request'},
+    {'head_repository': {'full_name': 'other/repository'}},
+])
+def test_cli_fallback_rejects_other_run_identities_or_active_run(monkeypatch, changes):
+    calls = []
+    def run(command, **kwargs):
+        calls.append(command)
+        kwargs['stderr'].write(b'gh: Not Found (HTTP 404)')
+        return SimpleNamespace(returncode=1)
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    result = status.running_tests(status.OBSOLETE_WINDOWS_JOB, fallback_run=completed_obsolete_run() | changes)
+    assert len(calls) == 1 and calls[0][1] == 'api' and 'fallback' not in result
+
+
+@pytest.mark.parametrize('job_id,error', [(999, b'Not Found (HTTP 404)'),
+    (status.OBSOLETE_WINDOWS_JOB, b'Forbidden (HTTP 403)')])
+def test_cli_fallback_requires_exact_job_and_primary_404(monkeypatch, job_id, error):
+    calls = []
+    def run(command, **kwargs):
+        calls.append(command)
+        kwargs['stderr'].write(error)
+        return SimpleNamespace(returncode=1)
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    result = status.running_tests(job_id, fallback_run=completed_obsolete_run())
+    assert len(calls) == 1 and 'fallback' not in result
+
+
+def test_cli_fallback_failure_exports_only_finite_transport_diagnostics(monkeypatch):
+    def run(command, **kwargs):
+        kwargs['stderr'].write(b'Not Found (HTTP 404) DO_NOT_COPY_SECRET')
+        return SimpleNamespace(returncode=1)
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    result = status.running_tests(status.OBSOLETE_WINDOWS_JOB, fallback_run=completed_obsolete_run())
+    assert not result['available'] and not result['fallback']['available']
+    assert result['fallback']['transport']['categories'] == ['http_404', 'not_found']
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result)
