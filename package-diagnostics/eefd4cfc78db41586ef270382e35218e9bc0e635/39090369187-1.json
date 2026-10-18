@@ -1,0 +1,52 @@
+{
+  "baseline_commit": "5a5c1d352709df74fce6ca22638d180e5dabf004",
+  "build_failure": null,
+  "commit": "eefd4cfc78db41586ef270382e35218e9bc0e635",
+  "diagnostic_only": true,
+  "full_tests": "not_run",
+  "kind": "windows-package-diagnostic",
+  "native_checks": "failed_or_incomplete",
+  "native_proofs": [
+    {
+      "name": "desktop-smoke.json",
+      "sha256": "1f88adb89f2e9bb8236ad0bd155aa692dd6a24443324cd236b8a505ae94248be",
+      "status": "passed",
+      "verified": true
+    },
+    {
+      "name": "packaged-story-verification.json",
+      "sha256": null,
+      "status": "missing",
+      "verified": false
+    },
+    {
+      "name": "installer-smoke.json",
+      "sha256": null,
+      "status": "missing",
+      "verified": false
+    }
+  ],
+  "packaging_result": "failure",
+  "publication": "not_requested",
+  "ref_name": "codex/windows-package-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39090369187",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39090369187/attempts/1",
+  "schema": 1,
+  "steps": {
+    "api_smoke": "success",
+    "checkout": "success",
+    "dependencies": "success",
+    "ffmpeg": "success",
+    "frontend": "success",
+    "gui_smoke": "success",
+    "installer_smoke": "skipped",
+    "node": "success",
+    "package": "success",
+    "python": "success",
+    "story_smoke": "failure",
+    "uv": "success",
+    "version": "success",
+    "voice": "success"
+  }
+}
