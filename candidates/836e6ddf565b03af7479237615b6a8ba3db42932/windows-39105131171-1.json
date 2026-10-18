@@ -1,0 +1,130 @@
+{
+  "candidate": true,
+  "checks": "cancelled",
+  "commit": "836e6ddf565b03af7479237615b6a8ba3db42932",
+  "kind": "windows",
+  "native_proofs": [],
+  "progress": {
+    "checkpoints": [
+      {
+        "commit": "836e6ddf565b03af7479237615b6a8ba3db42932",
+        "created_utc": "2026-10-18T06:45:21+00:00",
+        "elapsed_seconds": 0.0,
+        "kind": "windows",
+        "phase": "before-dependencies",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39105131171",
+        "schema": 1,
+        "started_utc": "2026-10-18T06:45:21+00:00",
+        "steps": {
+          "api_smoke": "not_reached",
+          "checkout": "success",
+          "dependencies": "not_reached",
+          "ffmpeg": "not_reached",
+          "frontend": "not_reached",
+          "gui_smoke": "not_reached",
+          "node": "success",
+          "package": "not_reached",
+          "prepare_artifacts": "not_reached",
+          "pytest": "not_reached",
+          "python": "success",
+          "story_smoke": "not_reached",
+          "uv": "success",
+          "version": "not_reached",
+          "voice": "not_reached"
+        }
+      },
+      {
+        "commit": "836e6ddf565b03af7479237615b6a8ba3db42932",
+        "created_utc": "2026-10-18T06:46:13+00:00",
+        "elapsed_seconds": 52.0,
+        "kind": "windows",
+        "phase": "before-tests",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39105131171",
+        "schema": 1,
+        "started_utc": "2026-10-18T06:45:21+00:00",
+        "steps": {
+          "api_smoke": "not_reached",
+          "checkout": "success",
+          "dependencies": "success",
+          "ffmpeg": "success",
+          "frontend": "success",
+          "gui_smoke": "not_reached",
+          "node": "success",
+          "package": "not_reached",
+          "prepare_artifacts": "not_reached",
+          "pytest": "not_reached",
+          "python": "success",
+          "story_smoke": "not_reached",
+          "uv": "success",
+          "version": "success",
+          "voice": "success"
+        }
+      },
+      {
+        "commit": "836e6ddf565b03af7479237615b6a8ba3db42932",
+        "created_utc": "2026-10-18T06:56:13+00:00",
+        "elapsed_seconds": 652.0,
+        "kind": "windows",
+        "phase": "after-checks",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39105131171",
+        "schema": 1,
+        "started_utc": "2026-10-18T06:45:21+00:00",
+        "steps": {
+          "api_smoke": "skipped",
+          "checkout": "success",
+          "dependencies": "success",
+          "ffmpeg": "success",
+          "frontend": "success",
+          "gui_smoke": "skipped",
+          "node": "success",
+          "package": "skipped",
+          "prepare_artifacts": "skipped",
+          "pytest": "cancelled",
+          "python": "success",
+          "story_smoke": "skipped",
+          "uv": "success",
+          "version": "success",
+          "voice": "success"
+        }
+      }
+    ],
+    "rejected": 0
+  },
+  "publication": "not_requested",
+  "ref_name": "codex/windows-release-0.9.4",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39105131171/attempts/1",
+  "schema": 1,
+  "test_execution": {
+    "rejected": 0,
+    "snapshots": [
+      {
+        "collected": 2164,
+        "commit": "836e6ddf565b03af7479237615b6a8ba3db42932",
+        "completed": 716,
+        "current": "tests/test_factual_story_reexport_v7.py::test_native_reexport_to_third_store_keeps_full_external_origin_history",
+        "exit_code": null,
+        "failures": [
+          "tests/test_background_processes.py::test_run_timeout_reaps_owned_child"
+        ],
+        "kind": "windows",
+        "last_report": null,
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39105131171",
+        "schema": 1,
+        "state": "running",
+        "updated_utc": "2026-10-18T06:56:04+00:00"
+      }
+    ]
+  },
+  "tests": {
+    "failures": [],
+    "reports": []
+  }
+}
