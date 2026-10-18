@@ -1,0 +1,146 @@
+{
+  "candidate": true,
+  "checks": "failure",
+  "commit": "fd91dc69f320a2664e8274f17f6549e45594d859",
+  "kind": "windows",
+  "native_proofs": [],
+  "progress": {
+    "checkpoints": [
+      {
+        "commit": "fd91dc69f320a2664e8274f17f6549e45594d859",
+        "created_utc": "2026-10-18T06:57:14+00:00",
+        "elapsed_seconds": 0.0,
+        "kind": "windows",
+        "phase": "before-dependencies",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39105728615",
+        "schema": 1,
+        "started_utc": "2026-10-18T06:57:14+00:00",
+        "steps": {
+          "api_smoke": "not_reached",
+          "checkout": "success",
+          "dependencies": "not_reached",
+          "ffmpeg": "not_reached",
+          "frontend": "not_reached",
+          "gui_smoke": "not_reached",
+          "node": "success",
+          "package": "not_reached",
+          "prepare_artifacts": "not_reached",
+          "pytest": "not_reached",
+          "python": "success",
+          "story_smoke": "not_reached",
+          "uv": "success",
+          "version": "not_reached",
+          "voice": "not_reached"
+        }
+      },
+      {
+        "commit": "fd91dc69f320a2664e8274f17f6549e45594d859",
+        "created_utc": "2026-10-18T06:57:52+00:00",
+        "elapsed_seconds": 38.0,
+        "kind": "windows",
+        "phase": "before-tests",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39105728615",
+        "schema": 1,
+        "started_utc": "2026-10-18T06:57:14+00:00",
+        "steps": {
+          "api_smoke": "not_reached",
+          "checkout": "success",
+          "dependencies": "success",
+          "ffmpeg": "success",
+          "frontend": "success",
+          "gui_smoke": "not_reached",
+          "node": "success",
+          "package": "not_reached",
+          "prepare_artifacts": "not_reached",
+          "pytest": "not_reached",
+          "python": "success",
+          "story_smoke": "not_reached",
+          "uv": "success",
+          "version": "success",
+          "voice": "success"
+        }
+      },
+      {
+        "commit": "fd91dc69f320a2664e8274f17f6549e45594d859",
+        "created_utc": "2026-10-18T07:19:26+00:00",
+        "elapsed_seconds": 1332.0,
+        "kind": "windows",
+        "phase": "after-checks",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39105728615",
+        "schema": 1,
+        "started_utc": "2026-10-18T06:57:14+00:00",
+        "steps": {
+          "api_smoke": "skipped",
+          "checkout": "success",
+          "dependencies": "success",
+          "ffmpeg": "success",
+          "frontend": "success",
+          "gui_smoke": "skipped",
+          "node": "success",
+          "package": "skipped",
+          "prepare_artifacts": "skipped",
+          "pytest": "failure",
+          "python": "success",
+          "story_smoke": "skipped",
+          "uv": "success",
+          "version": "success",
+          "voice": "success"
+        }
+      }
+    ],
+    "rejected": 0
+  },
+  "publication": "not_requested",
+  "ref_name": "codex/windows-release-0.9.4",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39105728615/attempts/1",
+  "schema": 1,
+  "test_execution": {
+    "rejected": 0,
+    "snapshots": [
+      {
+        "collected": 2164,
+        "commit": "fd91dc69f320a2664e8274f17f6549e45594d859",
+        "completed": 2164,
+        "current": "tests/test_writer_repair_v7.py::test_accepted_repair_becomes_real_full_speech_and_captioned_mp4",
+        "exit_code": 1,
+        "failures": [
+          "tests/test_background_processes.py::test_run_timeout_reaps_owned_child"
+        ],
+        "kind": "windows",
+        "last_report": "teardown",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39105728615",
+        "schema": 1,
+        "state": "finished",
+        "updated_utc": "2026-10-18T07:19:20+00:00"
+      }
+    ]
+  },
+  "tests": {
+    "failures": [
+      {
+        "artifact_path": "windows/windows-evidence-39105728615-1/_temp/windows-tests.xml",
+        "class": "tests.test_background_processes",
+        "diagnostic": "AssertionError: assert not True\n +  where True = <function pid_exists at 0x000001EA647DC040>(4784)\n +    where <function pid_exists at 0x000001EA647DC040> = <module 'psutil' from 'D:\\\\a\\\\Felinema-Soft\\\\Felinema-Soft\\\\.venv\\\\Lib\\\\site-packages\\\\psutil\\\\__init__.py'>.pid_exists\n +    and   4784 = int('4784')\n +      where '4784' = read_text()\n +        where read_text = WindowsPath('D:/a/_temp/felinema-pytest/test_run_timeout_reaps_owned_c0/child.pid').read_text\ntmp_path = WindowsPath('D:/a/_temp/felinema-pytest/test_run_timeout_reaps_owned_c0')\n\n    def test_run_timeout_reaps_owned_child(tmp_path):\n        import psutil\n        child_pid = tmp_path / \"child.pid\"\n        command = [sys.executable, \"-c\",\n                   \"import pathlib,os,sys,time; pathlib.Path(sys.argv[1]).write_text(str(os.getpid())); time.sleep(30)\",\n                   str(child_pid)]\n        with pytest.raises(subprocess.TimeoutExpired):\n            processes.run(command, capture_output=True, timeout=2)\n        assert child_pid.is_file()\n>       assert not psutil.pid_exists(int(child_pid.read_text()))\nE       AssertionError: assert not True\nE        +  where True = <function pid_exists at 0x000001EA647DC040>(4784)\nE        +    where <function pid_exists at 0x000001EA647DC040> = <module 'psutil' from 'D:\\\\a\\\\Felinema-Soft\\\\Felinema-Soft\\\\.venv\\\\Lib\\\\site-packages\\\\psutil\\\\__init__.py'>.pid_exists\nE        +    and   4784 = int('4784')\nE        +      where '4784' = read_text()\nE        +        where read_text = WindowsPath('D:/a/_temp/felinema-pytest/test_run_timeout_reaps_owned_c0/child.pid').read_text\n\ntests\\test_background_processes.py:70: AssertionError",
+        "test": "test_run_timeout_reaps_owned_child"
+      }
+    ],
+    "reports": [
+      {
+        "artifact_path": "windows/windows-evidence-39105728615-1/_temp/windows-tests.xml",
+        "failures": 1,
+        "name": "windows-tests.xml",
+        "sha256": "820336e5fd396f74523066b8fcd684030f293c426d643aa04d2b1ef1c56a8c8d",
+        "skipped": 4,
+        "tests": 2164
+      }
+    ]
+  }
+}
