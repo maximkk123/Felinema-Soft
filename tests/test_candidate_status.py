@@ -11,6 +11,44 @@ import pytest
 from scripts import candidate_status as status
 
 
+@pytest.mark.parametrize('invalid', [None, 'run', 'job', 'logs'])
+def test_source_engine_only_reads_exact_failed_job_and_emits_versions(monkeypatch, invalid):
+    calls = []
+    commit = 'e91430de9bfe122479a71285acde046156c83767'
+    def api(endpoint):
+        calls.append(endpoint)
+        if '/attempts/' in endpoint:
+            return {'id': 39098213030, 'run_attempt': 1, 'head_sha': commit,
+                    'head_branch': 'v0.9.3', 'path': status.WORKFLOW, 'event': 'push',
+                    'head_repository': {'full_name': status.REPO if invalid != 'run' else 'other/repo'},
+                    'status': 'completed', 'conclusion': 'failure'}
+        return {'id': 117588936057, 'run_id': 39098213030, 'head_sha': commit,
+                'name': 'source' if invalid != 'job' else 'windows',
+                'status': 'completed', 'conclusion': 'failure'}
+    def run(command, **kwargs):
+        calls.append(command)
+        assert command == ['gh', 'api', f'repos/{status.REPO}/actions/jobs/117588936057/logs']
+        assert kwargs['timeout'] == 30
+        if invalid == 'logs':
+            kwargs['stderr'].write(b'gh: Not Found (HTTP 404) DO_NOT_COPY_SECRET')
+            return SimpleNamespace(returncode=1)
+        kwargs['stdout'].write(b'Setting up ffmpeg (7:6.1.1-3ubuntu5) ...\n'
+                               b'ffmpeg version 6.1.1-3ubuntu5 Copyright\n'
+                               b'GH_TOKEN=DO_NOT_COPY_SECRET\n')
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(status, 'api', api)
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    result = status.failed_source_engine()
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result)
+    if invalid is None:
+        assert result['available'] and result['apt_versions'] == ['7:6.1.1-3ubuntu5']
+        assert result['binary_versions'] == ['6.1.1-3ubuntu5']
+    else:
+        assert not result['available']
+        assert len(calls) == {'run': 1, 'job': 2, 'logs': 3}[invalid]
+        if invalid == 'logs': assert result['categories'] == ['http_404', 'not_found']
+
+
 def run_fixture():
     return {'id': 123, 'run_attempt': 2, 'head_sha': 'a' * 40, 'head_branch': status.BRANCH,
         'path': status.WORKFLOW, 'event': 'push', 'head_repository': {'full_name': status.REPO},

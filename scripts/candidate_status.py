@@ -499,6 +499,38 @@ def package_gui_annotations():
         return result | {'reason': 'annotations_unavailable'}
 
 
+def failed_source_engine():
+    run_id, job_id = 39098213030, 117588936057
+    commit = 'e91430de9bfe122479a71285acde046156c83767'
+    result = {'run_id': run_id, 'attempt': 1, 'job_id': job_id, 'commit': commit, 'available': False}
+    try:
+        run = api(f'repos/{REPO}/actions/runs/{run_id}/attempts/1')
+        if (run.get('id') != run_id or run.get('run_attempt') != 1 or run.get('head_sha') != commit
+                or run.get('head_branch') != 'v0.9.3' or run.get('path') != WORKFLOW
+                or run.get('event') != 'push' or run.get('head_repository', {}).get('full_name') != REPO
+                or run.get('status') != 'completed' or run.get('conclusion') != 'failure'):
+            return result | {'reason': 'run_identity_mismatch'}
+        job = api(f'repos/{REPO}/actions/jobs/{job_id}')
+        if (job.get('id') != job_id or job.get('run_id') != run_id or job.get('head_sha') != commit
+                or job.get('name') != 'source' or job.get('status') != 'completed'
+                or job.get('conclusion') != 'failure'):
+            return result | {'reason': 'job_identity_mismatch'}
+        with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+            response = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/jobs/{job_id}/logs'],
+                                      stdout=output, stderr=errors, timeout=30)
+            size = output.tell()
+            if response.returncode or size > 16 * 1024 * 1024:
+                errors.seek(0)
+                return result | {'reason': 'logs_unavailable', 'categories': categories(errors.read(65536))}
+            output.seek(0)
+            body = output.read().decode('utf-8', errors='replace')
+        apt = sorted(set(re.findall(r'Setting up ffmpeg \(([0-9][A-Za-z0-9.+:~_-]{0,79})\)', body)))[:5]
+        binary = sorted(set(re.findall(r'ffmpeg version ([0-9nN][A-Za-z0-9.+:~_-]{0,79})(?:\s|$)', body)))[:5]
+        return result | {'available': True, 'log_bytes': size, 'apt_versions': apt, 'binary_versions': binary}
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return result | {'reason': 'metadata_or_logs_unavailable'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--read-running-tests', action='store_true')
@@ -511,6 +543,7 @@ def main():
     parser.add_argument('--read-full-diagnostic-traces', action='store_true')
     parser.add_argument('--read-candidate-test-failure', action='store_true')
     parser.add_argument('--include-release-tag', choices=['v0.9.3'])
+    parser.add_argument('--read-failed-source-engine', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -519,6 +552,7 @@ def main():
     result = snapshot(args.read_running_tests, include_pytest_diagnostic=args.include_pytest_diagnostic)
     result['package_diagnostic'] = snapshot(branch=PACKAGE_BRANCH, workflow=PACKAGE_WORKFLOW, job_names=PACKAGE_JOBS)
     if args.include_release_tag: result['release_tag'] = release_tag_snapshot(args.include_release_tag)
+    if args.read_failed_source_engine: result['failed_source_engine'] = failed_source_engine()
     if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.read_package_story_failure:
