@@ -1,0 +1,907 @@
+{
+  "branch": "codex/windows-release-0.9.3",
+  "diagnostic_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39087595021/attempts/1",
+  "observed_at": "2026-10-18T01:45:02.339534+00:00",
+  "obsolete_cancellation": {
+    "attempt": 1,
+    "commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+    "outcome": "accepted",
+    "run_id": 39084113691
+  },
+  "runs": [
+    {
+      "attempt": 1,
+      "commit": "295dd38ff62b380b492eaf55055fe0522139edfe",
+      "completed_at": null,
+      "conclusion": null,
+      "created_at": "2026-10-18T01:43:26Z",
+      "id": 39087515297,
+      "jobs": [],
+      "started_at": null,
+      "status": "pending",
+      "updated_at": "2026-10-18T01:43:27Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39087515297/attempts/1"
+    },
+    {
+      "attempt": 1,
+      "commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+      "completed_at": null,
+      "conclusion": null,
+      "created_at": "2026-10-18T00:48:14Z",
+      "id": 39084113691,
+      "jobs": [
+        {
+          "completed_at": "2026-10-18T01:14:02Z",
+          "conclusion": "success",
+          "created_at": "2026-10-18T01:13:45Z",
+          "id": 117551722015,
+          "name": "receipt-candidate-start",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T01:13:47Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T01:13:48Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T01:13:47Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:13:57Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T01:13:48Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:00Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "candidate_started",
+              "started_at": "2026-10-18T01:13:57Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:00Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T01:14:00Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:00Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "complete",
+              "started_at": "2026-10-18T01:14:00Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": "2026-10-18T01:13:45Z",
+          "id": 117551722127,
+          "name": "windows",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T01:13:47Z",
+          "status": "in_progress",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T01:13:50Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T01:13:48Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:03Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T01:13:50Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:04Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "python",
+              "started_at": "2026-10-18T01:14:03Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:10Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 4,
+              "stage": "node",
+              "started_at": "2026-10-18T01:14:04Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:15Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 5,
+              "stage": "uv",
+              "started_at": "2026-10-18T01:14:10Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:15Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "other",
+              "started_at": "2026-10-18T01:14:15Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:17Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "other",
+              "started_at": "2026-10-18T01:14:15Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:24Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 8,
+              "stage": "dependencies",
+              "started_at": "2026-10-18T01:14:17Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:25Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 9,
+              "stage": "version",
+              "started_at": "2026-10-18T01:14:24Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:56Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 10,
+              "stage": "frontend",
+              "started_at": "2026-10-18T01:14:25Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:15:02Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 11,
+              "stage": "ffmpeg",
+              "started_at": "2026-10-18T01:14:56Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:15:05Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 12,
+              "stage": "voice",
+              "started_at": "2026-10-18T01:15:02Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:15:06Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 13,
+              "stage": "other",
+              "started_at": "2026-10-18T01:15:05Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:15:07Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 14,
+              "stage": "other",
+              "started_at": "2026-10-18T01:15:06Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 15,
+              "stage": "pytest",
+              "started_at": "2026-10-18T01:15:07Z",
+              "status": "in_progress",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 16,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 17,
+              "stage": "package",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 18,
+              "stage": "api_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 19,
+              "stage": "gui_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 20,
+              "stage": "story_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 21,
+              "stage": "installer_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 22,
+              "stage": "prepare_artifacts",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 23,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 24,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 25,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 47,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 48,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 49,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 50,
+              "stage": "checkout_cleanup",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            }
+          ],
+          "test_log": {
+            "available": false,
+            "transport": {
+              "categories": [
+                "http_404"
+              ],
+              "returncode": 1,
+              "stderr_bytes": 13,
+              "stdout_bytes": 215
+            }
+          },
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T01:13:45Z",
+          "conclusion": "skipped",
+          "created_at": "2026-10-18T01:13:45Z",
+          "id": 117551722795,
+          "name": "reuse-windows",
+          "runner_assigned": false,
+          "started_at": "2026-10-18T01:13:45Z",
+          "status": "completed",
+          "steps": [],
+          "updated_at": null
+        }
+      ],
+      "started_at": null,
+      "status": "in_progress",
+      "updated_at": "2026-10-18T01:13:57Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39084113691/attempts/1"
+    },
+    {
+      "attempt": 1,
+      "commit": "9de7b99c821e8ef8fa0938d06f3be0b2f5bc2d57",
+      "completed_at": null,
+      "conclusion": "cancelled",
+      "created_at": "2026-10-18T00:46:59Z",
+      "id": 39084037568,
+      "jobs": [],
+      "started_at": null,
+      "status": "completed",
+      "updated_at": "2026-10-18T00:48:15Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39084037568/attempts/1"
+    },
+    {
+      "attempt": 1,
+      "commit": "866b2ac9bb5961b7a35b8181b5f4af2ef77d4c95",
+      "completed_at": null,
+      "conclusion": "cancelled",
+      "created_at": "2026-10-18T00:27:11Z",
+      "id": 39082802426,
+      "jobs": [
+        {
+          "completed_at": "2026-10-18T00:27:30Z",
+          "conclusion": "success",
+          "created_at": "2026-10-18T00:27:12Z",
+          "id": 117543094411,
+          "name": "receipt-candidate-start",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T00:27:14Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T00:27:16Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T00:27:15Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:25Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T00:27:16Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:28Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "candidate_started",
+              "started_at": "2026-10-18T00:27:25Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:28Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T00:27:28Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:28Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "complete",
+              "started_at": "2026-10-18T00:27:28Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T01:13:28Z",
+          "conclusion": "cancelled",
+          "created_at": "2026-10-18T00:27:12Z",
+          "id": 117543094600,
+          "name": "windows",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T00:27:14Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T00:27:17Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T00:27:15Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:32Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T00:27:17Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:32Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "python",
+              "started_at": "2026-10-18T00:27:32Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:38Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 4,
+              "stage": "node",
+              "started_at": "2026-10-18T00:27:32Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:43Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 5,
+              "stage": "uv",
+              "started_at": "2026-10-18T00:27:38Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:44Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "other",
+              "started_at": "2026-10-18T00:27:43Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:45Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "other",
+              "started_at": "2026-10-18T00:27:44Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:53Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 8,
+              "stage": "dependencies",
+              "started_at": "2026-10-18T00:27:45Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:27:54Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 9,
+              "stage": "version",
+              "started_at": "2026-10-18T00:27:53Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:28:27Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 10,
+              "stage": "frontend",
+              "started_at": "2026-10-18T00:27:54Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:28:32Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 11,
+              "stage": "ffmpeg",
+              "started_at": "2026-10-18T00:28:27Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:28:36Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 12,
+              "stage": "voice",
+              "started_at": "2026-10-18T00:28:32Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:28:37Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 13,
+              "stage": "other",
+              "started_at": "2026-10-18T00:28:36Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T00:28:38Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 14,
+              "stage": "other",
+              "started_at": "2026-10-18T00:28:37Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 15,
+              "stage": "pytest",
+              "started_at": "2026-10-18T00:28:38Z",
+              "status": "in_progress",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 16,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 17,
+              "stage": "package",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 18,
+              "stage": "api_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 19,
+              "stage": "gui_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 20,
+              "stage": "story_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 21,
+              "stage": "installer_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 22,
+              "stage": "prepare_artifacts",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 23,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 24,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 25,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 47,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 48,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 49,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 50,
+              "stage": "checkout_cleanup",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            }
+          ],
+          "test_log": {
+            "available": false,
+            "transport": {
+              "categories": [
+                "http_404"
+              ],
+              "returncode": 1,
+              "stderr_bytes": 13,
+              "stdout_bytes": 215
+            }
+          },
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T01:13:44Z",
+          "conclusion": "success",
+          "created_at": "2026-10-18T01:13:29Z",
+          "id": 117551669674,
+          "name": "receipt-windows-candidate",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T01:13:30Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T01:13:32Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T01:13:31Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:13:40Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T01:13:32Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:13:40Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "download_artifact",
+              "started_at": "2026-10-18T01:13:40Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:13:42Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 4,
+              "stage": "candidate_receipt",
+              "started_at": "2026-10-18T01:13:40Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:13:43Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 8,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T01:13:42Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:13:43Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 9,
+              "stage": "complete",
+              "started_at": "2026-10-18T01:13:43Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        }
+      ],
+      "started_at": null,
+      "status": "completed",
+      "updated_at": "2026-10-18T01:13:45Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39082802426/attempts/1"
+    }
+  ],
+  "schema": 1
+}
