@@ -12,8 +12,6 @@ import tempfile
 import time
 from typing import Callable, Any
 
-import psutil
-
 from .paths import resource_root
 
 
@@ -82,6 +80,8 @@ def redact(text: str) -> str:
 
 
 def _stop_windows_process(process: subprocess.Popen) -> None:
+    import psutil
+
     # A venv python.exe can be a launcher. Its interpreter inherits stdout and
     # stderr, so waiting only for the launcher can leave temporary files locked.
     try:

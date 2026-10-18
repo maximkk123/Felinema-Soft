@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import threading
 
 import pytest
@@ -309,6 +310,20 @@ def test_receipts_distinguish_failed_and_successful_attempt_reports(tmp_path):
     assert [(row['artifact_path'], row['failures']) for row in result['reports']] == [
         ('source-evidence-123-1/source-tests.xml', 1), ('source-evidence-123-2/source-tests.xml', 0)]
     assert result['failures'][0]['artifact_path'] == 'source-evidence-123-1/source-tests.xml'
+
+
+def test_failure_receipt_redaction_works_without_installed_dependencies():
+    result = subprocess.run(
+        [sys.executable, '-S', '-c',
+         "import xml.etree.ElementTree as ET; "
+         "from scripts.release_receipt import failure_diagnostic; "
+         "failure = ET.Element('failure'); "
+         "failure.text = 'RuntimeError: fixture token=synthetic-secret'; "
+         "print(failure_diagnostic(failure))"],
+        cwd=Path(receipts.__file__).resolve().parents[1],
+        capture_output=True, text=True, timeout=30, check=True,
+    )
+    assert result.stdout.strip() == 'RuntimeError: fixture token=[REDACTED]'
 
 
 def test_concurrent_receipts_preserve_both_jobs_and_reject_rewrites(tmp_path, monkeypatch):
