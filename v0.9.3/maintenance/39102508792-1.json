@@ -1,0 +1,38 @@
+{
+  "commit": "e91430de9bfe122479a71285acde046156c83767",
+  "docs_commit": "070431d603de25f3f3291b68e42b78cf8e0d34a0",
+  "kind": "release-description-maintenance",
+  "release_id": 416259120,
+  "repository": "maximkk123/Felinema-Soft",
+  "result": {
+    "asset_count": 10,
+    "assets_sha256": "458cead49f37638c815364461ae490f4e7d3ab062e62e26cf23434fce6a599f6",
+    "assets_unchanged": true,
+    "release_body": {
+      "before_sha256": "3c2b643cbb28aa75e44daef7bf9df20df690ef5019cf1b6a6b9492ca71a96697",
+      "body_sha256": "3ec22be97c2b8697b8189f028a0bc68dfc73f49804391f0d365eda1d3897f005",
+      "bytes": 4660,
+      "status": "verified"
+    },
+    "repository_description": {
+      "diagnostic": {
+        "categories": [
+          "http_403",
+          "integration_permission"
+        ],
+        "operation": "gh_api",
+        "returncode": 1
+      },
+      "expected_sha256": "46d871e8b5a9cf02f18ed896188ce78da8c3de8dcd2a7a3345113c70a140c140",
+      "observed_sha256": "ff90a94b92f0237bc3d9cf960f02ded5a34bbe0607390b682ba07afd8542487d",
+      "status": "not_applied"
+    }
+  },
+  "run_attempt": 1,
+  "run_id": 39102508792,
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39102508792/attempts/1",
+  "schema": 1,
+  "status": "partial",
+  "tag": "v0.9.3",
+  "tooling_commit": "2bb027c984826420ba2504a84b5165334a1a1614"
+}
