@@ -10,6 +10,7 @@ import ntpath
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,12 +23,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import release_progress, release_receipt
 
 BRANCH = 'codex/windows-diagnostic-0.9.3'
-BASELINE = 'ded736a3f1622590d44b7287d8330647cbbf2be2'
-FILES = ('tests/test_account_admission_v7.py', 'tests/test_local_compute_v7.py',
-         'tests/test_desktop_api_dispatch_v7.py', 'tests/test_novelty_cache_paths_v7.py')
+BASELINE = '5a5c1d352709df74fce6ca22638d180e5dabf004'
 IDENTITY = ('ref_name', 'commit', 'run_id', 'run_attempt')
 FIELDS = {'schema', 'kind', *IDENTITY, 'baseline_commit', 'sequence', 'phase', 'updated_utc',
-          'child_alive', 'exit_code', 'timed_out', 'progress_status', 'progress', 'tests', 'measurements'}
+          'child_alive', 'exit_code', 'timed_out', 'progress_status', 'progress', 'tests', 'measurements',
+          'scope', 'test_file_count'}
+
+
+def tracked_test_files(root):
+    raw = subprocess.check_output(['git', 'ls-files', '--cached', '-z', '--', 'tests/test_*.py'],
+                                  cwd=root, timeout=10)
+    files = tuple(os.fsdecode(value) for value in raw.split(b'\0') if value)
+    if not files or len(files) > 1000 or len(set(files)) != len(files):
+        raise ValueError('Invalid tracked test selection')
+    for name in files:
+        path = root / name
+        if (not re.fullmatch(r'tests/(?:[A-Za-z0-9_]+/)*test_[A-Za-z0-9_]+\.py', name)
+                or not path.is_file() or path.is_symlink()
+                or not path.resolve().is_relative_to(root.resolve())):
+            raise ValueError('Unsafe tracked test selection')
+    return files
+
+
+# Both collection and execution use this same complete, tracked selection.
+# The existing receipt phase name "selected" now covers the full suite.
+FILES = tracked_test_files(Path(__file__).resolve().parents[1])
 
 
 def volume_letter(path):
@@ -129,7 +149,14 @@ def validate_summary(value, root):
 
 
 def summarize_tests(directory, root):
-    value = release_receipt.summary(directory, include_test_diagnostics=True)
+    # Tests create deliberately failing nested JUnit fixtures under --basetemp.
+    # Summarize only our two outer reports, retaining the existing redactor.
+    with tempfile.TemporaryDirectory(prefix='outer-junit-', dir=directory) as isolated:
+        for name in ('collection-tests.xml', 'selected-tests.xml'):
+            report = directory / name
+            if report.is_file() and not report.is_symlink():
+                shutil.copyfile(report, Path(isolated) / name)
+        value = release_receipt.summary(Path(isolated), include_test_diagnostics=True)
     allowed = source_tests(root)
     safe = []
     for row in value['failures']:
@@ -153,7 +180,9 @@ def validate_snapshot(value, root):
     for key, pattern in patterns.items():
         if not isinstance(value[key], str) or not re.fullmatch(pattern, value[key]):
             raise ValueError('Invalid diagnostic identity')
-    if type(value['sequence']) is not int or not 0 <= value['sequence'] < 100:
+    if value['scope'] != 'all_tracked_tests' or type(value['test_file_count']) is not int or value['test_file_count'] != len(FILES):
+        raise ValueError('Invalid full-suite scope')
+    if type(value['sequence']) is not int or not 0 <= value['sequence'] < 10000:
         raise ValueError('Invalid sequence')
     if value['phase'] not in ('starting', 'collection', 'selected', 'finished'):
         raise ValueError('Invalid phase')
@@ -308,6 +337,17 @@ def run_phase(command, *, phase, root, directory, identity, allowed, deadline, e
     return child.process.returncode, timed_out, status, data
 
 
+def full_suite_passed(result, tests, collection_count):
+    code, timed_out, status, progress = result
+    reports = [row for row in tests['reports'] if row['name'] == 'selected-tests.xml']
+    return (type(collection_count) is int and collection_count > 0
+            and code == 0 and not timed_out and status == 'valid' and progress is not None
+            and progress['state'] == 'finished' and progress['exit_code'] == 0
+            and progress['completed'] == progress['collected'] == collection_count
+            and len(reports) == 1 and reports[0]['tests'] == collection_count
+            and reports[0]['failures'] == 0)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path)
@@ -341,6 +381,7 @@ def main():
         nonlocal sequence
         value = validate_snapshot({'schema': 1, 'kind': 'windows-diagnostic', **identity,
             'baseline_commit': baseline, 'sequence': sequence, 'phase': phase,
+            'scope': 'all_tracked_tests', 'test_file_count': len(FILES),
             'updated_utc': datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             'child_alive': alive, 'exit_code': code, 'timed_out': timed_out,
             'progress_status': status, 'progress': progress, 'tests': tests,
@@ -350,28 +391,26 @@ def main():
         sequence += 1
         publisher.enqueue(path)
     emit('starting', False, None, False, 'missing', None)
-    deadline = time.monotonic() + 600
     base = [sys.executable, '-m', 'pytest', '-vv', '-p', 'scripts.release_progress',
             '--timeout=180', '--timeout-method=thread']
     result = run_phase([*base, '--collect-only', '--basetemp', str(directory / 'collection' / 'tmp'),
-                       '--junitxml', str(directory / 'collection-tests.xml')],
+                       '--junitxml', str(directory / 'collection-tests.xml'), *FILES],
         phase='collection', root=root, directory=directory, identity=identity, allowed=set(),
-        deadline=min(deadline, time.monotonic()+120), emit=emit, publisher=publisher)
+        deadline=time.monotonic()+120, emit=emit, publisher=publisher)
+    collection_count = (result[3]['collected'] if result[2] == 'valid'
+                        and result[3]['state'] == 'finished' and result[3]['exit_code'] == 0 else 0)
     selected = False
     if result[0] == 0 and not result[1]:
         selected = True
         result = run_phase([*base, '--basetemp', str(directory / 'selected' / 'tmp'),
                            '--junitxml', str(directory / 'selected-tests.xml'), *FILES],
             phase='selected', root=root, directory=directory, identity=identity, allowed=source_tests(root),
-            deadline=deadline, emit=emit, publisher=publisher)
+            deadline=time.monotonic()+55*60, emit=emit, publisher=publisher)
     code, timed_out, status, progress = result
     tests = summarize_tests(directory, root)
     emit('finished', False, code, timed_out, status, progress, tests)
     published = publisher.finish()
-    passed = (selected and code == 0 and not timed_out and status == 'valid'
-              and progress['state'] == 'finished' and progress['exit_code'] == 0
-              and any(row['name'] == 'selected-tests.xml' and row['tests'] > 0 and row['failures'] == 0
-                      for row in tests['reports']))
+    passed = selected and full_suite_passed(result, tests, collection_count)
     print('Diagnostic only:', 'passed' if passed else 'failed or incomplete', '; receipts:', published)
     return 0 if passed and published else 1
 

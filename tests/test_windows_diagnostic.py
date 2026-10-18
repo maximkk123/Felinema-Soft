@@ -161,3 +161,58 @@ def test_measurements_disclose_only_drive_letters_and_finite_report_duration(tmp
     for changed in ({'selected_seconds': float('nan')}, {'output_volume': 'D:\\private'}, {'default_temp_volume': 'PRIVATE'}):
         with pytest.raises(ValueError):
             diagnostic.validate_measurements({'selected_seconds': 1, 'default_temp_volume': 'C', 'output_volume': 'D', **changed})
+
+
+def test_full_suite_selects_only_safe_tracked_test_files(tmp_path):
+    identity(tmp_path)
+    tests = tmp_path / 'tests'; tests.mkdir()
+    for name in ('test_tracked.py', 'test_untracked.py', 'test_bad-name.py'):
+        (tests / name).write_text('def test_example(): pass\n', encoding='utf-8')
+    subprocess.run(['git', 'add', 'tests/test_tracked.py'], cwd=tmp_path, check=True)
+    assert diagnostic.tracked_test_files(tmp_path) == ('tests/test_tracked.py',)
+    subprocess.run(['git', 'add', 'tests/test_bad-name.py'], cwd=tmp_path, check=True)
+    with pytest.raises(ValueError, match='Unsafe tracked test selection'):
+        diagnostic.tracked_test_files(tmp_path)
+
+
+def test_outer_summary_ignores_nested_deliberately_failing_junit_fixtures(tmp_path):
+    report = '<testsuite><testcase classname="tests.test_example" name="test_example"/></testsuite>'
+    (tmp_path / 'selected-tests.xml').write_text(report, encoding='utf-8')
+    nested = tmp_path / 'selected' / 'tmp' / 'fixture'
+    nested.mkdir(parents=True)
+    (nested / 'selected-tests.xml').write_text('''<testsuite><testcase classname="tests.test_private" name="test_secret">
+<failure>PRIVATE_SECRET</failure></testcase></testsuite>''', encoding='utf-8')
+    root = Path(diagnostic.__file__).resolve().parents[1]
+    result = diagnostic.summarize_tests(tmp_path, root)
+    assert len(result['reports']) == 1
+    assert result['reports'][0]['tests'] == 1 and result['reports'][0]['failures'] == 0
+    assert result['failures'] == [] and 'PRIVATE_SECRET' not in json.dumps(result)
+    assert (nested / 'selected-tests.xml').is_file()
+
+
+def test_full_suite_receipt_scope_and_long_run_sequences_are_bounded():
+    root = Path(diagnostic.__file__).resolve().parents[1]
+    value = {'schema': 1, 'kind': 'windows-diagnostic', 'ref_name': diagnostic.BRANCH,
+        'commit': 'a'*40, 'run_id': '123', 'run_attempt': '1', 'baseline_commit': diagnostic.BASELINE,
+        'sequence': 100, 'phase': 'starting', 'updated_utc': '2026-10-18T02:00:00+00:00',
+        'child_alive': False, 'exit_code': None, 'timed_out': False, 'progress_status': 'missing',
+        'progress': None, 'tests': None, 'measurements': None, 'scope': 'all_tracked_tests',
+        'test_file_count': len(diagnostic.FILES)}
+    diagnostic.validate_snapshot(value, root)
+    for changed in ({'sequence': 10000}, {'scope': 'representative'}, {'test_file_count': 4}):
+        with pytest.raises(ValueError):
+            diagnostic.validate_snapshot({**value, **changed}, root)
+
+
+def test_full_suite_pass_requires_matching_complete_collection_and_junit():
+    progress = {'state': 'finished', 'exit_code': 0, 'completed': 2, 'collected': 2}
+    report = {'name': 'selected-tests.xml', 'tests': 2, 'failures': 0}
+    result = (0, False, 'valid', progress)
+    assert diagnostic.full_suite_passed(result, {'reports': [report]}, 2)
+    for changed in ({'completed': 1}, {'collected': 1}, {'state': 'running'}, {'exit_code': 1}):
+        assert not diagnostic.full_suite_passed((0, False, 'valid', {**progress, **changed}), {'reports': [report]}, 2)
+    for changed in ({'tests': 1}, {'failures': 1}):
+        assert not diagnostic.full_suite_passed(result, {'reports': [{**report, **changed}]}, 2)
+    assert not diagnostic.full_suite_passed(result, {'reports': []}, 2)
+    assert not diagnostic.full_suite_passed(result, {'reports': [report]}, 0)
+    assert not diagnostic.full_suite_passed(result, {'reports': [report]}, 3)

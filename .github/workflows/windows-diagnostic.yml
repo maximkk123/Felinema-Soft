@@ -1,4 +1,4 @@
-name: Bounded Windows diagnostic
+name: Bounded full-suite Windows diagnostic
 on:
   push:
     branches: ['codex/windows-diagnostic-0.9.3']
@@ -11,7 +11,7 @@ jobs:
   diagnostic:
     if: github.ref == 'refs/heads/codex/windows-diagnostic-0.9.3'
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 70
     permissions:
       contents: write
     steps:
@@ -21,12 +21,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
       - name: Match candidate Python dependencies
         timeout-minutes: 7
         run: uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
+      - name: Build frontend
+        id: frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
       - name: Provide verified FFmpeg and ffprobe for Story enqueue preflight
         timeout-minutes: 3
         shell: pwsh
@@ -49,8 +61,44 @@ jobs:
           "FELINEMA_FFMPEG=$folder\ffmpeg.exe" >> $env:GITHUB_ENV
           "FELINEMA_FFPROBE=$folder\ffprobe.exe" >> $env:GITHUB_ENV
           $folder >> $env:GITHUB_PATH
-      - name: Collect full suite and run representative Windows processes
-        timeout-minutes: 12
+      - name: Extract verified local voice runtime for tests and packaging
+        id: voice
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Windows Installer parses forward slashes as options even when other
+          # PowerShell/file APIs accept mixed separators. Use native paths.
+          $installer = Join-Path $env:RUNNER_TEMP 'espeak-ng-1.52.0.msi'
+          Invoke-WebRequest 'https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi' -OutFile $installer
+          $expected = '7f673c709ea5dd579d3b5ebb98688cc575328a6ab7438d2bc405b88cedaeafb9'
+          if ((Get-FileHash $installer -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'eSpeak NG checksum mismatch' }
+          $msiLog = Join-Path $env:RUNNER_TEMP 'espeak-install.log'
+          $voiceRoot = Join-Path $env:RUNNER_TEMP 'espeak-runtime'
+          New-Item -ItemType Directory -Force -Path $voiceRoot | Out-Null
+          $process = Start-Process msiexec.exe -ArgumentList @('/a',"`"$installer`"",'/qn','/norestart',"TARGETDIR=`"$voiceRoot`"",'/l*v',"`"$msiLog`"") -Wait -PassThru
+          if ($process.ExitCode -notin @(0,3010)) {
+            if (Test-Path $msiLog) {
+              $detail = (Get-Content $msiLog -Tail 60) -join "`n"
+              Write-Host $detail
+              $detail = $detail.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+              Write-Host "::error title=eSpeak MSI extraction::$detail"
+            }
+            throw "eSpeak NG runtime extraction failed: $($process.ExitCode). MSI log: $msiLog"
+          }
+          $voice = Get-ChildItem $voiceRoot -Filter espeak-ng.exe -Recurse | Select-Object -First 1
+          if (-not $voice) { throw 'eSpeak NG executable was not extracted' }
+          "FELINEMA_ESPEAK=$($voice.FullName)" >> $env:GITHUB_ENV
+          $env:ESPEAK_DATA_PATH = $voice.Directory.FullName
+          "ESPEAK_DATA_PATH=$env:ESPEAK_DATA_PATH" >> $env:GITHUB_ENV
+          $voice.Directory.FullName >> $env:GITHUB_PATH
+          & $voice.FullName --version
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted eSpeak NG runtime does not start' }
+          $license = Join-Path $voice.Directory.FullName 'COPYING-Felinema-eSpeak.txt'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/COPYING' -OutFile $license
+          if ((Get-FileHash $license -Algorithm SHA256).Hash.ToLower() -ne '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903') { throw 'eSpeak NG license checksum mismatch' }
+          @('eSpeak NG 1.52.0, GPL-3.0-or-later', "MSI SHA256: $expected", 'Binary: https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi', 'Corresponding source: https://github.com/espeak-ng/espeak-ng/tree/1.52.0', 'Build instructions: https://github.com/espeak-ng/espeak-ng/blob/1.52.0/docs/building.md') | Set-Content (Join-Path $voice.Directory.FullName 'NOTICE-Felinema-eSpeak.txt')
+      - name: Collect and run all tracked tests with live diagnostic receipts
+        timeout-minutes: 60
         shell: pwsh
         run: |
           & .venv\Scripts\python.exe scripts/windows_diagnostic.py --output "$env:RUNNER_TEMP/windows-diagnostic"
@@ -59,5 +107,10 @@ jobs:
         if: always()
         with:
           name: windows-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/windows-diagnostic
+          path: |
+            ${{ runner.temp }}/windows-diagnostic/*.log
+            ${{ runner.temp }}/windows-diagnostic/*.json
+            ${{ runner.temp }}/windows-diagnostic/*.xml
+            ${{ runner.temp }}/windows-diagnostic/collection/windows-test-progress.json
+            ${{ runner.temp }}/windows-diagnostic/selected/windows-test-progress.json
           if-no-files-found: warn
