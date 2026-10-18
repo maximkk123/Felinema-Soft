@@ -1,0 +1,92 @@
+{
+  "checks": "success",
+  "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+  "kind": "windows",
+  "native_proofs": [
+    {
+      "artifact_path": "windows/windows-evidence-39110820499-1-reused/desktop-smoke.json",
+      "dom_loaded": true,
+      "installer_verified": null,
+      "name": "desktop-smoke.json",
+      "native_regressions_checked": null,
+      "sha256": "2f45ac71c315a7869aa86f0056d95c1772a0a72557b2b9132ad8f315e4c119de",
+      "video_decoded": null
+    },
+    {
+      "artifact_path": "windows/windows-evidence-39110820499-1-reused/packaged-story-verification.json",
+      "dom_loaded": null,
+      "installer_verified": null,
+      "name": "packaged-story-verification.json",
+      "native_regressions_checked": {
+        "checked": true,
+        "clean_system_path": true,
+        "russian_demo": true,
+        "russian_preview": true,
+        "style_catalogues": true,
+        "unicode_paths": true,
+        "visible_consoles_absent": true
+      },
+      "sha256": "b0c2374b95e049919c97b70777a49f585afb0aa1921edf832f8d915a5c3fe215",
+      "video_decoded": true
+    },
+    {
+      "artifact_path": "windows/windows-evidence-39110820499-1-reused/installed-story-verification.json",
+      "dom_loaded": null,
+      "installer_verified": null,
+      "name": "installed-story-verification.json",
+      "native_regressions_checked": {
+        "checked": true,
+        "clean_system_path": true,
+        "russian_demo": true,
+        "russian_preview": true,
+        "style_catalogues": true,
+        "unicode_paths": true,
+        "visible_consoles_absent": true
+      },
+      "sha256": "3b6b9a7eba46c4de02bfbe4f9d9d609ca1bdc711929855ec7d1c84ac9d039a24",
+      "video_decoded": true
+    },
+    {
+      "artifact_path": "windows/windows-evidence-39110820499-1-reused/installer-smoke.json",
+      "dom_loaded": null,
+      "installer_verified": true,
+      "name": "installer-smoke.json",
+      "native_regressions_checked": null,
+      "sha256": "03e13edc629b2070ebe7cb9eb557db9ed2549273b1b78eba5fb0eb398efa39f5",
+      "video_decoded": null
+    }
+  ],
+  "progress": {
+    "checkpoints": [],
+    "rejected": 0
+  },
+  "publication": "skipped",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39110820499/attempts/1",
+  "schema": 1,
+  "tag": "v0.9.4",
+  "test_execution": {
+    "rejected": 1,
+    "snapshots": []
+  },
+  "tests": {
+    "failures": [],
+    "reports": [
+      {
+        "artifact_path": "release/Felinema-0.9.4-windows-tests.xml",
+        "failures": 0,
+        "name": "Felinema-0.9.4-windows-tests.xml",
+        "sha256": "6ca0956cc27e1a659a02ea11ffe0cdb2348a3c57970918e9f733929537795872",
+        "skipped": 4,
+        "tests": 2164
+      },
+      {
+        "artifact_path": "windows/windows-evidence-39110820499-1-reused/windows-tests.xml",
+        "failures": 0,
+        "name": "windows-tests.xml",
+        "sha256": "6ca0956cc27e1a659a02ea11ffe0cdb2348a3c57970918e9f733929537795872",
+        "skipped": 4,
+        "tests": 2164
+      }
+    ]
+  }
+}
