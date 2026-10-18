@@ -58,16 +58,44 @@ def test_run_preserves_failure_output_and_missing_executable(tmp_path):
         processes.run([str(tmp_path / "missing-engine")], capture_output=True, timeout=10)
 
 
-def test_run_timeout_reaps_owned_child(tmp_path):
-    import psutil
+def test_run_timeout_reaps_owned_child(tmp_path, monkeypatch):
     child_pid = tmp_path / "child.pid"
-    command = [sys.executable, "-c",
+    # A Windows venv python.exe may redirect to a second interpreter. This
+    # stdlib run contract covers its direct child, so launch the base interpreter
+    # and prove the script's PID is exactly the process owned by Popen.
+    executable = sys._base_executable if sys.platform == "win32" else sys.executable
+    command = [executable, "-c",
                "import pathlib,os,sys,time; pathlib.Path(sys.argv[1]).write_text(str(os.getpid())); time.sleep(30)",
                str(child_pid)]
+    owned = []
+    real_popen = subprocess.Popen
+
+    def observe(*args, **kwargs):
+        process = real_popen(*args, **kwargs)
+        owned.append(process)
+        return process
+
+    monkeypatch.setattr(subprocess, "Popen", observe)
     with pytest.raises(subprocess.TimeoutExpired):
         processes.run(command, capture_output=True, timeout=2)
+    assert len(owned) == 1
+    child = owned[0]
     assert child_pid.is_file()
-    assert not psutil.pid_exists(int(child_pid.read_text()))
+    assert child.pid == int(child_pid.read_text())
+    # run() must already have killed and waited, before this test does any wait.
+    assert child.returncode is not None and child.returncode != 0
+    if sys.platform == "win32":
+        import _winapi
+        # Windows can retain an exited process/PID while Popen or the exception
+        # traceback retains its handle. A signaled handle proves termination,
+        # independently of PID lifetime, and cannot refer to a reused PID.
+        assert _winapi.WaitForSingleObject(child._handle, 0) == _winapi.WAIT_OBJECT_0
+        assert child.returncode != _winapi.STILL_ACTIVE
+        assert _winapi.GetExitCodeProcess(child._handle) == child.returncode
+    else:
+        import psutil
+        assert child.poll() == child.returncode
+        assert not psutil.pid_exists(child.pid)
 
 
 def test_popen_returns_live_owned_process_and_preserves_exit_code():
