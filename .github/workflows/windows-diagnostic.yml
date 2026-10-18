@@ -1,4 +1,4 @@
-name: Bounded full-suite Windows diagnostic
+name: Bounded Windows Story mux engine comparison
 on:
   push:
     branches: ['codex/windows-diagnostic-0.9.3']
@@ -11,7 +11,7 @@ jobs:
   diagnostic:
     if: github.ref == 'refs/heads/codex/windows-diagnostic-0.9.3'
     runs-on: windows-latest
-    timeout-minutes: 70
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -61,6 +61,27 @@ jobs:
           "FELINEMA_FFMPEG=$folder\ffmpeg.exe" >> $env:GITHUB_ENV
           "FELINEMA_FFPROBE=$folder\ffprobe.exe" >> $env:GITHUB_ENV
           $folder >> $env:GITHUB_PATH
+      - name: Provide checksum-verified stable FFmpeg 8.1 comparison
+        timeout-minutes: 3
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $asset = 'ffmpeg-n8.1-latest-win64-gpl-8.1.zip'
+          $base = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest'
+          Invoke-WebRequest "$base/$asset" -OutFile "$env:RUNNER_TEMP/$asset"
+          $line = Get-Content "$env:RUNNER_TEMP/checksums.sha256" | Where-Object { $_ -match ("\s\*?" + [regex]::Escape($asset) + '$') }
+          if (@($line).Count -ne 1) { throw 'Unique stable upstream SHA-256 not found' }
+          $expected = ($line -split '\s+')[0].ToLower()
+          if ((Get-FileHash "$env:RUNNER_TEMP/$asset" -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'Stable FFmpeg checksum mismatch' }
+          Expand-Archive "$env:RUNNER_TEMP/$asset" "$env:RUNNER_TEMP/ffmpeg-stable"
+          $binary = @(Get-ChildItem "$env:RUNNER_TEMP/ffmpeg-stable" -Filter ffmpeg.exe -Recurse)
+          if ($binary.Count -ne 1) { throw 'Unique stable FFmpeg executable missing' }
+          $folder = $binary[0].Directory.FullName
+          if (-not (Test-Path (Join-Path $folder 'ffprobe.exe'))) { throw 'Stable ffprobe missing' }
+          "FELINEMA_DIAGNOSTIC_STABLE_FFMPEG=$folder\ffmpeg.exe" >> $env:GITHUB_ENV
+          "FELINEMA_DIAGNOSTIC_STABLE_FFPROBE=$folder\ffprobe.exe" >> $env:GITHUB_ENV
+          & $binary[0].FullName -version
+          if ($LASTEXITCODE -ne 0) { throw 'Stable FFmpeg cannot start' }
       - name: Extract verified local voice runtime for tests and packaging
         id: voice
         shell: pwsh
@@ -97,8 +118,8 @@ jobs:
           Invoke-WebRequest 'https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/COPYING' -OutFile $license
           if ((Get-FileHash $license -Algorithm SHA256).Hash.ToLower() -ne '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903') { throw 'eSpeak NG license checksum mismatch' }
           @('eSpeak NG 1.52.0, GPL-3.0-or-later', "MSI SHA256: $expected", 'Binary: https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi', 'Corresponding source: https://github.com/espeak-ng/espeak-ng/tree/1.52.0', 'Build instructions: https://github.com/espeak-ng/espeak-ng/blob/1.52.0/docs/building.md') | Set-Content (Join-Path $voice.Directory.FullName 'NOTICE-Felinema-eSpeak.txt')
-      - name: Collect and run all tracked tests with live diagnostic receipts
-        timeout-minutes: 60
+      - name: Compare master and stable FFmpeg on the same multilingual Story test
+        timeout-minutes: 7
         shell: pwsh
         run: |
           & .venv\Scripts\python.exe scripts/windows_diagnostic.py --output "$env:RUNNER_TEMP/windows-diagnostic"
@@ -113,4 +134,7 @@ jobs:
             ${{ runner.temp }}/windows-diagnostic/*.xml
             ${{ runner.temp }}/windows-diagnostic/collection/windows-test-progress.json
             ${{ runner.temp }}/windows-diagnostic/selected/windows-test-progress.json
+            ${{ runner.temp }}/windows-diagnostic/stable/windows-test-progress.json
+            ${{ runner.temp }}/windows-diagnostic/selected/mux-commands.json
+            ${{ runner.temp }}/windows-diagnostic/stable/mux-commands.json
           if-no-files-found: warn

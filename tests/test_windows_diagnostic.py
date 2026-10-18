@@ -128,8 +128,8 @@ def test_final_summary_rejects_freeform_or_unrelated_data(change):
     root = Path(diagnostic.__file__).resolve().parents[1]
     value = {'reports': [{'name': 'selected-tests.xml', 'artifact_path': 'selected-tests.xml',
                           'tests': 1, 'skipped': 0, 'failures': 1, 'sha256': 'a'*64}],
-             'failures': [{'class': 'tests.test_desktop_api_dispatch_v7',
-                           'test': 'test_desktop_engine_api_can_validate_and_enqueue_story',
+             'failures': [{'class': 'tests.test_content_language_story',
+                           'test': 'test_real_multilingual_story_preserves_sources_and_reuses_media_for_caption_and_packaging_changes',
                            'artifact_path': 'selected-tests.xml', 'diagnostic': 'Synthetic failure'}]}
     diagnostic.validate_summary(value, root)
     if change == 'unknown-source': value['failures'][0]['test'] = 'PRIVATE_SECRET'
@@ -190,13 +190,13 @@ def test_outer_summary_ignores_nested_deliberately_failing_junit_fixtures(tmp_pa
     assert (nested / 'selected-tests.xml').is_file()
 
 
-def test_full_suite_receipt_scope_and_long_run_sequences_are_bounded():
+def test_selected_receipt_scope_and_sequences_are_bounded():
     root = Path(diagnostic.__file__).resolve().parents[1]
     value = {'schema': 1, 'kind': 'windows-diagnostic', 'ref_name': diagnostic.BRANCH,
         'commit': 'a'*40, 'run_id': '123', 'run_attempt': '1', 'baseline_commit': diagnostic.BASELINE,
         'sequence': 100, 'phase': 'starting', 'updated_utc': '2026-10-18T02:00:00+00:00',
         'child_alive': False, 'exit_code': None, 'timed_out': False, 'progress_status': 'missing',
-        'progress': None, 'tests': None, 'measurements': None, 'scope': 'all_tracked_tests',
+        'progress': None, 'tests': None, 'measurements': None, 'scope': diagnostic.SCOPE, 'selection': list(diagnostic.SELECTION), 'mux': None,
         'test_file_count': len(diagnostic.FILES)}
     diagnostic.validate_snapshot(value, root)
     for changed in ({'sequence': 10000}, {'scope': 'representative'}, {'test_file_count': 4}):
@@ -204,15 +204,15 @@ def test_full_suite_receipt_scope_and_long_run_sequences_are_bounded():
             diagnostic.validate_snapshot({**value, **changed}, root)
 
 
-def test_full_suite_pass_requires_matching_complete_collection_and_junit():
+def test_selected_pass_requires_matching_complete_collection_and_junit():
     progress = {'state': 'finished', 'exit_code': 0, 'completed': 2, 'collected': 2}
     report = {'name': 'selected-tests.xml', 'tests': 2, 'failures': 0}
     result = (0, False, 'valid', progress)
-    assert diagnostic.full_suite_passed(result, {'reports': [report]}, 2)
+    assert diagnostic.selected_passed(result, {'reports': [report]}, 2)
     for changed in ({'completed': 1}, {'collected': 1}, {'state': 'running'}, {'exit_code': 1}):
-        assert not diagnostic.full_suite_passed((0, False, 'valid', {**progress, **changed}), {'reports': [report]}, 2)
+        assert not diagnostic.selected_passed((0, False, 'valid', {**progress, **changed}), {'reports': [report]}, 2)
     for changed in ({'tests': 1}, {'failures': 1}):
-        assert not diagnostic.full_suite_passed(result, {'reports': [{**report, **changed}]}, 2)
-    assert not diagnostic.full_suite_passed(result, {'reports': []}, 2)
-    assert not diagnostic.full_suite_passed(result, {'reports': [report]}, 0)
-    assert not diagnostic.full_suite_passed(result, {'reports': [report]}, 3)
+        assert not diagnostic.selected_passed(result, {'reports': [{**report, **changed}]}, 2)
+    assert not diagnostic.selected_passed(result, {'reports': []}, 2)
+    assert not diagnostic.selected_passed(result, {'reports': [report]}, 0)
+    assert not diagnostic.selected_passed(result, {'reports': [report]}, 3)

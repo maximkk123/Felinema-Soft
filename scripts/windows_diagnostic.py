@@ -20,14 +20,14 @@ import xml.etree.ElementTree as ET
 import psutil
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts import release_progress, release_receipt
+from scripts import release_progress, release_receipt, windows_mux_probe
 
 BRANCH = 'codex/windows-diagnostic-0.9.3'
-BASELINE = '5a5c1d352709df74fce6ca22638d180e5dabf004'
+BASELINE = 'a1f430b80dcc0e2c78676cc8d0771593ce02ceff'
 IDENTITY = ('ref_name', 'commit', 'run_id', 'run_attempt')
 FIELDS = {'schema', 'kind', *IDENTITY, 'baseline_commit', 'sequence', 'phase', 'updated_utc',
           'child_alive', 'exit_code', 'timed_out', 'progress_status', 'progress', 'tests', 'measurements',
-          'scope', 'test_file_count'}
+          'scope', 'test_file_count', 'selection', 'mux'}
 
 
 def tracked_test_files(root):
@@ -45,9 +45,9 @@ def tracked_test_files(root):
     return files
 
 
-# Both collection and execution use this same complete, tracked selection.
-# The existing receipt phase name "selected" now covers the full suite.
-FILES = tracked_test_files(Path(__file__).resolve().parents[1])
+FILES = ('tests/test_content_language_story.py',)
+SELECTION = (FILES[0] + '::test_real_multilingual_story_preserves_sources_and_reuses_media_for_caption_and_packaging_changes',)
+SCOPE = 'selected_story_mux_master_vs_stable'
 
 
 def volume_letter(path):
@@ -115,9 +115,9 @@ def read_progress(path, identity, allowed):
 def validate_summary(value, root):
     if not isinstance(value, dict) or set(value) != {'reports', 'failures'}:
         raise ValueError('Invalid diagnostic JUnit summary')
-    if not isinstance(value['reports'], list) or len(value['reports']) > 2:
+    if not isinstance(value['reports'], list) or len(value['reports']) > 3:
         raise ValueError('Invalid diagnostic report count')
-    names = {'collection-tests.xml', 'selected-tests.xml'}
+    names = {'collection-tests.xml', 'selected-tests.xml', 'stable-tests.xml'}
     reports = set()
     for row in value['reports']:
         if not isinstance(row, dict) or set(row) != {'name', 'artifact_path', 'tests', 'skipped', 'failures', 'sha256'}:
@@ -150,9 +150,9 @@ def validate_summary(value, root):
 
 def summarize_tests(directory, root):
     # Tests create deliberately failing nested JUnit fixtures under --basetemp.
-    # Summarize only our two outer reports, retaining the existing redactor.
+    # Summarize only our three outer reports, retaining the existing redactor.
     with tempfile.TemporaryDirectory(prefix='outer-junit-', dir=directory) as isolated:
-        for name in ('collection-tests.xml', 'selected-tests.xml'):
+        for name in ('collection-tests.xml', 'selected-tests.xml', 'stable-tests.xml'):
             report = directory / name
             if report.is_file() and not report.is_symlink():
                 shutil.copyfile(report, Path(isolated) / name)
@@ -180,11 +180,12 @@ def validate_snapshot(value, root):
     for key, pattern in patterns.items():
         if not isinstance(value[key], str) or not re.fullmatch(pattern, value[key]):
             raise ValueError('Invalid diagnostic identity')
-    if value['scope'] != 'all_tracked_tests' or type(value['test_file_count']) is not int or value['test_file_count'] != len(FILES):
-        raise ValueError('Invalid full-suite scope')
+    if (value['scope'] != SCOPE or value['selection'] != list(SELECTION)
+            or type(value['test_file_count']) is not int or value['test_file_count'] != len(FILES)):
+        raise ValueError('Invalid selected-test scope')
     if type(value['sequence']) is not int or not 0 <= value['sequence'] < 10000:
         raise ValueError('Invalid sequence')
-    if value['phase'] not in ('starting', 'collection', 'selected', 'finished'):
+    if value['phase'] not in ('starting', 'collection', 'selected', 'stable', 'finished'):
         raise ValueError('Invalid phase')
     release_progress.utc(value['updated_utc'])
     if type(value['child_alive']) is not bool or type(value['timed_out']) is not bool:
@@ -211,7 +212,11 @@ def validate_snapshot(value, root):
     if value['phase'] == 'finished':
         validate_summary(value['tests'], root)
         validate_measurements(value['measurements'])
-    elif value['tests'] is not None or value['measurements'] is not None:
+        if not isinstance(value['mux'], dict) or not set(value['mux']) <= {'selected', 'stable'}:
+            raise ValueError('Invalid mux comparison')
+        for evidence in value['mux'].values():
+            windows_mux_probe.validate(evidence)
+    elif value['tests'] is not None or value['measurements'] is not None or value['mux'] is not None:
         raise ValueError('Only final diagnostic contains JUnit summary and measurements')
     return value
 
@@ -304,12 +309,15 @@ class Publisher:
         return not self.failed
 
 
-def run_phase(command, *, phase, root, directory, identity, allowed, deadline, emit, publisher):
+def run_phase(command, *, phase, root, directory, identity, allowed, deadline, emit, publisher, engine_environment=None):
     progress = directory / phase / 'windows-test-progress.json'
     progress.parent.mkdir(parents=True, exist_ok=True)
     environment = os.environ.copy()
     environment.update(FELINEMA_TEST_PROGRESS=str(progress), GITHUB_REF_NAME=identity['ref_name'],
                        GITHUB_RUN_ID=identity['run_id'], GITHUB_RUN_ATTEMPT=identity['run_attempt'])
+    if phase in ('selected', 'stable'):
+        environment['FELINEMA_MUX_DIAGNOSTIC'] = str(progress.parent)
+    environment.update(engine_environment or {})
     for key in ('GH_TOKEN', 'GITHUB_TOKEN', 'ACTIONS_RUNTIME_TOKEN'):
         environment.pop(key, None)
     child = OwnedProcess(command, directory / (phase + '.log'), cwd=root, env=environment)
@@ -337,9 +345,9 @@ def run_phase(command, *, phase, root, directory, identity, allowed, deadline, e
     return child.process.returncode, timed_out, status, data
 
 
-def full_suite_passed(result, tests, collection_count):
+def selected_passed(result, tests, collection_count, report_name='selected-tests.xml'):
     code, timed_out, status, progress = result
-    reports = [row for row in tests['reports'] if row['name'] == 'selected-tests.xml']
+    reports = [row for row in tests['reports'] if row['name'] == report_name]
     return (type(collection_count) is int and collection_count > 0
             and code == 0 and not timed_out and status == 'valid' and progress is not None
             and progress['state'] == 'finished' and progress['exit_code'] == 0
@@ -377,11 +385,13 @@ def main():
     baseline = subprocess.check_output(['git', 'rev-parse', BASELINE], cwd=root, text=True, timeout=10).strip()
     publisher = Publisher(root, directory)
     sequence = 0
+    mux = {}
     def emit(phase, alive, code, timed_out, status, progress, tests=None):
         nonlocal sequence
         value = validate_snapshot({'schema': 1, 'kind': 'windows-diagnostic', **identity,
             'baseline_commit': baseline, 'sequence': sequence, 'phase': phase,
-            'scope': 'all_tracked_tests', 'test_file_count': len(FILES),
+            'scope': SCOPE, 'test_file_count': len(FILES), 'selection': list(SELECTION),
+            'mux': mux if phase == 'finished' else None,
             'updated_utc': datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             'child_alive': alive, 'exit_code': code, 'timed_out': timed_out,
             'progress_status': status, 'progress': progress, 'tests': tests,
@@ -391,10 +401,10 @@ def main():
         sequence += 1
         publisher.enqueue(path)
     emit('starting', False, None, False, 'missing', None)
-    base = [sys.executable, '-m', 'pytest', '-vv', '-p', 'scripts.release_progress',
-            '--timeout=180', '--timeout-method=thread']
+    base = [sys.executable, '-m', 'pytest', '-vv', '-s', '-p', 'scripts.release_progress',
+            '-p', 'scripts.windows_mux_probe', '--timeout=60', '--timeout-method=thread']
     result = run_phase([*base, '--collect-only', '--basetemp', str(directory / 'collection' / 'tmp'),
-                       '--junitxml', str(directory / 'collection-tests.xml'), *FILES],
+                       '--junitxml', str(directory / 'collection-tests.xml'), *SELECTION],
         phase='collection', root=root, directory=directory, identity=identity, allowed=set(),
         deadline=time.monotonic()+120, emit=emit, publisher=publisher)
     collection_count = (result[3]['collected'] if result[2] == 'valid'
@@ -403,15 +413,25 @@ def main():
     if result[0] == 0 and not result[1]:
         selected = True
         result = run_phase([*base, '--basetemp', str(directory / 'selected' / 'tmp'),
-                           '--junitxml', str(directory / 'selected-tests.xml'), *FILES],
+                           '--junitxml', str(directory / 'selected-tests.xml'), *SELECTION],
             phase='selected', root=root, directory=directory, identity=identity, allowed=source_tests(root),
-            deadline=time.monotonic()+55*60, emit=emit, publisher=publisher)
+            deadline=time.monotonic()+90, emit=emit, publisher=publisher)
+        mux['selected'] = windows_mux_probe.collect(directory / 'selected',
+            {'ffmpeg': os.environ['FELINEMA_FFMPEG'], 'ffprobe': os.environ['FELINEMA_FFPROBE']})
+        stable_environment = {'FELINEMA_FFMPEG': os.environ['FELINEMA_DIAGNOSTIC_STABLE_FFMPEG'],
+                              'FELINEMA_FFPROBE': os.environ['FELINEMA_DIAGNOSTIC_STABLE_FFPROBE']}
+        result = run_phase([*base, '--basetemp', str(directory / 'stable' / 'tmp'),
+                           '--junitxml', str(directory / 'stable-tests.xml'), *SELECTION],
+            phase='stable', root=root, directory=directory, identity=identity, allowed=set(SELECTION),
+            deadline=time.monotonic()+90, emit=emit, publisher=publisher, engine_environment=stable_environment)
+        mux['stable'] = windows_mux_probe.collect(directory / 'stable',
+            {'ffmpeg': stable_environment['FELINEMA_FFMPEG'], 'ffprobe': stable_environment['FELINEMA_FFPROBE']})
     code, timed_out, status, progress = result
     tests = summarize_tests(directory, root)
     emit('finished', False, code, timed_out, status, progress, tests)
     published = publisher.finish()
-    passed = selected and full_suite_passed(result, tests, collection_count)
-    print('Diagnostic only:', 'passed' if passed else 'failed or incomplete', '; receipts:', published)
+    passed = selected and selected_passed(result, tests, collection_count, 'stable-tests.xml')
+    print('Stable engine selected-test diagnostic only:', 'passed' if passed else 'failed or incomplete', '; receipts:', published)
     return 0 if passed and published else 1
 
 
