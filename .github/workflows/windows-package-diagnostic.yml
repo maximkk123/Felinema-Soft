@@ -28,7 +28,7 @@ jobs:
           root = Path.cwd()
           commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True, timeout=10).strip()
           branch = 'codex/windows-package-diagnostic-0.9.3'
-          baseline = '5a5c1d352709df74fce6ca22638d180e5dabf004'
+          baseline = 'fb72d834b18d4a45f226732aaa9d8c4dc90f4c6c'
           repo, run, attempt = (os.environ[key] for key in ('GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT'))
           if (os.environ['GITHUB_REF_NAME'] != branch or os.environ['GITHUB_SHA'] != commit
                   or not re.fullmatch(r'[a-f0-9]{40}', commit)
@@ -205,7 +205,10 @@ jobs:
       - name: Free Story using only packaged engines and voice
         id: story_smoke
         timeout-minutes: 6
-        run: uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir "$env:RUNNER_TEMP/felinema-story"
+        shell: pwsh
+        run: |
+          uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir "$env:RUNNER_TEMP/felinema-story" 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP/windows-story-verifier.log"
+          exit $LASTEXITCODE
       - name: Install the Windows setup and verify the installed application
         id: installer_smoke
         timeout-minutes: 5
@@ -237,6 +240,7 @@ jobs:
             ${{ runner.temp }}/felinema-story
             ${{ runner.temp }}/espeak-install.log
             ${{ runner.temp }}/windows-build.log
+            ${{ runner.temp }}/windows-story-verifier.log
             ${{ runner.temp }}/installer-smoke.json
             ${{ runner.temp }}/installer-smoke.log
             ${{ runner.temp }}/felinema-installed-data/logs
@@ -281,13 +285,14 @@ jobs:
           import re
           import subprocess
           from scripts.release_diagnostics import categories
-          from scripts.release_receipt import append_receipt
+          from scripts.release_receipt import append_receipt, failure_diagnostic
+          import xml.etree.ElementTree as ET
           from studio.version import __version__
 
           root = Path.cwd()
           commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True, timeout=10).strip()
           branch = 'codex/windows-package-diagnostic-0.9.3'
-          baseline = '5a5c1d352709df74fce6ca22638d180e5dabf004'
+          baseline = 'fb72d834b18d4a45f226732aaa9d8c4dc90f4c6c'
           repo, run, attempt = (os.environ[key] for key in ('GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT'))
           if (os.environ['GITHUB_REF_NAME'] != branch or os.environ['GITHUB_SHA'] != commit
                   or not re.fullmatch(r'[a-f0-9]{40}', commit)
@@ -358,13 +363,31 @@ jobs:
               found = [value for literal, value in known.items() if literal in text]
               build_failure = {'categories': sorted(set(categories(text)) | {item[0] for item in found}),
                                'diagnostic': (' '.join(item[1] for item in found) or 'Unclassified build failure; see the diagnostic artifact.')[:2000]}
+          story_failure = None
+          if outcomes['story_smoke'] == 'failure':
+              matches = list(evidence.rglob('windows-story-verifier.log'))
+              text = ''
+              if len(matches) == 1 and not matches[0].is_symlink():
+                  try:
+                      with matches[0].open('rb') as stream:
+                          stream.seek(max(0, matches[0].stat().st_size-65536))
+                          text = stream.read(65536).decode('utf-8-sig', errors='replace')
+                  except OSError:
+                      pass
+              # Copy only the final Python exception line, never the full log.
+              exceptions = [line for line in text.splitlines()
+                  if re.match(r'^(?:[A-Za-z_]\w*\.)*[A-Za-z_]\w*(?:Error|Exception):', line)]
+              failure = ET.Element('failure')
+              failure.text = exceptions[-1] if exceptions else 'Story verifier failed; see the diagnostic artifact.'
+              story_failure = {'category': 'verifier_exception' if exceptions else 'unclassified',
+                               'diagnostic': failure_diagnostic(failure)}
           passed = result == 'success' and all(value == 'success' for value in outcomes.values()) and all(proof['verified'] for proof in proofs)
           payload = {'schema': 1, 'kind': 'windows-package-diagnostic', 'diagnostic_only': True,
               'ref_name': branch, 'commit': commit, 'baseline_commit': baseline, 'run_id': run, 'run_attempt': attempt,
               'run_url': f'https://github.com/{repo}/actions/runs/{run}/attempts/{attempt}',
               'packaging_result': result, 'native_checks': 'passed' if passed else 'failed_or_incomplete',
               'full_tests': 'not_run', 'publication': 'not_requested', 'steps': outcomes,
-              'native_proofs': proofs, 'build_failure': build_failure}
+              'native_proofs': proofs, 'build_failure': build_failure, 'story_failure': story_failure}
           append_receipt(root, f'package-diagnostics/{commit}/{run}-{attempt}.json', payload)
           print('Saved isolated packaging diagnostic completion receipt.')
           PY
