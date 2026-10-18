@@ -1,6 +1,9 @@
+import hashlib
+import io
 import json
 import sys
 from types import SimpleNamespace
+import zipfile
 
 import pytest
 
@@ -66,16 +69,18 @@ def test_transport_only_invokes_read_api_and_never_exports_error_body(monkeypatc
 def test_only_new_status_receipt_is_written(monkeypatch):
     for key, value in {'GITHUB_REPOSITORY': status.REPO, 'GITHUB_REF_NAME': 'codex/release-status-0.9.3',
                        'GITHUB_RUN_ID': '999', 'GITHUB_RUN_ATTEMPT': '1'}.items(): monkeypatch.setenv(key, value)
-    monkeypatch.setattr(sys, 'argv', ['candidate_status.py', '--read-running-tests', '--include-pytest-diagnostic'])
+    monkeypatch.setattr(sys, 'argv', ['candidate_status.py', '--read-running-tests', '--include-pytest-diagnostic', '--read-package-gui-failure'])
     calls = []
     monkeypatch.setattr(status, 'snapshot', lambda *args, **kwargs: calls.append((args, kwargs)) or {'schema': 1, 'runs': []})
     monkeypatch.setattr(status, 'cancel_obsolete', lambda: pytest.fail('Read-only refresh must not cancel runs'))
+    monkeypatch.setattr(status, 'package_gui_failure', lambda: {'available': False, 'reason': 'fixture'})
     saved = []
     monkeypatch.setattr(status, 'append_receipt', lambda root, path, body: saved.append((path, body)))
     status.main()
     assert saved[0][0] == 'status/windows-0.9.3/999-1.json'
     assert saved[0][1]['diagnostic_url'].endswith('/runs/999/attempts/1')
     assert saved[0][1]['package_diagnostic'] == {'schema': 1, 'runs': []}
+    assert saved[0][1]['package_gui_failure']['reason'] == 'fixture'
     assert calls == [((True,), {'include_pytest_diagnostic': True}),
                      ((), {'branch': status.PACKAGE_BRANCH, 'workflow': status.PACKAGE_WORKFLOW,
                            'job_names': status.PACKAGE_JOBS})]
@@ -378,3 +383,119 @@ def test_cli_fallback_failure_exports_only_finite_transport_diagnostics(monkeypa
     assert not result['available'] and not result['fallback']['available']
     assert result['fallback']['transport']['categories'] == ['http_404', 'not_found']
     assert 'DO_NOT_COPY_SECRET' not in json.dumps(result)
+
+
+def gui_archive(entries):
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, 'w') as archive:
+        for name, content in entries:
+            archive.writestr(name, content)
+    return stream.getvalue()
+
+
+def package_failure_metadata(body):
+    run = run_fixture() | {'id': status.PACKAGE_FAILED_RUN, 'run_attempt': 1,
+        'head_sha': status.PACKAGE_FAILED_SHA, 'head_branch': status.PACKAGE_BRANCH,
+        'path': status.PACKAGE_WORKFLOW, 'status': 'completed', 'conclusion': 'failure'}
+    artifact = {'id': 42, 'name': f'windows-package-diagnostic-{status.PACKAGE_FAILED_RUN}-1',
+        'expired': False, 'expires_at': '2099-01-01T00:00:00Z', 'size_in_bytes': len(body),
+        'digest': 'sha256:' + hashlib.sha256(body).hexdigest(), 'workflow_run': {
+            'id': status.PACKAGE_FAILED_RUN, 'head_sha': status.PACKAGE_FAILED_SHA, 'head_branch': status.PACKAGE_BRANCH}}
+    return run, artifact
+
+
+def test_verified_package_gui_artifact_exports_only_redacted_known_log_tails(monkeypatch):
+    monkeypatch.setenv('GH_TOKEN', 'synthetic-token-must-be-redacted')
+    body = gui_archive([
+        ('prefix/' + status.GUI_LOG_NAMES[0], 'early ' * 1000 + '\nImportError: missing GUI backend\ntoken=PRIVATE_VALUE synthetic-token-must-be-redacted'),
+        (status.GUI_LOG_NAMES[1], 'RuntimeError: GUI startup failed'),
+        ('other/private.log', 'UNRELATED_LOG_MUST_NOT_APPEAR')])
+    run, artifact = package_failure_metadata(body)
+    commands = []
+    def api_run(command, **kwargs):
+        commands.append(command)
+        value = {'total_count': 1, 'artifacts': [artifact]} if '/artifacts?' in command[-1] else run
+        return SimpleNamespace(returncode=0, stdout=json.dumps(value).encode())
+    monkeypatch.setattr(status.subprocess, 'run', api_run)
+    downloads = []
+    monkeypatch.setattr(status, 'download_package_artifact', lambda ident: downloads.append(ident) or body)
+    result = status.package_gui_failure()
+    assert result['available'] and result['artifact_sha256'] == hashlib.sha256(body).hexdigest()
+    assert downloads == [42] and [row['name'] for row in result['files']] == list(status.GUI_LOG_NAMES)
+    assert all(row['status'] == 'read' and len(row['diagnostic']) <= 2000 for row in result['files'])
+    assert 'ImportError: missing GUI backend' in result['files'][0]['diagnostic']
+    assert all(secret not in json.dumps(result) for secret in ('PRIVATE_VALUE', 'synthetic-token-must-be-redacted', 'UNRELATED_LOG'))
+    assert commands == [
+        ['gh', 'api', f'repos/{status.REPO}/actions/runs/{status.PACKAGE_FAILED_RUN}/attempts/1'],
+        ['gh', 'api', f'repos/{status.REPO}/actions/runs/{status.PACKAGE_FAILED_RUN}/artifacts?per_page=100']]
+
+
+@pytest.mark.parametrize('changes', [
+    {'id': 999}, {'run_attempt': 2}, {'head_sha': 'b' * 40}, {'head_branch': 'main'},
+    {'path': status.WORKFLOW}, {'event': 'pull_request'},
+    {'head_repository': {'full_name': 'other/repository'}}, {'status': 'in_progress'},
+])
+def test_package_gui_artifact_rejects_foreign_run_before_download(monkeypatch, changes):
+    run, _ = package_failure_metadata(b'fixture')
+    calls = []
+    monkeypatch.setattr(status, 'api', lambda endpoint: calls.append(endpoint) or (run | changes))
+    monkeypatch.setattr(status, 'download_package_artifact', lambda *args: pytest.fail('Unverified run download'))
+    assert status.package_gui_failure()['reason'] == 'run_identity_mismatch'
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize('changes', [
+    {'name': 'other'}, {'expired': True}, {'expires_at': '2020-01-01T00:00:00Z'},
+    {'size_in_bytes': status.PACKAGE_ARTIFACT_LIMIT + 1}, {'digest': 'invalid'},
+    {'workflow_run': {'id': 999}}, {'workflow_run': {'id': status.PACKAGE_FAILED_RUN, 'head_sha': 'b' * 40}},
+])
+def test_package_gui_artifact_rejects_invalid_artifact_metadata(monkeypatch, changes):
+    run, artifact = package_failure_metadata(b'fixture')
+    monkeypatch.setattr(status, 'api', lambda endpoint: {'total_count': 1, 'artifacts': [artifact | changes]}
+                        if '/artifacts?' in endpoint else run)
+    monkeypatch.setattr(status, 'download_package_artifact', lambda *args: pytest.fail('Unverified artifact download'))
+    assert status.package_gui_failure()['reason'] == 'artifact_identity_mismatch'
+
+
+def test_package_gui_artifact_digest_is_checked_before_inspecting_files(monkeypatch):
+    run, artifact = package_failure_metadata(b'expected')
+    monkeypatch.setattr(status, 'api', lambda endpoint: {'total_count': 1, 'artifacts': [artifact]}
+                        if '/artifacts?' in endpoint else run)
+    monkeypatch.setattr(status, 'download_package_artifact', lambda ident: b'tampered')
+    monkeypatch.setattr(status, 'gui_log_tails', lambda *args: pytest.fail('Unverified bytes must not be inspected'))
+    assert status.package_gui_failure()['reason'] == 'artifact_digest_or_size_mismatch'
+
+
+@pytest.mark.parametrize('prefix', ['../', '/absolute/'])
+def test_gui_log_reader_rejects_unsafe_matching_paths(prefix):
+    with pytest.raises(ValueError, match='invalid_log_entry'):
+        status.gui_log_tails(gui_archive([(prefix + status.GUI_LOG_NAMES[0], 'private')]))
+
+
+def test_gui_log_reader_rejects_duplicates_and_oversize_files(monkeypatch):
+    with pytest.raises(ValueError, match='duplicate_log'):
+        status.gui_log_tails(gui_archive([(status.GUI_LOG_NAMES[0], 'one'), ('prefix/' + status.GUI_LOG_NAMES[0], 'two')]))
+    monkeypatch.setattr(status, 'GUI_LOG_LIMIT', 8)
+    with pytest.raises(ValueError, match='invalid_log_entry'):
+        status.gui_log_tails(gui_archive([(status.GUI_LOG_NAMES[0], 'too large')]))
+    assert status.gui_log_tails(gui_archive([('unrelated.log', 'private')])) == [
+        {'name': name, 'status': 'missing'} for name in status.GUI_LOG_NAMES]
+
+
+def test_package_artifact_download_stops_at_byte_budget(monkeypatch):
+    class Process:
+        stdout = io.BytesIO(b'0123456789')
+        killed = False
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def kill(self): self.killed = True
+        def poll(self): return 1 if self.killed else None
+        def wait(self, **kwargs): return 1 if self.killed else 0
+    process = Process()
+    calls = []
+    monkeypatch.setattr(status, 'PACKAGE_ARTIFACT_LIMIT', 8)
+    monkeypatch.setattr(status.subprocess, 'Popen', lambda command, **kwargs: calls.append(command) or process)
+    with pytest.raises(ValueError, match='artifact_too_large'):
+        status.download_package_artifact(42)
+    assert process.killed and process.stdout.tell() == 9
+    assert calls == [['gh', 'api', f'repos/{status.REPO}/actions/artifacts/42/zip']]

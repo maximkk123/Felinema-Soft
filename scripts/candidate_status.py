@@ -2,14 +2,18 @@
 import argparse
 import ast
 from datetime import datetime, timezone
+import hashlib
+import io
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
 import tempfile
+import threading
 import xml.etree.ElementTree as ET
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -24,6 +28,11 @@ WORKFLOW = '.github/workflows/desktop.yml'
 PACKAGE_BRANCH = 'codex/windows-package-diagnostic-0.9.3'
 PACKAGE_WORKFLOW = '.github/workflows/windows-package-diagnostic.yml'
 PACKAGE_JOBS = {'started', 'windows', 'receipt'}
+PACKAGE_FAILED_RUN = 39089216544
+PACKAGE_FAILED_SHA = '1721ce1ab3ecf191c7c558d7a052136485de0d99'
+PACKAGE_ARTIFACT_LIMIT = 32 * 1024 * 1024
+GUI_LOG_LIMIT = 4 * 1024 * 1024
+GUI_LOG_NAMES = ('felinema-gui/logs/desktop.log', 'felinema-gui/logs/desktop-error.log')
 OBSOLETE_RUN = 39084113691
 OBSOLETE_WINDOWS_JOB = 117551722127
 OBSOLETE_SHA = 'ded736a3f1622590d44b7287d8330647cbbf2be2'
@@ -205,11 +214,103 @@ def snapshot(read_running_tests=False, include_pytest_diagnostic=False, *,
     return result
 
 
+def download_package_artifact(artifact_id):
+    command = ['gh', 'api', f'repos/{REPO}/actions/artifacts/{artifact_id}/zip']
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as process:
+        deadline = threading.Timer(30, process.kill)
+        deadline.start()
+        try:
+            chunks, size = [], 0
+            while chunk := process.stdout.read(min(65536, PACKAGE_ARTIFACT_LIMIT + 1 - size)):
+                size += len(chunk)
+                if size > PACKAGE_ARTIFACT_LIMIT:
+                    raise ValueError('artifact_too_large')
+                chunks.append(chunk)
+            if process.wait(timeout=5) != 0:
+                raise ValueError('artifact_download_failed')
+            return b''.join(chunks)
+        finally:
+            deadline.cancel()
+            if process.poll() is None:
+                process.kill()
+                process.wait(timeout=5)
+
+
+def gui_log_tails(body):
+    if len(body) > PACKAGE_ARTIFACT_LIMIT:
+        raise ValueError('artifact_too_large')
+    output = []
+    with zipfile.ZipFile(io.BytesIO(body)) as archive:
+        if len(archive.infolist()) > 1000:
+            raise ValueError('too_many_entries')
+        for name in GUI_LOG_NAMES:
+            matches = [entry for entry in archive.infolist()
+                       if entry.filename == name or entry.filename.endswith('/' + name)]
+            if not matches:
+                output.append({'name': name, 'status': 'missing'})
+                continue
+            if len(matches) != 1:
+                raise ValueError('duplicate_log')
+            entry = matches[0]
+            path = PurePosixPath(entry.filename)
+            if (entry.is_dir() or path.is_absolute() or '..' in path.parts or '\\' in entry.filename
+                    or (entry.external_attr >> 16) & 0o170000 == 0o120000
+                    or not 0 <= entry.file_size <= GUI_LOG_LIMIT):
+                raise ValueError('invalid_log_entry')
+            with archive.open(entry) as stream:
+                content = stream.read(GUI_LOG_LIMIT + 1)
+            if len(content) != entry.file_size or len(content) > GUI_LOG_LIMIT:
+                raise ValueError('invalid_log_size')
+            failure = ET.Element('failure')
+            failure.text = content[-65536:].decode('utf-8-sig', errors='replace')
+            output.append({'name': name, 'status': 'read', 'size_bytes': len(content),
+                           'sha256': hashlib.sha256(content).hexdigest(),
+                           'diagnostic': failure_diagnostic(failure)})
+    return output
+
+
+def package_gui_failure():
+    result = {'run_id': PACKAGE_FAILED_RUN, 'attempt': 1, 'commit': PACKAGE_FAILED_SHA, 'available': False}
+    try:
+        run = api(f'repos/{REPO}/actions/runs/{PACKAGE_FAILED_RUN}/attempts/1')
+        if (run.get('id') != PACKAGE_FAILED_RUN or run.get('run_attempt') != 1
+                or run.get('head_sha') != PACKAGE_FAILED_SHA or run.get('head_branch') != PACKAGE_BRANCH
+                or run.get('path') != PACKAGE_WORKFLOW or run.get('event') != 'push'
+                or run.get('head_repository', {}).get('full_name') != REPO
+                or run.get('status') != 'completed' or run.get('conclusion') != 'failure'):
+            return result | {'reason': 'run_identity_mismatch'}
+        artifacts = api(f'repos/{REPO}/actions/runs/{PACKAGE_FAILED_RUN}/artifacts?per_page=100')
+        name = f'windows-package-diagnostic-{PACKAGE_FAILED_RUN}-1'
+        matches = [item for item in artifacts['artifacts'] if item.get('name') == name]
+        if artifacts.get('total_count', 101) > 100 or len(matches) != 1:
+            return result | {'reason': 'artifact_identity_mismatch'}
+        artifact = matches[0]
+        origin = artifact.get('workflow_run', {})
+        if (artifact.get('expired') is not False
+                or datetime.fromisoformat(artifact['expires_at'].replace('Z', '+00:00')) <= datetime.now(timezone.utc)
+                or origin.get('id') != PACKAGE_FAILED_RUN or origin.get('head_sha') != PACKAGE_FAILED_SHA
+                or origin.get('head_branch') != PACKAGE_BRANCH or not number(artifact.get('id'))
+                or not re.fullmatch(r'sha256:[0-9a-f]{64}', artifact.get('digest', ''))
+                or type(artifact.get('size_in_bytes')) is not int
+                or not 0 < artifact['size_in_bytes'] <= PACKAGE_ARTIFACT_LIMIT):
+            return result | {'reason': 'artifact_identity_mismatch'}
+        body = download_package_artifact(artifact['id'])
+        digest = hashlib.sha256(body).hexdigest()
+        if len(body) > PACKAGE_ARTIFACT_LIMIT or digest != artifact['digest'][7:]:
+            return result | {'reason': 'artifact_digest_or_size_mismatch'}
+        logs = gui_log_tails(body)
+        return result | {'available': True, 'artifact_id': artifact['id'], 'artifact_sha256': digest,
+                         'archive_bytes': len(body), 'files': logs}
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, zipfile.BadZipFile):
+        return result | {'reason': 'artifact_unavailable_or_invalid'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--read-running-tests', action='store_true')
     parser.add_argument('--include-pytest-diagnostic', action='store_true')
     parser.add_argument('--cancel-obsolete', action='store_true')
+    parser.add_argument('--read-package-gui-failure', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -217,6 +318,7 @@ def main():
         raise ValueError('Invalid diagnostic identity')
     result = snapshot(args.read_running_tests, include_pytest_diagnostic=args.include_pytest_diagnostic)
     result['package_diagnostic'] = snapshot(branch=PACKAGE_BRANCH, workflow=PACKAGE_WORKFLOW, job_names=PACKAGE_JOBS)
+    if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
     if args.cancel_obsolete: result['obsolete_cancellation'] = cancel_obsolete()
     result['diagnostic_url'] = f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}'
     append_receipt(ROOT, f'status/windows-0.9.3/{run}-{attempt}.json', result)
