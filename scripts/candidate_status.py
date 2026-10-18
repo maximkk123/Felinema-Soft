@@ -552,9 +552,9 @@ def published_release_snapshot(include_drafts=False):
         else:
             release = api(f'repos/{REPO}/releases/tags/{tag}')
         url = f'https://github.com/{REPO}/releases/tag/{tag}'
-        if (release.get('tag_name') != tag or release.get('html_url') != url
+        if (release.get('tag_name') != tag or (release.get('html_url') != url and not include_drafts)
                 or type(release.get('draft')) is not bool or (release['draft'] and not include_drafts)
-                or release.get('prerelease') is not True
+                or type(release.get('prerelease')) is not bool or (not release['prerelease'] and not include_drafts)
                 or not number(release.get('id'))):
             return result | {'reason': 'release_identity_or_visibility_mismatch'}
         rows = api(f'repos/{REPO}/releases/{release["id"]}/assets?per_page=100')
@@ -567,7 +567,7 @@ def published_release_snapshot(include_drafts=False):
                 return result | {'reason': 'asset_identity_mismatch'}
             seen.add(name)
             download = f'https://github.com/{REPO}/releases/download/{tag}/{name}'
-            if (row.get('browser_download_url') != download
+            if ((row.get('browser_download_url') != download and not include_drafts)
                     or row.get('url') != f'https://api.github.com/repos/{REPO}/releases/assets/{row["id"]}'):
                 return result | {'reason': 'asset_url_mismatch'}
             size = row.get('size')
@@ -576,10 +576,13 @@ def published_release_snapshot(include_drafts=False):
                 'bytes': size if type(size) is int and 0 < size <= 10 * 1024**3 else None,
                 'sha256': digest[7:] if isinstance(digest, str) and re.fullmatch(r'sha256:[0-9a-f]{64}', digest) else None,
                 'state': row.get('state') if row.get('state') in {'uploaded', 'open', 'starter'} else 'unknown',
-                'download_url': download})
-        complete = not release['draft'] and seen == set(RELEASE_ASSETS) and all(row['state'] == 'uploaded' and row['bytes'] and row['sha256'] for row in assets)
+                'download_url': download if row.get('browser_download_url') == download else None})
+        complete = (not release['draft'] and release['prerelease'] and release.get('html_url') == url
+                    and seen == set(RELEASE_ASSETS)
+                    and all(row['state'] == 'uploaded' and row['bytes'] and row['sha256'] and row['download_url'] for row in assets))
         return result | {'available': True, 'complete': bool(complete), 'release_id': release['id'],
-                         'release_url': url, 'prerelease': True, 'draft': release['draft'],
+                         'release_url': url, 'canonical_url': release.get('html_url') == url,
+                         'prerelease': release['prerelease'], 'draft': release['draft'],
                          'published_at': timestamp(release.get('published_at')), 'assets': sorted(assets, key=lambda row: row['name'])}
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
         return result | {'reason': 'metadata_unavailable'}
@@ -698,6 +701,7 @@ def main():
     parser.add_argument('--include-release-recovery', metavar='COMMIT')
     parser.add_argument('--include-published-release', action='store_true')
     parser.add_argument('--read-recovery-publication-failure', action='store_true')
+    parser.add_argument('--include-draft-release', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -712,6 +716,7 @@ def main():
             job_names=RECOVERY_JOBS, expected_commit=args.include_release_recovery)
     if args.include_published_release: result['published_release'] = published_release_snapshot()
     if args.read_recovery_publication_failure: result['recovery_publication_failure'] = recovery_publication_failure()
+    if args.include_draft_release: result['draft_release'] = published_release_snapshot(include_drafts=True)
     if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.read_package_story_failure:

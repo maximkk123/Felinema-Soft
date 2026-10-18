@@ -68,19 +68,21 @@ def test_recovery_failure_reads_exact_artifact_metadata_and_publish_step(monkeyp
         else: assert result['log']['step_found'] and 'gh_release_create' in result['log']['diagnostic']
 
 
-def test_draft_lookup_is_explicit_and_never_reports_complete(monkeypatch):
+@pytest.mark.parametrize('prerelease', [True, False])
+def test_draft_lookup_is_explicit_and_never_reports_complete(monkeypatch, prerelease):
     calls = []
     def api(endpoint):
         calls.append(endpoint)
         if '/git/ref/tags/' in endpoint:
             return {'ref': 'refs/tags/v0.9.3', 'object': {'type': 'commit', 'sha': status.RELEASE_COMMIT}}
         if endpoint.endswith('releases?per_page=100'):
-            return [{'id': 123, 'tag_name': 'v0.9.3', 'draft': True, 'prerelease': True,
-                     'html_url': f'https://github.com/{status.REPO}/releases/tag/v0.9.3'}]
+            return [{'id': 123, 'tag_name': 'v0.9.3', 'draft': True, 'prerelease': prerelease,
+                     'html_url': f'https://github.com/{status.REPO}/releases/tag/untagged-draft'}]
         return []
     monkeypatch.setattr(status, 'api', api)
     result = status.published_release_snapshot(include_drafts=True)
     assert result['available'] and result['draft'] and not result['complete']
+    assert result['prerelease'] is prerelease and not result['canonical_url']
     assert len(calls) == 3 and all('/releases/tags/' not in call for call in calls)
 
 
