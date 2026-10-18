@@ -1,0 +1,39 @@
+{
+  "baseline_commit": "5a5c1d352709df74fce6ca22638d180e5dabf004",
+  "child_alive": true,
+  "commit": "a1c399c3cd07a84e5f811daef2ff4bca843a47cd",
+  "exit_code": null,
+  "kind": "windows-diagnostic",
+  "measurements": null,
+  "phase": "selected",
+  "progress": {
+    "collected": 2030,
+    "commit": "a1c399c3cd07a84e5f811daef2ff4bca843a47cd",
+    "completed": 234,
+    "current": "tests/test_autotube_local_roles_v7.py::test_local_multimodal_editor_receives_actual_reference_bytes_and_reuses_cache",
+    "exit_code": null,
+    "failures": [
+      "tests/test_api_workflows.py::test_containment_worker_ownership_and_cancellation",
+      "tests/test_api_workflows.py::test_actual_autotube_story_video_through_api"
+    ],
+    "kind": "windows",
+    "last_report": "setup",
+    "ref_name": "codex/windows-diagnostic-0.9.3",
+    "run_attempt": "1",
+    "run_id": "39090933869",
+    "schema": 1,
+    "state": "running",
+    "updated_utc": "2026-10-18T02:44:36+00:00"
+  },
+  "progress_status": "valid",
+  "ref_name": "codex/windows-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39090933869",
+  "schema": 1,
+  "scope": "all_tracked_tests",
+  "sequence": 7,
+  "test_file_count": 161,
+  "tests": null,
+  "timed_out": false,
+  "updated_utc": "2026-10-18T02:44:36+00:00"
+}
