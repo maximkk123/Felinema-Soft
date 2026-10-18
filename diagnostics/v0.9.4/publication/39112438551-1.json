@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "bytes": 24722358,
+      "expired": false,
+      "id": 12130723223,
+      "name": "release-source-39110820499",
+      "sha256": "685bb9746b905a101efe95658477f666aa67e1243b79d126bfdc7faf0386ce22"
+    },
+    {
+      "bytes": 564219034,
+      "expired": false,
+      "id": 12130281802,
+      "name": "release-windows-39110820499",
+      "sha256": "c329dba7cd64b48d9554878de5a4433eeb33b4819da69a1e0c1a993cbb856e03"
+    }
+  ],
+  "attempt": 1,
+  "available": true,
+  "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+  "completed_at": null,
+  "conclusion": "failure",
+  "created_at": "2026-10-18T08:16:36Z",
+  "observed_at": "2026-10-18T08:42:02.028923+00:00",
+  "observer_attempt": 1,
+  "observer_commit": "8181b7db958943dbd07e35f36e12512391d08908",
+  "observer_run_id": 39112438551,
+  "publication_job": {
+    "completed_at": "2026-10-18T08:36:13Z",
+    "conclusion": "failure",
+    "created_at": "2026-10-18T08:35:51Z",
+    "id": 117630108252,
+    "job": "publish-source",
+    "started_at": "2026-10-18T08:35:53Z",
+    "status": "completed",
+    "steps": [
+      {
+        "conclusion": "success",
+        "number": 1,
+        "stage": "setup"
+      },
+      {
+        "conclusion": "success",
+        "number": 2,
+        "stage": "checkout"
+      },
+      {
+        "conclusion": "success",
+        "number": 3,
+        "stage": "download_artifact"
+      },
+      {
+        "conclusion": "failure",
+        "number": 4,
+        "stage": "publish"
+      },
+      {
+        "conclusion": "success",
+        "number": 8,
+        "stage": "checkout_cleanup"
+      },
+      {
+        "conclusion": "success",
+        "number": 9,
+        "stage": "complete"
+      }
+    ],
+    "updated_at": null
+  },
+  "publication_log": {
+    "available": false,
+    "transport": {
+      "categories": [],
+      "operation": "gh_api",
+      "returncode": 1
+    }
+  },
+  "release": {
+    "assets": [],
+    "available": true,
+    "canonical_url": false,
+    "draft": true,
+    "exists": true,
+    "id": 416330488,
+    "other_asset_count": 0,
+    "prerelease": true,
+    "published_at": null,
+    "tag": "v0.9.4"
+  },
+  "run_id": 39110820499,
+  "schema": 1,
+  "started_at": null,
+  "status": "completed",
+  "tag": "v0.9.4",
+  "updated_at": "2026-10-18T08:36:51Z"
+}
