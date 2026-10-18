@@ -1,4 +1,4 @@
-"""Observe one immutable candidate using three metadata GETs; no run mutations."""
+"""Discover and observe the exact release tag workflow; metadata GETs only."""
 from datetime import datetime, timezone
 import json
 import os
@@ -15,19 +15,12 @@ from scripts.release_receipt import append_receipt
 from scripts.release_recovery import STAGES, OUTCOMES, job_summary
 
 REPO = 'maximkk123/Felinema-Soft'
-RUN = 39107466938
-ATTEMPT = 1
 COMMIT = '396f1487c77ac7eda3671ff049c6444e5246c7e6'
-BRANCH = 'codex/windows-release-0.9.4'
+BRANCH = 'v0.9.4'
 OBSERVER = 'codex/release-status-0.9.4'
-BASE = f'repos/{REPO}/actions/runs/{RUN}'
-ENDPOINTS = (f'{BASE}/attempts/{ATTEMPT}', f'{BASE}/attempts/{ATTEMPT}/jobs?per_page=100',
-             f'{BASE}/artifacts?per_page=100')
+DISCOVERY = f'repos/{REPO}/actions/workflows/desktop.yml/runs?event=push&head_sha={COMMIT}&per_page=20'
 JOBS = {'windows', 'reuse-windows', 'receipt-candidate-start', 'receipt-windows-candidate',
         'source', 'publish-source', 'publish-windows', 'receipt-source', 'receipt-windows'}
-ARTIFACTS = {f'windows-evidence-{RUN}-{ATTEMPT}{suffix}' for suffix in
-             ('', '-progress-before-dependencies', '-progress-before-tests')}
-ARTIFACTS |= {f'windows-tests-{RUN}-{ATTEMPT}', f'release-windows-{RUN}'}
 STATUSES = {'queued', 'waiting', 'pending', 'requested', 'in_progress', 'completed', None}
 STAGES.update({'Record candidate workflow launch without claiming Windows results': 'candidate_started',
                'Verify an existing Windows candidate for this exact tag commit': 'reuse_verification',
@@ -38,12 +31,17 @@ STAGES.update({'Record candidate workflow launch without claiming Windows result
                'Publish actionable test failure annotations': 'test_annotations',
                'Install the Windows setup and verify the installed application': 'installer_smoke',
                'Save Windows candidate evidence without publishing a release': 'candidate_receipt',
+               'Install local media engines': 'media_dependencies',
+               'Verify immutable version identity': 'version',
+               'Python and real local media checks': 'pytest',
+               'Verify source API and worker startup': 'api_smoke',
+               'Build source archive and bind checks to tag': 'package',
                'Run actions/upload-artifact@v4': 'upload_artifact'})
 
 
-def api(endpoint):
-    if endpoint not in ENDPOINTS:
-        raise ValueError('Only the three pinned metadata endpoints are permitted')
+def api(endpoint, *, allowed=(DISCOVERY,)):
+    if endpoint not in allowed:
+        raise ValueError('Only allowlisted metadata endpoints are permitted')
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
         result = subprocess.run(['gh', 'api', '--method', 'GET', endpoint], stdout=output, stderr=errors, timeout=30)
         size = output.tell()
@@ -57,6 +55,20 @@ def api(endpoint):
 
 def number(value):
     return type(value) is int and 0 < value < 2**63
+
+
+def target(run):
+    return ((run.get('head_sha'), run.get('head_branch'), run.get('path'), run.get('event'),
+             run.get('head_repository', {}).get('full_name')) ==
+            (COMMIT, BRANCH, '.github/workflows/desktop.yml', 'push', REPO)
+            and number(run.get('id')) and number(run.get('run_attempt')))
+
+
+def endpoints(run_id, attempt):
+    if not number(run_id) or not number(attempt): raise ValueError('Invalid run identity')
+    base = f'repos/{REPO}/actions/runs/{run_id}'
+    return (f'{base}/attempts/{attempt}', f'{base}/attempts/{attempt}/jobs?per_page=100',
+            f'{base}/artifacts?per_page=100')
 
 
 def states(row):
@@ -73,21 +85,27 @@ def states(row):
 
 
 def snapshot():
-    result = {'schema': 1, 'run_id': RUN, 'attempt': ATTEMPT, 'commit': COMMIT, 'branch': BRANCH,
-              'observed_at': datetime.now(timezone.utc).isoformat(), 'available': False,
-              'url': f'https://github.com/{REPO}/actions/runs/{RUN}/attempts/{ATTEMPT}'}
+    result = {'schema': 1, 'commit': COMMIT, 'branch': BRANCH,
+              'observed_at': datetime.now(timezone.utc).isoformat(), 'available': False}
     try:
-        run = api(ENDPOINTS[0])
-        if (run.get('id'), run.get('run_attempt'), run.get('head_sha'), run.get('head_branch'),
-            run.get('path'), run.get('event'), run.get('head_repository', {}).get('full_name')) != (
-                RUN, ATTEMPT, COMMIT, BRANCH, '.github/workflows/desktop.yml', 'push', REPO):
+        listing = api(DISCOVERY)
+        if type(listing.get('total_count')) is not int or not 0 <= listing['total_count'] <= 20 or len(listing['workflow_runs']) != listing['total_count']:
+            raise ValueError('Workflow list exceeds limit')
+        matches = [row for row in listing['workflow_runs'] if target(row)]
+        if len(matches) != 1:
+            return result | {'error': {'categories': ['tag_run_unavailable_or_ambiguous']}}
+        run_id, attempt = matches[0]['id'], matches[0]['run_attempt']
+        allowed = endpoints(run_id, attempt)
+        run = api(allowed[0], allowed=allowed)
+        if not target(run) or (run.get('id'), run.get('run_attempt')) != (run_id, attempt):
             raise ValueError('Run identity mismatch')
-        result.update(states(run), available=True, jobs=[], artifacts=[])
-        jobs = api(ENDPOINTS[1])
+        result.update(states(run), available=True, run_id=run_id, attempt=attempt, jobs=[], artifacts=[],
+                      url=f'https://github.com/{REPO}/actions/runs/{run_id}/attempts/{attempt}')
+        jobs = api(allowed[1], allowed=allowed)
         if type(jobs.get('total_count')) is not int or not 0 <= jobs['total_count'] <= 100 or len(jobs['jobs']) != jobs['total_count']:
             raise ValueError('Jobs exceed limit')
         for job in jobs['jobs']:
-            if (job.get('run_id'), job.get('run_attempt'), job.get('head_sha')) != (RUN, ATTEMPT, COMMIT) or not number(job.get('id')):
+            if (job.get('run_id'), job.get('run_attempt'), job.get('head_sha')) != (run_id, attempt, COMMIT) or not number(job.get('id')):
                 raise ValueError('Job identity mismatch')
             if job.get('name') not in JOBS: continue
             if len(job.get('steps', [])) > 100: raise ValueError('Steps exceed limit')
@@ -95,13 +113,17 @@ def snapshot():
             for item, raw in zip(saved['steps'], job.get('steps', [])):
                 item.update(states(raw))
             result['jobs'].append(saved)
-        artifacts = api(ENDPOINTS[2])
+        artifacts = api(allowed[2], allowed=allowed)
         if type(artifacts.get('total_count')) is not int or not 0 <= artifacts['total_count'] <= 100 or len(artifacts['artifacts']) != artifacts['total_count']:
             raise ValueError('Artifacts exceed limit')
+        names = {f'windows-evidence-{run_id}-{attempt}{suffix}' for suffix in
+                 ('', '-reused', '-progress-before-dependencies', '-progress-before-tests')}
+        names |= {f'windows-tests-{run_id}-{attempt}', f'release-windows-{run_id}',
+                  f'release-source-{run_id}', f'source-evidence-{run_id}-{attempt}'}
         for artifact in artifacts['artifacts']:
-            if artifact.get('name') not in ARTIFACTS: continue
+            if artifact.get('name') not in names: continue
             origin = artifact.get('workflow_run', {})
-            if (origin.get('id'), origin.get('head_sha'), origin.get('head_branch')) != (RUN, COMMIT, BRANCH) or not number(artifact.get('id')):
+            if (origin.get('id'), origin.get('head_sha'), origin.get('head_branch')) != (run_id, COMMIT, BRANCH) or not number(artifact.get('id')):
                 raise ValueError('Artifact identity mismatch')
             result['artifacts'].append({'id': artifact['id'], 'name': artifact['name'],
                 'expired': artifact.get('expired') if type(artifact.get('expired')) is bool else None,

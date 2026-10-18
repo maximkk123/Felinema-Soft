@@ -1,4 +1,4 @@
-name: Observe Windows 0.9.4 candidate
+name: Observe immutable 0.9.4 release workflow
 on:
   push:
     branches: [codex/release-status-0.9.4]
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Record one read-only candidate status snapshot
+      - name: Record one read-only release workflow status snapshot
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/candidate_status_094.py
