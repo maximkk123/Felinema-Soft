@@ -37,9 +37,9 @@ STORY_LOG_NAMES = tuple('felinema-story/logs/' + name for name in (
     'desktop.log', 'desktop-error.log', 'worker.log', 'worker-error.log', 'api.log', 'api-error.log'))
 STORY_FAILED_RUN = 39090369187
 STORY_FAILED_SHA = 'eefd4cfc78db41586ef270382e35218e9bc0e635'
-OBSOLETE_RUN = 39084113691
-OBSOLETE_WINDOWS_JOB = 117551722127
-OBSOLETE_SHA = 'ded736a3f1622590d44b7287d8330647cbbf2be2'
+OBSOLETE_RUN = 39087515297
+OBSOLETE_WINDOWS_JOB = 117558277002
+OBSOLETE_SHA = '295dd38ff62b380b492eaf55055fe0522139edfe'
 STATUSES = {'queued', 'waiting', 'pending', 'requested', 'in_progress', 'completed', None}
 JOBS = {'windows', 'reuse-windows', 'receipt-candidate-start', 'receipt-windows-candidate'}
 STAGES = STAGES | {'Install the Windows setup and verify the installed application': 'installer_smoke',
