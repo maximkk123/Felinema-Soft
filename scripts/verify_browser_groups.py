@@ -134,6 +134,24 @@ def main():
             if data.exists():
                 raise ValueError(f"Refusing to reuse previous jobs or user data: {data}")
             env = os.environ.copy()
+            if any(path.name == "subtitle-import-v7.spec.ts" for path in paths):
+                subtitle_fixture = directory / "subtitle-import-fixture"
+                fixture_log = directory / "subtitle-import-fixture.log"
+                try:
+                    with fixture_log.open("w", encoding="utf-8") as log:
+                        subprocess.run([sys.executable, "scripts/verify_subtitle_import.py",
+                                        "--output", str(subtitle_fixture),
+                                        "--metadata-dir", str(subtitle_fixture)],
+                                       cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                       check=True, timeout=60)
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+                    summary["groups"][group] = {"files": [p.name for p in paths],
+                        "phase": "fixture", "error": type(error).__name__,
+                        "fixture_log": str(fixture_log),
+                        "not_started": True, "passed": 0, "exit_code": 1}
+                    print(json.dumps({group: summary["groups"][group]}, ensure_ascii=False), flush=True)
+                    continue
+                env["FELINEMA_SUBTITLE_IMPORT_FIXTURE"] = str(subtitle_fixture)
             if factual_fixture or font_transfer_fixture:
                 fixture = directory / "fixture"
                 builder = "font_story_archive_fixture.py" if font_transfer_fixture else "factual_story_archive_fixture.py"

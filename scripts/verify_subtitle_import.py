@@ -5,7 +5,7 @@ quality evidence. Every word interval is measured from its actual source WAV.
 Heavy media stays outside Git; a short reproducible manifest stays in docs.
 """
 from pathlib import Path
-import hashlib,json,subprocess,sys,wave
+import argparse,hashlib,json,subprocess,sys,wave
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from studio.languages import espeak_executable
@@ -13,8 +13,12 @@ from studio.runtime import ffmpeg
 
 
 def main():
-    output=Path('/workspace/felinema-v7-evidence/subtitles/import');output.mkdir(parents=True,exist_ok=True)
-    docs=ROOT/'docs/demo/v7/subtitle-import';docs.mkdir(parents=True,exist_ok=True)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=Path('/workspace/felinema-v7-evidence/subtitles/import'))
+    parser.add_argument('--metadata-dir',type=Path,default=ROOT/'docs/demo/v7/subtitle-import')
+    args=parser.parse_args()
+    output=args.output.resolve();output.mkdir(parents=True,exist_ok=True)
+    docs=args.metadata_dir.resolve();docs.mkdir(parents=True,exist_ok=True)
     voice=espeak_executable()
     if not voice:raise RuntimeError('eSpeak NG required')
     rate=None;pieces=[];cursor=0;words=[];source_records=[]

@@ -106,7 +106,7 @@ def _concurrent_owned_review(path,ident,barrier,results):
 def test_two_processes_cannot_accept_same_plot_from_same_empty_snapshot(tmp_path):
     import multiprocessing
     with connect(tmp_path):pass
-    context=multiprocessing.get_context('fork')
+    context=multiprocessing.get_context('spawn')
     barrier=context.Barrier(2);results=context.Queue()
     processes=[context.Process(target=_concurrent_owned_review,args=(tmp_path,ident,barrier,results)) for ident in ('first','second')]
     for process in processes:process.start()

@@ -1,9 +1,11 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 test("measured word timestamps validate, preview, undo and reach an actual General export", async ({ page, request }) => {
-  const fixture=JSON.parse(readFileSync("../docs/demo/v7/subtitle-import/fixture.json","utf8"));
-  const imported=JSON.parse(readFileSync("../docs/demo/v7/subtitle-import/timestamps.json","utf8"));
+  const fixtureDir=process.env.FELINEMA_SUBTITLE_IMPORT_FIXTURE || resolve("../docs/demo/v7/subtitle-import");
+  const fixture=JSON.parse(readFileSync(resolve(fixtureDir,"fixture.json"),"utf8"));
+  const imported=JSON.parse(readFileSync(resolve(fixtureDir,"timestamps.json"),"utf8"));
   const uploaded=await request.post("/api/assets",{headers:{"X-Felinema":"1"},multipart:{file:{name:"measured-word-clips.mp4",mimeType:"video/mp4",buffer:readFileSync(fixture.video)}}});
   expect(uploaded.ok(),await uploaded.text()).toBeTruthy();
   const assetResult=await uploaded.json(),asset=(assetResult.assets||assetResult.imported)[0];
@@ -28,7 +30,7 @@ test("measured word timestamps validate, preview, undo and reach an actual Gener
   await dialog.getByRole("button",{name:"Проверить импорт меток",exact:true}).click();
   await expect(dialog.getByRole("alert")).toContainText("ordered and non-overlapping");
   await expect(dialog.getByRole("button",{name:"Применить импортированные реплики",exact:true})).toHaveCount(0);
-  await dialog.getByLabel("Файл JSON реплик",{exact:true}).setInputFiles("../docs/demo/v7/subtitle-import/timestamps.json");
+  await dialog.getByLabel("Файл JSON реплик",{exact:true}).setInputFiles(resolve(fixtureDir,"timestamps.json"));
   const checked=page.waitForResponse(r=>r.url().endsWith("/api/subtitle-styles/cues/validate")&&r.request().method()==="POST");
   await dialog.getByRole("button",{name:"Проверить импорт меток",exact:true}).click();
   const candidate=await(await checked).json();

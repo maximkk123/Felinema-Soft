@@ -102,10 +102,16 @@ def test_long_gemini_writer_resumes_only_unfinished_parts(tmp_path,monkeypatch):
     workflow=Workflow(service,episode,config,config.production)
     from autotube.models import StoryConfig
     assert writer_request_count(config,StoryConfig.model_validate(config.production.story))==9
-    calls=[];interrupted=False
-    def run(role,prompt):
+    calls=[];semantic_calls=[];interrupted=False
+    def run(role,prompt,*,stage=None):
         nonlocal interrupted
         data=json.loads(prompt.split('\n',1)[1])
+        if role=='editor' and 'source_sha256' in data:
+            assert stage is not None and data['script'].endswith('Part 3.1 is complete.')
+            semantic_calls.append(stage)
+            return {'canonical':{'summary_en':'A complete journey across four causal blocks.',
+                'events_en':['The journey begins in the first block.','The journey concludes in the fourth block.'],
+                'ending_en':'Part 3.1 is complete.'},'covered_source_sha256':data['source_sha256']}
         if role=='editor':return {'title':'Complete journey','topic_key':'journey-rescue','angle':'fiction'}
         if role=='director':return {'scenes':[{'scene_index':i,'visual_query':f'Scene {i}','motion':'The person walks'} for i in range(4)]}
         assert role=='writer'
@@ -123,13 +129,15 @@ def test_long_gemini_writer_resumes_only_unfinished_parts(tmp_path,monkeypatch):
     monkeypatch.setattr(workflow.roles,'run',run)
     with pytest.raises(GeminiDeferred):workflow.generated_script()
     assert calls==['outline',(0,0),(0,1)]
+    assert semantic_calls==[]
     assert not (workflow.directory/'script.json').exists()
     restarted=Workflow(service,episode,config,config.production)
     monkeypatch.setattr(restarted.roles,'run',run)
     script,text=restarted.generated_script()
     assert len(script.scenes)==4 and text.endswith('Part 3.1 is complete.')
     assert len(calls)==9 and len(set(calls))==9
+    assert len(semantic_calls)==1
     restarted.generated_script()
-    assert len(calls)==9
+    assert len(calls)==9 and len(semantic_calls)==1
     assert service.budget_summary()['reserved_usd']==0
     assert len(list(workflow.directory.glob('writer-scene-*-part-*.json')))==8
