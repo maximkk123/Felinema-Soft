@@ -12,6 +12,8 @@ import tempfile
 import time
 from typing import Callable, Any
 
+import psutil
+
 from .paths import resource_root
 
 
@@ -54,7 +56,9 @@ def atomic_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary: Path | None = None
     try:
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False) as out:
+        # Immutable recipe hashes cover UTF-8 JSON with LF on every platform.
+        # Windows text-mode CRLF translation would invalidate our own snapshots.
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=path.parent, suffix=".tmp", delete=False) as out:
             temporary = Path(out.name)
             json.dump(value, out, ensure_ascii=False, indent=2, allow_nan=False)
             out.write("\n")
@@ -77,24 +81,55 @@ def redact(text: str) -> str:
     return text
 
 
+def _stop_windows_process(process: subprocess.Popen) -> None:
+    # A venv python.exe can be a launcher. Its interpreter inherits stdout and
+    # stderr, so waiting only for the launcher can leave temporary files locked.
+    try:
+        descendants = psutil.Process(process.pid).children(recursive=True)
+    except psutil.NoSuchProcess:
+        descendants = []
+    # Retain Process objects: psutil checks PID reuse before signalling them.
+    for child in reversed(descendants):
+        try: child.terminate()
+        except psutil.NoSuchProcess: pass
+    try:
+        if process.poll() is None: process.terminate()
+        process.wait(timeout=3)
+    except (ProcessLookupError, subprocess.TimeoutExpired):
+        if process.poll() is None: process.kill()
+        process.wait(timeout=3)
+    # Popen alone reaps its direct child; wait_procs receives descendants only.
+    _, alive = psutil.wait_procs(descendants, timeout=3)
+    remaining = []
+    for child in alive:
+        try:
+            if child.status() != psutil.STATUS_ZOMBIE:
+                child.kill()
+                remaining.append(child)
+        except psutil.NoSuchProcess: pass
+    _, alive = psutil.wait_procs(remaining, timeout=3) if remaining else ([], [])
+    for child in alive:
+        try:
+            if child.is_running() and child.status() != psutil.STATUS_ZOMBIE:
+                raise RuntimeError("Не удалось завершить дочерний процесс локального задания.")
+        except psutil.NoSuchProcess: pass
+
+
 def stop_process(process: subprocess.Popen) -> None:
+    if os.name == "nt":
+        _stop_windows_process(process)
+        return
     if process.poll() is not None:
         return
     try:
-        if os.name == "nt":
-            process.terminate()
-        else:
-            os.killpg(process.pid, signal.SIGTERM)
+        os.killpg(process.pid, signal.SIGTERM)
         process.wait(timeout=3)
     except (ProcessLookupError, subprocess.TimeoutExpired):
         if process.poll() is None:
-            if os.name == "nt":
-                process.kill()
-            else:
-                try:
-                    os.killpg(process.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
             process.wait()
 
 

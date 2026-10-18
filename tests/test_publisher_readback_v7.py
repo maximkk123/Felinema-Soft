@@ -256,7 +256,7 @@ def test_black_letterboxing_reencoding_is_measured_without_claiming_byte_identit
     assert 'not proof of byte-identical' in state['thumbnail_readback']['limitation']
 
 
-@pytest.mark.parametrize('value',[b'invalid image',b'x'*(5*1024*1024+1)])
+@pytest.mark.parametrize('value',[b'invalid image',b'x'*(5*1024*1024+1)],ids=['invalid-image','oversize-image'])
 def test_bad_or_oversize_cdn_content_stays_pending_without_repeat_post(tmp_path,value):
     publisher,server,_,args=thumbnail_fixture(tmp_path);server.image=value
     assert publisher.upload_thumbnail(**args)['thumbnail_status']=='readback_pending'

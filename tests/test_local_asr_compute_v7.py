@@ -207,7 +207,8 @@ def test_changed_input_during_cache_lock_wait_never_returns_stale_transcript(tmp
     waiting = threading.Event()
     original = FileLock.acquire
     def acquire(lock, *args, **kwargs):
-        if threading.current_thread() is not threading.main_thread(): waiting.set()
+        if (threading.current_thread() is not threading.main_thread()
+                and lock.lock_file == str(receipt.with_suffix(".lock"))): waiting.set()
         return original(lock, *args, **kwargs)
     monkeypatch.setattr(FileLock, "acquire", acquire)
     with ThreadPoolExecutor(max_workers=1) as pool:

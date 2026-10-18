@@ -16,7 +16,8 @@ def image(path, edge=False):
     draw.rectangle((240, 100, 380, 260), fill="#bd173c")
     if edge:
         draw.line((2, 10, 2, 340), fill="black", width=3)
-        draw.text((4, 5), "IMPORTANT AXIS 2026", fill="black", font=ImageFont.truetype("DejaVuSans.ttf", 20))
+        font = ImageFont.truetype(str(Path(__file__).resolve().parents[1] / "assets/fonts/DejaVuSans.ttf"), 20)
+        draw.text((4, 5), "IMPORTANT AXIS 2026", fill="black", font=font)
     canvas.save(path)
     return path
 

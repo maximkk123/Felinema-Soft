@@ -49,20 +49,34 @@ def model_manifest(path, ctx):
     from .local_models import _safe_dir, validate_model_path
     path = _safe_dir(Path(path).expanduser())
     receipt = Path(ctx.data_dir) / "cache" / "asr-models" / (_hash(str(path)) + ".json")
-    if not path.exists():
+    receipt.parent.mkdir(parents=True, exist_ok=True)
+    # Different transcripts share this model receipt before their own locks.
+    # Serialize readers as well as replacements: Windows readers can deny delete.
+    lock = FileLock(str(receipt.with_suffix(".lock")))
+    while True:
+        ctx.check_cancel()
         try:
-            previous = json.loads(receipt.read_text(encoding="utf-8"))
-            if previous["path"] == str(path) and _hash(previous["files"]) == previous["sha256"]:
-                return previous
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
+            lock.acquire(timeout=0)
+            break
+        except Timeout:
+            time.sleep(.1)
+    try:
+        if not path.exists():
+            try:
+                previous = json.loads(receipt.read_text(encoding="utf-8"))
+                if previous["path"] == str(path) and _hash(previous["files"]) == previous["sha256"]:
+                    return previous
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+            validate_model_path(path)
         validate_model_path(path)
-    validate_model_path(path)
-    files = [{"path": str(item.relative_to(path)), "sha256": _file_hash(item, ctx), "bytes": item.stat().st_size}
-             for item in sorted(path.rglob("*")) if item.is_file()]
-    manifest = {"path": str(path), "files": files, "sha256": _hash(files)}
-    atomic_json(receipt, manifest)
-    return manifest
+        files = [{"path": str(item.relative_to(path)), "sha256": _file_hash(item, ctx), "bytes": item.stat().st_size}
+                 for item in sorted(path.rglob("*")) if item.is_file()]
+        manifest = {"path": str(path), "files": files, "sha256": _hash(files)}
+        atomic_json(receipt, manifest)
+        return manifest
+    finally:
+        lock.release()
 
 
 def _validated(rows):

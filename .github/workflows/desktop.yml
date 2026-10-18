@@ -217,7 +217,21 @@ jobs:
           FELINEMA_TEST_PROGRESS: ${{ runner.temp }}/release-progress/windows-test-progress.json
         # Use the temporary volume validated by native Windows diagnostics,
         # keeping all durable SQLite settings and test coverage intact.
-        run: uv run --no-sync pytest -vv -p scripts.release_progress --basetemp="$env:RUNNER_TEMP/felinema-pytest" --timeout=180 --timeout-method=thread --junitxml="$env:RUNNER_TEMP/windows-tests.xml"
+        shell: pwsh
+        run: |
+          & .venv\Scripts\python.exe scripts/run_windows_tests.py --directory "$env:RUNNER_TEMP"
+          exit $LASTEXITCODE
+      - name: Preserve test evidence before packaging
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/windows-tests.xml
+            ${{ runner.temp }}/windows-tests.log
+            ${{ runner.temp }}/windows-test-supervisor.json
+            ${{ runner.temp }}/release-progress/windows-test-progress.json
+          if-no-files-found: warn
       - name: Publish actionable test failure annotations
         if: failure()
         shell: pwsh
@@ -326,6 +340,8 @@ jobs:
             ${{ runner.temp }}/felinema-story
             ${{ runner.temp }}/espeak-install.log
             ${{ runner.temp }}/windows-tests.xml
+            ${{ runner.temp }}/windows-tests.log
+            ${{ runner.temp }}/windows-test-supervisor.json
             ${{ runner.temp }}/windows-build.log
             ${{ runner.temp }}/installer-smoke.json
             ${{ runner.temp }}/installer-smoke.log
