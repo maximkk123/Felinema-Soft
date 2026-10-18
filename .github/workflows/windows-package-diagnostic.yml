@@ -1,0 +1,351 @@
+name: Isolated Windows packaging diagnostic
+on:
+  push:
+    branches: ['codex/windows-package-diagnostic-0.9.3']
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
+jobs:
+  started:
+    if: github.ref == 'refs/heads/codex/windows-package-diagnostic-0.9.3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record diagnostic launch without claiming native or full test results
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          from scripts.release_receipt import append_receipt
+
+          root = Path.cwd()
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True, timeout=10).strip()
+          branch = 'codex/windows-package-diagnostic-0.9.3'
+          baseline = '295dd38ff62b380b492eaf55055fe0522139edfe'
+          repo, run, attempt = (os.environ[key] for key in ('GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT'))
+          if (os.environ['GITHUB_REF_NAME'] != branch or os.environ['GITHUB_SHA'] != commit
+                  or not re.fullmatch(r'[a-f0-9]{40}', commit)
+                  or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo)
+                  or not re.fullmatch(r'[1-9][0-9]{0,29}', run)
+                  or not re.fullmatch(r'[1-9][0-9]{0,5}', attempt)):
+              raise ValueError('Invalid packaging diagnostic identity')
+          payload = {'schema': 1, 'kind': 'windows-package-diagnostic', 'diagnostic_only': True,
+              'phase': 'started', 'ref_name': branch, 'commit': commit, 'baseline_commit': baseline,
+              'run_id': run, 'run_attempt': attempt,
+              'run_url': f'https://github.com/{repo}/actions/runs/{run}/attempts/{attempt}',
+              'packaging_result': 'in_progress', 'full_tests': 'not_run', 'publication': 'not_requested'}
+          append_receipt(root, f'package-diagnostics/{commit}/started-{run}-{attempt}.json', payload)
+          print('Saved isolated packaging diagnostic launch receipt.')
+          PY
+  windows:
+    if: github.ref == 'refs/heads/codex/windows-package-diagnostic-0.9.3'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      checkout: ${{ steps.checkout.outcome }}
+      python: ${{ steps.python.outcome }}
+      node: ${{ steps.node.outcome }}
+      uv: ${{ steps.uv.outcome }}
+      dependencies: ${{ steps.dependencies.outcome }}
+      version: ${{ steps.version.outcome }}
+      frontend: ${{ steps.frontend.outcome }}
+      ffmpeg: ${{ steps.ffmpeg.outcome }}
+      voice: ${{ steps.voice.outcome }}
+      package: ${{ steps.package.outcome }}
+      api_smoke: ${{ steps.api_smoke.outcome }}
+      gui_smoke: ${{ steps.gui_smoke.outcome }}
+      story_smoke: ${{ steps.story_smoke.outcome }}
+      installer_smoke: ${{ steps.installer_smoke.outcome }}
+    steps:
+      - id: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - id: uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - id: dependencies
+        run: uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
+      - name: Verify package version and release tag
+        id: version
+        shell: pwsh
+        run: |
+          python scripts/check_version.py
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { python scripts/check_version.py --tag "$env:GITHUB_REF_NAME" }
+      - name: Build frontend
+        id: frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Download and verify FFmpeg and ffprobe
+        id: ffmpeg
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $asset = 'ffmpeg-master-latest-win64-gpl.zip'
+          $base = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest'
+          Invoke-WebRequest "$base/$asset" -OutFile "$env:RUNNER_TEMP/$asset"
+          Invoke-WebRequest "$base/checksums.sha256" -OutFile "$env:RUNNER_TEMP/checksums.sha256"
+          $line = Get-Content "$env:RUNNER_TEMP/checksums.sha256" | Where-Object { $_ -match ("\s\*?" + [regex]::Escape($asset) + '$') }
+          if (@($line).Count -ne 1) { throw 'Unique upstream SHA-256 not found' }
+          $expected = ($line -split '\s+')[0].ToLower()
+          $actual = (Get-FileHash "$env:RUNNER_TEMP/$asset" -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne $expected) { throw 'FFmpeg checksum mismatch' }
+          Expand-Archive "$env:RUNNER_TEMP/$asset" "$env:RUNNER_TEMP/ffmpeg"
+          $binary = Get-ChildItem "$env:RUNNER_TEMP/ffmpeg" -Filter ffmpeg.exe -Recurse | Select-Object -First 1
+          if (-not $binary) { throw 'FFmpeg executable missing' }
+          $folder = $binary.Directory.FullName
+          if (-not (Test-Path (Join-Path $folder 'ffprobe.exe'))) { throw 'ffprobe missing' }
+          "FELINEMA_BUILD_FFMPEG=$folder" >> $env:GITHUB_ENV
+          "FELINEMA_FFMPEG=$folder\ffmpeg.exe" >> $env:GITHUB_ENV
+          "FELINEMA_FFPROBE=$folder\ffprobe.exe" >> $env:GITHUB_ENV
+          $folder >> $env:GITHUB_PATH
+          @("Binary: $base/$asset", "SHA256: $expected", 'Build recipes: https://github.com/BtbN/FFmpeg-Builds', 'FFmpeg source: https://git.ffmpeg.org/ffmpeg.git') | Set-Content "$folder/NOTICE-source.txt"
+      - name: Extract verified local voice runtime for tests and packaging
+        id: voice
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Windows Installer parses forward slashes as options even when other
+          # PowerShell/file APIs accept mixed separators. Use native paths.
+          $installer = Join-Path $env:RUNNER_TEMP 'espeak-ng-1.52.0.msi'
+          Invoke-WebRequest 'https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi' -OutFile $installer
+          $expected = '7f673c709ea5dd579d3b5ebb98688cc575328a6ab7438d2bc405b88cedaeafb9'
+          if ((Get-FileHash $installer -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'eSpeak NG checksum mismatch' }
+          $msiLog = Join-Path $env:RUNNER_TEMP 'espeak-install.log'
+          $voiceRoot = Join-Path $env:RUNNER_TEMP 'espeak-runtime'
+          New-Item -ItemType Directory -Force -Path $voiceRoot | Out-Null
+          $process = Start-Process msiexec.exe -ArgumentList @('/a',"`"$installer`"",'/qn','/norestart',"TARGETDIR=`"$voiceRoot`"",'/l*v',"`"$msiLog`"") -Wait -PassThru
+          if ($process.ExitCode -notin @(0,3010)) {
+            if (Test-Path $msiLog) {
+              $detail = (Get-Content $msiLog -Tail 60) -join "`n"
+              Write-Host $detail
+              $detail = $detail.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+              Write-Host "::error title=eSpeak MSI extraction::$detail"
+            }
+            throw "eSpeak NG runtime extraction failed: $($process.ExitCode). MSI log: $msiLog"
+          }
+          $voice = Get-ChildItem $voiceRoot -Filter espeak-ng.exe -Recurse | Select-Object -First 1
+          if (-not $voice) { throw 'eSpeak NG executable was not extracted' }
+          "FELINEMA_ESPEAK=$($voice.FullName)" >> $env:GITHUB_ENV
+          $env:ESPEAK_DATA_PATH = $voice.Directory.FullName
+          "ESPEAK_DATA_PATH=$env:ESPEAK_DATA_PATH" >> $env:GITHUB_ENV
+          $voice.Directory.FullName >> $env:GITHUB_PATH
+          & $voice.FullName --version
+          if ($LASTEXITCODE -ne 0) { throw 'Extracted eSpeak NG runtime does not start' }
+          $license = Join-Path $voice.Directory.FullName 'COPYING-Felinema-eSpeak.txt'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/espeak-ng/espeak-ng/1.52.0/COPYING' -OutFile $license
+          if ((Get-FileHash $license -Algorithm SHA256).Hash.ToLower() -ne '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903') { throw 'eSpeak NG license checksum mismatch' }
+          @('eSpeak NG 1.52.0, GPL-3.0-or-later', "MSI SHA256: $expected", 'Binary: https://github.com/espeak-ng/espeak-ng/releases/download/1.52.0/espeak-ng.msi', 'Corresponding source: https://github.com/espeak-ng/espeak-ng/tree/1.52.0', 'Build instructions: https://github.com/espeak-ng/espeak-ng/blob/1.52.0/docs/building.md') | Set-Content (Join-Path $voice.Directory.FullName 'NOTICE-Felinema-eSpeak.txt')
+      - name: Package Windows executable and installer
+        id: package
+        shell: pwsh
+        run: |
+          uv run --no-sync python -m desktop.build --skip-frontend --ffmpeg-dir "$env:FELINEMA_BUILD_FFMPEG" --installer 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP/windows-build.log"
+          $buildExit = $LASTEXITCODE
+          if ($buildExit -ne 0) {
+            $detail = (Get-Content "$env:RUNNER_TEMP/windows-build.log" -Tail 50) -join "`n"
+            $detail = $detail.Replace('%','%25').Replace("`r",'%0D').Replace("`n",'%0A')
+            Write-Host "::error title=Windows package build::$detail"
+            exit $buildExit
+          }
+      - name: Verify packaged API and worker startup
+        id: api_smoke
+        timeout-minutes: 3
+        shell: pwsh
+        run: |
+          $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--headless-check','--data-dir',"$env:RUNNER_TEMP/felinema-smoke") -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Native startup failed: $($process.ExitCode)" }
+      - name: Native Windows GUI smoke
+        id: gui_smoke
+        shell: pwsh
+        run: |
+          $process = Start-Process -FilePath 'dist/Felinema/Felinema.exe' -ArgumentList @('--smoke-test','--smoke-seconds','3','--data-dir',"$env:RUNNER_TEMP/felinema-gui") -PassThru
+          if (-not $process.WaitForExit(90000)) { $process.Kill(); throw 'Native GUI smoke timeout' }
+          if ($process.ExitCode -ne 0) { throw "Native GUI smoke failed: $($process.ExitCode)" }
+      - name: Free Story using only packaged engines and voice
+        id: story_smoke
+        timeout-minutes: 6
+        run: uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir "$env:RUNNER_TEMP/felinema-story"
+      - name: Install the Windows setup and verify the installed application
+        id: installer_smoke
+        timeout-minutes: 5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = python scripts/check_version.py
+          if ($LASTEXITCODE -ne 0) { throw 'Installer version is inconsistent' }
+          $installer = (Resolve-Path "dist/Felinema-$version-Windows-x64-Setup.exe").Path
+          $installRoot = Join-Path $env:RUNNER_TEMP 'felinema-installed'
+          $installLog = Join-Path $env:RUNNER_TEMP 'installer-smoke.log'
+          $dataRoot = Join-Path $env:RUNNER_TEMP 'felinema-installed-data'
+          $setup = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$installRoot`"","/LOG=`"$installLog`"") -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Windows installer failed: $($setup.ExitCode)" }
+          $installed = @(Get-ChildItem (Join-Path $installRoot 'releases') -Filter Felinema.exe -Recurse)
+          if ($installed.Count -ne 1) { throw 'Installer did not produce exactly one application release' }
+          $startup = Start-Process -FilePath $installed[0].FullName -ArgumentList @('--headless-check','--data-dir',"`"$dataRoot`"") -Wait -PassThru
+          if ($startup.ExitCode -ne 0) { throw "Installed application startup failed: $($startup.ExitCode)" }
+          @{schema=1;version=$version;installer_sha256=(Get-FileHash $installer -Algorithm SHA256).Hash.ToLower();setup_exit_code=$setup.ExitCode;headless_exit_code=$startup.ExitCode} | ConvertTo-Json | Set-Content (Join-Path $env:RUNNER_TEMP 'installer-smoke.json')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-package-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/*.sha256
+            ${{ runner.temp }}/felinema-smoke/logs
+            ${{ runner.temp }}/felinema-gui/logs
+            ${{ runner.temp }}/felinema-story
+            ${{ runner.temp }}/espeak-install.log
+            ${{ runner.temp }}/windows-build.log
+            ${{ runner.temp }}/installer-smoke.json
+            ${{ runner.temp }}/installer-smoke.log
+            ${{ runner.temp }}/felinema-installed-data/logs
+          if-no-files-found: warn
+  receipt:
+    if: always() && github.ref == 'refs/heads/codex/windows-package-diagnostic-0.9.3'
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: windows-package-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+      - name: Record diagnostic completion without a release or full-test claim
+        env:
+          CHECK_RESULT: ${{ needs.windows.result }}
+          STEP_CHECKOUT: ${{ needs.windows.outputs.checkout }}
+          STEP_PYTHON: ${{ needs.windows.outputs.python }}
+          STEP_NODE: ${{ needs.windows.outputs.node }}
+          STEP_UV: ${{ needs.windows.outputs.uv }}
+          STEP_DEPENDENCIES: ${{ needs.windows.outputs.dependencies }}
+          STEP_VERSION: ${{ needs.windows.outputs.version }}
+          STEP_FRONTEND: ${{ needs.windows.outputs.frontend }}
+          STEP_FFMPEG: ${{ needs.windows.outputs.ffmpeg }}
+          STEP_VOICE: ${{ needs.windows.outputs.voice }}
+          STEP_PACKAGE: ${{ needs.windows.outputs.package }}
+          STEP_API_SMOKE: ${{ needs.windows.outputs.api_smoke }}
+          STEP_GUI_SMOKE: ${{ needs.windows.outputs.gui_smoke }}
+          STEP_STORY_SMOKE: ${{ needs.windows.outputs.story_smoke }}
+          STEP_INSTALLER_SMOKE: ${{ needs.windows.outputs.installer_smoke }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          from scripts.release_diagnostics import categories
+          from scripts.release_receipt import append_receipt
+          from studio.version import __version__
+
+          root = Path.cwd()
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True, timeout=10).strip()
+          branch = 'codex/windows-package-diagnostic-0.9.3'
+          baseline = '295dd38ff62b380b492eaf55055fe0522139edfe'
+          repo, run, attempt = (os.environ[key] for key in ('GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT'))
+          if (os.environ['GITHUB_REF_NAME'] != branch or os.environ['GITHUB_SHA'] != commit
+                  or not re.fullmatch(r'[a-f0-9]{40}', commit)
+                  or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo)
+                  or not re.fullmatch(r'[1-9][0-9]{0,29}', run)
+                  or not re.fullmatch(r'[1-9][0-9]{0,5}', attempt)):
+              raise ValueError('Invalid packaging diagnostic identity')
+          names = ('checkout', 'python', 'node', 'uv', 'dependencies', 'version', 'frontend',
+                   'ffmpeg', 'voice', 'package', 'api_smoke', 'gui_smoke', 'story_smoke', 'installer_smoke')
+          outcomes = {name: os.environ.get('STEP_'+name.upper()) or 'not_reached' for name in names}
+          result = os.environ['CHECK_RESULT']
+          if (result not in ('success', 'failure', 'cancelled', 'skipped')
+                  or any(value not in ('success', 'failure', 'cancelled', 'skipped', 'not_reached') for value in outcomes.values())):
+              raise ValueError('Invalid packaging diagnostic outcomes')
+          evidence = root / 'evidence'
+          proofs = []
+          for name in ('desktop-smoke.json', 'packaged-story-verification.json', 'installer-smoke.json'):
+              paths = list(evidence.rglob(name))
+              proof = {'name': name, 'status': 'missing', 'sha256': None, 'verified': False}
+              if paths:
+                  proof['status'] = 'rejected'
+                  try:
+                      if len(paths) != 1 or paths[0].is_symlink() or not 0 < paths[0].stat().st_size <= 1048576:
+                          raise ValueError('Invalid native proof file')
+                      raw = paths[0].read_bytes()
+                      data = json.loads(raw.decode('utf-8-sig'))
+                      if not isinstance(data, dict):
+                          raise ValueError('Invalid native proof object')
+                      proof['sha256'] = hashlib.sha256(raw).hexdigest()
+                      if name == 'desktop-smoke.json':
+                          good = data.get('root') is True and isinstance(data.get('text'), str) and bool(data['text'].strip())
+                      elif name == 'packaged-story-verification.json':
+                          health = data.get('health', {})
+                          good = (data.get('decoded') is True and data.get('external_dependencies') == []
+                                  and type(data.get('cost_usd')) in (int, float) and data['cost_usd'] == 0
+                                  and isinstance(health, dict) and health.get('ok') is True
+                                  and isinstance(health.get('worker'), dict) and health['worker'].get('alive') is True)
+                      else:
+                          good = (type(data.get('schema')) is int and data['schema'] == 1 and data.get('version') == __version__
+                                  and isinstance(data.get('installer_sha256'), str) and bool(re.fullmatch(r'[a-f0-9]{64}', data['installer_sha256']))
+                                  and all(type(data.get(key)) is int and data[key] == 0 for key in ('setup_exit_code', 'headless_exit_code')))
+                      proof.update(status='passed' if good else 'failed', verified=bool(good))
+                  except (OSError, ValueError, TypeError):
+                      pass
+              proofs.append(proof)
+
+          build_failure = None
+          if outcomes['package'] == 'failure':
+              matches = list(evidence.rglob('windows-build.log'))
+              text = ''
+              if len(matches) == 1 and not matches[0].is_symlink():
+                  try:
+                      with matches[0].open('rb') as stream:
+                          stream.seek(max(0, matches[0].stat().st_size-131072))
+                          text = stream.read(131072).decode('utf-8-sig', errors='replace')
+                  except OSError:
+                      pass
+              known = {
+                  'ModuleNotFoundError:': ('python_module_missing', 'A required Python module was not found.'),
+                  'ImportError:': ('python_import_failed', 'A Python dependency could not be imported.'),
+                  'FileNotFoundError:': ('build_file_missing', 'A required build input or executable was not found.'),
+                  'PermissionError:': ('build_access_denied', 'The build was denied access to a required file.'),
+                  'DLL load failed': ('native_library_load_failed', 'A required native library could not be loaded.'),
+                  'ERROR: Unable to find': ('bundle_input_missing', 'PyInstaller could not find a declared bundle input.'),
+                  'Inno Setup compiler not found': ('installer_compiler_missing', 'The Windows installer compiler was not found.'),
+                  'CalledProcessError:': ('build_subprocess_failed', 'A build subprocess returned a nonzero exit code.'),
+              }
+              found = [value for literal, value in known.items() if literal in text]
+              build_failure = {'categories': sorted(set(categories(text)) | {item[0] for item in found}),
+                               'diagnostic': (' '.join(item[1] for item in found) or 'Unclassified build failure; see the diagnostic artifact.')[:2000]}
+          passed = result == 'success' and all(value == 'success' for value in outcomes.values()) and all(proof['verified'] for proof in proofs)
+          payload = {'schema': 1, 'kind': 'windows-package-diagnostic', 'diagnostic_only': True,
+              'ref_name': branch, 'commit': commit, 'baseline_commit': baseline, 'run_id': run, 'run_attempt': attempt,
+              'run_url': f'https://github.com/{repo}/actions/runs/{run}/attempts/{attempt}',
+              'packaging_result': result, 'native_checks': 'passed' if passed else 'failed_or_incomplete',
+              'full_tests': 'not_run', 'publication': 'not_requested', 'steps': outcomes,
+              'native_proofs': proofs, 'build_failure': build_failure}
+          append_receipt(root, f'package-diagnostics/{commit}/{run}-{attempt}.json', payload)
+          print('Saved isolated packaging diagnostic completion receipt.')
+          PY
