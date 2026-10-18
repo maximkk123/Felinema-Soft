@@ -1,0 +1,41 @@
+name: Bounded Windows diagnostic
+on:
+  push:
+    branches: ['codex/windows-diagnostic-0.9.3']
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
+jobs:
+  diagnostic:
+    if: github.ref == 'refs/heads/codex/windows-diagnostic-0.9.3'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Match candidate Python dependencies
+        timeout-minutes: 7
+        run: uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
+      - name: Collect full suite and run representative Windows processes
+        timeout-minutes: 12
+        shell: pwsh
+        run: |
+          & .venv\Scripts\python.exe scripts/windows_diagnostic.py --output "$env:RUNNER_TEMP/windows-diagnostic"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/windows-diagnostic
+          if-no-files-found: warn
