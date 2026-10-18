@@ -1,0 +1,64 @@
+{
+  "checks": "success",
+  "commit": "e91430de9bfe122479a71285acde046156c83767",
+  "kind": "windows",
+  "native_proofs": [
+    {
+      "artifact_path": "windows/windows-evidence-39098213030-1-reused/desktop-smoke.json",
+      "dom_loaded": true,
+      "installer_verified": null,
+      "name": "desktop-smoke.json",
+      "sha256": "1f88adb89f2e9bb8236ad0bd155aa692dd6a24443324cd236b8a505ae94248be",
+      "video_decoded": null
+    },
+    {
+      "artifact_path": "windows/windows-evidence-39098213030-1-reused/packaged-story-verification.json",
+      "dom_loaded": null,
+      "installer_verified": null,
+      "name": "packaged-story-verification.json",
+      "sha256": "c0922cd1ae2b43c31118f4bb44e44c4a16659c7835ba0c1da25dc37c84a0ae9e",
+      "video_decoded": true
+    },
+    {
+      "artifact_path": "windows/windows-evidence-39098213030-1-reused/installer-smoke.json",
+      "dom_loaded": null,
+      "installer_verified": true,
+      "name": "installer-smoke.json",
+      "sha256": "412ed09f9b1a61660fcaf597cbe6b29aeecd7c31f6274ffb20d2ed595dd5bd19",
+      "video_decoded": null
+    }
+  ],
+  "progress": {
+    "checkpoints": [],
+    "rejected": 0
+  },
+  "publication": "skipped",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39098213030/attempts/1",
+  "schema": 1,
+  "tag": "v0.9.3",
+  "test_execution": {
+    "rejected": 1,
+    "snapshots": []
+  },
+  "tests": {
+    "failures": [],
+    "reports": [
+      {
+        "artifact_path": "release/Felinema-0.9.3-windows-tests.xml",
+        "failures": 0,
+        "name": "Felinema-0.9.3-windows-tests.xml",
+        "sha256": "f3e9e0012bcd5869d2f6e017b78e07d8c3393384a94b854ce372dee033feb3c6",
+        "skipped": 4,
+        "tests": 2039
+      },
+      {
+        "artifact_path": "windows/windows-evidence-39098213030-1-reused/windows-tests.xml",
+        "failures": 0,
+        "name": "windows-tests.xml",
+        "sha256": "f3e9e0012bcd5869d2f6e017b78e07d8c3393384a94b854ce372dee033feb3c6",
+        "skipped": 4,
+        "tests": 2039
+      }
+    ]
+  }
+}
