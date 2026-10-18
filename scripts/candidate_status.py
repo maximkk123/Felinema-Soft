@@ -33,6 +33,10 @@ PACKAGE_FAILED_SHA = '1721ce1ab3ecf191c7c558d7a052136485de0d99'
 PACKAGE_ARTIFACT_LIMIT = 32 * 1024 * 1024
 GUI_LOG_LIMIT = 4 * 1024 * 1024
 GUI_LOG_NAMES = ('felinema-gui/logs/desktop.log', 'felinema-gui/logs/desktop-error.log')
+STORY_LOG_NAMES = tuple('felinema-story/logs/' + name for name in (
+    'desktop.log', 'desktop-error.log', 'worker.log', 'worker-error.log', 'api.log', 'api-error.log'))
+STORY_FAILED_RUN = 39090369187
+STORY_FAILED_SHA = 'eefd4cfc78db41586ef270382e35218e9bc0e635'
 OBSOLETE_RUN = 39084113691
 OBSOLETE_WINDOWS_JOB = 117551722127
 OBSOLETE_SHA = 'ded736a3f1622590d44b7287d8330647cbbf2be2'
@@ -236,14 +240,14 @@ def download_package_artifact(artifact_id):
                 process.wait(timeout=5)
 
 
-def gui_log_tails(body):
+def gui_log_tails(body, names=GUI_LOG_NAMES):
     if len(body) > PACKAGE_ARTIFACT_LIMIT:
         raise ValueError('artifact_too_large')
     output = []
     with zipfile.ZipFile(io.BytesIO(body)) as archive:
         if len(archive.infolist()) > 1000:
             raise ValueError('too_many_entries')
-        for name in GUI_LOG_NAMES:
+        for name in names:
             matches = [entry for entry in archive.infolist()
                        if entry.filename == name or entry.filename.endswith('/' + name)]
             if not matches:
@@ -269,18 +273,18 @@ def gui_log_tails(body):
     return output
 
 
-def package_gui_failure():
-    result = {'run_id': PACKAGE_FAILED_RUN, 'attempt': 1, 'commit': PACKAGE_FAILED_SHA, 'available': False}
+def package_log_failure(run_id, commit, names):
+    result = {'run_id': run_id, 'attempt': 1, 'commit': commit, 'available': False}
     try:
-        run = api(f'repos/{REPO}/actions/runs/{PACKAGE_FAILED_RUN}/attempts/1')
-        if (run.get('id') != PACKAGE_FAILED_RUN or run.get('run_attempt') != 1
-                or run.get('head_sha') != PACKAGE_FAILED_SHA or run.get('head_branch') != PACKAGE_BRANCH
+        run = api(f'repos/{REPO}/actions/runs/{run_id}/attempts/1')
+        if (run.get('id') != run_id or run.get('run_attempt') != 1
+                or run.get('head_sha') != commit or run.get('head_branch') != PACKAGE_BRANCH
                 or run.get('path') != PACKAGE_WORKFLOW or run.get('event') != 'push'
                 or run.get('head_repository', {}).get('full_name') != REPO
                 or run.get('status') != 'completed' or run.get('conclusion') != 'failure'):
             return result | {'reason': 'run_identity_mismatch'}
-        artifacts = api(f'repos/{REPO}/actions/runs/{PACKAGE_FAILED_RUN}/artifacts?per_page=100')
-        name = f'windows-package-diagnostic-{PACKAGE_FAILED_RUN}-1'
+        artifacts = api(f'repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100')
+        name = f'windows-package-diagnostic-{run_id}-1'
         matches = [item for item in artifacts['artifacts'] if item.get('name') == name]
         if artifacts.get('total_count', 101) > 100 or len(matches) != 1:
             return result | {'reason': 'artifact_identity_mismatch'}
@@ -288,21 +292,29 @@ def package_gui_failure():
         origin = artifact.get('workflow_run', {})
         if (artifact.get('expired') is not False
                 or datetime.fromisoformat(artifact['expires_at'].replace('Z', '+00:00')) <= datetime.now(timezone.utc)
-                or origin.get('id') != PACKAGE_FAILED_RUN or origin.get('head_sha') != PACKAGE_FAILED_SHA
+                or origin.get('id') != run_id or origin.get('head_sha') != commit
                 or origin.get('head_branch') != PACKAGE_BRANCH or not number(artifact.get('id'))
                 or not re.fullmatch(r'sha256:[0-9a-f]{64}', artifact.get('digest', ''))
                 or type(artifact.get('size_in_bytes')) is not int
-                or not 0 < artifact['size_in_bytes'] <= PACKAGE_ARTIFACT_LIMIT):
+                or not 0 < artifact['size_in_bytes']):
             return result | {'reason': 'artifact_identity_mismatch'}
+        result |= {'artifact_id': artifact['id'], 'artifact_sha256': artifact['digest'][7:],
+                   'artifact_size_bytes': artifact['size_in_bytes']}
+        if artifact['size_in_bytes'] > PACKAGE_ARTIFACT_LIMIT:
+            return result | {'reason': 'artifact_size_exceeds_limit'}
         body = download_package_artifact(artifact['id'])
         digest = hashlib.sha256(body).hexdigest()
         if len(body) > PACKAGE_ARTIFACT_LIMIT or digest != artifact['digest'][7:]:
             return result | {'reason': 'artifact_digest_or_size_mismatch'}
-        logs = gui_log_tails(body)
+        logs = gui_log_tails(body, names)
         return result | {'available': True, 'artifact_id': artifact['id'], 'artifact_sha256': digest,
                          'archive_bytes': len(body), 'files': logs}
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, zipfile.BadZipFile):
         return result | {'reason': 'artifact_unavailable_or_invalid'}
+
+
+def package_gui_failure():
+    return package_log_failure(PACKAGE_FAILED_RUN, PACKAGE_FAILED_SHA, GUI_LOG_NAMES)
 
 
 def package_gui_annotations():
@@ -347,6 +359,7 @@ def main():
     parser.add_argument('--cancel-obsolete', action='store_true')
     parser.add_argument('--read-package-gui-failure', action='store_true')
     parser.add_argument('--read-package-gui-annotations', action='store_true')
+    parser.add_argument('--read-package-story-failure', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -356,6 +369,8 @@ def main():
     result['package_diagnostic'] = snapshot(branch=PACKAGE_BRANCH, workflow=PACKAGE_WORKFLOW, job_names=PACKAGE_JOBS)
     if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
+    if args.read_package_story_failure:
+        result['package_story_failure'] = package_log_failure(STORY_FAILED_RUN, STORY_FAILED_SHA, STORY_LOG_NAMES)
     if args.cancel_obsolete: result['obsolete_cancellation'] = cancel_obsolete()
     result['diagnostic_url'] = f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}'
     append_receipt(ROOT, f'status/windows-0.9.3/{run}-{attempt}.json', result)

@@ -446,7 +446,7 @@ def test_package_gui_artifact_rejects_foreign_run_before_download(monkeypatch, c
 
 @pytest.mark.parametrize('changes', [
     {'name': 'other'}, {'expired': True}, {'expires_at': '2020-01-01T00:00:00Z'},
-    {'size_in_bytes': status.PACKAGE_ARTIFACT_LIMIT + 1}, {'digest': 'invalid'},
+    {'digest': 'invalid'},
     {'workflow_run': {'id': 999}}, {'workflow_run': {'id': status.PACKAGE_FAILED_RUN, 'head_sha': 'b' * 40}},
 ])
 def test_package_gui_artifact_rejects_invalid_artifact_metadata(monkeypatch, changes):
@@ -464,6 +464,40 @@ def test_package_gui_artifact_digest_is_checked_before_inspecting_files(monkeypa
     monkeypatch.setattr(status, 'download_package_artifact', lambda ident: b'tampered')
     monkeypatch.setattr(status, 'gui_log_tails', lambda *args: pytest.fail('Unverified bytes must not be inspected'))
     assert status.package_gui_failure()['reason'] == 'artifact_digest_or_size_mismatch'
+
+
+def test_oversize_artifact_reports_only_verified_metadata_without_download(monkeypatch):
+    run, artifact = package_failure_metadata(b'fixture')
+    artifact['size_in_bytes'] = status.PACKAGE_ARTIFACT_LIMIT + 1
+    monkeypatch.setattr(status, 'api', lambda endpoint: {'total_count': 1, 'artifacts': [artifact]}
+                        if '/artifacts?' in endpoint else run)
+    monkeypatch.setattr(status, 'download_package_artifact', lambda *args: pytest.fail('Oversize download'))
+    result = status.package_gui_failure()
+    assert not result['available'] and result['reason'] == 'artifact_size_exceeds_limit'
+    assert result['artifact_size_bytes'] == artifact['size_in_bytes'] and result['artifact_id'] == 42
+
+
+def test_story_reader_binds_new_run_and_only_exports_fixed_story_logs(monkeypatch):
+    body = gui_archive([(status.STORY_LOG_NAMES[0], 'Job failed: missing model; token=PRIVATE_VALUE'),
+                        ('felinema-story/config.json', 'PRIVATE_CONFIG'),
+                        (status.GUI_LOG_NAMES[0], 'UNRELATED_GUI')])
+    run, artifact = package_failure_metadata(body)
+    run.update(id=status.STORY_FAILED_RUN, head_sha=status.STORY_FAILED_SHA)
+    artifact.update(name=f'windows-package-diagnostic-{status.STORY_FAILED_RUN}-1', workflow_run={
+        'id': status.STORY_FAILED_RUN, 'head_sha': status.STORY_FAILED_SHA, 'head_branch': status.PACKAGE_BRANCH})
+    calls = []
+    def api(endpoint):
+        calls.append(endpoint)
+        return {'total_count': 1, 'artifacts': [artifact]} if '/artifacts?' in endpoint else run
+    monkeypatch.setattr(status, 'api', api)
+    monkeypatch.setattr(status, 'download_package_artifact', lambda ident: body)
+    result = status.package_log_failure(status.STORY_FAILED_RUN, status.STORY_FAILED_SHA, status.STORY_LOG_NAMES)
+    assert result['available'] and [row['name'] for row in result['files']] == list(status.STORY_LOG_NAMES)
+    assert result['files'][0]['diagnostic'].startswith('Job failed: missing model')
+    assert all(row['status'] == 'missing' for row in result['files'][1:])
+    assert all(secret not in json.dumps(result) for secret in ('PRIVATE_VALUE', 'PRIVATE_CONFIG', 'UNRELATED_GUI'))
+    assert calls == [f'repos/{status.REPO}/actions/runs/{status.STORY_FAILED_RUN}/attempts/1',
+                     f'repos/{status.REPO}/actions/runs/{status.STORY_FAILED_RUN}/artifacts?per_page=100']
 
 
 @pytest.mark.parametrize('prefix', ['../', '/absolute/'])
