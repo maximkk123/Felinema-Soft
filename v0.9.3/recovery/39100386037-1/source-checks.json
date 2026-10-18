@@ -1,0 +1,29 @@
+{
+  "kind": "immutable-release-recovery",
+  "recovery": {
+    "checked_commit": "e91430de9bfe122479a71285acde046156c83767",
+    "failed_tag_run": 39098213030,
+    "original_windows_run": 39095449327,
+    "repository": "maximkk123/Felinema-Soft",
+    "run_attempt": 1,
+    "run_id": 39100386037,
+    "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39100386037/attempts/1",
+    "schema": 1,
+    "tag": "v0.9.3",
+    "tooling_branch": "codex/release-recovery-v093",
+    "tooling_commit": "5a00fd9d1361dcb34fdab02b4e011bdd80cf6df9",
+    "workflow": ".github/workflows/release-recovery-v093.yml"
+  },
+  "result": {
+    "headless_smoke": "success",
+    "tests": {
+      "failures": 0,
+      "sha256": "8dec1c5717f2d517e10321ee9156f3155e34e6f38fa49a60364ddcdcc6089790",
+      "skipped": 2,
+      "tests": 2039
+    }
+  },
+  "schema": 1,
+  "stage": "source-checks",
+  "status": "success"
+}
