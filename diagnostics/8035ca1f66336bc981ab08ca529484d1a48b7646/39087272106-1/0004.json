@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+  "child_alive": true,
+  "commit": "8035ca1f66336bc981ab08ca529484d1a48b7646",
+  "exit_code": null,
+  "kind": "windows-diagnostic",
+  "measurements": null,
+  "phase": "selected",
+  "progress": null,
+  "progress_status": "missing",
+  "ref_name": "codex/windows-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39087272106",
+  "schema": 1,
+  "sequence": 4,
+  "tests": null,
+  "timed_out": false,
+  "updated_utc": "2026-10-18T01:40:12+00:00"
+}
