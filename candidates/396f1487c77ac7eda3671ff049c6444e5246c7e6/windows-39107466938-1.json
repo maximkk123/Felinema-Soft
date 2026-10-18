@@ -1,0 +1,190 @@
+{
+  "candidate": true,
+  "checks": "success",
+  "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+  "kind": "windows",
+  "native_proofs": [
+    {
+      "artifact_path": "windows/windows-evidence-39107466938-1/_temp/felinema-gui/logs/desktop-smoke.json",
+      "dom_loaded": true,
+      "installer_verified": null,
+      "name": "desktop-smoke.json",
+      "native_regressions_checked": null,
+      "sha256": "2f45ac71c315a7869aa86f0056d95c1772a0a72557b2b9132ad8f315e4c119de",
+      "video_decoded": null
+    },
+    {
+      "artifact_path": "windows/windows-evidence-39107466938-1/_temp/felinema-story/Данные пользователя/packaged-story-verification.json",
+      "dom_loaded": null,
+      "installer_verified": null,
+      "name": "packaged-story-verification.json",
+      "native_regressions_checked": {
+        "checked": true,
+        "clean_system_path": true,
+        "russian_demo": true,
+        "russian_preview": true,
+        "style_catalogues": true,
+        "unicode_paths": true,
+        "visible_consoles_absent": true
+      },
+      "sha256": "b0c2374b95e049919c97b70777a49f585afb0aa1921edf832f8d915a5c3fe215",
+      "video_decoded": true
+    },
+    {
+      "artifact_path": "windows/windows-evidence-39107466938-1/_temp/felinema-installed-data/Данные пользователя/installed-story-verification.json",
+      "dom_loaded": null,
+      "installer_verified": null,
+      "name": "installed-story-verification.json",
+      "native_regressions_checked": {
+        "checked": true,
+        "clean_system_path": true,
+        "russian_demo": true,
+        "russian_preview": true,
+        "style_catalogues": true,
+        "unicode_paths": true,
+        "visible_consoles_absent": true
+      },
+      "sha256": "3b6b9a7eba46c4de02bfbe4f9d9d609ca1bdc711929855ec7d1c84ac9d039a24",
+      "video_decoded": true
+    },
+    {
+      "artifact_path": "windows/windows-evidence-39107466938-1/_temp/installer-smoke.json",
+      "dom_loaded": null,
+      "installer_verified": true,
+      "name": "installer-smoke.json",
+      "native_regressions_checked": null,
+      "sha256": "03e13edc629b2070ebe7cb9eb557db9ed2549273b1b78eba5fb0eb398efa39f5",
+      "video_decoded": null
+    }
+  ],
+  "progress": {
+    "checkpoints": [
+      {
+        "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+        "created_utc": "2026-10-18T07:24:03+00:00",
+        "elapsed_seconds": 0.0,
+        "kind": "windows",
+        "phase": "before-dependencies",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39107466938",
+        "schema": 1,
+        "started_utc": "2026-10-18T07:24:03+00:00",
+        "steps": {
+          "api_smoke": "not_reached",
+          "checkout": "success",
+          "dependencies": "not_reached",
+          "ffmpeg": "not_reached",
+          "frontend": "not_reached",
+          "gui_smoke": "not_reached",
+          "node": "success",
+          "package": "not_reached",
+          "prepare_artifacts": "not_reached",
+          "pytest": "not_reached",
+          "python": "success",
+          "story_smoke": "not_reached",
+          "uv": "success",
+          "version": "not_reached",
+          "voice": "not_reached"
+        }
+      },
+      {
+        "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+        "created_utc": "2026-10-18T07:25:14+00:00",
+        "elapsed_seconds": 71.0,
+        "kind": "windows",
+        "phase": "before-tests",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39107466938",
+        "schema": 1,
+        "started_utc": "2026-10-18T07:24:03+00:00",
+        "steps": {
+          "api_smoke": "not_reached",
+          "checkout": "success",
+          "dependencies": "success",
+          "ffmpeg": "success",
+          "frontend": "success",
+          "gui_smoke": "not_reached",
+          "node": "success",
+          "package": "not_reached",
+          "prepare_artifacts": "not_reached",
+          "pytest": "not_reached",
+          "python": "success",
+          "story_smoke": "not_reached",
+          "uv": "success",
+          "version": "success",
+          "voice": "success"
+        }
+      },
+      {
+        "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+        "created_utc": "2026-10-18T08:12:09+00:00",
+        "elapsed_seconds": 2886.0,
+        "kind": "windows",
+        "phase": "after-checks",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39107466938",
+        "schema": 1,
+        "started_utc": "2026-10-18T07:24:03+00:00",
+        "steps": {
+          "api_smoke": "success",
+          "checkout": "success",
+          "dependencies": "success",
+          "ffmpeg": "success",
+          "frontend": "success",
+          "gui_smoke": "success",
+          "node": "success",
+          "package": "success",
+          "prepare_artifacts": "skipped",
+          "pytest": "success",
+          "python": "success",
+          "story_smoke": "success",
+          "uv": "success",
+          "version": "success",
+          "voice": "success"
+        }
+      }
+    ],
+    "rejected": 0
+  },
+  "publication": "not_requested",
+  "ref_name": "codex/windows-release-0.9.4",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39107466938/attempts/1",
+  "schema": 1,
+  "test_execution": {
+    "rejected": 0,
+    "snapshots": [
+      {
+        "collected": 2164,
+        "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+        "completed": 2164,
+        "current": "tests/test_writer_repair_v7.py::test_accepted_repair_becomes_real_full_speech_and_captioned_mp4",
+        "exit_code": 0,
+        "failures": [],
+        "kind": "windows",
+        "last_report": "teardown",
+        "ref_name": "codex/windows-release-0.9.4",
+        "run_attempt": "1",
+        "run_id": "39107466938",
+        "schema": 1,
+        "state": "finished",
+        "updated_utc": "2026-10-18T08:03:29+00:00"
+      }
+    ]
+  },
+  "tests": {
+    "failures": [],
+    "reports": [
+      {
+        "artifact_path": "windows/windows-evidence-39107466938-1/_temp/windows-tests.xml",
+        "failures": 0,
+        "name": "windows-tests.xml",
+        "sha256": "6ca0956cc27e1a659a02ea11ffe0cdb2348a3c57970918e9f733929537795872",
+        "skipped": 4,
+        "tests": 2164
+      }
+    ]
+  }
+}
