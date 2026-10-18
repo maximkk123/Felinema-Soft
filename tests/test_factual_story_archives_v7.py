@@ -219,7 +219,7 @@ def test_factual_install_crash_keeps_origin_and_retry_converges(completed_factua
         return real_json(target,value)
     def copy(source,target):
         nonlocal raised
-        if not raised and failure=='document' and 'story-factual' in str(target) and '/documents/' in str(target):
+        if not raised and failure=='document' and 'story-factual' in str(target) and '/documents/' in Path(target).as_posix():
             raised=True;raise OSError('Simulated factual document crash')
         return real_copy(source,target)
     monkeypatch.setattr(runtime,'atomic_json',atomic);monkeypatch.setattr(story_reference_archives,'_copy_new',copy)

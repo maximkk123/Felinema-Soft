@@ -173,7 +173,7 @@ def test_import_crash_retry_keeps_origin_and_publishes_only_complete_job(complet
         # Deliberately crash after mkdir and before origin, or after a durable
         # publication point. No imported revision may appear locally authored.
         before=failure=='empty_job_directory' and target.name=='archive-import.json'
-        after=(failure=='cache_manifest' and target.name=='manifest.json' and '/cache/story/' in str(target)) or (failure=='native_document' and target.name=='blocks.json') or (failure=='after_database' and target.name.endswith('.receipt.json'))
+        after=(failure=='cache_manifest' and target.name=='manifest.json' and '/cache/story/' in target.as_posix()) or (failure=='native_document' and target.name=='blocks.json') or (failure=='after_database' and target.name.endswith('.receipt.json'))
         if before and not raised:raised=True;raise RuntimeError('simulated crash')
         real(target,value)
         if after and not raised:raised=True;raise RuntimeError('simulated crash')

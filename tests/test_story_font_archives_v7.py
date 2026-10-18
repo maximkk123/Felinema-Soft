@@ -261,7 +261,7 @@ def test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets(
         if 'story-fonts' in str(path) and ((point=='origin' and path.name=='external-origins.json') or (point=='manifest' and path.name=='manifest.json')):raise OSError('injected durable font checkpoint interruption')
         return original_json(path,data)
     def fail_copy(source,target):
-        if point=='license' and 'story-fonts' in str(target) and '/licenses/' in str(target):raise OSError('injected font license interruption')
+        if point=='license' and 'story-fonts' in str(target) and '/licenses/' in Path(target).as_posix():raise OSError('injected font license interruption')
         return original_copy(source,target)
     def fail_add(asset):
         if point=='asset' and asset.get('category')=='font':raise OSError('injected font asset interruption')
