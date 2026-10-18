@@ -1,0 +1,15 @@
+{
+  "baseline_commit": "295dd38ff62b380b492eaf55055fe0522139edfe",
+  "commit": "1721ce1ab3ecf191c7c558d7a052136485de0d99",
+  "diagnostic_only": true,
+  "full_tests": "not_run",
+  "kind": "windows-package-diagnostic",
+  "packaging_result": "in_progress",
+  "phase": "started",
+  "publication": "not_requested",
+  "ref_name": "codex/windows-package-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39089216544",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39089216544/attempts/1",
+  "schema": 1
+}
