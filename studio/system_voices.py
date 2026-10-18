@@ -1,9 +1,34 @@
-"""Pure locale matching for optional native system TTS fallbacks."""
+"""Native voice locale matching and Unicode-safe streamed speech files."""
 from __future__ import annotations
 
+from io import BytesIO
 import re
+import wave
 
 from .languages import base_language, normalize_locale
+
+
+def espeak_text_input(text: str) -> bytes:
+    # eSpeak 1.52 --stdin drops the final input byte, assuming it is a newline.
+    # Preserve the final character even when the phrase ends in Cyrillic.
+    return (text if text.endswith('\n') else text+'\n').encode('utf-8')
+
+
+def write_streamed_wave(output, data: bytes) -> None:
+    """Replace eSpeak stdout's unknown-length WAV header with measured lengths."""
+    try:
+        with wave.open(BytesIO(data),'rb') as source:
+            channels,width,rate=source.getnchannels(),source.getsampwidth(),source.getframerate()
+            frames=source.readframes(source.getnframes())
+        if not frames or len(frames) % (channels*width):
+            raise ValueError('Локальный голос создал пустой или неполный WAV.')
+    except (wave.Error,EOFError) as exc:
+        raise ValueError('Локальный голос не создал корректный WAV.') from exc
+    with wave.open(str(output),'wb') as target:
+        target.setnchannels(channels)
+        target.setsampwidth(width)
+        target.setframerate(rate)
+        target.writeframes(frames)
 
 
 def sapi_culture_selector(locale: str) -> str:

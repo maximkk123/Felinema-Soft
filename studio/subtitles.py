@@ -1,5 +1,7 @@
 """SRT/ASS import and safe, Unicode subtitle output. No fabricated ASR timings."""
 from __future__ import annotations
+
+from .processes import run as run_process
 import json
 import re
 import unicodedata
@@ -98,7 +100,7 @@ def measure_font(family,size):
     if Path(family).is_file(): candidates.append(family)
     if shutil.which('fc-match'):
         try:
-            value=subprocess.run(['fc-match','-f','%{file}',family],capture_output=True,text=True,timeout=5)
+            value=run_process(['fc-match','-f','%{file}',family],capture_output=True,text=True,timeout=5)
             if value.returncode==0 and value.stdout.strip(): candidates.append(value.stdout.strip())
         except (OSError,subprocess.TimeoutExpired): pass
     candidates += [family,'DejaVuSans.ttf',str(Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'/'arial.ttf')]

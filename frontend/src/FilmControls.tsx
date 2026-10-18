@@ -61,13 +61,13 @@ export function FilmControls({
             onChange={(n) => patch({ count: n })}
           />
         )}
-        <NumberField
+        {mode === "edits" && <NumberField
           label="Целевая длительность, с"
           value={v.target_duration || a.target_duration || 30}
           min={1}
           max={14400}
           onChange={(n) => patch({ target_duration: n })}
-        />
+        />}
         {mode === "edits" && (
           <div className="fields-row">
             <NumberField
@@ -86,7 +86,7 @@ export function FilmControls({
             />
           </div>
         )}
-        <Select
+        {mode === "edits" && <Select
           label="Приоритет длительности"
           value={v.duration_priority || "completion"}
           options={[
@@ -94,7 +94,15 @@ export function FilmControls({
             ["strict", "Строго по длительности"],
           ]}
           onChange={(n) => patch({ duration_priority: n })}
-        />
+        />}
+        {mode === "autocut" && <p className="microcopy">
+          Длительность определяется полными фразами или сценами в выбранном диапазоне.
+          Видео без речи можно нарезать по сменам кадров без расшифровки.
+          Для отбора по речи выберите в разделе «Субтитры» файл SRT / ASS с исходными
+          таймкодами или локальное распознавание с установленной моделью. Показ субтитров
+          можно выключить. Без расшифровки и смысловой модели доступны только измеренные
+          границы сцен; завершённость истории требует просмотра.
+        </p>}
         {[
           ["topic", "Тема"],
           ["character", "Персонаж"],

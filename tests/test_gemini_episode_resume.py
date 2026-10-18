@@ -97,7 +97,8 @@ def test_long_gemini_writer_resumes_only_unfinished_parts(tmp_path,monkeypatch):
     config=service.config();now=datetime.now(timezone.utc).isoformat()
     config.llm=LLMConfig(provider='gemini',gemini=GeminiTextConfig(project_id='free-project',model='gemini-mock',
         billing_tier='free',tier_confirmed_at=now,price_confirmed_at=now,model_free_tier_confirmed=True,data_use_accepted=True))
-    config.production.story.update(target_duration_seconds=600,generation_count=4)
+    config.production.target_duration_seconds=600
+    config.production.story.update(target_duration_seconds=600,duration_min_seconds=600,generation_count=4)
     episode=service._insert_episode('main','manual:long','custom',config,config.production)
     workflow=Workflow(service,episode,config,config.production)
     from autotube.models import StoryConfig

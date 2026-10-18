@@ -361,8 +361,15 @@ class Automation(StrictModel):
         return self
 
 class AutoCut(StrictModel):
-    target_duration: float | None = Field(None,gt=0,le=14400)
-    duration_priority: Literal['strict','completion'] = 'completion'
+    @model_validator(mode='before')
+    @classmethod
+    def remove_legacy_target(cls,value):
+        # Saved projects from <=0.9.3 still contain these controls. AutoCut
+        # now selects complete source moments within the explicit range only.
+        if isinstance(value,dict):
+            value={key:item for key,item in value.items() if key not in ('target_duration','duration_priority')}
+        return value
+
     topic: str = Field('',max_length=1000)
     character: str = Field('',max_length=500)
     storyline: str = Field('',max_length=1000)

@@ -5,6 +5,8 @@ retain their reservation and can never create a second POST automatically.
 """
 from __future__ import annotations
 
+from .processes import run as run_process
+
 import hashlib
 import ipaddress
 import json
@@ -884,7 +886,7 @@ class ProviderClient:
                     self.ctx.run(command)
                 else:
                     import subprocess
-                    subprocess.run(command,check=True,capture_output=True)
+                    run_process(command,check=True,capture_output=True)
                 metadata=_validate_file(tempout,'tts')
                 os.replace(tempout,output)
             finally:
@@ -1583,7 +1585,7 @@ def synthesize_voice(client:ProviderClient,text,voice,output,*,provider='fal',mo
             part=Path(temporary)/f'{index:04d}.wav'
             command=[ffmpeg(),'-y','-hide_banner','-loglevel','error','-i',str(source),'-ar','48000','-ac','1','-c:a','pcm_s16le',str(part)]
             if client.ctx:client.ctx.run(command)
-            else:subprocess.run(command,check=True,capture_output=True)
+            else:run_process(command,check=True,capture_output=True)
             metadata=probe(part)
             duration=float(metadata.get('duration',0))
             if not metadata.get('has_audio') or not duration>0:raise ProviderError('TTS-аудио не прошло проверку.')
@@ -1609,7 +1611,7 @@ def synthesize_voice(client:ProviderClient,text,voice,output,*,provider='fal',mo
         command+=['-filter_complex',graph,'-map','[a]','-ar','48000','-ac','1','-c:a','pcm_s16le',str(temporary_output)]
         try:
             if client.ctx:client.ctx.run(command)
-            else:subprocess.run(command,check=True,capture_output=True)
+            else:run_process(command,check=True,capture_output=True)
             metadata=_validate_file(temporary_output,'tts')
             os.replace(temporary_output,output)
         finally:temporary_output.unlink(missing_ok=True)

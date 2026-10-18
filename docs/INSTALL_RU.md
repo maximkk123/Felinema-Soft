@@ -2,13 +2,13 @@
 
 ## Готовая версия для Windows x64
 
-В [предварительном релизе v0.9.3](https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.3) доступны установщик и portable-пакет. Для их запуска не нужно устанавливать Python или Node.js: среда выполнения, интерфейс, FFmpeg/ffprobe и eSpeak NG уже включены.
+В [предварительном релизе v0.9.4](https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.4) доступны установщик и portable-пакет. Для их запуска не нужно устанавливать Python или Node.js: среда выполнения, интерфейс, FFmpeg/ffprobe и eSpeak NG уже включены.
 
 1. Убедитесь, что установлен [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Он нужен для окна приложения.
-2. Скачайте [Felinema-0.9.3-Windows-x64-Setup.exe](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.3/Felinema-0.9.3-Windows-x64-Setup.exe), запустите его и следуйте подсказкам. По умолчанию программа устанавливается в `%LOCALAPPDATA%\Programs\Felinema` для текущего пользователя.
+2. Скачайте [Felinema-0.9.4-Windows-x64-Setup.exe](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.4/Felinema-0.9.4-Windows-x64-Setup.exe), запустите его и следуйте подсказкам. По умолчанию программа устанавливается в `%LOCALAPPDATA%\Programs\Felinema` для текущего пользователя.
 3. Откройте Felinema из меню «Пуск» или с ярлыка на рабочем столе, если выбрали его при установке.
 
-Для запуска без установки скачайте [Felinema-0.9.3-win32-AMD64.zip](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.3/Felinema-0.9.3-win32-AMD64.zip), распакуйте **весь** архив и откройте `Felinema.exe`. Папка `_internal` и остальные файлы должны оставаться рядом с EXE. Автоматический GitHub `Source code.zip` предназначен для работы с исходниками; для готового приложения выбирайте один из файлов выше.
+Для запуска без установки скачайте [Felinema-0.9.4-win32-AMD64.zip](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.4/Felinema-0.9.4-win32-AMD64.zip), распакуйте **весь** архив и откройте `Felinema.exe`. Папка `_internal` и остальные файлы должны оставаться рядом с EXE. Автоматический GitHub `Source code.zip` предназначен для работы с исходниками; для готового приложения выбирайте один из файлов выше.
 
 В portable-пакете можно дополнительно запустить `Install-Felinema.vbs`: он сверит размер и SHA-256 файлов, скопирует пакет в отдельный каталог версии и создаст ярлыки. Если проверка сообщает о повреждении файлов, скачайте пакет заново.
 
@@ -46,7 +46,7 @@
 Нужны Python **3.11–3.13**, [uv](https://docs.astral.sh/uv/getting-started/installation/), Node.js **22** и FFmpeg/ffprobe. Для совместимого рендеринга и проверок цвета используйте стабильную ветку **FFmpeg 8.1**. Для локального голоса нужен eSpeak NG. В Windows требуется WebView2; в Linux — графическая сессия и системные библиотеки Qt/WebEngine.
 
 ```bash
-git clone --branch v0.9.3 --depth 1 https://github.com/maximkk123/Felinema-Soft.git
+git clone --branch v0.9.4 --depth 1 https://github.com/maximkk123/Felinema-Soft.git
 cd Felinema-Soft
 uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
 cd frontend

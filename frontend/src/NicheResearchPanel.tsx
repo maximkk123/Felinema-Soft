@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { api, post } from "./api";
 import type { Config } from "./api";
 
-export function NicheResearchPanel({ channelId, language, niche, onChange }: {
+export function NicheResearchPanel({ channelId, language, niche, onChange, onConnect }: {
   channelId: string; language: string; niche: Config; onChange: (patch: Config) => void;
+  onConnect: () => void;
 }) {
   const [query, setQuery] = useState("");
   const region = niche.research_region || "US";
@@ -121,6 +122,8 @@ export function NicheResearchPanel({ channelId, language, niche, onChange }: {
   return <section className="channel-card">
     <h3>Исследование по данным YouTube</h3>
     <p className="muted">Использует подключённый OAuth-канал и его сетевой маршрут. Открытие показывает сохранённые наблюдения.</p>
+    <button className="text-button" onClick={onConnect}>Настроить подключение YouTube для исследования</button>
+    <p className="microcopy">Для рекомендации по наблюдениям: подключите свой канал, получите примеры или исследуйте темы, затем выберите исполнителя «Модель редактора» и нажмите «Предложить нишу и стиль». Получение данных и предложение — отдельные действия.</p>
     <label>Глубина исследования<select value={scope} onChange={e => onChange({ research_scope: e.target.value })}>
       <option value="sample">Текущая подборка · до двух запросов</option>
       <option value="discovery">Самостоятельный поиск тем · ограниченные ветки</option>
@@ -133,9 +136,10 @@ export function NicheResearchPanel({ channelId, language, niche, onChange }: {
       <p className="muted">Программа получает текущую подборку, строит поисковые гипотезы из её названий и уточняет их в пределах квоты. Поиск стоит 100 единиц квоты, получение сведений — 1. Это ресурс YouTube API, а не денежная цена. Повтор использует сохранённые ответы; неинформативные ветки останавливаются.</p>
     </>}
     <label>Исследование при автоматическом выборе ниши<select value={niche.research_mode || "off"} onChange={e => onChange({ research_mode: e.target.value })}>
-      <option value="off">Выключено · творческая гипотеза без свежих данных</option>
+      <option value="off">Автообновление выключено · сохранённые данные доступны</option>
       <option value="youtube">Свежие примеры YouTube перед API-предложением</option>
     </select></label>
+    <p className="microcopy">Выключение автообновления не удаляет полученные вами наблюдения: подходящий сохранённый отчёт передаётся модели. При выключенном автообновлении и отсутствии отчёта модель работает только по брифу; локальные шаблоны отчёты не используют.</p>
     {niche.research_mode === "youtube" && <>
       <label>Обновлять наблюдения через часов<input type="number" min={24} max={168} value={niche.research_refresh_hours || 24} onChange={e => onChange({ research_refresh_hours: Number(e.target.value) })} /></label>
       <p className="muted">Сохраните профиль канала. При первом автоматическом выборе программа получит примеры и передаст их выбранному API-сценаристу. При ошибке OAuth, сети или пустой выборке выбор остановится; действующий курс канала не меняется. После ошибки повтор откладывается на час.</p>
@@ -149,7 +153,7 @@ export function NicheResearchPanel({ channelId, language, niche, onChange }: {
     {run && <p>Поиск: {run.status}. Зарезервировано {run.reserved_quota_units} из {run.options.max_quota_units} единиц квоты. {run.cancelled && "Отмена сохранена; текущий запрос может завершиться."}</p>}
     {error && <p className="notice error" role="alert">{error}</p>}
     {report && <>
-      <p>Наблюдение: {report.observed_at}. Срок хранения: до {report.expires_at}.</p>
+      <p>Наблюдение: {report.observed_at}. Регион: {report.region}. Язык запроса: {report.language}. Срок хранения: до {report.expires_at}.</p>
       <p className="muted">Счётчик просмотров — исходные данные, не скорость роста или прогноз прибыли. Формат и faceless остаются unknown до анализа самого видео. Производные рейтинги YouTube отключены.</p>
       {report.diagnostic && <p className="notice">{report.diagnostic}</p>}
       {(report.evidence_cards || []).map((card: Config) => <article className="channel-card" key={card.id} data-research-card={card.id}>

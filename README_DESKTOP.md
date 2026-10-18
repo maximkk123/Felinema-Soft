@@ -1,13 +1,13 @@
-# Felinema 0.9.3 — предварительная настольная версия
+# Felinema 0.9.4 — предварительная настольная версия
 
-Felinema открывается в собственном окне и позволяет работать с видео, собирать Story и экспортировать результат. Готовая версия для Windows x64 опубликована в [релизе v0.9.3](https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.3).
+Felinema открывается в собственном окне и позволяет работать с видео, собирать Story и экспортировать результат. Готовая версия для Windows x64 опубликована в [релизе v0.9.4](https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.4).
 
 ## Установка в Windows
 
 Выберите один из двух вариантов:
 
-- [Скачать установщик Felinema-0.9.3-Windows-x64-Setup.exe](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.3/Felinema-0.9.3-Windows-x64-Setup.exe) — запустите его и следуйте подсказкам. Программа устанавливается для текущего пользователя в `%LOCALAPPDATA%\Programs\Felinema`, создаёт ярлык в меню «Пуск» и по выбору — на рабочем столе.
-- [Скачать portable-архив Felinema-0.9.3-win32-AMD64.zip](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.3/Felinema-0.9.3-win32-AMD64.zip) — распакуйте **весь** архив в выбранную папку и запустите `Felinema.exe`. Оставьте папку `_internal` и остальные файлы рядом с EXE.
+- [Скачать установщик Felinema-0.9.4-Windows-x64-Setup.exe](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.4/Felinema-0.9.4-Windows-x64-Setup.exe) — запустите его и следуйте подсказкам. Программа устанавливается для текущего пользователя в `%LOCALAPPDATA%\Programs\Felinema`, создаёт ярлык в меню «Пуск» и по выбору — на рабочем столе.
+- [Скачать portable-архив Felinema-0.9.4-win32-AMD64.zip](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.4/Felinema-0.9.4-win32-AMD64.zip) — распакуйте **весь** архив в выбранную папку и запустите `Felinema.exe`. Оставьте папку `_internal` и остальные файлы рядом с EXE.
 
 Для окна приложения требуется [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Если его нет, установите официальный runtime перед первым запуском.
 
@@ -63,7 +63,7 @@ uv run --no-sync python -m desktop.app --headless-check
 uv run --no-sync python -m desktop.app --smoke-test
 ```
 
-PyInstaller собирает приложение для текущей ОС. Для установщика Windows добавьте `--installer`; нужен Inno Setup 6. Исходный архив создаётся как `dist/Felinema-0.9.3-source.zip`. Он содержит код, ресурсы, документацию и lockfiles, без виртуального окружения, `node_modules` и пользовательских данных.
+PyInstaller собирает приложение для текущей ОС. Для установщика Windows добавьте `--installer`; нужен Inno Setup 6. Исходный архив создаётся как `dist/Felinema-0.9.4-source.zip`. Он содержит код, ресурсы, документацию и lockfiles, без виртуального окружения, `node_modules` и пользовательских данных.
 
 Extra `asr` добавляет faster-whisper и связанные библиотеки, но не веса моделей. Для сборки с распознаванием речи установите его до запуска `desktop.build`. Генеративные модели и их отдельные среды настраиваются по [инструкции локальных моделей](docs/LOCAL_MODELS_RU.md).
 

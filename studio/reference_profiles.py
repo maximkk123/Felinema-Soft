@@ -5,6 +5,8 @@ pixel-identical reproduction or automatic identity/plot recognition.
 """
 from __future__ import annotations
 
+from .processes import run as run_process
+
 from copy import deepcopy
 import hashlib
 import json
@@ -1628,7 +1630,7 @@ def analyze_reference(path: Path, data_dir: Path | None = None, ctx=None) -> dic
         check_cancel()
         if ctx is not None:
             return ctx.run(command, timeout=timeout)
-        return subprocess.run(command, check=True, capture_output=True, timeout=timeout)
+        return run_process(command, check=True, capture_output=True, timeout=timeout)
 
     digest = hashlib.sha256()
     with path.open("rb") as stream:

@@ -60,7 +60,7 @@ def test_hook_keeps_original_layout_when_brand_is_absent_elsewhere_or_inactive(u
     assert layout['brand_label_box'] is None
 
 
-def test_actual_espeak_uses_short_names_in_deep_cache_and_absolute_executable(tmp_path, monkeypatch):
+def test_actual_espeak_streams_audio_from_deep_cache_and_absolute_executable(tmp_path, monkeypatch):
     executable = _voice_executable()
     if not executable:
         pytest.skip('Installed eSpeak required for actual Windows path regression')
@@ -87,9 +87,10 @@ def test_actual_espeak_uses_short_names_in_deep_cache_and_absolute_executable(tm
     _local_speech('Это проверка полного пути к голосу.', output, StoryConfig(), ctx)
     speech_command, options = commands[0]
     assert Path(speech_command[0]).is_absolute()
-    assert speech_command[speech_command.index('-f') + 1] == 'phrase-000.txt'
-    assert speech_command[speech_command.index('-w') + 1] == 'phrase-000.wav'
-    assert options['cwd'] == directory.resolve()
+    assert '--stdin' in speech_command and '--stdout' in speech_command
+    assert '-f' not in speech_command and '-w' not in speech_command
+    assert options['stdin_file'] == output.with_suffix('.txt')
+    assert options['stdin_file'].read_bytes() == 'Это проверка полного пути к голосу.\n'.encode('utf-8')
     assert len(str(output.with_suffix('.txt'))) > 199
     with wave.open(str(output), 'rb') as audio:
         assert audio.getnframes() > audio.getframerate()

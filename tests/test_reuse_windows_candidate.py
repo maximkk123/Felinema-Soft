@@ -34,14 +34,24 @@ def candidate(checked, tmp_path, monkeypatch):
                 'state': 'finished', 'current': 'tests/test_release_fixture.py::test_smoke',
                 'last_report': 'teardown', 'completed': 1, 'collected': 1, 'failures': [], 'exit_code': 0}
     members = dict(binaries)
+    story = {'decoded': True, 'cost_usd': 0, 'external_dependencies': [],
+             'health': {'ok': True, 'worker': {'alive': True}},
+             'runtime_regression': {'schema': 1, 'unicode_paths': True, 'clean_system_path': True,
+                 'demo_language': 'ru', 'demo_voice': 'ru',
+                 'russian_preview': {'language': 'ru', 'voice': 'ru', 'frames': 1000, 'sha256': 'a' * 64,
+                                     'style_catalogues_checked': True},
+                 'console_observation': {'supported': True, 'samples': 100, 'new_visible_consoles': 0}}}
+    story_bytes = json.dumps(story).encode()
     members.update({name + '.sha256': (hashlib.sha256(body).hexdigest() + '  ' + name + '\n').encode() for name, body in binaries.items()})
     members.update({'windows-tests.xml': b'<testsuite><testcase name="verified"/></testsuite>',
                     'windows-test-progress.json': json.dumps(progress).encode(),
                     'desktop-smoke.json': b'{"root":true,"text":"Felinema"}',
-                    'packaged-story-verification.json': b'{"decoded":true,"cost_usd":0,"external_dependencies":[],"health":{"ok":true,"worker":{"alive":true}}}',
+                    'packaged-story-verification.json': story_bytes,
+                    'installed-story-verification.json': story_bytes,
                     'installer-smoke.json': json.dumps({'schema': 1, 'version': __version__,
                         'installer_sha256': hashlib.sha256(list(binaries.values())[1]).hexdigest(),
-                        'setup_exit_code': 0, 'headless_exit_code': 0}).encode()})
+                        'setup_exit_code': 0, 'headless_exit_code': 0,
+                        'installed_story_sha256': hashlib.sha256(story_bytes).hexdigest()}).encode()})
     archive = tmp_path / 'candidate.zip'
     artifact = {'id': 789, 'name': 'windows-evidence-123-2', 'expired': False,
                 'expires_at': '2050-01-01T00:00:00Z', 'workflow_run': {'id': 123, 'head_sha': commit, 'head_branch': branch}}
@@ -97,6 +107,8 @@ def test_reuse_prepares_exact_existing_bytes_and_preserves_original_run_in_recei
     assert saved[0]['run_url'].endswith('/runs/999/attempts/1')
     assert saved[0]['reused_test_execution']['snapshots'][0]['run_attempt'] == '2'
     assert saved[0]['test_execution']['snapshots'] == []
+    native = [proof for proof in saved[0]['native_proofs'] if proof['name'].endswith('story-verification.json')]
+    assert len(native) == 2 and all(all(proof['native_regressions_checked'].values()) for proof in native)
 
 
 def test_attempt_endpoint_accepts_job_without_optional_attempt_field(candidate):
@@ -167,6 +179,34 @@ def test_no_candidate_falls_back_without_downloading(candidate, tmp_path, monkey
     candidate['listed'] = []
     monkeypatch.setattr(reuse, 'download', lambda *args: pytest.fail('No candidate was selected'))
     assert not reuse.reuse(candidate['root'], TAG, tmp_path / 'release', tmp_path / 'evidence', repo=REPO)
+
+
+@pytest.mark.parametrize('name', ['packaged-story-verification.json', 'installed-story-verification.json'])
+@pytest.mark.parametrize('damage', ['unicode_paths', 'clean_path', 'voice', 'style_catalogues', 'silent_preview', 'unobserved_console', 'visible_console'])
+def test_reuse_requires_both_portable_and_installed_russian_unicode_regressions(candidate, tmp_path, name, damage):
+    data = json.loads(candidate['members'][name])
+    regression = data['runtime_regression']
+    if damage == 'unicode_paths': regression['unicode_paths'] = False
+    elif damage == 'clean_path': regression['clean_system_path'] = False
+    elif damage == 'voice': regression['demo_voice'] = 'en'
+    elif damage == 'style_catalogues': regression['russian_preview']['style_catalogues_checked'] = False
+    elif damage == 'silent_preview': regression['russian_preview']['frames'] = 0
+    elif damage == 'unobserved_console': regression['console_observation']['samples'] = 0
+    elif damage == 'visible_console': regression['console_observation']['new_visible_consoles'] = 1
+    candidate['members'][name] = json.dumps(data).encode()
+    candidate['rewrite']()
+    with pytest.raises(ValueError, match='Story was not verified'):
+        reuse.reuse(candidate['root'], TAG, tmp_path / 'release', tmp_path / 'evidence', repo=REPO)
+    assert not list((candidate['root'] / 'dist').glob('*.exe'))
+
+
+def test_reuse_binds_installed_story_proof_to_the_installer_check(candidate, tmp_path):
+    data = json.loads(candidate['members']['installed-story-verification.json'])
+    data['job_id'] = 'another-valid-render'
+    candidate['members']['installed-story-verification.json'] = json.dumps(data).encode()
+    candidate['rewrite']()
+    with pytest.raises(ValueError, match='installer proof differs'):
+        reuse.reuse(candidate['root'], TAG, tmp_path / 'release', tmp_path / 'evidence', repo=REPO)
 
 
 def test_api_failure_outputs_false_for_normal_windows_fallback(tmp_path, monkeypatch):

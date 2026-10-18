@@ -27,7 +27,34 @@ REQUIRED_STEPS = ('Verify package version and release tag', 'Build frontend', 'P
                   'Native Windows GUI smoke', 'Free Story using only packaged engines and voice',
                   'Install the Windows setup and verify the installed application')
 PROOFS = ('windows-tests.xml', 'windows-test-progress.json', 'desktop-smoke.json',
-          'packaged-story-verification.json', 'installer-smoke.json')
+          'packaged-story-verification.json', 'installer-smoke.json', 'installed-story-verification.json')
+
+
+def verified_story(proof):
+    if not isinstance(proof, dict):
+        return False
+    regression = proof.get('runtime_regression', {})
+    if not isinstance(regression, dict):
+        return False
+    preview = regression.get('russian_preview', {})
+    console = regression.get('console_observation', {})
+    health = proof.get('health', {})
+    if (not isinstance(preview, dict) or not isinstance(console, dict) or not isinstance(health, dict)
+            or not isinstance(health.get('worker'), dict)):
+        return False
+    return (proof.get('decoded') is True and proof.get('cost_usd') == 0
+            and proof.get('external_dependencies') == [] and health.get('ok') is True
+            and health['worker'].get('alive') is True
+            and regression.get('schema') == 1 and regression.get('unicode_paths') is True
+            and regression.get('clean_system_path') is True
+            and regression.get('demo_language') == regression.get('demo_voice') == 'ru'
+            and preview.get('language') == preview.get('voice') == 'ru'
+            and preview.get('style_catalogues_checked') is True
+            and type(preview.get('frames')) is int and preview['frames'] > 0
+            and isinstance(preview.get('sha256'), str) and bool(re.fullmatch('[0-9a-f]{64}', preview['sha256']))
+            and console.get('supported') is True and type(console.get('samples')) is int
+            and console['samples'] > 0 and type(console.get('new_visible_consoles')) is int
+            and console['new_visible_consoles'] == 0)
 
 
 def api(endpoint):
@@ -133,19 +160,18 @@ def inspect_archive(archive, origin, destination):
             or progress['state'] != 'finished' or progress['exit_code'] != 0 or progress['failures']
             or not 0 < progress['completed'] == progress['collected'] == tests['tests']):
         raise ValueError('Candidate test execution is incomplete or unrelated')
-    gui, story, installer = (read(name) for name in PROOFS[2:])
+    gui, story, installer = (read(name) for name in PROOFS[2:5])
     if any(not isinstance(proof, dict) for proof in (gui, story, installer)):
         raise ValueError('Invalid candidate native proof')
     if not gui.get('root') or not isinstance(gui.get('text'), str) or not gui['text'].strip():
         raise ValueError('Candidate native GUI was not verified')
-    if (story.get('decoded') is not True or story.get('cost_usd') != 0
-            or story.get('external_dependencies') != [] or not story.get('health', {}).get('ok')
-            or not story.get('health', {}).get('worker', {}).get('alive')):
+    if not verified_story(story) or not verified_story(read('installed-story-verification.json')):
         raise ValueError('Candidate packaged Story was not verified')
     if (installer.get('schema') != 1 or installer.get('version') != version
             or type(installer.get('setup_exit_code')) is not int or installer['setup_exit_code'] != 0
             or type(installer.get('headless_exit_code')) is not int or installer['headless_exit_code'] != 0
-            or installer.get('installer_sha256') != release_assets.sha(destination / binaries[1])):
+            or installer.get('installer_sha256') != release_assets.sha(destination / binaries[1])
+            or installer.get('installed_story_sha256') != release_assets.sha(destination / 'installed-story-verification.json')):
         raise ValueError('Candidate installer proof differs from the binary')
     return binaries
 

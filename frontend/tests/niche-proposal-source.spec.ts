@@ -1,0 +1,67 @@
+import { expect, test } from "@playwright/test";
+
+test("niche source is explicit, another direction rejects a version, setup navigation sends no generation", async ({ page, request }, testInfo) => {
+  const headers = { "X-Felinema": "1" };
+  const config = await (await request.get("/api/autotube/config")).json();
+  config.budget.paid_operations_approved = false;
+  config.scheduler.active_channel_ids = [];
+  config.channels[0].scheduler_enabled = false;
+  config.channels[0].publishing.enabled = false;
+  config.channels[0].niche = { ...config.channels[0].niche, mode: "auto", text: "", reference_asset_ids: [], proposal_method: "local", research_mode: "off", require_initial_approval: true, trust_auto_selection: false };
+  expect((await request.put("/api/autotube/config", { headers, data: { config } })).ok()).toBe(true);
+  const writes: string[] = [];
+  page.on("request", request => { if (request.method() === "POST") writes.push(new URL(request.url()).pathname); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "AutoTube", exact: true }).click();
+  await page.getByRole("tab", { name: "Каналы и календарь", exact: true }).click();
+  await page.getByRole("button", { name: "Ниша и контент", exact: true }).click();
+  await expect(page.getByText(/Сейчас выбран готовый шаблон/)).toBeVisible();
+  await expect(page.getByLabel("Исполнитель предложения ниши")).toHaveValue("local");
+  const proposePath = "/api/autotube/channels/main/niche/propose";
+  const propose = async (button: string) => {
+    const response = page.waitForResponse(value => new URL(value.url()).pathname === proposePath && value.request().method() === "POST");
+    await page.getByRole("button", { name: button, exact: true }).click();
+    const value = await response;
+    expect(value.ok(), await value.text()).toBe(true);
+    return (await value.json()).candidate;
+  };
+  const first = await propose("Предложить нишу и стиль");
+  const again = await propose("Предложить нишу и стиль");
+  expect(again.profile).toEqual(first.profile);
+  const another = await propose("Не подходит — предложить другую");
+  expect(another.profile.niche).not.toBe(first.profile.niche);
+  expect(another.evidence.replaces_rejected_versions).toContain(again.version);
+  await expect(page.getByLabel("Источник предложения ниши")).toContainText("Основа: готовый локальный шаблон");
+  await expect(page.getByLabel("Источник предложения ниши")).toContainText("Данные YouTube и модель редактора не использовались");
+  expect(writes).toEqual([proposePath, proposePath, "/api/autotube/channels/main/course/reject", proposePath]);
+  await page.getByRole("button", { name: "Изменить", exact: true }).click();
+  await page.getByLabel("Ниша курса", { exact: true }).fill("Моя уточнённая тема после шаблона");
+  const editedResponse = page.waitForResponse(value => value.url().endsWith("/course/edit") && value.request().method() === "POST");
+  await page.getByRole("button", { name: "Сохранить новую версию", exact: true }).click();
+  const edited = await editedResponse;
+  expect(edited.ok(), await edited.text()).toBe(true);
+  expect((await edited.json()).candidate.method).toBe("manual_edit");
+  await expect(page.getByLabel("Источник предложения ниши")).toContainText("Основа: готовый локальный шаблон");
+  await page.getByLabel("Источник предложения ниши").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: testInfo.outputPath("local-source-and-explicit-alternative.png") });
+
+  await page.getByRole("button", { name: "Настроить модель редактора", exact: true }).click();
+  await expect(page.getByTestId("agent-editor")).toBeVisible();
+  await page.getByRole("button", { name: "Ниша и контент", exact: true }).click();
+  await page.getByRole("button", { name: "Настроить подключение YouTube для исследования", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Подключить через Google OAuth", exact: true })).toBeVisible();
+  expect(writes).toHaveLength(5);
+
+  await page.getByRole("button", { name: "Ниша и контент", exact: true }).click();
+  await page.getByLabel("Исполнитель предложения ниши").selectOption("api");
+  await page.getByLabel("Исследование при автоматическом выборе ниши").selectOption("youtube");
+  const blocked = page.waitForResponse(value => new URL(value.url()).pathname === proposePath && value.request().method() === "POST");
+  await page.getByRole("button", { name: "Предложить нишу и стиль", exact: true }).click();
+  expect((await blocked).status()).toBe(422);
+  await expect(page.getByText(/Для выбора по данным YouTube нужны свежие наблюдения/)).toBeVisible();
+  expect(writes).toEqual([proposePath, proposePath, "/api/autotube/channels/main/course/reject", proposePath, "/api/autotube/channels/main/course/edit", proposePath]);
+  const current = await (await request.get("/api/autotube/config")).json();
+  expect(current.budget.paid_operations_approved).toBe(false);
+  expect(current.channels[0].scheduler_enabled).toBe(false);
+  expect(current.channels[0].publishing.enabled).toBe(false);
+});

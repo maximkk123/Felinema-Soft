@@ -75,7 +75,7 @@ class StoryConfig(BaseModel):
     idea: str = Field(default="", max_length=8000)
     adapt_script: bool = Field(default=False, strict=True)
     target_duration_seconds: float = Field(default=1800, ge=1, le=7200)
-    duration_mode: Literal["natural", "exact", "range"] = "natural"
+    duration_mode: Literal["natural", "minimum", "exact", "range"] = "natural"
     duration_min_seconds: float = Field(default=1, ge=1, le=7200)
     duration_max_seconds: float = Field(default=7200, ge=1, le=7200)
     duration_tolerance_seconds: float = Field(default=0, ge=0, le=600)
@@ -190,7 +190,7 @@ class StoryConfig(BaseModel):
     def coherent(self):
         if self.adapt_script and len(self.script_text)>60000:
             raise ValueError("Адаптация пока принимает до 60000 символов; длинный готовый сценарий используйте без переписывания.")
-        if self.duration_min_seconds > self.duration_max_seconds:
+        if self.duration_mode != "minimum" and self.duration_min_seconds > self.duration_max_seconds:
             raise ValueError("Минимальная длительность Story превышает максимальную.")
         if self.story_blocks:
             if self.input_mode != "script" or self.adapt_script:
@@ -241,7 +241,8 @@ class StoryConfig(BaseModel):
     def narration_part_count(self) -> int:
         import math
         seconds = 90 if self.resolved_text_provider() == "local_model" else 300
-        return min(self.generation_count, max(math.ceil(self.target_duration_seconds / seconds), math.ceil(self.generation_count / 12)))
+        duration = self.duration_min_seconds if self.duration_mode == 'minimum' else self.target_duration_seconds
+        return min(self.generation_count, max(math.ceil(duration / seconds), math.ceil(self.generation_count / 12)))
 
     def animation_indices(self) -> set[int]:
         if self.animation_block_ids is not None:

@@ -97,6 +97,8 @@ def test_old_rejected_profile_normalizes_new_optional_fields_before_fingerprint(
     with service.db() as db:
         db.execute("UPDATE courses SET profile=?,state='rejected' WHERE id=?",(json.dumps(old),local['id']))
         db.execute('DELETE FROM niche_research')
+    config=service.config();config.channels[0].niche.research_mode='off'
+    service.save_config(config.model_dump())
     monkeypatch.setattr(Workflow,'call',lambda *args:old)
     with pytest.raises(ValueError,match='repeated a rejected course'):service.courses.propose('main',method='api')
 
@@ -129,7 +131,7 @@ def test_current_production_constraints_are_in_editor_prompt_and_cache_identity(
     first=assess_course(service,'main')
     service.courses.propose('main',method='api',approve_if_trusted=False)
     config=service.config()
-    config.channels[0].production.story['target_duration_seconds']=11
+    config.channels[0].production.target_duration_seconds=11
     service.save_config(config.model_dump())
     second=assess_course(service,'main')
     service.courses.propose('main',method='api',approve_if_trusted=False)

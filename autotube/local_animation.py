@@ -73,9 +73,10 @@ def local_status(python: str = "", model_dir: str = "", *, device: str = "auto")
     if not executable.is_file() or not directory.is_dir():
         return {"ready": False, "errors": ["Не найден Python или каталог локальной модели."], "downloads_automatic": False}
     try:
-        result = subprocess.run([str(executable), str(Path(__file__).resolve()), "--probe", str(directory), device],
+        from studio.processes import run as run_process
+        result = run_process([str(executable), str(Path(__file__).resolve()), "--probe", str(directory), device],
                                 capture_output=True, timeout=35, check=False,
-                                env=_offline_env(), creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                                env=_offline_env())
         data = json.loads(result.stdout.decode("utf-8").strip().splitlines()[-1])
         return data
     except (OSError, ValueError, subprocess.TimeoutExpired):

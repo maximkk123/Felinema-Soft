@@ -17,6 +17,7 @@ from typing import Callable
 
 from desktop.installer_progress import InstallProgress, ProgressWindow
 
+from studio.processes import run as run_process
 from studio.version import __version__ as VERSION
 MANIFEST = "INSTALL_MANIFEST.json"
 ALLOWED_DIRS = {"_internal", "desktop", "frontend", "assets", "bin", "runtime", "docs", "prerequisites", "third-party-licenses"}
@@ -116,8 +117,8 @@ def create_shortcuts(release: Path, destination: Path) -> None:
         f"$link.IconLocation={quote(executable)};$link.Save()}}"
     )
     encoded = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
-    subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
-        check=True, capture_output=True, timeout=30, creationflags=subprocess.CREATE_NO_WINDOW)
+    run_process(["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+        check=True, capture_output=True, timeout=30)
 
 
 def install(source: Path, destination: Path, progress: InstallProgress | None = None,

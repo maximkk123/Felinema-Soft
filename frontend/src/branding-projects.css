@@ -1,6 +1,7 @@
 
 /* Independent channel concepts and actual device crops. */
-.brand-projects { width: 100%; padding: 24px; overflow-y: auto; min-height: 0; }
+.brand-projects { width: 100%; height: 100%; padding: 24px; overflow-y: auto; min-height: 0; }
+.brand-projects:focus-visible { outline: 2px solid var(--coral); outline-offset: -3px; }
 .brand-project-editor { border: 0; margin: 0; padding: 0; display: grid; gap: 20px; }
 .brand-concept-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 16px 0; }
 .brand-concept { text-align: left; border: 1px solid var(--border, #52635b); border-radius: 12px; overflow: hidden; padding: 0 0 12px; background: var(--surface, #17251f); color: inherit; cursor: pointer; }

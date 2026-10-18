@@ -27,6 +27,8 @@ DEDICATED_FIXTURES = {"course-card-v7.spec.ts", "course-costs-v7.spec.ts", "cour
 DEDICATED_FIXTURES.update({"native-cutout-layers-v7.spec.ts", "film-observations-v7.spec.ts"})
 DEDICATED_FIXTURES.update({"native-mask-transitions-v7.spec.ts", "story-font-archives-v7.spec.ts"})
 DEDICATED_FIXTURES.add("selected-subject-v7.spec.ts")
+# Deletion permanently retires stable channel IDs; it cannot restore shared fixtures.
+DEDICATED_FIXTURES.add("channel-delete.spec.ts")
 DATA_KEYS = ("STORY_EDITOR", "LANGUAGE", "CAMERA", "PIPELINE", "VARIANT_TEST",
              "VISUAL_REVIEW", "CREATIVE", "WORLD", "WORLD_EXTRACTION", "BRAND_VIDEO", "COURSE_VIDEO", "COURSE_COSTS", "COURSE_REVISION", "SPOKEN_BROWSER", "TRANSFER_SOURCE", "SUBTITLE_DELIVERY")
 

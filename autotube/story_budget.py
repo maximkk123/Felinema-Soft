@@ -10,6 +10,7 @@ def generation_duration_plan(config: StoryConfig) -> dict:
     """Reserve explicit timeline inserts before asking a writer for new text."""
     from studio.language_profiles import resolve_languages,needs_translation
     target=config.target_duration_seconds
+    if config.duration_mode=='minimum':target=config.duration_min_seconds
     if config.duration_mode=='range':target=min(max(target,config.duration_min_seconds),config.duration_max_seconds)
     prefix=round(config.hook.duration*config.fps)/config.fps if config.hook.mode!='off' and config.hook.duration_mode=='extend' else 0
     languages=resolve_languages(config.language_profile,config.language)
@@ -22,9 +23,14 @@ def generation_duration_plan(config: StoryConfig) -> dict:
         comments.append({'id':item.id,'characters':characters,'estimated_seconds':characters/config.speech_chars_per_second,
                          'basis':'provided_voice_text' if provided else 'conservative_translation_bound' if translating and config.translations.narration.mode=='auto' else 'source_text'})
     commentary=sum(item['estimated_seconds'] for item in comments)
+    narration_seconds=target-prefix-commentary
+    if config.duration_mode=='minimum':narration_seconds=max(1,narration_seconds)
     return {'applies_to_generated_text':bool(config.input_mode=='idea' or config.adapt_script),
             'target_episode_seconds':target,'hook_prefix_seconds':prefix,'commentary_seconds':commentary,
-            'source_narration_seconds':target-prefix-commentary,'commentary':comments,
+            'source_narration_seconds':narration_seconds,'commentary':comments,
+            'duration_constraint':'minimum' if config.duration_mode=='minimum' else config.duration_mode,
+            'minimum_episode_seconds':config.duration_min_seconds if config.duration_mode=='minimum' else None,
+            'maximum_episode_seconds':None if config.duration_mode in {'minimum','natural'} else config.duration_max_seconds if config.duration_mode=='range' else config.target_duration_seconds+config.duration_tolerance_seconds,
             'timing_basis':'estimated_before_speech; measured full speech is validated before visuals'}
 
 
@@ -298,6 +304,10 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
         warnings.append("Бесплатное процедурное демо: рисованные сцены и движение объектов; это не AI image-to-video.")
     if config.duration_mode == "natural" and abs(duration - config.target_duration_seconds) > config.target_duration_seconds * .2:
         warnings.append("Длина определяется вашим озвученным текстом; целевая длительность без адаптации не гарантируется.")
+    if config.duration_mode == "minimum":
+        warnings.append("Указана минимальная длительность, а не точная: полный выпуск может быть длиннее. Смета предварительная; фактический объём проверяется до создания изображений, лимит бюджета не увеличивается.")
+        if actual_seconds is None and config.input_mode=='script' and not config.adapt_script and duration+duration_plan['hook_prefix_seconds']<config.duration_min_seconds:
+            warnings.append("По текстовой оценке сценарий короче минимума. Дополните текст, явно включите адаптацию или уменьшите минимум; после озвучки выполняется точная проверка без тишины и повторов.")
     if config.target_duration_seconds >= 1200 and config.generation_count < 20:
         warnings.append("Для длинной истории рекомендуется не менее 20 различных сцен.")
     from .gemini import project_limit_status
@@ -310,6 +320,8 @@ def estimate_story(config: StoryConfig, *, data_dir=None, actual_seconds: float 
             "tts_characters":tts_characters,"pronunciation_estimate":"actual_synthesis_input" if actual_characters is not None else "conservative_alias_expansion_bound",
             "commentary_characters":sum(len(item.text) for item in config.audio.commentary),"translation":translation_quote,"duration_plan":duration_plan,"configuration_errors":configuration_errors,"novelty_plan":novelty_plan,
             "estimated_duration_seconds": round(duration+duration_plan['hook_prefix_seconds'], 3), "target_duration_seconds": config.target_duration_seconds,
+            "duration_constraint":config.duration_mode,"minimum_duration_seconds":config.duration_min_seconds if config.duration_mode=='minimum' else None,
+            "duration_estimate_is_upper_bound":False if config.duration_mode in {'minimum','natural'} else None,
             "output_width": config.output_size()[0], "output_height": config.output_size()[1],
             "image_width": image_width, "image_height": image_height,
             "native_animation_resolution": config.animation_resolution, "billing_confirmed_usd": None,

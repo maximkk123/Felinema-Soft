@@ -107,7 +107,8 @@ class Production(ConfigModel):
     kind: Literal['clips','edit','reaction','custom'] = 'clips'
     source_asset_ids: list[str] = Field(default_factory=list, max_length=100)
     reaction_asset_id: str | None = None
-    target_duration_seconds: float = Field(default=60, ge=1, le=7200)
+    target_duration_seconds: float = Field(default=60, ge=1, le=7200,
+        description='Minimum episode duration; preserve a complete ending beyond this value.')
     aspect_ratio: Literal['vertical','horizontal','square'] = 'horizontal'
     subtitles: bool = True
     rights_confirmed: bool = False
@@ -123,6 +124,30 @@ class Production(ConfigModel):
     story: dict = Field(default_factory=dict)
     story_output_profiles: dict[Literal['short','long'], CreativeLayer] = Field(default_factory=dict)
     project_config: dict = Field(default_factory=dict)
+
+    @model_validator(mode='before')
+    @classmethod
+    def legacy_story_duration(cls, value):
+        # Source/API presets historically supplied only the nested Story field.
+        # An explicit channel value always wins; no requested value is discarded.
+        if isinstance(value,dict) and 'target_duration_seconds' not in value and isinstance(value.get('story'),dict):
+            raw=value['story']
+            mode=raw.get('duration_mode')
+            duration=raw.get('duration_min_seconds',1) if mode in {'minimum','range'} else raw.get('target_duration_seconds')
+            if mode=='exact' and isinstance(duration,(int,float)):
+                tolerance=raw.get('duration_tolerance_seconds',0)
+                if isinstance(tolerance,(int,float)):duration=max(1,duration-tolerance)
+            if duration is not None:value={**value,'target_duration_seconds':duration}
+        return value
+
+    def story_settings(self):
+        """Channel duration is a minimum; explicit advanced Story timing survives."""
+        from .models import StoryConfig
+        raw = self.story.copy()
+        if raw.get('duration_mode') not in {'exact', 'range'}:
+            raw.update(duration_mode='minimum', duration_min_seconds=self.target_duration_seconds,
+                       target_duration_seconds=self.target_duration_seconds)
+        return StoryConfig.model_validate(raw)
 
     @field_validator('story')
     @classmethod
@@ -315,7 +340,7 @@ class AutoTubeConfig(ConfigModel):
     language: str = Field(default='ru',pattern=r'^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$')
     timezone: str = 'Europe/Minsk'
     production: Production = Field(default_factory=Production)
-    channels: list[Channel] = Field(default_factory=lambda:[Channel()], min_length=1, max_length=1000)
+    channels: list[Channel] = Field(default_factory=lambda:[Channel()], max_length=1000)
     scheduler: SchedulerConfig = Field(default_factory=SchedulerConfig)
     publishing: PublishingConfig = Field(default_factory=PublishingConfig)
     budget: BudgetConfig = Field(default_factory=BudgetConfig)

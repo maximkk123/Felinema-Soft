@@ -1,5 +1,7 @@
 """Actual local FFmpeg production pipeline for all four ordinary editing modes."""
 from __future__ import annotations
+
+from .processes import run as run_process
 import hashlib
 import json
 import math
@@ -55,7 +57,7 @@ from functools import lru_cache
 @lru_cache(maxsize=4)
 def _ffmpeg_has_filter(executable,name):
     import subprocess,re
-    result=subprocess.run([executable,'-hide_banner','-filters'],capture_output=True,text=True,timeout=20)
+    result=run_process([executable,'-hide_banner','-filters'],capture_output=True,text=True,timeout=20)
     return result.returncode==0 and bool(re.search(r'\b'+re.escape(name)+r'\s',result.stdout))
 
 
@@ -114,6 +116,7 @@ def preflight(config: ProjectConfig,kind,ctx):
         if config.hook.mode!='off' and (config.hook.duration_mode=='extend' or config.hook.format=='montage'):errors.append('Цельный AutoCut допускает только хук поверх начала; добавочный тизер требует монтажный режим')
         if config.banners.ad.enabled or config.effects.speed_ramp!='none' or any(c.speed!=1 or c.speed_curve for c in config.clips): errors.append('Непрерывный AutoCut требует обычную скорость и отсутствие рекламных вставок')
         if config.transition!='cut': warnings.append('Непрерывный AutoCut использует один исходный интервал; переходы не применяются')
+    available_video_seconds=[]
     for clip in config.clips:
         try:
             asset=ctx.asset(clip.asset_id);meta=asset['metadata']
@@ -126,10 +129,30 @@ def preflight(config: ProjectConfig,kind,ctx):
             if not _image(asset):
                 end=clip.end or meta.get('duration',0)
                 if end<=clip.start or end>meta.get('duration',0)+.065: errors.append(f'{asset["name"]}: clip interval exceeds source duration')
+                elif meta.get('type')=='video':available_video_seconds.append(end-clip.start)
         except Exception as exc: errors.append(str(exc))
-    if config.subtitles.enabled or config.subtitles.export:
+    film_selection=config.mode in ('edits','autocut') and config.automation.index_enabled and config.automation.mode!='storyboard' and kind in ('automatic','plan','autocut','film_index')
+    analysis_asr=film_selection and config.automation.transcript_required and not config.subtitles.cues and config.subtitles.source=='manual'
+    if config.mode=='autocut' and film_selection:
+        if kind!='film_index' and available_video_seconds:
+            available=max(available_video_seconds) if config.autocut.selection=='continuous' else sum(available_video_seconds)
+            if available<config.autocut.min_duration-.05:
+                errors.append(f'Исходный материал короче минимума AutoCut: доступно {available:g} с, «Минимум, с» — {config.autocut.min_duration:g}. Уменьшите минимум или добавьте более длинный исходник.')
+        has_transcript=bool(config.subtitles.cues) or config.subtitles.source in ('file','asr') or analysis_asr
+        if not has_transcript:
+            guidance=('Для отбора по речи откройте «Субтитры» → «Источник текста» и выберите файл SRT / ASS '
+                      'с исходными таймкодами или локальное распознавание с установленной моделью. '
+                      'Показ субтитров можно оставить выключенным.')
+            needs_content=bool(config.autocut.topic.strip() or config.autocut.character.strip() or config.autocut.storyline.strip() or config.automation.planner!='local')
+            if needs_content and config.automation.visual_analyzer=='none':
+                errors.append('Для выбранного смыслового отбора нет расшифровки или визуальных наблюдений. '+guidance)
+            else:
+                warnings.append('Без расшифровки AutoCut использует целые измеренные сцены. Для видео без речи этого достаточно; содержание и завершённость истории не подтверждены. '+guidance)
+        if config.subtitles.cues or config.subtitles.source=='file':
+            if config.subtitles.cue_timing!='source':errors.append('Для AutoCut укажите исходные таймкоды расшифровки («Таймкоды текста» → «Исходное видео»).')
+    if config.subtitles.enabled or config.subtitles.export or film_selection or kind=='transcribe':
         if config.subtitles.source=='file' and not config.subtitles.asset_id: errors.append('Импортируйте и выберите файл субтитров SRT/ASS')
-        if config.subtitles.source=='asr':
+        if config.subtitles.source=='asr' or analysis_asr or kind=='transcribe':
             if config.subtitles.provider!='local':
                 if config.automation.execution_mode=='local': errors.append('Локальный профиль запрещает облачное ASR; выберите локальное распознавание либо hybrid/cloud')
                 if not config.subtitles.approved: errors.append('Подтвердите расходы и передачу аудио для облачного ASR')

@@ -246,7 +246,7 @@ class Workflow:
             history=[dict(row) for row in db.execute("SELECT episode,channel,topic_key,substr(description,1,1600) AS description FROM story_reservations WHERE episode<>? ORDER BY created DESC LIMIT 40",(self.episode['id'],))]
         frozen=json.loads(self.episode.get('config','{}')); course=(frozen.get('course') or {}).get('profile',{})
         from .models import StoryConfig
-        story_settings=StoryConfig.model_validate(self.production.story)
+        story_settings=self.production.story_settings()
         plan=writer_plan(self.config,story_settings)
         production_identity=self.production.model_dump()
         if self.production.fiction and self.production.factual.source_mode=='search' and self.production.factual.category=='general':
@@ -391,7 +391,14 @@ class Workflow:
     def _write_script(self,settings,topic,course,*,prefix='',feedback=None):
         if writer_plan(self.config,settings).bounded:
             return self._bounded_script(settings,topic,course,prefix=prefix,feedback=feedback)
-        return self.call('writer','Return ONLY JSON {title,scenes:[{heading,narration,on_screen_text,visual_query,source_ids:[]}]}. Write an original finished story, not a plan. The ending must resolve the episode. Preserve language and fiction labeling. Return exactly the requested_scene_count substantial causal story blocks; do not merge or drop blocks. Each narration must be complete spoken prose, not a summary or stage direction. Budget spoken length for target_seconds and speech_words_per_minute; do not fill duration with silence.\n'+json.dumps({'brief':self.production.master_prompt,'topic':topic,'approved_fixed_course':course,'language':self.config.language,'fiction':self.production.fiction,'target_seconds':settings.target_duration_seconds,'requested_scene_count':settings.generation_count,'speech_words_per_minute':settings.speech_speed,'repair_feedback':feedback,'factual_sources':self.evidence_sources() if not self.production.fiction else []},ensure_ascii=False),prefix+'script.json')
+        return self.call('writer','Return ONLY JSON {title,scenes:[{heading,narration,on_screen_text,visual_query,source_ids:[]}]}. Write an original finished story, not a plan. The ending must resolve the episode. Preserve language and fiction labeling. Return exactly the requested_scene_count substantial causal story blocks; do not merge or drop blocks. Each narration must be complete spoken prose, not a summary or stage direction. Budget spoken length for target_seconds and speech_words_per_minute. When duration_constraint is minimum, reach at least minimum_seconds and continue naturally to a complete ending; exceeding it is allowed. Never truncate, repeat or fill duration with silence.\n'+json.dumps({'brief':self.production.master_prompt,'topic':topic,'approved_fixed_course':course,'language':self.config.language,'fiction':self.production.fiction,**self._duration_brief(settings),'requested_scene_count':settings.generation_count,'speech_words_per_minute':settings.speech_speed,'repair_feedback':feedback,'factual_sources':self.evidence_sources() if not self.production.fiction else []},ensure_ascii=False),prefix+'script.json')
+
+    @staticmethod
+    def _duration_brief(settings):
+        minimum=settings.duration_min_seconds if settings.duration_mode=='minimum' else None
+        return {'target_seconds':minimum if minimum is not None else settings.target_duration_seconds,
+                'duration_constraint':settings.duration_mode,'minimum_seconds':minimum,
+                'complete_ending_required':True}
 
     def _repair_quote(self,attempt,plan,rejected,history):
         all_scenes=any(not issue['scene_indices'] for issue in rejected['issues'])
@@ -459,7 +466,7 @@ class Workflow:
             for part_index in range(plan.parts_per_scene):
                 data={'brief':self.production.master_prompt,'topic':topic,'approved_fixed_course':course,'language':self.config.language,
                       'creative_attempt':rejected['attempt']+1,
-                      'fiction':self.production.fiction,'requested_scene_count':settings.generation_count,'target_seconds':settings.target_duration_seconds,
+                      'fiction':self.production.fiction,'requested_scene_count':settings.generation_count,**self._duration_brief(settings),
                       'speech_words_per_minute':settings.speech_speed,'scene_index':index,'part_index':part_index,
                       'parts_in_scene':plan.parts_per_scene,'target_part_seconds':plan.target_part_seconds,'target_part_words':plan.target_part_words,
                       'previous_script':previous.model_dump(),'completed_scenes':[scene.model_dump() for scene in scenes[:index]],
@@ -484,7 +491,7 @@ class Workflow:
         call_plan=writer_plan(self.config,settings)
         context={'brief':self.production.master_prompt,'topic':topic,'approved_fixed_course':course,
                  'language':self.config.language,'fiction':self.production.fiction,
-                 'requested_scene_count':settings.generation_count,'target_seconds':settings.target_duration_seconds,
+                 'requested_scene_count':settings.generation_count,**self._duration_brief(settings),
                  'speech_words_per_minute':settings.speech_speed,'repair_feedback':feedback,
                  'factual_sources':self.evidence_sources() if not self.production.fiction else []}
         plans=[];title=None
@@ -504,7 +511,7 @@ class Workflow:
                 raise WorkflowError('Every planned story block needs a heading and causal summary')
         outline={'title':title,'scenes':plans}
         if call_plan.outline_calls>1:self._write(prefix+'writer-outline.json',outline)
-        seconds_per_scene=settings.target_duration_seconds/settings.generation_count
+        seconds_per_scene=call_plan.target_seconds/settings.generation_count
         parts_per_scene=call_plan.parts_per_scene
         completed=[]
         for index,plan in enumerate(plans):
@@ -516,7 +523,7 @@ class Workflow:
                     'completed_scenes':[scene.model_dump() for scene in completed],
                     'current_scene_prior_narration':'\n\n'.join(part.narration for part in parts),
                     'final_episode_part':index==len(plans)-1 and part_index==parts_per_scene-1}
-                raw=self.call('writer','Return ONLY JSON {heading,narration,on_screen_text,visual_query,source_ids:[]}. Write the requested part as complete spoken prose in the selected language, never an outline or summary. Continue from the actual prior narration without repeating or restarting it. Preserve character state and facts already revealed in the actual preceding text. Budget spoken words for target_part_seconds and target_part_words. Preserve the outline causal sequence and approved course. The final episode part must finish the story and resolve its central question. Earlier parts must lead naturally into the next. Do not invent sources.\n'+json.dumps(current,ensure_ascii=False),prefix+f'writer-scene-{index+1:03d}-part-{part_index+1:03d}.json')
+                raw=self.call('writer','Return ONLY JSON {heading,narration,on_screen_text,visual_query,source_ids:[]}. Write the requested part as complete spoken prose in the selected language, never an outline or summary. Continue from the actual prior narration without repeating or restarting it. Preserve character state and facts already revealed in the actual preceding text. Budget spoken words for target_part_seconds and target_part_words; with duration_constraint=minimum these are minimums, not cut points. Finish each complete thought and allow a longer natural ending, without filler or repetition. Preserve the outline causal sequence and approved course. The final episode part must finish the story and resolve its central question. Earlier parts must lead naturally into the next. Do not invent sources.\n'+json.dumps(current,ensure_ascii=False),prefix+f'writer-scene-{index+1:03d}-part-{part_index+1:03d}.json')
                 parts.append(Scene.model_validate(raw))
             scene=Scene(heading=plan['heading'],narration='\n\n'.join(part.narration for part in parts),
                         on_screen_text=parts[0].on_screen_text,visual_query=parts[0].visual_query or plan.get('visual_query',''),
@@ -555,7 +562,7 @@ class Workflow:
             allowed.setdefault(ident,[]).append((start,end))
             cues=[{'start':cue.start,'end':cue.end,'text':cue.text} for cue in transcripts.get(ident,[]) if cue.start>=start and cue.end<=end]
             evidence.append({'asset_id':ident,'allowed_start':start,'allowed_end':end,'transcript':cues[:2000]})
-        response=self.call('director','Return JSON {title,description,selection_reason,clips:[{asset_id,start,end,speed}],style:{}}. Select only provided evidence ranges and original words. Never invent paths or reactions. Target duration within 20%.\n'+json.dumps({'brief':self.production.master_prompt,'target_duration_seconds':self.production.target_duration_seconds,'evidence':evidence},ensure_ascii=False),'source_direction.json')
+        response=self.call('director','Return JSON {title,description,selection_reason,clips:[{asset_id,start,end,speed}],style:{}}. Select only provided evidence ranges and original words. Preserve complete statements and a coherent ending; never cut a sentence merely to meet a duration. Never invent paths, reactions, repeated content or filler. Reach at least minimum_duration_seconds after transitions; a longer complete result is allowed.\n'+json.dumps({'brief':self.production.master_prompt,'minimum_duration_seconds':self.production.target_duration_seconds,'evidence':evidence},ensure_ascii=False),'source_direction.json')
         clips=[Clip.model_validate(item) for item in response.get('clips',[])]
         if not clips: raise WorkflowError('Director selected no source clips')
         for i,clip in enumerate(clips):
@@ -566,7 +573,7 @@ class Workflow:
         if set(style)-{'transition','transition_duration','fit','effects','source_volume','music_volume','overlays'}: raise WorkflowError('Director returned unknown style fields')
         config=ProjectConfig.model_validate(project|style|{'clips':[clip.model_dump() for clip in clips]})
         timeline=build_timeline(config,store.asset)
-        if abs(timeline.final_duration-self.production.target_duration_seconds)>self.production.target_duration_seconds*.2: raise WorkflowError('Directed clips do not meet target after speed and transitions')
+        if timeline.final_duration+1e-6<self.production.target_duration_seconds: raise WorkflowError('Directed clips are shorter than the minimum after speed and transitions; provide more complete source material or lower the minimum')
         old_plan=self.directory/'source_plan.json'
         provenance=json.loads(old_plan.read_text(encoding='utf-8')).get('provenance',[]) if old_plan.exists() else []
         self._write('source_plan.json',{'clips':[clip.model_dump() for clip in clips],'provenance':provenance,'selection_reason':response.get('selection_reason'),'method':'local_model_semantic_from_imported_transcript' if effective_llm_config(self.config,'director').provider=='local_model' else 'cloud_semantic_from_imported_transcript','timeline':timeline.model_dump()})

@@ -39,6 +39,7 @@ import { StoryAudioControls } from "./StoryAudioControls";
 import { StoryJobControls } from "./StoryJobControls";
 import { StoryPipelineControls } from "./StoryPipelineControls";
 import { CreativePolicyControls } from "./CreativePolicyControls";
+import { ProviderPacksButton } from "./ProviderPacks";
 export interface StoryProps {
   config: Config;
   onChange: (patch: Config) => void;
@@ -47,6 +48,7 @@ export interface StoryProps {
   job?: Job;
   assets: Asset[];
   nested?: boolean;
+  allowNaturalDuration?: boolean;
   onRun?: () => void;
 }
 export function Story({
@@ -57,6 +59,7 @@ export function Story({
   job,
   assets,
   nested = false,
+  allowNaturalDuration = true,
   onRun,
 }: StoryProps) {
   const [catalog, setCatalog] = useState<Config[]>([]);
@@ -76,6 +79,7 @@ export function Story({
   const [estimating, setEstimating] = useState(false);
   const [busy, setBusy] = useState(false);
   const [mobile, setMobile] = useState("script");
+  const durationMode = !allowNaturalDuration && c.duration_mode === "natural" ? "minimum" : c.duration_mode || "minimum";
   const revision = useRef(0);
   useEffect(() => {
     const token = ++revision.current;
@@ -161,9 +165,9 @@ export function Story({
             Из слов — в целый мир<span className="title-dot">.</span>
           </h1>
         </div>
-        <span className={`badge ${isDemo ? "sage" : "coral"}`}>
+        <div className="inline-actions"><ProviderPacksButton mode={c.mode === "faceless" ? "faceless" : "story"} /><span className={`badge ${isDemo ? "sage" : "coral"}`}>
           {isFree ? (remoteText ? "● Подтверждённый бесплатный текст · $0 API" : "● Локальный рендер · $0 API") : "● Генеративная история"}
-        </span>
+        </span></div>
       </div>
       <div className="compact-tabs">
         <button
@@ -286,23 +290,36 @@ export function Story({
             />
             <div className="fields-row">
               <NumberField
-                label="Целевая длительность, сек."
-                value={c.target_duration_seconds}
+                label={durationMode === "minimum" ? "Минимальная длительность, сек."
+                  : durationMode === "natural" ? "Ориентир для сценария, сек." : "Целевая длительность, сек."}
+                value={durationMode === "minimum" ? c.duration_min_seconds ?? c.target_duration_seconds : c.target_duration_seconds}
                 min={1}
                 max={7200}
-                onChange={(v) => change({ target_duration_seconds: v })}
+                onChange={(v) => change({ target_duration_seconds: v,
+                  ...(durationMode === "minimum" ? { duration_mode: "minimum", duration_min_seconds: v } : {}) })}
               />
               <Select
                 label="Длительность"
-                value={c.duration_mode}
+                value={durationMode}
                 options={[
-                  ["natural", "По озвучке"],
-                  ["exact", "Точная"],
-                  ["range", "Средняя цель в диапазоне"],
+                  ["minimum", "Не короче указанного"],
+                  ...(allowNaturalDuration ? [["natural", "По готовому тексту"] as [string, string]] : []),
+                  ["exact", "Точная · с допуском"],
+                  ["range", "В заданном диапазоне"],
                 ]}
-                onChange={(v) => change({ duration_mode: v })}
+                onChange={(v) => change({ duration_mode: v,
+                  ...(v === "minimum" ? { duration_min_seconds: c.target_duration_seconds } : {}) })}
               />
             </div>
+            {durationMode === "minimum" && <p className="microcopy">
+              Выпуск не короче указанного значения и может быть длиннее: полный текст
+              и завершение сохраняются. Пустые паузы и обрезка ради длительности не
+              добавляются. Если готового текста недостаточно, его нужно дополнить.
+            </p>}
+            {durationMode === "natural" && <p className="microcopy">
+              Длительность определяется полным готовым текстом. Ориентир используется
+              при подготовке сценария и не ограничивает время озвучки.
+            </p>}
             {c.duration_mode === "range" && <div className="fields-row">
               <NumberField label="Минимальная длительность, сек." value={c.duration_min_seconds ?? 1} min={1} max={7200} onChange={v => change({ duration_min_seconds: v })} />
               <NumberField label="Максимальная длительность, сек." value={c.duration_max_seconds ?? 7200} min={1} max={7200} onChange={v => change({ duration_max_seconds: v })} />

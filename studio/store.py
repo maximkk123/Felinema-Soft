@@ -1,7 +1,7 @@
 """Transactional local projects, media and a durable single-worker queue."""
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -297,14 +297,38 @@ class Store:
             value["events"] = [dict(event) for event in db.execute("SELECT at,stage,message FROM (SELECT id,at,stage,message FROM events WHERE job_id=? ORDER BY id DESC LIMIT 500) ORDER BY id", (ident,))]
         return value
 
+    def _channel_retired(self, ident: str, execution_context: str | None) -> bool:
+        automation_path = self.directory / "autotube" / "state.sqlite3"
+        if not automation_path.is_file():
+            return False
+        # Prefer the durable episode binding, including older jobs without
+        # execution_context; the snapshot also covers an interrupted handoff.
+        with closing(sqlite3.connect(automation_path, timeout=30)) as automation:
+            row = automation.execute("SELECT value FROM settings WHERE key='retired_channel_ids'").fetchone()
+            retired = set(json.loads(row[0])) if row else set()
+            if not retired:
+                return False
+            episode = automation.execute("SELECT channel FROM episodes WHERE job_id=? LIMIT 1", (ident,)).fetchone()
+        context = json.loads(execution_context or "{}")
+        channel = episode[0] if episode else context.get("channel_id") if context.get("autotube_episode_id") else None
+        return channel in retired
+
     def claim_job(self, *, allow_local_animation: bool = True) -> dict | None:
         with self.connection(write=True) as db:
             # A waiting GPU/model job must not consume every CPU render slot.
             resource_filter = "" if allow_local_animation else " AND COALESCE(json_extract(config,'$.animation_provider'),'') != 'local'"
-            row = db.execute("SELECT * FROM jobs WHERE status='queued' AND cancel=0 AND next_attempt_at<=?" + resource_filter + " ORDER BY created LIMIT 1", (time.time(),)).fetchone()
-            if row is None:
-                return None
-            db.execute("UPDATE jobs SET status='running',stage='prepare',updated=? WHERE id=?", (timestamp(), row["id"]))
+            while True:
+                row = db.execute("SELECT * FROM jobs WHERE status='queued' AND cancel=0 AND next_attempt_at<=?" + resource_filter + " ORDER BY created LIMIT 1", (time.time(),)).fetchone()
+                if row is None:
+                    return None
+                if self._channel_retired(row["id"], row["execution_context"]):
+                    now = timestamp()
+                    message = "Профиль канала удалён. История и готовые файлы сохранены; запуск ожидавшего задания отменён."
+                    db.execute("UPDATE jobs SET status='cancelled',stage='cancelled',cancel=1,pause_requested=0,error=?,updated=? WHERE id=?", (message, now, row["id"]))
+                    db.execute("INSERT INTO events(job_id,at,stage,message) VALUES(?,?,'cancelled',?)", (row["id"], now, message))
+                    continue
+                db.execute("UPDATE jobs SET status='running',stage='prepare',updated=? WHERE id=?", (timestamp(), row["id"]))
+                break
         return self.job(row["id"])
 
     def defer_job(self, ident: str, retry_at: float, message: str):
@@ -356,7 +380,7 @@ class Store:
 
     def retry_job(self, ident: str) -> dict:
         with self.connection(write=True) as db:
-            row = db.execute("SELECT status,project_id,config FROM jobs WHERE id=?", (ident,)).fetchone()
+            row = db.execute("SELECT status,project_id,config,execution_context FROM jobs WHERE id=?", (ident,)).fetchone()
             if not row:
                 raise NotFound("Задание не найдено.")
             if row[0] not in {"failed", "interrupted", "cancelled", "partial"}:
@@ -365,6 +389,8 @@ class Store:
                 raise Conflict("Сначала восстановите проект из корзины.")
             if not row[1] and db.execute("SELECT p.id FROM projects p JOIN project_trash t ON t.project_id=p.id WHERE p.config=?", (row[2],)).fetchone():
                 raise Conflict("Сначала восстановите проект из корзины.")
+            if self._channel_retired(ident, row["execution_context"]):
+                raise Conflict("Профиль канала удалён. История и готовые файлы сохранены; повторный запуск его заданий отключён.")
             db.execute("UPDATE jobs SET status='queued',stage='queued',cancel=0,pause_requested=0,error=NULL,progress=0,next_attempt_at=0,updated=? WHERE id=?", (timestamp(), ident))
             db.execute("INSERT INTO events(job_id,at,stage,message) VALUES(?,?,'queued','Продолжение с сохранёнными материалами')", (ident, timestamp()))
         return self.job(ident)

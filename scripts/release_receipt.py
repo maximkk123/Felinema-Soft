@@ -16,6 +16,26 @@ BRANCH = 'codex/release-receipts'
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
+def native_regression_summary(proof):
+    """Expose finite regression outcomes, never application paths or log content."""
+    from scripts.reuse_windows_candidate import verified_story
+    mapping = lambda value: value if isinstance(value, dict) else {}
+    regression = mapping(mapping(proof).get('runtime_regression'))
+    console = mapping(regression.get('console_observation'))
+    preview = mapping(regression.get('russian_preview'))
+    return {'checked': bool(verified_story(proof)),
+            'unicode_paths': regression.get('unicode_paths') is True,
+            'clean_system_path': regression.get('clean_system_path') is True,
+            'russian_demo': regression.get('demo_language') == regression.get('demo_voice') == 'ru',
+            'style_catalogues': preview.get('style_catalogues_checked') is True,
+            'russian_preview': preview.get('language') == preview.get('voice') == 'ru'
+                               and type(preview.get('frames')) is int and preview['frames'] > 0,
+            'visible_consoles_absent': console.get('supported') is True
+                                      and type(console.get('samples')) is int and console['samples'] > 0
+                                      and type(console.get('new_visible_consoles')) is int
+                                      and console.get('new_visible_consoles') == 0}
+
+
 def failure_diagnostic(failure) -> str:
     """Opt-in diagnostic for the workflow's synthetic test suite, never logs/env."""
     from studio.runtime import redact
@@ -151,13 +171,14 @@ def main():
     from scripts.release_progress import summarize as progress_summary, summarize_tests
     receipt['progress'] = progress_summary(args.evidence, kind=args.kind, tag=tag, commit=commit, run=run)
     receipt['test_execution'] = summarize_tests(args.evidence, kind=args.kind, ref=tag, commit=commit, run=run)
-    for name in ('desktop-smoke.json', 'packaged-story-verification.json', 'installer-smoke.json'):
+    for name in ('desktop-smoke.json', 'packaged-story-verification.json', 'installed-story-verification.json', 'installer-smoke.json'):
         for path in args.evidence.rglob(name):
             data = json.loads(path.read_text(encoding='utf-8'))
             receipt['native_proofs'].append({'name': name, 'artifact_path': path.relative_to(args.evidence).as_posix(),
                 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                 'dom_loaded': bool(data.get('root') and data.get('text')) if name == 'desktop-smoke.json' else None,
-                'video_decoded': data.get('decoded') if name == 'packaged-story-verification.json' else None,
+                'video_decoded': data.get('decoded') if name.endswith('story-verification.json') else None,
+                'native_regressions_checked': native_regression_summary(data) if name.endswith('story-verification.json') else None,
                 'installer_verified': data.get('setup_exit_code') == 0 and data.get('headless_exit_code') == 0 if name == 'installer-smoke.json' else None})
     if args.publish_result == 'success':
         from scripts.release_assets import verify_manifest

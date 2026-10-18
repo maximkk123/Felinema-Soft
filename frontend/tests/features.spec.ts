@@ -42,7 +42,8 @@ test("Edits and AutoCut retain batch, semantic, hook and renderer settings indep
   await page.getByRole("button", { name: "AutoCut", exact: true }).click();
   await page.getByLabel("Тип отбора").selectOption("montage");
   await page.getByLabel("Количество роликов", { exact: true }).fill("2");
-  await page.getByLabel("Приоритет длительности").selectOption("strict");
+  await expect(page.getByLabel("Целевая длительность, с", { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel("Приоритет длительности")).toHaveCount(0);
   await page.getByLabel("Тема", { exact: true }).fill("Экспедиция");
   await page.getByLabel("Минимум, с", { exact: true }).fill("20");
   await page.getByLabel("Максимум, с", { exact: true }).fill("90");
@@ -90,7 +91,8 @@ test("Edits and AutoCut retain batch, semantic, hook and renderer settings indep
     .fill(
       "Над морем поднимается вулканический остров. Волны охлаждают чёрные скалы. В трещинах появляется первая зелень. Так начинается новая жизнь.",
     );
-  await page.getByLabel("Целевая длительность, сек.").fill("12");
+  await page.getByLabel("Длительность", { exact: true }).selectOption("natural");
+  await page.getByLabel("Ориентир для сценария, сек.").fill("12");
   await page.getByLabel("Количество сцен", { exact: true }).fill("4");
   await page
     .getByLabel("Качество экспорта", { exact: true })
@@ -356,7 +358,7 @@ test("100 channel profiles stay isolated, course approval is versioned, calendar
       .getByLabel("Количество сцен / изображений", { exact: true })
       .fill("20");
     await page
-      .getByLabel("Длительность выпуска, с", { exact: true })
+      .getByLabel("Минимальная длительность выпуска, с", { exact: true })
       .fill("720");
     await page
       .getByRole("button", { name: "API и бюджет", exact: true })
@@ -411,7 +413,7 @@ test("100 channel profiles stay isolated, course approval is versioned, calendar
     await page
       .getByRole("button", { name: "Формат и исходники", exact: true })
       .click();
-    await page.getByLabel("Длительность выпуска, с", { exact: true }).fill("9");
+    await page.getByLabel("Минимальная длительность выпуска, с", { exact: true }).fill("9");
     await page
       .getByLabel("Количество сцен / изображений", { exact: true })
       .fill("4");

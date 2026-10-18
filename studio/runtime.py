@@ -1,6 +1,9 @@
 """Cancellable subprocesses and progress shared by all production workflows."""
 from __future__ import annotations
 
+from .processes import popen as popen_process
+
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -183,7 +186,7 @@ class JobContext:
 
     def run(self, command: list[str], *, timeout: float | None = None,
             cwd: Path | None = None, capture_output: bool = True,
-            inherited_fds: tuple[int, ...] = ()) -> subprocess.CompletedProcess:
+            inherited_fds: tuple[int, ...] = (), stdin_file: Path | None = None) -> subprocess.CompletedProcess:
         self.check_cancel()
         if not isinstance(inherited_fds, tuple) or any(type(fd) is not int or fd < 3 for fd in inherited_fds):
             raise ValueError("Передавать дочернему процессу можно только внутренние файловые дескрипторы.")
@@ -197,11 +200,11 @@ class JobContext:
             progress_path = directory / "ffmpeg-progress.txt"
             if is_encoder and "-progress" not in cmd:
                 cmd = [cmd[0], "-progress", str(progress_path), "-nostats", *cmd[1:]]
-            with (directory / "stdout").open("w+b") as out, (directory / "stderr").open("w+b") as err:
-                process = subprocess.Popen(
-                    cmd, stdin=subprocess.DEVNULL, stdout=out, stderr=err, cwd=cwd,
+            with (Path(stdin_file).open("rb") if stdin_file is not None else nullcontext(subprocess.DEVNULL)) as source, \
+                    (directory / "stdout").open("w+b") as out, (directory / "stderr").open("w+b") as err:
+                process = popen_process(
+                    cmd, stdin=source, stdout=out, stderr=err, cwd=cwd,
                     start_new_session=os.name != "nt",
-                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
                     **({"pass_fds": inherited_fds} if inherited_fds else {}),
                 )
                 last_progress = 0.0

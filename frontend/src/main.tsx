@@ -31,6 +31,7 @@ import { AutoTube } from "./AutoTube";
 import { Publishing } from "./Publishing";
 import { AssetRights } from "./AssetRights";
 import { ProcessingSettings } from "./ProcessingSettings";
+import { ProviderPacksButton } from "./ProviderPacks";
 import { Field, Select } from "./StudioTools";
 import { version as appVersion } from "../package.json";
 import "./style.css";
@@ -102,6 +103,16 @@ function App() {
   const [opening, setOpening] = useState<Project | null>(null);
   const [connections, setConnections] = useState<Config[]>([]);
   const [keyInputs, setKeyInputs] = useState<Record<string, string>>({});
+  useEffect(() => {
+    const openConfiguration = (event: Event) => {
+      const target = (event as CustomEvent).detail?.target;
+      if (target !== "settings" && target !== "processing") return;
+      setDialog(target);
+      if (target === "settings") api<Config[]>("/connections").then(setConnections).catch(reason => setError(reason.message));
+    };
+    window.addEventListener("felinema-open-configuration", openConfiguration);
+    return () => window.removeEventListener("felinema-open-configuration", openConfiguration);
+  }, []);
   const [motion, setMotion] = useState("system");
   const [jsonDraft, setJsonDraft] = useState("");
   const [presets, setPresets] = useState<Project[]>([]);
@@ -1157,6 +1168,7 @@ function App() {
                 Настройка не влияет на воспроизведение видео.
               </p>
               <h3>Проект</h3>
+              <ProviderPacksButton mode={mode === "autotube" ? workspace?.config.production?.format : mode} className="button subtle full" />
               <button
                 className="button subtle full"
                 onClick={() => {

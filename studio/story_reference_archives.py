@@ -5,6 +5,8 @@ restore jobs, execute analysis, or write paths selected by archive contents.
 """
 from __future__ import annotations
 
+from .processes import run as run_process
+
 from contextlib import ExitStack, contextmanager
 import hashlib
 import json
@@ -193,7 +195,7 @@ def _source_metadata(path,source):
     demuxer='matroska' if source.suffix in {'.mkv','.webm'} else 'mov'
     command=[ffprobe(),'-v','error','-protocol_whitelist','file','-f',demuxer]
     if demuxer=='mov':command+=['-enable_drefs','0']
-    result=subprocess.run(command+['-show_streams','-show_format','-of','json',str(path)],capture_output=True,text=True,timeout=30)
+    result=run_process(command+['-show_streams','-show_format','-of','json',str(path)],capture_output=True,text=True,timeout=30)
     if result.returncode:raise ValueError('Исходное видео архива не является поддерживаемым автономным контейнером.')
     data=_json(result.stdout);streams=data.get('streams',[])
     video=next((row for row in streams if row.get('codec_type')=='video' and not row.get('disposition',{}).get('attached_pic')),None)

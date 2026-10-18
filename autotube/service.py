@@ -1,6 +1,8 @@
 """Persistent channel automation using Felinema's shared independent render worker."""
 from __future__ import annotations
 
+from studio.processes import run as run_process
+
 from contextlib import contextmanager
 from datetime import datetime, timezone, timedelta
 import hashlib
@@ -108,9 +110,13 @@ class AutoTubeService:
             channel.active_course_id=active_courses.get(channel.id)
         for production in [config.production]+[c.production for c in config.channels if c.production]:
             raw=production.story.copy()
+            # Older channel forms displayed the nested Story target. Preserve
+            # that displayed choice when migrating their natural timing.
+            if raw.get('duration_mode','natural')=='natural' and raw.get('target_duration_seconds') is not None:
+                production.target_duration_seconds=raw['target_duration_seconds']
             if 'output_resolution' not in raw and production.resolution!='360p': raw['output_resolution']='2160p' if production.resolution=='4K' else production.resolution
             if 'orientation' not in raw: raw['orientation']={'horizontal':'landscape','vertical':'portrait','square':'square'}[production.aspect_ratio]
-            production.story=StoryConfig.model_validate(raw).model_dump()
+            production.story=production.model_copy(update={'story':raw}).story_settings().model_dump()
         return config
 
     def log(self,message,level='info'):
@@ -131,7 +137,7 @@ class AutoTubeService:
         previous=[old.production]+[next((c.production for c in old.channels if c.id==channel.id),old.production) for channel in validated.channels if channel.production]
         for index,production in enumerate(current):
             if production.story:
-                story=StoryConfig.model_validate(production.story)
+                story=production.story_settings()
                 old_story=previous[index].story if index<len(previous) else {}
                 if story.output_resolution!=old_story.get('output_resolution',story.output_resolution): production.resolution=story.output_resolution
                 elif production.resolution!='360p': story=story.model_copy(update={'output_resolution':'2160p' if production.resolution=='4K' else production.resolution})
@@ -143,7 +149,7 @@ class AutoTubeService:
             from studio.cloud import set_channel_limits
             retired=set(self.setting('retired_channel_ids',[]))
             prior_ids={c.id for c in old.channels};next_ids={c.id for c in validated.channels}
-            if (next_ids-prior_ids)&retired:raise ValueError('This stable channel ID was retired; use a new ID. Its budget and episode history remain preserved.')
+            if next_ids&retired:raise ValueError('This stable channel ID was retired; use a new ID. Its budget and episode history remain preserved.')
             retired.update(prior_ids-next_ids)
             self.set_setting('retired_channel_ids',sorted(retired))
             for channel in validated.channels:
@@ -201,10 +207,11 @@ class AutoTubeService:
         with self._mutex:
             config=self.config()
             if channel_id not in {c.id for c in config.channels}:raise ValueError('Channel not found')
-            if len(config.channels)<=1:raise ValueError('Keep at least one local profile; disable its scheduler instead')
             config.scheduler.active_channel_ids=[ident for ident in config.scheduler.active_channel_ids if ident!=channel_id]
             config.channels=[c for c in config.channels if c.id!=channel_id]
             self.save_config(config.model_dump())
+            with self.db() as db:
+                db.execute("UPDATE episodes SET state='superseded',error='Local channel profile removed; new production is disabled',updated=? WHERE channel=? AND job_id IS NULL AND state IN ('queued','waiting_quota')",(now_iso(),channel_id))
             return {'removed':channel_id,'history_preserved':True,'active_render':'allowed_to_finish','future_publications':'disabled','accepted_youtube_schedules':'unchanged_in_youtube_studio'}
 
     def copy_channel(self,channel_id,new_id,name=None):
@@ -254,9 +261,17 @@ class AutoTubeService:
             from .models import StoryConfig
             story=StoryConfig.model_validate(production.story)
             updates={'target_duration_seconds':min(30,story.target_duration_seconds),'generation_count':min(4,story.generation_count)}
+            if story.duration_mode=='minimum':
+                updates['duration_min_seconds']=min(30,story.duration_min_seconds)
+                production.target_duration_seconds=updates['duration_min_seconds']
             if story.story_blocks:
                 blocks=story.story_blocks[:updates['generation_count']]
                 updates.update(story_blocks=[block.model_dump() for block in blocks],script_text='\n\n'.join(block.text for block in blocks),duration_mode='natural')
+            if story.input_mode=='script' and not story.adapt_script:
+                # An explicitly requested excerpt previews supplied content,
+                # not the full channel length. Keep the saved profile unchanged.
+                updates.update(duration_mode='minimum',duration_min_seconds=1,target_duration_seconds=1)
+                production.target_duration_seconds=1
             production.story=StoryConfig.model_validate(story.model_dump()|updates).model_dump()
         estimate=self.test_estimate(channel_id,production=production)
         if estimate['requires_paid_approval']:
@@ -270,11 +285,18 @@ class AutoTubeService:
         if production.format not in {'story','faceless'} or production.mode=='sources' or kind not in production.story_output_profiles:
             return production
         from studio.creative_policies import resolve_layer
-        selected=resolve_layer(self._story(production),production.story_output_profiles[kind],source='output_profile:'+kind)
+        parent=self._story(production)
+        layer=production.story_output_profiles[kind]
+        if parent.duration_mode=='minimum' and layer.values.get('duration_mode','minimum')=='minimum' and 'target_duration_seconds' in layer.values and 'duration_min_seconds' not in layer.values:
+            layer=layer.model_copy(update={'values':{**layer.values,'duration_min_seconds':layer.values['target_duration_seconds']}})
+        selected=resolve_layer(parent,layer,source='output_profile:'+kind)
         # This is one effective episode, not a new parent for its sibling layer.
         # Retaining sibling overrides would revalidate long voice settings
         # against the already-resolved short locale (or vice versa).
-        return production.model_copy(deep=True,update={'story':selected.model_dump(),'story_output_profiles':{}})
+        updates={'story':selected.model_dump(),'story_output_profiles':{}}
+        if selected.duration_mode in {'minimum','range'}:updates['target_duration_seconds']=selected.duration_min_seconds
+        elif selected.duration_mode=='exact':updates['target_duration_seconds']=max(1,selected.target_duration_seconds-selected.duration_tolerance_seconds)
+        return production.model_copy(deep=True,update=updates)
 
     def _forecast_production(self,channel_id,production,*,scheduled=False,course=_CURRENT_COURSE,language=None):
         """Mirror scheduled course regeneration without changing saved user text."""
@@ -349,7 +371,7 @@ class AutoTubeService:
         if generated_workflow:
             from .writer_plan import generated_role_counts
             from .models import StoryConfig
-            counts=generated_role_counts(config,StoryConfig.model_validate(production.story),novelty_calls=0)
+            counts=generated_role_counts(config,self._story(production),novelty_calls=0)
             roles=[role for role,count in counts.items() for _ in range(count)]
         elif not story_workflow and production.format not in {'edits','autocut'} and effective_llm_config(config,'director').model:
             roles=['director']
@@ -775,7 +797,10 @@ class AutoTubeService:
             if kind=='long': story=story.model_copy(update={'orientation':'landscape'})
             elif kind=='short': story=story.model_copy(update={'orientation':'portrait'})
             return story
-        story=StoryConfig.model_validate(production.story)
+        story=production.story_settings()
+        lower=story.target_duration_seconds-story.duration_tolerance_seconds if story.duration_mode=='exact' else story.duration_min_seconds if story.duration_mode=='range' else production.target_duration_seconds
+        if lower<production.target_duration_seconds:
+            raise ValueError('Дополнительный точный режим/диапазон Story допускает выпуск короче минимума канала. Согласуйте настройки длительности; текст и режим не изменены автоматически.')
         updates={'output_resolution':story.output_resolution,'orientation':story.orientation,'mode':'faceless' if production.format=='faceless' else 'story'}
         if updates['output_resolution']=='360p': raise ValueError('Story export starts at 480p')
         if production.master_prompt and not story.script_text and not story.idea:
@@ -874,6 +899,14 @@ class AutoTubeService:
             base=production.project_config.copy()
             base.update(mode=production.format,resolution=2160 if production.resolution=='4K' else int(production.resolution.rstrip('p')),format={'horizontal':'16:9','vertical':'9:16','square':'1:1'}[production.aspect_ratio])
             film_pipeline=production.format in {'edits','autocut'}
+            if production.format=='edits':
+                edits=base.get('edits',{})
+                maximum=edits.get('max_duration') or 14400
+                if maximum<production.target_duration_seconds:
+                    raise ValueError('The explicit Edits maximum is shorter than the channel minimum; review these duration settings before rendering.')
+                base['edits']={**edits,'target_duration':None,
+                    'min_duration':production.target_duration_seconds,'max_duration':maximum,'duration_priority':'completion'}
+                base['automation']={**base.get('automation',{}),'target_duration':production.target_duration_seconds}
             semantic=bool(effective_llm_config(config,'director').model) and not film_pipeline
             if not base.get('clips'):base['clips']=self._select_sources(episode,production,all_available=semantic or film_pipeline,reserve=not semantic and not film_pipeline)
             elif not semantic and not film_pipeline:self._reserve_source_clips(episode,base['clips'])
@@ -895,7 +928,14 @@ class AutoTubeService:
                 self._reserve_source_clips(episode,base['clips'])
             elif config.editorial_review.enabled: raise ValueError('Editorial source review requires a configured LLM and imported source transcripts')
             model=ProjectConfig.model_validate(base)
-            return {'mode':production.format,'kind':'autocut' if production.format=='autocut' else 'automatic','config':model.model_dump()}
+            if not film_pipeline:
+                from studio.timeline import build_timeline
+                timeline=build_timeline(model,self._source_assets().get)
+                if timeline.final_duration+1e-6<production.target_duration_seconds:
+                    raise ValueError('Selected complete source material is shorter than the minimum after speed and transitions. Add source material or lower the minimum; no padding was added.')
+            # Nonfilm clips were already selected and validated above. Running
+            # the automatic planner again would truncate them to its old target.
+            return {'mode':production.format,'kind':'autocut' if production.format=='autocut' else 'automatic' if film_pipeline else 'export','config':model.model_dump()}
         if production.format=='faceless' and production.project_config:
             base=production.project_config|{'mode':'faceless'}
             if effective_llm_config(config,'writer').model and not base.get('faceless',{}).get('script'):
@@ -953,14 +993,16 @@ class AutoTubeService:
                     if used_end<end: replacement.append((used_end,end))
                 ranges=replacement
             for begin,end in ranges:
-                length=min(end-begin,remaining)
+                # A minimum is not a cut point. Keep the complete available
+                # interval, including its ending, even when it exceeds it.
+                length=end-begin
                 if length<=.05: continue
                 clips.append({'asset_id':ident,'start':begin,'end':begin+length,'speed':1})
                 remaining-=length
-                if remaining<.05: break
-            if remaining<.05: break
-        if not all_available and remaining>production.target_duration_seconds*.2:
-            raise ValueError('Not enough unused source material for the target duration. Add new videos or shorten the episode.')
+                if remaining<=1e-6: break
+            if remaining<=1e-6: break
+        if not all_available and remaining>1e-6:
+            raise ValueError('Not enough unused source material for the minimum duration. Add new videos or lower the minimum; no repeated material or filler was added.')
         if not clips: raise ValueError('No unused source material remains; add new videos')
         if reserve: self._reserve_source_clips(episode,clips)
         return clips
@@ -987,6 +1029,8 @@ class AutoTubeService:
         atomic_json(plan_path,existing|{'clips':clips,'provenance':provenance})
 
     def _dispatch(self,episode):
+        if episode['channel'] in self.setting('retired_channel_ids',[]):
+            raise ValueError('Профиль канала удалён; новые задания для него отключены.')
         try:
             self._update(episode['id'],state='running',attempts=episode['attempts']+1,error=None,
                          started_at=episode.get('started_at') or now_iso(),next_attempt_at=0)
@@ -1024,8 +1068,9 @@ class AutoTubeService:
     def start_story(self,channel_id=None,story_config=None):
         if isinstance(story_config,dict) and story_config.get('generation_policy')=='cache_only':
             raise ValueError('Пересборка только из готовых материалов пока доступна во вкладке Story. AutoTube не запускал редакционные запросы или новое задание.')
-        config=self.config(); channel=next((c for c in config.channels if c.id==(channel_id or config.channels[0].id)),None)
-        if not channel: raise ValueError('Channel was not found')
+        config=self.config(); selected_id=channel_id or (config.channels[0].id if config.channels else None)
+        channel=next((c for c in config.channels if c.id==selected_id),None)
+        if not channel: raise ValueError('Создайте локальный профиль канала перед запуском выпуска.')
         config,channel=self.channel_config(channel.id,config)
         production=config.production.model_copy(deep=True)
         if story_config is not None:
@@ -1033,6 +1078,7 @@ class AutoTubeService:
             from studio.creative_policies import inherit_profile
             story=inherit_profile(self._story(production),StoryConfig.model_validate(story_config),source='episode_override')
             production.story=story.model_dump(); production.resolution=story.output_resolution; production.aspect_ratio={'landscape':'horizontal','portrait':'vertical','square':'square'}[story.orientation]
+            if story.duration_mode=='minimum':production.target_duration_seconds=story.duration_min_seconds
         production.format='story'
         # One-off Story is local output, irrespective of the channel publishing setting.
         config=config.model_copy(deep=True); config.publishing.enabled=False
@@ -1335,6 +1381,8 @@ class AutoTubeService:
             except (ValueError,FileNotFoundError) as exc: self.log('Thumbnail: '+str(exc),'error')
 
     def _publish(self,episode,config,now):
+        # A scheduler snapshot may predate deletion in the API process.
+        config=self.config()
         frozen=json.loads(episode['config'])
         if frozen.get('publish_policy','never' if episode['slot'].startswith(('manual:','demo:','test:')) else 'scheduled')!='scheduled': raise PublicationBlocked('This episode has a permanent no-publication policy')
         channel=next((c for c in config.channels if c.id==episode['channel'] and c.enabled),None)
@@ -1366,6 +1414,7 @@ class AutoTubeService:
 
     def retry(self,ident):
         episode=self.episode(ident)
+        if episode['channel'] in self.setting('retired_channel_ids',[]):raise ValueError('Профиль канала удалён. История и готовые файлы сохранены; новые задания для него отключены.')
         if episode['state'] in {'upload_uncertain','upload_blocked'}: raise ValueError('Check YouTube Studio before resuming an uncertain upload; creating a duplicate is blocked')
         if episode['state'] not in {'failed','blocked'}: raise ValueError('Only failed or blocked episodes can be retried')
         journal=self.directory/'episodes'/ident/'upload_state.json'
@@ -1398,8 +1447,10 @@ class AutoTubeService:
 
     def _finish_metadata(self):
         # Called only by the scheduler worker, never by a GET endpoint.
+        retired=set(self.setting('retired_channel_ids',[]))
         with self.db() as db: episodes=[dict(row) for row in db.execute("SELECT * FROM episodes WHERE state IN ('ready','waiting_metadata') AND channel<>'demo' AND next_attempt_at<=?",(time.time(),))]
         for episode in episodes:
+            if episode['channel'] in retired:continue
             directory=self.directory/'episodes'/episode['id']; checkpoint=directory/'metadata-finalized.json'
             frozen=json.loads(episode['config']); config=AutoTubeConfig.model_validate(frozen['config']); production=Production.model_validate(frozen['production'])
             if checkpoint.exists():
@@ -1449,7 +1500,7 @@ class AutoTubeService:
         from studio.runtime import ffmpeg
         destination=self.directory/'episodes'/episode['id']/'thumbnail.jpg'
         destination.parent.mkdir(parents=True,exist_ok=True)
-        subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-nostdin','-y','-i',str(self.video_file(episode['id'])),'-frames:v','1','-vf','scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2','-q:v','3',str(destination)],check=True,capture_output=True,timeout=30)
+        run_process([ffmpeg(),'-hide_banner','-loglevel','error','-nostdin','-y','-i',str(self.video_file(episode['id'])),'-frames:v','1','-vf','scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2','-q:v','3',str(destination)],check=True,capture_output=True,timeout=30)
 
     def thumbnail_file(self,ident):
         episode=self.episode(ident); job=self.get_job(episode['job_id']) if episode.get('job_id') else None

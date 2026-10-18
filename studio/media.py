@@ -1,6 +1,8 @@
 """Validate imported media and decode finished output before showing success."""
 from __future__ import annotations
 
+from .processes import run as run_process
+
 import json
 from pathlib import Path
 import re
@@ -71,7 +73,7 @@ def probe(path: Path) -> dict:
     if suffix not in VIDEO_EXTENSIONS | AUDIO_EXTENSIONS:
         raise ValueError(f"Неподдерживаемый формат: {suffix}")
     try:
-        result = subprocess.run([ffprobe(), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
+        result = run_process([ffprobe(), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
                                 capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
     except subprocess.TimeoutExpired as exc:
         raise ValueError("ffprobe не завершил проверку за 30 секунд.") from exc
@@ -122,7 +124,7 @@ def verify_video(path: Path, ctx=None) -> dict:
     if ctx:
         check = ctx.run(command)
     else:
-        check = subprocess.run(command, capture_output=True, timeout=max(60, info["duration"] * 4))
+        check = run_process(command, capture_output=True, timeout=max(60, info["duration"] * 4))
         if check.returncode:
             raise ValueError("Не удалось декодировать готовое видео: " + check.stderr.decode(errors="replace")[-500:])
     diagnostic = check.stderr.decode("utf-8", "replace") if isinstance(check.stderr, bytes) else check.stderr or ""

@@ -1,6 +1,8 @@
 """Bounded CPU composition evidence. No network, identity recognition or AI claims."""
 from __future__ import annotations
 
+from .processes import run as run_process
+
 from functools import lru_cache
 import csv
 import hashlib
@@ -45,7 +47,7 @@ def capabilities():
     executable = shutil.which("tesseract")
     if executable:
         try:
-            result = subprocess.run([executable, "--list-langs"], capture_output=True, text=True, timeout=3, check=True)
+            result = run_process([executable, "--list-langs"], capture_output=True, text=True, timeout=3, check=True)
             lines = result.stdout.splitlines()
             languages = sorted(line.strip() for line in lines[1:] if line.strip().replace("_", "").isalnum())
             folder = lines[0].split('"')[1] if lines and '"' in lines[0] else ""
@@ -94,7 +96,7 @@ def _measure(source, available, ctx=None):
     if available["ocr"]["available"]:
         encoded = io.BytesIO(); image.save(encoded, format="PNG")
         try:
-            result = subprocess.run([shutil.which("tesseract"), "stdin", "stdout", "--psm", "11", "-l", "eng", "tsv"],
+            result = run_process([shutil.which("tesseract"), "stdin", "stdout", "--psm", "11", "-l", "eng", "tsv"],
                                     input=encoded.getvalue(), capture_output=True, timeout=4, check=True,
                                     env={**os.environ, "OMP_THREAD_LIMIT": "1"})
             groups = {}

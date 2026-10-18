@@ -172,9 +172,11 @@ class CourseRepository:
         research=None
         ready=None
         proposal_job_id=None
+        proposal_source={'kind':'local_template','template_count':len(briefs),'user_brief_used':bool(text),
+                         'measured_references':len(assets),'youtube_observations_used':False}
         if method=='api':
             from .niche_research import NicheResearch
-            research=NicheResearch(self.service).latest(channel_id)
+            research=NicheResearch(self.service).for_proposal(channel_id)
             if research and research.get('research_scope')=='discovery':
                 from .course_feasibility import assess_course, configuration_fingerprint
                 if not research.get('selection_ready'):
@@ -188,6 +190,9 @@ class CourseRepository:
             production=(channel.production or config.production).model_copy(deep=True)
             from .config import effective_llm_config
             effective=effective_llm_config(config,'editor')
+            proposal_source={'kind':'editor_model','provider':effective.provider,'model':effective.model,
+                             'youtube_observations_used':bool(research and research.get('items')),
+                             'research_id':research['id'] if research else None}
             operation=hashlib.sha256(json.dumps({'course_schema_version':2,'channel':channel_id,'mode':mode,'text':text,'references':[a['hash'] for a in assets],'model':effective.model,'base_url':effective.base_url,'preferences':channel.niche.reference_preferences,'primary':channel.niche.primary_asset_id,'rejected_versions':[row['version'] for row in rejected],'research_id':research.get('id') if research else None,'production_sha256':ready['configuration_sha256'] if ready else None},sort_keys=True).encode()).hexdigest()
             episode={'id':'course-'+operation,'channel':channel_id,'kind':'custom'}
             proposal_job_id='autotube:'+episode['id']
@@ -234,7 +239,7 @@ class CourseRepository:
             version=current_version+1
             db.execute("UPDATE courses SET state='superseded' WHERE channel=? AND state='candidate'",(channel_id,))
             ident=uuid.uuid4().hex
-            db.execute('INSERT INTO courses(id,channel,version,state,profile,evidence,method,created,approved) VALUES(?,?,?,?,?,?,?,?,?)',(ident,channel_id,version,'candidate',json.dumps(profile,ensure_ascii=False),json.dumps({'mode':mode,'text':text,'references':evidence,'limitations':limitations,'replaces_rejected_versions':[row['version'] for row in rejected],**({'proposal_job_id':proposal_job_id} if proposal_job_id else {}),**({'production_feasibility':candidate_feasibility,'discovery_id':research['id']} if candidate_feasibility is not None else {})},ensure_ascii=False),method,stamp(),None))
+            db.execute('INSERT INTO courses(id,channel,version,state,profile,evidence,method,created,approved) VALUES(?,?,?,?,?,?,?,?,?)',(ident,channel_id,version,'candidate',json.dumps(profile,ensure_ascii=False),json.dumps({'mode':mode,'text':text,'references':evidence,'limitations':limitations,'proposal_source':proposal_source,'replaces_rejected_versions':[row['version'] for row in rejected],**({'proposal_job_id':proposal_job_id} if proposal_job_id else {}),**({'production_feasibility':candidate_feasibility,'discovery_id':research['id']} if candidate_feasibility is not None else {})},ensure_ascii=False),method,stamp(),None))
         if approve_if_trusted and channel.niche.trust_auto_selection and not channel.niche.require_initial_approval and (candidate_feasibility is None or candidate_feasibility['admissible']):
             self.approve(channel_id,ident,version,approval='explicit_trust_auto_selection')
         return self.state(channel_id)

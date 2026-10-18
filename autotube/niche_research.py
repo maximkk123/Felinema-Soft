@@ -100,6 +100,33 @@ class NicheResearch:
             row=db.execute('SELECT report FROM niche_research WHERE channel=? ORDER BY observed DESC LIMIT 1',(channel_id,)).fetchone()
         return json.loads(row['report']) if row else None
 
+    def for_proposal(self, channel_id):
+        """Use saved matching evidence; a manual proposal never starts research."""
+        _, channel = self.service.channel_config(channel_id)
+        settings = channel.niche
+        report = self.latest(channel_id)
+        # "off" disables automatic refresh, not an explicitly collected report.
+        # Every report actually sent to the editor must match the current setup.
+        if report is None and settings.research_mode != 'youtube':
+            return None
+        matching = bool(report and report.get('items')
+                        and report.get('region') == settings.research_region
+                        and report.get('language') == channel.language.split('-')[0].lower()
+                        and report.get('research_scope', 'sample') == settings.research_scope)
+        if matching:
+            observed = datetime.fromisoformat(report['observed_at'])
+            age = datetime.now(timezone.utc) - observed
+            matching = timedelta() <= age < timedelta(hours=settings.research_refresh_hours)
+        if matching and settings.research_scope == 'discovery':
+            options = report.get('discovery_options', {})
+            matching = (options.get('max_queries') == settings.research_max_queries
+                        and options.get('max_quota_units') == settings.research_max_quota_units)
+        if not matching:
+            raise ValueError('Для выбора по данным YouTube нужны свежие наблюдения с текущими регионом, языком и глубиной поиска. '
+                             'В разделе «Исследование по данным YouTube» получите примеры или исследуйте темы, затем повторите предложение. '
+                             'Модель не вызвана; исследование автоматически не запускалось.')
+        return report
+
     def collect(self,channel_id,*,query='',region='US',language='en',max_results=12,_request_budget=None,_save=True):
         if not isinstance(query,str) or len(query)>200:raise ValueError('Поисковый запрос должен быть строкой до 200 символов')
         if not isinstance(region,str) or not re.fullmatch('[A-Z]{2}',region):raise ValueError('Нужен двухбуквенный регион YouTube')

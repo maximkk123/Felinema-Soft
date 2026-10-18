@@ -1,0 +1,24 @@
+.provider-packs { min-width: 0; }
+.provider-packs > p { line-height: 1.6; }
+.pack-actions { flex-wrap: wrap; margin: 16px 0; }
+.pack-actions .text-button { display: inline-flex; align-items: center; gap: 5px; }
+.pack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.pack-card { padding: 18px; min-width: 0; overflow-wrap: anywhere; }
+.pack-card h3 { margin: 12px 0; font-size: 19px; }
+.pack-card h4 { margin: 16px 0 8px; }
+.pack-card p, .pack-addons p { line-height: 1.6; }
+.pack-card-heading, .pack-requirement-heading { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.pack-requirement-heading small { display: block; color: var(--muted); margin-top: 5px; }
+.pack-composition > summary { cursor: pointer; padding: 10px 0; }
+.pack-requirements { list-style: none; padding: 0; margin: 0; }
+.pack-requirement { border-top: 1px solid #45563a; padding: 14px 0; }
+.pack-requirement p { margin: 7px 0; }
+.pack-price { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+.pack-price > span { color: var(--muted); }
+.pack-steps { padding-left: 20px; font-size: 12px; line-height: 1.6; }
+.pack-steps li + li { margin-top: 6px; }
+.pack-addons { margin-top: 26px; }
+.pack-addons > .pack-requirements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+@media (max-width: 760px) {
+  .pack-grid, .pack-addons > .pack-requirements { grid-template-columns: minmax(0, 1fr); }
+}

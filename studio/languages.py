@@ -7,6 +7,7 @@ from __future__ import annotations
 import os,re,shutil,subprocess
 from pathlib import Path
 from .providers import ProviderError
+from .processes import run as run_process
 
 _NAMES={
  'ru':('Русский','Russian','Русский'),'be':('Белорусский','Belarusian','Беларуская'),'uk':('Украинский','Ukrainian','Українська'),
@@ -61,9 +62,23 @@ def base_language(locale:str)->str:
 def espeak_executable():
     configured=os.environ.get('FELINEMA_ESPEAK')
     from .paths import resource_root
-    candidates=[configured,shutil.which('espeak-ng'),shutil.which('espeak'),
-                '/workspace/.system/bin/espeak-ng',str(resource_root()/'desktop'/'bin'/'espeak-ng.exe')]
+    candidates=[configured,str(resource_root()/'desktop'/'bin'/'espeak-ng.exe'),
+                shutil.which('espeak-ng'),shutil.which('espeak'),'/workspace/.system/bin/espeak-ng']
     return next((str(Path(path).resolve()) for path in candidates if path and Path(path).is_file()),None)
+
+
+def espeak_invocation(executable):
+    """Keep native eSpeak's narrow data paths relative to a Unicode-safe cwd."""
+    executable=Path(executable).resolve()
+    folder=executable.parent
+    for data in (folder/'espeak-ng-data',folder/'share/espeak-ng-data',folder.parent/'share/espeak-ng-data'):
+        if (data/'phondata').is_file():
+            # Python sets cwd with the Windows wide API. eSpeak 1.52 uses
+            # getenv/stat/FindFirstFileA internally: an absolute Unicode data
+            # path can lose characters. --path must precede --voices, which
+            # initializes the engine immediately while parsing its options.
+            return [str(executable),'--path=.'],data.parent
+    return [str(executable)],None
 
 
 def local_voices():
@@ -73,7 +88,8 @@ def local_voices():
     try:
         # eSpeak's catalogue is UTF-8 even when Windows' preferred encoding is
         # cp1252. Explicit decoding prevents a reader-thread failure/None stdout.
-        result=subprocess.run([executable,'--voices'],capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=10,check=True)
+        command,cwd=espeak_invocation(executable)
+        result=run_process([*command,'--voices'],cwd=cwd,stdin=subprocess.DEVNULL,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=10,check=True)
     except (OSError,subprocess.SubprocessError):
         return []
     voices=[]

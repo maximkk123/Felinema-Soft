@@ -30,6 +30,7 @@ import { FilmControls } from "./FilmControls";
 import { OverlayControls } from "./OverlayControls";
 import { Story } from "./Story";
 import { api } from "./api";
+import { ProviderPacksButton } from "./ProviderPacks";
 const titles: Record<string, string> = {
   edits: "Из материала — в момент",
   general: "Один кадр. Несколько взглядов",
@@ -182,10 +183,10 @@ export function Editor({
             </button>
           )}
         </div>
-        <span className="badge sage">
+        <div className="inline-actions"><ProviderPacksButton mode={mode} /><span className="badge sage">
           ●{" "}
           {mode === "general" ? "Экспорт без API · FFmpeg" : "Локальный движок"}
-        </span>
+        </span></div>
       </div>
       <div className="compact-tabs">
         {[
@@ -873,8 +874,21 @@ export function Editor({
                   ["file", "Файл SRT / ASS"],
                   ["asr", "Локальное распознавание"],
                 ]}
-                onChange={(v) => patch("subtitles", { source: v })}
+                onChange={(v) => patch("subtitles", {
+                  source: v,
+                  ...(v === "file" || v === "asr" ? { cue_timing: "source" } : {}),
+                })}
               />
+              {c.subtitles.source !== "asr" && <Select
+                label="Таймкоды текста"
+                value={c.subtitles.cue_timing || "timeline"}
+                options={[
+                  ["source", "Исходное видео"],
+                  ["timeline", "Монтаж до переходов"],
+                  ["final", "Готовый ролик"],
+                ]}
+                onChange={(v) => patch("subtitles", { cue_timing: v })}
+              />}
               {c.subtitles.source === "file" && (
                 <Select
                   label="Файл субтитров"

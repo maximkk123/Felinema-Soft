@@ -48,10 +48,16 @@ class CoursePreview:
         story = service._story(production, global_config=config)
         count = min(4, story.generation_count)
         updates = {'target_duration_seconds': min(30, story.target_duration_seconds), 'generation_count': count}
+        if story.duration_mode=='minimum':
+            updates['duration_min_seconds']=min(30,story.duration_min_seconds)
+            production.target_duration_seconds=updates['duration_min_seconds']
         if story.story_blocks:
             blocks = story.story_blocks[:count]
             updates.update(story_blocks=[block.model_dump() for block in blocks],
                            script_text='\n\n'.join(block.text for block in blocks), duration_mode='natural')
+        if story.input_mode=='script' and not story.adapt_script:
+            updates.update(duration_mode='minimum',duration_min_seconds=1,target_duration_seconds=1)
+            production.target_duration_seconds=1
         story = StoryConfig.model_validate(story.model_dump() | updates)
         story = apply_approved_course(story, candidate, language=channel.language, instruction=production.master_prompt)
         production.story = story.model_dump()

@@ -423,7 +423,11 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     @app.get("/api/story/defaults")
     def story_defaults():
         from autotube.models import StoryConfig
-        return StoryConfig().model_dump(mode="json")
+        # New projects use a minimum. The schema retains natural timing for
+        # existing saved/API projects that never selected a duration constraint.
+        defaults = StoryConfig()
+        return defaults.model_copy(update={'duration_mode': 'minimum',
+            'duration_min_seconds': defaults.target_duration_seconds}).model_dump(mode="json")
 
     from .creative_policies import register_creative_policy_api
     register_creative_policy_api(app)
@@ -565,6 +569,8 @@ def create_app(data_dir: str | Path | None = None) -> FastAPI:
     app.include_router(auto_router)
     from .provider_api import create_router as provider_router
     app.include_router(provider_router(directory, store))
+    from .provider_packs import create_router as provider_packs_router
+    app.include_router(provider_packs_router(directory, auto_router.service))
     from .gemini_policy import create_router as gemini_policy_router
     app.include_router(gemini_policy_router(directory))
     from .publishing_api import create_router as publishing_router

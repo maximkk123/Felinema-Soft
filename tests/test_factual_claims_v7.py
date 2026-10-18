@@ -39,8 +39,8 @@ def claims(script=TEXT,**changes):
          'support':'supported','citations':[{'source_id':'S1','quote':quote,'excerpt_start':EXCERPT.index(quote),'excerpt_end':len(EXCERPT)}]}]}|changes)
 
 
-def factual_setup(tmp_path, *, manual_claims=True, **policy_changes):
-    service,config,_,_=configured(tmp_path,count=1,seconds=12,review=True,retries=0)
+def factual_setup(tmp_path, *, manual_claims=True, minimum_seconds=12, **policy_changes):
+    service,config,_,_=configured(tmp_path,count=1,seconds=minimum_seconds,review=True,retries=0)
     raw=config.production.model_dump()|{'fiction':False,'story':config.production.story|{'input_mode':'script','script_source':'user','script_text':TEXT,'adapt_script':False,'idea':'','output_resolution':'480p'}}
     raw['factual']={'source_mode':'provided','sources':[source().model_dump()],
                     'provided_claims':claims().model_dump() if manual_claims else None}|policy_changes
@@ -204,7 +204,9 @@ def test_actual_api_reports_sensitive_block_without_mutation_or_calls(tmp_path):
 
 
 def test_real_local_render_and_durable_claim_report(tmp_path,monkeypatch):
-    service,config,episode,workflow=factual_setup(tmp_path)
+    # This short authored evidence fixture tests claim integrity and a complete
+    # render; it does not contain twelve seconds of speech to meet that minimum.
+    service,config,episode,workflow=factual_setup(tmp_path,minimum_seconds=1)
     calls=response_transport(monkeypatch,respondent)
     payload=service._payload(episode)
     assert payload['config']['script_text']==TEXT and len(calls)==2

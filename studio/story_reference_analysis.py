@@ -1,6 +1,8 @@
 """Content-addressed, interval-aware evidence; measurements never invent semantics."""
 from __future__ import annotations
 
+from .processes import popen as popen_process
+
 import hashlib
 import json
 import re
@@ -114,7 +116,7 @@ class _Session:
     def run(self, args):
         self.check_cancel()
         with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
-            process = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
+            process = popen_process(args, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr)
             try:
                 while process.poll() is None:
                     self.check_cancel()

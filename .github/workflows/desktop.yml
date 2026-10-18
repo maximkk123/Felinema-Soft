@@ -95,17 +95,6 @@ jobs:
           FELINEMA_OUTCOME_PYTHON: ${{ steps.python.outcome }}
           FELINEMA_OUTCOME_NODE: ${{ steps.node.outcome }}
           FELINEMA_OUTCOME_UV: ${{ steps.uv.outcome }}
-          FELINEMA_OUTCOME_DEPENDENCIES: ${{ steps.dependencies.outcome }}
-          FELINEMA_OUTCOME_VERSION: ${{ steps.version.outcome }}
-          FELINEMA_OUTCOME_FRONTEND: ${{ steps.frontend.outcome }}
-          FELINEMA_OUTCOME_FFMPEG: ${{ steps.ffmpeg.outcome }}
-          FELINEMA_OUTCOME_VOICE: ${{ steps.voice.outcome }}
-          FELINEMA_OUTCOME_PYTEST: ${{ steps.pytest.outcome }}
-          FELINEMA_OUTCOME_PACKAGE: ${{ steps.package.outcome }}
-          FELINEMA_OUTCOME_API_SMOKE: ${{ steps.api_smoke.outcome }}
-          FELINEMA_OUTCOME_GUI_SMOKE: ${{ steps.gui_smoke.outcome }}
-          FELINEMA_OUTCOME_STORY_SMOKE: ${{ steps.story_smoke.outcome }}
-          FELINEMA_OUTCOME_PREPARE_ARTIFACTS: ${{ steps.prepare_artifacts.outcome }}
         run: python scripts/release_progress.py --kind windows --phase before-dependencies --directory "$env:RUNNER_TEMP/release-progress"
       - uses: actions/upload-artifact@v4
         with:
@@ -200,12 +189,6 @@ jobs:
           FELINEMA_OUTCOME_FRONTEND: ${{ steps.frontend.outcome }}
           FELINEMA_OUTCOME_FFMPEG: ${{ steps.ffmpeg.outcome }}
           FELINEMA_OUTCOME_VOICE: ${{ steps.voice.outcome }}
-          FELINEMA_OUTCOME_PYTEST: ${{ steps.pytest.outcome }}
-          FELINEMA_OUTCOME_PACKAGE: ${{ steps.package.outcome }}
-          FELINEMA_OUTCOME_API_SMOKE: ${{ steps.api_smoke.outcome }}
-          FELINEMA_OUTCOME_GUI_SMOKE: ${{ steps.gui_smoke.outcome }}
-          FELINEMA_OUTCOME_STORY_SMOKE: ${{ steps.story_smoke.outcome }}
-          FELINEMA_OUTCOME_PREPARE_ARTIFACTS: ${{ steps.prepare_artifacts.outcome }}
         run: python scripts/release_progress.py --kind windows --phase before-tests --directory "$env:RUNNER_TEMP/release-progress"
       - uses: actions/upload-artifact@v4
         with:
@@ -279,25 +262,33 @@ jobs:
       - name: Free Story using only packaged engines and voice
         id: story_smoke
         timeout-minutes: 6
-        run: uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir "$env:RUNNER_TEMP/felinema-story"
+        shell: pwsh
+        run: |
+          $portableRoot = Join-Path $env:RUNNER_TEMP 'Felinema переносная версия'
+          Copy-Item -LiteralPath 'dist/Felinema' -Destination $portableRoot -Recurse
+          & .venv\Scripts\python.exe -m desktop.verify_package --binary "$portableRoot/Felinema.exe" --data-dir "$env:RUNNER_TEMP/felinema-story/Данные пользователя" --require-unicode-paths
+          if ($LASTEXITCODE -ne 0) { throw 'Portable Russian voice and Story regression failed' }
       - name: Install the Windows setup and verify the installed application
-        timeout-minutes: 5
+        timeout-minutes: 8
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $version = python scripts/check_version.py
           if ($LASTEXITCODE -ne 0) { throw 'Installer version is inconsistent' }
           $installer = (Resolve-Path "dist/Felinema-$version-Windows-x64-Setup.exe").Path
-          $installRoot = Join-Path $env:RUNNER_TEMP 'felinema-installed'
+          $installRoot = Join-Path $env:RUNNER_TEMP 'Felinema установленная версия'
           $installLog = Join-Path $env:RUNNER_TEMP 'installer-smoke.log'
-          $dataRoot = Join-Path $env:RUNNER_TEMP 'felinema-installed-data'
+          $dataRoot = Join-Path $env:RUNNER_TEMP 'felinema-installed-data/Данные пользователя'
           $setup = Start-Process -FilePath $installer -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$installRoot`"","/LOG=`"$installLog`"") -Wait -PassThru
           if ($setup.ExitCode -ne 0) { throw "Windows installer failed: $($setup.ExitCode)" }
           $installed = @(Get-ChildItem (Join-Path $installRoot 'releases') -Filter Felinema.exe -Recurse)
           if ($installed.Count -ne 1) { throw 'Installer did not produce exactly one application release' }
           $startup = Start-Process -FilePath $installed[0].FullName -ArgumentList @('--headless-check','--data-dir',"`"$dataRoot`"") -Wait -PassThru
           if ($startup.ExitCode -ne 0) { throw "Installed application startup failed: $($startup.ExitCode)" }
-          @{schema=1;version=$version;installer_sha256=(Get-FileHash $installer -Algorithm SHA256).Hash.ToLower();setup_exit_code=$setup.ExitCode;headless_exit_code=$startup.ExitCode} | ConvertTo-Json | Set-Content (Join-Path $env:RUNNER_TEMP 'installer-smoke.json')
+          & .venv\Scripts\python.exe -m desktop.verify_package --binary $installed[0].FullName --data-dir $dataRoot --require-unicode-paths --proof-name installed-story-verification.json
+          if ($LASTEXITCODE -ne 0) { throw 'Installed Russian voice and Story regression failed' }
+          $storyProof = Join-Path $dataRoot 'installed-story-verification.json'
+          @{schema=1;version=$version;installer_sha256=(Get-FileHash $installer -Algorithm SHA256).Hash.ToLower();setup_exit_code=$setup.ExitCode;headless_exit_code=$startup.ExitCode;installed_story_sha256=(Get-FileHash $storyProof -Algorithm SHA256).Hash.ToLower()} | ConvertTo-Json | Set-Content (Join-Path $env:RUNNER_TEMP 'installer-smoke.json')
       - name: Prepare verified Windows release artifacts
         id: prepare_artifacts
         if: startsWith(github.ref, 'refs/tags/v')
@@ -347,14 +338,14 @@ jobs:
             ${{ runner.temp }}/windows-build.log
             ${{ runner.temp }}/installer-smoke.json
             ${{ runner.temp }}/installer-smoke.log
-            ${{ runner.temp }}/felinema-installed-data/logs
+            ${{ runner.temp }}/felinema-installed-data
             ${{ runner.temp }}/release-progress/*.json
           if-no-files-found: warn
 
   source:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -371,7 +362,21 @@ jobs:
         with:
           enable-cache: true
       - name: Install local media engines
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+          # Match the stable engine that passed the complete v0.9.3 recovery.
+          # Ubuntu's older FFmpeg changes frame-level native composition output.
+          asset=ffmpeg-n8.1.3-18-g46d899d7a0-linux64-gpl-8.1.tar.xz
+          curl --fail --location --retry 2 "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-10-17-20-51/$asset" -o "$RUNNER_TEMP/$asset"
+          echo "44a434bd1b3f98ab92f8e6545b17fc64c2e8af508688c912eb4e8447c115680c  $RUNNER_TEMP/$asset" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/source-ffmpeg"
+          tar -xJf "$RUNNER_TEMP/$asset" -C "$RUNNER_TEMP/source-ffmpeg" --strip-components=1
+          echo "19db849412a987cbe085084a35f29294cd3bb2f6bf216a9c36d6223a52eb134b  $RUNNER_TEMP/source-ffmpeg/bin/ffmpeg" | sha256sum --check --strict
+          echo "45440199eda686b15baf2a844b5366ce5521b47997b31017246378710e91cbeb  $RUNNER_TEMP/source-ffmpeg/bin/ffprobe" | sha256sum --check --strict
+          echo "FELINEMA_FFMPEG=$RUNNER_TEMP/source-ffmpeg/bin/ffmpeg" >> "$GITHUB_ENV"
+          echo "FELINEMA_FFPROBE=$RUNNER_TEMP/source-ffmpeg/bin/ffprobe" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/source-ffmpeg/bin" >> "$GITHUB_PATH"
       - run: uv sync --frozen --extra dev --extra vision --extra asr
       - name: Verify immutable version identity
         run: python scripts/check_version.py --tag "$GITHUB_REF_NAME"
@@ -381,7 +386,8 @@ jobs:
           npm ci
           npm run build
       - name: Python and real local media checks
-        run: uv run --no-sync pytest -q --junitxml="$RUNNER_TEMP/source-tests.xml"
+        timeout-minutes: 47
+        run: timeout --signal=TERM --kill-after=15s 45m .venv/bin/python -m pytest -vv --timeout=180 --timeout-method=thread --basetemp="$RUNNER_TEMP/source-pytest" --junitxml="$RUNNER_TEMP/source-tests.xml"
       - name: Verify source API and worker startup
         run: uv run --no-sync python -m desktop.app --headless-check --data-dir "$RUNNER_TEMP/felinema-source-smoke"
       - name: Build source archive and bind checks to tag

@@ -1,6 +1,8 @@
 """Mode-specific, read-only environment diagnostics; never installs or calls APIs."""
 from __future__ import annotations
 
+from .processes import run as run_process
+
 import argparse
 import importlib.metadata
 import importlib.util
@@ -28,14 +30,14 @@ def diagnose(mode="export", *, model_path="", ltx_python="", ltx_model="", devic
     for name,resolver in [("ffmpeg",ffmpeg),("ffprobe",ffprobe)]:
         try:
             path=resolver()
-            result=subprocess.run([path,"-version"],capture_output=True,text=True,timeout=15,check=False)
+            result=run_process([path,"-version"],capture_output=True,text=True,timeout=15,check=False)
             record(name,result.returncode==0,result.stdout.splitlines()[0] if result.stdout else "Не удалось получить версию")
             if result.returncode==0: executables[name]=path
         except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
             record(name,False,redact(str(exc)))
     if "ffmpeg" in executables:
         for option, expected in [("-filters",["subtitles","overlay","xfade"]),("-encoders",["libx264","aac"])]:
-            result=subprocess.run([executables['ffmpeg'],"-hide_banner",option],capture_output=True,text=True,timeout=15,check=False)
+            result=run_process([executables['ffmpeg'],"-hide_banner",option],capture_output=True,text=True,timeout=15,check=False)
             names={line.split()[1] for line in result.stdout.splitlines() if len(line.split())>=2}
             for name in expected: record(name,result.returncode==0 and name in names,"FFmpeg "+option)
     if mode in {"desktop","story"}:
@@ -70,10 +72,10 @@ def diagnose(mode="export", *, model_path="", ltx_python="", ltx_model="", devic
                 command=[executables['ffmpeg'],"-nostdin","-v","error","-y","-f","lavfi","-i","testsrc2=size=320x180:rate=24:duration=1",
                          "-f","lavfi","-i","sine=frequency=440:duration=1","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-c:a","aac","-shortest",str(output)]
                 try:
-                    rendered=subprocess.run(command,capture_output=True,timeout=60,check=False)
-                    probe=subprocess.run([executables['ffprobe'],"-v","error","-show_streams","-of","json",str(output)],capture_output=True,timeout=15,check=False)
+                    rendered=run_process(command,capture_output=True,timeout=60,check=False)
+                    probe=run_process([executables['ffprobe'],"-v","error","-show_streams","-of","json",str(output)],capture_output=True,timeout=15,check=False)
                     streams=json.loads(probe.stdout).get('streams',[]) if probe.returncode==0 else []
-                    decoded=subprocess.run([executables['ffmpeg'],"-v","error","-i",str(output),"-f","null","-"],capture_output=True,timeout=30,check=False)
+                    decoded=run_process([executables['ffmpeg'],"-v","error","-i",str(output),"-f","null","-"],capture_output=True,timeout=30,check=False)
                     ok=rendered.returncode==probe.returncode==decoded.returncode==0 and {s['codec_type'] for s in streams}>={'video','audio'}
                     record("media-smoke",ok,{"video_audio_decode":ok,"fixture":"синтетический технический тест H.264/AAC, не демонстрация художественного качества"})
                 except (OSError,ValueError,subprocess.TimeoutExpired) as exc: record("media-smoke",False,type(exc).__name__)

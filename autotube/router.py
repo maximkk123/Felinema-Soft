@@ -376,8 +376,9 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
         from .models import StoryConfig
         try:
             if body.get('config'): return estimate_story(StoryConfig.model_validate(body['config']),data_dir=service.data_dir)
-            config=service.config(); channel=next((c for c in config.channels if c.id==body.get('channel_id',config.channels[0].id)),None)
-            if not channel: raise ValueError('Channel not found')
+            config=service.config(); selected_id=body.get('channel_id') or (config.channels[0].id if config.channels else None)
+            channel=next((c for c in config.channels if c.id==selected_id),None)
+            if not channel: raise ValueError('Создайте локальный профиль канала перед расчётом выпуска.')
             from .config import Production
             production=Production.model_validate(body['production']) if body.get('production') else (channel.production or config.production)
             return estimate_story(service._story(production,demo=config.mode=='demo'),data_dir=service.data_dir)
@@ -385,8 +386,8 @@ def create_router(data_dir:Path,enqueue,list_jobs,get_job,*,retry_job=None,list_
 
     @router.post('/story/local-status')
     def local_status():
-        import shutil
-        return {'offline_speech':bool(shutil.which('espeak') or shutil.which('espeak-ng')),'procedural_demo':True,'neural_animation':'Use Story local model diagnostics; GPU and separately installed model weights are required.'}
+        from studio.languages import local_voices
+        return {'offline_speech':bool(local_voices()),'procedural_demo':True,'neural_animation':'Use Story local model diagnostics; GPU and separately installed model weights are required.'}
 
     @router.post('/story/preset')
     def story_preset(body:dict=Body(...)):

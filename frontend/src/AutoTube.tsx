@@ -17,6 +17,7 @@ import { ChannelWorkspace } from "./ChannelWorkspace";
 import { VideoPreview } from "./VideoPreview";
 import { StorySourcePicker } from "./StorySourcePicker";
 import { LocalRoleControls, localRoleSelection } from "./LocalRoleControls";
+import { ProviderPacksButton } from "./ProviderPacks";
 const tabs = [
   ["overview", "Обзор"],
   ["production", "Производство"],
@@ -87,6 +88,21 @@ export function AutoTube({
     }
   };
   const episodes: Config[] = status.jobs || [];
+  const configuredStory = c.production?.story || {};
+  const minimumSeconds = c.production?.target_duration_seconds ?? configuredStory.duration_min_seconds ?? configuredStory.target_duration_seconds;
+  const productionStory = { ...configuredStory, ...(!["exact", "range"].includes(configuredStory.duration_mode)
+    ? { duration_mode: "minimum", duration_min_seconds: minimumSeconds, target_duration_seconds: minimumSeconds } : {}) };
+  const storyMinimum = (story: Config) => ["minimum", "range"].includes(story.duration_mode)
+    ? story.duration_min_seconds ?? story.target_duration_seconds
+    : story.duration_mode === "exact" ? Math.max(1, story.target_duration_seconds - (story.duration_tolerance_seconds ?? 0))
+    : story.target_duration_seconds;
+  const publishingChannels = (c.channels || []).filter((channel: Config) =>
+    (channel.publishing ?? c.publishing)?.enabled).length;
+  const channelFormats = [
+    ["story", "Story"], ["faceless", "Faceless"], ["edits", "Edits"],
+    ["autocut", "AutoCut"], ["general", "General"],
+  ].map(([id, label]) => ({ label, count: (c.channels || []).filter((channel: Config) =>
+    (channel.production ?? c.production)?.format === id).length })).filter(item => item.count > 0);
   return (
     <div className="autotube-workspace">
       <div className="modebar">
@@ -97,6 +113,7 @@ export function AutoTube({
           </h1>
         </div>
         <div className="inline-actions">
+          <ProviderPacksButton mode={tab === "production" ? c.production?.format || "all" : "all"} label="Наборы для AutoTube" />
           <span className={`badge ${status.running ? "sage" : ""}`}>
             ●{" "}
             {status.running
@@ -190,8 +207,10 @@ export function AutoTube({
             </div>
             <div className="panel overview-metrics">
               <div>
-                <span>ФОРМАТ</span>
-                <strong>{c.production?.format?.toUpperCase()}</strong>
+                <span>ФОРМАТЫ КАНАЛОВ</span>
+                {channelFormats.length ? channelFormats.map(({ label, count }) =>
+                  <strong key={label}>{label} <small>· {count}</small></strong>) : <strong>Нет каналов</strong>}
+                <small>По настройкам каждого канала; при отсутствии своего профиля используется формат по умолчанию.</small>
               </div>
               <div>
                 <span>КАНАЛЫ</span>
@@ -205,10 +224,13 @@ export function AutoTube({
                 <strong>${c.budget?.monthly_limit_usd}</strong>
               </div>
               <div>
-                <span>ПУБЛИКАЦИЯ</span>
+                <span>ПУБЛИКАЦИЯ YOUTUBE</span>
                 <strong>
-                  {c.publishing?.enabled ? "Включена" : "Локально"}
+                  {publishingChannels ? `Каналов: ${publishingChannels}` : "Выключена"}
                 </strong>
+                <small>{publishingChannels
+                  ? "Включена в настройках этих каналов. Загрузка требует подключения YouTube и запуска расписания; демо и тесты остаются на компьютере."
+                  : "Видео сохраняются только на компьютере. Публикация включается отдельно в настройках канала."}</small>
               </div>
             </div>
             <section className="panel form-card">
@@ -262,6 +284,11 @@ export function AutoTube({
         )}
         {tab === "production" && (
           <>
+            <section className="panel form-card">
+              <h3>Производство по умолчанию</h3>
+              <p className="microcopy">Эти формат и исходники используются каналами без собственного производственного профиля.
+                Формат отдельного канала меняется во вкладке «Каналы и календарь» → «Формат и исходники».</p>
+            </section>
             <div className="production-controls">
               <Select
                 label="Производственный формат"
@@ -308,19 +335,23 @@ export function AutoTube({
             {c.production.format === "story" ? (
               <>
               <StorySourcePicker episodes={episodes} job={job} onSelect={setSelectedStoryJob}
-                onLoadConfig={story => patch("production", { story })} />
+                onLoadConfig={story => patch("production", { story, target_duration_seconds: storyMinimum(story) })} />
               <Story
-                config={c.production.story}
-                onChange={(v) =>
+                config={productionStory}
+                onChange={(v) => {
+                  const story = { ...productionStory, ...v };
                   patch("production", {
-                    story: { ...c.production.story, ...v },
-                  })
-                }
+                    story,
+                    ...(["duration_mode", "target_duration_seconds", "duration_min_seconds", "duration_tolerance_seconds"].some(key => v[key] !== undefined)
+                      ? { target_duration_seconds: storyMinimum(story) } : {}),
+                  });
+                }}
                 onJob={onJob}
                 onError={onError}
                 job={selectedStoryJob}
                 assets={assets}
                 nested
+                allowNaturalDuration={false}
               />
               </>
             ) : (
@@ -338,15 +369,15 @@ export function AutoTube({
                     />
                   </Field>
                   <div className="fields-row">
-                    <NumberField
-                      label="Длительность выпуска, с"
+                    {c.production.format !== "autocut" && <NumberField
+                      label="Минимальная длительность выпуска, с"
                       value={c.production.target_duration_seconds}
                       min={1}
-                      max={1800}
+                      max={7200}
                       onChange={(v) =>
                         patch("production", { target_duration_seconds: v })
                       }
-                    />
+                    />}
                     <Select
                       label="Разрешение MP4"
                       value={c.production.resolution}
@@ -364,6 +395,17 @@ export function AutoTube({
                       onChange={(v) => patch("production", { aspect_ratio: v })}
                     />
                   </div>
+                  {c.production.format === "autocut" && <div className="fields-row">
+                    {([['min_duration', 'Минимум, с', 15], ['max_duration', 'Максимум, с', 60]] as const).map(([key, label, fallback]) =>
+                      <NumberField key={key} label={label} value={c.production.project_config?.autocut?.[key] ?? fallback} min={1} max={14400}
+                        onChange={value => patch("production", { project_config: { ...c.production.project_config,
+                          autocut: { ...c.production.project_config?.autocut, [key]: value } } })} />)}
+                  </div>}
+                  {c.production.format !== "autocut" && <p className="microcopy">
+                    Это нижняя граница: выпуск может быть длиннее, чтобы сохранить
+                    весь материал и завершение. Пустые паузы и обрезка ради
+                    указанного числа не используются.
+                  </p>}
                   <h3>Исходники из медиатеки</h3>
                   {assets
                     .filter((a) => a.category === "video")

@@ -1,6 +1,8 @@
 """Editor provider profiles and explicit, non-billable connection diagnostics."""
 from __future__ import annotations
 
+from .processes import run as run_process
+
 import copy
 import json
 import uuid
@@ -215,7 +217,8 @@ def create_router(directory:Path,store):
     @router.post('/voices/preview')
     def preview_voice(payload:dict=Body(...)):
         import hashlib,subprocess,os
-        from .languages import validate_voice,espeak_executable
+        from .languages import validate_voice,espeak_executable,espeak_invocation
+        from .system_voices import espeak_text_input,write_streamed_wave
         from .media import probe
         if set(payload)-{'provider','language','voice','text'}:raise ValueError('Неизвестный параметр образца голоса.')
         if payload.get('provider','local')!='local':
@@ -233,9 +236,9 @@ def create_router(directory:Path,store):
         if not cached:
             temporary=root/('preview-'+uuid.uuid4().hex+'.wav')
             try:
-                # Windows eSpeak truncates its filename arguments at 199 chars.
-                # A short relative filename also works under long data roots.
-                subprocess.run([executable,'-v',compatibility['voice'],'-s','165','-w',temporary.name,'--stdin'],cwd=temporary.parent,input=text.encode('utf-8'),capture_output=True,timeout=30,check=True)
+                command,cwd=espeak_invocation(executable)
+                spoken=run_process([*command,'-b','1','-v',compatibility['voice'],'-s','165','--stdin','--stdout'],cwd=cwd,input=espeak_text_input(text),capture_output=True,timeout=30,check=True)
+                write_streamed_wave(temporary,spoken.stdout)
                 metadata=probe(temporary)
                 if not metadata.get('has_audio') or not float(metadata.get('duration') or 0)>0:raise ProviderError('Локальный движок не создал корректный аудиообразец.')
                 os.replace(temporary,output)

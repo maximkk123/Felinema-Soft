@@ -119,12 +119,14 @@ def test_source_intervals_remain_reserved_after_failure(tmp_path):
     config=service.config(); production=config.production.model_copy(update={'format':'general','mode':'sources','source_asset_ids':['video'],'target_duration_seconds':20,'subtitles':False})
     episode=service._insert_episode('main','slot1','long',config,production)
     clips=service._select_sources(episode,production)
-    assert clips==[{'asset_id':'video','start':0.,'end':20.,'speed':1}]
+    assert clips==[{'asset_id':'video','start':0.,'end':30.,'speed':1}]
     service._update(episode['id'],state='failed')
     next_episode=service._insert_episode('main','slot2','long',config,production)
     with pytest.raises(ValueError,match='unused'): service._select_sources(next_episode,production)
     shorter=production.model_copy(update={'target_duration_seconds':10})
-    assert service._select_sources(next_episode,shorter)[0]['start']==20
+    # A minimum preserves the complete source ending, so the original whole
+    # interval remains reserved even after failure and for a smaller next job.
+    with pytest.raises(ValueError,match='unused'): service._select_sources(next_episode,shorter)
 
 
 class MemorySecrets:
@@ -211,7 +213,8 @@ def test_workflow_roles_review_off_no_search(tmp_path,monkeypatch):
     service,_=fake_service(tmp_path)
     config=service.config(); config.mode='live'; config.budget.paid_operations_approved=True; config.llm.model='configured-model'
     config.production.story['generation_count']=1  # This fixture intentionally supplies one complete story block.
-    config.production.story['target_duration_seconds']=30  # Long multipart writing has its own provider contract tests.
+    config.production.target_duration_seconds=30  # Long multipart writing has its own provider contract tests.
+    config.production.story.update(target_duration_seconds=30,duration_min_seconds=30)
     service.save_config(config.model_dump())
     episode=service._insert_episode('main','slot','custom',config,config.production)
     workflow=Workflow(service,episode,config,config.production)

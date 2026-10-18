@@ -18,6 +18,7 @@ import time
 from urllib.error import URLError
 from urllib.request import ProxyHandler, build_opener
 
+from studio.processes import run as run_process, popen as popen_process
 from studio.version import __version__ as VERSION
 LOG = logging.getLogger("felinema.desktop")
 
@@ -125,8 +126,7 @@ def prerequisites() -> None:
     for name, locate in (("FFmpeg", ffmpeg), ("ffprobe", ffprobe)):
         try:
             binary = locate()
-            subprocess.run([binary, "-version"], check=True, capture_output=True, timeout=10,
-                           creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
+            run_process([binary, "-version"], check=True, capture_output=True, timeout=10)
         except (OSError, subprocess.SubprocessError, RuntimeError) as exc:
             raise RuntimeError(f"{name} отсутствует или не запускается. Восстановите полную поставку приложения.") from exc
 
@@ -149,10 +149,9 @@ class EngineSession:
                 self.handles.append(log)
                 command = ([str(self.binary), "--engine", engine, "--data-dir", str(self.data), *arguments]
                            if self.binary else engine_command(engine, "--data-dir", str(self.data), *arguments))
-                process = subprocess.Popen(
+                process = popen_process(
                     command,
                     cwd=resource_root(), stdin=subprocess.DEVNULL, stdout=log, stderr=log,
-                    creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
                     start_new_session=os.name != "nt",
                 )
                 self.processes.append(process)
@@ -209,8 +208,7 @@ class EngineSession:
                 process.wait(timeout=max(.1, deadline - time.monotonic()))
             except subprocess.TimeoutExpired:
                 if os.name == "nt":
-                    subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True,
-                                   creationflags=subprocess.CREATE_NO_WINDOW)
+                    run_process(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True)
                 else:
                     try:
                         os.killpg(process.pid, signal.SIGKILL)

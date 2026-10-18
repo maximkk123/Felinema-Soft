@@ -42,7 +42,7 @@ def demo_config() -> StoryConfig:
         "Вечером кот Феликс вышел из уютного дома. "
         "Над морем тихо мерцал старый маяк. "
         "Феликс увидел огонёк и нашёл дорогу домой. "
-        "У камина его уже ждали друзья."), generation_count=4, target_duration_seconds=12,
+        "У камина его уже ждали друзья."), generation_count=4, target_duration_seconds=12, duration_mode="natural",
         animation_provider="demo", image_provider="demo", tts_provider="local", clip_seconds=3,
         output_resolution="720p", visual_style="cozy cinematic illustration", characters="Рыжий кот Феликс")
 
@@ -172,6 +172,9 @@ def _block_durations(config, scenes: list[dict], voices: list[dict]) -> list[flo
     durations = [float(target) if target is not None else raw for target, raw in zip(requested, measured)]
     current = sum(durations)
     prefix = round(config.hook.duration*config.fps)/config.fps if config.hook.mode != "off" and config.hook.duration_mode == "extend" else 0
+    if config.duration_mode == "minimum" and current + prefix + 1/48000 < config.duration_min_seconds:
+        raise ValueError(f"Полный текст длится {current+prefix:.1f} с, меньше минимума {config.duration_min_seconds:g} с. "
+                         "Добавьте содержательный текст или уменьшите минимум. Голос сохранён; тишина и повторы не добавлены.")
     if config.duration_mode == "exact":
         tolerance = config.duration_tolerance_seconds
         target = min(max(current+prefix, config.target_duration_seconds-tolerance), config.target_duration_seconds+tolerance)-prefix
@@ -220,10 +223,8 @@ def _phrases(text: str, limit: int = 86) -> list[str]:
 
 
 def _voice_executable():
-    configured = os.environ.get("FELINEMA_ESPEAK")
-    candidates = [configured, shutil.which("espeak-ng"), shutil.which("espeak"), "/workspace/.system/bin/espeak-ng",
-                  str(Path(__file__).resolve().parents[1] / "desktop" / "bin" / "espeak-ng.exe")]
-    return next((str(Path(p).resolve()) for p in candidates if p and Path(p).is_file()), None)
+    from studio.languages import espeak_executable
+    return espeak_executable()
 
 
 def _default_heading(language, index):
@@ -365,8 +366,6 @@ def preflight_story(config: StoryConfig, *, data_dir=None) -> dict:
     if not cached_only and config.tts_provider == "local" and _voice_executable():
         from studio.languages import validate_voice
         try:
-            # Discovery uses the same executable as synthesis.
-            os.environ.setdefault("FELINEMA_ESPEAK", _voice_executable())
             from studio.language_profiles import resolve_languages
             validate_voice("local", "espeak-ng", resolve_languages(config.language_profile,config.language)["voice_locale"], config.voice)
         except ValueError as exc: errors.append(str(exc))
@@ -509,17 +508,19 @@ def _resolve_block_media(config, ctx):
 
 def _local_speech(text: str, output: Path, config: StoryConfig, ctx):
     from studio.runtime import ffmpeg
+    from studio.system_voices import espeak_text_input,write_streamed_wave
     source = output.with_suffix(".txt")
-    source.write_text(text, encoding="utf-8")
+    source.write_bytes(espeak_text_input(text))
     executable = _voice_executable()
     if executable:
-        from studio.languages import validate_voice
-        os.environ.setdefault("FELINEMA_ESPEAK", executable)
+        from studio.languages import validate_voice,espeak_invocation
         voice = validate_voice("local", "espeak-ng", config.language, config.voice)["voice"]
-        # Windows eSpeak 1.52 truncates -f arguments at 199 characters. Keep
-        # filenames short while retaining the caller's real cache directory.
-        ctx.run([executable, "-v", voice, "-s", str(config.speech_speed), "-w", output.name, "-f", source.name],
-                cwd=output.parent.resolve(), timeout=90)
+        command,cwd=espeak_invocation(executable)
+        # Native eSpeak never opens the user's Unicode paths: Python opens the
+        # UTF-8 input file and writes streamed WAV bytes with a complete header.
+        spoken=ctx.run([*command,"-b","1","-v",voice,"-s",str(config.speech_speed),"--stdin","--stdout"],
+                       cwd=cwd,stdin_file=source,timeout=90)
+        write_streamed_wave(output,spoken.stdout)
     elif platform.system() == "Windows":
         from studio.system_voices import sapi_culture_selector
         powershell = shutil.which("powershell.exe")
@@ -699,7 +700,7 @@ def _generate_narration(config, client, prompt, *, target_seconds, stage, scene_
     alphabetic = config.language.split("-")[0] not in {"zh", "ja", "ko", "th", "lo", "km", "my"}
     target_words = round(target_seconds * config.speech_speed / 60 * 1.1) if alphabetic else None
     paragraphs = max(1, math.ceil((target_words or target_characters / 6) / 65))
-    instructions = (f"Write the complete spoken scene, not a synopsis. Aim for {target_characters} characters"
+    instructions = (f"Write the complete spoken scene, not a synopsis. {'Write at least' if config.duration_mode == 'minimum' else 'Aim for'} {target_characters} characters"
                     + (f" and at least {target_words} words" if target_words else "")
                     + f", in approximately {paragraphs} developed paragraphs with 3-5 natural sentences each. "
                     "Show concrete actions, sensory details, decisions and relevant dialogue that advance the current plot. "
@@ -742,6 +743,13 @@ def _generate_narration(config, client, prompt, *, target_seconds, stage, scene_
 
 
 def _validate_generated_duration(config, actual_seconds):
+    prefix = round(config.hook.duration*config.fps)/config.fps if config.hook.mode != "off" and config.hook.duration_mode == "extend" else 0
+    if config.duration_mode == "minimum":
+        if actual_seconds + prefix + 1/48000 < config.duration_min_seconds:
+            raise ValueError(f"Полная озвучка длится {actual_seconds+prefix:.1f} с, меньше минимума {config.duration_min_seconds:g} с. "
+                             "Дополните сценарий или уменьшите минимум; для готового текста можно явно включить адаптацию. "
+                             "Сценарий и голос сохранены; изображения ещё не создавались. Тишина, повторы и замедление для заполнения не добавлены.")
+        return
     if not (config.input_mode == "idea" or config.adapt_script or config.script_source == "generated"):
         return
     prefix = round(config.hook.duration*config.fps)/config.fps if config.hook.mode != "off" and config.hook.duration_mode == "extend" else 0
@@ -775,6 +783,8 @@ def _prepared_script_identity(config):
     if config.input_mode == "idea" or config.adapt_script:
         identity.update(target_duration_seconds=config.target_duration_seconds, speech_speed=config.speech_speed,
                         speech_chars_per_second=config.speech_chars_per_second)
+        if config.duration_mode == 'minimum':
+            identity.update(duration_mode='minimum', duration_min_seconds=config.duration_min_seconds)
         source_seconds=generation_duration_plan(config)['source_narration_seconds']
         if source_seconds!=config.target_duration_seconds:
             identity['source_narration_seconds']=source_seconds
@@ -1923,7 +1933,10 @@ def _run_story_impl(config: StoryConfig, output_dir: Path, ctx) -> dict:
         thumbmeta.update(source=config.thumbnail_style.source, image_generation_paid=thumbnail_paid, api_cost_usd=None if thumbnail_paid else 0, composition_api_cost_usd=0)
         atomic_json(output_dir/"thumbnail.json",thumbmeta)
     plan = {"mode": config.mode, "original_script": config.script_text, "narration_script": narration, "scenes": plan_scenes,
-            "target_duration_seconds": config.target_duration_seconds, "duration_mode":config.duration_mode, "duration_range":[config.duration_min_seconds,config.duration_max_seconds], "duration_tolerance_seconds":config.duration_tolerance_seconds, "measured_narration_seconds": raw_duration,
+            "target_duration_seconds": config.target_duration_seconds, "duration_mode":config.duration_mode,
+            "duration_range":[config.duration_min_seconds,None if config.duration_mode=='minimum' else config.duration_max_seconds],
+            "minimum_duration_seconds":config.duration_min_seconds if config.duration_mode=='minimum' else None,
+            "duration_tolerance_seconds":config.duration_tolerance_seconds, "measured_narration_seconds": raw_duration,
             "duration": final_duration, "output": {"width": width, "height": height, "fps": config.fps, "codec": "h264", "fit": config.fit},
             "native_animation_resolution": config.animation_resolution, "animation_provider": config.animation_provider,
             "unique_ai_animation_seconds": sum(p.get("source_metadata",{}).get("duration",0) for p in provenance if p["actual_provider"].get("ai_generated") or p["actual_provider"].get("provider")=="fal"), "unique_animation_seconds":sum(p.get("source_metadata",{}).get("duration",0) for p in provenance), "coverage_mode": config.animation_mode,

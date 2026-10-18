@@ -45,6 +45,9 @@ import { ChannelAgentProviders } from "./ChannelAgentProviders";
 import { CreativePresetTools } from "./CreativePresetTools";
 import { CourseCandidatePreview } from "./CourseCandidatePreview";
 import { CourseSetupCosts } from "./CourseSetupCosts";
+import { CourseProposalSource } from "./CourseProposalSource";
+import { DeleteChannelProfile } from "./DeleteChannelProfile";
+import { ProviderPacksButton } from "./ProviderPacks";
 
 const sections = [
   ["overview", "Обзор"],
@@ -218,6 +221,21 @@ export function ChannelWorkspace({
       const fresh = await api<Config>("/autotube/config");
       change({ channels: fresh.channels });
     });
+  const proposeAnother = () => action(async () => {
+    await post(`/autotube/channels/${selectedId}/course/reject`, {
+      candidate_id: course.candidate.id || course.candidate.candidate_id,
+      version: course.candidate.version,
+    });
+    try {
+      await post(`/autotube/channels/${selectedId}/niche/propose`, {
+        mode: channel.niche?.mode || "auto", text: channel.niche?.text || "",
+        reference_asset_ids: channel.niche?.reference_asset_ids || [],
+        method: channel.niche?.proposal_method || "local",
+      });
+    } finally {
+      await refreshCourse();
+    }
+  });
   const add = async () => {
     if (channels.length >= 100) return;
     await action(async () => {
@@ -282,6 +300,25 @@ export function ChannelWorkspace({
     };
     change({ channels: [...channels, copy] });
     setSelected(id);
+  };
+  const removeChannel = async () => {
+    const id = selectedId;
+    if (!id) return;
+    setBusy(true);
+    try {
+      const stored = await api<Config>("/autotube/channels");
+      // Newly created unsaved drafts have no server profile to retire.
+      if (stored.channels.some((item: Config) => item.id === id))
+        await api(`/autotube/channels/${encodeURIComponent(id)}`, { method: "DELETE" });
+      const remaining = channels.filter((item) => item.id !== id);
+      change({ channels: remaining, scheduler: {
+        ...c.scheduler, active_channel_ids: activeIds.filter((item) => item !== id),
+      } });
+      setSelected(remaining[0]?.id || "");
+      setSection("overview");
+      setQuery("");
+      setFilter("all");
+    } finally { setBusy(false); }
   };
   const visible = channels.filter(
     (ch) =>
@@ -387,6 +424,8 @@ export function ChannelWorkspace({
             </div>
           </div>
           <div className="inline-actions">
+            <ProviderPacksButton mode={production.format || "all"} channelId={selectedId} label="Наборы для этого формата" />
+            <DeleteChannelProfile key={selectedId} name={channel.name} disabled={busy} onDelete={removeChannel} />
             <button
               className="icon-button"
               aria-label="Закрепить канал"
@@ -521,7 +560,7 @@ export function ChannelWorkspace({
           )}
           {section === "niche" && (
             <div className="channel-two-columns">
-              <NicheResearchPanel key={channel.id} channelId={channel.id} language={channel.language || "ru"} niche={channel.niche || {}} onChange={nicheChange} />
+              <NicheResearchPanel key={channel.id} channelId={channel.id} language={channel.language || "ru"} niche={channel.niche || {}} onChange={nicheChange} onConnect={() => setSection("publishing")} />
               <CourseSetupCosts key={`course-costs:${channel.id}`} channelId={channel.id} busy={busy} />
               <section className="channel-card">
                 <h3>Задать нишу</h3>
@@ -529,7 +568,7 @@ export function ChannelWorkspace({
                   label="Источник направления"
                   value={channel.niche?.mode || "auto"}
                   options={[
-                    ["auto", "Пусть AutoTube выберет сам"],
+                    ["auto", "Предложить направление без исходной темы"],
                     ["references", "По моим материалам"],
                   ]}
                   onChange={(v) => nicheChange({ mode: v })}
@@ -585,11 +624,19 @@ export function ChannelWorkspace({
                   label="Исполнитель предложения ниши"
                   value={channel.niche?.proposal_method || "local"}
                   options={[
-                    ["local", "Бесплатные локальные правила и измеренная палитра"],
+                    ["local", "Готовые локальные шаблоны · $0 API"],
                     ["api", "Выбранная модель редактора: локально или через API"],
                   ]}
                   onChange={(v) => nicheChange({ proposal_method: v })}
                 />
+                <div className="notice">
+                  {(channel.niche?.proposal_method || "local") === "local" ? <p>
+                    Сейчас выбран готовый шаблон. Без своего текста программа использует четыре заранее заданных направления; повтор запроса сохраняет тот же вариант. Исследование YouTube этот исполнитель не использует.
+                  </p> : <p>
+                    Предложение создаёт выбранная модель редактора. Для выбора по данным YouTube сначала получите наблюдения в панели исследования. Платный провайдер требует настроенного ключа и разрешённого бюджета.
+                  </p>}
+                  <button className="text-button" onClick={() => setSection("budget")}>Настроить модель редактора</button>
+                </div>
                 <Toggle
                   label="Сначала одобрить нишу"
                   value={channel.niche?.require_initial_approval ?? true}
@@ -607,6 +654,12 @@ export function ChannelWorkspace({
                 >
                   Предложить нишу и стиль
                 </button>
+                {candidate && <button className="button subtle" disabled={busy || editingCourse} onClick={proposeAnother}>
+                  Не подходит — предложить другую
+                </button>}
+                <p className="microcopy">
+                  Повтор обычного запроса сохраняет прежний выбор и результат модели. «Не подходит — предложить другую» отклоняет текущую версию и запрашивает новый вариант выбранным способом; API-модель может потребовать новый расход. Заданная вами тема остаётся ограничением.
+                </p>
                 <p className="microcopy">
                   Локальные правила измеряют палитру и технические признаки;
                   содержание картинки или видео они не распознают. Смысловой анализ использует
@@ -626,6 +679,7 @@ export function ChannelWorkspace({
                       {candidate.state} · версия {candidate.version}
                     </span>
                     <CourseApproval course={candidate} />
+                    <CourseProposalSource course={candidate} />
                     {candidate.evidence?.production_feasibility && <div className="notice">
                       <p>Проверка производства: {candidate.evidence.production_feasibility.status}.</p>
                       {[...(candidate.evidence.production_feasibility.reasons || []), ...(candidate.evidence.production_feasibility.unknowns || [])].map((reason: string) => <p key={reason}>{reason}</p>)}
@@ -753,35 +807,6 @@ export function ChannelWorkspace({
                           </button>
                           <button
                             className="text-button"
-                            disabled={busy}
-                            onClick={() =>
-                              action(async () => {
-                                await post(
-                                  `/autotube/channels/${selectedId}/course/reject`,
-                                  {
-                                    candidate_id:
-                                      candidate.id || candidate.candidate_id,
-                                    version: candidate.version,
-                                  },
-                                );
-                                await post(
-                                  `/autotube/channels/${selectedId}/niche/propose`,
-                                  {
-                                    mode: channel.niche?.mode || "auto",
-                                    text: channel.niche?.text || "",
-                                    reference_asset_ids:
-                                      channel.niche?.reference_asset_ids || [],
-                                    method: channel.niche?.proposal_method || "local",
-                                  },
-                                );
-                                await refreshCourse();
-                              })
-                            }
-                          >
-                            Не подходит — предложить другую
-                          </button>
-                          <button
-                            className="text-button"
                             onClick={() => setSection("overview")}
                           >
                             Решить позже
@@ -805,6 +830,7 @@ export function ChannelWorkspace({
                       profile={activeCourse.profile || activeCourse}
                     />
                     <CourseApproval course={activeCourse} />
+                    <CourseProposalSource course={activeCourse} />
                     <button className="button subtle" disabled={busy || Boolean(candidate)}
                       onClick={() => action(async () => {
                         const next = await post<Config>(`/autotube/channels/${selectedId}/course/revise-active`, { active_id: activeCourse.id, version: activeCourse.version });
@@ -851,24 +877,34 @@ export function ChannelWorkspace({
                     }
                   }}
                 />
-                <NumberField
-                  label="Длительность выпуска, с"
-                  value={
-                    isStory
-                      ? story.target_duration_seconds || 720
-                      : production.target_duration_seconds || 60
-                  }
+                {production.format !== "autocut" && <NumberField
+                  label="Минимальная длительность выпуска, с"
+                  value={production.target_duration_seconds ?? story.duration_min_seconds ?? story.target_duration_seconds ?? 60}
                   min={1}
                   max={7200}
                   onChange={(v) =>
                     prod({
                       target_duration_seconds: v,
                       ...(isStory
-                        ? { story: { ...story, target_duration_seconds: v } }
+                        ? { story: { ...story, duration_mode: "minimum", duration_min_seconds: v, target_duration_seconds: v } }
                         : {}),
                     })
                   }
-                />
+                />}
+                {production.format !== "autocut" && <p className="microcopy">
+                  Это нижняя граница. Полный материал и завершение сохраняются,
+                  поэтому выпуск может быть длиннее. Пустые паузы и обрезка ради
+                  указанного числа не используются.
+                </p>}
+                {isStory && ["exact", "range"].includes(story.duration_mode) && <p className="notice">
+                  В дополнительных настройках Story выбран {story.duration_mode === "exact" ? "точный хронометраж" : "диапазон длительности"}.
+                  Изменение минимума переключит выпуск на режим «Не короче указанного».
+                </p>}
+                {production.format === "autocut" && <div className="fields-row">
+                  {([['min_duration', 'Минимум, с', 15], ['max_duration', 'Максимум, с', 60]] as const).map(([key, label, fallback]) =>
+                    <NumberField key={key} label={label} value={project.autocut?.[key] ?? fallback} min={1} max={14400}
+                      onChange={value => projectChange({ autocut: { ...project.autocut, [key]: value } })} />)}
+                </div>}
                 {isStory && (
                   <>
                     <NumberField

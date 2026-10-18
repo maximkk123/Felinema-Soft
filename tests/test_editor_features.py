@@ -49,13 +49,14 @@ def test_negation_irony_and_unanswered_question_not_rewritten():
     assert not _raw_candidates(idx,cfg)
 
 
-def test_strict_duration_rejects_truncated_quote_and_montage_is_honest():
+def test_autocut_legacy_target_does_not_reject_complete_quote_and_montage_is_honest():
     idx=_index([(0,2,'A traveler entered.'),(2,5,'The guard closed the door.')])
     cfg=ProjectConfig(mode='autocut',autocut={'selection':'montage','min_duration':3,'max_duration':7,'target_duration':4,'duration_priority':'strict'})
-    assert not _raw_candidates(idx,cfg)
-    cfg.autocut.duration_priority='completion';found=_raw_candidates(idx,cfg)
+    found=_raw_candidates(idx,cfg)
     assert found and found[0]['montage_status']=='adjacent_scene_cuts_without_semantic_jump'
     assert found[0]['montage_limitation'] and found[0]['duration']>4
+    assert 'target_duration' not in cfg.autocut.model_dump()
+    assert 'duration_priority' not in cfg.autocut.model_dump()
 
 
 def test_rules_hook_is_evidence_bound_and_cannot_fake_clips(media):

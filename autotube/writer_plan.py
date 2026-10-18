@@ -43,7 +43,7 @@ def writer_plan(config, settings):
     word_capacity = max(1, int((tokens - overhead) / 3.5))
     seconds_capacity = min(120.0, word_capacity * 60 / settings.speech_speed)
     scene_count = settings.generation_count
-    duration = settings.target_duration_seconds
+    duration = settings.duration_min_seconds if settings.duration_mode == 'minimum' else settings.target_duration_seconds
     complete_tokens = 256 + scene_count * 128 + duration * settings.speech_speed / 60 * 3.5
     bounded = duration > 120 or scene_count > 12 or complete_tokens > tokens
     parts = max(1, math.ceil(duration / scene_count / seconds_capacity)) if bounded else 1

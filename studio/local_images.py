@@ -5,6 +5,8 @@ No code path downloads models, installs packages, or invokes a cloud fallback.
 """
 from __future__ import annotations
 
+from .processes import run as run_process
+
 import hashlib
 import json
 import os
@@ -177,7 +179,7 @@ def _runtime(settings):
     if not settings.python or not Path(settings.python).is_file():
         return {"ready": False, "errors": ["Выберите существующий Python с torch, diffusers, transformers и safetensors."]}
     try:
-        result = subprocess.run([settings.python, "-I", str(WORKER), "--probe", settings.device], capture_output=True, timeout=45, check=False)
+        result = run_process([settings.python, "-I", str(WORKER), "--probe", settings.device], capture_output=True, timeout=45, check=False)
         report = json.loads(result.stdout.decode().splitlines()[-1])
         if result.returncode and not report.get("errors"):
             report.update(ready=False, errors=["Изолированная среда недоступна."])

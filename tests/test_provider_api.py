@@ -98,7 +98,7 @@ def test_budget_scenario_export_preserves_immutable_version(api):
     assert csv.status_code==200 and csv.content.startswith(b'\xef\xbb\xbf')
 
 
-def test_voice_preview_long_root_passes_short_relative_output_and_renders(tmp_path,monkeypatch):
+def test_voice_preview_long_root_streams_audio_without_native_output_path(tmp_path,monkeypatch):
     import subprocess
     from studio.languages import espeak_executable
     if not espeak_executable():pytest.skip('Local voice engine not installed in this test machine')
@@ -113,13 +113,11 @@ def test_voice_preview_long_root_passes_short_relative_output_and_renders(tmp_pa
     app=FastAPI();app.include_router(create_router(directory,Store(directory)))
     original=subprocess.run;captured=[]
     def run(command,**options):
-        if '-w' in command:
-            output=command[command.index('-w')+1]
+        if '--stdout' in command and '--stdin' in command:
             assert Path(command[0]).is_absolute()
-            assert not Path(output).is_absolute() and len(output)<64
-            assert options['cwd']==directory/'voice-previews'
-            assert 199<len(str(options['cwd']/output))<260
-            captured.append(output)
+            assert '-w' not in command and '-f' not in command
+            assert options['input']==b'An actual long path voice preview.\n'
+            captured.append(command)
         return original(command,**options)
     monkeypatch.setattr(subprocess,'run',run)
     with TestClient(app) as client:

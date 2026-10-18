@@ -223,7 +223,7 @@ def _selection_request(config):
     settings,target,minimum,maximum,count=_settings(config)
     return {'mode':config.mode,'requested_count':count,'target_seconds':target,
             'minimum_seconds':minimum,'maximum_seconds':maximum,
-            'duration_priority':settings.duration_priority,
+            'duration_priority':'completion' if config.mode=='autocut' else settings.duration_priority,
             'query':' '.join([settings.topic,settings.character,settings.storyline,*getattr(settings,'concepts',[])]).strip(),
             'selection':getattr(settings,'selection','edits')}
 
@@ -386,8 +386,8 @@ def semantic_annotations(index,config,ctx):
 
 def _settings(config):
     if config.mode=='autocut':
-        c=config.autocut;target=c.target_duration or min(c.max_duration,max(c.min_duration,config.automation.target_duration))
-        return c,target,c.min_duration,c.max_duration,c.count
+        c=config.autocut
+        return c,None,c.min_duration,c.max_duration,c.count
     c=config.edits;target=c.target_duration or config.automation.target_duration
     return c,target,c.min_duration or max(1,target*.7),c.max_duration or target*1.25,c.count
 
@@ -463,14 +463,15 @@ def _raw_candidates(index,config):
         observed=appearance_matches(candidate['intervals'])
         if observed:candidate['visual_query_evidence']={'appearances':observed,'scope':'sample_instants_only','identity_verified':False}
         relevant=len(tokens(candidate.get('text','')+' '+candidate.get('theme',''))&query_tokens)+(1 if observed else 0)
-        candidate['interest_reason']=('Совпадение с выбранной темой и полные исходные реплики' if relevant else 'Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется')
+        candidate['interest_reason']=('Совпадение с выбранной темой и полные исходные реплики' if relevant else 'Полные исходные фразы/сцены в выбранном диапазоне; интересность не гарантируется' if target is None else 'Полные исходные фразы/сцены и близость к целевой длительности; интересность не гарантируется')
         if observed:candidate['interest_reason']='Совпадение запроса с описанием наблюдаемого появления в отдельных кадрах; личность и непрерывное присутствие не подтверждены.'
         candidate['selection_used']=('montage' if candidate.get('montage_status')=='non_contiguous_evidence_selection' else 'continuous_with_scene_boundaries') if config.mode=='autocut' and config.autocut.selection=='montage' else 'continuous' if config.mode=='autocut' else 'edits'
-        candidate['score']=relevant*4+min(2,len(tokens(candidate.get('text','')))/20)-abs(duration-target)/max(target,1)-(2 if candidate['closure']=='unknown' else 0)
+        duration_penalty=0 if target is None else abs(duration-target)/max(target,1)
+        candidate['score']=relevant*4+min(2,len(tokens(candidate.get('text','')))/20)-duration_penalty-(2 if candidate['closure']=='unknown' else 0)
     filtered=[]
     for c in result:
         if not minimum-.05<=c['duration']<=maximum+.05:continue
-        if settings.duration_priority=='strict' and abs(c['duration']-target)>max(1/config.fps,.15):continue
+        if target is not None and settings.duration_priority=='strict' and abs(c['duration']-target)>max(1/config.fps,.15):continue
         if query_tokens and not(tokens(c.get('text','')+' '+c.get('theme','')+' '+c.get('title',''))&query_tokens) and not c.get('visual_query_evidence'):continue
         filtered.append(c)
     return sorted(filtered,key=lambda c:-c['score'])
@@ -508,9 +509,30 @@ def candidates(config,ctx):
     return {'indexes':indexes,'candidates':selected,'warnings':list(dict.fromkeys(warnings)),'requested_count':count,'target_duration':target,'range':[minimum,maximum]}
 
 
+def empty_selection_message(selection):
+    indexes=selection['indexes'];minimum,maximum=selection['range']
+    message=f'Не удалось подобрать фрагменты в диапазоне {minimum:g}–{maximum:g} с. '
+    if indexes and all(not index['cues'] and index.get('semantic_annotations') is None for index in indexes):
+        lengths=[scene['end']-scene['start'] for index in indexes for scene in index['scenes']]
+        if lengths:
+            message+=f'Найдены границы {len(lengths)} сцен; длительность целой сцены: {min(lengths):g}–{max(lengths):g} с. '
+        message+=('Целые сцены не подошли под диапазон или границы исходника. '
+                  'Уменьшите «Минимум, с» / увеличьте «Максимум, с» или проверьте '
+                  'порог смены кадров в «Индекс фильма и исполнители». '
+                  'Для видео без речи расшифровка не нужна. ')
+    elif indexes and any(index.get('semantic_annotations') is not None for index in indexes):
+        message+=('Модель не нашла подходящих завершённых эпизодов по доступным наблюдениям и условиям отбора. '
+                  'Проверьте расшифровку, выбранную тему и границы исходника. ')
+    else:
+        message+=('Полные реплики из расшифровки не подошли под диапазон, тему или границы исходника. '
+                  'Проверьте исходные таймкоды, уменьшите «Минимум, с» / увеличьте «Максимум, с» '
+                  'либо уберите лишние ограничения темы. ')
+    return message+' '.join(selection['warnings'])
+
+
 def plans(config,ctx):
     selection=candidates(config,ctx);outputs=[]
-    if not selection['candidates']:raise ValueError('Не найден завершённый неповторяющийся фрагмент в заданном диапазоне. Расширьте диапазон, измените тему или предоставьте транскрипт/локальную модель. '+' '.join(selection['warnings']))
+    if not selection['candidates']:raise ValueError(empty_selection_message(selection))
     for candidate in selection['candidates']:
         clips=[]
         for interval in candidate['intervals']:
