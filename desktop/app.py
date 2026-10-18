@@ -337,8 +337,10 @@ def main(argv: list[str] | None = None) -> int:
                         window.destroy()
                 threading.Thread(target=smoke_timeout, daemon=True).start()
             gui = "qt" if sys.platform.startswith("linux") else "edgechromium" if os.name == "nt" else None
+            # WinForms loads this through System.Drawing.Icon, which requires ICO.
+            icon = "felinema.ico" if os.name == "nt" else "felinema.png"
             webview.start(gui=gui,
-                          debug=False, private_mode=True, icon=str(resource_root() / "desktop" / "felinema.png"))
+                          debug=False, private_mode=True, icon=str(resource_root() / "desktop" / icon))
             return 0 if smoke["ok"] else 1
     except Exception as exc:
         LOG.exception("Desktop startup failed")
