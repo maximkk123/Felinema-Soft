@@ -1,4 +1,6 @@
-"""One bounded Actions status snapshot; never fetch logs or alter source runs."""
+"""Bounded candidate status, optional test identities and exact obsolete-run cancel."""
+import argparse
+import ast
 from datetime import datetime, timezone
 import json
 import os
@@ -6,15 +8,19 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.release_receipt import append_receipt
 from scripts.release_recovery import STAGES, OUTCOMES
+from scripts.release_progress import test_identity
 
 REPO = 'maximkk123/Felinema-Soft'
 BRANCH = 'codex/windows-release-0.9.3'
 WORKFLOW = '.github/workflows/desktop.yml'
+OBSOLETE_RUN = 39082802426
+OBSOLETE_SHA = '866b2ac9bb5961b7a35b8181b5f4af2ef77d4c95'
 STATUSES = {'queued', 'waiting', 'pending', 'requested', 'in_progress', 'completed', None}
 JOBS = {'windows', 'reuse-windows', 'receipt-candidate-start', 'receipt-windows-candidate'}
 STAGES = STAGES | {'Install the Windows setup and verify the installed application': 'installer_smoke',
@@ -47,7 +53,66 @@ def states(row):
             **{key: timestamp(row.get(key)) for key in ('created_at', 'started_at', 'completed_at', 'updated_at')}}
 
 
-def snapshot():
+def source_tests():
+    known = set()
+    for path in (ROOT / 'tests').rglob('test_*.py'):
+        module = ast.parse(path.read_text(encoding='utf-8-sig'))
+        for node in module.body:
+            parents = [(node, '')] if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) else [(child, node.name + '::') for child in node.body] if isinstance(node, ast.ClassDef) else []
+            for item, prefix in parents:
+                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and item.name.startswith('test_'):
+                    known.add(test_identity(path.relative_to(ROOT).as_posix() + '::' + prefix + item.name))
+    return known
+
+
+def parse_test_log(body, known):
+    body = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', body)
+    counts = {key: 0 for key in ('passed', 'failed', 'error', 'skipped', 'xfail', 'xpass', 'running')}
+    recent = []
+    pattern = r'^(?:\d{4}-\d\d-\d\dT[0-9:.]+Z\s+)?(tests/[A-Za-z0-9_/]+\.py::[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)?)(?:\[[^\r\n]*?\])?(?:\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS))?(?:\s+\[\s*\d+%\])?\s*$'
+    for line in body.splitlines():
+        match = re.fullmatch(pattern, line)
+        if not match: continue
+        try: ident = test_identity(match[1])
+        except ValueError: continue
+        if ident not in known: continue
+        outcome = (match[2] or 'running').lower()
+        counts[outcome] += 1
+        recent.append({'test': ident, 'outcome': outcome})
+        recent = recent[-5:]
+    timeout = bool(re.search(r'\+{5,}\s*Timeout\s*\+{5,}|Timeout \(>[^\r\n]*\) from pytest-timeout', body))
+    return {'available': True, 'counts': counts, 'last_tests': recent, 'pytest_timeout_marker': timeout}
+
+
+def running_tests(job_id):
+    try:
+        with tempfile.TemporaryFile() as output:
+            result = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/jobs/{job_id}/logs'],
+                                    stdout=output, stderr=subprocess.DEVNULL, timeout=30)
+            size = output.tell()
+            if result.returncode or size > 16 * 1024 * 1024: return {'available': False}
+            output.seek(0)
+            return parse_test_log(output.read().decode('utf-8', errors='replace'), source_tests())
+    except (OSError, ValueError, subprocess.SubprocessError): return {'available': False}
+
+
+def cancel_obsolete():
+    result = {'run_id': OBSOLETE_RUN, 'attempt': 1, 'commit': OBSOLETE_SHA, 'outcome': 'failed'}
+    try:
+        run = api(f'repos/{REPO}/actions/runs/{OBSOLETE_RUN}')
+        if (run.get('id') != OBSOLETE_RUN or run.get('run_attempt') != 1 or run.get('head_sha') != OBSOLETE_SHA
+                or run.get('head_branch') != BRANCH or run.get('path') != WORKFLOW or run.get('event') != 'push'
+                or run.get('head_repository', {}).get('full_name') != REPO): return result
+        if run.get('status') == 'completed': return result | {'outcome': 'already_completed'}
+        if run.get('status') not in {'queued', 'waiting', 'pending', 'requested', 'in_progress'}: return result
+        response = subprocess.run(['gh', 'api', '--method', 'POST', f'repos/{REPO}/actions/runs/{OBSOLETE_RUN}/cancel'],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+        if response.returncode == 0: result['outcome'] = 'accepted'
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): pass
+    return result
+
+
+def snapshot(read_running_tests=False):
     result = {'schema': 1, 'branch': BRANCH, 'observed_at': datetime.now(timezone.utc).isoformat(), 'runs': []}
     try:
         runs = api(f'repos/{REPO}/actions/workflows/desktop.yml/runs?branch={BRANCH}&event=push&per_page=5')['workflow_runs']
@@ -65,21 +130,29 @@ def snapshot():
                 if jobs['total_count'] > 100: raise ValueError('too_many_jobs')
                 for job in jobs['jobs'][:100]:
                     if job.get('name') not in JOBS or job.get('run_id') != ident or job.get('head_sha') != run['head_sha'] or not number(job.get('id')): continue
-                    record['jobs'].append({**states(job), 'id': job['id'], 'name': job['name'],
+                    saved = {**states(job), 'id': job['id'], 'name': job['name'],
                         'runner_assigned': number(job.get('runner_id')), 'steps': [
                             {**states(step), 'number': step['number'], 'stage': STAGES.get(step.get('name'), 'other')}
-                            for step in job.get('steps', [])[:100] if number(step.get('number'))]})
+                            for step in job.get('steps', [])[:100] if number(step.get('number'))]}
+                    if read_running_tests and job['name'] == 'windows' and job.get('status') == 'in_progress':
+                        saved['test_log'] = running_tests(job['id'])
+                    record['jobs'].append(saved)
             except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): record['jobs_error'] = 'metadata_unavailable'
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): result['runs_error'] = 'metadata_unavailable'
     return result
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--read-running-tests', action='store_true')
+    parser.add_argument('--cancel-obsolete', action='store_true')
+    args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
             or not re.fullmatch(r'[1-9][0-9]{0,29}', run) or not re.fullmatch(r'[1-9][0-9]{0,5}', attempt)):
         raise ValueError('Invalid diagnostic identity')
-    result = snapshot()
+    result = snapshot(args.read_running_tests)
+    if args.cancel_obsolete: result['obsolete_cancellation'] = cancel_obsolete()
     result['diagnostic_url'] = f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}'
     append_receipt(ROOT, f'status/windows-0.9.3/{run}-{attempt}.json', result)
     print('Saved bounded candidate status snapshot.')
