@@ -1,0 +1,127 @@
+{
+  "kind": "immutable-publication-recovery",
+  "origin": {
+    "artifacts": {
+      "source": {
+        "bytes": 24722358,
+        "id": 12130723223,
+        "sha256": "685bb9746b905a101efe95658477f666aa67e1243b79d126bfdc7faf0386ce22"
+      },
+      "windows": {
+        "bytes": 564219034,
+        "id": 12130281802,
+        "sha256": "c329dba7cd64b48d9554878de5a4433eeb33b4819da69a1e0c1a993cbb856e03"
+      }
+    },
+    "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+    "passed_jobs": {
+      "reuse-windows": 117626390329,
+      "source": 117626390183
+    },
+    "run_attempt": 1,
+    "run_id": 39110820499,
+    "tag": "v0.9.4",
+    "workflow": ".github/workflows/desktop.yml"
+  },
+  "publisher": {
+    "manifests": {
+      "source": {
+        "assets": [
+          {
+            "bytes": 25257828,
+            "name": "Felinema-0.9.4-source.zip",
+            "sha256": "30e492e9e4678ca56893672737086d85a37b1eaa76bee8009adcb263af6fde02"
+          },
+          {
+            "bytes": 92,
+            "name": "Felinema-0.9.4-source.zip.sha256",
+            "sha256": "6fa204653b90d659ce2a7b8b0a489f490640086ee09c220ea57121b8a0e9905c"
+          },
+          {
+            "bytes": 335083,
+            "name": "Felinema-0.9.4-source-tests.xml",
+            "sha256": "d1a37c42a6b5674676d5b8c1179d6172311e3586f599b4ddf78713546d16072a"
+          }
+        ],
+        "candidate_reuse": null,
+        "sha256": "37030d2190a85b3ac2bbaa505c8aaabbe31e7d60e3229a1ca7a44701623848bc",
+        "tests": {
+          "failures": 0,
+          "skipped": 4,
+          "tests": 2164
+        }
+      },
+      "windows": {
+        "assets": [
+          {
+            "bytes": 335748066,
+            "name": "Felinema-0.9.4-win32-AMD64.zip",
+            "sha256": "edd9ff5512e3772e693e1db18206b0965ec9b7f3cbbd05449d77cb001ef4f331"
+          },
+          {
+            "bytes": 230397991,
+            "name": "Felinema-0.9.4-Windows-x64-Setup.exe",
+            "sha256": "e7eaa05f9d7a26f8c04f2a910eee927b83318c11b8cc4f85b30a9e6ef222494e"
+          },
+          {
+            "bytes": 97,
+            "name": "Felinema-0.9.4-win32-AMD64.zip.sha256",
+            "sha256": "05f62e5f71c0665f10a8a70c5504473745d6f14230c7d06078b8616c4bd84e74"
+          },
+          {
+            "bytes": 103,
+            "name": "Felinema-0.9.4-Windows-x64-Setup.exe.sha256",
+            "sha256": "c9844924fd84d8fafce72a482ba3090953fdadf6468db555886f48666c844033"
+          },
+          {
+            "bytes": 335104,
+            "name": "Felinema-0.9.4-windows-tests.xml",
+            "sha256": "6ca0956cc27e1a659a02ea11ffe0cdb2348a3c57970918e9f733929537795872"
+          }
+        ],
+        "candidate_reuse": {
+          "artifact_id": 12130725481,
+          "artifact_name": "windows-evidence-39107466938-1",
+          "artifact_sha256": "d07cd28e067090d3ac472fe9b0ca36228d2efa08e0b4ef5ef7d95105037b8bfa",
+          "branch": "codex/windows-release-0.9.4",
+          "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+          "job_id": 117616326912,
+          "repository": "maximkk123/Felinema-Soft",
+          "run_attempt": 1,
+          "run_id": 39107466938,
+          "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39107466938/attempts/1",
+          "schema": 1,
+          "version": "0.9.4",
+          "workflow": ".github/workflows/desktop.yml"
+        },
+        "sha256": "e4e73d1e64044aa302724ba16b3766c9d33096c12d070ab333dbf57bcc4b967a",
+        "tests": {
+          "failures": 0,
+          "skipped": 4,
+          "tests": 2164
+        }
+      }
+    },
+    "published": [
+      "source",
+      "windows"
+    ],
+    "release_url": "https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.4",
+    "stage": "complete",
+    "status": "success",
+    "verification": "success"
+  },
+  "recovery": {
+    "checked_commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+    "original_run_attempt": 1,
+    "original_run_id": 39110820499,
+    "run_attempt": "1",
+    "run_id": "39113437333",
+    "tag": "v0.9.4",
+    "tooling_branch": "codex/release-status-0.9.4",
+    "tooling_commit": "e643853bb3cbaafb02b7a4ee4e6b53e0e958481d"
+  },
+  "schema": 1,
+  "stage": "complete",
+  "status": "success"
+}
