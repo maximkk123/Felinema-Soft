@@ -83,6 +83,7 @@ def test_v1_profile_file_is_not_overwritten_before_completed_replay(tmp_path,mon
 @pytest.mark.integration
 def test_mixed_channel_payloads_match_profiles_and_cache_only_media(tmp_path,monkeypatch):
     from autotube import story,illustrations,local_animation
+    from autotube.novelty_catalog import connect
     def forbidden(*args,**kwargs):pytest.fail('This local delivery scenario must not generate or send network requests')
     monkeypatch.setattr(httpx.Client,'send',forbidden)
     monkeypatch.setattr(httpx.AsyncClient,'send',forbidden)
@@ -93,7 +94,7 @@ def test_mixed_channel_payloads_match_profiles_and_cache_only_media(tmp_path,mon
     production=Production(story=settings().model_dump(),story_output_profiles=profiles)
     config.production=production;config.channels[0].production=production
     service.save_config(config.model_dump())
-    rendered=[];receipts={}
+    rendered=[];receipts={};source_episode=None;owned_version=None
     try:
         for kind in ('short','long'):
             chosen=service._output_production(production,kind)
@@ -110,8 +111,26 @@ def test_mixed_channel_payloads_match_profiles_and_cache_only_media(tmp_path,mon
                 monkeypatch.setattr(story,'_local_speech',forbidden)
                 monkeypatch.setattr(illustrations,'render_illustration',forbidden)
                 monkeypatch.setattr(local_animation,'procedural_animation',forbidden)
+                monkeypatch.setattr('autotube.courses.reserve_story_plot',forbidden)
+                # Profile routing creates a distinct queued episode. Its ID
+                # cannot inherit another episode's owned originality receipt.
+                with pytest.raises(ValueError,match='отсутствует originality'):
+                    run_story(effective,tmp_path/'unowned-replay',JobContext(service.data_dir,'unowned-replay',lambda _:None,lambda:False,lambda *_:None))
+                # Re-export the already rendered episode with the independently
+                # resolved long delivery profile; this creates no new authority.
+                effective=effective.model_copy(update={'episode_id':source_episode})
+                assert_effective_snapshot(effective)
             output=tmp_path/kind
             result=run_story(effective,output,JobContext(service.data_dir,kind,lambda _:None,lambda:False,lambda *_:None))
+            if kind=='short':
+                source_episode=effective.episode_id
+                with connect(service.data_dir) as db:
+                    owned_version=db.execute("SELECT value FROM originality_state WHERE key='version'").fetchone()[0]
+            else:
+                assert read(output/'originality.json')['approval_scope']=='historical_assembly_only_no_new_owned_reservation'
+                with connect(service.data_dir) as db:
+                    assert db.execute("SELECT value FROM originality_state WHERE key='version'").fetchone()[0]==owned_version
+                    assert [row[0] for row in db.execute('SELECT episode FROM story_reservations')]==[source_episode]
             rendered.append(result)
             tracks=[row for row in streams(output/'output.mp4') if row['codec_type']=='subtitle']
             assert len(tracks)==(1 if kind=='short' else 2)
@@ -120,7 +139,7 @@ def test_mixed_channel_payloads_match_profiles_and_cache_only_media(tmp_path,mon
         assert hashes(rendered[0])==hashes(rendered[1])
         assert rendered[1]['cache_hits']=={'audio':2,'images':2,'motion':2}
         assert service.config().channels[0].production.story_output_profiles==production.story_output_profiles
-        atomic_json(tmp_path/'verification.json',{'scope':'short local technical fixtures for profile routing; not long-form content acceptance','profiles':receipts,'same_media_sha256':True,'paid_calls':0,'published':False})
+        atomic_json(tmp_path/'verification.json',{'scope':'short local technical fixtures for profile routing and historical re-export; not long-form content acceptance','profiles':receipts,'same_media_sha256':True,'paid_calls':0,'published':False})
     finally:service.close()
 
 
