@@ -64,7 +64,22 @@ STAGES = STAGES | {'Install the Windows setup and verify the installed applicati
     'Install local media engines': 'media_dependencies', 'Verify immutable version identity': 'version',
     'Python and real local media checks': 'pytest', 'Verify source API and worker startup': 'api_smoke',
     'Build source archive and bind checks to tag': 'package',
-    'Save source check and publication receipt': 'receipt', 'Run actions/upload-artifact@v4': 'upload_artifact'}
+    'Save source check and publication receipt': 'receipt', 'Run actions/upload-artifact@v4': 'upload_artifact',
+    'Check out the immutable release source separately': 'checkout',
+    'Record and validate both checkout identities': 'version',
+    'Install the local voice dependency': 'voice',
+    'Install the unchanged source dependency set': 'dependencies',
+    'Build the unchanged frontend': 'frontend',
+    'Download the pinned dated FFmpeg 8.1 archive': 'ffmpeg_download',
+    'Verify exact engine binaries and record their provenance': 'ffmpeg_verification',
+    'Run all 2039 source tests with stable media engines': 'pytest',
+    'Verify the immutable source API and worker': 'api_smoke',
+    'Preserve the source outcome and require a complete passing suite': 'source_verification',
+    'Prepare the checked source archive and recovery manifest': 'package',
+    'Reuse only the original verified Windows candidate': 'reuse_verification',
+    'Publish the checked source preview without replacing assets': 'publish_source',
+    'Publish the original checked Windows packages': 'publish_windows',
+    'Always record finite recovery outcomes': 'receipt'}
 
 
 def api(endpoint):
