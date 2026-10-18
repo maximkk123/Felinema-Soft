@@ -54,7 +54,9 @@ def atomic_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary: Path | None = None
     try:
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False) as out:
+        # Immutable recipe hashes cover UTF-8 JSON with LF on every platform.
+        # Windows text-mode CRLF translation would invalidate our own snapshots.
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n", dir=path.parent, suffix=".tmp", delete=False) as out:
             temporary = Path(out.name)
             json.dump(value, out, ensure_ascii=False, indent=2, allow_nan=False)
             out.write("\n")
