@@ -1,0 +1,42 @@
+{
+  "kind": "immutable-release-recovery",
+  "recovery": {
+    "checked_commit": "e91430de9bfe122479a71285acde046156c83767",
+    "failed_tag_run": 39098213030,
+    "original_windows_run": 39095449327,
+    "repository": "maximkk123/Felinema-Soft",
+    "run_attempt": 1,
+    "run_id": 39100386037,
+    "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39100386037/attempts/1",
+    "schema": 1,
+    "tag": "v0.9.3",
+    "tooling_branch": "codex/release-recovery-v093",
+    "tooling_commit": "5a00fd9d1361dcb34fdab02b4e011bdd80cf6df9",
+    "workflow": ".github/workflows/release-recovery-v093.yml"
+  },
+  "result": {
+    "stages": {
+      "dependencies": "success",
+      "download": "success",
+      "engines": "success",
+      "frontend": "success",
+      "node": "success",
+      "prepare_source": "success",
+      "publish_source": "failure",
+      "publish_windows": "skipped",
+      "pytest": "success",
+      "python": "success",
+      "reuse_windows": "success",
+      "smoke": "success",
+      "source_checkout": "success",
+      "source_checks": "success",
+      "start": "success",
+      "system": "success",
+      "tools_checkout": "success",
+      "uv": "success"
+    }
+  },
+  "schema": 1,
+  "stage": "final",
+  "status": "failure"
+}
