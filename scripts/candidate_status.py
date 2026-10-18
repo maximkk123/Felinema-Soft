@@ -37,6 +37,10 @@ STORY_LOG_NAMES = tuple('felinema-story/logs/' + name for name in (
     'desktop.log', 'desktop-error.log', 'worker.log', 'worker-error.log', 'api.log', 'api-error.log'))
 STORY_FAILED_RUN = 39090369187
 STORY_FAILED_SHA = 'eefd4cfc78db41586ef270382e35218e9bc0e635'
+DIAGNOSTIC_RUN = 39090933869
+DIAGNOSTIC_SHA = 'a1c399c3cd07a84e5f811daef2ff4bca843a47cd'
+DIAGNOSTIC_XML_SHA = 'f3b8dac93d18a1ee946069d0cc736b458916dc0ee8e32bd968c2095c89755634'
+DIAGNOSTIC_XML_LIMIT = 16 * 1024 * 1024
 OBSOLETE_RUN = 39087515297
 OBSOLETE_WINDOWS_JOB = 117558277002
 OBSOLETE_SHA = '295dd38ff62b380b492eaf55055fe0522139edfe'
@@ -273,18 +277,19 @@ def gui_log_tails(body, names=GUI_LOG_NAMES):
     return output
 
 
-def package_log_failure(run_id, commit, names):
+def package_log_failure(run_id, commit, names, *, branch=PACKAGE_BRANCH,
+                        workflow=PACKAGE_WORKFLOW, artifact_prefix='windows-package-diagnostic', reader=None):
     result = {'run_id': run_id, 'attempt': 1, 'commit': commit, 'available': False}
     try:
         run = api(f'repos/{REPO}/actions/runs/{run_id}/attempts/1')
         if (run.get('id') != run_id or run.get('run_attempt') != 1
-                or run.get('head_sha') != commit or run.get('head_branch') != PACKAGE_BRANCH
-                or run.get('path') != PACKAGE_WORKFLOW or run.get('event') != 'push'
+                or run.get('head_sha') != commit or run.get('head_branch') != branch
+                or run.get('path') != workflow or run.get('event') != 'push'
                 or run.get('head_repository', {}).get('full_name') != REPO
                 or run.get('status') != 'completed' or run.get('conclusion') != 'failure'):
             return result | {'reason': 'run_identity_mismatch'}
         artifacts = api(f'repos/{REPO}/actions/runs/{run_id}/artifacts?per_page=100')
-        name = f'windows-package-diagnostic-{run_id}-1'
+        name = f'{artifact_prefix}-{run_id}-1'
         matches = [item for item in artifacts['artifacts'] if item.get('name') == name]
         if artifacts.get('total_count', 101) > 100 or len(matches) != 1:
             return result | {'reason': 'artifact_identity_mismatch'}
@@ -293,7 +298,7 @@ def package_log_failure(run_id, commit, names):
         if (artifact.get('expired') is not False
                 or datetime.fromisoformat(artifact['expires_at'].replace('Z', '+00:00')) <= datetime.now(timezone.utc)
                 or origin.get('id') != run_id or origin.get('head_sha') != commit
-                or origin.get('head_branch') != PACKAGE_BRANCH or not number(artifact.get('id'))
+                or origin.get('head_branch') != branch or not number(artifact.get('id'))
                 or not re.fullmatch(r'sha256:[0-9a-f]{64}', artifact.get('digest', ''))
                 or type(artifact.get('size_in_bytes')) is not int
                 or not 0 < artifact['size_in_bytes']):
@@ -306,11 +311,72 @@ def package_log_failure(run_id, commit, names):
         digest = hashlib.sha256(body).hexdigest()
         if len(body) > PACKAGE_ARTIFACT_LIMIT or digest != artifact['digest'][7:]:
             return result | {'reason': 'artifact_digest_or_size_mismatch'}
-        logs = gui_log_tails(body, names)
+        inspection = reader(body) if reader is not None else {'files': gui_log_tails(body, names)}
         return result | {'available': True, 'artifact_id': artifact['id'], 'artifact_sha256': digest,
-                         'archive_bytes': len(body), 'files': logs}
-    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, zipfile.BadZipFile):
+                         'archive_bytes': len(body)} | inspection
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, zipfile.BadZipFile, ET.ParseError):
         return result | {'reason': 'artifact_unavailable_or_invalid'}
+
+
+def diagnostic_xml_failures(body):
+    with zipfile.ZipFile(io.BytesIO(body)) as archive:
+        entries = archive.infolist()
+        matches = [entry for entry in entries if PurePosixPath(entry.filename).name == 'selected-tests.xml']
+        if len(entries) > 1000 or len(matches) != 1:
+            raise ValueError('invalid_xml_entry_count')
+        entry = matches[0]
+        path = PurePosixPath(entry.filename)
+        if (entry.is_dir() or path.is_absolute() or '..' in path.parts or '\\' in entry.filename
+                or (entry.external_attr >> 16) & 0o170000 == 0o120000
+                or not 0 < entry.file_size <= DIAGNOSTIC_XML_LIMIT):
+            raise ValueError('invalid_xml_entry')
+        with archive.open(entry) as stream:
+            content = stream.read(DIAGNOSTIC_XML_LIMIT + 1)
+    digest = hashlib.sha256(content).hexdigest()
+    if (len(content) != entry.file_size or len(content) > DIAGNOSTIC_XML_LIMIT
+            or digest != DIAGNOSTIC_XML_SHA or b'<!DOCTYPE' in content or b'<!ENTITY' in content):
+        raise ValueError('invalid_xml_bytes')
+    cases = list(ET.fromstring(content).iter('testcase'))
+    if not 0 < len(cases) <= 10000:
+        raise ValueError('invalid_test_count')
+    identities, summaries, counts = {}, {}, {'tests': len(cases), 'failures': 0, 'skipped': 0}
+    for case in cases:
+        counts['skipped'] += case.find('skipped') is not None
+        errors = [node for node in case if node.tag in {'failure', 'error'}]
+        if not errors:
+            continue
+        counts['failures'] += 1
+        if counts['failures'] > 1000 or len(errors) != 1:
+            raise ValueError('invalid_failure_count')
+        match = re.fullmatch(r'(tests(?:\.[A-Za-z_][A-Za-z0-9_]*)*\.test_[A-Za-z0-9_]+)(?:\.([A-Za-z_][A-Za-z0-9_]*))?', case.get('classname', ''))
+        if not match:
+            raise ValueError('invalid_test_classname')
+        nodeid = match[1].replace('.', '/') + '.py::' + (match[2] + '::' if match[2] else '') + case.get('name', '')
+        identity = test_identity(nodeid)
+        failure = ET.Element('failure')
+        failure.text = (errors[0].get('message') or errors[0].text or '')[-65536:]
+        diagnostic = failure_diagnostic(failure)
+        if diagnostic not in summaries:
+            if len(summaries) >= 512:
+                raise ValueError('too_many_error_summaries')
+            summaries[diagnostic] = {'id': len(summaries), 'count': 0, 'diagnostic': diagnostic}
+        summary = summaries[diagnostic]
+        summary['count'] += 1
+        record = identities.setdefault(identity, {'test': identity, 'count': 0, 'summary_ids': []})
+        record['count'] += 1
+        if summary['id'] not in record['summary_ids']:
+            record['summary_ids'].append(summary['id'])
+    if counts != {'tests': 2030, 'failures': 179, 'skipped': 4}:
+        raise ValueError('diagnostic_counts_mismatch')
+    return {'report': {'name': 'selected-tests.xml', 'sha256': digest, 'size_bytes': len(content), **counts},
+            'complete_failure_summary': True, 'failed_tests': list(identities.values()),
+            'error_summaries': list(summaries.values())}
+
+
+def full_diagnostic_failures():
+    return package_log_failure(DIAGNOSTIC_RUN, DIAGNOSTIC_SHA, (),
+        branch='codex/windows-diagnostic-0.9.3', workflow='.github/workflows/windows-diagnostic.yml',
+        artifact_prefix='windows-diagnostic', reader=diagnostic_xml_failures)
 
 
 def package_gui_failure():
@@ -360,6 +426,7 @@ def main():
     parser.add_argument('--read-package-gui-failure', action='store_true')
     parser.add_argument('--read-package-gui-annotations', action='store_true')
     parser.add_argument('--read-package-story-failure', action='store_true')
+    parser.add_argument('--read-full-diagnostic-failures', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -371,6 +438,7 @@ def main():
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.read_package_story_failure:
         result['package_story_failure'] = package_log_failure(STORY_FAILED_RUN, STORY_FAILED_SHA, STORY_LOG_NAMES)
+    if args.read_full_diagnostic_failures: result['full_diagnostic_failures'] = full_diagnostic_failures()
     if args.cancel_obsolete: result['obsolete_cancellation'] = cancel_obsolete()
     result['diagnostic_url'] = f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}'
     append_receipt(ROOT, f'status/windows-0.9.3/{run}-{attempt}.json', result)

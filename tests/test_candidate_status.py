@@ -4,6 +4,7 @@ import json
 import sys
 from types import SimpleNamespace
 import zipfile
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -561,3 +562,87 @@ def test_exact_package_gui_annotations_are_read_only_redacted_and_reject_foreign
     calls.clear()
     assert status.package_gui_annotations()['reason'] == 'job_identity_mismatch'
     assert len(calls) == 2
+
+
+def full_diagnostic_xml():
+    root = ET.Element('testsuites')
+    suite = ET.SubElement(root, 'testsuite', tests='2030', failures='179', skipped='4')
+    for index in range(2030):
+        case = ET.SubElement(suite, 'testcase', classname='tests.test_fixture',
+                             name=f'test_case_{index % 23}[PRIVATE_PARAMETER]')
+        if index < 179:
+            ET.SubElement(case, 'failure', message=f'RuntimeError: category {index % 3}; token=PRIVATE_VALUE').text = 'UNRELATED_TRACEBACK'
+        elif index < 183:
+            ET.SubElement(case, 'skipped')
+    return ET.tostring(root)
+
+
+def test_full_diagnostic_reads_all_failure_identities_and_deduplicates_redacted_summaries(monkeypatch):
+    content = full_diagnostic_xml()
+    monkeypatch.setattr(status, 'DIAGNOSTIC_XML_SHA', hashlib.sha256(content).hexdigest())
+    body = gui_archive([('evidence/selected-tests.xml', content), ('private.json', 'PRIVATE_CONFIG')])
+    run, artifact = package_failure_metadata(body)
+    run.update(id=status.DIAGNOSTIC_RUN, head_sha=status.DIAGNOSTIC_SHA,
+               head_branch='codex/windows-diagnostic-0.9.3', path='.github/workflows/windows-diagnostic.yml')
+    artifact.update(name=f'windows-diagnostic-{status.DIAGNOSTIC_RUN}-1', workflow_run={
+        'id': status.DIAGNOSTIC_RUN, 'head_sha': status.DIAGNOSTIC_SHA, 'head_branch': run['head_branch']})
+    commands = []
+    def api_run(command, **kwargs):
+        commands.append(command)
+        value = {'total_count': 1, 'artifacts': [artifact]} if '/artifacts?' in command[-1] else run
+        return SimpleNamespace(returncode=0, stdout=json.dumps(value).encode())
+    monkeypatch.setattr(status.subprocess, 'run', api_run)
+    monkeypatch.setattr(status, 'download_package_artifact', lambda ident: body)
+    result = status.full_diagnostic_failures()
+    assert result['available'] and result['complete_failure_summary']
+    assert result['report'] == {'name': 'selected-tests.xml', 'sha256': status.DIAGNOSTIC_XML_SHA,
+        'size_bytes': len(content), 'tests': 2030, 'failures': 179, 'skipped': 4}
+    assert len(result['failed_tests']) == 23 and sum(row['count'] for row in result['failed_tests']) == 179
+    assert len(result['error_summaries']) == 3 and sum(row['count'] for row in result['error_summaries']) == 179
+    assert all(secret not in json.dumps(result) for secret in ('PRIVATE_PARAMETER', 'PRIVATE_VALUE', 'PRIVATE_CONFIG', 'UNRELATED_TRACEBACK'))
+    assert commands == [
+        ['gh', 'api', f'repos/{status.REPO}/actions/runs/{status.DIAGNOSTIC_RUN}/attempts/1'],
+        ['gh', 'api', f'repos/{status.REPO}/actions/runs/{status.DIAGNOSTIC_RUN}/artifacts?per_page=100']]
+    run['path'] = status.WORKFLOW
+    commands.clear()
+    assert status.full_diagnostic_failures()['reason'] == 'run_identity_mismatch'
+    assert len(commands) == 1
+
+
+@pytest.mark.parametrize('path', ['../selected-tests.xml', '/selected-tests.xml', r'bad\selected-tests.xml'])
+def test_full_diagnostic_rejects_unsafe_paths(path):
+    with pytest.raises(ValueError):
+        status.diagnostic_xml_failures(gui_archive([(path, b'<testsuites/>')]))
+
+
+def test_full_diagnostic_rejects_wrong_digest_duplicates_and_oversize_xml(monkeypatch):
+    with pytest.raises(ValueError, match='invalid_xml_bytes'):
+        status.diagnostic_xml_failures(gui_archive([('selected-tests.xml', b'<testsuites/>')]))
+    with pytest.raises(ValueError, match='invalid_xml_entry_count'):
+        status.diagnostic_xml_failures(gui_archive([('selected-tests.xml', 'one'), ('prefix/selected-tests.xml', 'two')]))
+    monkeypatch.setattr(status, 'DIAGNOSTIC_XML_LIMIT', 4)
+    with pytest.raises(ValueError, match='invalid_xml_entry'):
+        status.diagnostic_xml_failures(gui_archive([('selected-tests.xml', b'<testsuites/>')]))
+
+
+@pytest.mark.parametrize('mutation,reason', [
+    (lambda root: root.find('.//testcase').set('classname', 'private.DO_NOT_COPY'), 'invalid_test_classname'),
+    (lambda root: root.find('.//testcase').set('name', '../invalid'), 'test'),
+    (lambda root: root.find('testsuite').remove(root.find('.//testcase')), 'diagnostic_counts_mismatch'),
+])
+def test_full_diagnostic_rejects_invalid_identities_and_incomplete_counts(monkeypatch, mutation, reason):
+    root = ET.fromstring(full_diagnostic_xml())
+    mutation(root)
+    content = ET.tostring(root)
+    monkeypatch.setattr(status, 'DIAGNOSTIC_XML_SHA', hashlib.sha256(content).hexdigest())
+    with pytest.raises(ValueError, match=reason):
+        status.diagnostic_xml_failures(gui_archive([('selected-tests.xml', content)]))
+
+
+def test_full_diagnostic_normalizes_class_methods_without_exporting_parameters(monkeypatch):
+    root = ET.fromstring(full_diagnostic_xml())
+    root.find('.//testcase').set('classname', 'tests.nested.test_fixture.TestClass')
+    content = ET.tostring(root)
+    monkeypatch.setattr(status, 'DIAGNOSTIC_XML_SHA', hashlib.sha256(content).hexdigest())
+    result = status.diagnostic_xml_failures(gui_archive([('selected-tests.xml', content)]))
+    assert result['failed_tests'][0]['test'] == 'tests/nested/test_fixture.py::TestClass::test_case_0'
