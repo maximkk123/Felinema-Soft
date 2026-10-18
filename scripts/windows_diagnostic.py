@@ -5,12 +5,16 @@ import argparse
 import ast
 from datetime import datetime, timezone
 import json
+import math
+import ntpath
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
+import xml.etree.ElementTree as ET
 
 import psutil
 
@@ -23,7 +27,37 @@ FILES = ('tests/test_account_admission_v7.py', 'tests/test_local_compute_v7.py',
          'tests/test_desktop_api_dispatch_v7.py', 'tests/test_novelty_cache_paths_v7.py')
 IDENTITY = ('ref_name', 'commit', 'run_id', 'run_attempt')
 FIELDS = {'schema', 'kind', *IDENTITY, 'baseline_commit', 'sequence', 'phase', 'updated_utc',
-          'child_alive', 'exit_code', 'timed_out', 'progress_status', 'progress', 'tests'}
+          'child_alive', 'exit_code', 'timed_out', 'progress_status', 'progress', 'tests', 'measurements'}
+
+
+def volume_letter(path):
+    drive = ntpath.splitdrive(str(path))[0]
+    return drive[0].upper() if re.fullmatch(r'[A-Za-z]:', drive) else None
+
+
+def validate_measurements(value):
+    if not isinstance(value, dict) or set(value) != {'selected_seconds', 'default_temp_volume', 'output_volume'}:
+        raise ValueError('Invalid diagnostic measurements')
+    seconds = value['selected_seconds']
+    if seconds is not None and (type(seconds) not in (int, float) or not math.isfinite(seconds) or not 0 <= seconds <= 86400):
+        raise ValueError('Invalid diagnostic duration')
+    for key in ('default_temp_volume', 'output_volume'):
+        if value[key] is not None and (not isinstance(value[key], str) or not re.fullmatch(r'[A-Z]', value[key])):
+            raise ValueError('Invalid diagnostic volume')
+    return value
+
+
+def measurements(directory):
+    seconds = None
+    try:
+        suites = list(ET.parse(directory / 'selected-tests.xml').getroot().iter('testsuite'))
+        values = [float(suite.attrib['time']) for suite in suites]
+        if values and all(math.isfinite(value) and value >= 0 for value in values) and sum(values) <= 86400:
+            seconds = round(sum(values), 3)
+    except (OSError, ET.ParseError, KeyError, ValueError):
+        pass
+    return validate_measurements({'selected_seconds': seconds,
+        'default_temp_volume': volume_letter(tempfile.gettempdir()), 'output_volume': volume_letter(directory)})
 
 
 def source_tests(root, files=FILES):
@@ -147,8 +181,9 @@ def validate_snapshot(value, root):
             raise ValueError('Unknown failure source')
     if value['phase'] == 'finished':
         validate_summary(value['tests'], root)
-    elif value['tests'] is not None:
-        raise ValueError('Only final diagnostic contains JUnit summary')
+        validate_measurements(value['measurements'])
+    elif value['tests'] is not None or value['measurements'] is not None:
+        raise ValueError('Only final diagnostic contains JUnit summary and measurements')
     return value
 
 
@@ -308,7 +343,8 @@ def main():
             'baseline_commit': baseline, 'sequence': sequence, 'phase': phase,
             'updated_utc': datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             'child_alive': alive, 'exit_code': code, 'timed_out': timed_out,
-            'progress_status': status, 'progress': progress, 'tests': tests}, root)
+            'progress_status': status, 'progress': progress, 'tests': tests,
+            'measurements': measurements(directory) if phase == 'finished' else None}, root)
         path = directory / f'progress-{sequence:04d}.json'
         path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8')
         sequence += 1
@@ -317,13 +353,15 @@ def main():
     deadline = time.monotonic() + 600
     base = [sys.executable, '-m', 'pytest', '-vv', '-p', 'scripts.release_progress',
             '--timeout=180', '--timeout-method=thread']
-    result = run_phase([*base, '--collect-only', '--junitxml', str(directory / 'collection-tests.xml')],
+    result = run_phase([*base, '--collect-only', '--basetemp', str(directory / 'collection' / 'tmp'),
+                       '--junitxml', str(directory / 'collection-tests.xml')],
         phase='collection', root=root, directory=directory, identity=identity, allowed=set(),
         deadline=min(deadline, time.monotonic()+120), emit=emit, publisher=publisher)
     selected = False
     if result[0] == 0 and not result[1]:
         selected = True
-        result = run_phase([*base, '--junitxml', str(directory / 'selected-tests.xml'), *FILES],
+        result = run_phase([*base, '--basetemp', str(directory / 'selected' / 'tmp'),
+                           '--junitxml', str(directory / 'selected-tests.xml'), *FILES],
             phase='selected', root=root, directory=directory, identity=identity, allowed=source_tests(root),
             deadline=deadline, emit=emit, publisher=publisher)
     code, timed_out, status, progress = result

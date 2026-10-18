@@ -62,7 +62,7 @@ def test_real_pytest_collection_and_selected_results_are_separate(tmp_path, monk
     tests = root / 'tests'; tests.mkdir()
     marker = root / 'executed'
     (tests / 'test_fixture.py').write_text(
-        "from pathlib import Path\ndef test_pass():\n    Path('executed').write_text('yes')\n"
+        "from pathlib import Path\ndef test_pass(tmp_path):\n    Path('executed').write_text(str(tmp_path))\n"
         "def test_fail():\n    assert False, 'synthetic failure'\n", encoding='utf-8')
     monkeypatch.setenv('PYTHONPATH', str(Path(diagnostic.__file__).resolve().parents[1]))
     monkeypatch.setenv('PYTEST_DISABLE_PLUGIN_AUTOLOAD', '1')
@@ -71,21 +71,24 @@ def test_real_pytest_collection_and_selected_results_are_separate(tmp_path, monk
     command = [sys.executable, '-m', 'pytest', '-p', 'scripts.release_progress', '-p', 'no:cacheprovider', '-q']
     rows = []
     common = dict(root=root, directory=output, identity=ident, emit=lambda *row: rows.append(row), publisher=publisher)
-    collection = diagnostic.run_phase([*command, '--collect-only'], phase='collection', allowed=set(),
+    collection = diagnostic.run_phase([*command, '--collect-only', '--basetemp', str(output/'collection/tmp')], phase='collection', allowed=set(),
                                      deadline=time.monotonic()+15, **common)
     assert collection[0] == 0 and collection[3]['collected'] == 2 and collection[3]['completed'] == 0
     assert not marker.exists()
-    selected = diagnostic.run_phase([*command, '--junitxml', str(output/'selected-tests.xml')],
+    selected = diagnostic.run_phase([*command, '--basetemp', str(output/'selected/tmp'), '--junitxml', str(output/'selected-tests.xml')],
         phase='selected', allowed={'tests/test_fixture.py::test_pass', 'tests/test_fixture.py::test_fail'},
         deadline=time.monotonic()+15, **common)
     assert selected[0] == 1 and selected[3]['completed'] == 2
     assert selected[3]['failures'] == ['tests/test_fixture.py::test_fail']
-    assert marker.read_text() == 'yes'
+    assert Path(marker.read_text()).is_relative_to(output/'selected/tmp')
     report = diagnostic.release_receipt.summary(output, include_test_diagnostics=True)
     assert report['reports'][0]['tests'] == 2 and report['reports'][0]['failures'] == 1
     assert 'synthetic failure' in report['failures'][0]['diagnostic']
     assert (output/'collection/windows-test-progress.json').is_file()
     assert (output/'selected/windows-test-progress.json').is_file()
+    measured = diagnostic.measurements(output)
+    assert measured['selected_seconds'] > 0
+    assert set(measured) == {'selected_seconds', 'default_temp_volume', 'output_volume'}
 
 
 @pytest.mark.parametrize('change', ['attempt', 'parameter', 'unknown-source', 'extra', 'oversized'])
@@ -144,3 +147,17 @@ def test_collection_import_failure_keeps_count_without_copying_unknown_details(t
     result = diagnostic.summarize_tests(tmp_path, root)
     assert result['reports'][0]['failures'] == 1 and result['failures'] == []
     assert 'PRIVATE_SECRET' not in json.dumps(result)
+
+
+def test_measurements_disclose_only_drive_letters_and_finite_report_duration(tmp_path):
+    assert diagnostic.volume_letter(r'C:\Users\PRIVATE_USER\AppData\Temp') == 'C'
+    assert diagnostic.volume_letter(r'd:\a\_temp\PRIVATE_JOB') == 'D'
+    assert diagnostic.volume_letter(r'\\PRIVATE_SERVER\PRIVATE_SHARE\folder') is None
+    assert diagnostic.volume_letter('/tmp/private-user') is None
+    (tmp_path/'selected-tests.xml').write_text('<testsuites><testsuite time="12.3456"/></testsuites>')
+    assert diagnostic.measurements(tmp_path)['selected_seconds'] == 12.346
+    (tmp_path/'selected-tests.xml').write_text('<testsuites><testsuite time="nan"/></testsuites>')
+    assert diagnostic.measurements(tmp_path)['selected_seconds'] is None
+    for changed in ({'selected_seconds': float('nan')}, {'output_volume': 'D:\\private'}, {'default_temp_volume': 'PRIVATE'}):
+        with pytest.raises(ValueError):
+            diagnostic.validate_measurements({'selected_seconds': 1, 'default_temp_volume': 'C', 'output_volume': 'D', **changed})
