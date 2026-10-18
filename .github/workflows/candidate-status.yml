@@ -1,0 +1,17 @@
+name: Snapshot Windows candidate status
+on:
+  push:
+    branches: [codex/release-status-0.9.3]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read finite workflow status and save the snapshot receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/candidate_status.py
