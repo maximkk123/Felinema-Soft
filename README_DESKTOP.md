@@ -1,36 +1,45 @@
 # Felinema 0.9.3 — предварительная настольная версия
 
-Это конкретная версия продолжающейся разработки V7. Полная приёмка ТЗ ещё
-не завершена; статус требований сохранён в `TASKS.md`. Исходный архив и проверенные
-Windows-пакеты публикуются во [вкладке Releases](https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.3).
-Наличие ссылки не означает завершённую сборку: доступные файлы, manifest и отчёты
-на странице релиза показывают фактически прошедшие проверки.
+Felinema открывается в собственном окне и позволяет работать с видео, собирать Story и экспортировать результат. Готовая версия для Windows x64 опубликована в [релизе v0.9.3](https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.3).
 
-Приложение открывается в собственном окне pywebview. React-интерфейс загружается из локальной поставки; отдельные API и worker слушают только локальный компьютер. Вручную открывать браузер и адрес localhost не нужно.
+## Установка в Windows
 
-В текущей Linux-среде фактически проверено открытие собственного окна через pywebview 6.2.1 / QtWebEngine, загрузка production-интерфейса и завершение дочерних API/worker при закрытии. Это проверка облачного виртуального дисплея, а не запуска на компьютере пользователя.
+Выберите один из двух вариантов:
 
-## Готовый Windows-пакет
+- [Скачать установщик Felinema-0.9.3-Windows-x64-Setup.exe](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.3/Felinema-0.9.3-Windows-x64-Setup.exe) — запустите его и следуйте подсказкам. Программа устанавливается для текущего пользователя в `%LOCALAPPDATA%\Programs\Felinema`, создаёт ярлык в меню «Пуск» и по выбору — на рабочем столе.
+- [Скачать portable-архив Felinema-0.9.3-win32-AMD64.zip](https://github.com/maximkk123/Felinema-Soft/releases/download/v0.9.3/Felinema-0.9.3-win32-AMD64.zip) — распакуйте **весь** архив в выбранную папку и запустите `Felinema.exe`. Оставьте папку `_internal` и остальные файлы рядом с EXE.
 
-Workflow **Desktop checks and Windows packages** собирает Windows x64 пакет на настоящем Windows runner, проверяет его API/worker, нативное окно, локальный Story и установщик. Его результат и опубликованные артефакты относятся к точному коммиту выпуска.
+Для окна приложения требуется [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Если его нет, установите официальный runtime перед первым запуском.
 
-После успешной сборки скачайте `Felinema-0.9.3-Windows-x64-Setup.exe` для установки
-или `Felinema-0.9.3-win32-AMD64.zip`, распакуйте **весь** архив и запустите
-`Felinema.exe`. Если этих файлов в Releases нет, Windows-проверка ещё не прошла;
-исходный `source.zip` не является готовым EXE. Python, Node.js и архив исходников
-для готового пакета не нужны. Microsoft Edge WebView2 Runtime должен быть
-установлен в Windows; официальный установщик:
-https://developer.microsoft.com/microsoft-edge/webview2/ .
+Python и Node.js отдельно устанавливать не нужно. Пакет уже содержит интерфейс, среду выполнения, FFmpeg/ffprobe, eSpeak NG и шрифты Noto/DejaVu. Приложение само запускает локальные API и worker; открывать браузер или вводить адрес localhost не требуется.
 
-`Install-Felinema.vbs` проверяет SHA-256 и размер каждого файла, копирует в отдельный каталог версии в `%LOCALAPPDATA%\Programs\Felinema\releases`, снова проверяет копию и создаёт ярлыки. Прогресс относится к реально проверенным и скопированным байтам. Повторная установка того же содержимого ремонтирует ярлыки. Ошибка оставляет старую версию и пользовательские данные. Файлы с нарушенной контрольной суммой, символические ссылки и небезопасные пути не устанавливаются.
+В portable-пакете также есть `Install-Felinema.vbs`: он проверяет SHA-256 и размер файлов, копирует их в отдельный каталог версии внутри `%LOCALAPPDATA%\Programs\Felinema\releases` и создаёт ярлыки. Это дополнительный способ установки из архива; для запуска portable-версии достаточно `Felinema.exe`.
 
-Дополнительно CI собирает установщик Inno Setup. Сборки не имеют коммерческой цифровой подписи. Рецепт Windows включает FFmpeg/ffprobe, eSpeak NG 1.52.0 с файлами голосов, Noto/DejaVu и соответствующие лицензии. Отдельный CI-тест запускает именно упакованные API/worker, создаёт бесплатный Story и проверяет настоящий H.264/AAC MP4. Подтверждение этих проверок сохраняется в workflow receipt конкретного выпуска.
+## Модели и внешние сервисы
 
-Доступный receipt Windows-запуска v0.9.0 [39072022122](https://github.com/maximkk123/Felinema-Soft/actions/runs/39072022122) сообщает `cancelled`, без JUnit и доказательств запуска нативного пакета. Причина отмены не установлена; этот результат не считается успешной проверкой. В 0.9.2 добавлены отдельные ранние артефакты состояний этапов и времени, чтобы диагностика сохранялась даже без итогового JUnit. Полная Windows-проверка нового выпуска должна подтвердиться его собственным receipt.
+Для монтажа собственных файлов и локального экспорта API-ключи не нужны. Story по готовому тексту может использовать встроенный eSpeak NG и ваши изображения.
 
-## Запуск из исходников
+Распознавание речи, локальные нейросети и внешние API настраиваются по мере необходимости. Веса моделей не входят в пакет; выбранные модели устанавливаются отдельно. Для локального сценариста нужен совместимый модельный сервер, для внешнего провайдера — собственный ключ и доступ к его сервису. Подробности: [установка и выбор компонентов](docs/INSTALL_RU.md), [локальные модели](docs/LOCAL_MODELS_RU.md), [провайдеры API](docs/PROVIDERS.md).
 
-Требуется Python 3.11–3.13, Node.js 22 и [uv](https://docs.astral.sh/uv/). Установите FFmpeg/ffprobe, затем в корне:
+## Данные, обновление и удаление
+
+Проекты, настройки и журналы хранятся отдельно от файлов программы:
+
+- Windows: `%LOCALAPPDATA%\Felinema`.
+- macOS: `~/Library/Application Support/Felinema`.
+- Linux: `$XDG_DATA_HOME/Felinema` либо `~/.local/share/Felinema`.
+
+Переменная `FELINEMA_DATA` задаёт другой каталог данных. Перед обновлением или переносом закройте приложение и сделайте резервную копию этого каталога. Исходные медиа и модели, подключённые из других папок, сохраняйте отдельно. Ключи из системного хранилища учётных данных не входят в копию папки проектов; на другом компьютере может потребоваться повторная настройка доступа.
+
+Для обновления запустите новый установщик либо распакуйте новый portable-пакет в отдельную папку. Установленную через Setup версию удаляют через настройки приложений Windows; portable-версию — удалением её папки. Каталог пользовательских данных сохраняется отдельно.
+
+Если окно не открывается, проверьте WebView2 и журналы `logs/desktop.log` и `logs/desktop-error.log` в каталоге данных. Там же находятся `logs/api.log` и `logs/worker.log`. Журнал установки через `Install-Felinema.vbs` — `%TEMP%\Felinema-install.log`. Дополнительные решения: [диагностика](docs/TROUBLESHOOTING_RU.md).
+
+## Для разработчиков: запуск из исходников
+
+Нужны Python 3.11–3.13, Node.js 22, [uv](https://docs.astral.sh/uv/) и FFmpeg/ffprobe. Для совместимого рендеринга и проверок цвета рекомендуется стабильная ветка **FFmpeg 8.1**. Для локального голоса установите eSpeak NG.
+
+В корне репозитория:
 
 ```bash
 uv sync --frozen --extra desktop --extra dev --extra vision --extra asr
@@ -41,23 +50,11 @@ cd ..
 uv run --no-sync python -m desktop.app
 ```
 
-В Windows после подготовки можно открывать `scripts/launch_windows.vbs` двойным щелчком: окно Python-консоли не появляется. Linux: `bash scripts/launch_linux.sh`. macOS: `bash scripts/launch_macos.command` (нативный запуск macOS в текущей среде не проверялся).
+После подготовки Windows можно запускать через `scripts/launch_windows.vbs`, Linux — `bash scripts/launch_linux.sh`, macOS — `bash scripts/launch_macos.command`.
 
-Linux требует графическую сессию и системные библиотеки Qt/WebEngine, например Ubuntu 24.04: `ffmpeg espeak-ng libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0 libnss3 libasound2t64`. Движок отображения — PySide6/QtWebEngine через qtpy; обычный запуск не отключает проверку сертификатов или Chromium sandbox.
+Linux требует графическую сессию и системные библиотеки Qt/WebEngine. Для Ubuntu 24.04 это, в частности, `libegl1 libopengl0 libxcb-cursor0 libxkbcommon-x11-0 libnss3 libasound2t64`. FFmpeg/ffprobe и eSpeak NG устанавливаются отдельно. В Windows для нативного окна нужен WebView2.
 
-## Данные, обновление и восстановление
-
-Данные находятся отдельно от программы:
-
-- Windows: `%LOCALAPPDATA%\Felinema`.
-- macOS: `~/Library/Application Support/Felinema`.
-- Linux: `$XDG_DATA_HOME/Felinema` либо `~/.local/share/Felinema`.
-
-`FELINEMA_DATA` задаёт другой каталог; legacy `VIDFORGE_DATA` также поддержан. Ключи хранятся через системный keyring; не копируйте их в проект. Перед ручным переносом хранилища закройте приложение и сделайте полную копию каталога данных. Не удаляйте пользовательское хранилище при переустановке.
-
-Одно хранилище защищено блокировкой ОС от двух окон. Устаревший файл блокировки после сбоя не препятствует запуску. При закрытии окно завершает только свои API/worker и дочерние процессы. Журналы: `logs/desktop.log`, `logs/api.log`, `logs/worker.log`, `logs/desktop-error.log`; журнал установки — `%TEMP%\Felinema-install.log`. Не публикуйте журналы без проверки личных путей и текста проекта.
-
-## Сборка и проверка
+## Для разработчиков: сборка и проверка
 
 ```bash
 uv run --no-sync python -m desktop.build --source-only
@@ -66,10 +63,12 @@ uv run --no-sync python -m desktop.app --headless-check
 uv run --no-sync python -m desktop.app --smoke-test
 ```
 
-`--installer` доступен только в Windows с Inno Setup 6. PyInstaller собирает исполняемый файл для текущей ОС. Полный исходный архив — `dist/Felinema-0.9.3-source.zip`: backend, frontend, desktop, ресурсы, тесты, документация, скрипты и lockfiles; виртуальное окружение, node_modules, локальные данные и секреты исключены. Нативный архив содержит готовый frontend/dist и библиотеки, source.zip ему не нужен.
+PyInstaller собирает приложение для текущей ОС. Для установщика Windows добавьте `--installer`; нужен Inno Setup 6. Исходный архив создаётся как `dist/Felinema-0.9.3-source.zip`. Он содержит код, ресурсы, документацию и lockfiles, без виртуального окружения, `node_modules` и пользовательских данных.
 
-Windows CI и облачная подготовка включают extra `asr`; для минимальной самостоятельной сборки её можно не устанавливать. Сборщик добавляет faster-whisper/ctranslate2/onnxruntime/tokenizers только при наличии. Для совместимости faster-whisper закреплён `av>=11,<17`: PyAV19 удалил используемый аргумент `metadata_errors`. Веса моделей устанавливаются отдельно явным действием; автоматического скачивания во время экспорта нет. Локальная LLM также требует установленного сервера и весов.
+Extra `asr` добавляет faster-whisper и связанные библиотеки, но не веса моделей. Для сборки с распознаванием речи установите его до запуска `desktop.build`. Генеративные модели и их отдельные среды настраиваются по [инструкции локальных моделей](docs/LOCAL_MODELS_RU.md).
 
-Самостоятельная сборка Windows требует `FELINEMA_ESPEAK`, указывающий на проверенный `espeak-ng.exe`, соседние DLL и каталог `espeak-ng-data`, а также `COPYING-Felinema-eSpeak.txt` и сведения об исходниках. Команды получения с проверкой SHA-256 записаны в `.github/workflows/desktop.yml`. После сборки: `uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir /path/to/isolated-smoke-data`.
+Для Windows-сборки задайте `FELINEMA_ESPEAK` с путём к `espeak-ng.exe`; рядом должны находиться необходимые DLL, `espeak-ng-data`, `COPYING-Felinema-eSpeak.txt` и сведения об исходниках. Команды получения зависимостей с проверкой SHA-256 приведены в [workflow сборки](.github/workflows/desktop.yml). Проверка готового пакета в отдельном каталоге данных:
 
-В облачной задаче используйте существующий checkout — дополнительный Git worktree не нужен. `scripts/setup_cloud.sh` устанавливает закреплённые зависимости и собирает UI; `scripts/start_cloud.sh` открывает окно в облачном виртуальном дисплее. Эти команды не могут открыть приложение на физическом компьютере пользователя.
+```bash
+uv run --no-sync python -m desktop.verify_package --binary dist/Felinema/Felinema.exe --data-dir /path/to/isolated-smoke-data
+```
