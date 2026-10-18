@@ -1,0 +1,238 @@
+{
+  "baseline_commit": "a1f430b80dcc0e2c78676cc8d0771593ce02ceff",
+  "child_alive": false,
+  "commit": "d40a6eca8886795e9b2c53a7dfb38e683e61e11e",
+  "exit_code": 0,
+  "kind": "windows-diagnostic",
+  "measurements": {
+    "default_temp_volume": "C",
+    "output_volume": "D",
+    "selected_seconds": null
+  },
+  "mux": {
+    "selected": {
+      "commands": [
+        {
+          "argv": "[\"-v\", \"en-us\", \"-s\", \"160\", \"-w\", \"raw.wav\", \"-f\", \"raw.txt\"]",
+          "engine": "espeak-ng.exe",
+          "seconds": 0.11,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-v\", \"verbose\", \"-y\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\voice\\\\phrase-cache\\\\9c7e20bf63ed67f9e26fc440cf880a56324b3219b226f383a3b7af8b410cd4f3\\\\raw.wav\", \"-ar\", \"48000\", \"-ac\", \"1\", \"-c:a\", \"pcm_s16le\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\voice\\\\phrase-cache\\\\9c7e20bf63ed67f9e26fc440cf880a56324b3219b226f383a3b7af8b410cd4f3\\\\voice.wav\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.109,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-v\", \"en-us\", \"-s\", \"160\", \"-w\", \"raw.wav\", \"-f\", \"raw.txt\"]",
+          "engine": "espeak-ng.exe",
+          "seconds": 0.11,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-v\", \"verbose\", \"-y\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\voice\\\\phrase-cache\\\\9cfca499c7c3c793c01f6b0688f0c65b3a1aaec98bd71330f2c520237485683f\\\\raw.wav\", \"-ar\", \"48000\", \"-ac\", \"1\", \"-c:a\", \"pcm_s16le\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\voice\\\\phrase-cache\\\\9cfca499c7c3c793c01f6b0688f0c65b3a1aaec98bd71330f2c520237485683f\\\\voice.wav\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.093,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-loglevel\", \"verbose\", \"-y\", \"-filter_complex_threads\", \"1\", \"-loop\", \"1\", \"-framerate\", \"15\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\image\\\\609868d48d857f82a5e493e3cd301223104730ca766e9ea572b40290bb519e38\\\\image.png\", \"-loop\", \"1\", \"-framerate\", \"15\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\cloud.png\", \"-loop\", \"1\", \"-framerate\", \"15\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\light.png\", \"-filter_complex\", \"[0:v]scale=854:480:flags=lanczos,setsar=1[bg];[bg][1:v]overlay=x='W*0.3+W*0.05*sin(2*PI*t/3.00000000+0.8181818181818182)':y='H*0.16+H*0.015*cos(2*PI*t/3.00000000)':shortest=1[c];[c][2:v]overlay=x='W*0.7+W*0.08*sin(2*PI*t/3.00000000+0.8181818181818182)':y='H*0.56+H*0.08*cos(2*PI*t/3.00000000+0.8181818181818182)':shortest=1,format=yuv420p[v]\", \"-map\", \"[v]\", \"-an\", \"-t\", \"3.0\", \"-r\", \"15\", \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\", \"-threads\", \"2\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\motion.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.766,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-nostats\", \"-v\", \"verbose\", \"-xerror\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\motion.mp4\", \"-map\", \"0:v:0\", \"-map\", \"0:a?\", \"-vf\", \"scale=160:-2,blackdetect=d=0.5:pix_th=0.02\", \"-threads\", \"2\", \"-f\", \"null\", \"-\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.219,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-loglevel\", \"verbose\", \"-y\", \"-filter_threads\", \"1\", \"-stream_loop\", \"-1\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\motion.mp4\", \"-vf\", \"scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,ass=scene-001.ass:fontsdir='D\\\\:/a/Felinema-Soft/Felinema-Soft/assets/fonts'\", \"-frames:v\", \"61\", \"-an\", \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\", \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\initial\\\\scene-001.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.75,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-loglevel\", \"verbose\", \"-y\", \"-filter_complex_threads\", \"1\", \"-loop\", \"1\", \"-framerate\", \"15\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\image\\\\870758062d64a501911bf25e658e02cf26f1da67ec09329d650cd0a4ecd684ae\\\\image.png\", \"-loop\", \"1\", \"-framerate\", \"15\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\cloud.png\", \"-loop\", \"1\", \"-framerate\", \"15\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\light.png\", \"-filter_complex\", \"[0:v]scale=854:480:flags=lanczos,setsar=1[bg];[bg][1:v]overlay=x='W*0.3+W*0.05*sin(2*PI*t/3.00000000+0.7272727272727273)':y='H*0.16+H*0.015*cos(2*PI*t/3.00000000)':shortest=1[c];[c][2:v]overlay=x='W*0.7+W*0.08*sin(2*PI*t/3.00000000+0.7272727272727273)':y='H*0.56+H*0.08*cos(2*PI*t/3.00000000+0.7272727272727273)':shortest=1,format=yuv420p[v]\", \"-map\", \"[v]\", \"-an\", \"-t\", \"3.0\", \"-r\", \"15\", \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\", \"-threads\", \"2\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\motion.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.625,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-nostats\", \"-v\", \"verbose\", \"-xerror\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\motion.mp4\", \"-map\", \"0:v:0\", \"-map\", \"0:a?\", \"-vf\", \"scale=160:-2,blackdetect=d=0.5:pix_th=0.02\", \"-threads\", \"2\", \"-f\", \"null\", \"-\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.204,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-loglevel\", \"verbose\", \"-y\", \"-filter_threads\", \"1\", \"-stream_loop\", \"-1\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\motion.mp4\", \"-vf\", \"scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,ass=scene-002.ass:fontsdir='D\\\\:/a/Felinema-Soft/Felinema-Soft/assets/fonts'\", \"-frames:v\", \"41\", \"-an\", \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\", \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\initial\\\\scene-002.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.672,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-v\", \"verbose\", \"-y\", \"-f\", \"concat\", \"-safe\", \"0\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\initial\\\\scenes.ffconcat\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\initial\\\\narration.wav\", \"-map\", \"0:v:0\", \"-map\", \"1:a:0\", \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\", \"-ar\", \"48000\", \"-af\", \"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,asetpts=N/SR/TB,apad=whole_len=204000\", \"-t\", \"4.25\", \"-movflags\", \"+faststart\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_real_multilingual_story_p0\\\\initial\\\\output.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.0,
+          "state": "running"
+        }
+      ],
+      "engines": {
+        "ffmpeg": {
+          "sha256": "1ed7608b76c0aeff68c046fd9721a269519e6554062e8d32fa8d526799b8bdc0",
+          "version": "ffmpeg version N-127617-g94cba3150c-20261017 Copyright (c) 2000-2026 the FFmpeg developers"
+        },
+        "ffprobe": {
+          "sha256": "c87d163a458033666f1937031d3d53dc9ea04d6cd010e9e97bc9113add7f59ab",
+          "version": "ffprobe version N-127617-g94cba3150c-20261017 Copyright (c) 2007-2026 the FFmpeg developers"
+        }
+      },
+      "retained": [
+        {
+          "ffmpeg-progress.txt": "_frames=0\nspeed=0.053x\nprogress=continue\nframe=65\nfps=1.30\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0524x\nprogress=continue\nframe=65\nfps=1.28\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0519x\nprogress=continue\nframe=65\nfps=1.27\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0514x\nprogress=continue\nframe=65\nfps=1.26\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0508x\nprogress=continue\nframe=65\nfps=1.25\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0503x\nprogress=continue\nframe=65\nfps=1.23\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0499x\nprogress=continue\nframe=65\nfps=1.22\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0494x\nprogress=continue\nframe=65\nfps=1.21\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0489x\nprogress=continue\nframe=65\nfps=1.20\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.0484x\nprogress=continue\nframe=65\nfps=1.19\nstream_0_0_q=-1.0\nbitrate=   0.1kbits/s\ntotal_size=48\nout_time_us=2625000\nout_time_ms=2625000\nout_time=00:00:02.625000\ndup_frames=0\ndrop_frames=0\nspeed=0.048x\nprogress=continue\n",
+          "stderr": " Starting thread...\n[in#0/concat @ 000001f201997640] Starting thread...\n[in#1/wav @ 000001f201955480] Starting thread...\n[graph_-1_in_1:0 @ 000001f203864980] tb:1/48000 samplefmt:s16 samplerate:48000 chlayout:mono\n[Parsed_loudnorm_0 @ 000001f2019a7480] auto-inserting filter 'auto_aresample_0' between the filter 'graph_-1_in_1:0' and the filter 'Parsed_loudnorm_0'\n[auto_aresample_0 @ 000001f203b32a00] ch:1 chl:mono fmt:s16 r:48000Hz -> ch:1 chl:mono fmt:dbl r:192000Hz\n[Parsed_aresample_1 @ 000001f2019a7580] ch:1 chl:mono fmt:dbl r:192000Hz -> ch:1 chl:mono fmt:fltp r:48000Hz\n[Parsed_aresample_1 @ 000001f2019a7580] TB:0.000021 FRAME_RATE:nan SAMPLE_RATE:48000.000000\nOutput #0, mp4, to 'D:\\a\\_temp\\windows-diagnostic\\selected\\tmp\\test_real_multilingual_story_p0\\initial\\output.partial.mp4':\n  Metadata:\n    encoder         : Lavf63.10.100\n  Stream #0:0(und): Video: h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(progressive, left), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 189 kb/s, 24 fps, 24 tbr, 12288 tbn\n    Metadata:\n      handler_name    : VideoHandler\n      encoder         : Lavc63.20.101 libx264\n  Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, delay 1024, 192 kb/s\n    Metadata:\n      encoder         : Lavc63.20.101 aac\n[out#0/mp4 @ 000001f203b7c900] Starting thread...\n[in#1/wav @ 000001f201955480] EOF while reading input\n[in#1/wav @ 000001f201955480] Terminating thread with success\n[aist#1:0/pcm_s16le @ 000001f201953fc0] [dec:pcm_s16le @ 000001f2019a8680] Decoder thread received EOF packet\n[aist#1:0/pcm_s16le @ 000001f201953fc0] [dec:pcm_s16le @ 000001f2019a8680] Decoder returned EOF, finishing\n[aist#1:0/pcm_s16le @ 000001f201953fc0] [dec:pcm_s16le @ 000001f2019a8680] Terminating thread with success\n[AVIOContext @ 000001f2019a9000] Statistics: 123424 bytes read, 1 seeks\n[h264 @ 000001f201954d40] Reinit context to 1280x720, pix_fmt: yuv420p\n[mov,mp4,m4a,3gp,3g2,mj2 @ 000001f203913ac0] Auto-inserting h264_mp4toannexb bitstream filter\n"
+        }
+      ]
+    },
+    "stable": {
+      "commands": [
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-nostats\", \"-v\", \"verbose\", \"-xerror\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\motion.mp4\", \"-map\", \"0:v:0\", \"-map\", \"0:a?\", \"-vf\", \"scale=160:-2,blackdetect=d=0.5:pix_th=0.02\", \"-threads\", \"2\", \"-f\", \"null\", \"-\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.219,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-loglevel\", \"verbose\", \"-y\", \"-filter_threads\", \"1\", \"-stream_loop\", \"-1\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\motion.mp4\", \"-vf\", \"scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,ass=scene-001.ass:fontsdir='D\\\\:/a/Felinema-Soft/Felinema-Soft/assets/fonts'\", \"-frames:v\", \"61\", \"-an\", \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\", \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\french\\\\scene-001.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.781,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-nostats\", \"-v\", \"verbose\", \"-xerror\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\motion.mp4\", \"-map\", \"0:v:0\", \"-map\", \"0:a?\", \"-vf\", \"scale=160:-2,blackdetect=d=0.5:pix_th=0.02\", \"-threads\", \"2\", \"-f\", \"null\", \"-\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.204,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-loglevel\", \"verbose\", \"-y\", \"-filter_threads\", \"1\", \"-stream_loop\", \"-1\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\motion.mp4\", \"-vf\", \"scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,ass=scene-002.ass:fontsdir='D\\\\:/a/Felinema-Soft/Felinema-Soft/assets/fonts'\", \"-frames:v\", \"41\", \"-an\", \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\", \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\french\\\\scene-002.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.547,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-v\", \"verbose\", \"-y\", \"-f\", \"concat\", \"-safe\", \"0\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\french\\\\scenes.ffconcat\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\french\\\\narration.wav\", \"-map\", \"0:v:0\", \"-map\", \"1:a:0\", \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\", \"-ar\", \"48000\", \"-af\", \"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,asetpts=N/SR/TB,apad=whole_len=204000\", \"-t\", \"4.25\", \"-movflags\", \"+faststart\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\french\\\\output.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.312,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-nostats\", \"-v\", \"verbose\", \"-xerror\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\french\\\\output.partial.mp4\", \"-map\", \"0:v:0\", \"-map\", \"0:a?\", \"-vf\", \"scale=160:-2,blackdetect=d=0.5:pix_th=0.02\", \"-threads\", \"2\", \"-af\", \"astats=metadata=0:reset=0\", \"-f\", \"null\", \"-\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.219,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-nostats\", \"-v\", \"verbose\", \"-xerror\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\motion.mp4\", \"-map\", \"0:v:0\", \"-map\", \"0:a?\", \"-vf\", \"scale=160:-2,blackdetect=d=0.5:pix_th=0.02\", \"-threads\", \"2\", \"-f\", \"null\", \"-\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.094,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-loglevel\", \"verbose\", \"-y\", \"-filter_threads\", \"1\", \"-stream_loop\", \"-1\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\fcabbdb7ac3b26f3e56c6b41210334c3d9cba4a16489a23105724441e1399908\\\\motion.mp4\", \"-vf\", \"scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,ass=scene-001.ass:fontsdir='D\\\\:/a/Felinema-Soft/Felinema-Soft/assets/fonts'\", \"-frames:v\", \"61\", \"-an\", \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\", \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\packaging\\\\scene-001.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.516,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-nostats\", \"-v\", \"verbose\", \"-xerror\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\motion.mp4\", \"-map\", \"0:v:0\", \"-map\", \"0:a?\", \"-vf\", \"scale=160:-2,blackdetect=d=0.5:pix_th=0.02\", \"-threads\", \"2\", \"-f\", \"null\", \"-\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.109,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-loglevel\", \"verbose\", \"-y\", \"-filter_threads\", \"1\", \"-stream_loop\", \"-1\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\cache\\\\story\\\\motion\\\\ffe6e0f8a5f4e5002f6b3e9689c48300e7426ddf393d438f908d0b3e44df2acc\\\\motion.mp4\", \"-vf\", \"scale=1280:720:force_original_aspect_ratio=decrease:flags=lanczos,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=24,ass=scene-002.ass:fontsdir='D\\\\:/a/Felinema-Soft/Felinema-Soft/assets/fonts'\", \"-frames:v\", \"41\", \"-an\", \"-c:v\", \"libx264\", \"-preset\", \"veryfast\", \"-crf\", \"20\", \"-pix_fmt\", \"yuv420p\", \"-threads\", \"2\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\packaging\\\\scene-002.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.422,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-v\", \"verbose\", \"-y\", \"-f\", \"concat\", \"-safe\", \"0\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\packaging\\\\scenes.ffconcat\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\packaging\\\\narration.wav\", \"-map\", \"0:v:0\", \"-map\", \"1:a:0\", \"-c:v\", \"copy\", \"-c:a\", \"aac\", \"-b:a\", \"192k\", \"-ar\", \"48000\", \"-af\", \"loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,asetpts=N/SR/TB,apad=whole_len=204000\", \"-t\", \"4.25\", \"-movflags\", \"+faststart\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\packaging\\\\output.partial.mp4\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.312,
+          "state": "passed"
+        },
+        {
+          "argv": "[\"-nostdin\", \"-hide_banner\", \"-nostats\", \"-v\", \"verbose\", \"-xerror\", \"-i\", \"D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\stable\\\\tmp\\\\test_real_multilingual_story_p0\\\\packaging\\\\output.partial.mp4\", \"-map\", \"0:v:0\", \"-map\", \"0:a?\", \"-vf\", \"scale=160:-2,blackdetect=d=0.5:pix_th=0.02\", \"-threads\", \"2\", \"-af\", \"astats=metadata=0:reset=0\", \"-f\", \"null\", \"-\"]",
+          "engine": "ffmpeg.exe",
+          "seconds": 0.219,
+          "state": "passed"
+        }
+      ],
+      "engines": {
+        "ffmpeg": {
+          "sha256": "462cf66a1c229eb045118c31cab6fd14ed63de3f3678ec043aaac55e1602d03c",
+          "version": "ffmpeg version n8.1.3-18-g46d899d7a0-20261017 Copyright (c) 2000-2026 the FFmpeg developers"
+        },
+        "ffprobe": {
+          "sha256": "5acf2babbf41d9f9ea3066e1fd7dba50f10e19acfa2970470d9ece77c64094df",
+          "version": "ffprobe version n8.1.3-18-g46d899d7a0-20261017 Copyright (c) 2007-2026 the FFmpeg developers"
+        }
+      },
+      "retained": []
+    }
+  },
+  "phase": "finished",
+  "progress": {
+    "collected": 1,
+    "commit": "d40a6eca8886795e9b2c53a7dfb38e683e61e11e",
+    "completed": 1,
+    "current": "tests/test_content_language_story.py::test_real_multilingual_story_preserves_sources_and_reuses_media_for_caption_and_packaging_changes",
+    "exit_code": 0,
+    "failures": [],
+    "kind": "windows",
+    "last_report": "teardown",
+    "ref_name": "codex/windows-diagnostic-0.9.3",
+    "run_attempt": "1",
+    "run_id": "39093567154",
+    "schema": 1,
+    "state": "finished",
+    "updated_utc": "2026-10-18T03:28:23+00:00"
+  },
+  "progress_status": "valid",
+  "ref_name": "codex/windows-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39093567154",
+  "schema": 1,
+  "scope": "selected_story_mux_master_vs_stable",
+  "selection": [
+    "tests/test_content_language_story.py::test_real_multilingual_story_preserves_sources_and_reuses_media_for_caption_and_packaging_changes"
+  ],
+  "sequence": 11,
+  "test_file_count": 1,
+  "tests": {
+    "failures": [],
+    "reports": [
+      {
+        "artifact_path": "collection-tests.xml",
+        "failures": 0,
+        "name": "collection-tests.xml",
+        "sha256": "0c1cc84cdf64839ea5c098c96cb33126ef9ad407721f184cd51ee62393e39f23",
+        "skipped": 0,
+        "tests": 0
+      },
+      {
+        "artifact_path": "stable-tests.xml",
+        "failures": 0,
+        "name": "stable-tests.xml",
+        "sha256": "41f69335dc12745629f9d22c6f7175067f468bc2e4aad3f7183d99a8a6229890",
+        "skipped": 0,
+        "tests": 1
+      }
+    ]
+  },
+  "timed_out": false,
+  "updated_utc": "2026-10-18T03:28:24+00:00"
+}
