@@ -75,6 +75,8 @@ def verify_manifest(path: Path, tag: str, *, root: Path | None = None) -> dict:
         raise ValueError('Invalid release manifest identity')
     if not re.fullmatch(r'[0-9a-f]{40}', manifest.get('commit', '')): raise ValueError('Invalid release commit')
     kind = manifest.get('kind')
+    if 'candidate_reuse' in manifest:
+        validate_candidate_reuse(manifest['candidate_reuse'], manifest)
     names = ([f'Felinema-{version}-source.zip'] if kind == 'source' else
              [f'Felinema-{version}-win32-AMD64.zip', f'Felinema-{version}-Windows-x64-Setup.exe'] if kind == 'windows' else [])
     expected = set(names + [name + '.sha256' for name in names] + [f'Felinema-{version}-{kind}-tests.xml'])
@@ -91,6 +93,26 @@ def verify_manifest(path: Path, tag: str, *, root: Path | None = None) -> dict:
     report = checked_junit(path.parent / f'Felinema-{version}-{kind}-tests.xml')
     if report != manifest['tests']: raise ValueError('Test summary differs from its report')
     return manifest
+
+
+def validate_candidate_reuse(origin: dict, manifest: dict):
+    """Preserve the original tested run rather than claiming new Windows tests."""
+    fields = {'schema', 'repository', 'version', 'commit', 'branch', 'workflow', 'run_id',
+              'run_attempt', 'job_id', 'artifact_id', 'artifact_name', 'artifact_sha256', 'run_url'}
+    if not isinstance(origin, dict) or set(origin) != fields or origin['schema'] != 1 or manifest['kind'] != 'windows':
+        raise ValueError('Invalid candidate reuse provenance')
+    if (origin['commit'] != manifest['commit'] or origin['version'] != manifest['version']
+            or origin['branch'] != 'codex/windows-release-' + manifest['version']
+            or origin['workflow'] != '.github/workflows/desktop.yml'
+            or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', origin['repository'])
+            or not re.fullmatch(r'[0-9a-f]{64}', origin['artifact_sha256'])):
+        raise ValueError('Candidate reuse identity differs from release')
+    if any(type(origin[key]) is not int or not 0 < origin[key] < 10**30 for key in ('run_id', 'run_attempt', 'job_id', 'artifact_id')):
+        raise ValueError('Invalid candidate run identity')
+    if (origin['artifact_name'] != f'windows-evidence-{origin["run_id"]}-{origin["run_attempt"]}'
+            or origin['run_url'] != f'https://github.com/{origin["repository"]}/actions/runs/{origin["run_id"]}/attempts/{origin["run_attempt"]}'):
+        raise ValueError('Candidate artifact/run identity mismatch')
+    return origin
 
 
 def api(endpoint: str):

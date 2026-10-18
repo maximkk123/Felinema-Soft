@@ -29,7 +29,44 @@ jobs:
       - name: Record candidate workflow launch without claiming Windows results
         run: python scripts/release_receipt.py --candidate --started --kind windows --check-result in_progress --publish-result not_requested --evidence "$RUNNER_TEMP"
 
+  reuse-windows:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      reused: ${{ steps.ready.outputs.reused }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify an existing Windows candidate for this exact tag commit
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/reuse_windows_candidate.py --tag "$GITHUB_REF_NAME" --output "$RUNNER_TEMP/release-windows" --evidence "$RUNNER_TEMP/reused-windows-evidence"
+      - uses: actions/upload-artifact@v4
+        if: steps.candidate.outputs.available == 'true'
+        with:
+          name: release-windows-${{ github.run_id }}
+          path: ${{ runner.temp }}/release-windows
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: steps.candidate.outputs.available == 'true'
+        with:
+          name: windows-evidence-${{ github.run_id }}-${{ github.run_attempt }}-reused
+          path: ${{ runner.temp }}/reused-windows-evidence
+          if-no-files-found: error
+      - id: ready
+        if: steps.candidate.outputs.available == 'true'
+        run: echo 'reused=true' >> "$GITHUB_OUTPUT"
+
   windows:
+    needs: reuse-windows
+    if: ${{ !cancelled() && needs.reuse-windows.outputs.reused != 'true' }}
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
@@ -364,8 +401,8 @@ jobs:
         run: python scripts/release_assets.py publish --tag "$GITHUB_REF_NAME" --manifest "release-source/Felinema-${GITHUB_REF_NAME#v}-source-manifest.json"
 
   publish-windows:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, publish-source]
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.publish-source.result == 'success' && (needs.windows.result == 'success' || (needs.reuse-windows.result == 'success' && needs.reuse-windows.outputs.reused == 'true')) }}
+    needs: [windows, reuse-windows, publish-source]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -406,7 +443,7 @@ jobs:
 
   receipt-windows:
     if: always() && startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, publish-windows]
+    needs: [windows, reuse-windows, publish-windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -418,13 +455,13 @@ jobs:
           pattern: windows-evidence-${{ github.run_id }}-*
           path: evidence/windows
       - uses: actions/download-artifact@v4
-        if: needs.windows.result == 'success'
+        if: needs.windows.result == 'success' || needs.reuse-windows.outputs.reused == 'true'
         with:
           name: release-windows-${{ github.run_id }}
           path: evidence/release
       - name: Save Windows check and publication receipt
         env:
-          CHECK_RESULT: ${{ needs.windows.result }}
+          CHECK_RESULT: ${{ needs.reuse-windows.outputs.reused == 'true' && 'success' || needs.windows.result }}
           PUBLISH_RESULT: ${{ needs.publish-windows.result }}
         run: python scripts/release_receipt.py --kind windows --check-result "$CHECK_RESULT" --publish-result "$PUBLISH_RESULT" --evidence evidence --include-test-diagnostics
 

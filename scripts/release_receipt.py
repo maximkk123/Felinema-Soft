@@ -168,6 +168,11 @@ def main():
         receipt['release_url'] = f'https://github.com/{repo}/releases/tag/{tag}'
         receipt['assets'] = manifest['assets']
         receipt['manifest_sha256'] = hashlib.sha256(manifests[0].read_bytes()).hexdigest()
+        if 'candidate_reuse' in manifest:
+            receipt['candidate_reuse'] = manifest['candidate_reuse']
+            origin = manifest['candidate_reuse']
+            receipt['reused_test_execution'] = summarize_tests(args.evidence, kind='windows',
+                ref=origin['branch'], commit=origin['commit'], run=str(origin['run_id']))
     directory = f'candidates/{commit}' if args.candidate else tag
     relative = f'{directory}/{args.kind}-{run}-{attempt}.json'
     append_receipt(root, relative, receipt)
