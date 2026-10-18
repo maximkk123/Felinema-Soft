@@ -499,3 +499,31 @@ def test_package_artifact_download_stops_at_byte_budget(monkeypatch):
         status.download_package_artifact(42)
     assert process.killed and process.stdout.tell() == 9
     assert calls == [['gh', 'api', f'repos/{status.REPO}/actions/artifacts/42/zip']]
+
+
+def test_exact_package_gui_annotations_are_read_only_redacted_and_reject_foreign_job(monkeypatch):
+    run, _ = package_failure_metadata(b'fixture')
+    gui_name = next(name for name, stage in status.STAGES.items() if stage == 'gui_smoke')
+    job = {'id': 117562132034, 'run_id': status.PACKAGE_FAILED_RUN, 'head_sha': status.PACKAGE_FAILED_SHA,
+           'name': 'windows', 'status': 'completed', 'conclusion': 'failure',
+           'check_run_url': f'https://api.github.com/repos/{status.REPO}/check-runs/12345',
+           'steps': [{'name': gui_name, 'conclusion': 'failure'}]}
+    calls = []
+    def read(command, **kwargs):
+        calls.append(command)
+        value = ([{'annotation_level': 'notice', 'message': 'UNRELATED'},
+                  {'annotation_level': 'failure', 'message': 'prefix ' * 1000 + 'GUI startup failed; token=PRIVATE_VALUE'}]
+                 if '/annotations?' in command[-1] else job if '/actions/jobs/' in command[-1] else run)
+        return SimpleNamespace(returncode=0, stdout=json.dumps(value).encode())
+    monkeypatch.setattr(status.subprocess, 'run', read)
+    result = status.package_gui_annotations()
+    assert result['available'] and result['check_run_id'] == 12345
+    assert len(result['messages']) == 1 and len(result['messages'][0]) <= 2000
+    assert 'GUI startup failed' in result['messages'][0]
+    assert 'PRIVATE_VALUE' not in json.dumps(result) and 'UNRELATED' not in json.dumps(result)
+    assert all(command[:2] == ['gh', 'api'] and len(command) == 3 for command in calls)
+    assert calls[-1][-1] == f'repos/{status.REPO}/check-runs/12345/annotations?per_page=100'
+    job['head_sha'] = 'b' * 40
+    calls.clear()
+    assert status.package_gui_annotations()['reason'] == 'job_identity_mismatch'
+    assert len(calls) == 2

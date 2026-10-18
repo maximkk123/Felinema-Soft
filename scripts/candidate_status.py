@@ -305,12 +305,48 @@ def package_gui_failure():
         return result | {'reason': 'artifact_unavailable_or_invalid'}
 
 
+def package_gui_annotations():
+    job_id = 117562132034
+    result = {'run_id': PACKAGE_FAILED_RUN, 'attempt': 1, 'job_id': job_id, 'available': False}
+    try:
+        run = api(f'repos/{REPO}/actions/runs/{PACKAGE_FAILED_RUN}/attempts/1')
+        if (run.get('id') != PACKAGE_FAILED_RUN or run.get('run_attempt') != 1
+                or run.get('head_sha') != PACKAGE_FAILED_SHA or run.get('head_branch') != PACKAGE_BRANCH
+                or run.get('path') != PACKAGE_WORKFLOW or run.get('event') != 'push'
+                or run.get('head_repository', {}).get('full_name') != REPO
+                or run.get('status') != 'completed' or run.get('conclusion') != 'failure'):
+            return result | {'reason': 'run_identity_mismatch'}
+        job = api(f'repos/{REPO}/actions/jobs/{job_id}')
+        match = re.fullmatch(r'https://api\.github\.com/repos/' + re.escape(REPO)
+                             + r'/check-runs/([1-9][0-9]{0,29})', job.get('check_run_url', ''))
+        if (job.get('id') != job_id or job.get('run_id') != PACKAGE_FAILED_RUN
+                or job.get('head_sha') != PACKAGE_FAILED_SHA or job.get('name') != 'windows'
+                or job.get('status') != 'completed' or job.get('conclusion') != 'failure' or not match
+                or not any(STAGES.get(step.get('name')) == 'gui_smoke' and step.get('conclusion') == 'failure'
+                           for step in job.get('steps', [])[:100])):
+            return result | {'reason': 'job_identity_mismatch'}
+        rows = api(f'repos/{REPO}/check-runs/{match[1]}/annotations?per_page=100')
+        if not isinstance(rows, list) or len(rows) > 100:
+            return result | {'reason': 'annotations_invalid'}
+        messages = []
+        for row in rows:
+            if row.get('annotation_level') != 'failure' or not isinstance(row.get('message'), str): continue
+            failure = ET.Element('failure')
+            failure.text = row['message'][-65536:]
+            messages.append(failure_diagnostic(failure))
+            if len(messages) == 5: break
+        return result | {'available': True, 'check_run_id': int(match[1]), 'messages': messages}
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return result | {'reason': 'annotations_unavailable'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--read-running-tests', action='store_true')
     parser.add_argument('--include-pytest-diagnostic', action='store_true')
     parser.add_argument('--cancel-obsolete', action='store_true')
     parser.add_argument('--read-package-gui-failure', action='store_true')
+    parser.add_argument('--read-package-gui-annotations', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -319,6 +355,7 @@ def main():
     result = snapshot(args.read_running_tests, include_pytest_diagnostic=args.include_pytest_diagnostic)
     result['package_diagnostic'] = snapshot(branch=PACKAGE_BRANCH, workflow=PACKAGE_WORKFLOW, job_names=PACKAGE_JOBS)
     if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
+    if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.cancel_obsolete: result['obsolete_cancellation'] = cancel_obsolete()
     result['diagnostic_url'] = f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}'
     append_receipt(ROOT, f'status/windows-0.9.3/{run}-{attempt}.json', result)
