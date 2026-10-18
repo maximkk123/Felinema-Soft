@@ -53,9 +53,15 @@ OBSOLETE_WINDOWS_JOB = 117558277002
 OBSOLETE_SHA = '295dd38ff62b380b492eaf55055fe0522139edfe'
 STATUSES = {'queued', 'waiting', 'pending', 'requested', 'in_progress', 'completed', None}
 JOBS = {'windows', 'reuse-windows', 'receipt-candidate-start', 'receipt-windows-candidate'}
+RELEASE_JOBS = {'source', 'reuse-windows', 'windows', 'publish-source', 'publish-windows', 'receipt-source', 'receipt-windows'}
 STAGES = STAGES | {'Install the Windows setup and verify the installed application': 'installer_smoke',
     'Record candidate workflow launch without claiming Windows results': 'candidate_started',
-    'Save Windows candidate evidence without publishing a release': 'candidate_receipt'}
+    'Save Windows candidate evidence without publishing a release': 'candidate_receipt',
+    'Verify an existing Windows candidate for this exact tag commit': 'reuse_verification',
+    'Install local media engines': 'media_dependencies', 'Verify immutable version identity': 'version',
+    'Python and real local media checks': 'pytest', 'Verify source API and worker startup': 'api_smoke',
+    'Build source archive and bind checks to tag': 'package',
+    'Save source check and publication receipt': 'receipt', 'Run actions/upload-artifact@v4': 'upload_artifact'}
 
 
 def api(endpoint):
@@ -196,14 +202,18 @@ def cancel_obsolete():
 
 
 def snapshot(read_running_tests=False, include_pytest_diagnostic=False, *,
-             branch=BRANCH, workflow=WORKFLOW, job_names=JOBS):
+             branch=BRANCH, workflow=WORKFLOW, job_names=JOBS, expected_commit=None):
     result = {'schema': 1, 'branch': branch, 'observed_at': datetime.now(timezone.utc).isoformat(), 'runs': []}
     try:
         workflow_name = workflow.rsplit('/', 1)[-1]
-        runs = api(f'repos/{REPO}/actions/workflows/{workflow_name}/runs?branch={branch}&event=push&per_page=5')['workflow_runs']
+        if expected_commit is not None and not re.fullmatch(r'[0-9a-f]{40}', expected_commit):
+            raise ValueError('invalid_expected_commit')
+        query = f'branch={branch}&event=push&per_page=5' + (f'&head_sha={expected_commit}' if expected_commit else '')
+        runs = api(f'repos/{REPO}/actions/workflows/{workflow_name}/runs?{query}')['workflow_runs']
         for run in runs[:5]:
             if (run.get('head_branch') != branch or run.get('event') != 'push' or run.get('path') != workflow
                     or run.get('head_repository', {}).get('full_name') != REPO
+                    or (expected_commit is not None and run.get('head_sha') != expected_commit)
                     or not number(run.get('id')) or not number(run.get('run_attempt'))
                     or not re.fullmatch(r'[0-9a-f]{40}', run.get('head_sha', ''))): continue
             ident, attempt = run['id'], run['run_attempt']
@@ -227,6 +237,29 @@ def snapshot(read_running_tests=False, include_pytest_diagnostic=False, *,
             except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): record['jobs_error'] = 'metadata_unavailable'
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): result['runs_error'] = 'metadata_unavailable'
     return result
+
+
+def release_tag_snapshot(tag):
+    result = {'tag': tag, 'available': False, 'runs': []}
+    if tag != 'v0.9.3':
+        return result | {'reason': 'unsupported_release_tag'}
+    try:
+        reference = api(f'repos/{REPO}/git/ref/tags/{tag}')
+        target = reference.get('object', {})
+        if (reference.get('ref') != f'refs/tags/{tag}' or target.get('type') not in {'commit', 'tag'}
+                or not re.fullmatch(r'[0-9a-f]{40}', target.get('sha', ''))):
+            raise ValueError('invalid_tag_identity')
+        if target['type'] == 'tag':
+            annotation = api(f'repos/{REPO}/git/tags/{target["sha"]}')
+            if annotation.get('sha') != target['sha'] or annotation.get('tag') != tag:
+                raise ValueError('invalid_tag_identity')
+            target = annotation.get('object', {})
+        if target.get('type') != 'commit' or not re.fullmatch(r'[0-9a-f]{40}', target.get('sha', '')):
+            raise ValueError('invalid_tag_commit')
+        observed = snapshot(branch=tag, workflow=WORKFLOW, job_names=RELEASE_JOBS, expected_commit=target['sha'])
+        return result | observed | {'available': 'runs_error' not in observed, 'commit': target['sha']}
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return result | {'reason': 'tag_unavailable_or_invalid'}
 
 
 def download_package_artifact(artifact_id):
@@ -464,6 +497,7 @@ def main():
     parser.add_argument('--read-full-diagnostic-failures', action='store_true')
     parser.add_argument('--read-full-diagnostic-traces', action='store_true')
     parser.add_argument('--read-candidate-test-failure', action='store_true')
+    parser.add_argument('--include-release-tag', choices=['v0.9.3'])
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -471,6 +505,7 @@ def main():
         raise ValueError('Invalid diagnostic identity')
     result = snapshot(args.read_running_tests, include_pytest_diagnostic=args.include_pytest_diagnostic)
     result['package_diagnostic'] = snapshot(branch=PACKAGE_BRANCH, workflow=PACKAGE_WORKFLOW, job_names=PACKAGE_JOBS)
+    if args.include_release_tag: result['release_tag'] = release_tag_snapshot(args.include_release_tag)
     if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.read_package_story_failure:

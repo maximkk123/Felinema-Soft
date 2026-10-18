@@ -712,3 +712,64 @@ def test_exact_candidate_test_failure_reads_only_log_and_supervisor_with_redacte
     assert all(secret not in json.dumps(result) for secret in ('PRIVATE_VALUE', 'UNRELATED_REPORT'))
     assert calls == [f'repos/{status.REPO}/actions/runs/{status.CANDIDATE_FAILED_RUN}/attempts/1',
                      f'repos/{status.REPO}/actions/runs/{status.CANDIDATE_FAILED_RUN}/artifacts?per_page=100']
+
+
+@pytest.mark.parametrize('annotated', [False, True])
+def test_release_tag_snapshot_binds_exact_tag_commit_and_only_reads_finite_release_jobs(monkeypatch, annotated):
+    tag, commit = 'v0.9.3', 'a' * 40
+    run = run_fixture() | {'head_branch': tag}
+    jobs = [{'id': 456 + index, 'run_id': 123, 'head_sha': commit, 'name': name,
+             'status': 'in_progress', 'steps': [{'number': 1, 'name': 'Python and real local media checks',
+                                                'status': 'in_progress'}]}
+            for index, name in enumerate(('source', 'reuse-windows', 'publish-windows', 'receipt-source', 'unrelated'))]
+    calls = []
+    def read(command, **kwargs):
+        calls.append(command)
+        endpoint = command[-1]
+        if '/git/ref/' in endpoint:
+            value = {'ref': 'refs/tags/' + tag, 'object': {'type': 'tag' if annotated else 'commit',
+                                                          'sha': 'b' * 40 if annotated else commit}}
+        elif '/git/tags/' in endpoint:
+            value = {'sha': 'b' * 40, 'tag': tag, 'object': {'type': 'commit', 'sha': commit}}
+        elif '/workflows/' in endpoint:
+            value = {'workflow_runs': [run | {'head_branch': status.BRANCH}, run | {'head_sha': 'c' * 40}, run]}
+        else:
+            value = {'total_count': len(jobs), 'jobs': jobs}
+        return SimpleNamespace(returncode=0, stdout=json.dumps(value).encode())
+    monkeypatch.setattr(status.subprocess, 'run', read)
+    monkeypatch.setattr(status, 'running_tests', lambda *args, **kwargs: pytest.fail('Release snapshot never reads logs'))
+    result = status.release_tag_snapshot(tag)
+    assert result['available'] and result['commit'] == commit and result['tag'] == tag
+    assert len(result['runs']) == 1
+    assert [row['name'] for row in result['runs'][0]['jobs']] == ['source', 'reuse-windows', 'publish-windows', 'receipt-source']
+    assert result['runs'][0]['jobs'][0]['steps'][0]['stage'] == 'pytest'
+    assert len(calls) == 3 + annotated and all(len(command) == 3 and command[:2] == ['gh', 'api'] for command in calls)
+    assert calls[0][-1] == f'repos/{status.REPO}/git/ref/tags/v0.9.3'
+    assert calls[-2][-1].endswith('branch=v0.9.3&event=push&per_page=5&head_sha=' + commit)
+
+
+@pytest.mark.parametrize('reference', [
+    {'ref': 'refs/heads/v0.9.3', 'object': {'type': 'commit', 'sha': 'a' * 40}},
+    {'ref': 'refs/tags/v0.9.2', 'object': {'type': 'commit', 'sha': 'a' * 40}},
+    {'ref': 'refs/tags/v0.9.3', 'object': {'type': 'tree', 'sha': 'a' * 40}},
+    {'ref': 'refs/tags/v0.9.3', 'object': {'type': 'commit', 'sha': 'invalid'}},
+])
+def test_release_tag_snapshot_rejects_invalid_ref_before_listing_workflow_runs(monkeypatch, reference):
+    calls = []
+    monkeypatch.setattr(status, 'api', lambda endpoint: calls.append(endpoint) or reference)
+    result = status.release_tag_snapshot('v0.9.3')
+    assert not result['available'] and result['reason'] == 'tag_unavailable_or_invalid'
+    assert len(calls) == 1
+
+
+def test_release_tag_snapshot_rejects_different_annotation_and_unsupported_tag(monkeypatch):
+    calls = []
+    def api(endpoint):
+        calls.append(endpoint)
+        return ({'ref': 'refs/tags/v0.9.3', 'object': {'type': 'tag', 'sha': 'b' * 40}}
+                if '/git/ref/' in endpoint else {'sha': 'b' * 40, 'tag': 'v0.9.2',
+                                                'object': {'type': 'commit', 'sha': 'a' * 40}})
+    monkeypatch.setattr(status, 'api', api)
+    assert not status.release_tag_snapshot('v0.9.3')['available'] and len(calls) == 2
+    calls.clear()
+    assert status.release_tag_snapshot('v0.9.2')['reason'] == 'unsupported_release_tag' and not calls
