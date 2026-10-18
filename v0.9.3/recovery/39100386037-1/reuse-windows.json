@@ -1,0 +1,43 @@
+{
+  "kind": "immutable-release-recovery",
+  "recovery": {
+    "checked_commit": "e91430de9bfe122479a71285acde046156c83767",
+    "failed_tag_run": 39098213030,
+    "original_windows_run": 39095449327,
+    "repository": "maximkk123/Felinema-Soft",
+    "run_attempt": 1,
+    "run_id": 39100386037,
+    "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39100386037/attempts/1",
+    "schema": 1,
+    "tag": "v0.9.3",
+    "tooling_branch": "codex/release-recovery-v093",
+    "tooling_commit": "5a00fd9d1361dcb34fdab02b4e011bdd80cf6df9",
+    "workflow": ".github/workflows/release-recovery-v093.yml"
+  },
+  "result": {
+    "candidate_reuse": {
+      "artifact_id": 12124904298,
+      "artifact_name": "windows-evidence-39095449327-1",
+      "artifact_sha256": "962b10907fbac362753e65b445107d85a59e7c41963ae9d48f92464fe8cbf44b",
+      "branch": "codex/windows-release-0.9.3",
+      "commit": "e91430de9bfe122479a71285acde046156c83767",
+      "job_id": 117580823234,
+      "repository": "maximkk123/Felinema-Soft",
+      "run_attempt": 1,
+      "run_id": 39095449327,
+      "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39095449327/attempts/1",
+      "schema": 1,
+      "version": "0.9.3",
+      "workflow": ".github/workflows/desktop.yml"
+    },
+    "manifest_sha256": "450b4f5b44d1594dd6bf4f87de65d44e78fde90b3e6cc64002753304a20a438c",
+    "tests": {
+      "failures": 0,
+      "skipped": 4,
+      "tests": 2039
+    }
+  },
+  "schema": 1,
+  "stage": "reuse-windows",
+  "status": "success"
+}
