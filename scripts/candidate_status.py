@@ -21,9 +21,9 @@ from scripts.release_diagnostics import categories
 REPO = 'maximkk123/Felinema-Soft'
 BRANCH = 'codex/windows-release-0.9.3'
 WORKFLOW = '.github/workflows/desktop.yml'
-OBSOLETE_RUN = 39082802426
-OBSOLETE_WINDOWS_JOB = 117543094600
-OBSOLETE_SHA = '866b2ac9bb5961b7a35b8181b5f4af2ef77d4c95'
+OBSOLETE_RUN = 39084113691
+OBSOLETE_WINDOWS_JOB = 117551722127
+OBSOLETE_SHA = 'ded736a3f1622590d44b7287d8330647cbbf2be2'
 STATUSES = {'queued', 'waiting', 'pending', 'requested', 'in_progress', 'completed', None}
 JOBS = {'windows', 'reuse-windows', 'receipt-candidate-start', 'receipt-windows-candidate'}
 STAGES = STAGES | {'Install the Windows setup and verify the installed application': 'installer_smoke',
@@ -156,6 +156,11 @@ def cancel_obsolete():
                 or run.get('head_repository', {}).get('full_name') != REPO): return result
         if run.get('status') == 'completed': return result | {'outcome': 'already_completed'}
         if run.get('status') not in {'queued', 'waiting', 'pending', 'requested', 'in_progress'}: return result
+        branch = api(f'repos/{REPO}/git/ref/heads/{BRANCH}')
+        tip = branch.get('object', {})
+        if (branch.get('ref') != 'refs/heads/' + BRANCH or tip.get('type') != 'commit'
+                or not re.fullmatch(r'[0-9a-f]{40}', tip.get('sha', ''))): return result
+        if tip['sha'] == OBSOLETE_SHA: return result | {'outcome': 'branch_not_advanced'}
         response = subprocess.run(['gh', 'api', '--method', 'POST', f'repos/{REPO}/actions/runs/{OBSOLETE_RUN}/cancel'],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
         if response.returncode == 0: result['outcome'] = 'accepted'

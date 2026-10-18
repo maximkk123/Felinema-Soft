@@ -153,12 +153,15 @@ def test_running_log_reads_bounded_output_but_exports_no_log_body(monkeypatch):
     ({'head_sha': 'b' * 40}, 'failed'), ({'run_attempt': 2}, 'failed'),
     ({'id': 999}, 'failed'), ({'head_branch': 'main'}, 'failed'),
     ({'path': 'other.yml'}, 'failed'), ({'head_repository': {'full_name': 'other/repository'}}, 'failed'),
+    ({'event': 'pull_request'}, 'failed'), ({'status': 'unknown'}, 'failed'),
 ])
 def test_cancel_only_exact_obsolete_run_after_verified_get(monkeypatch, changes, expected):
     calls = []
     value = run_fixture() | {'id': status.OBSOLETE_RUN, 'head_sha': status.OBSOLETE_SHA, 'run_attempt': 1} | changes
     def api(endpoint):
         calls.append(('get', endpoint))
+        if '/git/ref/heads/' in endpoint:
+            return {'ref': 'refs/heads/' + status.BRANCH, 'object': {'type': 'commit', 'sha': 'c' * 40}}
         return value
     def run(command, **kwargs):
         calls.append(('post', command))
@@ -167,9 +170,29 @@ def test_cancel_only_exact_obsolete_run_after_verified_get(monkeypatch, changes,
     monkeypatch.setattr(status.subprocess, 'run', run)
     assert status.cancel_obsolete()['outcome'] == expected
     assert calls[0] == ('get', f'repos/{status.REPO}/actions/runs/{status.OBSOLETE_RUN}')
-    assert len(calls) == (2 if expected == 'accepted' else 1)
+    assert len(calls) == (3 if expected == 'accepted' else 1)
     if expected == 'accepted':
-        assert calls[1][1] == ['gh', 'api', '--method', 'POST', f'repos/{status.REPO}/actions/runs/{status.OBSOLETE_RUN}/cancel']
+        assert calls[1] == ('get', f'repos/{status.REPO}/git/ref/heads/{status.BRANCH}')
+        assert calls[2][1] == ['gh', 'api', '--method', 'POST', f'repos/{status.REPO}/actions/runs/{status.OBSOLETE_RUN}/cancel']
+
+
+@pytest.mark.parametrize('branch,expected', [
+    ({'ref': 'refs/heads/' + status.BRANCH, 'object': {'type': 'commit', 'sha': status.OBSOLETE_SHA}}, 'branch_not_advanced'),
+    ({'ref': 'refs/heads/main', 'object': {'type': 'commit', 'sha': 'c' * 40}}, 'failed'),
+    ({'ref': 'refs/heads/' + status.BRANCH, 'object': {'type': 'tag', 'sha': 'c' * 40}}, 'failed'),
+    ({'ref': 'refs/heads/' + status.BRANCH, 'object': {'type': 'commit', 'sha': 'invalid'}}, 'failed'),
+    ({}, 'failed'),
+])
+def test_cancel_requires_verified_candidate_branch_to_have_advanced(monkeypatch, branch, expected):
+    calls = []
+    def api(endpoint):
+        calls.append(endpoint)
+        if '/git/ref/heads/' in endpoint: return branch
+        return completed_obsolete_run() | {'status': 'in_progress'}
+    monkeypatch.setattr(status, 'api', api)
+    monkeypatch.setattr(status.subprocess, 'run', lambda *args, **kwargs: pytest.fail('No POST without verified advancement'))
+    assert status.cancel_obsolete()['outcome'] == expected
+    assert len(calls) == 2
 
 
 def test_explicit_cancel_happens_after_log_snapshot(monkeypatch):
