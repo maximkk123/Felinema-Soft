@@ -1,0 +1,58 @@
+{
+  "baseline_commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+  "child_alive": false,
+  "commit": "8035ca1f66336bc981ab08ca529484d1a48b7646",
+  "exit_code": 0,
+  "kind": "windows-diagnostic",
+  "measurements": {
+    "default_temp_volume": "C",
+    "output_volume": "D",
+    "selected_seconds": 25.092
+  },
+  "phase": "finished",
+  "progress": {
+    "collected": 64,
+    "commit": "8035ca1f66336bc981ab08ca529484d1a48b7646",
+    "completed": 64,
+    "current": "tests/test_novelty_cache_paths_v7.py::test_legacy_windows_extended_names_preserve_drive_unc_and_existing_prefix",
+    "exit_code": 0,
+    "failures": [],
+    "kind": "windows",
+    "last_report": "teardown",
+    "ref_name": "codex/windows-diagnostic-0.9.3",
+    "run_attempt": "1",
+    "run_id": "39087272106",
+    "schema": 1,
+    "state": "finished",
+    "updated_utc": "2026-10-18T01:40:38+00:00"
+  },
+  "progress_status": "valid",
+  "ref_name": "codex/windows-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39087272106",
+  "schema": 1,
+  "sequence": 7,
+  "tests": {
+    "failures": [],
+    "reports": [
+      {
+        "artifact_path": "collection-tests.xml",
+        "failures": 0,
+        "name": "collection-tests.xml",
+        "sha256": "6a9e73b7b7ac2cc3d59aed807c8611f78c75487d2d4fde692acb7d3fcc5440be",
+        "skipped": 0,
+        "tests": 0
+      },
+      {
+        "artifact_path": "selected-tests.xml",
+        "failures": 0,
+        "name": "selected-tests.xml",
+        "sha256": "d7203aa3fb8fa5312769f6790336c4be0ee72f2726104859cd3d167ea04f3f3b",
+        "skipped": 1,
+        "tests": 64
+      }
+    ]
+  },
+  "timed_out": false,
+  "updated_utc": "2026-10-18T01:40:38+00:00"
+}
