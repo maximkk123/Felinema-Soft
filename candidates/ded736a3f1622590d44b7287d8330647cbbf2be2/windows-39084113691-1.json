@@ -1,0 +1,82 @@
+{
+  "candidate": true,
+  "checks": "cancelled",
+  "commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+  "kind": "windows",
+  "native_proofs": [],
+  "progress": {
+    "checkpoints": [
+      {
+        "commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+        "created_utc": "2026-10-18T01:14:15+00:00",
+        "elapsed_seconds": 0.0,
+        "kind": "windows",
+        "phase": "before-dependencies",
+        "ref_name": "codex/windows-release-0.9.3",
+        "run_attempt": "1",
+        "run_id": "39084113691",
+        "schema": 1,
+        "started_utc": "2026-10-18T01:14:15+00:00",
+        "steps": {
+          "api_smoke": "not_reached",
+          "checkout": "success",
+          "dependencies": "not_reached",
+          "ffmpeg": "not_reached",
+          "frontend": "not_reached",
+          "gui_smoke": "not_reached",
+          "node": "success",
+          "package": "not_reached",
+          "prepare_artifacts": "not_reached",
+          "pytest": "not_reached",
+          "python": "success",
+          "story_smoke": "not_reached",
+          "uv": "success",
+          "version": "not_reached",
+          "voice": "not_reached"
+        }
+      },
+      {
+        "commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+        "created_utc": "2026-10-18T01:15:06+00:00",
+        "elapsed_seconds": 51.0,
+        "kind": "windows",
+        "phase": "before-tests",
+        "ref_name": "codex/windows-release-0.9.3",
+        "run_attempt": "1",
+        "run_id": "39084113691",
+        "schema": 1,
+        "started_utc": "2026-10-18T01:14:15+00:00",
+        "steps": {
+          "api_smoke": "not_reached",
+          "checkout": "success",
+          "dependencies": "success",
+          "ffmpeg": "success",
+          "frontend": "success",
+          "gui_smoke": "not_reached",
+          "node": "success",
+          "package": "not_reached",
+          "prepare_artifacts": "not_reached",
+          "pytest": "not_reached",
+          "python": "success",
+          "story_smoke": "not_reached",
+          "uv": "success",
+          "version": "success",
+          "voice": "success"
+        }
+      }
+    ],
+    "rejected": 0
+  },
+  "publication": "not_requested",
+  "ref_name": "codex/windows-release-0.9.3",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39084113691/attempts/1",
+  "schema": 1,
+  "test_execution": {
+    "rejected": 0,
+    "snapshots": []
+  },
+  "tests": {
+    "failures": [],
+    "reports": []
+  }
+}
