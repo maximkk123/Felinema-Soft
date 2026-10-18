@@ -1,0 +1,13 @@
+{
+  "candidate": true,
+  "checks": "in_progress",
+  "commit": "295dd38ff62b380b492eaf55055fe0522139edfe",
+  "event": "push",
+  "kind": "workflow",
+  "phase": "started",
+  "ref_name": "codex/windows-release-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39087515297",
+  "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39087515297/attempts/1",
+  "schema": 1
+}
