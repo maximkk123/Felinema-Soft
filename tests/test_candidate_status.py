@@ -95,12 +95,45 @@ def test_log_summary_strips_parameters_and_only_keeps_known_test_sources():
 
 def test_running_log_404_only_records_unavailable(monkeypatch):
     calls = []
+    error = b'gh: Not Found (HTTP 404) DO_NOT_COPY_SECRET'
     def run(command, **kwargs):
         calls.append(command)
-        return SimpleNamespace(returncode=1, stderr=b'HTTP404 DO_NOT_COPY_SECRET')
+        kwargs['stderr'].write(error)
+        return SimpleNamespace(returncode=1)
     monkeypatch.setattr(status.subprocess, 'run', run)
-    assert status.running_tests(456) == {'available': False}
+    result = status.running_tests(456)
+    assert result == {'available': False, 'transport': {'returncode': 1, 'stdout_bytes': 0,
+        'stderr_bytes': len(error), 'categories': ['http_404', 'not_found']}}
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result)
     assert calls == [['gh', 'api', f'repos/{status.REPO}/actions/jobs/456/logs']]
+
+
+def test_log_transport_classifies_both_streams_without_exporting_body(monkeypatch):
+    def run(command, **kwargs):
+        assert kwargs['stdout'] != status.subprocess.PIPE and kwargs['stderr'] != status.subprocess.PIPE
+        kwargs['stdout'].write(b'{"message":"Resource not accessible by integration","private":"DO_NOT_COPY_SECRET"}')
+        kwargs['stderr'].write(b'gh: Forbidden (HTTP 403) DO_NOT_COPY_SECRET')
+        return SimpleNamespace(returncode=1)
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    result = status.running_tests(456)
+    assert result['transport']['categories'] == ['forbidden', 'http_403', 'integration_permission']
+    assert not result['available'] and 'DO_NOT_COPY_SECRET' not in json.dumps(result)
+
+
+def test_oversize_log_transport_caps_counts_and_diagnostic_read(monkeypatch):
+    limit = 16 * 1024 * 1024
+    def run(command, **kwargs):
+        kwargs['stdout'].write(b'HTTP 404 Not Found DO_NOT_COPY_SECRET')
+        kwargs['stdout'].seek(limit + 100)
+        kwargs['stdout'].write(b'HTTP 403 Forbidden')
+        kwargs['stderr'].seek(limit + 100)
+        kwargs['stderr'].write(b'DO_NOT_COPY_SECRET')
+        return SimpleNamespace(returncode=0)
+    monkeypatch.setattr(status.subprocess, 'run', run)
+    result = status.running_tests(456)
+    assert result == {'available': False, 'transport': {'returncode': 0, 'stdout_bytes': limit,
+        'stderr_bytes': limit, 'categories': ['forbidden', 'http_403']}}
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result)
 
 
 def test_running_log_reads_bounded_output_but_exports_no_log_body(monkeypatch):

@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.release_receipt import append_receipt, failure_diagnostic
 from scripts.release_recovery import STAGES, OUTCOMES
 from scripts.release_progress import test_identity
+from scripts.release_diagnostics import categories
 
 REPO = 'maximkk123/Felinema-Soft'
 BRANCH = 'codex/windows-release-0.9.3'
@@ -109,11 +110,18 @@ def parse_test_log(body, known, include_pytest_diagnostic=False):
 
 def running_tests(job_id, include_pytest_diagnostic=False):
     try:
-        with tempfile.TemporaryFile() as output:
+        with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
             result = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/jobs/{job_id}/logs'],
-                                    stdout=output, stderr=subprocess.DEVNULL, timeout=30)
+                                    stdout=output, stderr=errors, timeout=30)
             size = output.tell()
-            if result.returncode or size > 16 * 1024 * 1024: return {'available': False}
+            if result.returncode or size > 16 * 1024 * 1024:
+                error_size = errors.tell()
+                output.seek(max(0, size - 65536))
+                errors.seek(max(0, error_size - 65536))
+                return {'available': False, 'transport': {
+                    'returncode': result.returncode if type(result.returncode) is int and -255 <= result.returncode <= 255 else None,
+                    'stdout_bytes': min(size, 16 * 1024 * 1024), 'stderr_bytes': min(error_size, 16 * 1024 * 1024),
+                    'categories': categories(output.read(65536) + b'\n' + errors.read(65536))}}
             output.seek(0)
             return parse_test_log(output.read().decode('utf-8', errors='replace'), source_tests(), include_pytest_diagnostic)
     except (OSError, ValueError, subprocess.SubprocessError): return {'available': False}
