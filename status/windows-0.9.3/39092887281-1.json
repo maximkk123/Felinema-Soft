@@ -1,0 +1,3396 @@
+{
+  "branch": "codex/windows-release-0.9.3",
+  "diagnostic_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39092887281/attempts/1",
+  "full_diagnostic_failures": {
+    "archive_bytes": 332480,
+    "artifact_id": 12123650019,
+    "artifact_sha256": "98ddf713fb951e52f1ca2ab756bfecdc790e96538119dfd0d696bd620f1b455d",
+    "artifact_size_bytes": 332480,
+    "attempt": 1,
+    "available": true,
+    "commit": "a1c399c3cd07a84e5f811daef2ff4bca843a47cd",
+    "complete_failure_summary": true,
+    "error_nodes": 180,
+    "error_summaries": [
+      {
+        "count": 1,
+        "diagnostic": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_containment_worker_owners0\\\\cache\\\\process-ywfspdkq\\\\stderr'",
+        "id": 0
+      },
+      {
+        "count": 11,
+        "diagnostic": "AssertionError: Неизменяемая конфигурация готовых блоков повреждена; исходное доказательство не перезаписывается.\nassert 'failed' == 'completed'\n  \n  - completed\n  + failed",
+        "id": 1
+      },
+      {
+        "count": 3,
+        "diagnostic": "OSError: cannot open resource",
+        "id": 2
+      },
+      {
+        "count": 51,
+        "diagnostic": "ValueError: Неизменяемая конфигурация готовых блоков повреждена; исходное доказательство не перезаписывается.",
+        "id": 3
+      },
+      {
+        "count": 106,
+        "diagnostic": "failed on setup with \"ValueError: Неизменяемая конфигурация готовых блоков повреждена; исходное доказательство не перезаписывается.\"",
+        "id": 4
+      },
+      {
+        "count": 1,
+        "diagnostic": "PermissionError: [WinError 5] Access is denied: 'D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_shared_slots_serialize_di0\\\\data\\\\cache\\\\asr-models\\\\tmpss_82k37.tmp' -> 'D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_shared_slots_serialize_di0\\\\data\\\\cache\\\\asr-models\\\\e2441f5bd11704528f61cab58c2d9eed1669b24aef0a9478f131e6a5d777dc29.json'",
+        "id": 5
+      },
+      {
+        "count": 1,
+        "diagnostic": "ValueError: Файл пустой или недоступен.",
+        "id": 6
+      },
+      {
+        "count": 1,
+        "diagnostic": "failed on setup with \"ValueError: the environment variable is longer than 32767 characters\"",
+        "id": 7
+      },
+      {
+        "count": 1,
+        "diagnostic": "failed on teardown with \"ValueError: the environment variable is longer than 32767 characters\"",
+        "id": 8
+      },
+      {
+        "count": 1,
+        "diagnostic": "failed on setup with \"AssertionError: previous item was not torn down properly\"",
+        "id": 9
+      },
+      {
+        "count": 1,
+        "diagnostic": "AssertionError: Regex pattern did not match.\n Regex: 'движение|Движение'\n Input: 'Неизменяемая конфигурация готовых блоков повреждена; исходное доказательство не перезаписывается.'",
+        "id": 10
+      },
+      {
+        "count": 1,
+        "diagnostic": "AssertionError: assert 'failed' == 'paused'\n  \n  - paused\n  + failed",
+        "id": 11
+      },
+      {
+        "count": 1,
+        "diagnostic": "subprocess.CalledProcessError: Command '['D:\\\\a\\\\_temp\\\\ffmpeg\\\\ffmpeg-master-latest-win64-gpl\\\\bin\\\\ffmpeg.exe', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=640x360:d=2', '-vf', \"ass='D:\\\\a\\\\_temp\\\\windows-diagnostic\\\\selected\\\\tmp\\\\test_keyword_render_has_actual0\\\\captions.ass'\", '-ss', '1', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']' returned non-zero exit status 4294967274.",
+        "id": 12
+      }
+    ],
+    "failed_tests": [
+      {
+        "count": 1,
+        "summary_ids": [
+          0
+        ],
+        "test": "tests/test_api_workflows.py::test_containment_worker_ownership_and_cancellation"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_api_workflows.py::test_actual_autotube_story_video_through_api"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          2
+        ],
+        "test": "tests/test_camera_analysis.py::test_real_edge_chart_stays_visible_and_base_crop_is_blocked"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          2
+        ],
+        "test": "tests/test_camera_analysis.py::test_actual_english_ocr_and_honest_capability_labels"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          2
+        ],
+        "test": "tests/test_camera_analysis.py::test_cached_pixels_survive_export_but_changes_and_corruption_reanalyse"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_content_language_story.py::test_real_multilingual_story_preserves_sources_and_reuses_media_for_caption_and_packaging_changes"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_factual_claims_v7.py::test_real_local_render_and_durable_claim_report"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_factual_publication_v7.py::test_actual_factual_video_and_entire_snippet_reach_localhost_and_tamper_sends_nothing"
+      },
+      {
+        "count": 2,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_factual_spoken_v7.py::test_real_full_translated_speech_hook_commentary_alias_and_cache_only_replay"
+      },
+      {
+        "count": 3,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_archives_v7.py::test_completed_factual_source_and_final_proof_survive_fresh_immediate_cache_only"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_archives_v7.py::test_factual_sources_require_explicit_copy_and_api_forwards_choice"
+      },
+      {
+        "count": 10,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_archives_v7.py::test_factual_zip_tamper_rejected_before_any_promotion"
+      },
+      {
+        "count": 10,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_archives_v7.py::test_local_factual_replay_fails_before_providers_when_proof_or_authority_changes"
+      },
+      {
+        "count": 3,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_archives_v7.py::test_factual_install_crash_keeps_origin_and_retry_converges"
+      },
+      {
+        "count": 6,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_archives_v7.py::test_original_dispatch_context_is_bound_to_exact_frozen_snapshot"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_archives_v7.py::test_copied_public_lineage_cannot_create_new_factual_job_and_source_mutation_blocks_replay"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_archives_v7.py::test_real_child_and_grandchild_keep_server_owned_lineage_without_generators"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_reexport_v7.py::test_native_reexport_to_third_store_keeps_full_external_origin_history"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_reexport_v7.py::test_imported_c29_source_requires_review_for_changed_words"
+      },
+      {
+        "count": 10,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_reexport_v7.py::test_reexport_rejects_damaged_external_history_and_c29_closure"
+      },
+      {
+        "count": 6,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_reexport_v7.py::test_external_source_missing_or_changed_never_becomes_unreviewed"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_reexport_v7.py::test_native_source_hash_is_not_bypassed_by_external_fallback"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_reexport_v7.py::test_visual_projection_crash_recovers_only_with_durable_external_origin"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_factual_story_reexport_v7.py::test_human_visual_approval_is_not_imported"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_hook_languages_v7.py::test_real_english_question_hook_has_arabic_display_and_full_spoken_track"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_imported_subtitle_fonts.py::test_story_font_change_reuses_full_voice_images_and_guards_completed_source"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          5
+        ],
+        "test": "tests/test_local_asr_compute_v7.py::test_shared_slots_serialize_distinct_asr_and_deduplicate_same_audio"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_local_image_story_v7.py::test_local_images_story_real_media_and_cache_only_missing_runtime"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_novelty_render_v7.py::test_complete_catalog_review_then_real_story_and_cache_only_without_new_authority"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_openai_image_story_v7.py::test_real_story_uses_gpt_images_reference_bytes_and_thumbnail_without_network"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_pronunciation_v7.py::test_real_story_alias_changes_only_affected_audio_preserves_all_source_cues_comments_hook"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          6
+        ],
+        "test": "tests/test_provider_api.py::test_voice_preview_long_root_passes_short_relative_output_and_renders"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          7,
+          8
+        ],
+        "test": "tests/test_publisher_readback_v7.py::test_bad_or_oversize_cdn_content_stays_pending_without_repeat_post"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          9
+        ],
+        "test": "tests/test_publishing.py::test_manual_metadata_comes_from_real_timeline"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story.py::test_real_free_voice_render_caption_cache_and_export_change"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story.py::test_retry_after_cancel_reuses_completed_voice"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story.py::test_exact_narration_and_continuous_shots"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_audio_v7.py::test_story_commentary_full_pcm_and_music_only_cache_rebuild"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_audio_v7.py::test_commentary_hook_music_and_display_edit_keep_full_spoken_timeline"
+      },
+      {
+        "count": 2,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_blocks_v7.py::test_extended_hook_keeps_full_narration_at_exact_declared_sample_boundary"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_blocks_v7.py::test_completed_story_reuses_verified_video_without_generation_and_rejects_corruption"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_blocks_v7.py::test_cache_only_rerenders_changed_delivery_and_stops_on_every_media_miss"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_blocks_v7.py::test_manual_block_revisions_reorder_and_imported_media_keep_other_assets"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_blocks_v7.py::test_explicit_same_text_voice_revision_is_scoped_and_reuses_other_media"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_blocks_v7.py::test_real_manual_timing_reuses_motion_and_preserves_entire_narration"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_blocks_v7.py::test_twenty_blocks_keep_all_late_scene_lineage_and_resume"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          10
+        ],
+        "test": "tests/test_story_blocks_v7.py::test_i2v_success_response_with_camera_clip_fails_before_export"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_cache_dependencies_v7.py::test_real_motion_story_and_cache_only_receipt_verify_native_manifest_bytes"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_completion_identity_v7.py::test_actual_new_and_legacy_completion_reuse_and_proof_guards"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_completion_identity_v7.py::test_actual_legacy_numeric_completion_native_zip"
+      },
+      {
+        "count": 3,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_features.py::test_real_sourcefree_multilingual_local_video"
+      },
+      {
+        "count": 2,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_features.py::test_real_hook_branding_and_caption_timeline"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_completed_font_story_fresh_import_immediate_native_rebuild"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_font_export_requires_explicit_original_bytes"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_font_reexport_three_stores_preserves_original_closure_and_external_history"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_imported_font_previews_are_job_bound_and_recheck_source_before_cached_result"
+      },
+      {
+        "count": 6,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_imported_font_rejects_local_authority_and_proof_tampering"
+      },
+      {
+        "count": 4,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_font_import_retry_keeps_durable_origin_and_never_replaces_local_assets"
+      },
+      {
+        "count": 7,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_native_font_download_zip_rejects_unsafe_or_unreproducible_bytes"
+      },
+      {
+        "count": 8,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_hostile_font_story_zip_is_rejected_before_asset_or_job_promotion"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_sealed_factual_and_font_receipts_survive_together_without_editorial_or_media_calls"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_changed_imported_font_blocks_completed_shortcut_before_any_generator"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_font_mapping_reuses_exact_local_content_and_preserves_colliding_original_id"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_font_archives_v7.py::test_retry_refuses_changed_mapped_font_and_keeps_local_changes"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_job_archives_v7.py::test_native_portable_export_inspection_keeps_exact_bound_baseline_and_used_cache"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_job_archives_v7.py::test_fresh_import_rebuild_uses_only_imported_media_and_retains_c29_baseline"
+      },
+      {
+        "count": 8,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_job_archives_v7.py::test_hostile_story_zip_rejected_before_job_cache_profile_promotion"
+      },
+      {
+        "count": 4,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_job_archives_v7.py::test_import_crash_retry_keeps_origin_and_publishes_only_complete_job"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_job_archives_v7.py::test_local_changes_are_not_overwritten_by_reimport"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_job_archives_v7.py::test_existing_revision_api_exports_inspects_and_requires_explicit_acceptance"
+      },
+      {
+        "count": 2,
+        "summary_ids": [
+          4
+        ],
+        "test": "tests/test_story_job_archives_v7.py::test_retry_rejects_tampered_immutable_external_evidence"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_story_job_revisions_v7.py::test_actual_voice_stage_drains_then_same_job_edit_resumes_without_repeating_voice"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          11
+        ],
+        "test": "tests/test_story_job_revisions_v7.py::test_ready_scene_video_is_playable_during_pause_before_remaining_scenes"
+      },
+      {
+        "count": 2,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_story_rebuild_v7.py::test_actual_nested_rebuild_reuses_every_saved_asset_without_generators"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_reference_archives_v7.py::test_fresh_import_actual_story_then_cache_only_preserves_exact_approved_versions"
+      },
+      {
+        "count": 2,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_reference_execution_v7.py::test_actual_story_repeated_rhythm_preserves_full_pcm_words_and_generation_cache"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_reference_execution_v7.py::test_imported_profile_keeps_explicit_rhythm_and_runs_without_source_video"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_reference_execution_v7.py::test_completed_story_transfer_preserves_rhythm_montage_and_all_native_media"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_story_reference_review_v7.py::test_actual_scene_import_cache_only_and_selected_change_preserve_exact_inputs"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_story_revision_creative_snapshot.py::test_api_created_paused_job_refreezes_edit_and_worker_completes_same_id"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_subtitle_delivery_v7.py::test_actual_spoken_and_arabic_soft_tracks_cache_only_and_independent_files"
+      },
+      {
+        "count": 2,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_subtitle_delivery_v7.py::test_actual_hook_is_retained_in_appropriate_tracks"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_subtitle_delivery_v7.py::test_factual_review_and_pronunciation_proof_are_not_repaid_for_track_delivery"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_subtitle_font_delivery_v7.py::test_two_track_imported_font_export_reproduces_pixels_and_reuses_voice"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_video_references_v7.py::test_actual_new_story_palette_full_words_cache_only_and_changed_subset"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_visual_guard_v7.py::test_story_requires_review_before_speech_then_reuses_confirmed_visuals"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_world_v7.py::test_real_render_and_changed_state_reuse_all_voice_but_only_unaffected_image"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_story_world_v7.py::test_world_portrait_reaches_real_edit_request_with_scene_state_and_no_invented_lock"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_subtitle_output_profiles_v7.py::test_v1_profile_file_is_not_overwritten_before_completed_replay"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_subtitle_output_profiles_v7.py::test_mixed_channel_payloads_match_profiles_and_cache_only_media"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_subtitle_output_profiles_v7.py::test_v1_completed_zip_retains_original_snapshot_and_rebuilds_as_explicit_v2"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          12
+        ],
+        "test": "tests/test_subtitle_policy_v7.py::test_keyword_render_has_actual_green_pixels_and_preserves_spoken_cues"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_world_chunks_v7.py::test_real_same_job_chunk_review_then_full_espeak_ffmpeg_video"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_world_extraction_lineage_v7.py::test_real_parent_child_and_grandchild_reuse_every_media_without_keys_or_new_model"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_world_extraction_v7.py::test_actual_worker_pauses_then_same_job_renders_full_espeak_ffmpeg_story"
+      },
+      {
+        "count": 2,
+        "summary_ids": [
+          1
+        ],
+        "test": "tests/test_world_extraction_v7.py::test_generated_prepared_script_world_same_job_render_keeps_original_and_duration_guard"
+      },
+      {
+        "count": 1,
+        "summary_ids": [
+          3
+        ],
+        "test": "tests/test_writer_repair_v7.py::test_accepted_repair_becomes_real_full_speech_and_captioned_mp4"
+      }
+    ],
+    "report": {
+      "failures": 179,
+      "name": "selected-tests.xml",
+      "sha256": "f3b8dac93d18a1ee946069d0cc736b458916dc0ee8e32bd968c2095c89755634",
+      "size_bytes": 6232534,
+      "skipped": 4,
+      "tests": 2030
+    },
+    "run_id": 39090933869
+  },
+  "observed_at": "2026-10-18T03:14:13.500482+00:00",
+  "package_diagnostic": {
+    "branch": "codex/windows-package-diagnostic-0.9.3",
+    "observed_at": "2026-10-18T03:14:20.247064+00:00",
+    "runs": [
+      {
+        "attempt": 1,
+        "commit": "490202a06beea85be70be85ce5bdcebbcbb3625e",
+        "completed_at": null,
+        "conclusion": "success",
+        "created_at": "2026-10-18T02:49:42Z",
+        "id": 39091457286,
+        "jobs": [
+          {
+            "completed_at": "2026-10-18T02:58:06Z",
+            "conclusion": "success",
+            "created_at": "2026-10-18T02:49:43Z",
+            "id": 117568922223,
+            "name": "windows",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:49:45Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:49:48Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:49:46Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:50:03Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:49:48Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:50:03Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "python",
+                "started_at": "2026-10-18T02:50:03Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:50:14Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 4,
+                "stage": "node",
+                "started_at": "2026-10-18T02:50:03Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:50:17Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 5,
+                "stage": "uv",
+                "started_at": "2026-10-18T02:50:14Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:50:26Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 6,
+                "stage": "dependencies",
+                "started_at": "2026-10-18T02:50:17Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:50:26Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 7,
+                "stage": "version",
+                "started_at": "2026-10-18T02:50:26Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:51:00Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 8,
+                "stage": "frontend",
+                "started_at": "2026-10-18T02:50:26Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:51:05Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 9,
+                "stage": "ffmpeg",
+                "started_at": "2026-10-18T02:51:00Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:51:10Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 10,
+                "stage": "voice",
+                "started_at": "2026-10-18T02:51:05Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:56:34Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 11,
+                "stage": "package",
+                "started_at": "2026-10-18T02:51:10Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:56:37Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 12,
+                "stage": "api_smoke",
+                "started_at": "2026-10-18T02:56:34Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:56:52Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 13,
+                "stage": "gui_smoke",
+                "started_at": "2026-10-18T02:56:37Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:56:52Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 14,
+                "stage": "other",
+                "started_at": "2026-10-18T02:56:52Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:57:03Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 15,
+                "stage": "story_smoke",
+                "started_at": "2026-10-18T02:56:52Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:57:51Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 16,
+                "stage": "installer_smoke",
+                "started_at": "2026-10-18T02:57:03Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:57:53Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 17,
+                "stage": "other",
+                "started_at": "2026-10-18T02:57:51Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:57:56Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 31,
+                "stage": "other",
+                "started_at": "2026-10-18T02:57:53Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:02Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 32,
+                "stage": "other",
+                "started_at": "2026-10-18T02:57:56Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:02Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 33,
+                "stage": "other",
+                "started_at": "2026-10-18T02:58:02Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:04Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 34,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:58:02Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:04Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 35,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:58:04Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          },
+          {
+            "completed_at": "2026-10-18T02:49:57Z",
+            "conclusion": "success",
+            "created_at": "2026-10-18T02:49:43Z",
+            "id": 117568922373,
+            "name": "started",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:49:45Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:49:46Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:49:46Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:49:53Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:49:46Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:49:55Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "other",
+                "started_at": "2026-10-18T02:49:53Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:49:55Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 6,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:49:55Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:49:55Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 7,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:49:55Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          },
+          {
+            "completed_at": "2026-10-18T02:58:24Z",
+            "conclusion": "success",
+            "created_at": "2026-10-18T02:58:07Z",
+            "id": 117570357767,
+            "name": "receipt",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:58:09Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:58:11Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:58:10Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:18Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:58:11Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:20Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "download_artifact",
+                "started_at": "2026-10-18T02:58:18Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:22Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 4,
+                "stage": "other",
+                "started_at": "2026-10-18T02:58:20Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:22Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 8,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:58:22Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:58:22Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 9,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:58:22Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          }
+        ],
+        "started_at": null,
+        "status": "completed",
+        "updated_at": "2026-10-18T02:58:25Z",
+        "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39091457286/attempts/1"
+      },
+      {
+        "attempt": 1,
+        "commit": "eefd4cfc78db41586ef270382e35218e9bc0e635",
+        "completed_at": null,
+        "conclusion": "failure",
+        "created_at": "2026-10-18T02:31:03Z",
+        "id": 39090369187,
+        "jobs": [
+          {
+            "completed_at": "2026-10-18T02:31:21Z",
+            "conclusion": "success",
+            "created_at": "2026-10-18T02:31:04Z",
+            "id": 117565626537,
+            "name": "started",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:31:06Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:31:07Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:31:06Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:17Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:31:07Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:19Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "other",
+                "started_at": "2026-10-18T02:31:17Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:19Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 6,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:31:19Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:19Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 7,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:31:19Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          },
+          {
+            "completed_at": "2026-10-18T02:39:30Z",
+            "conclusion": "failure",
+            "created_at": "2026-10-18T02:31:04Z",
+            "id": 117565626711,
+            "name": "windows",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:31:05Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:31:08Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:31:06Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:21Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:31:08Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:21Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "python",
+                "started_at": "2026-10-18T02:31:21Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:28Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 4,
+                "stage": "node",
+                "started_at": "2026-10-18T02:31:21Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:32Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 5,
+                "stage": "uv",
+                "started_at": "2026-10-18T02:31:28Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:40Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 6,
+                "stage": "dependencies",
+                "started_at": "2026-10-18T02:31:32Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:31:41Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 7,
+                "stage": "version",
+                "started_at": "2026-10-18T02:31:40Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:32:20Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 8,
+                "stage": "frontend",
+                "started_at": "2026-10-18T02:31:41Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:32:31Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 9,
+                "stage": "ffmpeg",
+                "started_at": "2026-10-18T02:32:20Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:32:35Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 10,
+                "stage": "voice",
+                "started_at": "2026-10-18T02:32:31Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:38:57Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 11,
+                "stage": "package",
+                "started_at": "2026-10-18T02:32:35Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:05Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 12,
+                "stage": "api_smoke",
+                "started_at": "2026-10-18T02:38:57Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:18Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 13,
+                "stage": "gui_smoke",
+                "started_at": "2026-10-18T02:39:05Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:18Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 14,
+                "stage": "other",
+                "started_at": "2026-10-18T02:39:18Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:24Z",
+                "conclusion": "failure",
+                "created_at": null,
+                "number": 15,
+                "stage": "story_smoke",
+                "started_at": "2026-10-18T02:39:18Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:24Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 16,
+                "stage": "installer_smoke",
+                "started_at": "2026-10-18T02:39:24Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:26Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 17,
+                "stage": "other",
+                "started_at": "2026-10-18T02:39:24Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:26Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 31,
+                "stage": "other",
+                "started_at": "2026-10-18T02:39:26Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:26Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 32,
+                "stage": "other",
+                "started_at": "2026-10-18T02:39:26Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:26Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 33,
+                "stage": "other",
+                "started_at": "2026-10-18T02:39:26Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:28Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 34,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:39:26Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:28Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 35,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:39:28Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          },
+          {
+            "completed_at": "2026-10-18T02:39:49Z",
+            "conclusion": "success",
+            "created_at": "2026-10-18T02:39:31Z",
+            "id": 117567159899,
+            "name": "receipt",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:39:32Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:39:35Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:39:34Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:45Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:39:35Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:46Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "download_artifact",
+                "started_at": "2026-10-18T02:39:45Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:47Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 4,
+                "stage": "other",
+                "started_at": "2026-10-18T02:39:46Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:47Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 8,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:39:47Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:39:47Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 9,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:39:47Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          }
+        ],
+        "started_at": null,
+        "status": "completed",
+        "updated_at": "2026-10-18T02:39:49Z",
+        "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39090369187/attempts/1"
+      },
+      {
+        "attempt": 1,
+        "commit": "1721ce1ab3ecf191c7c558d7a052136485de0d99",
+        "completed_at": null,
+        "conclusion": "failure",
+        "created_at": "2026-10-18T02:11:42Z",
+        "id": 39089216544,
+        "jobs": [
+          {
+            "completed_at": "2026-10-18T02:12:00Z",
+            "conclusion": "success",
+            "created_at": "2026-10-18T02:11:42Z",
+            "id": 117562131909,
+            "name": "started",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:11:44Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:11:46Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:11:45Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:11:55Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:11:46Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:11:57Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "other",
+                "started_at": "2026-10-18T02:11:55Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:11:57Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 6,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:11:57Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:11:57Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 7,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:11:57Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          },
+          {
+            "completed_at": "2026-10-18T02:18:29Z",
+            "conclusion": "failure",
+            "created_at": "2026-10-18T02:11:42Z",
+            "id": 117562132034,
+            "name": "windows",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:11:44Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:11:46Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:11:45Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:11:57Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:11:46Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:11:57Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "python",
+                "started_at": "2026-10-18T02:11:57Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:12:04Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 4,
+                "stage": "node",
+                "started_at": "2026-10-18T02:11:57Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:12:07Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 5,
+                "stage": "uv",
+                "started_at": "2026-10-18T02:12:04Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:12:14Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 6,
+                "stage": "dependencies",
+                "started_at": "2026-10-18T02:12:07Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:12:14Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 7,
+                "stage": "version",
+                "started_at": "2026-10-18T02:12:14Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:12:38Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 8,
+                "stage": "frontend",
+                "started_at": "2026-10-18T02:12:14Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:12:42Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 9,
+                "stage": "ffmpeg",
+                "started_at": "2026-10-18T02:12:38Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:12:47Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 10,
+                "stage": "voice",
+                "started_at": "2026-10-18T02:12:42Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:12Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 11,
+                "stage": "package",
+                "started_at": "2026-10-18T02:12:47Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:15Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 12,
+                "stage": "api_smoke",
+                "started_at": "2026-10-18T02:18:12Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:22Z",
+                "conclusion": "failure",
+                "created_at": null,
+                "number": 13,
+                "stage": "gui_smoke",
+                "started_at": "2026-10-18T02:18:15Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:22Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 14,
+                "stage": "story_smoke",
+                "started_at": "2026-10-18T02:18:22Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:22Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 15,
+                "stage": "installer_smoke",
+                "started_at": "2026-10-18T02:18:22Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:24Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 16,
+                "stage": "other",
+                "started_at": "2026-10-18T02:18:22Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:24Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 29,
+                "stage": "other",
+                "started_at": "2026-10-18T02:18:24Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:24Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 30,
+                "stage": "other",
+                "started_at": "2026-10-18T02:18:24Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:24Z",
+                "conclusion": "skipped",
+                "created_at": null,
+                "number": 31,
+                "stage": "other",
+                "started_at": "2026-10-18T02:18:24Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:26Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 32,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:18:24Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:26Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 33,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:18:26Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          },
+          {
+            "completed_at": "2026-10-18T02:18:45Z",
+            "conclusion": "success",
+            "created_at": "2026-10-18T02:18:29Z",
+            "id": 117563364688,
+            "name": "receipt",
+            "runner_assigned": true,
+            "started_at": "2026-10-18T02:18:31Z",
+            "status": "completed",
+            "steps": [
+              {
+                "completed_at": "2026-10-18T02:18:33Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 1,
+                "stage": "setup",
+                "started_at": "2026-10-18T02:18:32Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:41Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 2,
+                "stage": "checkout",
+                "started_at": "2026-10-18T02:18:33Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:42Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 3,
+                "stage": "download_artifact",
+                "started_at": "2026-10-18T02:18:41Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:44Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 4,
+                "stage": "other",
+                "started_at": "2026-10-18T02:18:42Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:44Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 8,
+                "stage": "checkout_cleanup",
+                "started_at": "2026-10-18T02:18:44Z",
+                "status": "completed",
+                "updated_at": null
+              },
+              {
+                "completed_at": "2026-10-18T02:18:44Z",
+                "conclusion": "success",
+                "created_at": null,
+                "number": 9,
+                "stage": "complete",
+                "started_at": "2026-10-18T02:18:44Z",
+                "status": "completed",
+                "updated_at": null
+              }
+            ],
+            "updated_at": null
+          }
+        ],
+        "started_at": null,
+        "status": "completed",
+        "updated_at": "2026-10-18T02:18:46Z",
+        "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39089216544/attempts/1"
+      }
+    ],
+    "schema": 1
+  },
+  "runs": [
+    {
+      "attempt": 1,
+      "commit": "683a41fb1975728ccf73f94c106b3bc843ec8ba1",
+      "completed_at": null,
+      "conclusion": null,
+      "created_at": "2026-10-18T03:05:59Z",
+      "id": 39092420010,
+      "jobs": [
+        {
+          "completed_at": "2026-10-18T03:06:46Z",
+          "conclusion": "success",
+          "created_at": "2026-10-18T03:06:29Z",
+          "id": 117571860478,
+          "name": "receipt-candidate-start",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T03:06:31Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T03:06:33Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T03:06:32Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:42Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T03:06:33Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:44Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "candidate_started",
+              "started_at": "2026-10-18T03:06:42Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:44Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T03:06:44Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:44Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "complete",
+              "started_at": "2026-10-18T03:06:44Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T03:13:57Z",
+          "conclusion": "failure",
+          "created_at": "2026-10-18T03:06:29Z",
+          "id": 117571860774,
+          "name": "windows",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T03:06:31Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T03:06:33Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T03:06:32Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:54Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T03:06:33Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:56Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "python",
+              "started_at": "2026-10-18T03:06:54Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:07:05Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 4,
+              "stage": "node",
+              "started_at": "2026-10-18T03:06:56Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:07:09Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 5,
+              "stage": "uv",
+              "started_at": "2026-10-18T03:07:05Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:07:10Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "other",
+              "started_at": "2026-10-18T03:07:09Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:07:11Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "other",
+              "started_at": "2026-10-18T03:07:10Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:07:20Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 8,
+              "stage": "dependencies",
+              "started_at": "2026-10-18T03:07:11Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:07:21Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 9,
+              "stage": "version",
+              "started_at": "2026-10-18T03:07:20Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:07:52Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 10,
+              "stage": "frontend",
+              "started_at": "2026-10-18T03:07:21Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:07:57Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 11,
+              "stage": "ffmpeg",
+              "started_at": "2026-10-18T03:07:52Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:08:00Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 12,
+              "stage": "voice",
+              "started_at": "2026-10-18T03:07:57Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:08:01Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 13,
+              "stage": "other",
+              "started_at": "2026-10-18T03:08:00Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:08:02Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 14,
+              "stage": "other",
+              "started_at": "2026-10-18T03:08:01Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:49Z",
+              "conclusion": "failure",
+              "created_at": null,
+              "number": 15,
+              "stage": "pytest",
+              "started_at": "2026-10-18T03:08:02Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:50Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 16,
+              "stage": "other",
+              "started_at": "2026-10-18T03:13:49Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 17,
+              "stage": "other",
+              "started_at": "2026-10-18T03:13:50Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 18,
+              "stage": "package",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 19,
+              "stage": "api_smoke",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 20,
+              "stage": "gui_smoke",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 21,
+              "stage": "story_smoke",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 22,
+              "stage": "installer_smoke",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 23,
+              "stage": "prepare_artifacts",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 24,
+              "stage": "other",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:51Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 25,
+              "stage": "other",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:52Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 26,
+              "stage": "other",
+              "started_at": "2026-10-18T03:13:51Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:52Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 49,
+              "stage": "other",
+              "started_at": "2026-10-18T03:13:52Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:52Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 50,
+              "stage": "other",
+              "started_at": "2026-10-18T03:13:52Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:52Z",
+              "conclusion": "skipped",
+              "created_at": null,
+              "number": 51,
+              "stage": "other",
+              "started_at": "2026-10-18T03:13:52Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:55Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 52,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T03:13:52Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:13:55Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 53,
+              "stage": "complete",
+              "started_at": "2026-10-18T03:13:55Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "test_log": {
+            "available": false,
+            "transport": {
+              "categories": [],
+              "returncode": 1,
+              "stderr_bytes": 99,
+              "stdout_bytes": 0
+            }
+          },
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T03:06:29Z",
+          "conclusion": "skipped",
+          "created_at": "2026-10-18T03:06:29Z",
+          "id": 117571861269,
+          "name": "reuse-windows",
+          "runner_assigned": false,
+          "started_at": "2026-10-18T03:06:29Z",
+          "status": "completed",
+          "steps": [],
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": "2026-10-18T03:13:58Z",
+          "id": 117573165044,
+          "name": "receipt-windows-candidate",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T03:13:59Z",
+          "status": "in_progress",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T03:14:01Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T03:14:00Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:14:09Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T03:14:01Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:14:10Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "download_artifact",
+              "started_at": "2026-10-18T03:14:09Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 4,
+              "stage": "candidate_receipt",
+              "started_at": "2026-10-18T03:14:10Z",
+              "status": "in_progress",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 8,
+              "stage": "checkout_cleanup",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        }
+      ],
+      "started_at": null,
+      "status": "in_progress",
+      "updated_at": "2026-10-18T03:14:00Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39092420010/attempts/1"
+    },
+    {
+      "attempt": 1,
+      "commit": "d2651ec4e6bdc591bb2ea06c7608de8155aea45d",
+      "completed_at": null,
+      "conclusion": "cancelled",
+      "created_at": "2026-10-18T02:50:07Z",
+      "id": 39091481770,
+      "jobs": [],
+      "started_at": null,
+      "status": "completed",
+      "updated_at": "2026-10-18T03:06:00Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39091481770/attempts/1"
+    },
+    {
+      "attempt": 1,
+      "commit": "5a5c1d352709df74fce6ca22638d180e5dabf004",
+      "completed_at": null,
+      "conclusion": "cancelled",
+      "created_at": "2026-10-18T02:40:38Z",
+      "id": 39090939547,
+      "jobs": [],
+      "started_at": null,
+      "status": "completed",
+      "updated_at": "2026-10-18T02:50:08Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39090939547/attempts/1"
+    },
+    {
+      "attempt": 1,
+      "commit": "295dd38ff62b380b492eaf55055fe0522139edfe",
+      "completed_at": null,
+      "conclusion": "cancelled",
+      "created_at": "2026-10-18T01:43:26Z",
+      "id": 39087515297,
+      "jobs": [
+        {
+          "completed_at": "2026-10-18T03:06:15Z",
+          "conclusion": "cancelled",
+          "created_at": "2026-10-18T01:50:23Z",
+          "id": 117558277002,
+          "name": "windows",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T01:50:25Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T01:50:28Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T01:50:26Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:47Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T01:50:28Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:47Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "python",
+              "started_at": "2026-10-18T01:50:47Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:55Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 4,
+              "stage": "node",
+              "started_at": "2026-10-18T01:50:47Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:51:01Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 5,
+              "stage": "uv",
+              "started_at": "2026-10-18T01:50:55Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:51:02Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "other",
+              "started_at": "2026-10-18T01:51:01Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:51:03Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "other",
+              "started_at": "2026-10-18T01:51:02Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:51:14Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 8,
+              "stage": "dependencies",
+              "started_at": "2026-10-18T01:51:03Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:51:15Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 9,
+              "stage": "version",
+              "started_at": "2026-10-18T01:51:14Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:52:04Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 10,
+              "stage": "frontend",
+              "started_at": "2026-10-18T01:51:15Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:52:12Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 11,
+              "stage": "ffmpeg",
+              "started_at": "2026-10-18T01:52:04Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:52:17Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 12,
+              "stage": "voice",
+              "started_at": "2026-10-18T01:52:12Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:52:18Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 13,
+              "stage": "other",
+              "started_at": "2026-10-18T01:52:17Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:52:20Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 14,
+              "stage": "other",
+              "started_at": "2026-10-18T01:52:18Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 15,
+              "stage": "pytest",
+              "started_at": "2026-10-18T01:52:20Z",
+              "status": "in_progress",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 16,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 17,
+              "stage": "package",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 18,
+              "stage": "api_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 19,
+              "stage": "gui_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 20,
+              "stage": "story_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 21,
+              "stage": "installer_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 22,
+              "stage": "prepare_artifacts",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 23,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 24,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 25,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 47,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 48,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 49,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 50,
+              "stage": "checkout_cleanup",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            }
+          ],
+          "test_log": {
+            "available": false,
+            "fallback": {
+              "available": false,
+              "transport": {
+                "categories": [
+                  "not_found"
+                ],
+                "returncode": 1,
+                "stderr_bytes": 28,
+                "stdout_bytes": 0
+              }
+            },
+            "transport": {
+              "categories": [
+                "http_404"
+              ],
+              "returncode": 1,
+              "stderr_bytes": 13,
+              "stdout_bytes": 215
+            }
+          },
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T01:50:36Z",
+          "conclusion": "success",
+          "created_at": "2026-10-18T01:50:24Z",
+          "id": 117558277057,
+          "name": "receipt-candidate-start",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T01:50:25Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T01:50:27Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T01:50:26Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:33Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T01:50:27Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:34Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "candidate_started",
+              "started_at": "2026-10-18T01:50:33Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:35Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T01:50:34Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:35Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "complete",
+              "started_at": "2026-10-18T01:50:35Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T01:50:23Z",
+          "conclusion": "skipped",
+          "created_at": "2026-10-18T01:50:24Z",
+          "id": 117558277781,
+          "name": "reuse-windows",
+          "runner_assigned": false,
+          "started_at": "2026-10-18T01:50:24Z",
+          "status": "completed",
+          "steps": [],
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T03:06:28Z",
+          "conclusion": "success",
+          "created_at": "2026-10-18T03:06:15Z",
+          "id": 117571818813,
+          "name": "receipt-windows-candidate",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T03:06:17Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T03:06:18Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T03:06:18Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:25Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T03:06:18Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:26Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "download_artifact",
+              "started_at": "2026-10-18T03:06:25Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:27Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 4,
+              "stage": "candidate_receipt",
+              "started_at": "2026-10-18T03:06:26Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:27Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 8,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T03:06:27Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T03:06:27Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 9,
+              "stage": "complete",
+              "started_at": "2026-10-18T03:06:27Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        }
+      ],
+      "started_at": null,
+      "status": "completed",
+      "updated_at": "2026-10-18T03:06:29Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39087515297/attempts/1"
+    },
+    {
+      "attempt": 1,
+      "commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+      "completed_at": null,
+      "conclusion": "cancelled",
+      "created_at": "2026-10-18T00:48:14Z",
+      "id": 39084113691,
+      "jobs": [
+        {
+          "completed_at": "2026-10-18T01:14:02Z",
+          "conclusion": "success",
+          "created_at": "2026-10-18T01:13:45Z",
+          "id": 117551722015,
+          "name": "receipt-candidate-start",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T01:13:47Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T01:13:48Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T01:13:47Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:13:57Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T01:13:48Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:00Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "candidate_started",
+              "started_at": "2026-10-18T01:13:57Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:00Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T01:14:00Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:00Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "complete",
+              "started_at": "2026-10-18T01:14:00Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T01:50:08Z",
+          "conclusion": "cancelled",
+          "created_at": "2026-10-18T01:13:45Z",
+          "id": 117551722127,
+          "name": "windows",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T01:13:47Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T01:13:50Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T01:13:48Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:03Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T01:13:50Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:04Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "python",
+              "started_at": "2026-10-18T01:14:03Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:10Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 4,
+              "stage": "node",
+              "started_at": "2026-10-18T01:14:04Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:15Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 5,
+              "stage": "uv",
+              "started_at": "2026-10-18T01:14:10Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:15Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 6,
+              "stage": "other",
+              "started_at": "2026-10-18T01:14:15Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:17Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 7,
+              "stage": "other",
+              "started_at": "2026-10-18T01:14:15Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:24Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 8,
+              "stage": "dependencies",
+              "started_at": "2026-10-18T01:14:17Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:25Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 9,
+              "stage": "version",
+              "started_at": "2026-10-18T01:14:24Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:14:56Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 10,
+              "stage": "frontend",
+              "started_at": "2026-10-18T01:14:25Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:15:02Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 11,
+              "stage": "ffmpeg",
+              "started_at": "2026-10-18T01:14:56Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:15:05Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 12,
+              "stage": "voice",
+              "started_at": "2026-10-18T01:15:02Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:15:06Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 13,
+              "stage": "other",
+              "started_at": "2026-10-18T01:15:05Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:15:07Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 14,
+              "stage": "other",
+              "started_at": "2026-10-18T01:15:06Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 15,
+              "stage": "pytest",
+              "started_at": "2026-10-18T01:15:07Z",
+              "status": "in_progress",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 16,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 17,
+              "stage": "package",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 18,
+              "stage": "api_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 19,
+              "stage": "gui_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 20,
+              "stage": "story_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 21,
+              "stage": "installer_smoke",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 22,
+              "stage": "prepare_artifacts",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 23,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 24,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 25,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 47,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 48,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 49,
+              "stage": "other",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            },
+            {
+              "completed_at": null,
+              "conclusion": null,
+              "created_at": null,
+              "number": 50,
+              "stage": "checkout_cleanup",
+              "started_at": null,
+              "status": "pending",
+              "updated_at": null
+            }
+          ],
+          "test_log": {
+            "available": false,
+            "transport": {
+              "categories": [
+                "http_404"
+              ],
+              "returncode": 1,
+              "stderr_bytes": 13,
+              "stdout_bytes": 215
+            }
+          },
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T01:13:45Z",
+          "conclusion": "skipped",
+          "created_at": "2026-10-18T01:13:45Z",
+          "id": 117551722795,
+          "name": "reuse-windows",
+          "runner_assigned": false,
+          "started_at": "2026-10-18T01:13:45Z",
+          "status": "completed",
+          "steps": [],
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T01:50:23Z",
+          "conclusion": "success",
+          "created_at": "2026-10-18T01:50:09Z",
+          "id": 117558229808,
+          "name": "receipt-windows-candidate",
+          "runner_assigned": true,
+          "started_at": "2026-10-18T01:50:10Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completed_at": "2026-10-18T01:50:12Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 1,
+              "stage": "setup",
+              "started_at": "2026-10-18T01:50:11Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:19Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 2,
+              "stage": "checkout",
+              "started_at": "2026-10-18T01:50:12Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:19Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 3,
+              "stage": "download_artifact",
+              "started_at": "2026-10-18T01:50:19Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:21Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 4,
+              "stage": "candidate_receipt",
+              "started_at": "2026-10-18T01:50:19Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:21Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 8,
+              "stage": "checkout_cleanup",
+              "started_at": "2026-10-18T01:50:21Z",
+              "status": "completed",
+              "updated_at": null
+            },
+            {
+              "completed_at": "2026-10-18T01:50:21Z",
+              "conclusion": "success",
+              "created_at": null,
+              "number": 9,
+              "stage": "complete",
+              "started_at": "2026-10-18T01:50:21Z",
+              "status": "completed",
+              "updated_at": null
+            }
+          ],
+          "updated_at": null
+        }
+      ],
+      "started_at": null,
+      "status": "completed",
+      "updated_at": "2026-10-18T01:50:24Z",
+      "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39084113691/attempts/1"
+    }
+  ],
+  "schema": 1
+}
