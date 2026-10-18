@@ -1,4 +1,4 @@
-name: Diagnose immutable 0.9.4 publication failure
+name: Recover verified immutable 0.9.4 publication
 on:
   push:
     branches: [codex/release-status-0.9.4]
@@ -8,13 +8,28 @@ permissions:
 jobs:
   observe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Record bounded publication failure metadata
+      - name: Check out the immutable tested source separately
+        id: source
+        uses: actions/checkout@v4
+        with:
+          ref: 396f1487c77ac7eda3671ff049c6444e5246c7e6
+          path: checked-source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify retained artifacts and publish source then Windows once
+        id: recover
+        timeout-minutes: 18
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/publication_diagnostic_094.py
+        run: python scripts/recover_publication_094.py --source-root checked-source --evidence "$RUNNER_TEMP/publication-recovery-094"
+      - name: Always preserve the publication recovery outcome
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/recover_publication_094.py --receipt-only --source-root checked-source --evidence "$RUNNER_TEMP/publication-recovery-094"
