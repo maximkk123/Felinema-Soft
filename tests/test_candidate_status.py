@@ -646,3 +646,18 @@ def test_full_diagnostic_normalizes_class_methods_without_exporting_parameters(m
     monkeypatch.setattr(status, 'DIAGNOSTIC_XML_SHA', hashlib.sha256(content).hexdigest())
     result = status.diagnostic_xml_failures(gui_archive([('selected-tests.xml', content)]))
     assert result['failed_tests'][0]['test'] == 'tests/nested/test_fixture.py::TestClass::test_case_0'
+
+
+@pytest.mark.parametrize('message,expected', [('invalid_failure_count', 'invalid_failure_count'),
+                                            ('PRIVATE_EXCEPTION_DATA', 'unavailable_or_invalid')])
+def test_artifact_parser_exports_only_allowlisted_static_rejection_reason(monkeypatch, message, expected):
+    body = b'verified fixture'
+    run, artifact = package_failure_metadata(body)
+    monkeypatch.setattr(status, 'api', lambda endpoint: {'total_count': 1, 'artifacts': [artifact]}
+                        if '/artifacts?' in endpoint else run)
+    monkeypatch.setattr(status, 'download_package_artifact', lambda ident: body)
+    def reader(body):
+        raise ValueError(message)
+    result = status.package_log_failure(status.PACKAGE_FAILED_RUN, status.PACKAGE_FAILED_SHA, (), reader=reader)
+    assert not result['available'] and result['detail'] == expected
+    assert 'PRIVATE_EXCEPTION_DATA' not in json.dumps(result)

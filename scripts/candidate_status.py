@@ -314,8 +314,13 @@ def package_log_failure(run_id, commit, names, *, branch=PACKAGE_BRANCH,
         inspection = reader(body) if reader is not None else {'files': gui_log_tails(body, names)}
         return result | {'available': True, 'artifact_id': artifact['id'], 'artifact_sha256': digest,
                          'archive_bytes': len(body)} | inspection
-    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, zipfile.BadZipFile, ET.ParseError):
-        return result | {'reason': 'artifact_unavailable_or_invalid'}
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, zipfile.BadZipFile, ET.ParseError) as error:
+        allowed = {'artifact_too_large', 'artifact_download_failed', 'invalid_xml_entry_count', 'invalid_xml_entry',
+                   'invalid_xml_bytes', 'invalid_test_count', 'invalid_failure_count', 'invalid_test_classname',
+                   'Invalid test source identity', 'too_many_error_summaries', 'diagnostic_counts_mismatch'}
+        detail = str(error) if isinstance(error, ValueError) and str(error) in allowed else (
+            'xml_parse_error' if isinstance(error, ET.ParseError) else 'unavailable_or_invalid')
+        return result | {'reason': 'artifact_unavailable_or_invalid', 'detail': detail}
 
 
 def diagnostic_xml_failures(body):
