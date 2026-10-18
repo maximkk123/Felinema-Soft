@@ -1,7 +1,10 @@
 """Bounded, source-bound semantic review with complete owned-catalog coverage."""
 from __future__ import annotations
 import json
+import ntpath
+import os
 from pathlib import Path
+import stat
 from typing import Annotated
 from filelock import FileLock
 from pydantic import BaseModel,ConfigDict,Field
@@ -49,11 +52,50 @@ def accepted_review(data_dir,episode_id,channel_id,script):
 
 
 def _restore(path,expected):
-    if not path.exists():return None
-    if path.is_symlink() or not path.is_file():raise NoveltyIncomplete('Novelty response proof is unavailable.')
-    value=json.loads(path.read_text(encoding='utf-8'))
-    if value.get('input_sha256')!=expected or value.get('output_sha256')!=sha(value.get('output')):raise NoveltyIncomplete('Novelty response proof changed; automatic replacement is forbidden.')
+    try:mode=path.lstat().st_mode
+    except FileNotFoundError:return None
+    except OSError as exc:raise NoveltyIncomplete('Novelty response proof is unavailable.') from exc
+    if not stat.S_ISREG(mode):raise NoveltyIncomplete('Novelty response proof is unavailable.')
+    try:value=json.loads(path.read_text(encoding='utf-8'))
+    except (OSError,ValueError) as exc:raise NoveltyIncomplete('Novelty response proof is unreadable; automatic replacement is forbidden.') from exc
+    if (not isinstance(value,dict) or not isinstance(value.get('output'),dict)
+            or value.get('input_sha256')!=expected or value.get('output_sha256')!=sha(value['output'])):
+        raise NoveltyIncomplete('Novelty response proof changed; automatic replacement is forbidden.')
     return value['output']
+
+
+def _extended_windows_name(value):
+    """Read old long paths without requiring a machine-wide registry change."""
+    value=ntpath.abspath(value)
+    if value.startswith('\\\\?\\'):return value
+    if value.startswith('\\\\'):return '\\\\?\\UNC\\'+value[2:]
+    return '\\\\?\\'+value
+
+
+def _response_root(data_dir,identity):
+    return Path(data_dir)/'autotube'/'novelty-reviews'/'responses'/identity
+
+
+def _response_path(root,phase,expected):
+    # expected already binds the complete phase (including a batch's SHA),
+    # prompt and source/profile binding. Do not truncate any identity.
+    return root/(phase.partition('-')[0]+'-'+expected+'.json')
+
+
+def _cached_response(root,legacy_root,phase,expected,*,migrate=False):
+    path=_response_path(root,phase,expected)
+    legacy=legacy_root/(phase+'-'+expected+'.json')
+    if os.name=='nt':legacy=Path(_extended_windows_name(str(legacy)))
+    current=_restore(path,expected)
+    previous=_restore(legacy,expected)
+    if current is not None and previous is not None and sha(current)!=sha(previous):
+        raise NoveltyIncomplete('Novelty response proofs conflict; automatic replacement is forbidden.')
+    if current is None and previous is not None:
+        # Only the caller holding the original owner lock may materialize the
+        # compatible layout. Keep every legacy proof, plan and decision intact.
+        if migrate:atomic_json(path,{'input_sha256':expected,'output':previous,'output_sha256':sha(previous)})
+        return previous
+    return current
 
 
 def _binding(group,episode_id,channel_id,script,profile):
@@ -79,10 +121,12 @@ def pending_requests(data_dir,episode_id,channel_id,topic,script,profile):
     if accepted_review(data_dir,episode_id,channel_id,script):return 0
     catalog=plan(data_dir,episode_id,source=script)
     binding=_binding(catalog['group_id'],episode_id,channel_id,script,profile)
-    root=Path(data_dir)/'autotube'/'novelty-reviews'/sha({'episode':episode_id,'channel':channel_id})/sha(binding)
+    identity=sha(binding)
+    root=_response_root(data_dir,identity)
+    legacy_root=Path(data_dir)/'autotube'/'novelty-reviews'/sha({'episode':episode_id,'channel':channel_id})/identity
     def cached(phase,prompt):
         expected=sha({'binding':binding,'phase':phase,'prompt':prompt})
-        return _restore(root/(phase+'-'+expected+'.json'),expected)
+        return _cached_response(root,legacy_root,phase,expected)
     first=cached('canonical',_canonical_prompt(script,topic))
     if first is None:return catalog['required_calls']
     response=CanonicalResponse.model_validate(first)
@@ -109,7 +153,8 @@ def review_and_reserve(data_dir,episode_id,channel_id,topic,script,*,ctx,profile
         for attempt in range(2):
             catalog=plan(data_dir,episode_id,source=script)
             binding=_binding(catalog['group_id'],episode_id,channel_id,script,profile)
-            identity=sha(binding);root=directory/identity;root.mkdir(exist_ok=True)
+            identity=sha(binding);root=_response_root(data_dir,identity);root.mkdir(parents=True,exist_ok=True)
+            legacy_root=directory/identity
             canonical_prompt=_canonical_prompt(script,topic)
             proof_rows=[]
             # The owned episode prefix survives a technical job replacement,
@@ -119,8 +164,8 @@ def review_and_reserve(data_dir,episode_id,channel_id,topic,script,*,ctx,profile
             stage_prefix=owner_prefix+identity+':'
             def request(phase,prompt,remaining):
                 if len(prompt)>BATCH_CHARACTERS:raise NoveltyIncomplete('Complete novelty request exceeds the declared bound; no unseen input was accepted.')
-                expected=sha({'binding':binding,'phase':phase,'prompt':prompt});path=root/(phase+'-'+expected+'.json')
-                cached=_restore(path,expected)
+                expected=sha({'binding':binding,'phase':phase,'prompt':prompt});path=_response_path(root,phase,expected)
+                cached=_cached_response(root,legacy_root,phase,expected,migrate=True)
                 if cached is not None:
                     proof_rows.append({'phase':phase,'input_sha256':expected,'output_sha256':sha(cached),'file':path.name});return cached
                 stage=stage_prefix+phase+':'+expected
@@ -166,7 +211,7 @@ def review_and_reserve(data_dir,episode_id,channel_id,topic,script,*,ctx,profile
                 prompt=_batch_prompt(source_sha,canonical,page)
                 phase='batch-'+page['batch_sha256']
                 expected=sha({'binding':binding,'phase':phase,'prompt':prompt})
-                cached=_restore(root/(phase+'-'+expected+'.json'),expected)
+                cached=_cached_response(root,legacy_root,phase,expected)
                 requests.append((page,phase,prompt,cached is None))
             for index,(page,phase,prompt,missing) in enumerate(requests):
                 result=BatchDecision.model_validate(request(phase,prompt,sum(row[3] for row in requests[index:])))
@@ -180,6 +225,7 @@ def review_and_reserve(data_dir,episode_id,channel_id,topic,script,*,ctx,profile
             report={'version':VERSION,'status':'accepted','group_id':catalog['group_id'],'episode_id':episode_id,'channel_id':channel_id,'source_sha256':source_sha,
                     'canonical':canonical,'canonical_sha256':sha(canonical),'catalog_version':catalog['catalog_version'],'catalog_sha256':catalog['catalog_sha256'],'catalog_manifest':catalog['manifest'],
                     'comparison_count':catalog['total_records'],'decisions':decisions,'coverage_status':'complete_owned_snapshot','distinct':True,'cache_hit':False,'profile':profile,'proofs':proof_rows,
+                    'proof_directory':root.relative_to(Path(data_dir)).as_posix(),
                     'limitation':'Model judgment over this complete available owned snapshot; not mathematical uniqueness, live semantic quality, or an internet-wide check. Legacy summaries remain labeled summaries.'}
             with connect(data_dir) as db:
                 db.execute('BEGIN IMMEDIATE')
