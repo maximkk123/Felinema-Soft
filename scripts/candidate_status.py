@@ -54,6 +54,9 @@ OBSOLETE_SHA = '295dd38ff62b380b492eaf55055fe0522139edfe'
 STATUSES = {'queued', 'waiting', 'pending', 'requested', 'in_progress', 'completed', None}
 JOBS = {'windows', 'reuse-windows', 'receipt-candidate-start', 'receipt-windows-candidate'}
 RELEASE_JOBS = {'source', 'reuse-windows', 'windows', 'publish-source', 'publish-windows', 'receipt-source', 'receipt-windows'}
+RECOVERY_BRANCH = 'codex/release-recovery-v093'
+RECOVERY_WORKFLOW = '.github/workflows/release-recovery-v093.yml'
+RECOVERY_JOBS = {'recover'}
 STAGES = STAGES | {'Install the Windows setup and verify the installed application': 'installer_smoke',
     'Record candidate workflow launch without claiming Windows results': 'candidate_started',
     'Save Windows candidate evidence without publishing a release': 'candidate_receipt',
@@ -544,6 +547,7 @@ def main():
     parser.add_argument('--read-candidate-test-failure', action='store_true')
     parser.add_argument('--include-release-tag', choices=['v0.9.3'])
     parser.add_argument('--read-failed-source-engine', action='store_true')
+    parser.add_argument('--include-release-recovery', metavar='COMMIT')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -553,6 +557,9 @@ def main():
     result['package_diagnostic'] = snapshot(branch=PACKAGE_BRANCH, workflow=PACKAGE_WORKFLOW, job_names=PACKAGE_JOBS)
     if args.include_release_tag: result['release_tag'] = release_tag_snapshot(args.include_release_tag)
     if args.read_failed_source_engine: result['failed_source_engine'] = failed_source_engine()
+    if args.include_release_recovery:
+        result['release_recovery'] = snapshot(branch=RECOVERY_BRANCH, workflow=RECOVERY_WORKFLOW,
+            job_names=RECOVERY_JOBS, expected_commit=args.include_release_recovery)
     if args.read_package_gui_failure: result['package_gui_failure'] = package_gui_failure()
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.read_package_story_failure:

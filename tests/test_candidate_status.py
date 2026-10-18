@@ -56,6 +56,32 @@ def run_fixture():
         'display_title': 'DO_NOT_COPY_SECRET', 'actor': {'login': 'DO_NOT_COPY_SECRET'}}
 
 
+@pytest.mark.parametrize('mismatch', [None, 'commit', 'branch', 'workflow'])
+def test_recovery_snapshot_binds_reviewed_commit_workflow_and_job(monkeypatch, mismatch):
+    calls = []
+    recovery = run_fixture() | {'head_branch': status.RECOVERY_BRANCH, 'path': status.RECOVERY_WORKFLOW}
+    if mismatch == 'commit': recovery['head_sha'] = 'b' * 40
+    if mismatch == 'branch': recovery['head_branch'] = 'other'
+    if mismatch == 'workflow': recovery['path'] = status.WORKFLOW
+    def api(endpoint):
+        calls.append(endpoint)
+        if '/workflows/' in endpoint: return {'workflow_runs': [recovery]}
+        return {'total_count': 2, 'jobs': [
+            {'id': 456 + index, 'run_id': 123, 'head_sha': 'a' * 40, 'name': name,
+             'status': 'in_progress', 'steps': []} for index, name in enumerate(('recover', 'windows'))]}
+    monkeypatch.setattr(status, 'api', api)
+    monkeypatch.setattr(status, 'running_tests', lambda *a, **k: pytest.fail('No recovery log reads'))
+    result = status.snapshot(True, True, branch=status.RECOVERY_BRANCH, workflow=status.RECOVERY_WORKFLOW,
+                             job_names=status.RECOVERY_JOBS, expected_commit='a' * 40)
+    assert calls[0] == (f'repos/{status.REPO}/actions/workflows/release-recovery-v093.yml/runs?'
+                        f'branch={status.RECOVERY_BRANCH}&event=push&per_page=5&head_sha=' + 'a' * 40)
+    if mismatch:
+        assert result['runs'] == [] and len(calls) == 1
+    else:
+        assert [job['name'] for job in result['runs'][0]['jobs']] == ['recover']
+        assert len(calls) == 2
+
+
 def test_snapshot_distinguishes_queue_and_active_step_without_raw_names_or_private_fields(monkeypatch):
     calls = []
     def api(endpoint):
