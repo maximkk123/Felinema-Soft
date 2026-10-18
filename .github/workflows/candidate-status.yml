@@ -4,7 +4,6 @@ on:
     branches: [codex/release-status-0.9.3]
 permissions:
   actions: read
-  checks: read
   contents: write
 jobs:
   snapshot:
@@ -15,4 +14,4 @@ jobs:
       - name: Read finite workflow status and save the snapshot receipt
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/candidate_status.py --read-running-tests --include-pytest-diagnostic --read-package-gui-annotations
+        run: python scripts/candidate_status.py --read-running-tests --include-pytest-diagnostic
