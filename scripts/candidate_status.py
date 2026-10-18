@@ -9,10 +9,11 @@ import re
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.release_receipt import append_receipt
+from scripts.release_receipt import append_receipt, failure_diagnostic
 from scripts.release_recovery import STAGES, OUTCOMES
 from scripts.release_progress import test_identity
 
@@ -65,10 +66,27 @@ def source_tests():
     return known
 
 
-def parse_test_log(body, known):
+def pytest_diagnostic(body):
+    selected = ready = False
+    output = []
+    for line in body.splitlines():
+        line = re.sub(r'^\d{4}-\d\d-\d\dT[0-9:.]+Z\s+', '', line)
+        if line.startswith('##[group]'):
+            if selected: break
+            selected = bool(re.match(r'^##\[group\]Run uv run --no-sync pytest(?:\s|$)', line))
+        elif selected and line == '##[endgroup]':
+            ready = True
+        elif selected and ready:
+            output.append(line)
+    failure = ET.Element('failure')
+    failure.text = '\n'.join(output)
+    return failure_diagnostic(failure)
+
+
+def parse_test_log(body, known, include_pytest_diagnostic=False):
     body = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', body)
     counts = {key: 0 for key in ('passed', 'failed', 'error', 'skipped', 'xfail', 'xpass', 'running')}
-    recent = []
+    recent, failed = [], []
     pattern = r'^(?:\d{4}-\d\d-\d\dT[0-9:.]+Z\s+)?(tests/[A-Za-z0-9_/]+\.py::[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)?)(?:\[[^\r\n]*?\])?(?:\s+(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS))?(?:\s+\[\s*\d+%\])?\s*$'
     for line in body.splitlines():
         match = re.fullmatch(pattern, line)
@@ -78,13 +96,18 @@ def parse_test_log(body, known):
         if ident not in known: continue
         outcome = (match[2] or 'running').lower()
         counts[outcome] += 1
+        if outcome in {'failed', 'error'} and ident not in failed and len(failed) < 20:
+            failed.append(ident)
         recent.append({'test': ident, 'outcome': outcome})
         recent = recent[-5:]
     timeout = bool(re.search(r'\+{5,}\s*Timeout\s*\+{5,}|Timeout \(>[^\r\n]*\) from pytest-timeout', body))
-    return {'available': True, 'counts': counts, 'last_tests': recent, 'pytest_timeout_marker': timeout}
+    result = {'available': True, 'counts': counts, 'failed_tests': failed,
+              'last_tests': recent, 'pytest_timeout_marker': timeout}
+    if include_pytest_diagnostic: result['pytest_diagnostic'] = pytest_diagnostic(body)
+    return result
 
 
-def running_tests(job_id):
+def running_tests(job_id, include_pytest_diagnostic=False):
     try:
         with tempfile.TemporaryFile() as output:
             result = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/jobs/{job_id}/logs'],
@@ -92,7 +115,7 @@ def running_tests(job_id):
             size = output.tell()
             if result.returncode or size > 16 * 1024 * 1024: return {'available': False}
             output.seek(0)
-            return parse_test_log(output.read().decode('utf-8', errors='replace'), source_tests())
+            return parse_test_log(output.read().decode('utf-8', errors='replace'), source_tests(), include_pytest_diagnostic)
     except (OSError, ValueError, subprocess.SubprocessError): return {'available': False}
 
 
@@ -112,7 +135,7 @@ def cancel_obsolete():
     return result
 
 
-def snapshot(read_running_tests=False):
+def snapshot(read_running_tests=False, include_pytest_diagnostic=False):
     result = {'schema': 1, 'branch': BRANCH, 'observed_at': datetime.now(timezone.utc).isoformat(), 'runs': []}
     try:
         runs = api(f'repos/{REPO}/actions/workflows/desktop.yml/runs?branch={BRANCH}&event=push&per_page=5')['workflow_runs']
@@ -134,8 +157,8 @@ def snapshot(read_running_tests=False):
                         'runner_assigned': number(job.get('runner_id')), 'steps': [
                             {**states(step), 'number': step['number'], 'stage': STAGES.get(step.get('name'), 'other')}
                             for step in job.get('steps', [])[:100] if number(step.get('number'))]}
-                    if read_running_tests and job['name'] == 'windows' and job.get('status') == 'in_progress':
-                        saved['test_log'] = running_tests(job['id'])
+                    if read_running_tests and job['name'] == 'windows' and job.get('status') in {'in_progress', 'completed'}:
+                        saved['test_log'] = running_tests(job['id'], include_pytest_diagnostic=include_pytest_diagnostic)
                     record['jobs'].append(saved)
             except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): record['jobs_error'] = 'metadata_unavailable'
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError): result['runs_error'] = 'metadata_unavailable'
@@ -145,13 +168,14 @@ def snapshot(read_running_tests=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--read-running-tests', action='store_true')
+    parser.add_argument('--include-pytest-diagnostic', action='store_true')
     parser.add_argument('--cancel-obsolete', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
             or not re.fullmatch(r'[1-9][0-9]{0,29}', run) or not re.fullmatch(r'[1-9][0-9]{0,5}', attempt)):
         raise ValueError('Invalid diagnostic identity')
-    result = snapshot(args.read_running_tests)
+    result = snapshot(args.read_running_tests, include_pytest_diagnostic=args.include_pytest_diagnostic)
     if args.cancel_obsolete: result['obsolete_cancellation'] = cancel_obsolete()
     result['diagnostic_url'] = f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}'
     append_receipt(ROOT, f'status/windows-0.9.3/{run}-{attempt}.json', result)

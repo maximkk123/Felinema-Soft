@@ -67,7 +67,7 @@ def test_only_new_status_receipt_is_written(monkeypatch):
     for key, value in {'GITHUB_REPOSITORY': status.REPO, 'GITHUB_REF_NAME': 'codex/release-status-0.9.3',
                        'GITHUB_RUN_ID': '999', 'GITHUB_RUN_ATTEMPT': '1'}.items(): monkeypatch.setenv(key, value)
     monkeypatch.setattr(sys, 'argv', ['candidate_status.py'])
-    monkeypatch.setattr(status, 'snapshot', lambda *args: {'schema': 1, 'runs': []})
+    monkeypatch.setattr(status, 'snapshot', lambda *args, **kwargs: {'schema': 1, 'runs': []})
     saved = []
     monkeypatch.setattr(status, 'append_receipt', lambda root, path, body: saved.append((path, body)))
     status.main()
@@ -144,8 +144,62 @@ def test_explicit_cancel_happens_after_log_snapshot(monkeypatch):
                        'GITHUB_RUN_ID': '999', 'GITHUB_RUN_ATTEMPT': '1'}.items(): monkeypatch.setenv(key, value)
     calls = []
     monkeypatch.setattr(sys, 'argv', ['candidate_status.py', '--read-running-tests', '--cancel-obsolete'])
-    monkeypatch.setattr(status, 'snapshot', lambda flag: calls.append(('snapshot', flag)) or {'runs': []})
+    monkeypatch.setattr(status, 'snapshot', lambda flag, **kwargs: calls.append(('snapshot', flag)) or {'runs': []})
     monkeypatch.setattr(status, 'cancel_obsolete', lambda: calls.append(('cancel',)) or {'outcome': 'accepted'})
     monkeypatch.setattr(status, 'append_receipt', lambda *args: calls.append(('receipt',)))
     status.main()
     assert calls == [('snapshot', True), ('cancel',), ('receipt',)]
+
+
+def test_log_summary_retains_first_twenty_known_failures_separately_from_last_five():
+    known = [f'tests/test_fixture.py::test_case_{i}' for i in range(30)]
+    lines = [f'{ident}[DO_NOT_COPY_SECRET] FAILED [ 50%]' for ident in known[:24]]
+    lines += [f'{known[0]}[OTHER_PRIVATE_PARAMETER] ERROR [ 60%]']
+    lines += [f'{ident} PASSED [ 90%]' for ident in known[24:]]
+    lines += ['tests/test_private.py::test_DO_NOT_COPY_SECRET FAILED [ 99%]']
+    result = status.parse_test_log('\n'.join(lines), set(known))
+    assert result['failed_tests'] == known[:20]
+    assert result['last_tests'] == [{'test': ident, 'outcome': 'passed'} for ident in known[-5:]]
+    assert result['counts']['failed'] == 24 and result['counts']['error'] == 1
+    assert 'DO_NOT_COPY_SECRET' not in json.dumps(result) and 'OTHER_PRIVATE_PARAMETER' not in json.dumps(result)
+
+
+def test_optional_logs_include_completed_windows_jobs_but_not_queued_or_other_jobs(monkeypatch):
+    jobs = [{'id': 450 + i, 'run_id': 123, 'head_sha': 'a' * 40, 'name': name, 'status': state}
+            for i, (name, state) in enumerate([('windows', 'completed'), ('windows', 'in_progress'),
+                                               ('windows', 'queued'), ('receipt-windows-candidate', 'completed')])]
+    monkeypatch.setattr(status, 'api', lambda endpoint: {'workflow_runs': [run_fixture()]} if '/workflows/' in endpoint
+                        else {'total_count': len(jobs), 'jobs': jobs})
+    calls = []
+    monkeypatch.setattr(status, 'running_tests', lambda ident, **kwargs: calls.append(ident) or {'available': False})
+    result = status.snapshot(read_running_tests=True)
+    assert calls == [450, 451]
+    assert ['test_log' in job for job in result['runs'][0]['jobs']] == [True, True, False, False]
+
+
+def test_optional_pytest_diagnostic_excludes_other_steps_and_headers_and_redacts_tokens(monkeypatch):
+    monkeypatch.setenv('GITHUB_TOKEN', 'synthetic-ci-token-to-redact')
+    monkeypatch.setenv('OPENAI_API_KEY', 'synthetic-key-to-redact')
+    lines = ['##[group]Run setup', '##[endgroup]', 'SETUP_BODY_MUST_NOT_APPEAR',
+             '##[group]Run uv run --no-sync pytest -vv',
+             'uv run --no-sync pytest COMMAND_MUST_NOT_APPEAR', 'shell: HEADER_MUST_NOT_APPEAR',
+             'env:', '  PRIVATE: ENV_MUST_NOT_APPEAR', '##[endgroup]', 'synthetic detail ' * 300,
+             'ValueError: startup unavailable; api_key=SECRET_VALUE Bearer BEARER_VALUE',
+             'synthetic-ci-token-to-redact synthetic-key-to-redact https://user:password@proxy.example.invalid',
+             '##[group]Run cleanup', '##[endgroup]', 'CLEANUP_MUST_NOT_APPEAR']
+    body = '\n'.join('2026-10-18T01:00:00.1234567Z \x1b[32m' + line + '\x1b[0m' for line in lines)
+    assert 'pytest_diagnostic' not in status.parse_test_log(body, set())
+    result = status.parse_test_log(body, set(), include_pytest_diagnostic=True)
+    diagnostic = result['pytest_diagnostic']
+    assert len(diagnostic) <= 2000 and 'ValueError: startup unavailable' in diagnostic
+    for forbidden in ('MUST_NOT_APPEAR', 'SECRET_VALUE', 'BEARER_VALUE', 'synthetic-ci-token-to-redact',
+                      'synthetic-key-to-redact', 'user:password', '\x1b'):
+        assert forbidden not in diagnostic
+    assert '[REDACTED]' in diagnostic
+
+
+@pytest.mark.parametrize('body', ['##[group]Run other\n##[endgroup]\nPRIVATE',
+    '##[group]Run uv run --no-sync pytest -vv\nenv: PRIVATE\n',
+    '##[group]Run uv run --no-sync pytest_extra\n##[endgroup]\nPRIVATE'])
+def test_pytest_diagnostic_requires_exact_group_and_finished_command_header(body):
+    assert status.parse_test_log(body, set(), include_pytest_diagnostic=True)['pytest_diagnostic'] == ''
