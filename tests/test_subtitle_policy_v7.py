@@ -6,6 +6,8 @@ import numpy as np
 import pytest
 
 from studio.models import Cue, Subtitles
+from studio.paths import resource_root
+from studio.render import _quote_filter
 from studio.runtime import ffmpeg
 from studio.subtitle_policy import select_subtitle_style
 from studio.subtitle_styles import builtin_templates
@@ -69,8 +71,9 @@ def test_keyword_render_has_actual_green_pixels_and_preserves_spoken_cues(tmp_pa
     assert 'вулканы' in data['style_selection']['keywords']
     assert all(not cue['words'] for cue in data['cues'])
     # Render the ASS to real pixels over black; no scene can supply green pixels.
+    fonts=resource_root()/'assets'/'fonts'
     result=subprocess.run([ffmpeg(),'-v','error','-f','lavfi','-i','color=c=black:s=640x360:d=2',
-        '-vf',f"ass='{tmp_path/'captions.ass'}'",'-ss','1','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],check=True,capture_output=True,timeout=30)
+        '-vf',f"ass=filename='{_quote_filter(tmp_path/'captions.ass')}':fontsdir='{_quote_filter(fonts)}'",'-ss','1','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],check=True,capture_output=True,timeout=30)
     pixels=np.frombuffer(result.stdout,dtype=np.uint8).reshape(360,640,3).astype(int)
     green=(pixels[:,:,1]>120)&(pixels[:,:,1]>pixels[:,:,0]+60)&(pixels[:,:,1]>pixels[:,:,2]+60)
     assert green.sum()>20

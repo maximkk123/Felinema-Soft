@@ -102,10 +102,13 @@ def test_voice_preview_long_root_passes_short_relative_output_and_renders(tmp_pa
     import subprocess
     from studio.languages import espeak_executable
     if not espeak_executable():pytest.skip('Local voice engine not installed in this test machine')
-    # Force the complete output path past eSpeak Windows' 199-character buffer;
-    # each individual directory name stays valid on Windows and Linux.
-    directory=tmp_path
-    while len(str(directory/'voice-previews'))<205:directory=directory/'nested-voice-preview-folder'
+    # Exercise eSpeak's 199-character argument limit without also crossing
+    # Windows MAX_PATH: temporary WAV = 220 chars, cached WAV = 244 chars.
+    # Exact padding keeps both bounds independent of the test root length.
+    padding=175-len(str(tmp_path/'voice-previews'))-1
+    assert padding>0, 'The voice fixture requires a temporary root shorter than 175 characters.'
+    directory=tmp_path/('v'*padding)
+    assert len(str(directory/'voice-previews'))==175
     directory.mkdir(parents=True)
     app=FastAPI();app.include_router(create_router(directory,Store(directory)))
     original=subprocess.run;captured=[]
@@ -115,13 +118,19 @@ def test_voice_preview_long_root_passes_short_relative_output_and_renders(tmp_pa
             assert Path(command[0]).is_absolute()
             assert not Path(output).is_absolute() and len(output)<64
             assert options['cwd']==directory/'voice-previews'
-            assert len(str(options['cwd']/output))>199
+            assert 199<len(str(options['cwd']/output))<260
             captured.append(output)
         return original(command,**options)
     monkeypatch.setattr(subprocess,'run',run)
     with TestClient(app) as client:
-        response=client.post('/api/voices/preview',json={'provider':'local','language':'en-US','voice':'en-us','text':'An actual long path voice preview.'})
+        payload={'provider':'local','language':'en-US','voice':'en-us','text':'An actual long path voice preview.'}
+        response=client.post('/api/voices/preview',json=payload)
         assert response.status_code==200
         result=response.json();assert result['duration']>0 and result['api_cost_usd']==0
+        cached_path=directory/'voice-previews'/result['audio_url'].rsplit('/',1)[-1]
+        assert cached_path.is_file() and 199<len(str(cached_path))<260
         audio=client.get(result['audio_url']);assert audio.status_code==200 and audio.content[:4]==b'RIFF'
+        repeated=client.post('/api/voices/preview',json=payload)
+        assert repeated.status_code==200 and repeated.json()['cached']
+        assert repeated.json()['audio_url']==result['audio_url']
     assert len(captured)==1
