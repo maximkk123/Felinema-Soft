@@ -1,0 +1,466 @@
+{
+  "artifacts": [
+    {
+      "bytes": 98786,
+      "expired": false,
+      "id": 12129449790,
+      "name": "windows-tests-39107466938-1"
+    },
+    {
+      "bytes": 524,
+      "expired": false,
+      "id": 12129390669,
+      "name": "windows-evidence-39107466938-1-progress-before-tests"
+    },
+    {
+      "bytes": 531,
+      "expired": false,
+      "id": 12127884930,
+      "name": "windows-evidence-39107466938-1-progress-before-dependencies"
+    }
+  ],
+  "attempt": 1,
+  "available": true,
+  "branch": "codex/windows-release-0.9.4",
+  "commit": "396f1487c77ac7eda3671ff049c6444e5246c7e6",
+  "completed_at": null,
+  "conclusion": null,
+  "created_at": "2026-10-18T07:23:17Z",
+  "jobs": [
+    {
+      "completed_at": "2026-10-18T07:23:34Z",
+      "conclusion": "success",
+      "created_at": "2026-10-18T07:23:17Z",
+      "id": 117616326717,
+      "job": "receipt-candidate-start",
+      "runner_assigned": true,
+      "started_at": "2026-10-18T07:23:19Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-10-18T07:23:21Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 1,
+          "stage": "setup",
+          "started_at": "2026-10-18T07:23:20Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:23:30Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 2,
+          "stage": "checkout",
+          "started_at": "2026-10-18T07:23:21Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:23:33Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 3,
+          "stage": "candidate_started",
+          "started_at": "2026-10-18T07:23:30Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:23:33Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 6,
+          "stage": "checkout_cleanup",
+          "started_at": "2026-10-18T07:23:33Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:23:33Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 7,
+          "stage": "complete",
+          "started_at": "2026-10-18T07:23:33Z",
+          "status": "completed",
+          "updated_at": null
+        }
+      ],
+      "updated_at": null
+    },
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "created_at": "2026-10-18T07:23:17Z",
+      "id": 117616326912,
+      "job": "windows",
+      "runner_assigned": true,
+      "started_at": "2026-10-18T07:23:19Z",
+      "status": "in_progress",
+      "steps": [
+        {
+          "completed_at": "2026-10-18T07:23:23Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 1,
+          "stage": "setup",
+          "started_at": "2026-10-18T07:23:20Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:23:41Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 2,
+          "stage": "checkout",
+          "started_at": "2026-10-18T07:23:23Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:23:42Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 3,
+          "stage": "python",
+          "started_at": "2026-10-18T07:23:41Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:23:55Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 4,
+          "stage": "node",
+          "started_at": "2026-10-18T07:23:42Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:24:02Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 5,
+          "stage": "uv",
+          "started_at": "2026-10-18T07:23:55Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:24:04Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 6,
+          "stage": "before_dependencies",
+          "started_at": "2026-10-18T07:24:02Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:24:05Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 7,
+          "stage": "upload_artifact",
+          "started_at": "2026-10-18T07:24:04Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:24:17Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 8,
+          "stage": "dependencies",
+          "started_at": "2026-10-18T07:24:05Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:24:18Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 9,
+          "stage": "version",
+          "started_at": "2026-10-18T07:24:17Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:25:02Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 10,
+          "stage": "frontend",
+          "started_at": "2026-10-18T07:24:18Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:25:08Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 11,
+          "stage": "ffmpeg",
+          "started_at": "2026-10-18T07:25:02Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:25:12Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 12,
+          "stage": "voice",
+          "started_at": "2026-10-18T07:25:08Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:25:14Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 13,
+          "stage": "before_tests",
+          "started_at": "2026-10-18T07:25:12Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T07:25:18Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 14,
+          "stage": "upload_artifact",
+          "started_at": "2026-10-18T07:25:14Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T08:03:32Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 15,
+          "stage": "pytest",
+          "started_at": "2026-10-18T07:25:18Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T08:03:34Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 16,
+          "stage": "test_artifact",
+          "started_at": "2026-10-18T08:03:32Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T08:03:34Z",
+          "conclusion": "skipped",
+          "created_at": null,
+          "number": 17,
+          "stage": "test_annotations",
+          "started_at": "2026-10-18T08:03:34Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T08:10:52Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 18,
+          "stage": "package",
+          "started_at": "2026-10-18T08:03:34Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T08:10:56Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 19,
+          "stage": "api_smoke",
+          "started_at": "2026-10-18T08:10:52Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T08:11:08Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 20,
+          "stage": "gui_smoke",
+          "started_at": "2026-10-18T08:10:56Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": "2026-10-18T08:11:23Z",
+          "conclusion": "success",
+          "created_at": null,
+          "number": 21,
+          "stage": "story_smoke",
+          "started_at": "2026-10-18T08:11:08Z",
+          "status": "completed",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 22,
+          "stage": "installer_smoke",
+          "started_at": "2026-10-18T08:11:23Z",
+          "status": "in_progress",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 23,
+          "stage": "prepare_artifacts",
+          "started_at": null,
+          "status": "pending",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 24,
+          "stage": "upload_artifact",
+          "started_at": null,
+          "status": "pending",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 25,
+          "stage": "after_checks",
+          "started_at": null,
+          "status": "pending",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 26,
+          "stage": "upload_artifact",
+          "started_at": null,
+          "status": "pending",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 49,
+          "stage": "other",
+          "started_at": null,
+          "status": "pending",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 50,
+          "stage": "other",
+          "started_at": null,
+          "status": "pending",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 51,
+          "stage": "other",
+          "started_at": null,
+          "status": "pending",
+          "updated_at": null
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "created_at": null,
+          "number": 52,
+          "stage": "checkout_cleanup",
+          "started_at": null,
+          "status": "pending",
+          "updated_at": null
+        }
+      ],
+      "updated_at": null
+    },
+    {
+      "completed_at": "2026-10-18T07:23:17Z",
+      "conclusion": "skipped",
+      "created_at": "2026-10-18T07:23:18Z",
+      "id": 117616327449,
+      "job": "publish-source",
+      "runner_assigned": false,
+      "started_at": "2026-10-18T07:23:18Z",
+      "status": "completed",
+      "steps": [],
+      "updated_at": null
+    },
+    {
+      "completed_at": "2026-10-18T07:23:17Z",
+      "conclusion": "skipped",
+      "created_at": "2026-10-18T07:23:18Z",
+      "id": 117616327556,
+      "job": "reuse-windows",
+      "runner_assigned": false,
+      "started_at": "2026-10-18T07:23:18Z",
+      "status": "completed",
+      "steps": [],
+      "updated_at": null
+    },
+    {
+      "completed_at": "2026-10-18T07:23:17Z",
+      "conclusion": "skipped",
+      "created_at": "2026-10-18T07:23:18Z",
+      "id": 117616327672,
+      "job": "source",
+      "runner_assigned": false,
+      "started_at": "2026-10-18T07:23:18Z",
+      "status": "completed",
+      "steps": [],
+      "updated_at": null
+    },
+    {
+      "completed_at": "2026-10-18T07:23:17Z",
+      "conclusion": "skipped",
+      "created_at": "2026-10-18T07:23:18Z",
+      "id": 117616328014,
+      "job": "receipt-source",
+      "runner_assigned": false,
+      "started_at": "2026-10-18T07:23:18Z",
+      "status": "completed",
+      "steps": [],
+      "updated_at": null
+    }
+  ],
+  "metadata_complete": true,
+  "observed_at": "2026-10-18T08:11:57.109728+00:00",
+  "observer_attempt": 1,
+  "observer_commit": "d139702e5d5e5103e68999dd5fb904e1139b1c1d",
+  "observer_run_id": 39110506513,
+  "run_id": 39107466938,
+  "schema": 1,
+  "started_at": null,
+  "status": "in_progress",
+  "updated_at": "2026-10-18T07:23:20Z",
+  "url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39107466938/attempts/1"
+}
