@@ -1,0 +1,40 @@
+{
+  "baseline_commit": "a1f430b80dcc0e2c78676cc8d0771593ce02ceff",
+  "child_alive": false,
+  "commit": "d40a6eca8886795e9b2c53a7dfb38e683e61e11e",
+  "exit_code": 0,
+  "kind": "windows-diagnostic",
+  "measurements": null,
+  "mux": null,
+  "phase": "collection",
+  "progress": {
+    "collected": 1,
+    "commit": "d40a6eca8886795e9b2c53a7dfb38e683e61e11e",
+    "completed": 0,
+    "current": null,
+    "exit_code": 0,
+    "failures": [],
+    "kind": "windows",
+    "last_report": null,
+    "ref_name": "codex/windows-diagnostic-0.9.3",
+    "run_attempt": "1",
+    "run_id": "39093567154",
+    "schema": 1,
+    "state": "finished",
+    "updated_utc": "2026-10-18T03:27:08+00:00"
+  },
+  "progress_status": "valid",
+  "ref_name": "codex/windows-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39093567154",
+  "schema": 1,
+  "scope": "selected_story_mux_master_vs_stable",
+  "selection": [
+    "tests/test_content_language_story.py::test_real_multilingual_story_preserves_sources_and_reuses_media_for_caption_and_packaging_changes"
+  ],
+  "sequence": 2,
+  "test_file_count": 1,
+  "tests": null,
+  "timed_out": false,
+  "updated_utc": "2026-10-18T03:27:08+00:00"
+}
