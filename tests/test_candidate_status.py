@@ -648,6 +648,18 @@ def test_full_diagnostic_normalizes_class_methods_without_exporting_parameters(m
     assert result['failed_tests'][0]['test'] == 'tests/nested/test_fixture.py::TestClass::test_case_0'
 
 
+def test_full_diagnostic_keeps_setup_and_teardown_errors_but_counts_failed_cases_once(monkeypatch):
+    root = ET.fromstring(full_diagnostic_xml())
+    ET.SubElement(root.find('.//testcase'), 'error', message='RuntimeError: teardown also failed')
+    content = ET.tostring(root)
+    monkeypatch.setattr(status, 'DIAGNOSTIC_XML_SHA', hashlib.sha256(content).hexdigest())
+    result = status.diagnostic_xml_failures(gui_archive([('selected-tests.xml', content)]))
+    assert result['report']['failures'] == 179 and result['error_nodes'] == 180
+    assert sum(row['count'] for row in result['failed_tests']) == 179
+    assert sum(row['count'] for row in result['error_summaries']) == 180
+    assert 'RuntimeError: teardown also failed' in [row['diagnostic'] for row in result['error_summaries']]
+
+
 @pytest.mark.parametrize('message,expected', [('invalid_failure_count', 'invalid_failure_count'),
                                             ('PRIVATE_EXCEPTION_DATA', 'unavailable_or_invalid')])
 def test_artifact_parser_exports_only_allowlisted_static_rejection_reason(monkeypatch, message, expected):

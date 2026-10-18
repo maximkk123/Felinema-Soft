@@ -345,36 +345,39 @@ def diagnostic_xml_failures(body):
     if not 0 < len(cases) <= 10000:
         raise ValueError('invalid_test_count')
     identities, summaries, counts = {}, {}, {'tests': len(cases), 'failures': 0, 'skipped': 0}
+    error_nodes = 0
     for case in cases:
         counts['skipped'] += case.find('skipped') is not None
         errors = [node for node in case if node.tag in {'failure', 'error'}]
         if not errors:
             continue
         counts['failures'] += 1
-        if counts['failures'] > 1000 or len(errors) != 1:
+        error_nodes += len(errors)
+        if counts['failures'] > 1000 or len(errors) > 16 or error_nodes > 4000:
             raise ValueError('invalid_failure_count')
         match = re.fullmatch(r'(tests(?:\.[A-Za-z_][A-Za-z0-9_]*)*\.test_[A-Za-z0-9_]+)(?:\.([A-Za-z_][A-Za-z0-9_]*))?', case.get('classname', ''))
         if not match:
             raise ValueError('invalid_test_classname')
         nodeid = match[1].replace('.', '/') + '.py::' + (match[2] + '::' if match[2] else '') + case.get('name', '')
         identity = test_identity(nodeid)
-        failure = ET.Element('failure')
-        failure.text = (errors[0].get('message') or errors[0].text or '')[-65536:]
-        diagnostic = failure_diagnostic(failure)
-        if diagnostic not in summaries:
-            if len(summaries) >= 512:
-                raise ValueError('too_many_error_summaries')
-            summaries[diagnostic] = {'id': len(summaries), 'count': 0, 'diagnostic': diagnostic}
-        summary = summaries[diagnostic]
-        summary['count'] += 1
         record = identities.setdefault(identity, {'test': identity, 'count': 0, 'summary_ids': []})
         record['count'] += 1
-        if summary['id'] not in record['summary_ids']:
-            record['summary_ids'].append(summary['id'])
+        for error in errors:
+            failure = ET.Element('failure')
+            failure.text = (error.get('message') or error.text or '')[-65536:]
+            diagnostic = failure_diagnostic(failure)
+            if diagnostic not in summaries:
+                if len(summaries) >= 512:
+                    raise ValueError('too_many_error_summaries')
+                summaries[diagnostic] = {'id': len(summaries), 'count': 0, 'diagnostic': diagnostic}
+            summary = summaries[diagnostic]
+            summary['count'] += 1
+            if summary['id'] not in record['summary_ids']:
+                record['summary_ids'].append(summary['id'])
     if counts != {'tests': 2030, 'failures': 179, 'skipped': 4}:
         raise ValueError('diagnostic_counts_mismatch')
     return {'report': {'name': 'selected-tests.xml', 'sha256': digest, 'size_bytes': len(content), **counts},
-            'complete_failure_summary': True, 'failed_tests': list(identities.values()),
+            'complete_failure_summary': True, 'error_nodes': error_nodes, 'failed_tests': list(identities.values()),
             'error_summaries': list(summaries.values())}
 
 
