@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+  "child_alive": true,
+  "commit": "c2522c7844500b0e56468d5b0450ddd2ed964382",
+  "exit_code": null,
+  "kind": "windows-diagnostic",
+  "phase": "selected",
+  "progress": {
+    "collected": 64,
+    "commit": "c2522c7844500b0e56468d5b0450ddd2ed964382",
+    "completed": 36,
+    "current": "tests/test_account_admission_v7.py::test_unknown_api_entitlement_and_request_limits_are_unknown_not_free_forecast",
+    "exit_code": null,
+    "failures": [],
+    "kind": "windows",
+    "last_report": "setup",
+    "ref_name": "codex/windows-diagnostic-0.9.3",
+    "run_attempt": "1",
+    "run_id": "39086853973",
+    "schema": 1,
+    "state": "running",
+    "updated_utc": "2026-10-18T01:35:31+00:00"
+  },
+  "progress_status": "valid",
+  "ref_name": "codex/windows-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39086853973",
+  "schema": 1,
+  "sequence": 7,
+  "tests": null,
+  "timed_out": false,
+  "updated_utc": "2026-10-18T01:35:32+00:00"
+}
