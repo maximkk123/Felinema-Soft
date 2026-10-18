@@ -1,0 +1,20 @@
+name: Observe Windows 0.9.4 candidate
+on:
+  push:
+    branches: [codex/release-status-0.9.4]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record one read-only candidate status snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/candidate_status_094.py
