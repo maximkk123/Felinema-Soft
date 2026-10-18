@@ -41,6 +41,13 @@ DIAGNOSTIC_RUN = 39090933869
 DIAGNOSTIC_SHA = 'a1c399c3cd07a84e5f811daef2ff4bca843a47cd'
 DIAGNOSTIC_XML_SHA = 'f3b8dac93d18a1ee946069d0cc736b458916dc0ee8e32bd968c2095c89755634'
 DIAGNOSTIC_XML_LIMIT = 16 * 1024 * 1024
+CANDIDATE_FAILED_RUN = 39092420010
+CANDIDATE_FAILED_SHA = '683a41fb1975728ccf73f94c106b3bc843ec8ba1'
+DIAGNOSTIC_TRACE_TESTS = {
+    'tests/test_local_asr_compute_v7.py::test_shared_slots_serialize_distinct_asr_and_deduplicate_same_audio',
+    'tests/test_provider_api.py::test_voice_preview_long_root_passes_short_relative_output_and_renders',
+    'tests/test_story_job_revisions_v7.py::test_ready_scene_video_is_playable_during_pause_before_remaining_scenes',
+}
 OBSOLETE_RUN = 39087515297
 OBSOLETE_WINDOWS_JOB = 117558277002
 OBSOLETE_SHA = '295dd38ff62b380b492eaf55055fe0522139edfe'
@@ -244,7 +251,16 @@ def download_package_artifact(artifact_id):
                 process.wait(timeout=5)
 
 
-def gui_log_tails(body, names=GUI_LOG_NAMES):
+def diagnostic_excerpt(content, limit):
+    lines = []
+    for line in content[-65536:].splitlines():
+        failure = ET.Element('failure')
+        failure.text = line
+        lines.append(failure_diagnostic(failure))
+    return '\n'.join(lines)[-limit:]
+
+
+def gui_log_tails(body, names=GUI_LOG_NAMES, diagnostic_limit=2000):
     if len(body) > PACKAGE_ARTIFACT_LIMIT:
         raise ValueError('artifact_too_large')
     output = []
@@ -269,11 +285,9 @@ def gui_log_tails(body, names=GUI_LOG_NAMES):
                 content = stream.read(GUI_LOG_LIMIT + 1)
             if len(content) != entry.file_size or len(content) > GUI_LOG_LIMIT:
                 raise ValueError('invalid_log_size')
-            failure = ET.Element('failure')
-            failure.text = content[-65536:].decode('utf-8-sig', errors='replace')
             output.append({'name': name, 'status': 'read', 'size_bytes': len(content),
                            'sha256': hashlib.sha256(content).hexdigest(),
-                           'diagnostic': failure_diagnostic(failure)})
+                           'diagnostic': diagnostic_excerpt(content[-65536:].decode('utf-8-sig', errors='replace'), diagnostic_limit)})
     return output
 
 
@@ -323,7 +337,7 @@ def package_log_failure(run_id, commit, names, *, branch=PACKAGE_BRANCH,
         return result | {'reason': 'artifact_unavailable_or_invalid', 'detail': detail}
 
 
-def diagnostic_xml_failures(body):
+def diagnostic_xml_failures(body, include_traces=False):
     with zipfile.ZipFile(io.BytesIO(body)) as archive:
         entries = archive.infolist()
         matches = [entry for entry in entries if PurePosixPath(entry.filename).name == 'selected-tests.xml']
@@ -346,6 +360,7 @@ def diagnostic_xml_failures(body):
         raise ValueError('invalid_test_count')
     identities, summaries, counts = {}, {}, {'tests': len(cases), 'failures': 0, 'skipped': 0}
     error_nodes = 0
+    traces = {}
     for case in cases:
         counts['skipped'] += case.find('skipped') is not None
         errors = [node for node in case if node.tag in {'failure', 'error'}]
@@ -374,17 +389,29 @@ def diagnostic_xml_failures(body):
             summary['count'] += 1
             if summary['id'] not in record['summary_ids']:
                 record['summary_ids'].append(summary['id'])
+            if include_traces and identity in DIAGNOSTIC_TRACE_TESTS:
+                trace = '\n'.join(filter(None, (error.get('message', ''), error.text or '')))
+                traces[identity] = diagnostic_excerpt(traces.get(identity, '') + '\n' + trace, 6000)
     if counts != {'tests': 2030, 'failures': 179, 'skipped': 4}:
         raise ValueError('diagnostic_counts_mismatch')
-    return {'report': {'name': 'selected-tests.xml', 'sha256': digest, 'size_bytes': len(content), **counts},
+    result = {'report': {'name': 'selected-tests.xml', 'sha256': digest, 'size_bytes': len(content), **counts},
             'complete_failure_summary': True, 'error_nodes': error_nodes, 'failed_tests': list(identities.values()),
             'error_summaries': list(summaries.values())}
+    if include_traces:
+        result['failure_traces'] = [{'test': identity, 'diagnostic': traces[identity]} for identity in sorted(traces)]
+    return result
 
 
-def full_diagnostic_failures():
+def full_diagnostic_failures(include_traces=False):
     return package_log_failure(DIAGNOSTIC_RUN, DIAGNOSTIC_SHA, (),
         branch='codex/windows-diagnostic-0.9.3', workflow='.github/workflows/windows-diagnostic.yml',
-        artifact_prefix='windows-diagnostic', reader=diagnostic_xml_failures)
+        artifact_prefix='windows-diagnostic', reader=lambda body: diagnostic_xml_failures(body, include_traces))
+
+
+def candidate_test_failure():
+    return package_log_failure(CANDIDATE_FAILED_RUN, CANDIDATE_FAILED_SHA, (),
+        branch=BRANCH, workflow=WORKFLOW, artifact_prefix='windows-tests', reader=lambda body: {
+            'files': gui_log_tails(body, ('windows-tests.log', 'windows-test-supervisor.json'), diagnostic_limit=8000)})
 
 
 def package_gui_failure():
@@ -435,6 +462,8 @@ def main():
     parser.add_argument('--read-package-gui-annotations', action='store_true')
     parser.add_argument('--read-package-story-failure', action='store_true')
     parser.add_argument('--read-full-diagnostic-failures', action='store_true')
+    parser.add_argument('--read-full-diagnostic-traces', action='store_true')
+    parser.add_argument('--read-candidate-test-failure', action='store_true')
     args = parser.parse_args()
     run, attempt = os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_RUN_ATTEMPT']
     if (os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF_NAME') != 'codex/release-status-0.9.3'
@@ -446,7 +475,9 @@ def main():
     if args.read_package_gui_annotations: result['package_gui_annotations'] = package_gui_annotations()
     if args.read_package_story_failure:
         result['package_story_failure'] = package_log_failure(STORY_FAILED_RUN, STORY_FAILED_SHA, STORY_LOG_NAMES)
-    if args.read_full_diagnostic_failures: result['full_diagnostic_failures'] = full_diagnostic_failures()
+    if args.read_full_diagnostic_failures or args.read_full_diagnostic_traces:
+        result['full_diagnostic_failures'] = full_diagnostic_failures(args.read_full_diagnostic_traces)
+    if args.read_candidate_test_failure: result['candidate_test_failure'] = candidate_test_failure()
     if args.cancel_obsolete: result['obsolete_cancellation'] = cancel_obsolete()
     result['diagnostic_url'] = f'https://github.com/{REPO}/actions/runs/{run}/attempts/{attempt}'
     append_receipt(ROOT, f'status/windows-0.9.3/{run}-{attempt}.json', result)

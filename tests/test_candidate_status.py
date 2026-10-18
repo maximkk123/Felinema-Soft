@@ -673,3 +673,42 @@ def test_artifact_parser_exports_only_allowlisted_static_rejection_reason(monkey
     result = status.package_log_failure(status.PACKAGE_FAILED_RUN, status.PACKAGE_FAILED_SHA, (), reader=reader)
     assert not result['available'] and result['detail'] == expected
     assert 'PRIVATE_EXCEPTION_DATA' not in json.dumps(result)
+
+
+def test_targeted_diagnostic_traces_only_include_three_source_identities_with_redacted_bounds(monkeypatch):
+    root = ET.fromstring(full_diagnostic_xml())
+    for case, identity in zip(root.findall('.//testcase'), sorted(status.DIAGNOSTIC_TRACE_TESTS)):
+        module, name = identity.split('::')
+        case.set('classname', module.removesuffix('.py').replace('/', '.'))
+        case.set('name', name + '[PRIVATE_PARAMETER]')
+        case.find('failure').text = 'stack frame\n' * 1000 + 'RuntimeError: known cause; token=PRIVATE_VALUE'
+    content = ET.tostring(root)
+    monkeypatch.setattr(status, 'DIAGNOSTIC_XML_SHA', hashlib.sha256(content).hexdigest())
+    result = status.diagnostic_xml_failures(gui_archive([('selected-tests.xml', content)]), include_traces=True)
+    assert {row['test'] for row in result['failure_traces']} == status.DIAGNOSTIC_TRACE_TESTS
+    assert all(len(row['diagnostic']) <= 6000 and 'RuntimeError: known cause' in row['diagnostic']
+               for row in result['failure_traces'])
+    assert all(secret not in json.dumps(result['failure_traces']) for secret in
+               ('PRIVATE_PARAMETER', 'PRIVATE_VALUE', 'UNRELATED_TRACEBACK'))
+
+
+def test_exact_candidate_test_failure_reads_only_log_and_supervisor_with_redacted_eight_kilobyte_tail(monkeypatch):
+    body = gui_archive([('windows-tests.log', 'stack frame\n' * 1000 + 'Timeout >180s; token=PRIVATE_VALUE'),
+                        ('windows-test-supervisor.json', '{"state":"failed","child_exit_code":1}'),
+                        ('windows-tests.xml', 'UNRELATED_REPORT')])
+    run, artifact = package_failure_metadata(body)
+    run.update(id=status.CANDIDATE_FAILED_RUN, head_sha=status.CANDIDATE_FAILED_SHA,
+               head_branch=status.BRANCH, path=status.WORKFLOW)
+    artifact.update(name=f'windows-tests-{status.CANDIDATE_FAILED_RUN}-1', workflow_run={
+        'id': status.CANDIDATE_FAILED_RUN, 'head_sha': status.CANDIDATE_FAILED_SHA, 'head_branch': status.BRANCH})
+    calls = []
+    monkeypatch.setattr(status, 'api', lambda endpoint: calls.append(endpoint) or (
+        {'total_count': 1, 'artifacts': [artifact]} if '/artifacts?' in endpoint else run))
+    monkeypatch.setattr(status, 'download_package_artifact', lambda ident: body)
+    result = status.candidate_test_failure()
+    assert result['available'] and [row['name'] for row in result['files']] == ['windows-tests.log', 'windows-test-supervisor.json']
+    assert 6000 < len(result['files'][0]['diagnostic']) <= 8000
+    assert 'Timeout >180s' in result['files'][0]['diagnostic']
+    assert all(secret not in json.dumps(result) for secret in ('PRIVATE_VALUE', 'UNRELATED_REPORT'))
+    assert calls == [f'repos/{status.REPO}/actions/runs/{status.CANDIDATE_FAILED_RUN}/attempts/1',
+                     f'repos/{status.REPO}/actions/runs/{status.CANDIDATE_FAILED_RUN}/artifacts?per_page=100']
