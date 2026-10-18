@@ -16,7 +16,7 @@ env:
   PYTHONIOENCODING: utf-8
 concurrency:
   group: desktop-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ startsWith(github.ref, 'refs/heads/codex/windows-release-') }}
 jobs:
   receipt-candidate-start:
     if: startsWith(github.ref, 'refs/heads/codex/windows-release-')

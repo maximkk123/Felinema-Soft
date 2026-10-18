@@ -91,7 +91,9 @@ def test_mixed_channel_payloads_match_profiles_and_cache_only_media(tmp_path,mon
     config=service.config();config.mode='live';config.editorial_review.enabled=False
     profiles={'short':{'values':{'subtitle_delivery':{'spoken':{'files':['vtt'],'embed':True},'display':{'files':[]},'default_track':'spoken'}}},
               'long':{'values':{'subtitle_delivery':{'spoken':{'files':['srt'],'embed':True},'display':{'files':['srt'],'embed':True},'default_track':'display'}}}}
-    production=Production(story=settings().model_dump(),story_output_profiles=profiles)
+    # The supplied multilingual excerpt has about four seconds of complete
+    # speech; this test covers subtitle profiles/cache replay, not a ten-second minimum.
+    production=Production(target_duration_seconds=1,story=settings().model_dump(),story_output_profiles=profiles)
     config.production=production;config.channels[0].production=production
     service.save_config(config.model_dump())
     rendered=[];receipts={};source_episode=None;owned_version=None
