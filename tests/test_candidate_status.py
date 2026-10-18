@@ -773,3 +773,29 @@ def test_release_tag_snapshot_rejects_different_annotation_and_unsupported_tag(m
     assert not status.release_tag_snapshot('v0.9.3')['available'] and len(calls) == 2
     calls.clear()
     assert status.release_tag_snapshot('v0.9.2')['reason'] == 'unsupported_release_tag' and not calls
+
+
+def test_candidate_xml_reports_all_actual_failures_and_bounds_twenty_full_traces():
+    root = ET.Element('testsuites')
+    suite = ET.SubElement(root, 'testsuite')
+    for index in range(25):
+        case = ET.SubElement(suite, 'testcase', classname='tests.test_fixture', name=f'test_case_{index}[PRIVATE_PARAMETER]')
+        ET.SubElement(case, 'failure', message='RuntimeError: shared cause; token=PRIVATE_VALUE').text = (
+            'stack frame\n' * 1000 + 'RuntimeError: final cause; token=PRIVATE_VALUE')
+    content = ET.tostring(root)
+    result = status.diagnostic_xml_failures(gui_archive([('windows-tests.xml', content)]), True, candidate=True)
+    assert result['report']['tests'] == result['report']['failures'] == 25
+    assert result['report']['sha256'] == hashlib.sha256(content).hexdigest()
+    assert result['expected_tests'] == 2038 and not result['expected_test_count_matches']
+    assert result['complete_failure_summary'] and len(result['failed_tests']) == 25
+    assert len(result['error_summaries']) == 1 and result['error_summaries'][0]['count'] == 25
+    assert len(result['failure_traces']) == 20 and result['failure_traces_truncated']
+    assert all(len(row['diagnostic']) <= 6000 for row in result['failure_traces'])
+    assert 'PRIVATE_PARAMETER' not in json.dumps(result) and 'PRIVATE_VALUE' not in json.dumps(result)
+
+
+def test_candidate_xml_missing_or_invalid_never_claims_complete_failure_summary():
+    result = status.diagnostic_xml_failures(gui_archive([('windows-tests.log', 'timeout')]), True, candidate=True)
+    assert result == {'report': {'name': 'windows-tests.xml', 'status': 'missing'}, 'complete_failure_summary': False}
+    with pytest.raises(ValueError, match='invalid_xml_bytes'):
+        status.diagnostic_xml_failures(gui_archive([('windows-tests.xml', '<!DOCTYPE testsuites><testsuites/>')]), candidate=True)

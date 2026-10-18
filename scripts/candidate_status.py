@@ -41,8 +41,8 @@ DIAGNOSTIC_RUN = 39090933869
 DIAGNOSTIC_SHA = 'a1c399c3cd07a84e5f811daef2ff4bca843a47cd'
 DIAGNOSTIC_XML_SHA = 'f3b8dac93d18a1ee946069d0cc736b458916dc0ee8e32bd968c2095c89755634'
 DIAGNOSTIC_XML_LIMIT = 16 * 1024 * 1024
-CANDIDATE_FAILED_RUN = 39092420010
-CANDIDATE_FAILED_SHA = '683a41fb1975728ccf73f94c106b3bc843ec8ba1'
+CANDIDATE_FAILED_RUN = 39093455923
+CANDIDATE_FAILED_SHA = '68557023beda887f8fb6d8117d689bc8acc9bcc0'
 DIAGNOSTIC_TRACE_TESTS = {
     'tests/test_local_asr_compute_v7.py::test_shared_slots_serialize_distinct_asr_and_deduplicate_same_audio',
     'tests/test_provider_api.py::test_voice_preview_long_root_passes_short_relative_output_and_renders',
@@ -370,10 +370,13 @@ def package_log_failure(run_id, commit, names, *, branch=PACKAGE_BRANCH,
         return result | {'reason': 'artifact_unavailable_or_invalid', 'detail': detail}
 
 
-def diagnostic_xml_failures(body, include_traces=False):
+def diagnostic_xml_failures(body, include_traces=False, *, candidate=False):
+    name = 'windows-tests.xml' if candidate else 'selected-tests.xml'
     with zipfile.ZipFile(io.BytesIO(body)) as archive:
         entries = archive.infolist()
-        matches = [entry for entry in entries if PurePosixPath(entry.filename).name == 'selected-tests.xml']
+        matches = [entry for entry in entries if PurePosixPath(entry.filename).name == name]
+        if not matches and candidate and len(entries) <= 1000:
+            return {'report': {'name': name, 'status': 'missing'}, 'complete_failure_summary': False}
         if len(entries) > 1000 or len(matches) != 1:
             raise ValueError('invalid_xml_entry_count')
         entry = matches[0]
@@ -386,7 +389,7 @@ def diagnostic_xml_failures(body, include_traces=False):
             content = stream.read(DIAGNOSTIC_XML_LIMIT + 1)
     digest = hashlib.sha256(content).hexdigest()
     if (len(content) != entry.file_size or len(content) > DIAGNOSTIC_XML_LIMIT
-            or digest != DIAGNOSTIC_XML_SHA or b'<!DOCTYPE' in content or b'<!ENTITY' in content):
+            or (not candidate and digest != DIAGNOSTIC_XML_SHA) or b'<!DOCTYPE' in content or b'<!ENTITY' in content):
         raise ValueError('invalid_xml_bytes')
     cases = list(ET.fromstring(content).iter('testcase'))
     if not 0 < len(cases) <= 10000:
@@ -422,16 +425,21 @@ def diagnostic_xml_failures(body, include_traces=False):
             summary['count'] += 1
             if summary['id'] not in record['summary_ids']:
                 record['summary_ids'].append(summary['id'])
-            if include_traces and identity in DIAGNOSTIC_TRACE_TESTS:
+            if include_traces and ((candidate and counts['failures'] <= 20)
+                                   or (not candidate and identity in DIAGNOSTIC_TRACE_TESTS)):
                 trace = '\n'.join(filter(None, (error.get('message', ''), error.text or '')))
                 traces[identity] = diagnostic_excerpt(traces.get(identity, '') + '\n' + trace, 6000)
-    if counts != {'tests': 2030, 'failures': 179, 'skipped': 4}:
+    if not candidate and counts != {'tests': 2030, 'failures': 179, 'skipped': 4}:
         raise ValueError('diagnostic_counts_mismatch')
-    result = {'report': {'name': 'selected-tests.xml', 'sha256': digest, 'size_bytes': len(content), **counts},
+    result = {'report': {'name': name, 'sha256': digest, 'size_bytes': len(content), **counts},
             'complete_failure_summary': True, 'error_nodes': error_nodes, 'failed_tests': list(identities.values()),
             'error_summaries': list(summaries.values())}
     if include_traces:
         result['failure_traces'] = [{'test': identity, 'diagnostic': traces[identity]} for identity in sorted(traces)]
+        if candidate: result['failure_traces_truncated'] = counts['failures'] > 20
+    if candidate:
+        result['expected_tests'] = 2038
+        result['expected_test_count_matches'] = counts['tests'] == 2038
     return result
 
 
@@ -442,9 +450,14 @@ def full_diagnostic_failures(include_traces=False):
 
 
 def candidate_test_failure():
+    def inspect(body):
+        result = {'files': gui_log_tails(body, ('windows-tests.log', 'windows-test-supervisor.json'), diagnostic_limit=8000)}
+        try:
+            return result | diagnostic_xml_failures(body, include_traces=True, candidate=True)
+        except (ValueError, ET.ParseError, zipfile.BadZipFile):
+            return result | {'report': {'name': 'windows-tests.xml', 'status': 'invalid'}, 'complete_failure_summary': False}
     return package_log_failure(CANDIDATE_FAILED_RUN, CANDIDATE_FAILED_SHA, (),
-        branch=BRANCH, workflow=WORKFLOW, artifact_prefix='windows-tests', reader=lambda body: {
-            'files': gui_log_tails(body, ('windows-tests.log', 'windows-test-supervisor.json'), diagnostic_limit=8000)})
+        branch=BRANCH, workflow=WORKFLOW, artifact_prefix='windows-tests', reader=inspect)
 
 
 def package_gui_failure():
