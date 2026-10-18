@@ -13,7 +13,20 @@ def test_local_catalog_discovers_managed_engine_before_story_preflight(monkeypat
     monkeypatch.setattr('studio.languages.shutil.which',lambda _:None)
     managed=Path('/workspace/.system/bin/espeak-ng')
     monkeypatch.setattr(Path,'is_file',lambda path:path==managed)
-    assert espeak_executable()==str(managed)
+    assert espeak_executable()==str(managed.resolve())
+
+
+def test_packaged_engine_discovery_resolves_actual_fixture_file(tmp_path,monkeypatch):
+    engine=tmp_path/'desktop/bin/espeak-ng.exe'
+    engine.parent.mkdir(parents=True)
+    engine.write_bytes(b'engine discovery fixture')
+    monkeypatch.delenv('FELINEMA_ESPEAK',raising=False)
+    monkeypatch.setattr('studio.languages.shutil.which',lambda _:None)
+    monkeypatch.setattr('studio.paths.resource_root',lambda:tmp_path)
+    is_file=Path.is_file
+    cloud_fallback=Path('/workspace/.system/bin/espeak-ng')
+    monkeypatch.setattr(Path,'is_file',lambda path:False if path==cloud_fallback else is_file(path))
+    assert espeak_executable()==str(engine.resolve())
 
 
 def test_explicit_voice_engine_has_priority(monkeypatch,tmp_path):
