@@ -131,7 +131,9 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $asset = 'ffmpeg-master-latest-win64-gpl.zip'
+          # The development branch stalls when muxing multi-scene Story video
+          # with normalized narration. Ship the checked stable 8.1 line.
+          $asset = 'ffmpeg-n8.1-latest-win64-gpl-8.1.zip'
           $base = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest'
           Invoke-WebRequest "$base/$asset" -OutFile "$env:RUNNER_TEMP/$asset"
           Invoke-WebRequest "$base/checksums.sha256" -OutFile "$env:RUNNER_TEMP/checksums.sha256"
