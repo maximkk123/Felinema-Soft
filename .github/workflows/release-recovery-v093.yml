@@ -1,0 +1,149 @@
+name: Recover immutable v0.9.3 with verified stable media engines
+on:
+  push:
+    branches: [codex/release-recovery-v093]
+permissions:
+  contents: read
+concurrency:
+  group: release-recovery-v093
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.repository == 'maximkk123/Felinema-Soft' && github.ref == 'refs/heads/codex/release-recovery-v093'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      RECOVERY_EVIDENCE: ${{ runner.temp }}/release-recovery-v093
+    steps:
+      - id: tools_checkout
+        uses: actions/checkout@v4
+      - id: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check out the immutable release source separately
+        id: source_checkout
+        uses: actions/checkout@v4
+        with:
+          ref: e91430de9bfe122479a71285acde046156c83767
+          fetch-depth: 0
+          path: checked-source
+      - name: Record and validate both checkout identities
+        id: start
+        run: python scripts/release_recovery_v093.py --stage start --source-root checked-source --evidence "$RECOVERY_EVIDENCE"
+      - id: node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: checked-source/frontend/package-lock.json
+      - id: uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: checked-source/uv.lock
+      - name: Install the local voice dependency
+        id: system
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+      - name: Install the unchanged source dependency set
+        id: dependencies
+        working-directory: checked-source
+        run: uv sync --frozen --extra dev --extra vision --extra asr
+      - name: Build the unchanged frontend
+        id: frontend
+        working-directory: checked-source/frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Download the pinned dated FFmpeg 8.1 archive
+        id: download
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/ffmpeg-n8.1.3-18-g46d899d7a0-linux64-gpl-8.1.tar.xz"
+          folder="$RUNNER_TEMP/recovery-ffmpeg-8.1"
+          curl --fail --location --retry 2 'https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-10-17-20-51/ffmpeg-n8.1.3-18-g46d899d7a0-linux64-gpl-8.1.tar.xz' --output "$archive"
+          printf '%s  %s\n' '44a434bd1b3f98ab92f8e6545b17fc64c2e8af508688c912eb4e8447c115680c' "$archive" | sha256sum --check --strict
+          mkdir -p "$folder"
+          tar -xJf "$archive" -C "$folder" --strip-components=1
+          echo "FELINEMA_FFMPEG=$folder/bin/ffmpeg" >> "$GITHUB_ENV"
+          echo "FELINEMA_FFPROBE=$folder/bin/ffprobe" >> "$GITHUB_ENV"
+          echo "$folder/bin" >> "$GITHUB_PATH"
+      - name: Verify exact engine binaries and record their provenance
+        id: engines
+        run: >-
+          python scripts/release_recovery_v093.py --stage engines --source-root checked-source --evidence "$RECOVERY_EVIDENCE"
+          --engine-archive "$RUNNER_TEMP/ffmpeg-n8.1.3-18-g46d899d7a0-linux64-gpl-8.1.tar.xz"
+          --engine-folder "$RUNNER_TEMP/recovery-ffmpeg-8.1/bin"
+      - name: Run all 2039 source tests with stable media engines
+        id: pytest
+        timeout-minutes: 46
+        working-directory: checked-source
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 45m .venv/bin/python -m pytest -vv --timeout=180 --timeout-method=thread --basetemp="$RUNNER_TEMP/recovery-source-pytest" --junitxml="$RECOVERY_EVIDENCE/source-tests.xml" 2>&1 | tee "$RECOVERY_EVIDENCE/source-tests.log"
+      - name: Verify the immutable source API and worker
+        id: smoke
+        working-directory: checked-source
+        run: .venv/bin/python -m desktop.app --headless-check --data-dir "$RUNNER_TEMP/recovery-source-smoke"
+      - name: Preserve the source outcome and require a complete passing suite
+        id: source_checks
+        if: always() && steps.tools_checkout.outcome == 'success' && steps.engines.outcome == 'success'
+        env:
+          RECOVERY_PYTEST: ${{ steps.pytest.outcome }}
+          RECOVERY_SMOKE: ${{ steps.smoke.outcome }}
+        run: checked-source/.venv/bin/python scripts/release_recovery_v093.py --stage source-checks --source-root checked-source --evidence "$RECOVERY_EVIDENCE"
+      - name: Prepare the checked source archive and recovery manifest
+        id: prepare_source
+        run: python scripts/release_recovery_v093.py --stage prepare-source --source-root checked-source --evidence "$RECOVERY_EVIDENCE"
+      - name: Reuse only the original verified Windows candidate
+        id: reuse_windows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release_recovery_v093.py --stage reuse-windows --source-root checked-source --evidence "$RECOVERY_EVIDENCE"
+      - name: Publish the checked source preview without replacing assets
+        id: publish_source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release_recovery_v093.py --stage publish-source --source-root checked-source --evidence "$RECOVERY_EVIDENCE"
+      - name: Publish the original checked Windows packages
+        id: publish_windows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/release_recovery_v093.py --stage publish-windows --source-root checked-source --evidence "$RECOVERY_EVIDENCE"
+      - name: Always record finite recovery outcomes
+        if: always() && steps.tools_checkout.outcome == 'success'
+        env:
+          RECOVERY_TOOLS_CHECKOUT: ${{ steps.tools_checkout.outcome }}
+          RECOVERY_PYTHON: ${{ steps.python.outcome }}
+          RECOVERY_SOURCE_CHECKOUT: ${{ steps.source_checkout.outcome }}
+          RECOVERY_START: ${{ steps.start.outcome }}
+          RECOVERY_NODE: ${{ steps.node.outcome }}
+          RECOVERY_UV: ${{ steps.uv.outcome }}
+          RECOVERY_SYSTEM: ${{ steps.system.outcome }}
+          RECOVERY_DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          RECOVERY_FRONTEND: ${{ steps.frontend.outcome }}
+          RECOVERY_DOWNLOAD: ${{ steps.download.outcome }}
+          RECOVERY_ENGINES: ${{ steps.engines.outcome }}
+          RECOVERY_PYTEST: ${{ steps.pytest.outcome }}
+          RECOVERY_SMOKE: ${{ steps.smoke.outcome }}
+          RECOVERY_SOURCE_CHECKS: ${{ steps.source_checks.outcome }}
+          RECOVERY_PREPARE_SOURCE: ${{ steps.prepare_source.outcome }}
+          RECOVERY_REUSE_WINDOWS: ${{ steps.reuse_windows.outcome }}
+          RECOVERY_PUBLISH_SOURCE: ${{ steps.publish_source.outcome }}
+          RECOVERY_PUBLISH_WINDOWS: ${{ steps.publish_windows.outcome }}
+        run: python scripts/release_recovery_v093.py --stage final --source-root checked-source --evidence "$RECOVERY_EVIDENCE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-recovery-v093-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/release-recovery-v093
+            ${{ runner.temp }}/recovery-source-smoke/logs
+          if-no-files-found: warn
