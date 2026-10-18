@@ -1,17 +1,25 @@
-name: Snapshot Windows candidate status
+name: Update approved client descriptions
 on:
   push:
     branches: [codex/release-status-0.9.3]
 permissions:
-  actions: read
   contents: write
 jobs:
-  snapshot:
+  maintain:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Read finite workflow status and save the snapshot receipt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the approved documentation commit
+        uses: actions/checkout@v4
+        with:
+          ref: 070431d603de25f3f3291b68e42b78cf8e0d34a0
+          path: customer-description
+          persist-credentials: false
+      - name: Update only descriptions and verify release assets remain unchanged
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/candidate_status.py --read-running-tests --include-pytest-diagnostic --include-release-tag v0.9.3 --include-release-recovery 5ebda7afc9d4364b223f724c8058bd4d1feae418 --include-published-release --include-draft-release
+        run: python scripts/release_description_maintenance.py --docs-root customer-description
