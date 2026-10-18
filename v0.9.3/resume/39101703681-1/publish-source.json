@@ -1,0 +1,97 @@
+{
+  "kind": "immutable-release-resume",
+  "origin": {
+    "checked_commit": "e91430de9bfe122479a71285acde046156c83767",
+    "failed_tag_run": 39098213030,
+    "original_windows_run": 39095449327,
+    "repository": "maximkk123/Felinema-Soft",
+    "run_attempt": 1,
+    "run_id": 39100386037,
+    "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39100386037/attempts/1",
+    "schema": 1,
+    "tag": "v0.9.3",
+    "tooling_branch": "codex/release-recovery-v093",
+    "tooling_commit": "5a00fd9d1361dcb34fdab02b4e011bdd80cf6df9",
+    "workflow": ".github/workflows/release-recovery-v093.yml"
+  },
+  "result": {
+    "assets": [
+      {
+        "bytes": 25185595,
+        "name": "Felinema-0.9.3-source.zip",
+        "sha256": "e52cae39803ae6783c34099c9b918ecef9995ef720d42da66a0ba7bec848d927"
+      },
+      {
+        "bytes": 92,
+        "name": "Felinema-0.9.3-source.zip.sha256",
+        "sha256": "68157dfc5a9dc85077dccb52a0c8877f47731839e207af456276b1971a09b851"
+      },
+      {
+        "bytes": 315287,
+        "name": "Felinema-0.9.3-source-tests.xml",
+        "sha256": "8dec1c5717f2d517e10321ee9156f3155e34e6f38fa49a60364ddcdcc6089790"
+      }
+    ],
+    "candidate_reuse": null,
+    "manifest_sha256": "2cea3354ee759b46d35cdf2de2df19a9cdf3e3b20d8364ed37191d5852ce3d91",
+    "original_recovery": {
+      "checked_commit": "e91430de9bfe122479a71285acde046156c83767",
+      "failed_tag_run": 39098213030,
+      "original_windows_run": 39095449327,
+      "repository": "maximkk123/Felinema-Soft",
+      "run_attempt": 1,
+      "run_id": 39100386037,
+      "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39100386037/attempts/1",
+      "schema": 1,
+      "source_engine": {
+        "archive_sha256": "44a434bd1b3f98ab92f8e6545b17fc64c2e8af508688c912eb4e8447c115680c",
+        "archive_url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-10-17-20-51/ffmpeg-n8.1.3-18-g46d899d7a0-linux64-gpl-8.1.tar.xz",
+        "binaries": {
+          "ffmpeg": {
+            "sha256": "19db849412a987cbe085084a35f29294cd3bb2f6bf216a9c36d6223a52eb134b",
+            "version": "ffmpeg version n8.1.3-18-g46d899d7a0-20261017 Copyright (c) 2000-2026 the FFmpeg developers"
+          },
+          "ffprobe": {
+            "sha256": "45440199eda686b15baf2a844b5366ce5521b47997b31017246378710e91cbeb",
+            "version": "ffprobe version n8.1.3-18-g46d899d7a0-20261017 Copyright (c) 2007-2026 the FFmpeg developers"
+          }
+        }
+      },
+      "source_platform": "linux",
+      "source_tests": {
+        "failures": 0,
+        "sha256": "8dec1c5717f2d517e10321ee9156f3155e34e6f38fa49a60364ddcdcc6089790",
+        "skipped": 2,
+        "tests": 2039
+      },
+      "tag": "v0.9.3",
+      "tooling_branch": "codex/release-recovery-v093",
+      "tooling_commit": "5a00fd9d1361dcb34fdab02b4e011bdd80cf6df9",
+      "workflow": ".github/workflows/release-recovery-v093.yml"
+    },
+    "publication": "success",
+    "release_url": "https://github.com/maximkk123/Felinema-Soft/releases/tag/v0.9.3",
+    "tests": {
+      "failures": 0,
+      "skipped": 2,
+      "tests": 2039
+    }
+  },
+  "resume": {
+    "checked_commit": "e91430de9bfe122479a71285acde046156c83767",
+    "failed_tag_run": 39098213030,
+    "original_windows_run": 39095449327,
+    "repository": "maximkk123/Felinema-Soft",
+    "run_attempt": 1,
+    "run_id": 39101703681,
+    "run_url": "https://github.com/maximkk123/Felinema-Soft/actions/runs/39101703681/attempts/1",
+    "schema": 1,
+    "tag": "v0.9.3",
+    "tooling_branch": "codex/release-recovery-v093",
+    "tooling_commit": "5ebda7afc9d4364b223f724c8058bd4d1feae418",
+    "workflow": ".github/workflows/release-recovery-v093.yml"
+  },
+  "schema": 1,
+  "stage": "publish-source",
+  "status": "success"
+}
