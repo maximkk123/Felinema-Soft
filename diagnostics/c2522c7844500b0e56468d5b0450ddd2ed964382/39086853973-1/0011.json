@@ -1,0 +1,62 @@
+{
+  "baseline_commit": "ded736a3f1622590d44b7287d8330647cbbf2be2",
+  "child_alive": false,
+  "commit": "c2522c7844500b0e56468d5b0450ddd2ed964382",
+  "exit_code": 1,
+  "kind": "windows-diagnostic",
+  "phase": "finished",
+  "progress": {
+    "collected": 64,
+    "commit": "c2522c7844500b0e56468d5b0450ddd2ed964382",
+    "completed": 64,
+    "current": "tests/test_novelty_cache_paths_v7.py::test_legacy_windows_extended_names_preserve_drive_unc_and_existing_prefix",
+    "exit_code": 1,
+    "failures": [
+      "tests/test_desktop_api_dispatch_v7.py::test_desktop_engine_api_can_validate_and_enqueue_story"
+    ],
+    "kind": "windows",
+    "last_report": "teardown",
+    "ref_name": "codex/windows-diagnostic-0.9.3",
+    "run_attempt": "1",
+    "run_id": "39086853973",
+    "schema": 1,
+    "state": "finished",
+    "updated_utc": "2026-10-18T01:36:17+00:00"
+  },
+  "progress_status": "valid",
+  "ref_name": "codex/windows-diagnostic-0.9.3",
+  "run_attempt": "1",
+  "run_id": "39086853973",
+  "schema": 1,
+  "sequence": 11,
+  "tests": {
+    "failures": [
+      {
+        "artifact_path": "selected-tests.xml",
+        "class": "tests.test_desktop_api_dispatch_v7",
+        "diagnostic": "port}'+path,data=None if value is None else json.dumps(value).encode(),\n                headers={'Content-Type':'application/json','X-Felinema':'1'})\n            try:\n                with client.open(req,timeout=3) as response:return json.load(response)\n            except HTTPError as exc:\n                raise AssertionError(f'API {path}: HTTP {exc.code}: {exc.read().decode()}') from exc\n        try:\n            deadline=time.monotonic()+20\n            while True:\n                assert process.poll() is None,(tmp_path/'api-process.log').read_text()\n                try:request('/api/health');break\n                except (URLError,TimeoutError):\n                    if time.monotonic()>deadline:raise\n                    time.sleep(.05)\n            config=request('/api/story/demo')\n            config.update(script_text='The cat returned home.',language='en',voice='en',generation_count=1,\n                target_duration_seconds=3,clip_seconds=3,output_resolution='480p')\n>           job=request('/api/story/run',config)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests\\test_desktop_api_dispatch_v7.py:36: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\npath = '/api/story/run'\nvalue = {'adapt_script': False, 'animated_scene_count': None, 'animation_block_ids': None, 'animation_mode': 'loop', ...}\n\n    def request(path,value=None):\n        req=Request(f'http://127.0.0.1:{port}'+path,data=None if value is None else json.dumps(value).encode(),\n            headers={'Content-Type':'application/json','X-Felinema':'1'})\n        try:\n            with client.open(req,timeout=3) as response:return json.load(response)\n        except HTTPError as exc:\n>           raise AssertionError(f'API {path}: HTTP {exc.code}: {exc.read().decode()}') from exc\nE           AssertionError: API /api/story/run: HTTP 400: {\"detail\":\"Не найден ffmpeg. Установите FFmpeg с ffprobe или полную сборку Felinema.\"}\n\ntests\\test_desktop_api_dispatch_v7.py:24: AssertionError",
+        "test": "test_desktop_engine_api_can_validate_and_enqueue_story"
+      }
+    ],
+    "reports": [
+      {
+        "artifact_path": "collection-tests.xml",
+        "failures": 0,
+        "name": "collection-tests.xml",
+        "sha256": "8789515479c38b343d433c71ee19ee3eaef20ffb4281dcdc2eb00f79fe6527f0",
+        "skipped": 0,
+        "tests": 0
+      },
+      {
+        "artifact_path": "selected-tests.xml",
+        "failures": 1,
+        "name": "selected-tests.xml",
+        "sha256": "6b38ab8ef152f0b740d4a4f85bc133f148899bad406a9557247e43570f43567e",
+        "skipped": 1,
+        "tests": 64
+      }
+    ]
+  },
+  "timed_out": false,
+  "updated_utc": "2026-10-18T01:36:18+00:00"
+}
