@@ -14,4 +14,4 @@ jobs:
       - name: Read finite workflow status and save the snapshot receipt
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/candidate_status.py --read-running-tests --include-pytest-diagnostic --include-release-tag v0.9.3 --include-release-recovery 5a00fd9d1361dcb34fdab02b4e011bdd80cf6df9 --include-published-release --include-draft-release
+        run: python scripts/candidate_status.py --read-running-tests --include-pytest-diagnostic --include-release-tag v0.9.3 --include-release-recovery 5ebda7afc9d4364b223f724c8058bd4d1feae418 --include-published-release --include-draft-release

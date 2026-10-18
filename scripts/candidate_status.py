@@ -87,7 +87,11 @@ STAGES = STAGES | {'Install the Windows setup and verify the installed applicati
     'Reuse only the original verified Windows candidate': 'reuse_verification',
     'Publish the checked source preview without replacing assets': 'publish_source',
     'Publish the original checked Windows packages': 'publish_windows',
-    'Always record finite recovery outcomes': 'receipt'}
+    'Always record finite recovery outcomes': 'receipt',
+    'Verify original recovery artifact and every source and Windows proof': 'reuse_verification',
+    'Resume publication of the exact checked source bytes': 'publish_source',
+    'Resume publication of the original checked Windows bytes': 'publish_windows',
+    'Always record finite resume outcomes': 'receipt'}
 
 
 def api(endpoint):
